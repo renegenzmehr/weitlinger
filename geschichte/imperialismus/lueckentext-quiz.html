@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lückentext und Quiz · Geschichte 9</title>
+<style>
+  :root {
+    --bg: #f7f5f3; --card: #ffffff; --text: #1f2430; --muted: #5f6472;
+    --accent: #a33a3a; --accent-soft: #f8e7e7;
+    --green: #1f9d63; --green-soft: #e3f6ed;
+    --orange: #c97a22; --orange-soft: #fdf0e1;
+    --blue: #2f6fdf; --blue-soft: #e6eefc;
+    --red: #c53030; --red-soft: #fde8e8;
+    --border: #e2ddd8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16151a; --card: #201f26; --text: #e8e6ea; --muted: #a29fab;
+      --accent: #e57d7d; --accent-soft: #3a2226;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --blue: #7a9ff0; --blue-soft: #222d45;
+      --red: #f08080; --red-soft: #3d1f22;
+      --border: #34323c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #7a2b2b, #a33a3a 60%, #c06a3a); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.7rem; }
+  header p { margin: 0; opacity: .9; }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h2 { font-size: 1.5rem; margin: 28px 0 12px; }
+  h3 { font-size: 1.15rem; margin: 0 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 12px 0; }
+  .card.warn { border-left: 5px solid var(--orange); background: var(--orange-soft); }
+  .tag { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+  .tag.imp { background: var(--green-soft); color: var(--green); }
+  .tag.wk { background: var(--accent-soft); color: var(--accent); }
+  .tag.beide { background: var(--blue-soft); color: var(--blue); }
+  nav.jump { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 0; }
+  nav.jump a { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: .25rem .8rem; text-decoration: none; font-weight: 600; }
+  .filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 0; }
+  .filter button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* cloze */
+  .cloze { line-height: 2.3; margin: .3rem 0 0; }
+  .gap { display: inline-block; white-space: nowrap; }
+  .gap input { font: inherit; color: var(--text); background: var(--bg); border: none; border-bottom: 2px solid var(--muted);
+               border-radius: 4px 4px 0 0; padding: 0 .3rem; min-width: 4.5rem; max-width: 100%; text-align: center; }
+  .gap input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .gap.ok input { border-bottom-color: var(--green); background: var(--green-soft); }
+  .gap.bad input { border-bottom-color: var(--red); background: var(--red-soft); }
+  .gap .sol { display: none; font-size: .85rem; font-weight: 700; color: var(--green); margin-left: .25rem; }
+  .gap.bad .sol, .gap.shown .sol { display: inline; }
+  .bank { display: none; margin: .7rem 0 .2rem; padding: .6rem .8rem; border: 1px dashed var(--border); border-radius: 8px; }
+  .bank.open { display: block; }
+  .bank span { display: inline-block; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0 .5rem; margin: .2rem .25rem; font-size: .95rem; }
+  .bank span.used { opacity: .35; text-decoration: line-through; }
+  .hint { font-size: .85rem; color: var(--muted); margin: .4rem 0 0; }
+
+  /* multiple choice */
+  .mc { border-top: 1px solid var(--border); padding: .9rem 0 .4rem; }
+  .mc:first-of-type { border-top: none; padding-top: .2rem; }
+  .mc .q { font-weight: 600; margin: 0 0 .4rem; }
+  .mc .q .nr { color: var(--muted); font-weight: 700; margin-right: .3rem; }
+  .opt { display: flex; align-items: flex-start; gap: .55rem; padding: .4rem .6rem; margin: .25rem 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+  .opt input { margin-top: .35rem; width: 1.05rem; height: 1.05rem; accent-color: var(--accent); flex: none; }
+  .opt.ok { border-color: var(--green); background: var(--green-soft); }
+  .opt.bad { border-color: var(--red); background: var(--red-soft); }
+  .why { display: none; font-size: .9rem; color: var(--muted); margin: .35rem 0 0 .2rem; }
+  .mc.done .why { display: block; }
+
+  /* buttons + results */
+  .bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .8rem; }
+  button { font: inherit; font-weight: 600; border: 1px solid var(--border); background: var(--card); color: var(--text);
+           border-radius: 8px; padding: .35rem .85rem; cursor: pointer; }
+  button.main { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .res { font-weight: 700; }
+  .res.good { color: var(--green); } .res.mid { color: var(--orange); } .res.low { color: var(--red); }
+  #gesamt .big { font-size: 1.6rem; font-weight: 800; margin: .2rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+  th { background: var(--accent-soft); }
+  td.cur { background: var(--green-soft); font-weight: 700; }
+  .tablewrap { overflow-x: auto; }
+  a { color: var(--accent); }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; color: var(--muted); font-size: .85rem; }
+  [hidden] { display: none !important; }
+  @media print {
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; }
+    header a { color: #000 !important; }
+    .bar, nav.jump, .filter, #gesamt, .hint { display: none !important; }
+    .bank { display: block; }
+    .gap input { background: none !important; border-bottom: 1px solid #000; min-width: 7rem; }
+    .gap .sol { display: none !important; }
+    .card { break-inside: avoid; }
+    .mc { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Geschichte</a> › <a href="./" style="color:inherit;text-decoration:underline">Imperialismus</a> › <span>Lückentext und Quiz</span></div>
+  <h1>Lückentext und Quiz · Geschichte Klasse 9</h1>
+  <p>Imperialismus und 1. Weltkrieg – Fakten sicher abrufen</p>
+</header>
+
+<main>
+  <div class="card warn">
+    <p style="margin:0"><strong>So übst du:</strong> Erst die Lernseiten <a href="./">🌍 Imperialismus</a> und <a href="../erster-weltkrieg/">⚔️ 1. Weltkrieg</a> lernen. Dann hier die Lücken füllen und die Fragen beantworten, <em>ohne</em> nachzuschauen. Mit „Prüfen“ siehst du, was stimmt; falsche Lücken zeigen die Lösung grün daneben. Groß-/Kleinschreibung und Bindestriche sind egal.<br>
+    Danach weiter mit den Probe-Klassenarbeiten: Dort musst du die Fakten auch erklären und beurteilen.</p>
+  </div>
+
+  <nav class="jump" aria-label="Abschnitte">
+    <a href="#lueckentext">✎ Lückentext</a>
+    <a href="#quiz">☑ Multiple Choice</a>
+    <a href="#gesamt">📊 Auswertung</a>
+  </nav>
+  <div class="filter" role="group" aria-label="Thema filtern">
+    <button type="button" data-filter="alle" class="on">Beide Themen</button>
+    <button type="button" data-filter="imp">nur Imperialismus</button>
+    <button type="button" data-filter="wk">nur 1. Weltkrieg</button>
+  </div>
+
+  <h2 id="lueckentext">✎ Teil A – Lückentext</h2>
+  <p class="hint" style="margin-top:-.4rem">Zu schwer? Blende den Wortspeicher ein – er enthält auch ein paar falsche Wörter.</p>
+  <div id="cloze-root"></div>
+
+  <h2 id="quiz">☑ Teil B – Multiple Choice</h2>
+  <p class="hint" style="margin-top:-.4rem">Immer genau eine Antwort ist richtig. Die Reihenfolge der Antworten wird bei jedem Laden neu gemischt.</p>
+  <div id="mc-root"></div>
+
+  <h2>📊 Auswertung</h2>
+  <div class="card" id="gesamt">
+    <p style="margin:0">Prüfe alle Blöcke und Fragen auf einmal:</p>
+    <div class="bar"><button type="button" class="main" id="all-check">Alles prüfen</button><button type="button" id="all-reset">Alles zurücksetzen</button></div>
+    <div id="all-out" hidden>
+      <p class="big" id="all-big"></p>
+      <p id="all-detail" style="margin:0"></p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Note</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+        <tbody><tr><th>ab</th><td>93 %</td><td>75 %</td><td>60 %</td><td>40 %</td><td>20 %</td><td>&lt; 20 %</td></tr></tbody>
+      </table></div>
+      <p class="hint">Nur zur Orientierung – Prozentgrenzen nach Leistungsbewertungserlass Sachsen-Anhalt. In der echten Klassenarbeit zählen auch Erklären und Beurteilen.</p>
+    </div>
+  </div>
+</main>
+
+<footer><a href="./">← Imperialismus</a> · <a href="../erster-weltkrieg/">⚔️ Der 1. Weltkrieg</a> · <a href="../">Geschichte</a> · <a href="../../">Alle Fächer</a></footer>
+
+<script>
+/* Content: every fact is taken from the two learning pages (imperialismus/index.html, erster-weltkrieg/index.html).
+   Cloze syntax: [answer|alternative|...] marks a gap; the first entry is shown as solution.
+   Deliberately not asked: date of the declaration of war on France and Verdun casualties (worksheet differs from sources). */
+var CLOZE = [
+  { t: "imp", title: "Begriff und Motive",
+    text: "Das Wort Imperialismus kommt vom lateinischen Wort [imperium] (Herrschaft, Reich). Das Zeitalter des Imperialismus reicht von etwa [1880] bis [1914]. Ein Gebiet in einem anderen Erdteil, das ein fremder Staat unterworfen hat, beherrscht und wirtschaftlich ausbeutet, nennt man [Kolonie]. Die Idee, Darwins „Kampf ums Dasein“ auf Menschen und Völker zu übertragen, heißt [Sozialdarwinismus]. Den Glauben, man müsse anderen Völkern die eigene Kultur und das Christentum bringen, nennt man [Sendungsbewusstsein|Mission]. Eine Weltanschauung, die die eigene Nation überhöht und andere abwertet, heißt [Nationalismus].",
+    extra: ["Kolonialismus", "1815", "Rassismus", "imperator"] },
+  { t: "imp", title: "Der Wettlauf um Afrika",
+    text: "Die Berliner Konferenz, auch [Kongokonferenz|Kongo-Konferenz] genannt, fand [1884/85|1884/1885|1884-1885|1884–1885] in Berlin statt. Eingeladen hatte Reichskanzler Otto von [Bismarck]. Wer ein Gebiet in Afrika beanspruchen wollte, musste es tatsächlich („[effektiv]“) besetzen. Das Kongogebiet wurde Privatkolonie des belgischen Königs [Leopold II.|Leopold II|Leopold der Zweite|Leopold 2|Leopold]. An der Konferenz nahm kein einziger [Afrikaner] teil. Äthiopien besiegte 1896 in der Schlacht von [Adua] die italienische Armee. Um 1914 waren in Afrika nur noch Äthiopien und [Liberia] unabhängig.",
+    extra: ["Wilhelm II.", "Ägypten", "Waterberg", "1878"] },
+  { t: "imp", title: "Deutsche Kolonien und Weltpolitik",
+    text: "Die deutschen Kolonien hießen offiziell „[Schutzgebiete|Schutzgebiet]“ – ein beschönigender Begriff. Deutsch-Südwestafrika ist heute der Staat [Namibia]. Deutsch-Ostafrika umfasste das Festland des heutigen Staates [Tansania] sowie Ruanda und Burundi. Kaiser [Wilhelm II.|Wilhelm II|Wilhelm der Zweite|Wilhelm 2|Wilhelm] wollte mit seiner „[Weltpolitik]“ mehr Kolonien und eine große Flotte. 1897 forderte [Bülow|Bernhard von Bülow|von Bülow] im Reichstag für Deutschland einen „Platz an der [Sonne]“.",
+    extra: ["Kenia", "Bismarck", "Kamerun", "Schutzmacht"] },
+  { t: "imp", title: "Völkermord an den Herero und Nama",
+    text: "Im Januar 1904 erhoben sich in Deutsch-Südwestafrika die [Herero] gegen Landraub und Entrechtung. Nach der Schlacht am [Waterberg] flohen die meisten in die wasserarme [Omaheke]-Wüste; die Deutschen riegelten die [Wasserstellen] ab. General Lothar von [Trotha] erließ am 02.10.1904 einen [Vernichtungsbefehl]. Ab Oktober 1904 kämpften auch die [Nama]. Überlebende wurden in [Konzentrationslager|Konzentrationslagern|KZ] gesperrt. Die Bundesregierung hat die Verbrechen [2021] als Völkermord anerkannt.",
+    extra: ["Adua", "Sahara", "1990", "Maji-Maji"] },
+  { t: "imp", title: "Der Weg in den Krieg",
+    text: "Kern des Dreibunds war der Zweibund von 1879 aus dem Deutschen Reich und [Österreich-Ungarn|Österreich]. 1882 trat [Italien] bei. 1890 wurde der [Rückversicherungsvertrag] mit Russland nicht verlängert. Mit den Flottengesetzen ab [1898] ließ Admiral Alfred von [Tirpitz] eine große Schlachtflotte bauen. Das löste ein Wettrüsten mit der Seemacht [Großbritannien|England] aus. Zusammen mit Frankreich und [Russland] bildete sie 1907 die [Triple Entente|Tripelentente|Entente]. 1911 lief das deutsche Kanonenboot „[Panther]“ in den Hafen von Agadir ein – die Zweite [Marokkokrise|Marokko-Krise].",
+    extra: ["Spanien", "Dreadnought", "Bismarck", "1906"] },
+  { t: "wk", title: "Anlass und Kettenreaktion",
+    text: "Am [28.06.1914|28.6.1914|28. Juni 1914] wurden in [Sarajevo|Sarajewo] der österreichisch-ungarische Thronfolger [Franz Ferdinand] und seine Frau Sophie ermordet. Der Attentäter hieß Gavrilo [Princip]. Am 28.07.1914 erklärte Österreich-Ungarn [Serbien] den Krieg. Am 01.08.1914 erklärte Deutschland [Russland] den Krieg. Wegen ihrer [Bündnisverpflichtungen|Bündnisverpflichtung|Bündnisse] traten weitere Länder in den Krieg ein; am Ende waren [38] Staaten beteiligt. Das Attentat war nicht die Ursache, sondern der [Anlass|Auslöser] des Krieges.",
+    extra: ["Wilhelm II.", "Belgien", "Ursache", "14"] },
+  { t: "wk", title: "Methoden der Kriegsführung",
+    text: "Der deutsche Plan für einen schnellen Sieg hieß [Schlieffenplan|Schlieffen-Plan]. Er scheiterte 1914 in der Schlacht an der [Marne]. Danach ging der Bewegungskrieg in den [Stellungskrieg] über: Die Soldaten lagen sich in [Schützengräben|Schützengraben] gegenüber, auf etwa [700] km Länge. Das Dauerfeuer der Artillerie nennt man [Trommelfeuer]. Die größte Materialschlacht war 1916 die Schlacht von [Verdun].",
+    extra: ["Blitzfeuer", "Adua", "Bewegungskrieg", "7000"] },
+  { t: "wk", title: "U-Boot-Krieg und Kriegseintritt der USA",
+    text: "England verhängte eine [Blockade|Seeblockade] deutscher Häfen. Deutschland antwortete mit einer Gegenblockade und dem [uneingeschränkten] U-Boot-Krieg – auch gegen neutrale und zivile Schiffe. Das war der Anlass für den Kriegseintritt der [USA|Vereinigten Staaten|Vereinigte Staaten|Vereinigte Staaten von Amerika|Amerika] im Jahr [1917]. Sie brachten [2|zwei] Millionen Soldaten und 33,5 Milliarden Dollar ein. Das bedeutete die [Wende] im Kriegsverlauf. Der 1. Weltkrieg endete [1918|11.11.1918|November 1918].",
+    extra: ["1915", "Japan", "eingeschränkten", "Waffenstillstand"] }
+];
+
+/* Multiple choice: first option is the correct one (shuffled at runtime). */
+var MC = [
+  { t: "imp", q: "Was versteht man unter Imperialismus?",
+    o: ["Das Streben eines Staates, seine Herrschaft über andere Länder und Völker auszudehnen",
+        "Den Zusammenschluss von Staaten zu einem Bündnis zur gegenseitigen Verteidigung",
+        "Die Herrschaft eines Kaisers ausschließlich über das eigene Land",
+        "Den Handel zwischen gleichberechtigten Staaten ohne Zölle"],
+    w: "Imperium = Herrschaft, Reich. Gemeint ist das Ausdehnen von Macht über andere Länder, z. B. durch Kolonien." },
+  { t: "imp", q: "Welcher Zeitraum gilt als Zeitalter des Imperialismus?",
+    o: ["etwa 1880 bis 1914", "etwa 1815 bis 1848", "1914 bis 1918", "etwa 1492 bis 1600"],
+    w: "Das Zeitalter des Imperialismus reicht von etwa 1880 bis zum Beginn des 1. Weltkrieges 1914." },
+  { t: "imp", q: "Welches Motiv für Kolonien ist ein wirtschaftliches Motiv?",
+    o: ["neue Absatzmärkte für Industriewaren", "Sendungsbewusstsein (Mission)", "Ansehen als Großmacht (Prestige)", "Sozialdarwinismus"],
+    w: "Wirtschaftlich: Rohstoffe, Absatzmärkte, Kapitalanlage, Siedlungsland. Prestige ist politisch, Mission und Sozialdarwinismus sind ideologisch." },
+  { t: "imp", q: "Welches Motiv gehört zu den ideologischen Motiven?",
+    o: ["Sozialdarwinismus", "billige Rohstoffe wie Kautschuk und Kupfer", "Stützpunkte für Flotte und Handel", "gewinnbringende Geldanlage"],
+    w: "Ideologisch: Sozialdarwinismus, Rassismus, Sendungsbewusstsein. Rohstoffe und Geldanlage sind wirtschaftlich, Stützpunkte politisch." },
+  { t: "imp", q: "Was geschah auf der Berliner Konferenz 1884/85?",
+    o: ["Europäische Mächte legten Regeln für die Aufteilung Afrikas fest – ohne Afrikaner",
+        "Afrikanische Herrscher und Europäer verhandelten gemeinsam über neue Grenzen",
+        "Die Kolonialmächte beschlossen, ihre Kolonien in Afrika aufzugeben",
+        "Deutschland und Großbritannien schlossen ein Bündnis gegen Frankreich"],
+    w: "14 Staaten legten fest, wie Gebiete „in Besitz genommen“ werden dürfen. Kein einziger Afrikaner war dabei." },
+  { t: "imp", q: "Welche afrikanischen Staaten waren um 1914 noch unabhängig?",
+    o: ["Äthiopien und Liberia", "Ägypten und Marokko", "Kamerun und Togo", "Algerien und Tunesien"],
+    w: "Äthiopien (Abessinien) hatte 1896 bei Adua Italien besiegt. Ägypten war britisch besetzt, Marokko Protektorat, Kamerun und Togo deutsch, Algerien und Tunesien französisch." },
+  { t: "imp", q: "Welche deutsche Kolonie ist heute Namibia?",
+    o: ["Deutsch-Südwestafrika", "Deutsch-Ostafrika", "Kamerun", "Togo"],
+    w: "Deutsch-Südwestafrika = Namibia. Deutsch-Ostafrika = Tansania, Ruanda, Burundi." },
+  { t: "imp", q: "Warum ist der Begriff „Schutzgebiet“ für die deutschen Kolonien beschönigend?",
+    o: ["Die Gebiete wurden nicht beschützt, sondern beherrscht und ausgebeutet",
+        "Die Gebiete standen damals unter Naturschutz",
+        "Es waren dort gar keine deutschen Soldaten stationiert",
+        "Das Wort bezeichnete nur kleine Handelsstationen an der Küste"],
+    w: "Das Wort klingt nach Schutz. Tatsächlich wurden die Menschen enteignet, zur Arbeit gezwungen und bei Widerstand mit Gewalt unterdrückt." },
+  { t: "imp", q: "Was forderte Bernhard von Bülow 1897 mit dem „Platz an der Sonne“?",
+    o: ["Deutschland soll wie andere Großmächte Kolonien und weltweiten Einfluss bekommen",
+        "Deutschland soll auf Kolonien verzichten und sich auf Europa konzentrieren",
+        "Deutschland soll Erholungsgebiete für Urlauber im Süden erwerben",
+        "Deutschland soll seine Flotte verkleinern, um Großbritannien zu beruhigen"],
+    w: "Der „Platz an der Sonne“ steht für den Anspruch, Weltmacht zu werden – den Beginn der deutschen Weltpolitik." },
+  { t: "imp", q: "Warum spricht man beim Krieg gegen die Herero und Nama von Völkermord?",
+    o: ["Die deutschen Truppen wollten die Herero und Nama gezielt als Volk vernichten",
+        "Weil in dem Krieg auch deutsche Soldaten gestorben sind",
+        "Weil die Herero den Aufstand 1904 begonnen hatten",
+        "Weil der Krieg länger als ein Jahr gedauert hat"],
+    w: "Entscheidend ist die Absicht, eine Gruppe ganz oder teilweise zu zerstören – Trothas Vernichtungsbefehl, abgeriegelte Wasserstellen, Konzentrationslager." },
+  { t: "imp", q: "Welche Staaten bildeten die Triple Entente?",
+    o: ["Frankreich, Russland, Großbritannien", "Deutsches Reich, Österreich-Ungarn, Italien", "Frankreich, Italien, Serbien", "Großbritannien, USA, Russland"],
+    w: "Triple Entente (1907): Frankreich, Russland, Großbritannien. Dreibund (1882): Deutsches Reich, Österreich-Ungarn, Italien." },
+  { t: "imp", q: "Welche Folge hatte das deutsche Flottenwettrüsten?",
+    o: ["Großbritannien fühlte sich bedroht und näherte sich Frankreich und Russland an",
+        "Großbritannien schloss ein Bündnis mit dem Deutschen Reich",
+        "Großbritannien verkleinerte daraufhin seine eigene Flotte",
+        "Frankreich trat aus Angst dem Dreibund bei"],
+    w: "Die Seemacht Großbritannien sah ihre Vorherrschaft bedroht, baute die „Dreadnought“ und suchte Partner: 1904 Frankreich, 1907 Russland. Deutschland wurde isoliert." },
+  { t: "imp", q: "Was war der „Panthersprung nach Agadir“ 1911?",
+    o: ["Ein deutsches Kanonenboot lief in den Hafen von Agadir in Marokko ein",
+        "Deutsche Truppen eroberten ganz Marokko",
+        "Ein Attentat auf den französischen Gouverneur in Marokko",
+        "Die Konferenz, auf der Marokko für unabhängig erklärt wurde"],
+    w: "Zweite Marokkokrise 1911. Danach erkannte Deutschland Frankreichs Vorherrschaft in Marokko an und erhielt dafür „Neukamerun“." },
+  { t: "beide", q: "Welche Aussage über Ursache und Anlass des 1. Weltkrieges stimmt?",
+    o: ["Imperialismus und Wettrüsten sind Ursachen, das Attentat von Sarajevo ist der Anlass",
+        "Das Attentat von Sarajevo ist die Ursache, der Imperialismus ist der Anlass",
+        "Ursache und Anlass bedeuten dasselbe",
+        "Der Kriegseintritt der USA war der Anlass des Krieges"],
+    w: "Ursache = tieferer, langfristiger Grund (Imperialismus, Nationalismus, Wettrüsten, Bündnissystem, Balkankrisen). Anlass = konkreter Auslöser (Attentat, 28.06.1914)." },
+  { t: "wk", q: "Wer wurde beim Attentat von Sarajevo ermordet?",
+    o: ["Franz Ferdinand, Thronfolger von Österreich-Ungarn, und seine Frau Sophie", "Kaiser Wilhelm II. und seine Frau", "der russische Zar und sein Sohn", "der König von Serbien und sein Minister"],
+    w: "Am 28.06.1914 ermordete der bosnisch-serbische Attentäter Gavrilo Princip Franz Ferdinand und Sophie." },
+  { t: "wk", q: "Welche Kriegserklärung kam als erste?",
+    o: ["Österreich-Ungarn an Serbien", "Deutschland an Russland", "Großbritannien an Deutschland", "Deutschland an Frankreich"],
+    w: "Reihenfolge: Österreich-Ungarn an Serbien (28.07.), Deutschland an Russland (01.08.), Deutschland an Frankreich, dann Großbritannien an Deutschland (04.08.)." },
+  { t: "wk", q: "Warum wurde aus dem Konflikt zwischen Österreich-Ungarn und Serbien ein Weltkrieg?",
+    o: ["Wegen der Bündnisverpflichtungen traten immer mehr Staaten in den Krieg ein",
+        "Weil Serbien sofort alle Staaten Europas angriff",
+        "Weil die USA schon 1914 den Krieg erklärten",
+        "Weil das Attentat in allen Ländern gleichzeitig stattfand"],
+    w: "Die Bündnisse lösten eine Kettenreaktion aus – am Ende waren 38 Staaten beteiligt." },
+  { t: "wk", q: "Wie viele Staaten waren am 1. Weltkrieg beteiligt?",
+    o: ["38", "6", "14", "100"],
+    w: "Insgesamt 38 Staaten – deshalb Welt-Krieg. (14 Staaten waren auf der Berliner Konferenz.)" },
+  { t: "wk", q: "Was war der Schlieffenplan?",
+    o: ["Ein deutscher Plan für einen schnellen Sieg (Blitzkrieg)", "Ein Plan für den uneingeschränkten U-Boot-Krieg", "Ein Friedensplan zur Beendigung des Krieges", "Ein Bündnisvertrag zwischen Deutschland und Russland"],
+    w: "Er sollte einen schnellen Sieg bringen – und scheiterte 1914 an der Marne." },
+  { t: "wk", q: "Wo scheiterte der Schlieffenplan 1914?",
+    o: ["in der Schlacht an der Marne", "in der Schlacht von Verdun", "in der Schlacht am Waterberg", "in Sarajevo"],
+    w: "Marne 1914 → Übergang zum Stellungskrieg. Verdun war 1916, Waterberg 1904 (Herero)." },
+  { t: "wk", q: "Was kennzeichnet den Stellungskrieg?",
+    o: ["Die Front kommt zum Erliegen, die Soldaten liegen sich in Schützengräben gegenüber",
+        "Die Front verändert sich schnell, es gibt große Gebietsgewinne",
+        "Gekämpft wird nur noch auf dem Meer",
+        "Gekämpft wird nur noch in den Kolonien"],
+    w: "Schützengräben auf rund 700 km Länge. Ein schneller Frontverlauf ist der Bewegungskrieg." },
+  { t: "wk", q: "Was ist eine Materialschlacht?",
+    o: ["Eine Schlacht mit riesigen Mengen an Kriegsgerät und Trommelfeuer",
+        "Ein Kampf um Lager mit Rohstoffen",
+        "Eine Schlacht, in der nur Gewehre benutzt werden",
+        "Ein Streik in den Rüstungsfabriken"],
+    w: "Geschütze, Granaten, Minen, Tanks, Flugzeuge, Giftgas – größtes Beispiel: Verdun 1916." },
+  { t: "wk", q: "Welche Schlacht gilt als die größte Materialschlacht?",
+    o: ["Verdun 1916", "Marne 1914", "Waterberg 1904", "Adua 1896"],
+    w: "Verdun 1916. Marne 1914 = Scheitern des Schlieffenplans." },
+  { t: "wk", q: "Was bedeutet „uneingeschränkter U-Boot-Krieg“?",
+    o: ["U-Boote greifen auch neutrale und zivile Schiffe an", "U-Boote greifen nur Kriegsschiffe an", "U-Boote dürfen nur in deutschen Häfen fahren", "U-Boote werden nur zur Erkundung eingesetzt"],
+    w: "Antwort Deutschlands auf die englische Blockade – und Anlass für den Kriegseintritt der USA." },
+  { t: "wk", q: "Was war der Anlass für den Kriegseintritt der USA 1917?",
+    o: ["der uneingeschränkte U-Boot-Krieg", "das Attentat von Sarajevo", "ein Bündnis der USA mit Deutschland", "der Streit um Kolonien in Afrika"],
+    w: "Deutsche U-Boote griffen auch neutrale und zivile Schiffe an – das brachte die USA 1917 in den Krieg." },
+  { t: "wk", q: "Warum brachte der Kriegseintritt der USA die Wende?",
+    o: ["Die USA brachten 2 Millionen Soldaten und 33,5 Milliarden Dollar ein",
+        "Russland wechselte daraufhin auf die deutsche Seite",
+        "Deutschland gewann daraufhin die Schlacht von Verdun",
+        "Italien trat daraufhin dem Dreibund wieder bei"],
+    w: "Frische Soldaten und viel Geld – das brachte die Wende im Kriegsverlauf." },
+  { t: "wk", q: "Wie verhielt sich Italien bei Kriegsbeginn 1914?",
+    o: ["Es blieb neutral und trat im Folgejahr auf der Seite der Entente in den Krieg ein",
+        "Es kämpfte von Anfang an an der Seite Deutschlands",
+        "Es kämpfte von Anfang an an der Seite Russlands",
+        "Es trat erst 1918 auf der Seite der Mittelmächte ein"],
+    w: "Obwohl Mitglied im Dreibund, erklärte sich Italien 1914 für neutral und wechselte im Folgejahr zur Entente." },
+  { t: "wk", q: "In welchem Jahr endete der 1. Weltkrieg?",
+    o: ["1918", "1916", "1917", "1920"],
+    w: "1914–1918. 1917 traten die USA ein, 1916 war Verdun." }
+];
+
+(function () {
+  // Normalize free-text answers: case, umlauts, ß, punctuation, spaces, hyphens
+  function norm(s) {
+    return String(s).toLowerCase()
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .replace(/[^a-z0-9]/g, "");
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  var LABEL = { imp: "Imperialismus", wk: "1. Weltkrieg", beide: "beide Themen" };
+  function cls(p) { return p >= 0.75 ? "good" : p >= 0.5 ? "mid" : "low"; }
+
+  // ----- cloze -----
+  var clozeRoot = document.getElementById("cloze-root");
+  CLOZE.forEach(function (b, bi) {
+    var card = document.createElement("div");
+    card.className = "card block"; card.dataset.t = b.t;
+    var words = [], gi = 0;
+    var html = esc(b.text).replace(/\[([^\]]+)\]/g, function (_, inner) {
+      var alts = inner.split("|"); words.push(alts[0]);
+      var w = Math.max(5, Math.min(16, alts[0].length + 2));
+      var id = "g" + bi + "-" + (gi++);
+      return '<span class="gap" data-alts="' + alts.map(function (a) { return esc(norm(a)); }).join("|") + '">' +
+        '<input type="text" id="' + id + '" aria-label="Lücke" style="width:' + w + 'ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
+        '<span class="sol">' + esc(alts[0]) + '</span></span>';
+    });
+    var bank = shuffle(words.concat(b.extra || []).slice());
+    card.innerHTML = '<h3><span class="tag ' + b.t + '">' + LABEL[b.t] + '</span>A' + (bi + 1) + ' – ' + esc(b.title) + ' <span style="color:var(--muted);font-weight:400">(' + words.length + ' P.)</span></h3>' +
+      '<p class="cloze">' + html + '</p>' +
+      '<div class="bank" aria-label="Wortspeicher">' + bank.map(function (w) { return '<span data-n="' + esc(norm(w)) + '">' + esc(w) + '</span>'; }).join("") + '</div>' +
+      '<div class="bar"><button type="button" class="main" data-act="check">Prüfen</button><button type="button" data-act="bank">Wortspeicher</button><button type="button" data-act="show">Lösung zeigen</button><button type="button" data-act="reset">Zurücksetzen</button><span class="res" aria-live="polite"></span></div>';
+    clozeRoot.appendChild(card);
+  });
+
+  function gapOk(g) { var v = norm(g.querySelector("input").value); return v !== "" && g.dataset.alts.split("|").indexOf(v) !== -1; }
+  function checkCloze(card) {
+    var gaps = card.querySelectorAll(".gap"), n = 0;
+    Array.prototype.forEach.call(gaps, function (g) { var ok = gapOk(g); g.classList.toggle("ok", ok); g.classList.toggle("bad", !ok); if (ok) n++; });
+    var r = card.querySelector(".res"); r.textContent = n + " von " + gaps.length + " richtig"; r.className = "res " + cls(n / gaps.length);
+    return [n, gaps.length];
+  }
+  function resetCloze(card) {
+    Array.prototype.forEach.call(card.querySelectorAll(".gap"), function (g) { g.className = "gap"; g.querySelector("input").value = ""; });
+    Array.prototype.forEach.call(card.querySelectorAll(".bank span"), function (s) { s.classList.remove("used"); });
+    var r = card.querySelector(".res"); r.textContent = ""; r.className = "res";
+  }
+  function markBank(card) {
+    var used = Array.prototype.map.call(card.querySelectorAll(".gap input"), function (i) { return norm(i.value); });
+    Array.prototype.forEach.call(card.querySelectorAll(".bank span"), function (s) { s.classList.toggle("used", used.indexOf(s.dataset.n) !== -1); });
+  }
+  clozeRoot.addEventListener("click", function (e) {
+    var btn = e.target.closest("button"); if (!btn) return;
+    var card = btn.closest(".block"), act = btn.dataset.act;
+    if (act === "check") checkCloze(card);
+    if (act === "bank") { markBank(card); card.querySelector(".bank").classList.toggle("open"); }
+    if (act === "show") Array.prototype.forEach.call(card.querySelectorAll(".gap"), function (g) { if (!gapOk(g)) g.classList.add("shown"); });
+    if (act === "reset") resetCloze(card);
+  });
+  clozeRoot.addEventListener("input", function (e) {
+    var g = e.target.closest(".gap"); if (g) g.classList.remove("ok", "bad", "shown");
+    var card = e.target.closest(".block"); if (card) markBank(card);
+  });
+
+  // ----- multiple choice -----
+  var mcRoot = document.getElementById("mc-root");
+  var mcCard = document.createElement("div"); mcCard.className = "card";
+  MC.forEach(function (m, qi) {
+    var opts = m.o.map(function (text, i) { return { text: text, ok: i === 0 }; });
+    shuffle(opts);
+    var d = document.createElement("div"); d.className = "mc"; d.dataset.t = m.t;
+    d.innerHTML = '<p class="q"><span class="nr">B' + (qi + 1) + '</span><span class="tag ' + m.t + '">' + LABEL[m.t] + '</span>' + esc(m.q) + '</p>' +
+      opts.map(function (o) { return '<label class="opt"><input type="radio" name="mc' + qi + '" value="' + (o.ok ? 1 : 0) + '"><span>' + esc(o.text) + '</span></label>'; }).join("") +
+      '<p class="why">💡 ' + esc(m.w) + '</p>';
+    mcCard.appendChild(d);
+  });
+  var mcBar = document.createElement("div"); mcBar.className = "bar";
+  mcBar.innerHTML = '<button type="button" class="main" id="mc-check">Prüfen</button><button type="button" id="mc-reset">Zurücksetzen</button><span class="res" id="mc-res" aria-live="polite"></span>';
+  mcCard.appendChild(mcBar); mcRoot.appendChild(mcCard);
+
+  function visible(el) { return !el.hidden; }
+  function checkMC() {
+    var qs = Array.prototype.filter.call(mcRoot.querySelectorAll(".mc"), visible), n = 0;
+    qs.forEach(function (q) {
+      q.classList.add("done");
+      Array.prototype.forEach.call(q.querySelectorAll(".opt"), function (l) {
+        var inp = l.querySelector("input"), right = inp.value === "1";
+        l.classList.toggle("ok", right); l.classList.toggle("bad", inp.checked && !right);
+        if (inp.checked && right) n++;
+      });
+    });
+    var r = document.getElementById("mc-res"); r.textContent = n + " von " + qs.length + " richtig"; r.className = "res " + cls(qs.length ? n / qs.length : 0);
+    return [n, qs.length];
+  }
+  function resetMC() {
+    Array.prototype.forEach.call(mcRoot.querySelectorAll(".mc"), function (q) { q.classList.remove("done"); });
+    Array.prototype.forEach.call(mcRoot.querySelectorAll(".opt"), function (l) { l.classList.remove("ok", "bad"); l.querySelector("input").checked = false; });
+    var r = document.getElementById("mc-res"); r.textContent = ""; r.className = "res";
+  }
+  document.getElementById("mc-check").addEventListener("click", checkMC);
+  document.getElementById("mc-reset").addEventListener("click", resetMC);
+
+  // ----- topic filter -----
+  var filter = "alle";
+  document.querySelector(".filter").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    filter = b.dataset.filter;
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
+    Array.prototype.forEach.call(document.querySelectorAll(".block, .mc"), function (el) {
+      el.hidden = !(filter === "alle" || el.dataset.t === filter || el.dataset.t === "beide");
+    });
+  });
+
+  // ----- overall result -----
+  var PROZENT = [93, 75, 60, 40, 20];
+  document.getElementById("all-check").addEventListener("click", function () {
+    var c = [0, 0];
+    Array.prototype.filter.call(clozeRoot.querySelectorAll(".block"), visible).forEach(function (card) { var r = checkCloze(card); c[0] += r[0]; c[1] += r[1]; });
+    var m = checkMC(), tot = c[0] + m[0], max = c[1] + m[1], p = max ? tot / max : 0;
+    var note = 6; for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i]) { note = i + 1; break; }
+    document.getElementById("all-big").textContent = tot + " von " + max + " Punkten (" + Math.round(p * 100) + " %) · Note " + note;
+    document.getElementById("all-big").className = "big res " + cls(p);
+    document.getElementById("all-detail").textContent = "Lückentext: " + c[0] + "/" + c[1] + " · Multiple Choice: " + m[0] + "/" + m[1];
+    Array.prototype.forEach.call(document.querySelectorAll("#gesamt td"), function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    document.getElementById("all-out").hidden = false;
+  });
+  document.getElementById("all-reset").addEventListener("click", function () {
+    Array.prototype.forEach.call(clozeRoot.querySelectorAll(".block"), resetCloze); resetMC();
+    document.getElementById("all-out").hidden = true;
+  });
+})();
+</script>
+</body>
+</html>
