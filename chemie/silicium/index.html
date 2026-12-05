@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silicium und Siliciumdioxid</title>
+<style>
+  :root {
+    --bg: #f7f6fb; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #7c3aed; --accent-soft: #efe7fd;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e0dcea;
+    /* particle colours for the SVG figures */
+    --si: #6d28d9; --o: #dc2626; --c: #374151; --ion: #64748b; --el: #0284c7; --bond: #8b8fa3;
+    --metal: #cbd5e1; --nonmetal: #fde68a; --half: #c4b5fd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #b394f5; --accent-soft: #2c2342;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2e3442;
+      --si: #8b5cf6; --o: #ef4444; --c: #6b7280; --ion: #94a3b8; --el: #38bdf8; --bond: #6b7085;
+      --metal: #475569; --nonmetal: #8a6d1a; --half: #6d4fc2;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #4c1d95, #7c3aed); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } .anim { padding: .5rem .4rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .box ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .card svg { width: 100%; height: auto; display: block; margin: .4rem auto 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .eq { font-size: 1.15rem; font-weight: 700; text-align: center; margin: .8rem 0; padding: .5rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+  .eq small { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); }
+
+  /* Test list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+
+  /* Figures */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  .fig-small svg { max-width: 30rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg text.w { fill: #fff; font-weight: 700; }
+  svg .mut { fill: var(--muted); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 34rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+
+  /* Sorting exercise */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #1a1230; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Fill-in table CO2 / SiO2 */
+  .fill td select { font: inherit; font-size: .9rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .25rem .3rem; width: 100%; max-width: 15rem; }
+  .fill td.ok select { border-color: var(--green); background: var(--green-soft); }
+  .fill td.bad select { border-color: var(--red); background: var(--red-soft); }
+  .fill .ans { display: none; font-weight: 600; }
+  .fill.solved .ans { display: block; margin-top: .25rem; }
+  .fill.solved td.ok .ans { display: none; }
+  .fill th:first-child { width: 28%; }
+  .fill-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  /* narrow screens: keep all three columns visible instead of scrolling sideways */
+  @media (max-width: 560px) {
+    .fill { table-layout: fixed; font-size: .82rem; hyphens: manual; overflow-wrap: break-word; }
+    .fill th, .fill td { padding: .35rem .3rem; }
+    .fill th:first-child { width: 30%; }
+    .fill td select { min-width: 0; font-size: .8rem; padding: .2rem .1rem; }
+  }
+
+  /* Glass steps (short list under the flow animation) */
+  .steps { margin: .6rem 0 1rem; padding-left: 1.4rem; }
+  .steps li { margin: .2rem 0; }
+  .steps b { color: var(--accent); }
+
+  /* Clickable periodic table excerpt */
+  .pse-el { cursor: pointer; }
+  .pse-el:focus { outline: none; }
+  .pse-el:focus-visible rect, .pse-el.sel rect { stroke: var(--text); stroke-width: 3; }
+  .pse-info { min-height: 3.2em; margin: .2rem 0 1rem; padding: .6rem .9rem; border-radius: 8px; background: var(--accent-soft); }
+  .a-lbl { font-size: .85rem; font-weight: 600; color: var(--muted); }
+
+  /* Free-floating CO2 molecules (gas) */
+  .drift { transform-box: fill-box; transform-origin: center; animation: drift 9s ease-in-out infinite alternate; }
+  .drift.d2 { animation-duration: 11s; animation-delay: -3s; }
+  .drift.d3 { animation-duration: 8s; animation-delay: -5s; animation-direction: alternate-reverse; }
+  .drift.d4 { animation-duration: 12s; animation-delay: -1s; }
+  @keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(14px, -10px) rotate(25deg); }
+    100% { transform: translate(-10px, 8px) rotate(-20deg); }
+  }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div { transition: none; }
+    .drift { animation: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .fill .ans { display: block !important; }
+    .fill td.ok .ans { display: block !important; }
+    .drift { animation: none; }
+    .pse-info:not(.has) { display: none; }
+    .anim { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Chemie</a> › <span>Silicium</span></div>
+  <h1>🪨 Silicium und Siliciumdioxid</h1>
+  <p>Chemie · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#tests">📝 Probe-LKs</a>
+  <a href="#vergleich">1 C und Si</a>
+  <a href="#halbleiter">2 Halbleiter</a>
+  <a href="#sio2">3 SiO₂ und CO₂</a>
+  <a href="#vorkommen">4 Quarz und Sand</a>
+  <a href="#glas">5 Glas</a>
+  <a href="#mehr">6 Gewinnung</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ PROBE-LKS ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrollen (je 20 Minuten)</h2>
+  <p>Alle drei Probe-LKs kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Atombau von C und Si, richtig oder falsch, Tabelle CO₂/SiO₂, Bau von SiO₂, Glas (14 P.)</li>
+    <li><a href="probetest-2.html"><strong>Probe-LK 2</strong></a> <span class="pill">Standard</span> – kristallin oder amorph, Halbmetalle, Leitfähigkeit beim Erwärmen, CO₂ und SiO₂ vergleichen, Schritte der Glasherstellung (15 P.)</li>
+    <li><a href="probetest-3.html"><strong>Probe-LK 3</strong></a> <span class="pill fire">🔥 Schwer</span> – Elektronenverteilung, Leben und Gestein (Vorkommen von C und Si), Messwerte Metall/Halbleiter deuten, Gas gegen Feststoff erklären, Glas ohne Schmelztemperatur (16 P.)</li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 Was kommt im Test dran?</strong>
+    Die Themen aus dem Unterricht:
+    <ul>
+      <li><strong>Kohlenstoff und Silicium im Vergleich</strong> – Vorkommen, Bedeutung, Atomaufbau (→ Abschnitt 1)</li>
+      <li><strong>Halbmetalle im Periodensystem</strong> – Halbmetalle sind Halbleiter (→ Abschnitt 2)</li>
+      <li><strong>Temperaturverhalten von Halbleitern</strong> – die Leitfähigkeit steigt beim Erwärmen, bei Metallen sinkt sie (→ Abschnitt 2)</li>
+      <li><strong>Siliciumdioxid: Vergleich CO₂ / SiO₂</strong> – das Kernstück, übe die Tabelle! (→ Abschnitt 3)</li>
+      <li><strong>Vorkommen von SiO₂</strong> – kristallin: Quarz und seine Schmucksteine, amorph: Sand (→ Abschnitt 4)</li>
+      <li><strong>Glasherstellung</strong> – Buch S. 21 und Arbeitsblatt (→ Abschnitt 5)</li>
+    </ul>
+    Vorwissen für den Vergleich: Diamant und Graphit. Abschnitt 6 (Gewinnung, Verwendung, Silicate) ist Zusatzwissen.
+  </div>
+  <div class="box">
+    <strong class="label">✏️ Silicium oder Silizium?</strong>
+    In der Chemie schreibt man <strong>Silicium</strong> (Zeichen Si). <strong>Silizium</strong> ist die Alltagsschreibweise – sie ist nicht falsch, im Chemieunterricht nimmst du aber „Silicium“. Der Name kommt vom lateinischen <em>silex</em> = Kieselstein.
+  </div>
+</section>
+
+<!-- ============ 1 C UND SI ============ -->
+<section id="vergleich">
+  <h2><span class="num">1</span> Kohlenstoff und Silicium im Vergleich</h2>
+  <p>Kohlenstoff (C) und Silicium (Si) stehen im Periodensystem untereinander – in der <strong>IV. Hauptgruppe</strong> (Gruppe 14). Deshalb haben beide <strong>4 Außenelektronen</strong>. Silicium steht eine Periode tiefer: Es hat eine Elektronenschale mehr.</p>
+
+  <figure class="fig-small">
+    <svg viewBox="0 0 400 210" role="img" aria-label="Schalenmodelle: Kohlenstoff mit 6 Protonen und den Elektronen 2 und 4; Silicium mit 14 Protonen und den Elektronen 2, 8 und 4">
+      <g transform="translate(100,100)">
+        <circle r="34" fill="none" stroke="var(--bond)"/><circle r="58" fill="none" stroke="var(--bond)"/>
+        <circle r="18" fill="var(--c)"/><text class="w" text-anchor="middle" y="-1" font-size="10">6 p⁺</text><text class="w" text-anchor="middle" y="10" font-size="9">6 n</text>
+        <circle cx="0" cy="-34" r="5" fill="var(--el)"/><circle cx="0" cy="34" r="5" fill="var(--el)"/>
+        <circle cx="0" cy="-58" r="6" fill="var(--o)"/><circle cx="58" cy="0" r="6" fill="var(--o)"/><circle cx="0" cy="58" r="6" fill="var(--o)"/><circle cx="-58" cy="0" r="6" fill="var(--o)"/>
+        <text text-anchor="middle" y="-72" font-weight="700">Kohlenstoff C</text>
+        <text text-anchor="middle" y="86" font-size="13">2. Periode · Schalen: 2 | 4</text>
+      </g>
+      <g transform="translate(300,100)">
+        <circle r="26" fill="none" stroke="var(--bond)"/><circle r="42" fill="none" stroke="var(--bond)"/><circle r="58" fill="none" stroke="var(--bond)"/>
+        <circle r="16" fill="var(--si)"/><text class="w" text-anchor="middle" y="-1" font-size="9">14 p⁺</text><text class="w" text-anchor="middle" y="9" font-size="8">14 n</text>
+        <circle cx="0" cy="-26" r="4" fill="var(--el)"/><circle cx="0" cy="26" r="4" fill="var(--el)"/>
+        <g fill="var(--el)">
+          <circle cx="0" cy="-42" r="4"/><circle cx="29.7" cy="-29.7" r="4"/><circle cx="42" cy="0" r="4"/><circle cx="29.7" cy="29.7" r="4"/>
+          <circle cx="0" cy="42" r="4"/><circle cx="-29.7" cy="29.7" r="4"/><circle cx="-42" cy="0" r="4"/><circle cx="-29.7" cy="-29.7" r="4"/>
+        </g>
+        <circle cx="0" cy="-58" r="6" fill="var(--o)"/><circle cx="58" cy="0" r="6" fill="var(--o)"/><circle cx="0" cy="58" r="6" fill="var(--o)"/><circle cx="-58" cy="0" r="6" fill="var(--o)"/>
+        <text text-anchor="middle" y="-72" font-weight="700">Silicium Si</text>
+        <text text-anchor="middle" y="86" font-size="13">3. Periode · Schalen: 2 | 8 | 4</text>
+      </g>
+    </svg>
+    <figcaption>Schalenmodell (vereinfacht). Rot: die 4 Außenelektronen – bei beiden gleich. p⁺ = Protonen, n = Neutronen (häufigstes Isotop).</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+  <table>
+    <tr><th></th><th>Kohlenstoff C</th><th>Silicium Si</th></tr>
+    <tr><td><strong>Stellung im PSE</strong></td><td>IV. Hauptgruppe, 2. Periode</td><td>IV. Hauptgruppe, 3. Periode</td></tr>
+    <tr><td><strong>Atomaufbau</strong></td><td>6 Protonen, 6 Elektronen<br>2 Schalen: 2 | 4</td><td>14 Protonen, 14 Elektronen<br>3 Schalen: 2 | 8 | 4</td></tr>
+    <tr><td><strong>Außenelektronen</strong></td><td>4</td><td>4</td></tr>
+    <tr><td><strong>Elementart</strong></td><td>Nichtmetall</td><td>Halbmetall</td></tr>
+    <tr><td><strong>Vorkommen</strong></td><td><strong>elementar</strong> (Diamant, Graphit) und <strong>gebunden</strong>: Kohlenstoffdioxid in der Luft, Kalkstein und Marmor (Carbonate), Kohle, Erdöl, Erdgas, alle Lebewesen. In der Erdkruste nur ein kleiner Anteil.</td><td><strong>nur gebunden</strong> – nie als reines Element: Siliciumdioxid (Quarz, Sand) und Silicate (Feldspat, Glimmer, Ton). Mit rund <strong>26–28 %</strong> nach Sauerstoff (rund 46 %) das <strong>zweithäufigste Element der Erdkruste</strong>.</td></tr>
+    <tr><td><strong>Bedeutung</strong></td><td>Grundbaustein aller Lebewesen, Energieträger (Kohle, Erdöl, Erdgas)</td><td>Grundbaustein der Gesteine und Böden; Computerchips, Solarzellen, Glas, Baustoffe</td></tr>
+    <tr><td><strong>Element</strong></td><td>Diamant: farblos, härtester Naturstoff, Nichtleiter<br>Graphit: schwarz, weich, leitet Strom</td><td>dunkelgrau, metallisch glänzend, hart und spröde, Halbleiter; Schmelztemperatur ca. 1414 °C</td></tr>
+  </table>
+  </div>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Kohlenstoff ist das Element des <strong>Lebens</strong>, Silicium das Element der <strong>Gesteine</strong>. Beide haben 4 Außenelektronen, Silicium aber eine Schale mehr – C ist ein Nichtmetall, Si ein Halbmetall.
+  </div>
+
+  <h3>🎯 Übung: Kohlenstoff, Silicium oder beide?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf die passende Antwort. <span class="score" id="sort-score" aria-live="polite"></span></p>
+  <div id="sort">
+    <div class="sort-item" data-answer="beide"><p>a) hat 4 Außenelektronen</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>beide:</strong> Beide stehen in der IV. Hauptgruppe.</div></div>
+    <div class="sort-item" data-answer="Kohlenstoff"><p>b) kommt in der Natur auch als reines Element vor</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Kohlenstoff:</strong> als Diamant und Graphit. Silicium kommt nur gebunden vor.</div></div>
+    <div class="sort-item" data-answer="Silicium"><p>c) ist ein Halbmetall</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Silicium.</strong> Kohlenstoff ist ein Nichtmetall.</div></div>
+    <div class="sort-item" data-answer="Silicium"><p>d) hat drei besetzte Elektronenschalen</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Silicium</strong> (3. Periode). Kohlenstoff hat zwei Schalen.</div></div>
+    <div class="sort-item" data-answer="Kohlenstoff"><p>e) ist Grundbaustein aller Lebewesen</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Kohlenstoff.</strong></div></div>
+    <div class="sort-item" data-answer="Silicium"><p>f) ist das zweithäufigste Element der Erdkruste</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Silicium</strong> – nach Sauerstoff.</div></div>
+    <div class="sort-item" data-answer="beide"><p>g) bildet ein Oxid mit der Formel XO₂</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>beide:</strong> CO₂ und SiO₂ – aber mit ganz unterschiedlichem Bau (→ Abschnitt 3).</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 HALBMETALLE / HALBLEITER ============ -->
+<section id="halbleiter">
+  <h2><span class="num">2</span> Halbmetalle und Halbleiter</h2>
+  <p>Im Periodensystem verläuft eine Art <strong>Treppe</strong> von Bor (B) nach unten rechts. Links davon stehen die Metalle, rechts die Nichtmetalle. An der Treppe stehen die <strong>Halbmetalle</strong> – Silicium ist eines davon.</p>
+
+  <figure class="fig-small">
+    <svg viewBox="0 0 400 250" role="img" aria-label="Ausschnitt aus dem Periodensystem, Hauptgruppen III bis VI, Perioden 2 bis 5. Halbmetalle: Bor, Silicium, Germanium, Arsen, Antimon, Tellur.">
+      <g font-size="14" text-anchor="middle">
+        <text x="90" y="18" font-weight="700">III</text><text x="170" y="18" font-weight="700">IV</text><text x="250" y="18" font-weight="700">V</text><text x="330" y="18" font-weight="700">VI</text>
+        <text x="25" y="55" class="mut">2</text><text x="25" y="100" class="mut">3</text><text x="25" y="145" class="mut">4</text><text x="25" y="190" class="mut">5</text>
+      </g>
+      <g id="pse-cells"></g>
+      <g font-size="13">
+        <rect x="40" y="222" width="14" height="14" fill="var(--metal)"/><text x="58" y="233">Metall</text>
+        <rect x="130" y="222" width="14" height="14" fill="var(--half)"/><text x="148" y="233">Halbmetall</text>
+        <rect x="240" y="222" width="14" height="14" fill="var(--nonmetal)"/><text x="258" y="233">Nichtmetall</text>
+      </g>
+    </svg>
+    <figcaption>Ausschnitt: Hauptgruppen III–VI, Perioden 2–5. Rot gestrichelt: Grenze zu den Metallen. <span class="no-print">Tippe auf ein Element!</span></figcaption>
+  </figure>
+  <p class="pse-info" id="pse-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf ein Element – hier erscheint die Kurzinfo.</span></p>
+
+  <div class="grid">
+    <div class="card"><h4>Halbmetalle …</h4><ul>
+      <li>glänzen metallisch wie Metalle,</li>
+      <li>sind aber <strong>spröde</strong> (zerspringen beim Schlagen),</li>
+      <li>leiten den Strom schlecht, beim Erwärmen oder bei Licht besser.</li></ul></div>
+    <div class="card"><h4>Halbleiter</h4><p>Leitfähigkeit zwischen Metall (Leiter) und Nichtmetall (Nichtleiter) – und durch <strong>Wärme</strong> und <strong>Licht</strong> steuerbar. Anwendung: Temperaturfühler, Solarzellen.</p><p class="gg">„Halbmetalle sind Halbleiter“ gilt genau genommen besonders für Silicium und Germanium – für die LK reicht der Merksatz.</p></div>
+  </div>
+
+  <h3>🌡️ Was passiert beim Erwärmen?</h3>
+  <figure class="anim" id="anim-temp">
+    <div class="a-title">Animation: Metall und Halbleiter beim Erwärmen</div>
+    <svg viewBox="0 0 400 270" role="img" aria-label="Animation: Links ein Metall mit vielen freien Elektronen, dessen Atomrümpfe beim Erwärmen stärker schwingen; die Leitfähigkeit sinkt leicht. Rechts Silicium, in dem beim Erwärmen immer mehr Elektronen frei werden; die Leitfähigkeit steigt, das Lämpchen leuchtet heller."></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><label class="a-lbl" for="rng-temp">Temperatur</label><input type="range" class="a-rng" id="rng-temp" min="0" max="1000" step="1" value="0"></div>
+    <figcaption class="a-cap" aria-live="polite"></figcaption>
+  </figure>
+  <div class="table-wrap">
+  <table>
+    <tr><th></th><th>Metall (z. B. Kupfer)</th><th>Halbleiter (z. B. Silicium)</th></tr>
+    <tr><td><strong>kalt</strong></td><td>leitet gut: viele frei bewegliche Elektronen</td><td>leitet kaum: fast alle Elektronen sind in den Bindungen festgehalten</td></tr>
+    <tr><td><strong>beim Erwärmen</strong></td><td>Atomrümpfe schwingen stärker und behindern die Elektronen</td><td>Elektronen lösen sich aus den Bindungen und werden frei beweglich</td></tr>
+    <tr><td><strong>Leitfähigkeit</strong></td><td><strong>sinkt</strong> ↓</td><td><strong>steigt</strong> ↑</td></tr>
+  </table>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Halbmetalle stehen an der Grenze zwischen Metallen und Nichtmetallen – <strong>Halbmetalle sind Halbleiter</strong>. Beim Erwärmen <strong>steigt</strong> ihre Leitfähigkeit, die von Metallen <strong>sinkt</strong>.</div>
+</section>
+
+<!-- ============ 3 SIO2 / CO2 ============ -->
+<section id="sio2">
+  <h2><span class="num">3</span> Siliciumdioxid – und warum es ganz anders ist als Kohlenstoffdioxid</h2>
+  <p>Kohlenstoff und Silicium bilden beide ein Oxid mit der Formel XO₂. Trotzdem ist <strong>Kohlenstoffdioxid (CO₂)</strong> ein Gas und <strong>Siliciumdioxid (SiO₂)</strong> ein harter Feststoff. Der Grund ist der <strong>Bau</strong>.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 230" role="img" aria-label="Links: einzelne CO2-Moleküle O=C=O schweben frei mit großem Abstand – ein Gas. Rechts: SiO2-Tetraeder, ein Si-Atom in der Mitte von 4 O-Atomen; jedes O-Atom hängt am nächsten Si-Atom – ein Raumnetz.">
+      <rect x="4" y="22" width="190" height="180" rx="10" fill="none" stroke="var(--border)"/>
+      <rect x="206" y="22" width="190" height="180" rx="10" fill="none" stroke="var(--border)"/>
+      <text x="99" y="15" text-anchor="middle" font-weight="700" font-size="14">CO₂: einzelne Moleküle</text>
+      <text x="301" y="15" text-anchor="middle" font-weight="700" font-size="14">SiO₂: Raumnetz</text>
+      <g id="co2-mols"></g>
+      <g id="sio2-tetra"></g>
+      <text x="99" y="222" text-anchor="middle" font-size="13">O=C=O · Gas</text>
+      <text x="301" y="222" text-anchor="middle" font-size="13">1 Si an 4 O · Feststoff</text>
+    </svg>
+    <figcaption>Links schweben die Moleküle frei und weit voneinander entfernt. Rechts: ein Si-Atom mit seinen 4 O-Atomen (Tetraeder); jedes O-Atom hängt schon am nächsten Si-Atom – das Netz geht immer weiter.</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>CO₂</h4><p>1 C-Atom, <strong>2 Doppelbindungen</strong> zu 2 O-Atomen. Die Moleküle halten nur schwach zusammen → <strong>Gas</strong>.</p></div>
+    <div class="card"><h4>SiO₂</h4><p>1 Si-Atom, <strong>4 Einfachbindungen</strong> zu 4 O-Atomen, jedes O an 2 Si → <strong>Atomgitter</strong>, keine Moleküle → hart, schmilzt erst bei rund <strong>1713 °C</strong>.</p></div>
+  </div>
+
+  <figure class="anim" id="anim-netz">
+    <div class="a-title">Animation: So entsteht das SiO₂-Netz</div>
+    <svg viewBox="0 0 400 340" role="img" aria-label="Animation: Silicium-Atome in einem Gitter, jedes mit 4 Nachbarn. Zwischen je zwei Si-Atome schiebt sich ein O-Atom. Jedes Si ist an 4 O gebunden, jedes O an 2 Si. Daraus folgt das Verhältnis 1 zu 2, also SiO2."></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><input type="range" class="a-rng" min="0" max="1000" step="1" value="0" aria-label="Zeitschieber"></div>
+    <figcaption class="a-cap" aria-live="polite"></figcaption>
+  </figure>
+  <p class="gg">Gestrichelt: Das Netz geht in alle Richtungen weiter, die blassen O-Atome teilt sich das Si-Atom mit Nachbarn außerhalb des Bildes. Vereinfacht flach gezeichnet – in Wirklichkeit sitzen die 4 O-Atome räumlich um das Si-Atom (Tetraeder).</p>
+
+  <div class="box merke">
+    <strong class="label">✔ Merke: Warum „SiO₂“?</strong>
+    Jedes Si hat 4 O-Nachbarn, jedes O gehört zu 2 Si: 4 · ½ = <strong>2 O je Si</strong>. SiO₂ ist deshalb eine <strong>Verhältnisformel</strong> (Si : O = 1 : 2) – CO₂ dagegen ist ein echtes Molekül.
+  </div>
+  <div class="box"><strong class="label">🔗 Wie beim Diamanten</strong>Diamant ist auch ein Raumnetz (jedes C an 4 C) – deshalb sind Diamant und Quarz beide sehr hart und schwer schmelzbar.</div>
+
+  <h3>🎯 Kernstück: Tabelle CO₂ / SiO₂ – füll sie aus!</h3>
+  <p class="no-print">Wähle in jeder Zelle die passende Angabe – grün = richtig, rot = nochmal überlegen. „Prüfen“ zählt alle Zellen. <span class="score" id="fill-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="fill">
+    <tr><th>Merkmal</th><th>Kohlenstoff&shy;dioxid CO₂</th><th>Silicium&shy;dioxid SiO₂</th></tr>
+    <tr data-opts="Moleküle|Atomgitter (Raumnetz)"><td><strong>Teilchen / Bau</strong></td><td data-a="Moleküle"></td><td data-a="Atomgitter (Raumnetz)"></td></tr>
+    <tr data-opts="2 Doppelbindungen zu 2 O-Atomen|4 Einfachbindungen zu 4 O-Atomen"><td><strong>Bindungen am C- bzw. Si-Atom</strong></td><td data-a="2 Doppelbindungen zu 2 O-Atomen"></td><td data-a="4 Einfachbindungen zu 4 O-Atomen"></td></tr>
+    <tr data-opts="gasförmig|flüssig|fest"><td><strong>Aggregat&shy;zustand bei 20 °C</strong></td><td data-a="gasförmig"></td><td data-a="fest"></td></tr>
+    <tr data-opts="−78 °C (geht direkt in Gas über)|ca. 1713 °C"><td><strong>Schmelz- bzw. Sublimations&shy;temperatur</strong></td><td data-a="−78 °C (geht direkt in Gas über)"></td><td data-a="ca. 1713 °C"></td></tr>
+    <tr data-opts="sehr hart|– (Gas)"><td><strong>Härte</strong></td><td data-a="– (Gas)"></td><td data-a="sehr hart"></td></tr>
+    <tr data-opts="löst sich etwas (Kohlensäure)|unlöslich"><td><strong>Löslichkeit in Wasser</strong></td><td data-a="löst sich etwas (Kohlensäure)"></td><td data-a="unlöslich"></td></tr>
+    <tr data-opts="Leiter|Nichtleiter"><td><strong>Elektrische Leit&shy;fähigkeit</strong></td><td data-a="Nichtleiter"></td><td data-a="Nichtleiter"></td></tr>
+    <tr data-opts="Luft, Atemluft, Mineralwasser|Quarz, Sand, Gesteine"><td><strong>Vorkommen</strong></td><td data-a="Luft, Atemluft, Mineralwasser"></td><td data-a="Quarz, Sand, Gesteine"></td></tr>
+    <tr data-opts="Feuerlöscher, Getränke, Trockeneis|Glas, Schmuck, Quarzuhren, Baustoffe"><td><strong>Verwendung</strong></td><td data-a="Feuerlöscher, Getränke, Trockeneis"></td><td data-a="Glas, Schmuck, Quarzuhren, Baustoffe"></td></tr>
+  </table>
+  </div>
+  <div class="fill-ctl no-print">
+    <button type="button" class="btn primary" id="fill-check">Prüfen</button>
+    <button type="button" class="btn" id="fill-solve">Lösung zeigen</button>
+    <button type="button" class="btn" id="fill-reset">Zurücksetzen</button>
+  </div>
+  <p class="gg">Der CO₂-Anteil der Luft liegt bei etwa 0,04 %. Festes CO₂ („Trockeneis“) schmilzt nicht, sondern geht bei −78 °C direkt in den Gaszustand über (Sublimation).</p>
+</section>
+
+<!-- ============ 4 VORKOMMEN SIO2 ============ -->
+<section id="vorkommen">
+  <h2><span class="num">4</span> Vorkommen von Siliciumdioxid: Quarz und Sand</h2>
+  <div class="grid">
+    <div class="card"><h4>💎 kristallin: Quarz</h4>
+      <p>Teilchen <strong>regelmäßig</strong> angeordnet, sechseckige Kristalle mit Spitze. Spuren anderer Stoffe färben den Quarz – so entstehen Schmucksteine:</p>
+      <svg viewBox="0 0 330 120" role="img" aria-label="Fünf Quarzkristalle: Bergkristall farblos, Amethyst violett, Rosenquarz rosa, Rauchquarz braun-grau, Citrin gelb">
+        <g id="gems"></g>
+      </svg></div>
+    <div class="card"><h4>🏖️ amorph: Sand</h4>
+      <p><em>amorph</em> = „ohne Gestalt“: Teilchen <strong>ungeordnet</strong>, keine Kristallformen.</p>
+      <p>Im Unterricht ordnen wir <strong>Sand</strong> dem amorphen SiO₂ zu. Quarzsand ist der wichtigste Rohstoff für Glas.</p></div>
+  </div>
+  <div class="box achtung"><strong class="label">⚠ Genauer hingeschaut</strong>Fachlich besteht Sand überwiegend aus winzigen <strong>Quarzkörnern</strong> – und die sind eigentlich kristallin, nur sehr klein und abgerieben. Wirklich amorphes SiO₂ sind z. B. <strong>Glas aus reinem Quarz</strong> (Quarzglas), <strong>Opal</strong> und <strong>Kieselgur</strong>. In der LK gilt die Fassung aus deinem Hefter: Sand = amorph. Wenn du „kristallin, weil Quarzkörner“ schreibst und das begründest, ist das fachlich ebenfalls richtig.</div>
+
+  <figure class="fig-small">
+    <svg viewBox="0 0 400 190" role="img" aria-label="Links kristallin: Si- und O-Atome regelmäßig angeordnet. Rechts amorph: dieselben Atome, aber ungeordnet verbunden.">
+      <g id="kris"></g><g id="amor"></g>
+      <text x="100" y="182" text-anchor="middle" font-weight="700">kristallin (geordnet)</text>
+      <text x="300" y="182" text-anchor="middle" font-weight="700">amorph (ungeordnet)</text>
+    </svg>
+    <figcaption>Teilchenbild, vereinfacht: <span style="color:var(--si);font-weight:700">●</span> Si, <span style="color:var(--o);font-weight:700">●</span> O. Kristallin wiederholt sich das Muster immer gleich, amorph nicht.</figcaption>
+  </figure>
+  <div class="box merke"><strong class="label">✔ Merke</strong>SiO₂ kommt <strong>kristallin</strong> als Quarz und seine Schmucksteine vor (Bergkristall, Amethyst, Rosenquarz, Rauchquarz, Citrin) und <strong>amorph</strong> als Sand (Fassung aus dem Unterricht).</div>
+</section>
+
+<!-- ============ 5 GLAS ============ -->
+<section id="glas">
+  <h2><span class="num">5</span> Glas – Herstellung und Eigenschaften</h2>
+  <p>Glas ist ein <strong>amorpher</strong> Stoff: eine Schmelze, die beim Abkühlen fest wird, ohne dass sich die Teilchen ordnen – eine „erstarrte Flüssigkeit“. Vergleiche mit deinem Arbeitsblatt und Buch S. 21.</p>
+
+  <h3>Rohstoffe für Fensterglas</h3>
+  <div class="grid">
+    <div class="card"><h4>🏖️ Quarzsand</h4><p>Siliciumdioxid SiO₂ – der Hauptbestandteil (etwa drei Viertel)</p></div>
+    <div class="card"><h4>🧂 Soda</h4><p>Natriumcarbonat – senkt die Schmelztemperatur. Reiner Quarz schmilzt erst über 1700 °C.</p></div>
+    <div class="card"><h4>🪨 Kalk</h4><p>Calciumcarbonat – macht das Glas beständig gegen Wasser</p></div>
+  </div>
+  <p>Dazu kommen <strong>Altglasscherben</strong>: Sie schmelzen leichter und sparen Energie und Rohstoffe.</p>
+
+  <h3>🏭 Herstellung – das Fließbild</h3>
+  <figure class="anim" id="anim-glas">
+    <div class="a-title">Animation: Vom Quarzsand zum Glas</div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="Fließbild der Glasherstellung: Quarzsand, Soda und Kalk werden gemischt und in die Schmelzwanne gegeben, bei etwa 1500 Grad geschmolzen, Gasblasen entweichen, die Schmelze wird geformt, langsam abgekühlt, fertig ist das Glas."></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><input type="range" class="a-rng" min="0" max="1000" step="1" value="0" aria-label="Zeitschieber"></div>
+    <figcaption class="a-cap" aria-live="polite"></figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b>Gemenge mischen</b> – Quarzsand, Soda, Kalk (+ Altglas)</li>
+    <li><b>Schmelzen</b> in der Schmelzwanne bei etwa 1500 °C</li>
+    <li><b>Läutern</b> – Gasblasen entweichen, das Glas wird klar</li>
+    <li><b>Formen</b> – blasen (Flaschen), pressen oder auf flüssigem Zinn gießen (Fensterglas)</li>
+    <li><b>Langsam abkühlen</b> – sonst entstehen Spannungen und das Glas springt</li>
+  </ol>
+
+  <h3>Eigenschaften von Glas</h3>
+  <div class="grid">
+    <div class="card"><ul>
+      <li>durchsichtig, hart, aber <strong>spröde</strong></li>
+      <li>elektrischer Nichtleiter, unlöslich in Wasser</li>
+      <li><strong>keine feste Schmelztemperatur</strong>: wird beim Erhitzen allmählich weich (Erweichungsbereich) – Glasbläser nutzen das</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Glas = Quarzsand + Soda + Kalk, geschmolzen und langsam abgekühlt. Glas ist <strong>amorph</strong> und hat deshalb keine feste Schmelztemperatur, sondern einen Erweichungsbereich.</div>
+</section>
+
+<!-- ============ 6 GEWINNUNG / VERWENDUNG ============ -->
+<section id="mehr">
+  <h2><span class="num">6</span> Zusatzwissen: Gewinnung, Verwendung, Silicate</h2>
+
+  <h3>Gewinnung von Silicium</h3>
+  <p>Silicium wird aus Quarz gewonnen. Im <strong>Lichtbogenofen</strong> reagiert Quarz bei rund 2000 °C mit Kohlenstoff (Koks). Der Kohlenstoff entzieht dem Siliciumdioxid den Sauerstoff:</p>
+  <div class="eq">SiO₂ + 2 C → Si + 2 CO<small>Siliciumdioxid + Kohlenstoff → Silicium + Kohlenstoffmonooxid</small></div>
+  <p>SiO₂ gibt Sauerstoff ab, es wird <strong>reduziert</strong>. Kohlenstoff nimmt Sauerstoff auf, er wird <strong>oxidiert</strong> – eine Redoxreaktion. Für Computerchips und Solarzellen muss das Rohsilicium aufwendig zu <strong>Reinstsilicium</strong> gereinigt werden: Auf eine Milliarde Si-Atome kommt dann höchstens etwa ein Fremdatom.</p>
+
+  <div class="grid">
+    <div class="card"><h4>Verwendung von Silicium</h4><ul>
+      <li>Halbleiter: <strong>Computerchips</strong> (Mikrochips), Transistoren</li>
+      <li><strong>Solarzellen</strong></li>
+      <li>Temperaturfühler</li>
+      <li>Legierungen, z. B. Aluminium mit Silicium für Motorteile</li>
+      <li>Ausgangsstoff für <strong>Silicone</strong> (Dichtmasse, Backformen, Schläuche)</li></ul></div>
+    <div class="card"><h4>Verwendung von Siliciumdioxid</h4><ul>
+      <li>Glas, Glasfasern (Lichtleiter für das Internet)</li>
+      <li>Schwingquarz in <strong>Quarzuhren</strong></li>
+      <li>Schmucksteine</li>
+      <li>Quarzsand für Beton, Mörtel und Glas</li>
+      <li>Kieselgel als Trockenmittel (Tütchen im Schuhkarton)</li></ul></div>
+    <div class="card"><h4>Silicate</h4><p>Verbindungen aus Silicium, Sauerstoff und Metallen. Sie bilden den Großteil der Gesteine: <strong>Feldspat</strong>, <strong>Glimmer</strong> und <strong>Ton</strong>. Granit besteht aus Feldspat, Quarz und Glimmer. Aus Ton werden Ziegel und Keramik, aus Kalkstein und Ton wird Zement gebrannt – mit Wasser, Sand und Kies wird daraus Beton.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Silicium wird aus Quarz und Kohlenstoff gewonnen (SiO₂ + 2 C → Si + 2 CO). Als Halbleiter steckt es in Chips und Solarzellen, SiO₂ in Glas, Uhren und Baustoffen.</div>
+  <div class="box achtung"><strong class="label">⚠ Verwechslungsgefahr</strong>Das englische Wort <strong>silicon</strong> heißt Silicium (daher „Silicon Valley“). <strong>Silikon</strong> bzw. Silicone sind etwas anderes: Kunststoffe aus Silicium-, Sauerstoff- und Kohlenstoffverbindungen.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <details><summary>1. Vergleiche den Atombau von Kohlenstoff und Silicium.</summary>
+    <div class="loesung"><strong>Gemeinsam:</strong> 4 Außenelektronen, IV. Hauptgruppe. <strong>Unterschied:</strong> C hat 6 Protonen und 6 Elektronen auf 2 Schalen (2 | 4), Si hat 14 Protonen und 14 Elektronen auf 3 Schalen (2 | 8 | 4). Si steht in der 3. Periode, C in der 2.</div></details>
+
+  <details><summary>2. Vergleiche Vorkommen und Bedeutung von Kohlenstoff und Silicium.</summary>
+    <div class="loesung">Kohlenstoff kommt elementar (Diamant, Graphit) und gebunden vor (CO₂, Carbonate, Kohle, Erdöl, Lebewesen); er ist Grundbaustein aller Lebewesen. Silicium kommt nur gebunden vor (SiO₂, Silicate); es ist mit 26–28 % das zweithäufigste Element der Erdkruste und Grundbaustein der Gesteine, technisch wichtig für Chips und Solarzellen.</div></details>
+
+  <details><summary>3. Wo stehen die Halbmetalle im Periodensystem? Nenne drei Beispiele.</summary>
+    <div class="loesung">An der Grenze („Treppe“) zwischen Metallen und Nichtmetallen. Beispiele: Bor, Silicium, Germanium, Arsen, Antimon, Tellur.</div></details>
+
+  <details><summary>4. Wie verändert sich die elektrische Leitfähigkeit von Silicium und von Kupfer beim Erwärmen? Erkläre.</summary>
+    <div class="loesung"><strong>Silicium:</strong> Die Leitfähigkeit steigt, weil sich Elektronen aus den Bindungen lösen und frei beweglich werden. <strong>Kupfer:</strong> Die Leitfähigkeit sinkt, weil die Atomrümpfe stärker schwingen und die freien Elektronen behindern.</div></details>
+
+  <details><summary>5. Erkläre, warum CO₂ ein Gas ist, SiO₂ aber ein harter Feststoff.</summary>
+    <div class="loesung">CO₂ besteht aus einzelnen Molekülen (O=C=O), die nur schwach zusammenhalten – sie trennen sich leicht, CO₂ ist gasförmig. SiO₂ ist ein Atomgitter: Jedes Si-Atom ist mit 4 O-Atomen fest verbunden, jedes O-Atom mit 2 Si-Atomen. Zum Schmelzen müssten viele feste Bindungen aufbrechen – SiO₂ ist hart und schmilzt erst bei etwa 1713 °C.</div></details>
+
+  <details><summary>6. Warum ist SiO₂ eine Verhältnisformel und keine Molekülformel?</summary>
+    <div class="loesung">Es gibt keine einzelnen SiO₂-Teilchen. Die Formel gibt nur an, dass im Raumnetz auf 1 Si-Atom 2 O-Atome kommen (jedes Si hat 4 O, jedes O gehört zu 2 Si → 4 · ½ = 2).</div></details>
+
+  <details><summary>7. Nenne vier Formen, in denen Siliciumdioxid vorkommt, und ordne sie kristallin oder amorph zu.</summary>
+    <div class="loesung">Kristallin: Quarz, Bergkristall, Amethyst, Rosenquarz, Rauchquarz. Amorph: Sand (so im Unterricht; fachlich aus kleinen Quarzkörnern), Quarzglas, Opal, Kieselgur.</div></details>
+
+  <details><summary>8. Nenne die Rohstoffe für Glas und beschreibe die Herstellung.</summary>
+    <div class="loesung">Quarzsand, Soda, Kalk (dazu Altglas). Gemenge mischen → bei etwa 1500 °C schmelzen → läutern (Gasblasen entweichen) → formen (blasen, pressen, Floatglas) → langsam abkühlen.</div></details>
+
+  <details><summary>9. Warum hat Glas keine feste Schmelztemperatur?</summary>
+    <div class="loesung">Glas ist amorph: Die Teilchen sind ungeordnet, die Bindungen sind unterschiedlich stark belastet. Beim Erhitzen lösen sie sich nicht alle bei derselben Temperatur – Glas wird allmählich weich (Erweichungsbereich). Kristalliner Quarz hat eine feste Schmelztemperatur.</div></details>
+
+  <details><summary>10. Wozu gibt man Soda zum Glasgemenge?</summary>
+    <div class="loesung">Soda senkt die Schmelztemperatur. Reiner Quarz schmilzt erst über 1700 °C, das Gemenge schon bei etwa 1500 °C – das spart Energie.</div></details>
+
+  <details><summary>11. Zusatz: Stelle die Reaktionsgleichung für die Gewinnung von Silicium aus Siliciumdioxid und Kohlenstoff auf.</summary>
+    <div class="loesung">SiO₂ + 2 C → Si + 2 CO. Kontrolle: links 1 Si, 2 O, 2 C – rechts 1 Si, 2 C, 2 O. SiO₂ wird reduziert, Kohlenstoff oxidiert.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann den Atombau von C und Si (Protonen, Elektronen, Schalen, Außenelektronen) vergleichen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Vorkommen und Bedeutung von Kohlenstoff und Silicium vergleichen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, dass Silicium nur gebunden vorkommt und das zweithäufigste Element der Erdkruste ist.</label></li>
+    <li><label><input type="checkbox"> Ich kann zeigen, wo die Halbmetalle im PSE stehen, und Beispiele nennen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß: Halbmetalle sind Halbleiter.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, warum die Leitfähigkeit von Halbleitern beim Erwärmen steigt und von Metallen sinkt.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Tabelle CO₂ / SiO₂ vollständig ausfüllen.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Bau von SiO₂ (Raumnetz, 4 O je Si, 2 Si je O) beschreiben und die Formel SiO₂ begründen.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, warum CO₂ ein Gas und SiO₂ ein harter Feststoff ist.</label></li>
+    <li><label><input type="checkbox"> Ich kenne kristalline (Quarz, Bergkristall, Amethyst, Rosenquarz, Rauchquarz) und amorphe Formen (Sand) von SiO₂.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Rohstoffe und die Schritte der Glasherstellung.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, warum Glas amorph ist und keine feste Schmelztemperatur hat.</label></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Chemie</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function ease(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+    function f1(n) { return Math.round(n * 10) / 10; }
+
+    // ---------- Static figures built from data ----------
+    // Periodic table excerpt: groups III-VI, periods 2-5 (m = metal, h = metalloid, n = nonmetal)
+    var PSE = [["B", "h"], ["C", "n"], ["N", "n"], ["O", "n"],
+               ["Al", "m"], ["Si", "h"], ["P", "n"], ["S", "n"],
+               ["Ga", "m"], ["Ge", "h"], ["As", "h"], ["Se", "n"],
+               ["In", "m"], ["Sn", "m"], ["Sb", "h"], ["Te", "h"]];
+    var FILL = { m: "var(--metal)", h: "var(--half)", n: "var(--nonmetal)" };
+    var ART = { m: "Metall", h: "Halbmetall", n: "Nichtmetall" };
+    var INFO = {
+      B: "Bor – Halbmetall, III. Hauptgruppe. Steckt z. B. in hitzefestem Laborglas.",
+      C: "Kohlenstoff – Nichtmetall, IV. Hauptgruppe, 2. Periode. Diamant und Graphit; Grundbaustein aller Lebewesen.",
+      N: "Stickstoff – Nichtmetall. Gas, Hauptbestandteil der Luft.",
+      O: "Sauerstoff – Nichtmetall. Häufigstes Element der Erdkruste (rund 46 %).",
+      Al: "Aluminium – Metall. Leichtmetall, leitet den Strom gut.",
+      Si: "Silicium – Halbmetall, IV. Hauptgruppe, 3. Periode. Halbleiter für Chips und Solarzellen; zweithäufigstes Element der Erdkruste (rund 26–28 %).",
+      P: "Phosphor – Nichtmetall. Roter Phosphor ist in der Reibfläche von Streichholzschachteln.",
+      S: "Schwefel – Nichtmetall. Gelb, leitet den Strom nicht.",
+      Ga: "Gallium – Metall. Schmilzt schon bei knapp 30 °C, also in der warmen Hand.",
+      Ge: "Germanium – Halbmetall, IV. Hauptgruppe. Halbleiter wie Silicium; daraus waren die ersten Transistoren.",
+      As: "Arsen – Halbmetall. Seine Verbindungen sind sehr giftig.",
+      Se: "Selen – hier als Nichtmetall eingeordnet; manche Tabellen zählen es zu den Halbmetallen.",
+      In: "Indium – Metall. Steckt (als Oxid) in Touchscreens.",
+      Sn: "Zinn – Metall, IV. Hauptgruppe. Lötzinn, Weißblech für Konservendosen.",
+      Sb: "Antimon – Halbmetall. Metallisch glänzend, aber spröde.",
+      Te: "Tellur – Halbmetall. Wird in manchen Dünnschicht-Solarzellen verwendet."
+    };
+    var cellsSvg = "";
+    PSE.forEach(function (e, i) {
+      var x = 55 + (i % 4) * 80, y = 30 + Math.floor(i / 4) * 45;
+      var strong = e[0] === "Si";
+      cellsSvg += '<g class="pse-el" tabindex="0" role="button" data-el="' + e[0] + '" aria-label="' + e[0] + ", " + ART[e[1]] + '">' +
+        '<rect x="' + x + '" y="' + y + '" width="70" height="38" rx="5" fill="' + FILL[e[1]] + '"' +
+        (strong ? ' stroke="var(--accent)" stroke-width="3"' : ' stroke="var(--border)"') + '/>' +
+        '<text x="' + (x + 35) + '" y="' + (y + 26) + '" text-anchor="middle" font-size="18" font-weight="700">' + e[0] + "</text></g>";
+    });
+    // staircase: border between the metals (Al, Ga, In, Sn) and the metalloids
+    cellsSvg += '<polyline points="50,71.5 130,71.5 130,161.5 210,161.5 210,208" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 4"/>';
+    document.getElementById("pse-cells").innerHTML = cellsSvg;
+    var pseInfo = document.getElementById("pse-info");
+    document.querySelectorAll(".pse-el").forEach(function (g) {
+      function pick() {
+        document.querySelectorAll(".pse-el.sel").forEach(function (o) { o.classList.remove("sel"); });
+        g.classList.add("sel");
+        var sym = g.getAttribute("data-el");
+        pseInfo.classList.add("has");
+        pseInfo.innerHTML = "<strong>" + sym + ":</strong> " + INFO[sym];
+      }
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
+    });
+
+    // CO2: separate molecules drifting freely (gas)
+    function co2(x, y, cls) {
+      return '<g class="drift ' + cls + '"><line x1="' + (x - 24) + '" y1="' + (y - 3) + '" x2="' + (x + 24) + '" y2="' + (y - 3) + '" stroke="var(--bond)" stroke-width="2.5"/>' +
+        '<line x1="' + (x - 24) + '" y1="' + (y + 3) + '" x2="' + (x + 24) + '" y2="' + (y + 3) + '" stroke="var(--bond)" stroke-width="2.5"/>' +
+        '<circle cx="' + (x - 26) + '" cy="' + y + '" r="11" fill="var(--o)"/><text class="w" x="' + (x - 26) + '" y="' + (y + 4) + '" text-anchor="middle" font-size="12">O</text>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="12" fill="var(--c)"/><text class="w" x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="12">C</text>' +
+        '<circle cx="' + (x + 26) + '" cy="' + y + '" r="11" fill="var(--o)"/><text class="w" x="' + (x + 26) + '" y="' + (y + 4) + '" text-anchor="middle" font-size="12">O</text></g>';
+    }
+    document.getElementById("co2-mols").innerHTML = co2(58, 60, "d1") + co2(138, 108, "d2") + co2(60, 162, "d3") + co2(140, 180, "d4");
+
+    // SiO2: one SiO4 tetrahedron, every O already bound to the next (faded) Si
+    (function () {
+      var si = [301, 122], O4 = [[301, 64], [250, 150], [352, 150], [322, 108]];
+      var next = [[262, 40], [224, 186], [380, 186], [366, 74]];
+      var s = "";
+      // tetrahedron edges between the O atoms
+      [[0, 1], [0, 2], [1, 2], [0, 3], [1, 3], [2, 3]].forEach(function (e) {
+        s += '<line x1="' + O4[e[0]][0] + '" y1="' + O4[e[0]][1] + '" x2="' + O4[e[1]][0] + '" y2="' + O4[e[1]][1] + '" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/>';
+      });
+      O4.forEach(function (o, i) {
+        s += '<line x1="' + o[0] + '" y1="' + o[1] + '" x2="' + next[i][0] + '" y2="' + next[i][1] + '" stroke="var(--bond)" stroke-width="3" stroke-dasharray="5 4" opacity=".6"/>';
+        s += '<g opacity=".4"><circle cx="' + next[i][0] + '" cy="' + next[i][1] + '" r="12" fill="var(--si)"/><text class="w" x="' + next[i][0] + '" y="' + (next[i][1] + 4) + '" text-anchor="middle" font-size="11">Si</text></g>';
+      });
+      [3, 0, 1, 2].forEach(function (i) {
+        s += '<line x1="' + si[0] + '" y1="' + si[1] + '" x2="' + O4[i][0] + '" y2="' + O4[i][1] + '" stroke="var(--bond)" stroke-width="3.5"/>';
+      });
+      s += '<circle cx="' + si[0] + '" cy="' + si[1] + '" r="17" fill="var(--si)"/><text class="w" x="' + si[0] + '" y="' + (si[1] + 5) + '" text-anchor="middle" font-size="14">Si</text>';
+      O4.forEach(function (o, i) {
+        s += '<g opacity="' + (i === 3 ? ".75" : "1") + '"><circle cx="' + o[0] + '" cy="' + o[1] + '" r="' + (i === 3 ? 10 : 12) + '" fill="var(--o)"/><text class="w" x="' + o[0] + '" y="' + (o[1] + 4) + '" text-anchor="middle" font-size="12">O</text></g>';
+      });
+      document.getElementById("sio2-tetra").innerHTML = s;
+    })();
+
+    // Quartz gemstones as small crystal icons
+    (function () {
+      var GEMS = [["Bergkristall", "#eef4f8"], ["Amethyst", "#9b59d0"], ["Rosenquarz", "#f4a6c1"], ["Rauchquarz", "#8b6f5a"], ["Citrin", "#f2c94c"]];
+      var s = "";
+      GEMS.forEach(function (g, i) {
+        var cx = 33 + i * 66;
+        s += '<polygon points="' + (cx - 14) + ',92 ' + (cx - 14) + ',42 ' + cx + ',14 ' + (cx + 14) + ',42 ' + (cx + 14) + ',92" fill="' + g[1] + '" stroke="#5b6475" stroke-width="1.5"/>' +
+          '<polygon points="' + (cx - 14) + ',92 ' + (cx - 14) + ',42 ' + cx + ',14 ' + (cx - 3) + ',46 ' + (cx - 3) + ',92" fill="#fff" opacity=".28"/>' +
+          '<polyline points="' + (cx - 14) + ',42 ' + (cx - 3) + ',46 ' + (cx + 14) + ',42" fill="none" stroke="#5b6475" stroke-width="1"/>' +
+          '<line x1="' + (cx - 3) + '" y1="46" x2="' + (cx - 3) + '" y2="92" stroke="#5b6475" stroke-width="1"/>' +
+          '<line x1="' + (cx - 3) + '" y1="46" x2="' + cx + '" y2="14" stroke="#5b6475" stroke-width="1"/>' +
+          '<text x="' + cx + '" y="112" text-anchor="middle" font-size="11.5">' + g[0] + "</text>";
+      });
+      document.getElementById("gems").innerHTML = s;
+    })();
+
+    // Crystalline vs amorphous: same Si-O-Si links, ordered vs. distorted positions
+    function lattice(ox, jitter) {
+      var s = "", pts = [], r, c, k = 0;
+      // fixed pseudo-random offsets keep the picture identical on every load
+      var J = [[4, -9], [-8, 6], [9, 7], [-6, -8], [7, -4], [-9, 9], [3, 10], [-10, -3], [8, 8], [-5, 7], [10, -7], [-7, -10]];
+      for (r = 0; r < 3; r++) for (c = 0; c < 4; c++) {
+        var d = jitter ? J[k % J.length] : [0, 0]; k++;
+        pts.push([ox + 28 + c * 48 + d[0], 30 + r * 50 + d[1]]);
+      }
+      function link(a, b, kk) {
+        var mx = (a[0] + b[0]) / 2 + (jitter ? J[(kk + 5) % J.length][0] * .6 : 0), my = (a[1] + b[1]) / 2 + (jitter ? J[(kk + 3) % J.length][1] * .6 : 0);
+        s += '<polyline points="' + a[0] + "," + a[1] + " " + mx + "," + my + " " + b[0] + "," + b[1] + '" fill="none" stroke="var(--bond)" stroke-width="2"/>';
+        return '<circle cx="' + mx + '" cy="' + my + '" r="6" fill="var(--o)"/>';
+      }
+      var os = "", kk = 0;
+      for (r = 0; r < 3; r++) for (c = 0; c < 4; c++) {
+        var i = r * 4 + c;
+        // the amorphous picture drops/changes some links: rings of different size
+        if (c < 3 && !(jitter && (i === 1 || i === 9))) os += link(pts[i], pts[i + 1], kk++);
+        if (r < 2 && !(jitter && i === 6)) os += link(pts[i], pts[i + 4], kk++);
+      }
+      if (jitter) { os += link(pts[1], pts[6], kk++); os += link(pts[9], pts[10], kk++); }
+      pts.forEach(function (p) { os += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="var(--si)"/>'; });
+      return s + os;
+    }
+    document.getElementById("kris").innerHTML = lattice(0, false);
+    document.getElementById("amor").innerHTML = lattice(200, true);
+
+    // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+    var allAnims = [];
+    function anim(id, cfg) {
+      var host = document.getElementById(id);
+      var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+      var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+      function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+      function setBtn() {
+        btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+        btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+      }
+      function step(ts) {
+        if (!running) return;
+        if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+        last = ts; show();
+        if (t >= 1) { stop(); return; }
+        if (visible) requestAnimationFrame(step); else stop();
+      }
+      function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+      function stop() { running = false; setBtn(); }
+      btn.addEventListener("click", function () { if (running) stop(); else start(); });
+      rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            visible = e.isIntersecting;
+            if (visible && !started && !reduce) { started = true; start(); }
+          });
+        }, { threshold: 0.4 }).observe(host);
+      }
+      if (reduce) t = 1;
+      show(); setBtn();
+      allAnims.push(function () { running = false; t = 1; show(); setBtn(); });
+    }
+    function toEnd() { allAnims.forEach(function (f) { f(); }); }
+    window.addEventListener("beforeprint", toEnd);
+    if (window.matchMedia) {
+      var mq = window.matchMedia("print");
+      var onPrint = function (e) { if (e.matches) toEnd(); };
+      if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+    }
+
+    // ---------- Animation 1: SiO2 network ----------
+    var SP = 80, SI = [];
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) SI.push({ x: 120 + c * SP, y: 60 + r * SP, r: r, c: c });
+    var LINKS = [], STUBS = [];
+    SI.forEach(function (a, i) {
+      if (a.c < 2) LINKS.push([i, i + 1]);
+      if (a.r < 2) LINKS.push([i, i + 3]);
+      if (a.c === 0) STUBS.push([i, -1, 0]);
+      if (a.c === 2) STUBS.push([i, 1, 0]);
+      if (a.r === 0) STUBS.push([i, 0, -1]);
+      if (a.r === 2) STUBS.push([i, 0, 1]);
+    });
+    var CENTER = 4, PAIR = [4, 5]; // centre Si, and the O between centre and right neighbour
+    function atom(x, y, rad, fill, label, op, extra) {
+      return '<g opacity="' + f1(op) + '"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(rad) + '" fill="' + fill + '"' + (extra || "") + "/>" +
+        (rad > 6 ? '<text class="w" x="' + f1(x) + '" y="' + f1(y + rad * 0.32) + '" text-anchor="middle" font-size="' + f1(rad * 0.85) + '">' + label + "</text>" : "") + "</g>";
+    }
+    anim("anim-netz", {
+      dauer: 14000,
+      frame: function (t) {
+        var pSi = ease(t / 0.12), pO = ease((t - 0.18) / 0.25), pA = ease((t - 0.5) / 0.1), pB = ease((t - 0.68) / 0.1), pF = ease((t - 0.85) / 0.1);
+        var s = "", bonds = "", os = "", sis = "", hl = "";
+        LINKS.forEach(function (l) {
+          var a = SI[l[0]], b = SI[l[1]];
+          bonds += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="var(--bond)" stroke-width="3" opacity="' + f1(pSi) + '"/>';
+          var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+          os += atom(mx, my - (1 - pO) * 26, 11 * pO, "var(--o)", "O", pO);
+        });
+        STUBS.forEach(function (st) {
+          var a = SI[st[0]], ex = a.x + st[1] * 60, ey = a.y + st[2] * 60;
+          bonds += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + ex + '" y2="' + ey + '" stroke="var(--bond)" stroke-width="3" stroke-dasharray="5 4" opacity="' + f1(pSi * 0.7) + '"/>';
+          os += atom(a.x + st[1] * 40, a.y + st[2] * 40 - (1 - pO) * 26, 11 * pO, "var(--o)", "O", pO * 0.45);
+        });
+        SI.forEach(function (a) { sis += atom(a.x, a.y, 16, "var(--si)", "Si", pSi); });
+        // highlight A: centre Si with its 4 O
+        if (pA > 0) {
+          var cx = SI[CENTER].x, cy = SI[CENTER].y;
+          [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+            hl += '<circle cx="' + (cx + d[0] * 40) + '" cy="' + (cy + d[1] * 40) + '" r="15" fill="none" stroke="var(--accent)" stroke-width="3" opacity="' + f1(pA) + '"/>';
+          });
+          hl += '<circle cx="' + cx + '" cy="' + cy + '" r="21" fill="none" stroke="var(--accent)" stroke-width="3" opacity="' + f1(pA) + '"/>';
+          hl += '<text x="' + (cx - 40) + '" y="' + (cy - 35) + '" text-anchor="middle" font-weight="700" font-size="15" opacity="' + f1(pA) + '" style="fill:var(--accent)">4 O</text>';
+        }
+        // highlight B: one O between two Si
+        if (pB > 0) {
+          var a2 = SI[PAIR[0]], b2 = SI[PAIR[1]], ox = (a2.x + b2.x) / 2, oy = a2.y;
+          hl += '<line x1="' + a2.x + '" y1="' + oy + '" x2="' + b2.x + '" y2="' + oy + '" stroke="var(--orange)" stroke-width="6" opacity="' + f1(pB * 0.8) + '"/>';
+          hl += '<circle cx="' + b2.x + '" cy="' + oy + '" r="21" fill="none" stroke="var(--orange)" stroke-width="3" opacity="' + f1(pB) + '"/>';
+          hl += '<circle cx="' + ox + '" cy="' + oy + '" r="15" fill="none" stroke="var(--orange)" stroke-width="3" opacity="' + f1(pB) + '"/>';
+          hl += '<text x="' + ox + '" y="' + (oy + 34) + '" text-anchor="middle" font-weight="700" font-size="14" opacity="' + f1(pB) + '" style="fill:var(--orange)">2 Si</text>';
+        }
+        s = bonds + hl.replace(/<text[\s\S]*?<\/text>/g, "") + sis + os + (hl.match(/<text[\s\S]*?<\/text>/g) || []).join("");
+        if (pF > 0) {
+          s += '<g opacity="' + f1(pF) + '"><rect x="60" y="292" width="280" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>' +
+            '<text x="200" y="317" text-anchor="middle" font-weight="700" font-size="15">Si : O = 1 : 2  →  SiO₂</text></g>';
+        }
+        return s;
+      },
+      text: function (t) {
+        if (t < 0.18) return "1) Silicium-Atome: Jedes ist mit 4 Nachbarn verbunden – so wie die C-Atome im Diamanten.";
+        if (t < 0.5) return "2) Zwischen je zwei Si-Atome schiebt sich ein O-Atom. Es entsteht ein Netz aus Si–O–Si-Bindungen.";
+        if (t < 0.68) return "3) Zähle am mittleren Si-Atom: Es ist an 4 O-Atome gebunden.";
+        if (t < 0.85) return "4) Jedes O-Atom verbindet 2 Si-Atome – es gehört also zur Hälfte zu jedem.";
+        return "5) Auf 1 Si-Atom kommen 4 · ½ = 2 O-Atome. Deshalb die Formel SiO₂ – ein Raumnetz, keine Moleküle.";
+      }
+    });
+
+    // ---------- Animation 2: metal vs semiconductor when heated ----------
+    var GRID = [];
+    for (var gr = 0; gr < 3; gr++) for (var gc = 0; gc < 4; gc++) GRID.push([25 + gc * 45, 62 + gr * 45]);
+    var EL_Y = [84, 129, 84, 129, 84, 129, 84, 129, 84, 129]; // electrons travel in the channels between atom rows
+    anim("anim-temp", {
+      dauer: 12000,
+      frame: function (t) {
+        var s = "", temp = t;
+        [0, 205].forEach(function (ox, side) {
+          var metal = side === 0;
+          s += '<rect x="' + (ox + 2) + '" y="30" width="191" height="155" rx="8" fill="none" stroke="var(--border)"/>';
+          s += '<text x="' + (ox + 97) + '" y="20" text-anchor="middle" font-weight="700" font-size="14">' + (metal ? "Metall (Kupfer)" : "Halbleiter (Silicium)") + "</text>";
+          if (!metal) {
+            GRID.forEach(function (p, i) {
+              if (i % 4 < 3) s += '<line x1="' + (ox + p[0]) + '" y1="' + p[1] + '" x2="' + (ox + p[0] + 45) + '" y2="' + p[1] + '" stroke="var(--bond)" stroke-width="3"/>';
+              if (i < 8) s += '<line x1="' + (ox + p[0]) + '" y1="' + p[1] + '" x2="' + (ox + p[0]) + '" y2="' + (p[1] + 45) + '" stroke="var(--bond)" stroke-width="3"/>';
+            });
+          }
+          GRID.forEach(function (p, i) {
+            var amp = metal ? 0.6 + 5.5 * temp : 0.4 + 2 * temp;
+            var dx = amp * Math.sin(t * 260 + i * 1.7), dy = amp * Math.cos(t * 233 + i * 2.3);
+            s += atom(ox + p[0] + dx, p[1] + dy, 12, metal ? "var(--ion)" : "var(--si)", metal ? "+" : "Si", 1);
+          });
+          // free electrons: many and constant in the metal, growing number in the semiconductor
+          var n = metal ? 10 : Math.min(6, Math.floor(0.6 + 6 * Math.pow(temp, 1.2)));
+          var speed = metal ? 900 * (1 - 0.45 * temp) : 900;
+          for (var k = 0; k < n; k++) {
+            var x = ox + 8 + ((k * 37 + t * speed) % 178);
+            var jy = metal ? 4 * temp * Math.sin(t * 300 + k) : 0;
+            s += '<circle cx="' + f1(x) + '" cy="' + f1(EL_Y[k] + jy) + '" r="4.5" fill="var(--el)"/>';
+          }
+          // metal: slight decrease, semiconductor: strong increase
+          var cond = metal ? 0.85 - 0.22 * temp : 0.04 + 0.5 * temp * temp;
+          s += '<text x="' + (ox + 8) + '" y="204" font-size="13">Leitfähigkeit</text>';
+          s += '<rect x="' + (ox + 8) + '" y="211" width="140" height="13" rx="6.5" fill="var(--accent-soft)" stroke="var(--border)"/>';
+          s += '<rect x="' + (ox + 8) + '" y="211" width="' + f1(140 * cond) + '" height="13" rx="6.5" fill="' + (metal ? "var(--ion)" : "var(--si)") + '"/>';
+          // bulb: brightness follows the conductivity
+          var lx = ox + 172, ly = 210;
+          s += '<circle cx="' + lx + '" cy="' + ly + '" r="' + f1(10 + 9 * cond) + '" fill="#facc15" opacity="' + f1(0.5 * cond) + '"/>';
+          s += '<circle cx="' + lx + '" cy="' + ly + '" r="9" fill="#facc15" fill-opacity="' + f1(0.12 + 0.88 * cond) + '" stroke="var(--muted)" stroke-width="1.5"/>';
+          s += '<rect x="' + (lx - 5) + '" y="' + (ly + 9) + '" width="10" height="6" fill="var(--muted)"/>';
+        });
+        // thermometer bar from cold (blue) to hot (red)
+        var red = Math.round(40 + 200 * t), blue = Math.round(220 - 190 * t);
+        s += '<text x="6" y="259" font-size="13">kalt</text><text x="394" y="259" font-size="13" text-anchor="end">heiß</text>';
+        s += '<rect x="45" y="247" width="310" height="14" rx="7" fill="none" stroke="var(--border)"/>';
+        s += '<rect x="45" y="247" width="' + f1(Math.max(14, 310 * t)) + '" height="14" rx="7" fill="rgb(' + red + ',70,' + blue + ')"/>';
+        return s;
+      },
+      text: function (t) {
+        if (t < 0.34) return "Kalt: Im Metall bewegen sich viele freie Elektronen (blau). Im Silicium sitzen fast alle Elektronen fest in den Bindungen – es leitet kaum, das Lämpchen bleibt fast dunkel.";
+        if (t < 0.67) return "Wärmer: Im Silicium lösen sich Elektronen aus den Bindungen und werden frei beweglich. Im Metall schwingen die Atomrümpfe stärker.";
+        return "Heiß: Silicium leitet jetzt viel besser als kalt – die Leitfähigkeit steigt (das Metall leitet aber immer noch besser). Das Metall leitet etwas schlechter, weil die stark schwingenden Atomrümpfe die Elektronen behindern.";
+      }
+    });
+
+    // ---------- Animation 3: glass making as a flow chart ----------
+    function box(x, y, w, h, on) {
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="var(--card)" stroke="' + (on ? "var(--accent)" : "var(--border)") + '" stroke-width="' + (on ? 3 : 1.5) + '"/>';
+    }
+    function mix(a, b, p) { // blend two rgb triples
+      return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * p); }).join(",") + ")";
+    }
+    var HOT = [255, 140, 26], GLASS = [150, 205, 230], BATCH = [222, 200, 150];
+    function bottle(cx, by, fillCol, level) {
+      // bottle outline with a fill level from the bottom (0..1)
+      var h = 46 * level;
+      return '<rect x="' + (cx - 20) + '" y="' + f1(by - h) + '" width="40" height="' + f1(h) + '" rx="6" fill="' + fillCol + '"/>' +
+        (level >= 0.98 ? '<rect x="' + (cx - 6) + '" y="' + (by - 62) + '" width="12" height="17" fill="' + fillCol + '"/>' : "") +
+        '<path d="M' + (cx - 6) + "," + (by - 62) + " v15 q-14,2 -14,12 v35 h40 v-35 q0,-10 -14,-12 v-15 z" + '" fill="none" stroke="var(--muted)" stroke-width="2"/>';
+    }
+    anim("anim-glas", {
+      dauer: 18000,
+      frame: function (t) {
+        var p1 = ease(t / 0.18), p2 = ease((t - 0.18) / 0.22), p4 = ease((t - 0.55) / 0.2), p5 = ease((t - 0.75) / 0.18), p6 = ease((t - 0.93) / 0.07);
+        var stage = t < 0.18 ? 0 : t < 0.55 ? 1 : t < 0.75 ? 2 : t < 0.93 ? 3 : 4;
+        var s = '<defs><marker id="ah-glas" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>';
+        // station 1: raw materials
+        s += box(6, 28, 140, 112, stage === 0);
+        s += '<text x="76" y="50" text-anchor="middle" font-weight="700" font-size="15">Rohstoffe</text>';
+        [["Quarzsand", "#e3c88f", 40], ["Soda", "#f5f5f5", 92], ["Kalk", "#c9cfd6", 128]].forEach(function (h) {
+          var k = 1 - 0.25 * p1;
+          s += '<path d="M' + f1(h[2] - 20 * k) + ",112 Q" + h[2] + "," + f1(112 - 34 * k) + " " + f1(h[2] + 20 * k) + ',112 z" fill="' + h[1] + '" stroke="#8a8f99" stroke-width="1"/>';
+          s += '<text x="' + h[2] + '" y="130" text-anchor="middle" font-size="13">' + h[0] + "</text>";
+        });
+        // station 2: melting tank
+        s += box(158, 28, 236, 112, stage === 1);
+        s += '<text x="276" y="50" text-anchor="middle" font-weight="700" font-size="15">Schmelzwanne ≈ 1500 °C</text>';
+        var meltCol = mix(BATCH, HOT, p2), level = 0.25 + 0.6 * p1;
+        s += '<rect x="178" y="' + f1(110 - 46 * level) + '" width="196" height="' + f1(46 * level) + '" fill="' + meltCol + '"/>';
+        s += '<path d="M176,62 v50 h200 v-50" fill="none" stroke="var(--muted)" stroke-width="3"/>';
+        // flames under the tank while the furnace is hot
+        if (t > 0.12) for (var fl = 0; fl < 6; fl++) {
+          var fx = 196 + fl * 33, fh = 12 + 4 * Math.sin(t * 300 + fl * 2);
+          s += '<path d="M' + (fx - 7) + ",128 Q" + fx + "," + f1(128 - fh * 2) + " " + (fx + 7) + ',128 z" fill="#f97316" opacity="' + f1(Math.min(1, (t - 0.12) * 10)) + '"/>';
+        }
+        // fining: gas bubbles rise and escape
+        if (t > 0.4 && t < 0.58) for (var bb = 0; bb < 7; bb++) {
+          var ph = (t * 30 + bb * 0.143) % 1;
+          s += '<circle cx="' + (195 + bb * 26) + '" cy="' + f1(106 - 40 * ph) + '" r="4" fill="none" stroke="var(--text)" stroke-width="1.5" opacity="' + f1(1 - ph) + '"/>';
+        }
+        // grains travelling from the heaps into the tank
+        if (t < 0.2) for (var g = 0; g < 9; g++) {
+          var gx = 118 + ((g * 11 + t * 1400) % 80);
+          s += '<circle cx="' + f1(gx) + '" cy="' + (72 + (g % 3) * 5) + '" r="3.5" fill="' + ["#d9b66a", "#f0f0f0", "#b8bec7"][g % 3] + '" stroke="#8a8f99" stroke-width=".6"/>';
+        }
+        // connectors
+        s += '<path d="M276,140 V156 H67 V170" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ah-glas)"/>';
+        s += '<line x1="128" y1="224" x2="137" y2="224" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ah-glas)"/>';
+        s += '<line x1="261" y1="224" x2="270" y2="224" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ah-glas)"/>';
+        if (t > 0.55 && t < 0.68) {
+          var q = (t - 0.55) / 0.13, px, py;
+          // glob of melt travelling along the connector (3 legs)
+          if (q < 0.15) { px = 276; py = 140 + 16 * q / 0.15; } else if (q < 0.85) { px = 276 - 209 * (q - 0.15) / 0.7; py = 156; } else { px = 67; py = 156 + 14 * (q - 0.85) / 0.15; }
+          s += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="6" fill="rgb(255,140,26)"/>';
+        }
+        // station 3: forming
+        s += box(6, 172, 122, 108, stage === 2);
+        s += '<text x="67" y="192" text-anchor="middle" font-weight="700" font-size="15">Formen</text>';
+        s += bottle(67, 268, mix(HOT, GLASS, p5), Math.max(0.02, p4));
+        // station 4: slow cooling
+        s += box(139, 172, 122, 108, stage === 3);
+        s += '<text x="200" y="192" text-anchor="middle" font-weight="700" font-size="15">Kühlen</text>';
+        s += '<text x="200" y="210" text-anchor="middle" font-size="12">langsam!</text>';
+        var merc = 0.95 - 0.75 * p5;
+        s += '<rect x="165" y="218" width="12" height="48" rx="6" fill="none" stroke="var(--muted)" stroke-width="2"/>';
+        s += '<rect x="168" y="' + f1(264 - 44 * merc) + '" width="6" height="' + f1(44 * merc) + '" fill="#dc2626"/>';
+        s += '<circle cx="171" cy="268" r="7" fill="#dc2626"/>';
+        s += '<path d="M200,262 q14,-8 0,-16 q-14,-8 0,-16" fill="none" stroke="var(--muted)" stroke-width="1.5" opacity="' + f1(p5 * (1 - p6) + 0.3) + '"/>';
+        s += '<rect x="214" y="' + (268 - 40) + '" width="30" height="40" rx="5" fill="' + mix(HOT, GLASS, p5) + '" opacity="' + f1(Math.max(0.15, p5)) + '"/>';
+        // station 5: finished glass
+        s += box(272, 172, 122, 108, stage === 4);
+        s += '<text x="333" y="192" text-anchor="middle" font-weight="700" font-size="15">Glas (amorph)</text>';
+        s += '<g opacity="' + f1(Math.max(0.15, p6)) + '">' + bottle(310, 268, mix(GLASS, GLASS, 0), 1) +
+          '<rect x="340" y="220" width="40" height="48" fill="rgb(150,205,230)" fill-opacity=".55" stroke="var(--muted)" stroke-width="2"/>' +
+          '<line x1="346" y1="230" x2="358" y2="222" stroke="#fff" stroke-width="2"/></g>';
+        return s;
+      },
+      text: function (t) {
+        if (t < 0.18) return "1) Gemenge mischen: Quarzsand, Soda und Kalk (dazu Altglasscherben) kommen in die Schmelzwanne.";
+        if (t < 0.4) return "2) Schmelzen bei etwa 1500 °C. Soda senkt die Schmelztemperatur – reiner Quarz bräuchte über 1700 °C.";
+        if (t < 0.55) return "3) Läutern: Gasblasen steigen auf und entweichen – das Glas wird klar.";
+        if (t < 0.75) return "4) Formen: Die zähflüssige Schmelze wird geblasen, gepresst oder auf flüssiges Zinn gegossen.";
+        if (t < 0.93) return "5) Langsam abkühlen: Sonst entstehen Spannungen und das Glas springt. Die Teilchen ordnen sich dabei nicht.";
+        return "Fertig: Glas – ein amorpher Feststoff, durchsichtig, hart, aber spröde.";
+      }
+    });
+
+    // ---------- Sorting exercise: C, Si or both ----------
+    var LABELS = ["Kohlenstoff", "Silicium", "beide"];
+    var items = document.querySelectorAll("#sort .sort-item");
+    var score = document.getElementById("sort-score");
+    function updateScore() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = it.querySelector(".sort-btns");
+      LABELS.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) { it.dataset.ok = ok ? "1" : "0"; }
+          if (ok) it.classList.add("done");
+          updateScore();
+        });
+        box.appendChild(b);
+      });
+    });
+
+    // ---------- Fill-in table CO2 / SiO2 ----------
+    var fill = document.getElementById("fill");
+    var fillCells = fill.querySelectorAll("td[data-a]");
+    var fillScore = document.getElementById("fill-score");
+    fillCells.forEach(function (td, i) {
+      var opts = td.parentNode.getAttribute("data-opts").split("|");
+      var sel = document.createElement("select");
+      sel.className = "no-print";
+      sel.setAttribute("aria-label", td.parentNode.cells[0].textContent + " – " + (td.cellIndex === 1 ? "CO₂" : "SiO₂"));
+      sel.innerHTML = '<option value="">– wählen –</option>' + opts.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+      sel.addEventListener("change", function () {
+        // instant feedback per cell
+        var ok = sel.value === td.getAttribute("data-a");
+        td.classList.toggle("ok", !!sel.value && ok); td.classList.toggle("bad", !!sel.value && !ok);
+      });
+      var ans = document.createElement("span");
+      ans.className = "ans"; ans.textContent = td.getAttribute("data-a");
+      td.appendChild(sel); td.appendChild(ans);
+    });
+    document.getElementById("fill-check").addEventListener("click", function () {
+      var right = 0;
+      fillCells.forEach(function (td) {
+        var ok = td.querySelector("select").value === td.getAttribute("data-a");
+        if (ok) right++;
+        td.classList.toggle("ok", ok); td.classList.toggle("bad", !ok);
+      });
+      fillScore.textContent = right + " von " + fillCells.length + " Zellen richtig" + (right === fillCells.length ? " – perfekt! 🎉" : "");
+    });
+    document.getElementById("fill-solve").addEventListener("click", function () { fill.classList.add("solved"); });
+    document.getElementById("fill-reset").addEventListener("click", function () {
+      fill.classList.remove("solved"); fillScore.textContent = "";
+      fillCells.forEach(function (td) { td.classList.remove("ok", "bad"); td.querySelector("select").value = ""; });
+    });
+
+    // ---------- Checklist with progress (per-viewer convenience only) ----------
+    var boxes = document.querySelectorAll("#checklist input");
+    var bar = document.getElementById("bar");
+    var ptext = document.getElementById("ptext");
+    var KEY = "chemie9-silicium-check";
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+    boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+    function update() {
+      var st = [], done = 0;
+      boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+      bar.style.width = (done / boxes.length * 100) + "%";
+      ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    update();
+  })();
+</script>
+</body>
+</html>

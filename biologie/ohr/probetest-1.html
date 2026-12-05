@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Biologie 9 · Das Ohr</title>
+<style>
+:root{
+  --bg:#f5f8f2; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#dbe3d3;
+  --accent:#4d7c0f; --accent-soft:#eef6e0; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141a12; --card:#1d2419; --text:#e6eaec; --muted:#9fabb2; --line:#34402c;
+    --accent:#a3d65c; --accent-soft:#26331a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141a12; --card:#1d2419; --text:#e6eaec; --muted:#9fabb2; --line:#34402c;
+  --accent:#a3d65c; --accent-soft:#26331a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#365314,#4d7c0f 60%,#65a30d);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#15200b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#15200b}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#15200b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#15200b}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+}
+
+.lbl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:22px}
+.lbl-grid .row .q{flex:0 0 auto;font-weight:700}
+.wortliste{margin:6px 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:8px;font-size:.95rem}
+.gaptext{line-height:2;margin:6px 0 10px}
+.gap{display:inline-block;min-width:2.2em;padding:0 6px;border-bottom:2px solid var(--accent);font-weight:700;text-align:center}
+.fehlertext{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px}
+@media print{
+  .lbl-grid select,.sel-print-line select{display:none}
+  .lbl-grid .lines,.sel-print-line .lines{display:inline-block;width:11em;vertical-align:bottom}
+  .lbl-grid .lines span,.sel-print-line .lines span{height:1.4em}
+}
+
+:root{--e-skin:#f7d6bd;--e-skin-s:#b9805a;--e-bone:#ebe3d2;--e-bone-s:#cbbd9f;--e-a:#fde3c3;--e-a-s:#c2742c;--e-m:#d4e6fb;--e-m-s:#2f6db3;--e-ossi:#3b82f6;--e-ossi-s:#1e40af;--e-i:#e3d9fb;--e-i-s:#6d4bc4;--e-drum:#dc2626;--e-nerve:#c99a06;--e-lead:#3a4150;--e-badge:#ffffff;--e-badge-t:#1f2430;--e-hl:#f59e0b;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--e-skin:#7a5038;--e-skin-s:#d9a27c;--e-bone:#2c2f36;--e-bone-s:#4a4f5a;--e-a:#5a3d22;--e-a-s:#f0a35a;--e-m:#1d3a5e;--e-m-s:#7fb2f0;--e-ossi:#6aa7f7;--e-ossi-s:#cfe1ff;--e-i:#3d3170;--e-i-s:#b9a4f5;--e-drum:#f87171;--e-nerve:#f5c518;--e-lead:#c9ced8;--e-badge:#1b2427;--e-badge-t:#eef1f4;--e-hl:#fbbf24;}}
+:root[data-theme="dark"]{--e-skin:#7a5038;--e-skin-s:#d9a27c;--e-bone:#2c2f36;--e-bone-s:#4a4f5a;--e-a:#5a3d22;--e-a-s:#f0a35a;--e-m:#1d3a5e;--e-m-s:#7fb2f0;--e-ossi:#6aa7f7;--e-ossi-s:#cfe1ff;--e-i:#3d3170;--e-i-s:#b9a4f5;--e-drum:#f87171;--e-nerve:#f5c518;--e-lead:#c9ced8;--e-badge:#1b2427;--e-badge-t:#eef1f4;--e-hl:#fbbf24;}
+.figwrap{margin:.6rem 0}
+.figwrap > svg{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+/* small screens: bigger number badges so they stay readable and tappable */
+@media (max-width:620px){.ear .badge circle{r:19.5px}.ear .badge text{font-size:23px}.ear .lead{stroke-width:2}}
+.ear .skin{fill:var(--e-skin);stroke:none}
+.ear .bone{fill:var(--e-bone);stroke:var(--e-bone-s);stroke-width:1}
+.ear .z-a .fill{fill:var(--e-a);stroke:var(--e-a-s);stroke-width:2}
+.ear [data-part="ohrmuschel"] .fill{fill:var(--e-skin);stroke:var(--e-a-s)}
+.ear .fold{fill:none;stroke:var(--e-a-s);stroke-width:2;opacity:.7}
+.ear .z-m .fill{fill:var(--e-m);stroke:var(--e-m-s);stroke-width:2}
+.ear .bonelet{fill:none;stroke:var(--e-ossi);stroke-linecap:round}
+.ear .bonefill{fill:var(--e-ossi);stroke:var(--e-ossi-s);stroke-width:1.2}
+.ear .tube-o{fill:none;stroke:var(--e-i-s);stroke-linecap:round}
+.ear .tube-i{fill:none;stroke:var(--e-i);stroke-linecap:round}
+.ear .lymph{fill:var(--e-i)}
+.ear .window{fill:var(--e-i);stroke:var(--e-i-s);stroke-width:3}
+.ear .drum{fill:none;stroke:var(--e-drum);stroke-width:4.5;stroke-linecap:round}
+.ear .nerve{fill:none;stroke:var(--e-nerve);stroke-linecap:round}
+.ear .hit{fill:transparent;stroke:transparent;stroke-width:16;pointer-events:all}
+.ear .lead{stroke:var(--e-lead);stroke-width:1.4}
+.ear .dot{fill:var(--e-lead)}
+.ear .badge circle{fill:var(--e-badge);stroke:var(--e-lead);stroke-width:2}
+.ear .badge text{fill:var(--e-badge-t);font:700 17px system-ui,sans-serif;text-anchor:middle}
+.ear .zones text{fill:#fff;font:700 17px system-ui,sans-serif;text-anchor:middle}
+.ear .zb-a{fill:#c2742c}.ear .zb-m{fill:#2f6db3}.ear .zb-i{fill:#6d4bc4}
+@media print{.figwrap > svg{max-width:16cm}}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Biologie</a> › <a href="./">Das Ohr</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Biologie Klasse 9</h1>
+  <p>Probe-Leistungskontrolle: Aufbau des Ohres, Funktion der Bestandteile, Schallweg</p>
+</div></header>
+
+<main>
+<section id="probetest">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 14 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite alles direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="14" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="4">
+    <h3>Aufgabe 1 – Das Ohr beschriften <span class="pkt">(4 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Beschrifte</strong> die Abbildung: Wähle zu jeder Nummer den passenden Begriff. <em>(4 P.)</em></p><div class="figwrap"><svg class="ear" id="a1-svg" viewBox="0 0 600 410" role="img" aria-labelledby="a1-svg-t"><title id="a1-svg-t">Querschnitt durch das Ohr mit Nummern (ohne Beschriftung)</title>
+  <!-- head: skin layer and temporal bone -->
+  <path class="bone" d="M196 34 H600 V410 H196 Q186 220 196 34Z"/>
+  <path class="skin" d="M120 34 H204 Q192 220 204 410 H120 Q126 220 120 34Z"/>
+  <g class="part z-a" data-part="ohrmuschel"><path class="fill" d="M122 92 C95 40 30 38 22 110 C16 165 40 205 62 238 C80 265 70 300 92 322 C108 338 128 330 124 306 C121 288 122 268 124 250 L124 228 L122 186 Z"/><path class="fold" d="M104 78 C70 66 44 106 54 156 C62 192 88 212 114 200"/><path class="fold" d="M90 110 C76 118 74 150 88 168"/></g>
+  <g class="part z-a" data-part="gehoergang"><path class="fill" d="M120 186 C170 176 240 194 301 186 L313 236 C240 226 170 236 120 230 Z"/></g>
+  <g class="part z-m" data-part="paukenhoehle"><path class="fill" d="M299 150 Q300 138 312 138 L382 138 Q394 138 394 150 L394 290 Q394 302 382 302 L330 302 Q318 302 316 290 L316 248 L298 176 Z"/></g>
+  <g class="part z-m" data-part="ohrtrompete"><path class="fill" d="M336 298 L358 298 L440 410 L412 410 Z"/></g>
+  <g class="part z-d" data-part="trommelfell"><path class="hit" d="M298 176 Q311 212 316 248"/><path class="drum" d="M298 176 Q311 212 316 248"/></g>
+  <g class="part z-m" data-part="hammer"><path class="hit" d="M309 218 L311 192 Q313 176 320 168"/><path class="bonelet" d="M309 218 L311 192 Q313 176 320 168" style="stroke-width:7"/><circle class="bonefill" cx="322" cy="160" r="10"/></g>
+  <g class="part z-m" data-part="amboss"><ellipse class="bonefill" cx="343" cy="158" rx="12" ry="10"/><path class="bonelet" d="M352 152 L366 146" style="stroke-width:6"/><path class="bonelet" d="M344 166 Q350 188 352 206" style="stroke-width:6"/></g>
+  <g class="part z-m" data-part="steigbuegel"><path class="hit" d="M357 210 L389 211"/><circle class="bonefill" cx="356" cy="210" r="4.5"/><path class="bonelet" d="M359 207 L388 197 M359 213 L388 225" style="stroke-width:4"/><path class="bonelet" d="M390 194 V228" style="stroke-width:5"/></g>
+  <g class="part z-i" data-part="vorhof"><ellipse class="tube-o" cx="428" cy="210" rx="32" ry="30" style="stroke-width:4"/><ellipse class="lymph" cx="428" cy="210" rx="32" ry="30"/></g>
+  <g class="part z-i" data-part="bogengaenge"><path class="tube-o" d="M420 164 V184" style="stroke-width:11" /><path class="tube-i" d="M420 164 V184" style="stroke-width:7"/><path class="tube-o" d="M448 160 L446 184" style="stroke-width:11" /><path class="tube-i" d="M448 160 L446 184" style="stroke-width:7"/><ellipse class="tube-o" cx="420" cy="128" rx="16" ry="36" style="stroke-width:11"/><ellipse class="tube-i" cx="420" cy="128" rx="16" ry="36" style="stroke-width:7"/><ellipse class="tube-o" cx="462" cy="136" rx="30" ry="17" transform="rotate(-35 462 136)" style="stroke-width:11"/><ellipse class="tube-i" cx="462" cy="136" rx="30" ry="17" transform="rotate(-35 462 136)" style="stroke-width:7"/><ellipse class="tube-o" cx="452" cy="100" rx="26" ry="11" transform="rotate(8 452 100)" style="stroke-width:11"/><ellipse class="tube-i" cx="452" cy="100" rx="26" ry="11" transform="rotate(8 452 100)" style="stroke-width:7"/></g>
+  <g class="part z-i" data-part="schnecke"><path class="tube-o" d="M398 268 Q432 278 469 272" style="stroke-width:12" /><path class="tube-i" d="M398 268 Q432 278 469 272" style="stroke-width:8"/><path class="tube-o" d="M444 236 Q456 252 470 266" style="stroke-width:12" /><path class="tube-i" d="M444 236 Q456 252 470 266" style="stroke-width:8"/><path class="tube-o" d="M469.0 272.0 L469.5 267.4 L470.4 262.9 L471.7 258.6 L473.5 254.4 L475.6 250.4 L478.1 246.7 L481.0 243.2 L484.1 240.1 L487.5 237.3 L491.2 234.9 L495.1 232.9 L499.1 231.2 L503.3 230.0 L507.5 229.2 L511.7 228.8 L516.0 228.8 L520.2 229.2 L524.3 230.1 L528.3 231.3 L532.2 233.0 L535.8 234.9 L539.2 237.3 L542.4 239.9 L545.2 242.8 L547.7 246.0 L549.9 249.3 L551.8 252.9 L553.3 256.6 L554.4 260.4 L555.1 264.2 L555.4 268.1 L555.4 272.0 L555.0 275.8 L554.2 279.6 L553.0 283.2 L551.5 286.7 L549.7 290.0 L547.6 293.1 L545.2 295.9 L542.5 298.5 L539.6 300.8 L536.6 302.8 L533.3 304.4 L530.0 305.8 L526.5 306.7 L523.0 307.4 L519.5 307.7 L516.0 307.6 L512.5 307.2 L509.1 306.5 L505.9 305.4 L502.7 304.0 L499.8 302.3 L497.0 300.4 L494.5 298.2 L492.2 295.8 L490.1 293.2 L488.4 290.5 L486.9 287.6 L485.7 284.5 L484.9 281.4 L484.3 278.3 L484.1 275.1 L484.2 272.0 L484.6 268.9 L485.3 265.9 L486.3 263.0 L487.5 260.2 L489.0 257.6 L490.7 255.1 L492.7 252.9 L494.9 250.9 L497.2 249.1 L499.7 247.5 L502.2 246.3 L504.9 245.3 L507.7 244.5 L510.4 244.1 L513.2 243.9 L516.0 244.0 L518.7 244.4 L521.4 245.0 L523.9 245.9 L526.4 247.0 L528.6 248.4 L530.8 249.9 L532.7 251.6 L534.5 253.5 L536.0 255.6 L537.3 257.8 L538.4 260.0 L539.2 262.4 L539.8 264.8 L540.2 267.2 L540.3 269.6 L540.2 272.0 L539.8 274.3 L539.3 276.6 L538.5 278.8 L537.5 280.9 L536.3 282.8 L534.9 284.7 L533.4 286.3 L531.8 287.8 L530.0 289.1 L528.1 290.1 L526.2 291.0 L524.2 291.7 L522.1 292.2 L520.1 292.5 L518.0 292.5 L516.0 292.4 L514.0 292.1 L512.1 291.5 L510.3 290.8 L508.6 290.0 L506.9 288.9 L505.5 287.8 L504.1 286.5 L502.9 285.1 L501.9 283.6 L501.0 282.0 L500.3 280.4 L499.8 278.7 L499.4 277.0 L499.3 275.3 L499.2 273.7 L499.4 272.0 L499.7 270.4 L500.2 268.9 L500.8 267.4 L501.5 266.0 L502.4 264.7 L503.4 263.6 L504.5 262.5 L505.6 261.6 L506.8 260.8 L508.1 260.2 L509.4 259.7 L510.7 259.3 L512.1 259.1 L513.4 259.0 L514.7 259.0 L516.0 259.2 L517.2 259.5 L518.4 259.9 L519.5 260.4 L520.5 261.1 L521.5 261.8 L522.3 262.5 L523.1 263.4 L523.7 264.3 L524.2 265.2 L524.7 266.2 L525.0 267.2 L525.2 268.2 L525.3 269.2 L525.3 270.2 L525.2 271.1 L525.0 272.0" style="stroke-width:11"/><path class="tube-i" d="M469.0 272.0 L469.5 267.4 L470.4 262.9 L471.7 258.6 L473.5 254.4 L475.6 250.4 L478.1 246.7 L481.0 243.2 L484.1 240.1 L487.5 237.3 L491.2 234.9 L495.1 232.9 L499.1 231.2 L503.3 230.0 L507.5 229.2 L511.7 228.8 L516.0 228.8 L520.2 229.2 L524.3 230.1 L528.3 231.3 L532.2 233.0 L535.8 234.9 L539.2 237.3 L542.4 239.9 L545.2 242.8 L547.7 246.0 L549.9 249.3 L551.8 252.9 L553.3 256.6 L554.4 260.4 L555.1 264.2 L555.4 268.1 L555.4 272.0 L555.0 275.8 L554.2 279.6 L553.0 283.2 L551.5 286.7 L549.7 290.0 L547.6 293.1 L545.2 295.9 L542.5 298.5 L539.6 300.8 L536.6 302.8 L533.3 304.4 L530.0 305.8 L526.5 306.7 L523.0 307.4 L519.5 307.7 L516.0 307.6 L512.5 307.2 L509.1 306.5 L505.9 305.4 L502.7 304.0 L499.8 302.3 L497.0 300.4 L494.5 298.2 L492.2 295.8 L490.1 293.2 L488.4 290.5 L486.9 287.6 L485.7 284.5 L484.9 281.4 L484.3 278.3 L484.1 275.1 L484.2 272.0 L484.6 268.9 L485.3 265.9 L486.3 263.0 L487.5 260.2 L489.0 257.6 L490.7 255.1 L492.7 252.9 L494.9 250.9 L497.2 249.1 L499.7 247.5 L502.2 246.3 L504.9 245.3 L507.7 244.5 L510.4 244.1 L513.2 243.9 L516.0 244.0 L518.7 244.4 L521.4 245.0 L523.9 245.9 L526.4 247.0 L528.6 248.4 L530.8 249.9 L532.7 251.6 L534.5 253.5 L536.0 255.6 L537.3 257.8 L538.4 260.0 L539.2 262.4 L539.8 264.8 L540.2 267.2 L540.3 269.6 L540.2 272.0 L539.8 274.3 L539.3 276.6 L538.5 278.8 L537.5 280.9 L536.3 282.8 L534.9 284.7 L533.4 286.3 L531.8 287.8 L530.0 289.1 L528.1 290.1 L526.2 291.0 L524.2 291.7 L522.1 292.2 L520.1 292.5 L518.0 292.5 L516.0 292.4 L514.0 292.1 L512.1 291.5 L510.3 290.8 L508.6 290.0 L506.9 288.9 L505.5 287.8 L504.1 286.5 L502.9 285.1 L501.9 283.6 L501.0 282.0 L500.3 280.4 L499.8 278.7 L499.4 277.0 L499.3 275.3 L499.2 273.7 L499.4 272.0 L499.7 270.4 L500.2 268.9 L500.8 267.4 L501.5 266.0 L502.4 264.7 L503.4 263.6 L504.5 262.5 L505.6 261.6 L506.8 260.8 L508.1 260.2 L509.4 259.7 L510.7 259.3 L512.1 259.1 L513.4 259.0 L514.7 259.0 L516.0 259.2 L517.2 259.5 L518.4 259.9 L519.5 260.4 L520.5 261.1 L521.5 261.8 L522.3 262.5 L523.1 263.4 L523.7 264.3 L524.2 265.2 L524.7 266.2 L525.0 267.2 L525.2 268.2 L525.3 269.2 L525.3 270.2 L525.2 271.1 L525.0 272.0" style="stroke-width:7"/></g>
+  <g class="part z-w" data-part="ovalesFenster"><ellipse class="hit" cx="394" cy="211" rx="6" ry="20"/><ellipse class="window" cx="394" cy="211" rx="4" ry="18"/></g>
+  <g class="part z-w" data-part="rundesFenster"><ellipse class="hit" cx="396" cy="268" rx="6" ry="12"/><ellipse class="window" cx="396" cy="268" rx="4" ry="10"/></g>
+  <g class="part z-n" data-part="hoernerv"><path class="hit" d="M516 272 C546 262 566 252 600 248"/><path class="nerve" d="M516 272 C546 262 566 252 600 248" style="stroke-width:9"/><path class="nerve" d="M456 230 C500 236 540 246 574 250" style="stroke-width:6"/></g>
+  
+  <g class="leads" aria-hidden="true"><line class="lead" x1="30" y1="360" x2="76" y2="296"/><circle class="dot" cx="76" cy="296" r="2.6"/><line class="lead" x1="212" y1="118" x2="212" y2="192"/><circle class="dot" cx="212" cy="192" r="2.6"/><line class="lead" x1="258" y1="312" x2="313" y2="238"/><circle class="dot" cx="313" cy="238" r="2.6"/><line class="lead" x1="298" y1="62" x2="319" y2="152"/><circle class="dot" cx="319" cy="152" r="2.6"/><line class="lead" x1="346" y1="62" x2="345" y2="150"/><circle class="dot" cx="345" cy="150" r="2.6"/><line class="lead" x1="356" y1="266" x2="371" y2="219"/><circle class="dot" cx="371" cy="219" r="2.6"/><line class="lead" x1="562" y1="372" x2="542" y2="299"/><circle class="dot" cx="542" cy="299" r="2.6"/><line class="lead" x1="580" y1="214" x2="574" y2="250"/><circle class="dot" cx="574" cy="250" r="2.6"/></g>
+  <g class="badge" data-part="ohrmuschel" data-num="1" tabindex="0" role="button" aria-label="Nummer 1"><circle cx="30" cy="360" r="15"/><text x="30" y="361" dominant-baseline="central">1</text></g><g class="badge" data-part="gehoergang" data-num="2" tabindex="0" role="button" aria-label="Nummer 2"><circle cx="212" cy="118" r="15"/><text x="212" y="119" dominant-baseline="central">2</text></g><g class="badge" data-part="trommelfell" data-num="3" tabindex="0" role="button" aria-label="Nummer 3"><circle cx="258" cy="312" r="15"/><text x="258" y="313" dominant-baseline="central">3</text></g><g class="badge" data-part="hammer" data-num="4" tabindex="0" role="button" aria-label="Nummer 4"><circle cx="298" cy="62" r="15"/><text x="298" y="63" dominant-baseline="central">4</text></g><g class="badge" data-part="amboss" data-num="5" tabindex="0" role="button" aria-label="Nummer 5"><circle cx="346" cy="62" r="15"/><text x="346" y="63" dominant-baseline="central">5</text></g><g class="badge" data-part="steigbuegel" data-num="6" tabindex="0" role="button" aria-label="Nummer 6"><circle cx="356" cy="266" r="15"/><text x="356" y="267" dominant-baseline="central">6</text></g><g class="badge" data-part="schnecke" data-num="7" tabindex="0" role="button" aria-label="Nummer 7"><circle cx="562" cy="372" r="15"/><text x="562" y="373" dominant-baseline="central">7</text></g><g class="badge" data-part="hoernerv" data-num="8" tabindex="0" role="button" aria-label="Nummer 8"><circle cx="580" cy="214" r="15"/><text x="580" y="215" dominant-baseline="central">8</text></g>
+</svg></div>
+<p class="wortliste"><strong>Begriffe</strong> (nicht alle werden gebraucht): Amboss · Bogengänge · Gehörgang · Hammer · Hörnerv · Hörschnecke · Ohrmuschel · Ohrtrompete · ovales Fenster · Paukenhöhle · rundes Fenster · Steigbügel · Trommelfell · Vorhof</p><div class="lbl-grid"><div class="row auto-item" data-correct="Ohrmuschel" data-solution="Ohrmuschel"><label class="q" for="a1-1">Nr. 1</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Amboss">Amboss</option><option value="Bogengänge">Bogengänge</option><option value="Gehörgang">Gehörgang</option><option value="Hammer">Hammer</option><option value="Hörnerv">Hörnerv</option><option value="Hörschnecke">Hörschnecke</option><option value="Ohrmuschel">Ohrmuschel</option><option value="Ohrtrompete">Ohrtrompete</option><option value="ovales Fenster">ovales Fenster</option><option value="Paukenhöhle">Paukenhöhle</option><option value="rundes Fenster">rundes Fenster</option><option value="Steigbügel">Steigbügel</option><option value="Trommelfell">Trommelfell</option><option value="Vorhof">Vorhof</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Gehörgang" data-solution="Gehörgang"><label class="q" for="a1-2">Nr. 2</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="Amboss">Amboss</option><option value="Bogengänge">Bogengänge</option><option value="Gehörgang">Gehörgang</option><option value="Hammer">Hammer</option><option value="Hörnerv">Hörnerv</option><option value="Hörschnecke">Hörschnecke</option><option value="Ohrmuschel">Ohrmuschel</option><option value="Ohrtrompete">Ohrtrompete</option><option value="ovales Fenster">ovales Fenster</option><option value="Paukenhöhle">Paukenhöhle</option><option value="rundes Fenster">rundes Fenster</option><option value="Steigbügel">Steigbügel</option><option value="Trommelfell">Trommelfell</option><option value="Vorhof">Vorhof</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Trommelfell" data-solution="Trommelfell"><label class="q" for="a1-3">Nr. 3</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="Amboss">Amboss</option><option value="Bogengänge">Bogengänge</option><option value="Gehörgang">Gehörgang</option><option value="Hammer">Hammer</option><option value="Hörnerv">Hörnerv</option><option value="Hörschnecke">Hörschnecke</option><option value="Ohrmuschel">Ohrmuschel</option><option value="Ohrtrompete">Ohrtrompete</option><option value="ovales Fenster">ovales Fenster</option><option value="Paukenhöhle">Paukenhöhle</option><option value="rundes Fenster">rundes Fenster</option><option value="Steigbügel">Steigbügel</option><option value="Trommelfell">Trommelfell</option><option value="Vorhof">Vorhof</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Hammer" data-solution="Hammer"><label class="q" for="a1-4">Nr. 4</label><span class="ctl"><select id="a1-4"><option value="">–</option><option value="Amboss">Amboss</option><option value="Bogengänge">Bogengänge</option><option value="Gehörgang">Gehörgang</option><option value="Hammer">Hammer</option><option value="Hörnerv">Hörnerv</option><option value="Hörschnecke">Hörschnecke</option><option value="Ohrmuschel">Ohrmuschel</option><option value="Ohrtrompete">Ohrtrompete</option><option value="ovales Fenster">ovales Fenster</option><option value="Paukenhöhle">Paukenhöhle</option><option value="rundes Fenster">rundes Fenster</option><option value="Steigbügel">Steigbügel</option><option value="Trommelfell">Trommelfell</option><option value="Vorhof">Vorhof</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Amboss" data-solution="Amboss"><label class="q" for="a1-5">Nr. 5</label><span class="ctl"><select id="a1-5"><option value="">–</option><option value="Amboss">Amboss</option><option value="Bogengänge">Bogengänge</option><option value="Gehörgang">Gehörgang</option><option value="Hammer">Hammer</option><option value="Hörnerv">Hörnerv</option><option value="Hörschnecke">Hörschnecke</option><option value="Ohrmuschel">Ohrmuschel</option><option value="Ohrtrompete">Ohrtrompete</option><option value="ovales Fenster">ovales Fenster</option><option value="Paukenhöhle">Paukenhöhle</option><option value="rundes Fenster">rundes Fenster</option><option value="Steigbügel">Steigbügel</option><option value="Trommelfell">Trommelfell</option><option value="Vorhof">Vorhof</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Steigbügel" data-solution="Steigbügel"><label class="q" for="a1-6">Nr. 6</label><span class="ctl"><select id="a1-6"><option value="">–</option><option value="Amboss">Amboss</option><option value="Bogengänge">Bogengänge</option><option value="Gehörgang">Gehörgang</option><option value="Hammer">Hammer</option><option value="Hörnerv">Hörnerv</option><option value="Hörschnecke">Hörschnecke</option><option value="Ohrmuschel">Ohrmuschel</option><option value="Ohrtrompete">Ohrtrompete</option><option value="ovales Fenster">ovales Fenster</option><option value="Paukenhöhle">Paukenhöhle</option><option value="rundes Fenster">rundes Fenster</option><option value="Steigbügel">Steigbügel</option><option value="Trommelfell">Trommelfell</option><option value="Vorhof">Vorhof</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Hörschnecke" data-solution="Hörschnecke"><label class="q" for="a1-7">Nr. 7</label><span class="ctl"><select id="a1-7"><option value="">–</option><option value="Amboss">Amboss</option><option value="Bogengänge">Bogengänge</option><option value="Gehörgang">Gehörgang</option><option value="Hammer">Hammer</option><option value="Hörnerv">Hörnerv</option><option value="Hörschnecke">Hörschnecke</option><option value="Ohrmuschel">Ohrmuschel</option><option value="Ohrtrompete">Ohrtrompete</option><option value="ovales Fenster">ovales Fenster</option><option value="Paukenhöhle">Paukenhöhle</option><option value="rundes Fenster">rundes Fenster</option><option value="Steigbügel">Steigbügel</option><option value="Trommelfell">Trommelfell</option><option value="Vorhof">Vorhof</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Hörnerv" data-solution="Hörnerv"><label class="q" for="a1-8">Nr. 8</label><span class="ctl"><select id="a1-8"><option value="">–</option><option value="Amboss">Amboss</option><option value="Bogengänge">Bogengänge</option><option value="Gehörgang">Gehörgang</option><option value="Hammer">Hammer</option><option value="Hörnerv">Hörnerv</option><option value="Hörschnecke">Hörschnecke</option><option value="Ohrmuschel">Ohrmuschel</option><option value="Ohrtrompete">Ohrtrompete</option><option value="ovales Fenster">ovales Fenster</option><option value="Paukenhöhle">Paukenhöhle</option><option value="rundes Fenster">rundes Fenster</option><option value="Steigbügel">Steigbügel</option><option value="Trommelfell">Trommelfell</option><option value="Vorhof">Vorhof</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><p><strong>(4 P.)</strong> 1 = Ohrmuschel · 2 = Gehörgang · 3 = Trommelfell · 4 = Hammer · 5 = Amboss · 6 = Steigbügel · 7 = Hörschnecke · 8 = Hörnerv</p><p class="hint">Je richtiger Beschriftung 0,5 P. Gleichwertig: Schnecke = Hörschnecke, Ohrtrompete = eustachische Röhre, Paukenhöhle = Mittelohrraum.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="4">
+    <h3>Aufgabe 2 – Bestandteil und Funktion <span class="pkt">(4 P.)</span></h3>
+    <div class="part"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jedem Bestandteil die passende Funktion zu. Eine Funktion bleibt übrig. <em>(4 P.)</em></p><ul class="defs"><li><strong>A</strong> Leitet elektrische Impulse zum Gehirn.</li><li><strong>B</strong> Wird von den Schallwellen in Schwingung versetzt und gibt die Schwingungen weiter.</li><li><strong>C</strong> Übertragen die Schwingungen und verstärken sie.</li><li><strong>D</strong> Sorgt für den Druckausgleich zwischen Mittelohr und Umgebung.</li><li><strong>E</strong> Wandeln die Schwingungen in elektrische Impulse um.</li></ul><div class="row auto-item" data-correct="B" data-solution="B"><label class="q" for="a2-0">Trommelfell</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="C" data-solution="C"><label class="q" for="a2-1">Gehörknöchelchen</label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="D" data-solution="D"><label class="q" for="a2-2">Ohrtrompete</label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="E" data-solution="E"><label class="q" for="a2-3">Hörsinneszellen</label><span class="ctl"><select id="a2-3"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><p><strong>(4 P.)</strong> Trommelfell = B · Gehörknöchelchen = C · Ohrtrompete = D · Hörsinneszellen = E <span class="hint">– je 1 P. (A gehört zum Hörnerv.)</span></p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Der Schallweg <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Bringe</strong> die Stationen des Schalls in die richtige Reihenfolge (1 = zuerst). <em>(3 P.)</em></p><div class="row auto-item" data-correct="2" data-solution="2"><label class="q" for="a3-0">Trommelfell</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="6" data-solution="6"><label class="q" for="a3-1">Hörnerv</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="1" data-solution="1"><label class="q" for="a3-2">Gehörgang</label><span class="ctl"><select id="a3-2"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="5" data-solution="5"><label class="q" for="a3-3">Hörsinneszellen in der Schnecke</label><span class="ctl"><select id="a3-3"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="3" data-solution="3"><label class="q" for="a3-4">Gehörknöchelchen</label><span class="ctl"><select id="a3-4"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="4" data-solution="4"><label class="q" for="a3-5">ovales Fenster</label><span class="ctl"><select id="a3-5"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> 1 Gehörgang → 2 Trommelfell → 3 Gehörknöchelchen → 4 ovales Fenster → 5 Hörsinneszellen in der Schnecke → 6 Hörnerv</p><p class="hint">Je richtiger Position 0,5 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="2">
+    <h3>Aufgabe 4 – Trommelfell verletzt <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a4"><label for="a4"><span class="afb" title="Anforderungsbereich">AFB II</span> Nach einem Unfall hat Mia ein Loch im Trommelfell. <strong>Erkläre</strong>, warum sie auf diesem Ohr schlechter hört. <em>(2 P.)</em></label><textarea id="a4" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>(2 P.)</strong> Das Trommelfell kann nicht mehr richtig schwingen (1 P.). Deshalb werden die Schwingungen schlechter auf die Gehörknöchelchen und weiter ins Innenohr übertragen – bei den Hörsinneszellen kommt weniger an, Mia hört leiser (1 P.).</p><p class="hint">Volle Punktzahl nur, wenn die Folge für die Übertragung (Gehörknöchelchen/Innenohr) genannt wird.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="1">
+    <h3>Aufgabe 5 – Gleichgewichtsorgan <span class="pkt">(1 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(1 P.)</em></p><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">a) Das Gleichgewichtsorgan liegt im Innenohr.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-0" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">b) Die Bogengänge sind mit Luft gefüllt.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-1" value="falsch"> falsch</label><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (1 P.)</summary><ul><li>a) <strong>richtig</strong> – Bogengänge und Vorhof liegen im Innenohr, direkt neben der Schnecke.</li><li>b) <strong>falsch</strong> – Die Bogengänge sind mit Lymphe (Flüssigkeit) gefüllt.</li></ul><p class="hint">Je 0,5 P.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>14</td><td>13–11</td><td>10–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Biologie</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+</body>
+</html>
