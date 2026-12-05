@@ -310,9 +310,12 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
   .print-opts{display:inline!important;font-size:.92em}
   .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
   .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
-  /* keep tasks, material and figures together; no site navigation on paper */
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
   footer{display:none!important}
-  .part,.row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
   figure,h2,h3,h4,.task-head{break-after:avoid}
   thead{display:table-header-group}
 }
@@ -321,6 +324,7 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
 (function () {
   // Replace each <select> by a write-in line plus its options when printing.
   function build() {
+    var shown = [];  // option lists already printed per container
     document.querySelectorAll("select").forEach(function (sel) {
       var span = sel.nextElementSibling;
       if (!span || !span.classList || !span.classList.contains("print-opts")) {
@@ -333,11 +337,34 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
       }).map(function (o) { return o.text.trim(); });
       var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
       span.textContent = "";
-      var line = document.createElement("span");
-      line.className = chosen ? "chosen" : "blank";
-      line.textContent = chosen || "\u00a0";
-      span.appendChild(line);
-      if (!chosen && opts.length) span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts")) continue;
+        if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field
+      var key = opts.join("|");
+      if (shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
     });
   }
   window.addEventListener("beforeprint", build);
