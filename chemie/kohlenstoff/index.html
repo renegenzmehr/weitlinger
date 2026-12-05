@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kohlenstoff – Kohle, Diamant, Graphit und Ruß</title>
+<style>
+  :root {
+    --bg: #f7f6fb; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #7c3aed; --accent-soft: #efe7fd;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e0dcea;
+    /* particle colours for the SVG figures */
+    --c: #374151; --c-hi: #9ca3af; --out: #dc2626; --el: #0284c7; --bond: #8b8fa3;
+    --soot: #1f2937; --soot-edge: #1f2937; --sky: #dbeafe; --plane: #7c3aed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #b394f5; --accent-soft: #2c2342;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2e3442;
+      --c: #8b95a7; --c-hi: #e5e7eb; --out: #f87171; --el: #38bdf8; --bond: #7d8396;
+      --soot: #0b0b0d; --soot-edge: #c7ccd6; --sky: #1e3350; --plane: #b394f5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #4c1d95, #7c3aed); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  h3[id], .card[id] { scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } .anim { padding: .5rem .4rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .box ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .eq { font-size: 1.15rem; font-weight: 700; text-align: center; margin: .8rem 0; padding: .5rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+  .eq small { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); }
+
+  /* "What did we do in class" list */
+  .done-list { padding-left: 1.2rem; }
+  .done-list li { margin: .35rem 0; }
+  .done-list .gg { display: block; }
+
+  /* Figures */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  .fig-small svg { max-width: 30rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg text.w { fill: #fff; font-weight: 700; }
+  svg .mut { fill: var(--muted); }
+  /* clickable parts of a figure + info box below */
+  .hot { cursor: pointer; }
+  .hot:focus { outline: none; }
+  .hot .hl-ring { fill: none; stroke: transparent; stroke-width: 3; }
+  .hot:focus-visible .hl-ring, .hot.sel .hl-ring { stroke: var(--accent); }
+  .info { min-height: 3.2em; margin: .2rem 0 1rem; padding: .6rem .9rem; border-radius: 8px; background: var(--accent-soft); }
+  .a-lbl { font-size: .85rem; font-weight: 600; color: var(--muted); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 36rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); min-width: 0; }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+  .print-only { display: none; }
+  .k-sky { fill: var(--sky); }
+  .steps { margin: .6rem 0 1rem; padding-left: 1.4rem; }
+  .steps li { margin: .2rem 0; }
+
+  /* 3D lattice viewer */
+  .seg { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .6rem; }
+  .seg .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .lat-fig { margin: .4rem 0; }
+  .lat-fig svg { max-width: 32rem; touch-action: pan-y; }
+  .lat-fig .atom { cursor: pointer; }
+  /* taps go through bonds, planes and electrons to the atom below */
+  .lat-fig .bond, .lat-fig .weak, .lat-fig .tet, .lat-fig .el, .lat-fig .plane { pointer-events: none; }
+  .lat-fig .plane { fill: var(--plane); fill-opacity: .08; stroke: var(--plane); stroke-opacity: .35; stroke-width: 1; }
+  .lat-fig .weak { stroke: var(--orange); stroke-width: 1.6; stroke-dasharray: 3 4; opacity: .75; }
+  .lat-fig .tet { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+  .lat-fig .el { fill: var(--el); }
+  .lat-fig.f-schichten .plane { fill-opacity: .22; stroke-opacity: .9; stroke-width: 2; }
+  .lat-fig.f-kraefte .weak { stroke-width: 3; opacity: 1; }
+  .lat-fig.f-elektronen .el { stroke: var(--el); stroke-width: 5; stroke-opacity: .35; }
+  .lat-fig.f-tetraeder .tet { stroke-width: 3; }
+  .keys { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0; }
+  .keys .btn[aria-pressed="true"] { background: var(--accent-soft); }
+  @media screen { .lat-fig.off { display: none; } }
+  .lat-print-title { display: none; }
+
+  /* Structure -> property -> use chains */
+  .chain { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: .4rem; align-items: stretch; margin: .7rem 0; }
+  .chain .cb { border: 1px solid var(--border); border-radius: 10px; padding: .5rem .7rem; background: var(--bg); font-size: .93rem; }
+  .chain .cb b { display: block; color: var(--accent); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+  .chain .ar { align-self: center; font-weight: 800; color: var(--accent); }
+  .chain-h { margin: 1rem 0 0; font-weight: 800; }
+  @media (max-width: 640px) {
+    .chain { grid-template-columns: 1fr; }
+    .chain .ar { justify-self: center; transform: rotate(90deg); line-height: 1; }
+  }
+
+  /* Exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn, .pool button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad, .pool button.bad, .match button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .pool { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .pool button:disabled { opacity: .35; cursor: default; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .seg .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad,
+    .pool button.bad, .match button.bad, h2 .num { color: #1a1230; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .5rem .8rem; }
+  .mcol { display: flex; flex-direction: column; gap: .4rem; }
+  .match button { font: inherit; font-size: .92rem; text-align: left; cursor: pointer; border-radius: 8px; padding: .4rem .6rem;
+                  border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .match .mcol:first-child button { font-weight: 700; border-color: var(--accent); color: var(--accent); }
+  .match button[aria-pressed="true"] { outline: 3px solid var(--accent); }
+  .match button.ok { background: var(--green-soft); border-color: var(--green); color: var(--text); opacity: .85; cursor: default; }
+  .match button .pairnum { display: inline-block; min-width: 1.4rem; font-weight: 700; color: var(--green); }
+  .ord-chain { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: .5rem 0; min-height: 2rem; }
+  .ord-chain li { background: var(--green-soft); border: 1px solid var(--green); border-radius: 8px; padding: .25rem .6rem; font-weight: 600; }
+  .ord-chain li + li::before { content: "→ "; color: var(--green); }
+  /* gap text with selects */
+  .lt { line-height: 2.2; }
+  .lt select, .fill td select { font: inherit; font-size: .9rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .15rem .3rem; max-width: 100%; }
+  .lt select.ok, .fill td.ok select { border-color: var(--green); background: var(--green-soft); }
+  .lt select.bad, .fill td.bad select { border-color: var(--red); background: var(--red-soft); }
+  .fill .ans { display: none; font-weight: 600; }
+  .fill.solved .ans { display: block; margin-top: .25rem; }
+  .fill.solved td.ok .ans { display: none; }
+  .fill th:first-child { width: 28%; }
+  .fill td select { width: 100%; max-width: 15rem; }
+  .fill-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  @media (max-width: 560px) {
+    .fill { table-layout: fixed; font-size: .82rem; hyphens: manual; overflow-wrap: break-word; }
+    .fill th, .fill td { padding: .35rem .3rem; }
+    .fill th:first-child { width: 30%; }
+    .fill td select { min-width: 0; font-size: .8rem; padding: .2rem .1rem; }
+  }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .chain { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .fill .ans, .fill td.ok .ans { display: block !important; }
+    .info:not(.has) { display: none; }
+    .anim { border: none; padding: 0; }
+    .anim-live, .a-cap { display: none !important; }
+    .print-only { display: block !important; }
+    .lat-print-title { display: block; font-weight: 700; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Chemie</a> › <span>Kohlenstoff</span></div>
+  <h1>💎 Kohlenstoff – Kohle, Diamant, Graphit und Ruß</h1>
+  <p>Chemie · Klasse 9 · Atombau, Inkohlung, Modifikationen</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📒 Unterricht</a>
+  <a href="#atombau">1 Atombau</a>
+  <a href="#kohle">2 Kohle</a>
+  <a href="#modifikationen">3 Modifikationen</a>
+  <a href="#gitter">4 Diamant &amp; Graphit</a>
+  <a href="#russ">5 Ruß</a>
+  <a href="#struktur">6 Struktur → Verwendung</a>
+  <a href="#ausblick">7 Ausblick</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📒</span> Was haben wir im Unterricht gemacht?</h2>
+  <p>Die Themen aus dem Klassenbuch – tippe auf ein Thema, um direkt zum passenden Abschnitt zu springen.</p>
+  <ul class="done-list">
+    <li><a href="#atombau"><strong>Kohlenstoff: Atomaufbau</strong></a> <span class="gg">Protonen, Elektronen, Schalen, 4 Außenelektronen</span></li>
+    <li><a href="#kohle"><strong>Kohle: Entstehungsprozess (Inkohlung)</strong></a> <span class="gg">vom Sumpfwald zur Kohle</span></li>
+    <li><a href="#kohlearten"><strong>Torf, Braun- und Steinkohle</strong></a> <span class="gg">der Kohlenstoffgehalt steigt</span></li>
+    <li><a href="#modifikationen"><strong>Modifikationen des Kohlenstoffs: Ruß, Diamant, Graphit</strong></a> <span class="gg">Buch S. 18/19 – einzeln: <a href="#diamant">Diamant</a> · <a href="#graphit">Graphit</a> · <a href="#russ">Ruß</a></span></li>
+    <li><a href="#struktur"><strong>Eigenschaften und Verwendungen, die sich aus der Struktur ableiten lassen</strong></a></li>
+    <li><a href="#uebungen"><strong>Leistungskontrolle Kohlenstoff-Modifikationen</strong></a> <span class="gg">zum Wiederholen: <a href="#uebungen">Übungen mit Lösungen</a> und <a href="#check">Checkliste</a></span></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit dieser Seite</strong>
+    Tippe in den Bildern auf Teile – unter dem Bild erscheint eine Erklärung. Die Animationen kannst du starten, anhalten und mit dem Schieber Schritt für Schritt ansehen.
+  </div>
+</section>
+
+<!-- ============ 1 ATOMBAU ============ -->
+<section id="atombau">
+  <h2><span class="num">1</span> Atombau des Kohlenstoffs</h2>
+  <p>Kohlenstoff (Zeichen <strong>C</strong>) steht im Periodensystem in der <strong>IV. Hauptgruppe</strong> und der <strong>2. Periode</strong>. Er ist ein <strong>Nichtmetall</strong>.</p>
+
+  <figure class="fig-small" id="fig-schale">
+    <svg viewBox="0 0 330 240" role="group" aria-label="Schalenmodell des Kohlenstoffatoms: Kern mit 6 Protonen und 6 Neutronen, 1. Schale mit 2 Elektronen, 2. Schale mit 4 Außenelektronen">
+      <g class="hot" tabindex="0" role="button" data-k="s2" aria-label="2. Schale mit 4 Außenelektronen">
+        <circle cx="120" cy="120" r="82" fill="none" stroke="var(--bond)" stroke-width="2"/>
+        <circle class="hl-ring" cx="120" cy="120" r="82"/>
+        <circle cx="120" cy="120" r="82" fill="none" stroke="transparent" stroke-width="18" pointer-events="stroke"/>
+        <circle cx="120" cy="38" r="8" fill="var(--out)"/><circle cx="202" cy="120" r="8" fill="var(--out)"/>
+        <circle cx="120" cy="202" r="8" fill="var(--out)"/><circle cx="38" cy="120" r="8" fill="var(--out)"/>
+        <line x1="208" y1="70" x2="232" y2="58" stroke="var(--muted)"/>
+        <text x="236" y="50" font-size="13" font-weight="700">2. Schale:</text>
+        <text x="236" y="66" font-size="13">4 Außen-</text>
+        <text x="236" y="81" font-size="13">elektronen</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="s1" aria-label="1. Schale mit 2 Elektronen">
+        <circle cx="120" cy="120" r="48" fill="none" stroke="var(--bond)" stroke-width="2"/>
+        <circle class="hl-ring" cx="120" cy="120" r="48"/>
+        <circle cx="120" cy="120" r="48" fill="none" stroke="transparent" stroke-width="18" pointer-events="stroke"/>
+        <circle cx="120" cy="72" r="6.5" fill="var(--el)"/><circle cx="120" cy="168" r="6.5" fill="var(--el)"/>
+        <line x1="160" y1="146" x2="232" y2="146" stroke="var(--muted)"/>
+        <text x="236" y="142" font-size="13" font-weight="700">1. Schale:</text>
+        <text x="236" y="158" font-size="13">2 Elektronen</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="kern" aria-label="Atomkern mit 6 Protonen und 6 Neutronen">
+        <circle cx="120" cy="120" r="26" fill="var(--c)"/>
+        <circle class="hl-ring" cx="120" cy="120" r="29"/>
+        <text class="w" x="120" y="118" text-anchor="middle" font-size="13">6 p⁺</text>
+        <text class="w" x="120" y="133" text-anchor="middle" font-size="12">6 n</text>
+        <line x1="140" y1="104" x2="232" y2="104" stroke="var(--muted)"/>
+        <text x="236" y="108" font-size="13" font-weight="700">Kern</text>
+      </g>
+      <text x="236" y="200" font-size="13" font-weight="700">Schalen: 2 | 4</text>
+      <text x="236" y="218" font-size="13" class="mut">6 Elektronen</text>
+    </svg>
+    <figcaption>Schalenmodell (vereinfacht). Rot: die 4 Außenelektronen. p⁺ = Protonen, n = Neutronen (häufigstes Isotop). <span class="no-print">Tippe auf Kern oder Schale!</span></figcaption>
+  </figure>
+  <p class="info" id="schale-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf Kern, 1. oder 2. Schale – hier erscheint die Erklärung.</span></p>
+
+  <div class="table-wrap">
+  <table>
+    <tr><th>Stellung im PSE</th><td>IV. Hauptgruppe, 2. Periode → Ordnungszahl 6</td></tr>
+    <tr><th>Atomaufbau</th><td>6 Protonen, 6 Neutronen, 6 Elektronen · 2 Schalen: 2 | 4</td></tr>
+    <tr><th>Außenelektronen</th><td>4 – damit kann ein C-Atom bis zu 4 Bindungen zu anderen Atomen eingehen</td></tr>
+  </table>
+  </div>
+  <p>Silicium steht in derselben Hauptgruppe direkt darunter – den Vergleich findest du auf der Seite <a href="../silicium/#vergleich">Kohlenstoff und Silicium im Vergleich</a>.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Kohlenstoff: 6 p⁺, 6 n, 6 Elektronen auf 2 Schalen (2 | 4). Die <strong>4 Außenelektronen</strong> erklären, warum C-Atome so viele Bindungen eingehen – das ist der Schlüssel zu Diamant und Graphit.</div>
+</section>
+
+<!-- ============ 2 KOHLE ============ -->
+<section id="kohle">
+  <h2><span class="num">2</span> Wie entsteht Kohle? – die Inkohlung</h2>
+  <p>Kohle ist aus Pflanzen entstanden, die vor vielen Millionen Jahren in <strong>Sumpfwäldern</strong> wuchsen. Die Umwandlung zu Kohle heißt <strong>Inkohlung</strong>.</p>
+
+  <figure class="anim" id="anim-kohle">
+    <div class="a-title">Animation: Vom Sumpfwald zum Anthrazit</div>
+    <svg class="anim-live" viewBox="0 0 400 326" role="img" aria-label="Animation der Inkohlung: Pflanzen im Sumpfwald sterben ab und werden zu Torf. Sand- und Tonschichten überdecken ihn. Druck, Temperatur und Zeit steigen, Wasser und Gase entweichen. Aus Torf wird Braunkohle, dann Steinkohle, dann Anthrazit. Der Kohlenstoffgehalt steigt dabei."></svg>
+    <div class="print-only" aria-hidden="true"><svg viewBox="0 0 400 326"></svg><p class="gg">Endbild: Anthrazit – stark zusammengepresst, Kohlenstoffgehalt über 90 %.</p></div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><label class="a-lbl" for="rng-kohle">Zeit</label><input type="range" class="a-rng" id="rng-kohle" min="0" max="1000" step="1" value="0"></div>
+    <figcaption class="a-cap" aria-live="polite"></figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><strong>Pflanzen sterben ab</strong> und sinken in das Wasser des Sumpfes – dort sind sie von der Luft abgeschlossen und verrotten nicht vollständig.</li>
+    <li>Es entsteht <strong>Torf</strong>.</li>
+    <li><strong>Sand- und Tonschichten</strong> überdecken den Torf. <strong>Druck</strong> und <strong>Temperatur</strong> steigen, über lange <strong>Zeit</strong>.</li>
+    <li><strong>Wasser und Gase</strong> werden herausgepresst und entweichen – der Anteil an Kohlenstoff steigt.</li>
+    <li>So wird aus Torf <strong>Braunkohle</strong>, dann <strong>Steinkohle</strong> und schließlich <strong>Anthrazit</strong>.</li>
+  </ol>
+
+  <h3 id="kohlearten">Torf, Braunkohle, Steinkohle – der Kohlenstoffgehalt steigt</h3>
+  <figure class="fig-small" id="fig-carten">
+    <svg viewBox="0 0 400 250" role="group" aria-label="Balkendiagramm Kohlenstoffgehalt: Holz etwa 50 Prozent, Torf etwa 55 bis 65, Braunkohle etwa 60 bis 75, Steinkohle etwa 80 bis 90, Anthrazit über 90 Prozent"></svg>
+    <figcaption>Kohlenstoffgehalt (Massenanteil, gerundete Spannen). <span class="no-print">Tippe auf eine Zeile!</span></figcaption>
+  </figure>
+  <p class="info" id="carten-info" aria-live="polite"><span class="no-print">👆 Tippe auf eine Kohleart – hier erscheint, wie sie aussieht.</span></p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Inkohlung: Pflanzen → Torf → Braunkohle → Steinkohle → Anthrazit. Unter <strong>Luftabschluss</strong>, steigendem <strong>Druck</strong> und steigender <strong>Temperatur</strong> entweichen Wasser und Gase – der <strong>Kohlenstoffgehalt steigt</strong>.</div>
+
+  <h3>🎯 Übung: Sortiere nach dem Kohlenstoffgehalt</h3>
+  <p class="no-print">Tippe die Stoffe in der richtigen Reihenfolge an – vom <strong>kleinsten</strong> zum <strong>größten</strong> Kohlenstoffgehalt. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <div class="pool no-print" id="ord-pool"></div>
+  <ol class="ord-chain no-print" id="ord-chain"></ol>
+  <p class="no-print"><button type="button" class="btn" id="ord-reset">Neu mischen</button></p>
+  <details><summary>Lösung</summary><div class="loesung">Holz (etwa 50 %) → Torf → Braunkohle → Steinkohle → Anthrazit (über 90 %).</div></details>
+
+  <h3>🎯 Übung: Lückentext Inkohlung</h3>
+  <p class="no-print">Wähle in jeder Lücke das passende Wort – grün = richtig, rot = nochmal überlegen. <span class="score" id="lt-score" aria-live="polite"></span></p>
+  <p class="lt" id="lt">
+    Vor vielen Millionen Jahren starben in <span data-a="Sumpfwäldern" data-o="Wüsten|Sumpfwäldern|Gebirgen"></span> Pflanzen ab.
+    Im Wasser waren sie von der <span data-a="Luft" data-o="Sonne|Luft|Erde"></span> abgeschlossen und verrotteten deshalb nicht vollständig. Es entstand <span data-a="Torf" data-o="Torf|Anthrazit|Graphit"></span>.
+    Darüber lagerten sich Sand- und Tonschichten ab. <span data-a="Druck" data-o="Licht|Druck|Sauerstoff"></span> und Temperatur stiegen,
+    <span data-a="Wasser und Gase" data-o="Kohlenstoff|Wasser und Gase|Pflanzen"></span> entwichen. So wurde aus Torf zuerst <span data-a="Braunkohle" data-o="Steinkohle|Braunkohle|Anthrazit"></span>, später Steinkohle.
+    Bei der Inkohlung <span data-a="steigt" data-o="sinkt|steigt|bleibt gleich"></span> der Kohlenstoffgehalt.
+  </p>
+  <div class="fill-ctl no-print"><button type="button" class="btn primary" id="lt-check">Prüfen</button><button type="button" class="btn" id="lt-reset">Zurücksetzen</button></div>
+  <details><summary>Lösung</summary><div class="loesung">Sumpfwäldern · Luft · Torf · Druck · Wasser und Gase · Braunkohle · steigt</div></details>
+</section>
+
+<!-- ============ 3 MODIFIKATIONEN ============ -->
+<section id="modifikationen">
+  <h2><span class="num">3</span> Modifikationen – ein Element, verschiedene Stoffe</h2>
+  <p>Diamant, Graphit und Ruß sehen völlig verschieden aus – und bestehen doch alle nur aus <strong>Kohlenstoff-Atomen</strong>. Der Unterschied liegt allein in der <strong>Anordnung der Atome</strong>.</p>
+
+  <figure id="fig-mod">
+    <svg viewBox="0 0 400 220" role="group" aria-label="Kohlenstoff in der Mitte oben, Pfeile zu den drei Modifikationen Diamant, Graphit und Ruß">
+      <rect x="140" y="6" width="120" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="200" y="29" text-anchor="middle" font-weight="700" font-size="15">Kohlenstoff C</text>
+      <g stroke="var(--accent)" stroke-width="2" fill="none">
+        <path d="M170,40 L89,74"/><path d="M200,40 L200,73"/><path d="M230,40 L311,74"/>
+      </g>
+      <g fill="var(--accent)">
+        <polygon points="80,78 91.2,78.7 87.3,69.5"/><polygon points="200,82 195,72 205,72"/><polygon points="320,78 308.8,78.7 312.7,69.5"/>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="diamant" aria-label="Diamant">
+        <rect class="hl-ring" x="22" y="86" width="116" height="128" rx="10"/>
+        <rect x="22" y="86" width="116" height="128" rx="10" fill="transparent"/>
+        <polygon points="56,118 104,118 118,134 80,182 42,134" fill="#dbeafe" stroke="#475569" stroke-width="1.5"/>
+        <polygon points="56,118 68,134 92,134 104,118" fill="#eff6ff" stroke="#475569" stroke-width="1"/>
+        <polyline points="42,134 118,134" fill="none" stroke="#475569" stroke-width="1"/>
+        <polyline points="68,134 80,182 92,134" fill="none" stroke="#475569" stroke-width="1"/>
+        <text x="80" y="204" text-anchor="middle" font-weight="700" font-size="14">Diamant</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="graphit" aria-label="Graphit">
+        <rect class="hl-ring" x="142" y="86" width="116" height="128" rx="10"/>
+        <rect x="142" y="86" width="116" height="128" rx="10" fill="transparent"/>
+        <g transform="rotate(-35 200 150)">
+          <rect x="160" y="141" width="62" height="18" fill="#f2c94c" stroke="#8a6d1a" stroke-width="1.2"/>
+          <polygon points="222,141 244,150 222,159" fill="#e8c9a0" stroke="#8a6d1a" stroke-width="1.2"/>
+          <polygon points="238,147.6 244,150 238,152.4" fill="#374151"/>
+          <rect x="152" y="141" width="8" height="18" fill="#f9a8d4" stroke="#8a6d1a" stroke-width="1.2"/>
+        </g>
+        <path d="M156,182 q14,-6 28,0 t28,0" fill="none" stroke="var(--c)" stroke-width="3"/>
+        <text x="200" y="204" text-anchor="middle" font-weight="700" font-size="14">Graphit</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="russ" aria-label="Ruß">
+        <rect class="hl-ring" x="262" y="86" width="116" height="128" rx="10"/>
+        <rect x="262" y="86" width="116" height="128" rx="10" fill="transparent"/>
+        <path d="M282,182 Q320,128 358,182 Z" fill="var(--soot)" stroke="var(--soot-edge)" stroke-width="1.2"/>
+        <g fill="var(--soot)" stroke="var(--soot-edge)" stroke-width=".6">
+          <circle cx="300" cy="120" r="2.2"/><circle cx="318" cy="108" r="1.8"/><circle cx="336" cy="122" r="2"/><circle cx="326" cy="132" r="1.6"/><circle cx="308" cy="138" r="1.6"/>
+        </g>
+        <text x="320" y="204" text-anchor="middle" font-weight="700" font-size="14">Ruß</text>
+      </g>
+    </svg>
+    <figcaption>Drei Modifikationen aus dem Unterricht. <span class="no-print">Tippe auf eine Modifikation!</span></figcaption>
+  </figure>
+  <p class="info" id="mod-info" aria-live="polite"><span class="no-print">👆 Tippe auf Diamant, Graphit oder Ruß.</span></p>
+
+  <div class="box"><strong class="label">📖 Modifikation</strong>Modifikationen sind verschiedene Erscheinungsformen <strong>desselben Elements</strong>. Die Atome sind <strong>unterschiedlich angeordnet</strong> – deshalb haben die Stoffe <strong>verschiedene Eigenschaften</strong>.</div>
+  <p>Ein Nachweis, dass alle drei nur aus Kohlenstoff bestehen: Sie <strong>verbrennen</strong> in Sauerstoff alle zu Kohlenstoffdioxid – auch Diamant, wenn man ihn in reinem Sauerstoff stark erhitzt.</p>
+  <div class="eq">C + O₂ → CO₂<small>Kohlenstoff + Sauerstoff → Kohlenstoffdioxid (bei Diamant, Graphit und Ruß gleich)</small></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Modifikationen = gleiches Element, verschiedene Anordnung der Atome → verschiedene Eigenschaften. Diamant, Graphit und Ruß verbrennen alle zu CO₂.</div>
+</section>
+
+<!-- ============ 4 GITTER ============ -->
+<section id="gitter">
+  <h2><span class="num">4</span> Diamant und Graphit im Teilchenmodell</h2>
+  <p>Schalte zwischen Diamant und Graphit um und dreh das Modell. <span class="no-print">Tippe ein Atom an: Du siehst, mit wie vielen Nachbarn es verbunden ist.</span></p>
+
+  <div class="seg no-print" role="group" aria-label="Modell wählen">
+    <button type="button" class="btn seg-b" data-m="diamant" aria-pressed="true">💎 Diamant</button>
+    <button type="button" class="btn seg-b" data-m="graphit" aria-pressed="false">✏️ Graphit</button>
+  </div>
+
+  <figure class="lat-fig f-tetraeder" id="fig-diamant" data-model="diamant">
+    <p class="lat-print-title">Diamant</p>
+    <svg viewBox="0 0 400 330" role="group" aria-label="Räumliches Modell des Diamantgitters: Jedes innere C-Atom ist mit 4 Nachbarn verbunden, die einen Tetraeder bilden. Das Netz setzt sich in alle Richtungen fort."></svg>
+    <div class="keys no-print">
+      <button type="button" class="btn" data-f="tetraeder" aria-pressed="false">Tetraeder</button>
+      <button type="button" class="btn" data-f="raumnetz" aria-pressed="false">Raumnetz</button>
+      <button type="button" class="btn" data-f="rand" aria-pressed="false">Atome am Rand</button>
+    </div>
+    <figcaption>Diamant: Ausschnitt aus dem Gitter – es geht in alle Richtungen weiter. Lila: ein C-Atom mit seinen 4 Nachbarn (Tetraeder).</figcaption>
+  </figure>
+  <figure class="lat-fig off" id="fig-graphit" data-model="graphit">
+    <p class="lat-print-title">Graphit</p>
+    <svg viewBox="0 0 400 330" role="group" aria-label="Räumliches Modell des Graphitgitters: drei Schichten aus Sechsecken übereinander. Jedes innere C-Atom ist mit 3 Nachbarn in seiner Schicht verbunden. Blaue Punkte: frei bewegliche Elektronen entlang der Schichten. Gestrichelt: schwache Kräfte zwischen den Schichten."></svg>
+    <div class="keys no-print">
+      <button type="button" class="btn" data-f="schichten" aria-pressed="false">Schichten</button>
+      <button type="button" class="btn" data-f="elektronen" aria-pressed="false">bewegliche Elektronen</button>
+      <button type="button" class="btn" data-f="kraefte" aria-pressed="false">schwache Kräfte</button>
+    </div>
+    <figcaption>Graphit: Ausschnitt aus drei Schichten – sie gehen seitlich weiter. Blau: frei bewegliche Elektronen, orange gestrichelt: schwache Kräfte zwischen den Schichten.</figcaption>
+  </figure>
+  <div class="a-ctl no-print"><button type="button" class="btn" id="lat-play" aria-label="Drehen starten">▶</button><label class="a-lbl" for="lat-rng">Drehen</label><input type="range" id="lat-rng" min="0" max="359" step="1" value="30"></div>
+  <p class="info" id="lat-info" aria-live="polite"><span class="no-print">👆 Tippe ein Atom oder einen der Knöpfe unter dem Modell an.</span></p>
+
+  <div class="grid">
+    <div class="card" id="diamant"><h4>💎 Diamant</h4><ul>
+      <li>Jedes C-Atom ist mit <strong>4</strong> Nachbarn fest verbunden – sie sitzen an den Ecken eines <strong>Tetraeders</strong>.</li>
+      <li>Daraus entsteht ein durchgehendes <strong>Raumnetz</strong> (Atomgitter).</li>
+      <li>Alle 4 Außenelektronen stecken in Bindungen – <strong>keine frei beweglichen Elektronen</strong>.</li></ul></div>
+    <div class="card" id="graphit"><h4>✏️ Graphit</h4><ul>
+      <li>Jedes C-Atom ist mit <strong>3</strong> Nachbarn verbunden – es entstehen ebene <strong>Schichten aus Sechsecken</strong>.</li>
+      <li>Das 4. Außenelektron ist <strong>frei beweglich</strong> entlang der Schichten.</li>
+      <li>Zwischen den Schichten wirken nur <strong>schwache Kräfte</strong> – sie liegen weit auseinander.</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Diamant: jedes C mit 4 C verbunden, Raumnetz aus Tetraedern. Graphit: jedes C mit 3 C verbunden, Schichten aus Sechsecken mit frei beweglichen Elektronen und schwachen Kräften zwischen den Schichten.</div>
+</section>
+
+<!-- ============ 5 RUSS ============ -->
+<section id="russ">
+  <h2><span class="num">5</span> Ruß</h2>
+  <p>Ruß entsteht, wenn kohlenstoffhaltige Stoffe <strong>unvollständig verbrennen</strong> – also bei zu wenig Sauerstoff. Halte eine kalte Porzellanschale über eine Kerzenflamme: Sie wird schwarz.</p>
+  <figure id="fig-russ">
+    <svg viewBox="0 0 400 230" role="img" aria-label="Links: Kerze mit Flamme, darüber eine kalte Porzellanschale mit schwarzem Rußfleck. Rechts: Lupe auf den Ruß – winzige Bruchstücke aus Sechseckschichten liegen ungeordnet durcheinander."></svg>
+    <figcaption>Links der Versuch, rechts vereinfacht stark vergrößert: winzige Graphit-Bruchstücke, ungeordnet.</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>Eigenschaften</h4><ul><li>tiefschwarz, pulvrig</li><li>sehr feine Teilchen – große Oberfläche</li><li>brennbar (verbrennt zu CO₂)</li></ul></div>
+    <div class="card"><h4>Verwendung</h4><ul><li>Druckerschwärze, Tusche, schwarze Farben</li><li>Füllstoff in Autoreifen – macht sie schwarz und abriebfest</li></ul></div>
+  </div>
+  <div class="box achtung"><strong class="label">⚠ Genauer hingeschaut</strong>Ruß besteht aus winzigen, ungeordnet liegenden Graphit-Bruchstücken – Chemiker zählen ihn deshalb heute oft nicht als eigene Modifikation; im Unterricht und im Buch wird er als dritte Form des Kohlenstoffs geführt.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ruß entsteht bei unvollständiger Verbrennung. Er ist tiefschwarz und sehr feinteilig – deshalb steckt er in Druckerschwärze, Tusche und Autoreifen.</div>
+</section>
+
+<!-- ============ 6 STRUKTUR -> VERWENDUNG ============ -->
+<section id="struktur">
+  <h2><span class="num">6</span> Struktur → Eigenschaft → Verwendung</h2>
+  <p>Aus dem Bau kannst du die Eigenschaften ableiten – und aus den Eigenschaften die Verwendung.</p>
+
+  <p class="chain-h">💎 Diamant</p>
+  <div class="chain">
+    <div class="cb"><b>Struktur</b>jedes C mit 4 C fest verbunden, Raumnetz; keine frei beweglichen Elektronen</div><span class="ar">→</span>
+    <div class="cb"><b>Eigenschaft</b>härtester Naturstoff; Nichtleiter; farblos, durchsichtig, funkelt</div><span class="ar">→</span>
+    <div class="cb"><b>Verwendung</b>Bohrköpfe, Glasschneider, Trennscheiben für Stein; Schmuck</div>
+  </div>
+  <p class="chain-h">✏️ Graphit</p>
+  <div class="chain">
+    <div class="cb"><b>Struktur</b>Schichten, jedes C mit 3 C verbunden; schwache Kräfte zwischen den Schichten</div><span class="ar">→</span>
+    <div class="cb"><b>Eigenschaft</b>weich, Schichten gleiten aufeinander, färbt ab, fühlt sich fettig an</div><span class="ar">→</span>
+    <div class="cb"><b>Verwendung</b>Bleistiftmine, Schmiermittel (z. B. für Schlösser)</div>
+  </div>
+  <div class="chain">
+    <div class="cb"><b>Struktur</b>4. Außenelektron frei beweglich entlang der Schichten</div><span class="ar">→</span>
+    <div class="cb"><b>Eigenschaft</b>leitet den elektrischen Strom; grauschwarz, metallisch glänzend</div><span class="ar">→</span>
+    <div class="cb"><b>Verwendung</b>Elektroden, Kohlebürsten in Elektromotoren</div>
+  </div>
+  <p class="chain-h">⚫ Ruß</p>
+  <div class="chain">
+    <div class="cb"><b>Struktur</b>winzige, ungeordnete Graphit-Bruchstücke</div><span class="ar">→</span>
+    <div class="cb"><b>Eigenschaft</b>tiefschwarz, sehr feine Teilchen</div><span class="ar">→</span>
+    <div class="cb"><b>Verwendung</b>Druckerschwärze, Tusche, Füllstoff in Autoreifen</div>
+  </div>
+
+  <h3>🎯 Übung: Verwendung und Begründung zuordnen</h3>
+  <p class="no-print">Tippe links eine Verwendung an und dann rechts die passende Begründung aus der Struktur. <span class="score" id="match-score" aria-live="polite"></span></p>
+  <div class="match no-print" id="match">
+    <div class="mcol" id="match-l"></div>
+    <div class="mcol" id="match-r"></div>
+  </div>
+  <details><summary>Lösung</summary><div class="loesung" id="match-sol"></div></details>
+
+  <h3>🎯 Übung: Tabelle Diamant / Graphit – füll sie aus!</h3>
+  <p class="no-print">Wähle in jeder Zelle die passende Angabe – grün = richtig, rot = nochmal überlegen. <span class="score" id="fill-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="fill">
+    <tr><th>Merkmal</th><th>Diamant</th><th>Graphit</th></tr>
+    <tr data-opts="3|4"><td><strong>Bindungen je C-Atom</strong></td><td data-a="4"></td><td data-a="3"></td></tr>
+    <tr data-opts="Raumnetz aus Tetraedern|Schichten aus Sechsecken"><td><strong>Anordnung der Atome</strong></td><td data-a="Raumnetz aus Tetraedern"></td><td data-a="Schichten aus Sechsecken"></td></tr>
+    <tr data-opts="keine|ja, entlang der Schichten"><td><strong>frei bewegliche Elektronen</strong></td><td data-a="keine"></td><td data-a="ja, entlang der Schichten"></td></tr>
+    <tr data-opts="sehr hart|weich"><td><strong>Härte</strong></td><td data-a="sehr hart"></td><td data-a="weich"></td></tr>
+    <tr data-opts="Leiter|Nichtleiter"><td><strong>Elektrische Leit&shy;fähigkeit</strong></td><td data-a="Nichtleiter"></td><td data-a="Leiter"></td></tr>
+    <tr data-opts="farblos, durchsichtig|grauschwarz, glänzend"><td><strong>Aussehen</strong></td><td data-a="farblos, durchsichtig"></td><td data-a="grauschwarz, glänzend"></td></tr>
+    <tr data-opts="Bohrer, Glasschneider, Schmuck|Bleistift, Schmiermittel, Elektroden"><td><strong>Verwendung</strong></td><td data-a="Bohrer, Glasschneider, Schmuck"></td><td data-a="Bleistift, Schmiermittel, Elektroden"></td></tr>
+    <tr data-opts="Kohlenstoffdioxid|Wasser"><td><strong>Verbrennungs&shy;produkt</strong></td><td data-a="Kohlenstoffdioxid"></td><td data-a="Kohlenstoffdioxid"></td></tr>
+  </table>
+  </div>
+  <div class="fill-ctl no-print">
+    <button type="button" class="btn primary" id="fill-check">Prüfen</button>
+    <button type="button" class="btn" id="fill-solve">Lösung zeigen</button>
+    <button type="button" class="btn" id="fill-reset">Zurücksetzen</button>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Struktur bestimmt die Eigenschaften, die Eigenschaften bestimmen die Verwendung: Diamant ist hart (Raumnetz) → Bohrer; Graphit ist weich und leitet (Schichten, bewegliche Elektronen) → Bleistift und Elektroden.</div>
+</section>
+
+<!-- ============ 7 AUSBLICK ============ -->
+<section id="ausblick">
+  <h2><span class="num">7</span> Ausblick: Fullerene und Graphen</h2>
+  <div class="grid">
+    <div class="card"><h4>⚽ Fullerene</h4><p>Kugelförmige Moleküle aus Kohlenstoff-Atomen. Das bekannteste, C₆₀, besteht aus 60 C-Atomen in Fünf- und Sechsecken – es sieht aus wie ein Fußball.</p></div>
+    <div class="card"><h4>🕸️ Graphen</h4><p>Eine einzige Graphit-Schicht, nur ein Atom dick. Sehr reißfest und ein guter elektrischer Leiter – wird für die Elektronik der Zukunft erforscht.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Fullerene und Graphen sind weitere Formen des Kohlenstoffs – wieder gilt: andere Anordnung der Atome, andere Eigenschaften.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <p>Zum Wiederholen für die Leistungskontrolle Kohlenstoff-Modifikationen.</p>
+
+  <h3>🎯 Richtig oder falsch?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf „richtig“ oder „falsch“. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div id="rf">
+    <div class="sort-item" data-answer="falsch"><p>a) Diamant und Graphit bestehen aus verschiedenen Elementen.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> Beide bestehen nur aus Kohlenstoff – die Atome sind verschieden angeordnet.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Im Graphit ist jedes C-Atom mit 3 anderen C-Atomen verbunden.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig.</strong> Das 4. Außenelektron ist frei beweglich.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Diamant leitet den elektrischen Strom gut.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> Alle Außenelektronen stecken in Bindungen – Diamant ist ein Nichtleiter.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Die Schichten im Graphit halten nur schwach zusammen.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig.</strong> Deshalb gleiten sie aufeinander – Graphit ist weich.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Steinkohle enthält mehr Kohlenstoff als Braunkohle.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> etwa 80–90 % gegenüber etwa 60–75 %.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Torf entsteht, wenn Pflanzen an der Luft vollständig verrotten.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> Torf entsteht unter Luftabschluss im Wasser des Sumpfes.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>g) Diamant verbrennt in reinem Sauerstoff zu Kohlenstoffdioxid.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig.</strong> Das zeigt: Diamant ist reiner Kohlenstoff.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>h) Ruß entsteht bei unvollständiger Verbrennung.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> bei zu wenig Sauerstoff, z. B. an einer rußenden Kerze.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>i) Ein Kohlenstoff-Atom hat 6 Außenelektronen.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> 6 Elektronen insgesamt, davon 4 Außenelektronen (Schalen 2 | 4).</div></div>
+  </div>
+
+  <h3>✍️ Aufgaben</h3>
+  <details><summary>1. Beschreibe den Atombau des Kohlenstoffs.</summary>
+    <div class="loesung">6 Protonen und 6 Neutronen im Kern, 6 Elektronen auf 2 Schalen (2 | 4). IV. Hauptgruppe, 2. Periode → 4 Außenelektronen.</div></details>
+  <details><summary>2. Erkläre, was man unter Modifikationen versteht. Nenne die drei Modifikationen aus dem Unterricht.</summary>
+    <div class="loesung">Modifikationen sind verschiedene Erscheinungsformen desselben Elements. Die Atome sind unterschiedlich angeordnet, deshalb haben die Stoffe verschiedene Eigenschaften. Beim Kohlenstoff: Diamant, Graphit, Ruß.</div></details>
+  <details><summary>3. Beschreibe die Entstehung von Steinkohle.</summary>
+    <div class="loesung">Pflanzen in Sumpfwäldern sterben ab und werden im Wasser unter Luftabschluss zu Torf. Sand- und Tonschichten überdecken den Torf. Über sehr lange Zeit steigen Druck und Temperatur, Wasser und Gase entweichen. Aus Torf wird Braunkohle, daraus Steinkohle. Der Kohlenstoffgehalt steigt.</div></details>
+  <details><summary>4. Beschreibe den Bau von Diamant und Graphit.</summary>
+    <div class="loesung"><strong>Diamant:</strong> Jedes C-Atom ist mit 4 anderen fest verbunden (Tetraeder) – ein Raumnetz. <strong>Graphit:</strong> Jedes C-Atom ist mit 3 anderen verbunden, es entstehen Schichten aus Sechsecken. Das 4. Außenelektron ist frei beweglich. Zwischen den Schichten wirken nur schwache Kräfte.</div></details>
+  <details><summary>5. Erkläre, warum Graphit den Strom leitet, Diamant aber nicht.</summary>
+    <div class="loesung">Im Graphit nutzt jedes C-Atom nur 3 seiner 4 Außenelektronen für Bindungen. Das 4. Elektron ist frei beweglich und kann den Strom transportieren. Im Diamant stecken alle 4 Außenelektronen in Bindungen – es gibt keine frei beweglichen Elektronen.</div></details>
+  <details><summary>6. Erkläre, warum man mit einem Bleistift schreiben kann.</summary>
+    <div class="loesung">Die Graphit-Schichten halten nur schwach zusammen. Beim Schreiben gleiten Schichten ab und bleiben auf dem Papier haften.</div></details>
+  <details><summary>7. Begründe, warum Diamant für Bohrköpfe verwendet wird.</summary>
+    <div class="loesung">Diamant ist der härteste Naturstoff, weil jedes C-Atom mit 4 Nachbarn fest verbunden ist und ein durchgehendes Raumnetz entsteht. Er kann deshalb selbst harte Gesteine bohren und schneiden.</div></details>
+  <details><summary>8. Wie kannst du nachweisen, dass Diamant, Graphit und Ruß aus Kohlenstoff bestehen?</summary>
+    <div class="loesung">Man verbrennt sie in Sauerstoff. Es entsteht jeweils Kohlenstoffdioxid (C + O₂ → CO₂). Das CO₂ weist man mit Kalkwasser nach – es wird trüb.</div></details>
+  <details><summary>9. Ordne Torf, Braunkohle und Steinkohle nach dem Kohlenstoffgehalt und begründe.</summary>
+    <div class="loesung">Torf (etwa 55–65 %) &lt; Braunkohle (etwa 60–75 %) &lt; Steinkohle (etwa 80–90 %). Je länger und stärker Druck und Temperatur wirken, desto mehr Wasser und Gase entweichen – der Anteil an Kohlenstoff steigt.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann den Atombau des Kohlenstoffs beschreiben (6 p⁺, 6 n, Schalen 2 | 4, 4 Außenelektronen).</label></li>
+    <li><label><input type="checkbox"> Ich kann die Entstehung der Kohle (Inkohlung) in der richtigen Reihenfolge beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Torf, Braunkohle, Steinkohle und Anthrazit nach dem Kohlenstoffgehalt ordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, was eine Modifikation ist.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Modifikationen Diamant, Graphit und Ruß nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Bau von Diamant beschreiben (4 Bindungen, Tetraeder, Raumnetz).</label></li>
+    <li><label><input type="checkbox"> Ich kann den Bau von Graphit beschreiben (3 Bindungen, Schichten, bewegliche Elektronen, schwache Kräfte).</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, warum Graphit den Strom leitet und Diamant nicht.</label></li>
+    <li><label><input type="checkbox"> Ich kann von der Struktur auf Eigenschaften und Verwendungen schließen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wie Ruß entsteht und wofür man ihn verwendet.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, dass alle Modifikationen zu Kohlenstoffdioxid verbrennen.</label></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Chemie</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Click-info helper: tap a .hot part -> text in the info box ----------
+  function clickInfo(fig, info, TEXT) {
+    $$(".hot", fig).forEach(function (g) {
+      function pick() {
+        $$(".hot.sel", fig).forEach(function (o) { o.classList.remove("sel"); });
+        g.classList.add("sel");
+        info.classList.add("has");
+        info.innerHTML = TEXT[g.getAttribute("data-k")];
+      }
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+  clickInfo($("#fig-schale"), $("#schale-info"), {
+    kern: "<strong>Atomkern:</strong> 6 Protonen (p⁺) und 6 Neutronen (n). Die 6 Protonen machen das Atom zum Kohlenstoff – Ordnungszahl 6.",
+    s1: "<strong>1. Schale:</strong> 2 Elektronen – mehr passen auf die innerste Schale nicht.",
+    s2: "<strong>2. Schale (Außenschale):</strong> 4 Außenelektronen. Ein C-Atom kann damit bis zu 4 Bindungen eingehen: Im Diamant nutzt es alle 4, im Graphit nur 3 – das 4. Elektron bleibt frei beweglich."
+  });
+  clickInfo($("#fig-mod"), $("#mod-info"), {
+    diamant: "<strong>Diamant:</strong> farblos, durchsichtig, härtester Naturstoff, leitet den Strom nicht. Jedes C-Atom hat 4 Nachbarn (<a href=\"#diamant\">mehr</a>).",
+    graphit: "<strong>Graphit:</strong> grauschwarz, metallisch glänzend, weich, färbt ab, leitet den Strom. Schichten aus Sechsecken (<a href=\"#graphit\">mehr</a>).",
+    russ: "<strong>Ruß:</strong> tiefschwarzes, sehr feines Pulver. Entsteht bei unvollständiger Verbrennung (<a href=\"#russ\">mehr</a>)."
+  });
+
+  // ---------- Bar chart: carbon content of the coal types ----------
+  var CART = [
+    ["Holz", 48, 52, "etwa 50 %", "<strong>Holz und Pflanzen:</strong> der Ausgangsstoff. Etwa die Hälfte ist Kohlenstoff, dazu viel Sauerstoff, Wasserstoff und Wasser."],
+    ["Torf", 55, 65, "etwa 55–65 %", "<strong>Torf:</strong> braun, weich und faserig – man erkennt noch Pflanzenreste. Enthält viel Wasser. Torf bildet sich auch heute noch in Mooren."],
+    ["Braunkohle", 60, 75, "etwa 60–75 %", "<strong>Braunkohle:</strong> braun bis schwarzbraun, erdig, enthält noch viel Wasser. Im Süden Sachsen-Anhalts wird sie im Tagebau abgebaut und vor allem in Kraftwerken verbrannt."],
+    ["Steinkohle", 80, 90, "etwa 80–90 %", "<strong>Steinkohle:</strong> schwarz, hart, glänzend. Stärker inkohlt als Braunkohle – sie liefert beim Verbrennen mehr Wärme. Aus Steinkohle macht man Koks."],
+    ["Anthrazit", 91, 98, "über 90 %", "<strong>Anthrazit:</strong> die am stärksten inkohlte Kohle – tiefschwarz, stark glänzend, sehr hart."]
+  ];
+  (function () {
+    var X0 = 104, X1 = 384, s = "";
+    function xp(v) { return X0 + (v - 40) / 60 * (X1 - X0); } // axis 40..100 %
+    [40, 50, 60, 70, 80, 90, 100].forEach(function (v) {
+      s += '<line x1="' + f1(xp(v)) + '" y1="16" x2="' + f1(xp(v)) + '" y2="216" stroke="var(--border)"/>' +
+           '<text x="' + f1(xp(v)) + '" y="232" text-anchor="middle" font-size="12" class="mut">' + v + "</text>";
+    });
+    s += '<text x="384" y="247" text-anchor="end" font-size="12" class="mut">Kohlenstoffgehalt in %</text>';
+    CART.forEach(function (c, i) {
+      var y = 22 + i * 40, x1 = xp(c[1]), x2 = xp(c[2]), lab = x2 + 6 + 78 > X1 + 12;
+      s += '<g class="hot" tabindex="0" role="button" data-k="' + i + '" aria-label="' + c[0] + ", " + c[3] + '">' +
+        '<rect class="hl-ring" x="2" y="' + (y - 4) + '" width="394" height="34" rx="6"/>' +
+        '<rect x="2" y="' + (y - 4) + '" width="394" height="34" fill="transparent"/>' +
+        '<text x="6" y="' + (y + 18) + '" font-size="14" font-weight="700">' + c[0] + "</text>" +
+        '<rect x="' + f1(x1) + '" y="' + (y + 4) + '" width="' + f1(Math.max(8, x2 - x1)) + '" height="18" rx="5" fill="var(--accent)" opacity="' + f1(0.45 + 0.13 * i) + '"/>' +
+        '<text x="' + f1(lab ? x1 - 6 : x2 + 6) + '" y="' + (y + 18) + '" font-size="12.5"' + (lab ? ' text-anchor="end"' : "") + ">" + c[3] + "</text></g>";
+    });
+    $("#fig-carten svg").innerHTML = s;
+    var T = {}; CART.forEach(function (c, i) { T[i] = c[4]; });
+    clickInfo($("#fig-carten"), $("#carten-info"), T);
+  })();
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  function anim(id, cfg) {
+    var host = document.getElementById(id);
+    var svg = host.querySelector(".anim-live"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    // static end frame for printing, independent of beforeprint
+    host.querySelector(".print-only svg").innerHTML = cfg.frame(1);
+    function show() {
+      svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t);
+      if (cfg.expose) cfg.expose(host, t);
+    }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+  }
+
+  // ---------- Animation: coalification (Inkohlung) ----------
+  var STAGES = [
+    { n: "Sumpfwald", t0: 0, c: "Pflanzen: etwa 50 %" },
+    { n: "Torf", t0: 0.2, c: "etwa 55–65 %" },
+    { n: "Braunkohle", t0: 0.4, c: "etwa 60–75 %" },
+    { n: "Steinkohle", t0: 0.62, c: "etwa 80–90 %" },
+    { n: "Anthrazit", t0: 0.84, c: "über 90 %" }
+  ];
+  // carbon content: piecewise linear between strictly increasing anchors -> strictly monotone in t
+  var C_ANCHOR = [[0, 50], [0.2, 55], [0.4, 61], [0.62, 76], [0.84, 90], [1, 96]];
+  function cGehalt(t) {
+    t = clamp01(t);
+    for (var i = 1; i < C_ANCHOR.length; i++) {
+      var a = C_ANCHOR[i - 1], b = C_ANCHOR[i];
+      if (t <= b[0]) return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+    }
+    return C_ANCHOR[C_ANCHOR.length - 1][1];
+  }
+  function stageOf(t) { var k = 0; STAGES.forEach(function (s, i) { if (t >= s.t0) k = i; }); return k; }
+  // layer colour from plant litter (green-brown) to anthracite (black)
+  var COLS = [[0, [96, 112, 52]], [0.3, [139, 94, 52]], [0.51, [96, 62, 32]], [0.73, [40, 40, 42]], [1, [14, 14, 16]]];
+  function colAt(t) {
+    for (var i = 1; i < COLS.length; i++) if (t <= COLS[i][0]) {
+      var a = COLS[i - 1], b = COLS[i], p = (t - a[0]) / (b[0] - a[0]);
+      return "rgb(" + a[1].map(function (v, k) { return Math.round(v + (b[1][k] - v) * p); }).join(",") + ")";
+    }
+    return "rgb(14,14,16)";
+  }
+  var LAYERS = ["#e3c98f", "#b9a07a", "#d8b56e", "#a99178", "#e0c48a"];
+  function tree(x, base, ang, op) {
+    if (op <= 0.01) return "";
+    return '<g opacity="' + f1(op) + '" transform="rotate(' + f1(ang) + " " + x + " " + f1(base) + ')">' +
+      '<rect x="' + (x - 4) + '" y="' + f1(base - 92) + '" width="8" height="92" fill="#6b4f2a"/>' +
+      '<ellipse cx="' + x + '" cy="' + f1(base - 98) + '" rx="22" ry="16" fill="#2f7d3a"/>' +
+      '<ellipse cx="' + (x - 12) + '" cy="' + f1(base - 84) + '" rx="13" ry="9" fill="#3c9a48"/>' +
+      '<ellipse cx="' + (x + 12) + '" cy="' + f1(base - 86) + '" rx="13" ry="9" fill="#3c9a48"/></g>';
+  }
+  function gauge(y, label, v, col) {
+    return '<text x="240" y="' + y + '" font-size="13" font-weight="600">' + label + "</text>" +
+      '<rect x="240" y="' + (y + 5) + '" width="150" height="11" rx="5.5" fill="var(--accent-soft)" stroke="var(--border)"/>' +
+      '<rect x="240" y="' + (y + 5) + '" width="' + f1(Math.max(0, 150 * v)) + '" height="11" rx="5.5" fill="' + col + '"/>';
+  }
+  anim("anim-kohle", {
+    dauer: 22000,
+    frame: function (t) {
+      var s = "", st = stageOf(t), YB = 262, X0 = 10, X1 = 226;
+      var th = t < 0.2 ? 14 + 46 * ease(t / 0.2) : 60 - 44 * ease((t - 0.2) / 0.8); // peat/coal thickness
+      var top = YB - th;
+      // scene: sky, warm bedrock, coal seam
+      s += '<rect class="k-sky" x="' + X0 + '" y="24" width="' + (X1 - X0) + '" height="' + (YB - 24) + '"/>';
+      var heat = clamp01((t - 0.2) / 0.8);
+      s += '<rect x="' + X0 + '" y="' + YB + '" width="' + (X1 - X0) + '" height="14" fill="rgb(' + Math.round(120 + 110 * heat) + "," + Math.round(120 - 60 * heat) + "," + Math.round(125 - 85 * heat) + ')"/>';
+      if (heat > 0.25) s += '<text x="' + (X1 - 4) + '" y="' + (YB + 11) + '" text-anchor="end" font-size="11" font-weight="700" style="fill:#fff">Wärme aus der Tiefe</text>';
+      s += '<rect x="' + X0 + '" y="' + f1(top) + '" width="' + (X1 - X0) + '" height="' + f1(th) + '" fill="' + colAt(t) + '" stroke="#f5f5f5" stroke-width="1"/>';
+      // swamp water while the plants die off
+      var wOp = 1 - ease((t - 0.2) / 0.14);
+      if (wOp > 0.01) s += '<rect x="' + X0 + '" y="' + f1(top - 22) + '" width="' + (X1 - X0) + '" height="22" fill="#3b82f6" opacity="' + f1(0.45 * wOp) + '"/>';
+      // trees: stand, fall, vanish into the peat
+      var fall = 80 * ease((t - 0.08) / 0.12), tOp = 1 - ease((t - 0.16) / 0.08);
+      [44, 96, 150, 200].forEach(function (x, i) { s += tree(x, top, fall, tOp); });
+      // cover layers of sand and clay, deposited one after another
+      var cover = 0, k;
+      for (k = 0; k < LAYERS.length; k++) {
+        var h = 28 * ease((t - (0.22 + k * 0.13)) / 0.1);
+        if (h > 0.2) s += '<rect x="' + X0 + '" y="' + f1(top - cover - h) + '" width="' + (X1 - X0) + '" height="' + f1(h) + '" fill="' + LAYERS[k] + '" stroke="#8a7350" stroke-width=".6"/>';
+        cover += h;
+      }
+      var cTop = top - cover;
+      if (cover > 20) s += '<text x="' + ((X0 + X1) / 2) + '" y="' + f1(cTop + 18) + '" text-anchor="middle" font-size="12" font-weight="600" paint-order="stroke" stroke="#f3e6c4" stroke-width="3" style="fill:#3b2f1e">Sand- und Tonschichten</text>';
+      // water and gases escape upwards through the layers
+      var gas = clamp01((t - 0.2) / 0.08) * (1 - clamp01((t - 0.9) / 0.1));
+      if (gas > 0.01 && cover > 6) {
+        for (k = 0; k < 7; k++) {
+          var ph = (t * 12 + k / 7) % 1, by = top - 3 - ph * (cover + 8);
+          s += '<circle cx="' + f1(26 + k * 29 + 5 * Math.sin(t * 90 + k)) + '" cy="' + f1(by) + '" r="3.2" fill="#e0f2fe" stroke="#0369a1" stroke-width="1" opacity="' + f1(gas * (1 - ph * 0.7)) + '"/>';
+        }
+      }
+      // pressure arrows on top of the cover
+      var druck = clamp01((t - 0.2) / 0.8);
+      if (druck > 0.02) [60, 118, 176].forEach(function (x) {
+        var L = 8 + 18 * druck, y2 = cTop - 3, y1 = y2 - L;
+        s += '<line x1="' + x + '" y1="' + f1(y1) + '" x2="' + x + '" y2="' + f1(y2 - 6) + '" stroke="var(--red)" stroke-width="3"/>' +
+             '<polygon points="' + (x - 6) + "," + f1(y2 - 8) + " " + (x + 6) + "," + f1(y2 - 8) + " " + x + "," + f1(y2) + '" fill="var(--red)"/>';
+      });
+      // label on the seam
+      var nm = st === 0 ? "Pflanzenreste" : STAGES[st].n;
+      if (th >= 13) s += '<text x="' + ((X0 + X1) / 2) + '" y="' + f1(top + th / 2 + 4.5) + '" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:#fff">' + nm + "</text>";
+      // clip the scene (falling trees must not reach the right panel)
+      s = '<svg x="10" y="24" width="216" height="252" viewBox="10 24 216 252" overflow="hidden">' + s + "</svg>";
+      // right panel: pressure, temperature, time, carbon content
+      s += gauge(36, "Druck", druck, "var(--red)");
+      s += gauge(70, "Temperatur", clamp01((t - 0.15) / 0.85), "var(--orange)");
+      s += gauge(104, "Zeit (Mio. Jahre)", t, "var(--accent)");
+      var c = cGehalt(t), BH = 112, BY = 150;
+      s += '<text x="240" y="142" font-size="13" font-weight="600">Kohlenstoffgehalt</text>';
+      s += '<rect x="264" y="' + BY + '" width="28" height="' + BH + '" rx="6" fill="var(--accent-soft)" stroke="var(--border)"/>';
+      s += '<rect x="264" y="' + f1(BY + BH * (1 - c / 100)) + '" width="28" height="' + f1(BH * c / 100) + '" rx="6" fill="' + colAt(t) + '" stroke="var(--text)" stroke-width="1"/>';
+      [50, 100].forEach(function (v) {
+        var ty = BY + BH * (1 - v / 100);
+        s += '<line x1="258" y1="' + f1(ty) + '" x2="264" y2="' + f1(ty) + '" stroke="var(--muted)"/><text x="256" y="' + f1(ty + 4) + '" text-anchor="end" font-size="11" class="mut">' + v + "</text>";
+      });
+      s += '<text x="302" y="190" font-size="15" font-weight="700">' + STAGES[st].n + "</text>";
+      var cl = STAGES[st].c.split(": ");
+      s += '<text x="302" y="210" font-size="12.5">' + cl[cl.length - 1] + "</text>";
+      if (cl.length > 1) s += '<text x="302" y="226" font-size="12" class="mut">(' + cl[0] + ")</text>";
+      // time line with the five stages
+      s += '<line x1="24" y1="292" x2="376" y2="292" stroke="var(--border)" stroke-width="3"/>';
+      s += '<line x1="24" y1="292" x2="' + f1(24 + 352 * t) + '" y2="292" stroke="var(--accent)" stroke-width="3"/>';
+      STAGES.forEach(function (sg, i) {
+        var end = i < STAGES.length - 1 ? STAGES[i + 1].t0 : 1, xm = 24 + 352 * (sg.t0 + end) / 2;
+        s += '<circle cx="' + f1(24 + 352 * sg.t0) + '" cy="292" r="3.5" fill="var(--muted)"/>';
+        s += '<text x="' + f1(xm) + '" y="314" text-anchor="middle" font-size="12"' + (i === st ? ' font-weight="800" style="fill:var(--accent)"' : "") + ">" + sg.n + "</text>";
+      });
+      s += '<circle cx="' + f1(24 + 352 * t) + '" cy="292" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>';
+      return s;
+    },
+    text: function (t) {
+      var st = stageOf(t);
+      if (st === 0) return t < 0.1 ? "1) Sumpfwald: Riesige Pflanzen wachsen im feuchten, warmen Sumpf." : "2) Die Pflanzen sterben ab und sinken ins Wasser. Dort sind sie von der Luft abgeschlossen und verrotten nicht vollständig.";
+      if (st === 1) return "3) Torf: Die Pflanzenreste werden zu Torf. Erste Sand- und Tonschichten lagern sich darüber ab.";
+      if (st === 2) return "4) Braunkohle: Immer mehr Schichten drücken von oben, Temperatur und Druck steigen. Wasser und Gase entweichen.";
+      if (st === 3) return "5) Steinkohle: Nach noch längerer Zeit ist die Schicht stark zusammengepresst – schwarz, hart, kohlenstoffreich.";
+      return "6) Anthrazit: die am stärksten inkohlte Kohle. Der Kohlenstoffgehalt liegt über 90 %.";
+    },
+    expose: function (host, t) {
+      host.setAttribute("data-t", t.toFixed(3));
+      host.setAttribute("data-stage", STAGES[stageOf(t)].n);
+      host.setAttribute("data-c", cGehalt(t).toFixed(4));
+    }
+  });
+
+  // ---------- Ruß figure: candle + magnified disordered graphite fragments ----------
+  (function () {
+    var s = "";
+    // candle, flame, cold porcelain dish with soot
+    s += '<rect x="70" y="150" width="40" height="66" rx="4" fill="#f4efe1" stroke="#a8a29e" stroke-width="1.5"/>';
+    s += '<line x1="90" y1="150" x2="90" y2="140" stroke="#1f2937" stroke-width="2"/>';
+    s += '<path d="M90,96 C102,116 100,136 90,142 C80,136 78,116 90,96 Z" fill="#fbbf24" stroke="#f97316" stroke-width="1.5"/>';
+    s += '<path d="M90,114 C95,124 94,134 90,138 C86,134 85,124 90,114 Z" fill="#fde68a"/>';
+    s += '<path d="M40,74 Q90,104 140,74" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>';
+    s += '<path d="M60,81 Q90,101 120,81 Q90,88 60,81 Z" fill="var(--soot)" stroke="var(--soot-edge)" stroke-width="1"/>';
+    s += '<text x="90" y="40" text-anchor="middle" font-size="12.5">kalte Porzellanschale</text>';
+    s += '<text x="90" y="56" text-anchor="middle" font-size="12.5">wird schwarz: Ruß</text>';
+    s += '<line x1="112" y1="88" x2="212" y2="98" stroke="var(--muted)" stroke-dasharray="4 3"/>';
+    // magnifier
+    var CX = 296, CY = 104, R = 84;
+    s += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/>';
+    // deterministic pseudo-random fragments (same picture on every load)
+    var seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    function hex(cx, cy, r, rot) {
+      var p = [];
+      for (var i = 0; i < 6; i++) { var a = rot + i * Math.PI / 3; p.push(f1(cx + r * Math.cos(a)) + "," + f1(cy + r * Math.sin(a))); }
+      return '<polygon points="' + p.join(" ") + '"/>';
+    }
+    var g = '<g fill="none" stroke="var(--soot-edge)" stroke-width="1.6">', n = 0, placed = [], tries = 0;
+    while (n < 14 && tries++ < 2000) {
+      var x = CX + (rnd() * 2 - 1) * (R - 22), y = CY + (rnd() * 2 - 1) * (R - 22);
+      if (Math.hypot(x - CX, y - CY) > R - 22) continue;
+      // keep fragments apart so each one stays recognisable
+      if (placed.some(function (q) { return Math.hypot(q[0] - x, q[1] - y) < 30; })) continue;
+      placed.push([x, y]);
+      var rot = rnd() * Math.PI, r = 6, rings = 1 + Math.floor(rnd() * 3);
+      for (var k = 0; k < rings; k++) {
+        var a = rot + Math.PI / 6 + k * Math.PI / 3;
+        g += hex(x + (k ? Math.sqrt(3) * r * Math.cos(a) : 0), y + (k ? Math.sqrt(3) * r * Math.sin(a) : 0), r, rot);
+      }
+      n++;
+    }
+    s += g + "</g>";
+    s += '<text x="' + CX + '" y="' + (CY + R + 17) + '" text-anchor="middle" font-size="12.5">winzige Graphit-Bruchstücke,</text>' +
+         '<text x="' + CX + '" y="' + (CY + R + 32) + '" text-anchor="middle" font-size="12.5">ungeordnet</text>';
+    $("#fig-russ svg").innerHTML = s;
+  })();
+
+  // ---------- 3D lattices: built from coordinates, projected, rotatable ----------
+  function dist2(p, q) { return (p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1]) + (p[2] - q[2]) * (p[2] - q[2]); }
+  function bondsByDistance(atoms, sameLayerOnly) {
+    var b = [];
+    for (var i = 0; i < atoms.length; i++) for (var j = i + 1; j < atoms.length; j++) {
+      if (sameLayerOnly && atoms[i].l !== atoms[j].l) continue;
+      if (Math.abs(dist2(atoms[i].p, atoms[j].p) - 1) < 1e-6) b.push([i, j]);
+    }
+    return b;
+  }
+  function diamondModel() {
+    // diamond cubic lattice, bond length 1; cluster = all atoms within 3 bond steps of a centre atom
+    var a = 4 / Math.sqrt(3), FCC = [[0, 0, 0], [0, .5, .5], [.5, 0, .5], [.5, .5, 0]], all = [], i, j, k;
+    for (i = -2; i <= 2; i++) for (j = -2; j <= 2; j++) for (k = -2; k <= 2; k++) FCC.forEach(function (f) {
+      [0, .25].forEach(function (o) { all.push([(i + f[0] + o) * a, (j + f[1] + o) * a, (k + f[2] + o) * a]); });
+    });
+    var depth = {}, front = [0], idx0 = -1;
+    all.forEach(function (p, n) { if (dist2(p, [0, 0, 0]) < 1e-9) idx0 = n; });
+    depth[idx0] = 0; front = [idx0];
+    for (var d = 1; d <= 3; d++) {
+      var nx = [];
+      front.forEach(function (n) {
+        all.forEach(function (q, m) { if (depth[m] === undefined && Math.abs(dist2(all[n], q) - 1) < 1e-6) { depth[m] = d; nx.push(m); } });
+      });
+      front = nx;
+    }
+    // orientation: a [111] direction points up (layers of the network become visible)
+    var ex = [1 / Math.SQRT2, -1 / Math.SQRT2, 0], ey = [1 / Math.sqrt(3), 1 / Math.sqrt(3), 1 / Math.sqrt(3)], ez = [-1 / Math.sqrt(6), -1 / Math.sqrt(6), 2 / Math.sqrt(6)];
+    function dot(p, e) { return p[0] * e[0] + p[1] * e[1] + p[2] * e[2]; }
+    var atoms = [];
+    Object.keys(depth).forEach(function (n) {
+      var p = all[n];
+      atoms.push({ p: [dot(p, ex), dot(p, ey), dot(p, ez)], inner: depth[n] <= 2, hl: depth[n] <= 1, centre: depth[n] === 0, l: 0 });
+    });
+    atoms.sort(function (u, v) { return (v.centre ? 1 : 0) - (u.centre ? 1 : 0); }); // centre atom first
+    var bonds = bondsByDistance(atoms, false);
+    var tet = [], nb = atoms.map(function (at, n) { return n; }).filter(function (n) { return atoms[n].hl && !atoms[n].centre; });
+    for (i = 0; i < nb.length; i++) for (j = i + 1; j < nb.length; j++) tet.push([nb[i], nb[j]]);
+    return { atoms: atoms, bonds: bonds, tet: tet, weak: [], planes: [], el: [], need: 4 };
+  }
+  function graphiteModel() {
+    // honeycomb layers (bond length 1), 24 atoms per layer around a hexagon centre, AB stacking
+    // drawn layer spacing 2.7 (real ratio about 2.4) keeps the layers apart in the oblique view
+    var H = 2.7, base = [], i, j, L;
+    for (i = -5; i <= 5; i++) for (j = -5; j <= 5; j++) {
+      var x = i * Math.sqrt(3) + j * Math.sqrt(3) / 2, z = j * 1.5;
+      base.push([x - Math.sqrt(3) / 2, z - 0.5]); base.push([x - Math.sqrt(3) / 2, z + 0.5]);
+    }
+    var patch = base.filter(function (q) { return q[0] * q[0] + q[1] * q[1] <= 7 + 1e-6; });
+    var atoms = [], planes = [];
+    for (L = 0; L < 3; L++) {
+      var shift = L === 1 ? 1 : 0, y = (1 - L) * H; // layer 0 on top
+      patch.forEach(function (q) {
+        atoms.push({ p: [q[0], y, q[1] + shift], inner: q[0] * q[0] + q[1] * q[1] <= 4 + 1e-6, l: L });
+      });
+      var poly = [];
+      for (i = 0; i < 6; i++) { var an = Math.PI / 6 + i * Math.PI / 3; poly.push([3.25 * Math.cos(an), y, 3.25 * Math.sin(an) + shift]); }
+      planes.push(poly);
+    }
+    var bonds = bondsByDistance(atoms, true);
+    // weak interlayer forces: atoms lying exactly above each other (dashed, never counted as bonds)
+    var weak = [];
+    for (i = 0; i < atoms.length; i++) for (j = 0; j < atoms.length; j++) {
+      if (atoms[j].l !== atoms[i].l + 1) continue;
+      var dx = atoms[i].p[0] - atoms[j].p[0], dz = atoms[i].p[2] - atoms[j].p[2];
+      if (dx * dx + dz * dz < 1e-6 && atoms[i].inner && atoms[j].inner) weak.push([i, j]);
+    }
+    // mobile electrons: run along inner bonds of each layer
+    var el = [];
+    bonds.forEach(function (b, n) { if (atoms[b[0]].inner && atoms[b[1]].inner && n % 3 === 0) el.push({ b: b, o: (n * 0.37) % 1 }); });
+    return { atoms: atoms, bonds: bonds, tet: [], weak: weak, planes: planes, el: el, need: 3, H: H };
+  }
+  var MODELS = { diamant: diamondModel(), graphit: graphiteModel() };
+  Object.keys(MODELS).forEach(function (k) {
+    var m = MODELS[k], R = 0, tilt = k === "graphit" ? 0.42 : 0.5;
+    m.ct = Math.cos(tilt); m.st = Math.sin(tilt); m.ar = k === "graphit" ? 8 : 11;
+    m.atoms.forEach(function (a) { R = Math.max(R, Math.sqrt(dist2(a.p, [0, 0, 0]))); });
+    m.R = R; m.dist = 4.2 * R; m.sc = 128 / R; m.cx = k === "graphit" ? 222 : 200; m.cy = 168;
+    // bond count per atom (for the info text)
+    m.cnt = m.atoms.map(function () { return 0; });
+    m.bonds.forEach(function (b) { m.cnt[b[0]]++; m.cnt[b[1]]++; });
+  });
+  function proj(m, p, th) {
+    var c = Math.cos(th), s = Math.sin(th), x1 = p[0] * c + p[2] * s, z1 = -p[0] * s + p[2] * c;
+    var y2 = p[1] * m.ct + z1 * m.st, d = z1 * m.ct - p[1] * m.st, k = m.dist / (m.dist + d);
+    return { x: m.cx + x1 * k * m.sc, y: m.cy - y2 * k * m.sc, d: d, k: k };
+  }
+  var latSel = { diamant: -1, graphit: -1 };
+  function renderLattice(name, deg, phase) {
+    var m = MODELS[name], th = deg * Math.PI / 180, P = m.atoms.map(function (a) { return proj(m, a.p, th); });
+    var items = [], sel = latSel[name];
+    function shade(d) { return 0.5 + 0.5 * clamp01(1 - (d + m.R) / (2 * m.R)); }
+    m.bonds.forEach(function (b) {
+      var p = P[b[0]], q = P[b[1]], d = (p.d + q.d) / 2, on = sel === b[0] || sel === b[1];
+      items.push([d, '<line class="bond" data-a="' + b[0] + '" data-b="' + b[1] + '" x1="' + f1(p.x) + '" y1="' + f1(p.y) + '" x2="' + f1(q.x) + '" y2="' + f1(q.y) +
+        '" stroke="' + (on ? "var(--orange)" : "var(--bond)") + '" stroke-width="' + f1((on ? 6 : m.ar * 0.38) * (p.k + q.k) / 2) + '" stroke-linecap="round" opacity="' + f1(on ? 1 : shade(d)) + '"/>']);
+    });
+    m.weak.forEach(function (w) {
+      var p = P[w[0]], q = P[w[1]];
+      items.push([(p.d + q.d) / 2 + 0.01, '<line class="weak" x1="' + f1(p.x) + '" y1="' + f1(p.y) + '" x2="' + f1(q.x) + '" y2="' + f1(q.y) + '"/>']);
+    });
+    m.tet.forEach(function (e) {
+      var p = P[e[0]], q = P[e[1]];
+      items.push([(p.d + q.d) / 2 - 0.3, '<line class="tet" x1="' + f1(p.x) + '" y1="' + f1(p.y) + '" x2="' + f1(q.x) + '" y2="' + f1(q.y) + '"/>']);
+    });
+    m.atoms.forEach(function (a, n) {
+      var p = P[n], fill = n === sel ? "var(--orange)" : a.hl ? "var(--accent)" : "url(#g-" + name + ")";
+      items.push([p.d - 0.05, '<circle class="atom" data-i="' + n + '" data-inner="' + (a.inner ? 1 : 0) + '" data-l="' + a.l + '" cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="' + f1(m.ar * p.k) +
+        '" fill="' + fill + '" stroke="var(--card)" stroke-width="1" opacity="' + f1(a.hl || n === sel ? 1 : shade(p.d)) + '"/>']);
+    });
+    m.el.forEach(function (e, n) {
+      var u = (phase + e.o) % 1, A = m.atoms[e.b[0]].p, B = m.atoms[e.b[1]].p;
+      var pt = proj(m, [A[0] + (B[0] - A[0]) * u, A[1], A[2] + (B[2] - A[2]) * u], th);
+      items.push([pt.d - 1.2, '<circle class="el" cx="' + f1(pt.x) + '" cy="' + f1(pt.y) + '" r="' + f1(4.6 * pt.k) + '" stroke="var(--card)" stroke-width="1"/>']);
+    });
+    items.sort(function (u, v) { return v[0] - u[0]; });
+    var s = '<defs><radialGradient id="g-' + name + '" cx="35%" cy="35%" r="70%"><stop offset="0" style="stop-color:var(--c-hi)"/><stop offset="1" style="stop-color:var(--c)"/></radialGradient></defs>';
+    m.planes.forEach(function (poly) {
+      s += '<polygon class="plane" points="' + poly.map(function (q) { var p = proj(m, q, th); return f1(p.x) + "," + f1(p.y); }).join(" ") + '"/>';
+    });
+    s += items.map(function (it) { return it[1]; }).join("");
+    if (name === "graphit") {
+      // fixed labels: layer centres project to fixed heights
+      [0, 1, 2].forEach(function (L) {
+        var y = proj(m, [0, (1 - L) * m.H, 0], 0).y;
+        s += '<text x="4" y="' + f1(y + 4) + '" font-size="12" font-weight="700" style="fill:var(--accent)">Schicht</text>';
+        if (L < 2) {
+          var y2 = proj(m, [0, (0.5 - L) * m.H, 0], 0).y;
+          s += '<text x="4" y="' + f1(y2 + 4) + '" font-size="11.5" style="fill:var(--orange)">↕ schwach</text>';
+        }
+      });
+    }
+    var svg = $("#fig-" + name + " svg");
+    svg.innerHTML = s;
+    var fig = $("#fig-" + name);
+    fig.setAttribute("data-angle", Math.round(deg));
+    fig.setAttribute("data-atoms", m.atoms.length);
+  }
+  // latAuto: the viewer wants to rotate (auto on load, never under reduced motion); it only runs while visible
+  var latAng = 30, latPhase = 0, latRun = false, latAuto = !reduce, latLast = 0, latVisible = !("IntersectionObserver" in window);
+  var latRng = $("#lat-rng"), latBtn = $("#lat-play"), latInfo = $("#lat-info");
+  function latRender() { renderLattice("diamant", latAng, latPhase); renderLattice("graphit", latAng, latPhase); latRng.value = Math.round(latAng) % 360; }
+  function latSetBtn() { latBtn.textContent = latRun ? "⏸" : "▶"; latBtn.setAttribute("aria-label", latRun ? "Drehen anhalten" : "Drehen starten"); }
+  function latTick(ts) {
+    if (!latRun) return;
+    if (latLast) { var dt = Math.min(100, ts - latLast); latAng = (latAng + dt * 0.018) % 360; latPhase = (latPhase + dt * 0.0005) % 1; }
+    latLast = ts; latRender();
+    if (latVisible) requestAnimationFrame(latTick); else { latRun = false; latSetBtn(); }
+  }
+  function latStart() { if (latRun) return; latRun = true; latLast = 0; latSetBtn(); requestAnimationFrame(latTick); }
+  latBtn.addEventListener("click", function () { if (latRun) { latRun = false; latAuto = false; latSetBtn(); } else { latAuto = true; latStart(); } });
+  latRng.addEventListener("input", function () { latRun = false; latAuto = false; latSetBtn(); latAng = +latRng.value; latRender(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { latVisible = e.isIntersecting; if (latVisible && latAuto) latStart(); });
+    }, { threshold: 0.3 }).observe($("#gitter"));
+  }
+  latRender(); latSetBtn();
+  // model switch (screen only: print shows both models)
+  function showModel(name) {
+    $$(".seg-b").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-m") === name ? "true" : "false"); });
+    $$(".lat-fig").forEach(function (f) { f.classList.toggle("off", f.getAttribute("data-model") !== name); });
+    latInfo.classList.remove("has");
+    latInfo.innerHTML = name === "diamant" ? "💎 Diamant: Tippe ein Atom an – innen hat jedes 4 Nachbarn." : "✏️ Graphit: Tippe ein Atom an – innen hat jedes 3 Nachbarn in seiner Schicht.";
+  }
+  $$(".seg-b").forEach(function (b) { b.addEventListener("click", function () { showModel(b.getAttribute("data-m")); }); });
+  // click an atom -> its bonds are highlighted, info shows the count
+  ["diamant", "graphit"].forEach(function (name) {
+    var fig = $("#fig-" + name), m = MODELS[name];
+    // pointerdown: the SVG is redrawn every frame while rotating, a click could lose its target
+    $("svg", fig).addEventListener("pointerdown", function (e) {
+      var c = e.target.closest ? e.target.closest(".atom") : null;
+      if (!c) return;
+      if (latRun) { latRun = false; latAuto = false; latSetBtn(); }
+      var n = +c.getAttribute("data-i"), cnt = m.cnt[n];
+      latSel[name] = n; latRender();
+      latInfo.classList.add("has");
+      if (m.atoms[n].inner) latInfo.innerHTML = "Dieses C-Atom ist mit <strong>" + cnt + "</strong> anderen C-Atomen verbunden – so wie jedes Atom im Inneren " + (name === "diamant" ? "des Diamanten." : "einer Graphit-Schicht. Sein 4. Außenelektron ist frei beweglich.");
+      else latInfo.innerHTML = "Randatom: Im Bild hat es nur " + cnt + " Bindung" + (cnt === 1 ? "" : "en") + ", weil der Ausschnitt hier endet. Im echten Kristall geht das Gitter weiter – dort hat es auch " + m.need + ".";
+    });
+  });
+  var KEYS = {
+    tetraeder: "<strong>Tetraeder:</strong> Die 4 Nachbarn eines C-Atoms (lila) bilden die Ecken eines Tetraeders – einer Pyramide aus 4 gleichen Dreiecken. Das C-Atom sitzt genau in der Mitte.",
+    raumnetz: "<strong>Raumnetz:</strong> Jedes C-Atom ist in alle Richtungen fest gebunden. Es gibt keine Schicht, die abgleiten könnte – Diamant ist deshalb extrem hart.",
+    rand: "<strong>Atome am Rand:</strong> Das Bild zeigt nur einen kleinen Ausschnitt. Am Rand fehlen Nachbarn, die außerhalb des Bildes liegen – im echten Diamant hat jedes C-Atom 4.",
+    schichten: "<strong>Schichten:</strong> Die C-Atome bilden ebene Sechseck-Waben. Jedes C-Atom hat 3 Nachbarn in seiner Schicht.",
+    elektronen: "<strong>Frei bewegliche Elektronen:</strong> Jedes C-Atom nutzt nur 3 seiner 4 Außenelektronen für Bindungen. Das 4. kann sich entlang der Schichten frei bewegen – Graphit leitet den Strom.",
+    kraefte: "<strong>Schwache Kräfte:</strong> Zwischen den Schichten gibt es keine festen Bindungen, der Abstand ist mehr als doppelt so groß wie in der Schicht. Die Schichten gleiten leicht aufeinander – Graphit ist weich und färbt ab."
+  };
+  $$(".keys .btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var fig = b.closest(".lat-fig"), f = b.getAttribute("data-f");
+      $$(".keys .btn", fig).forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      ["tetraeder", "raumnetz", "rand", "schichten", "elektronen", "kraefte"].forEach(function (k) { fig.classList.toggle("f-" + k, k === f); });
+      latInfo.classList.add("has"); latInfo.innerHTML = KEYS[f];
+    });
+  });
+  // anchors #diamant / #graphit also switch the model
+  function fromHash() { if (location.hash === "#graphit") showModel("graphit"); else if (location.hash === "#diamant") showModel("diamant"); }
+  window.addEventListener("hashchange", fromHash); fromHash();
+
+  // ---------- Sorting: coal types by carbon content ----------
+  var ORDER = ["Holz", "Torf", "Braunkohle", "Steinkohle", "Anthrazit"];
+  var pool = $("#ord-pool"), chain = $("#ord-chain"), oScore = $("#ord-score"), next = 0, errors = 0;
+  function oUpdate() { oScore.textContent = next === ORDER.length ? "Geschafft – mit " + errors + " Fehlversuch" + (errors === 1 ? "" : "en") + "! 🎉" : next + " von " + ORDER.length + " richtig eingereiht"; }
+  function ordStart() {
+    next = 0; errors = 0; pool.innerHTML = ""; chain.innerHTML = "";
+    shuffle(ORDER).forEach(function (w) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = w;
+      b.addEventListener("click", function () {
+        if (w === ORDER[next]) {
+          next++; b.disabled = true;
+          var li = document.createElement("li"); li.textContent = w; chain.appendChild(li);
+        } else {
+          errors++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600);
+        }
+        oUpdate();
+      });
+      pool.appendChild(b);
+    });
+    oUpdate();
+  }
+  $("#ord-reset").addEventListener("click", ordStart);
+  ordStart();
+
+  // ---------- Gap text with selects ----------
+  var gaps = $$("#lt span[data-a]"), ltScore = $("#lt-score");
+  gaps.forEach(function (sp, i) {
+    var sel = document.createElement("select");
+    sel.setAttribute("aria-label", "Lücke " + (i + 1));
+    sel.innerHTML = '<option value="">…</option>' + sp.getAttribute("data-o").split("|").map(function (o) { return "<option>" + o + "</option>"; }).join("");
+    sel.addEventListener("change", function () {
+      var ok = sel.value === sp.getAttribute("data-a");
+      sel.classList.toggle("ok", !!sel.value && ok); sel.classList.toggle("bad", !!sel.value && !ok);
+    });
+    sp.appendChild(sel);
+  });
+  $("#lt-check").addEventListener("click", function () {
+    var right = 0;
+    gaps.forEach(function (sp) { var sel = $("select", sp), ok = sel.value === sp.getAttribute("data-a"); if (ok) right++; sel.classList.toggle("ok", ok); sel.classList.toggle("bad", !ok); });
+    ltScore.textContent = right + " von " + gaps.length + " Lücken richtig" + (right === gaps.length ? " – perfekt! 🎉" : "");
+  });
+  $("#lt-reset").addEventListener("click", function () {
+    ltScore.textContent = "";
+    gaps.forEach(function (sp) { var sel = $("select", sp); sel.value = ""; sel.classList.remove("ok", "bad"); });
+  });
+
+  // ---------- Matching: use <-> reason from the structure ----------
+  var PAIRS = [
+    ["Bohrköpfe und Glasschneider", "Diamant ist der härteste Naturstoff – jedes C-Atom ist mit 4 Nachbarn fest verbunden."],
+    ["Schmuckstein", "Diamant ist durchsichtig, funkelt und ist so hart, dass er kaum zerkratzt."],
+    ["Bleistiftmine", "Graphit-Schichten halten nur schwach zusammen, gleiten ab und bleiben auf dem Papier."],
+    ["Schmiermittel für Schlösser", "Graphit-Schichten gleiten leicht aufeinander."],
+    ["Elektroden", "Graphit leitet den Strom – das 4. Außenelektron ist frei beweglich."],
+    ["Druckerschwärze und Tusche", "Ruß ist tiefschwarz und besteht aus sehr feinen Teilchen."],
+    ["Füllstoff in Autoreifen", "Ruß aus feinen Teilchen macht den Gummi schwarz und abriebfest."]
+  ];
+  var mL = $("#match-l"), mR = $("#match-r"), mScore = $("#match-score"), pickL = null, pickR = null, mDone = 0;
+  $("#match-sol").innerHTML = PAIRS.map(function (p) { return "<strong>" + p[0] + ":</strong> " + p[1]; }).join("<br>");
+  function mUpdate() { mScore.textContent = mDone + " von " + PAIRS.length + " Paaren" + (mDone === PAIRS.length ? " – perfekt! 🎉" : ""); }
+  function tryMatch() {
+    if (!pickL || !pickR) return;
+    var L = pickL, R = pickR;
+    pickL = pickR = null;
+    if (L.dataset.i === R.dataset.i) {
+      mDone++;
+      [L, R].forEach(function (b) { b.classList.add("ok"); b.disabled = true; b.setAttribute("aria-pressed", "false"); });
+      R.insertAdjacentHTML("afterbegin", "<span class=\"pairnum\">✓</span>");
+      R.insertAdjacentText("beforeend", " (" + L.textContent + ")");
+      mUpdate();
+    } else {
+      [L, R].forEach(function (b) { b.classList.add("bad"); b.setAttribute("aria-pressed", "false"); });
+      setTimeout(function () { L.classList.remove("bad"); R.classList.remove("bad"); }, 600);
+    }
+  }
+  function mk(col, text, i, side) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = text; b.dataset.i = i; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      $$("button", col).forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      if (side === "l") pickL = b; else pickR = b;
+      tryMatch();
+    });
+    col.appendChild(b);
+  }
+  shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mL, PAIRS[i][0], i, "l"); });
+  shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mR, PAIRS[i][1], i, "r"); });
+  mUpdate();
+
+  // ---------- Fill-in table diamond / graphite ----------
+  var fill = $("#fill"), fillCells = $$("td[data-a]", fill), fillScore = $("#fill-score");
+  fillCells.forEach(function (td) {
+    var opts = td.parentNode.getAttribute("data-opts").split("|");
+    var sel = document.createElement("select");
+    sel.className = "no-print";
+    sel.setAttribute("aria-label", td.parentNode.cells[0].textContent + " – " + (td.cellIndex === 1 ? "Diamant" : "Graphit"));
+    sel.innerHTML = '<option value="">– wählen –</option>' + opts.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+    sel.addEventListener("change", function () {
+      var ok = sel.value === td.getAttribute("data-a");
+      td.classList.toggle("ok", !!sel.value && ok); td.classList.toggle("bad", !!sel.value && !ok);
+    });
+    var ans = document.createElement("span");
+    ans.className = "ans"; ans.textContent = td.getAttribute("data-a");
+    td.appendChild(sel); td.appendChild(ans);
+  });
+  $("#fill-check").addEventListener("click", function () {
+    var right = 0;
+    fillCells.forEach(function (td) {
+      var ok = $("select", td).value === td.getAttribute("data-a");
+      if (ok) right++;
+      td.classList.toggle("ok", ok); td.classList.toggle("bad", !ok);
+    });
+    fillScore.textContent = right + " von " + fillCells.length + " Zellen richtig" + (right === fillCells.length ? " – perfekt! 🎉" : "");
+  });
+  $("#fill-solve").addEventListener("click", function () { fill.classList.add("solved"); });
+  $("#fill-reset").addEventListener("click", function () {
+    fill.classList.remove("solved"); fillScore.textContent = "";
+    fillCells.forEach(function (td) { td.classList.remove("ok", "bad"); $("select", td).value = ""; });
+  });
+
+  // ---------- True / false ----------
+  var rfItems = $$("#rf .sort-item"), rfScore = $("#rf-score");
+  function rfUpdate() {
+    var done = 0, right = 0;
+    rfItems.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+    rfScore.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === rfItems.length ? " – alle bearbeitet!" : "") : "";
+  }
+  rfItems.forEach(function (it) {
+    var box = $(".sort-btns", it);
+    ["richtig", "falsch"].forEach(function (l) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        var ok = l === it.dataset.answer;
+        $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+        b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+        // only the first attempt counts for the score
+        if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+        if (ok) it.classList.add("done");
+        rfUpdate();
+      });
+      box.appendChild(b);
+    });
+  });
+
+  // ---------- Checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "chemie9-kohlenstoff-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+})();
+</script>
+</body>
+</html>
