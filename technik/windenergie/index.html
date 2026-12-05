@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windenergie – Technik Klasse 9</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #475569; --accent-soft: #e9edf2;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --blue: #2563a8; --blue-soft: #e4eefa;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #dde1ea;
+    --wire: #3b4252; --glow: #facc15; --core: #8a8f99;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #a5b4c8; --accent-soft: #262d38;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --blue: #7fb0f0; --blue-soft: #1b2a40;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2e3442;
+      --wire: #c9cfdb; --glow: #fde047; --core: #6b7280;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #1e293b, #475569 60%, #64748b); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--blue); background: var(--blue-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .f { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 1.08em; }
+  .big { font-size: 1.25rem; font-weight: 700; text-align: center; margin: .6rem 0; }
+
+  /* Topic map in the overview */
+  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; list-style: none; padding: 0; margin: 1rem 0; }
+  .topics a { display: block; height: 100%; text-decoration: none; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: .6rem .8rem; background: var(--bg); }
+  .topics a b { color: var(--accent); display: block; }
+
+  /* Worked examples: given / wanted / formula / calculation / answer */
+  .calc { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 10px; padding: .7rem 1rem; margin: .8rem 0; background: var(--bg); }
+  .calc h4 { margin: 0 0 .4rem; }
+  .calc p { margin: .15rem 0; }
+  .calc p > b:first-child { display: inline-block; min-width: 6.2rem; color: var(--accent); }
+  .calc .r { font-weight: 700; }
+
+  /* Figures and SVG */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg .mut { fill: var(--muted); }
+  svg .acc { fill: var(--accent); }
+  svg [data-part] { cursor: pointer; }
+  .info { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; background: var(--bg); min-height: 3em; margin-top: .4rem; }
+  .info b { color: var(--accent); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 36rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+
+  /* Sliders and readouts */
+  .ctl { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem .7rem; align-items: center; margin: .6rem 0; }
+  .ctl label { font-weight: 600; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctl output { font-weight: 700; min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .readout { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .readout span { background: var(--accent-soft); border-radius: 8px; padding: .3rem .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+  .tbl-small { font-size: .88rem; margin: .4rem 0; }
+  .tbl-small td, .tbl-small th { padding: .25rem .45rem; text-align: right; }
+
+  /* Buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns, .btnrow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #111827; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select, input[type=number], input[type=text] { font: inherit; font-size: .92rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .35rem; max-width: 100%; }
+  input[type=number] { width: 6.5rem; }
+  .ok > select, .ok > input, select.ok, input.ok { border-color: var(--green); background: var(--green-soft); }
+  .bad > select, .bad > input, select.bad, input.bad { border-color: var(--red); background: var(--red-soft); }
+  .ans { display: none; font-weight: 600; font-size: .88rem; }
+  .solved .ans { display: inline; margin-left: .3rem; }
+  .gap { line-height: 2.3; }
+
+  /* Order exercise */
+  .order { list-style: none; padding: 0; margin: .6rem 0; }
+  .order li { display: flex; gap: .5rem; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; margin: .35rem 0; background: var(--bg); }
+  .order li span { flex: 1; }
+  .order li.ok { border-color: var(--green); background: var(--green-soft); }
+  .order li.bad { border-color: var(--red); background: var(--red-soft); }
+  .order button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; width: 2rem; height: 2rem; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  details .calc { background: var(--card); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .calc { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol, .ans { display: inline !important; }
+    .anim { border: none; padding: 0; }
+  }
+  /* Technik additions */
+  :root { --line: #334155; --wood: #a16207; --wood-soft: #e7d3b0; --sail: #f1f5f9; --tower: #e2e8f0; --soil: #a3b18a;
+          --concrete: #9ca3af; --nacelle: #f8fafc; --blade: #f1f5f9; --gear1: #94a3b8; --gear2: #cbd5e1; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #cbd5e1; --wood: #b7791f; --wood-soft: #5b4a32; --sail: #334155; --tower: #475569; --soil: #3f4a35;
+            --concrete: #4b5563; --nacelle: #273042; --blade: #3b475c; --gear1: #64748b; --gear2: #475569; }
+  }
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; margin: 1rem 0; }
+  .tl { border: 1px solid var(--border); border-radius: 12px; padding: .8rem .9rem; background: var(--bg); position: relative; }
+  .tl svg { width: 84px; height: 84px; float: right; margin: 0 0 .3rem .5rem; }
+  .tl b { color: var(--accent); font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; }
+  .tl h4 { margin: .2rem 0 .3rem; font-size: 1.05rem; }
+  .tl p { margin: 0; font-size: .95rem; }
+  .flowlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .flowlist > div { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .8rem; background: var(--bg); }
+  .flowlist b { display: block; color: var(--accent); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin: 1rem 0; }
+  .rot { border: 1px solid var(--border); border-radius: 12px; padding: .8rem .9rem; background: var(--bg); transition: opacity .25s; }
+  .rot svg { width: 100%; max-width: 140px; height: auto; display: block; margin: 0 auto .4rem; }
+  .rot h4 { margin: 0 0 .3rem; }
+  .rot p { margin: .2rem 0; font-size: .95rem; }
+  .rot.dim { opacity: .25; }
+  .tags span { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin: 0 .25rem .2rem 0; background: var(--accent-soft); color: var(--accent); }
+  .spin { animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  svg .badge { fill: var(--accent); }
+  svg .badge-t { fill: #fff; }
+  @media (prefers-color-scheme: dark) { svg .badge-t { fill: #111827; } }
+  svg [data-part].sel path, svg [data-part].sel rect, svg [data-part].sel circle:not(.badge) { stroke: #dc2626; }
+  svg [data-part].sel .badge { fill: #dc2626; }
+  .tbl-quiz td { padding: .25rem .4rem; }
+  .tbl-quiz select { width: 100%; }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } .rot { transition: none; } }
+  @media print { .spin { animation: none; } .rot.dim { opacity: 1; } }
+  @media (max-width: 560px) { table.fill.narrow { table-layout: fixed; font-size: .85rem; } table.fill.narrow select { width: 100%; font-size: .8rem; padding: .15rem .1rem; } table.fill.narrow td, table.fill.narrow th { padding: .35rem .3rem; overflow-wrap: anywhere; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Technik</a> › <span>Windenergie</span></div>
+  <h1>🌬️ Windenergie</h1>
+  <p>Vom Wind zum Strom – Technik Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📋 Unterricht</a>
+  <a href="#energie">1 Energie</a>
+  <a href="#geschichte">2 Geschichte</a>
+  <a href="#wind">3 Wind</a>
+  <a href="#umwandlung">4 Umwandlung</a>
+  <a href="#aufbau">5 Aufbau</a>
+  <a href="#aufwind">6 Aufwindkraftwerk</a>
+  <a href="#getriebe">7 Getriebe</a>
+  <a href="#generator">8 Generator</a>
+  <a href="#rotoren">9 Rotorarten</a>
+  <a href="#standort">10 Standort</a>
+  <a href="#uebungen">✎ Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📋</span> Was haben wir im Unterricht gemacht?</h2>
+  <ul class="topics">
+    <li><a href="#energie"><b>Einführung</b>Energieumwandlung und erneuerbare Energie</a></li>
+    <li><a href="#geschichte"><b>Geschichte</b>Windmühlen bis Windkraftanlage</a></li>
+    <li><a href="#wind"><b>Wind</b>Entstehung und Antriebsprinzipien</a></li>
+    <li><a href="#umwandlung"><b>Auftriebsprinzip</b>Energieumwandlung in einer WKA</a></li>
+    <li><a href="#aufbau"><b>Aufbau</b>einer Windkraftanlage (WKA)</a></li>
+    <li><a href="#aufwind"><b>Aufwindkraftwerk</b>Warme Luft steigt auf</a></li>
+    <li><a href="#getriebe"><b>Getriebe</b>Übersetzung ins Schnelle</a></li>
+    <li><a href="#generator"><b>Generator</b>und Arten von WKA</a></li>
+    <li><a href="#rotoren"><b>Rotorarten</b>Dreiblatt, Savonius, Darrieus …</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit dieser Seite</strong>Tippe auf Teile der Grafiken, starte die Animationen und bewege die Schieber. Am Ende jedes Abschnitts steht ein kurzer Merksatz.</div>
+</section>
+
+<!-- ============ 1 ENERGIE ============ -->
+<section id="energie">
+  <h2><span class="num">1</span> Energieumwandlung und erneuerbare Energie</h2>
+  <p>Energie geht nie verloren. Sie wird nur von einer <strong>Energieform</strong> in eine andere <strong>umgewandelt</strong>. Eine Windkraftanlage wandelt die Bewegungsenergie des Windes in elektrische Energie um.</p>
+  <div class="grid">
+    <div class="card"><h4>💨 Bewegungsenergie</h4><p>(kinetische Energie) – bewegte Luft, rollendes Auto</p></div>
+    <div class="card"><h4>🔄 Rotationsenergie</h4><p>drehender Rotor, drehende Welle</p></div>
+    <div class="card"><h4>⚡ elektrische Energie</h4><p>vom Generator ins Stromnetz</p></div>
+    <div class="card"><h4>🔥 Wärme</h4><p>(thermische Energie) – entsteht z. B. durch Reibung</p></div>
+    <div class="card"><h4>☀️ Strahlungsenergie</h4><p>Licht und Wärmestrahlung der Sonne</p></div>
+    <div class="card"><h4>🛢️ chemische Energie</h4><p>gespeichert in Kohle, Öl, Gas, Holz, Batterien</p></div>
+  </div>
+  <h3>Erneuerbar oder nicht?</h3>
+  <div class="two">
+    <div class="card"><h4>♻️ Erneuerbare Energieträger</h4><p>stehen nach menschlichen Maßstäben unbegrenzt zur Verfügung oder wachsen nach: <strong>Wind, Sonne, Wasser, Biomasse, Erdwärme</strong>.</p></div>
+    <div class="card"><h4>⛏️ Nicht erneuerbare Energieträger</h4><p>sind in Millionen Jahren entstanden und werden verbraucht: <strong>Kohle, Erdöl, Erdgas</strong> (fossil) und <strong>Uran</strong>. Beim Verbrennen fossiler Stoffe entsteht CO₂.</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Wind ist Sonnenenergie</strong>Die Sonne erwärmt die Erde ungleichmäßig. Dadurch entsteht Wind (→ Abschnitt 3). Windenergie ist also eigentlich umgewandelte Sonnenenergie.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Energie wird umgewandelt, nicht erzeugt. Wind gehört zu den erneuerbaren Energieträgern.</div>
+
+  <h3>🎯 Übung: erneuerbar oder nicht erneuerbar?</h3>
+  <p class="no-print"><span class="score" id="ern-score" aria-live="polite"></span></p>
+  <div id="ern">
+    <div class="sort-item" data-answer="erneuerbar"><p>a) Wind</p><div class="sort-btns no-print"></div><div class="sol"><strong>erneuerbar</strong> – weht immer wieder neu.</div></div>
+    <div class="sort-item" data-answer="nicht erneuerbar"><p>b) Braunkohle</p><div class="sort-btns no-print"></div><div class="sol"><strong>nicht erneuerbar</strong> – fossil, über Millionen Jahre entstanden.</div></div>
+    <div class="sort-item" data-answer="erneuerbar"><p>c) Sonnenlicht</p><div class="sort-btns no-print"></div><div class="sol"><strong>erneuerbar</strong>.</div></div>
+    <div class="sort-item" data-answer="nicht erneuerbar"><p>d) Erdgas</p><div class="sort-btns no-print"></div><div class="sol"><strong>nicht erneuerbar</strong> – fossil.</div></div>
+    <div class="sort-item" data-answer="erneuerbar"><p>e) Holz und Biomasse</p><div class="sort-btns no-print"></div><div class="sol"><strong>erneuerbar</strong> – wächst nach.</div></div>
+    <div class="sort-item" data-answer="nicht erneuerbar"><p>f) Uran</p><div class="sort-btns no-print"></div><div class="sol"><strong>nicht erneuerbar</strong> – Vorräte sind begrenzt.</div></div>
+    <div class="sort-item" data-answer="erneuerbar"><p>g) fließendes Wasser</p><div class="sort-btns no-print"></div><div class="sol"><strong>erneuerbar</strong> – der Wasserkreislauf wird von der Sonne angetrieben.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 GESCHICHTE ============ -->
+<section id="geschichte">
+  <h2><span class="num">2</span> Geschichte der Windenergie</h2>
+  <p>Menschen nutzen den Wind seit Jahrhunderten – erst zum Mahlen von Getreide und Pumpen von Wasser, heute für Strom.</p>
+  <div class="timeline" id="timeline">
+    <div class="tl"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="18" y="40" width="64" height="50" fill="var(--wood-soft)" stroke="var(--line)" stroke-width="2"/>
+        <line x1="50" y1="10" x2="50" y2="90" stroke="var(--line)" stroke-width="3"/>
+        <g fill="var(--sail)" stroke="var(--line)"><rect x="30" y="14" width="8" height="40"/><rect x="62" y="14" width="8" height="40"/><rect x="46" y="18" width="8" height="36"/></g>
+        <path d="M5 60 H16 M5 70 H16" stroke="var(--blue)" stroke-width="2.5"/></svg>
+      <b>ab 9. Jahrhundert</b><h4>Persische Windmühle</h4><p>In Persien drehen sich Flügel um eine <strong>senkrechte Achse</strong>. Mauern lenken den Wind auf eine Seite.</p></div>
+    <div class="tl"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 62 L30 92 M50 62 L70 92 M50 62 V92" stroke="var(--line)" stroke-width="3"/>
+        <rect x="36" y="34" width="28" height="30" fill="var(--wood)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M60 52 L92 92" stroke="var(--line)" stroke-width="3"/>
+        <g stroke="var(--line)" stroke-width="1.5" fill="var(--sail)"><path d="M50 44 L28 22 L33 17 Z"/><path d="M50 44 L72 22 L77 27 Z"/><path d="M50 44 L28 66 L23 61 Z"/><path d="M50 44 L72 66 L67 71 Z"/></g>
+        <circle cx="50" cy="44" r="3" fill="var(--line)"/></svg>
+      <b>ab 12. Jahrhundert</b><h4>Bockwindmühle</h4><p>Das <strong>ganze Mühlenhaus</strong> steht drehbar auf einem Bock. Mit dem Steert (langer Balken) dreht man es in den Wind.</p></div>
+    <div class="tl"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M36 92 L42 36 H62 L68 92 Z" fill="var(--wood-soft)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M38 36 Q52 18 66 36 Z" fill="var(--wood)" stroke="var(--line)" stroke-width="2"/>
+        <g stroke="var(--line)" stroke-width="2" fill="var(--sail)"><path d="M40 32 L16 8 L22 3 Z"/><path d="M40 32 L64 8 L69 13 Z"/><path d="M40 32 L16 56 L11 51 Z"/><path d="M40 32 L64 56 L59 61 Z"/></g>
+        <circle cx="40" cy="32" r="3" fill="var(--line)"/></svg>
+      <b>ab 16. Jahrhundert</b><h4>Holländerwindmühle</h4><p>Der Turm steht fest. Nur die <strong>Kappe</strong> mit den Flügeln wird in den Wind gedreht. So kann die Mühle größer und schwerer sein.</p></div>
+    <div class="tl"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M40 92 L48 40 M60 92 L52 40 M42 80 L58 68 M44 66 L56 56" stroke="var(--line)" stroke-width="2.5"/>
+        <circle cx="50" cy="32" r="22" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <g stroke="var(--line)" stroke-width="1.5" id="wm-spokes"></g>
+        <path d="M54 32 H86 L92 22 V42 Z" fill="var(--sail)" stroke="var(--line)" stroke-width="2"/></svg>
+      <b>ab 1854</b><h4>Westernmill</h4><p>Amerikanisches Windrad mit meist etwa <strong>30 Blättern</strong>. Eine Windfahne dreht es selbst in den Wind. Es pumpt Wasser auf Farmen – ein <strong>Langsamläufer</strong>.</p></div>
+    <div class="tl"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M48 92 L50 38 L52 92 Z" fill="var(--line)"/>
+        <rect x="44" y="32" width="14" height="8" rx="2" fill="var(--line)"/>
+        <g stroke="var(--line)" stroke-width="2.5"><path d="M44 36 L28 8"/><path d="M44 36 L20 52"/><path d="M44 36 L60 62"/></g>
+        <path d="M70 88 L78 78 L74 78 L82 66" stroke="#eab308" stroke-width="3" fill="none"/></svg>
+      <b>Ende 19. Jahrhundert</b><h4>Windräder erzeugen Strom</h4><p>Zum Beispiel 1887 in Schottland: James Blyth lädt mit einem Windrad Akkus für die Beleuchtung seines Hauses.</p></div>
+    <div class="tl"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M47 96 L49 30 H51 L53 96 Z" fill="var(--tower)" stroke="var(--line)"/>
+        <rect x="48" y="24" width="18" height="9" rx="3" fill="var(--tower)" stroke="var(--line)"/>
+        <g fill="var(--tower)" stroke="var(--line)"><path d="M47 28 L44 2 L50 2 Z"/><path d="M47 28 L24 44 L27 49 Z"/><path d="M47 28 L70 44 L67 49 Z"/></g>
+        <circle cx="47" cy="28" r="3.5" fill="var(--line)"/></svg>
+      <b>heute</b><h4>Moderne Windkraftanlage</h4><p>Drei Rotorblätter nach dem Auftriebsprinzip. Neue Anlagen an Land haben meist 2 bis über 6 MW Leistung, die Nabe sitzt oft weit über 100 m hoch.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Bockwindmühle: das ganze Haus dreht sich. Holländerwindmühle: nur die Kappe dreht sich. Westernmill: viele Blätter, Windfahne, pumpt Wasser. Moderne WKA: wenige Blätter, erzeugt Strom.</div>
+
+  <h3>🎯 Übung: zeitlich ordnen</h3>
+  <p class="no-print">Sortiere von alt (oben) nach neu (unten). <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <ol class="order" id="ord">
+    <li data-pos="1"><span>Persische Windmühle mit senkrechter Achse</span></li>
+    <li data-pos="2"><span>Bockwindmühle in Europa</span></li>
+    <li data-pos="3"><span>Holländerwindmühle mit drehbarer Kappe</span></li>
+    <li data-pos="4"><span>Westernmill auf amerikanischen Farmen</span></li>
+    <li data-pos="5"><span>Windrad lädt Akkus für elektrisches Licht</span></li>
+    <li data-pos="6"><span>Moderne Dreiblatt-Windkraftanlage</span></li>
+  </ol>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ord-check">Prüfen</button></div>
+</section>
+
+<!-- ============ 3 WIND ============ -->
+<section id="wind">
+  <h2><span class="num">3</span> Wie entsteht Wind? – Antriebsprinzipien</h2>
+  <div class="flowlist">
+    <div><b>1 Ungleiche Erwärmung</b>Die Sonne erwärmt Land, Wasser und Luft unterschiedlich stark.</div>
+    <div><b>2 Warme Luft steigt</b>Warme Luft dehnt sich aus, wird leichter und steigt auf. Am Boden entsteht ein <strong>Tiefdruckgebiet (T)</strong>.</div>
+    <div><b>3 Kalte Luft sinkt</b>Kühle Luft ist schwerer und sinkt ab. Am Boden entsteht ein <strong>Hochdruckgebiet (H)</strong>.</div>
+    <div><b>4 Ausgleich = Wind</b>Die Luft strömt vom <strong>Hoch zum Tief</strong>. Je größer der Druckunterschied, desto stärker der Wind.</div>
+  </div>
+
+  <h3>Land- und Seewind an der Küste</h3>
+  <figure class="anim" id="anim-kueste">
+    <div class="a-title">Animation: ein Tag an der Küste</div>
+    <svg viewBox="0 0 420 260" role="img" aria-label="Querschnitt Küste mit Land links und Meer rechts, Luftkreislauf ändert sich zwischen Tag und Nacht"></svg>
+    <p class="a-cap"></p>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><label class="gg" for="rng-kueste">Uhrzeit</label><input type="range" class="a-rng" id="rng-kueste" min="0" max="1000" step="1" value="0"></div>
+    <figcaption>Vereinfachtes Modell eines sonnigen Tages von 6 Uhr bis 6 Uhr am nächsten Morgen. Die Punkte zeigen, wie die Luft strömt.</figcaption>
+  </figure>
+  <div class="two">
+    <div class="card"><h4>☀️ Tag: Seewind</h4><p>Das Land erwärmt sich schneller als das Wasser. Über dem Land steigt warme Luft auf (T), über dem Meer sinkt kühle Luft ab (H). Am Boden weht der Wind <strong>vom Meer zum Land</strong>.</p></div>
+    <div class="card"><h4>🌙 Nacht: Landwind</h4><p>Das Land kühlt schneller ab als das Wasser. Jetzt ist das Meer wärmer (T), über dem Land liegt kühle Luft (H). Der Wind weht <strong>vom Land zum Meer</strong>.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Wind entsteht durch Luftdruckunterschiede, die durch ungleiche Erwärmung entstehen. Wind weht vom Hoch zum Tief. Ein Wind heißt nach der Richtung, <strong>aus der</strong> er kommt: Seewind kommt vom Meer.</div>
+
+  <h3>Zwei Antriebsprinzipien</h3>
+  <figure>
+    <svg viewBox="0 0 420 210" id="prinzip" role="img" aria-label="Links: Wind drückt auf eine Fläche (Widerstandsprinzip). Rechts: Wind umströmt ein Flügelprofil, Auftrieb quer zum Wind.">
+      <defs>
+        <marker id="pw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563a8"/></marker>
+        <marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#dc2626"/></marker>
+      </defs>
+      <text x="105" y="18" text-anchor="middle" font-size="14" font-weight="700">Widerstandsprinzip</text>
+      <text x="315" y="18" text-anchor="middle" font-size="14" font-weight="700">Auftriebsprinzip</text>
+      <line x1="210" y1="28" x2="210" y2="200" stroke="var(--border)" stroke-width="2"/>
+      <g stroke="#2563a8" stroke-width="2.5" marker-end="url(#pw)"><path d="M14 70 H74"/><path d="M14 100 H74"/><path d="M14 130 H74"/></g>
+      <text x="20" y="160" font-size="11" class="mut">Wind</text>
+      <g data-part="schale"><path d="M88 55 Q120 100 88 145" fill="var(--sail)" stroke="var(--line)" stroke-width="5"/><rect x="80" y="50" width="45" height="100" fill="transparent"/></g>
+      <g data-part="kraftw"><path d="M120 100 H190" stroke="#dc2626" stroke-width="6" marker-end="url(#pk)"/><text x="150" y="88" text-anchor="middle" font-size="12" font-weight="700" style="fill:#dc2626">Kraft</text><text x="150" y="122" text-anchor="middle" font-size="11" class="mut">in Windrichtung</text></g>
+      <g stroke="#2563a8" stroke-width="2" fill="none"><path d="M222 80 C260 80 280 62 330 70 S380 86 405 84" marker-end="url(#pw)"/><path d="M222 112 C260 112 290 122 330 118 S380 112 405 114" marker-end="url(#pw)"/><path d="M222 140 H300" marker-end="url(#pw)"/></g>
+      <text x="226" y="165" font-size="11" class="mut">Wind</text>
+      <g data-part="profil"><path d="M260 100 C280 80 330 80 380 98 C330 104 290 106 260 100 Z" fill="var(--tower)" stroke="var(--line)" stroke-width="2"/></g>
+      <g data-part="druck"><text x="338" y="78" text-anchor="middle" font-size="18" font-weight="700" style="fill:#2563a8">−</text><text x="350" y="60" font-size="10" class="mut">Unterdruck</text><text x="318" y="132" text-anchor="middle" font-size="18" font-weight="700" style="fill:#dc2626">+</text><text x="336" y="134" font-size="10" class="mut">Überdruck</text></g>
+      <g data-part="auftrieb"><path d="M312 92 V34" stroke="#dc2626" stroke-width="6" marker-end="url(#pk)"/><text x="296" y="44" text-anchor="end" font-size="12" font-weight="700" style="fill:#dc2626">Auftrieb</text><text x="296" y="58" text-anchor="end" font-size="11" class="mut">quer zum Wind</text></g>
+      <text x="210" y="205" text-anchor="middle" font-size="11" class="mut">Tippe auf Fläche, Profil, Druck oder Kraftpfeile</text>
+    </svg>
+  </figure>
+  <div class="info" id="pr-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf ein Teil der Grafik.</span></div>
+  <div class="two">
+    <div class="card"><h4>Widerstandsläufer</h4><p>Der Wind <strong>drückt</strong> auf eine Fläche und schiebt sie weg. Die Fläche kann nie schneller werden als der Wind. Viel Energie bleibt ungenutzt. Beispiele: Schalenkreuz-Windmesser, Savonius-Rotor.</p></div>
+    <div class="card"><h4>Auftriebsläufer</h4><p>Das Rotorblatt hat ein <strong>Profil wie ein Flugzeugflügel</strong>. Die Luft strömt oben schneller, dort sinkt der Druck. Unten ist der Druck höher. Die Kraft wirkt quer zum Wind. Die Blattspitzen eines Dreiblattrotors laufen etwa 7- bis 8-mal so schnell wie der Wind.</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Grenze für jede Anlage</strong>Keine Windkraftanlage kann dem Wind seine ganze Energie entziehen – sonst stünde die Luft hinter dem Rotor still. Höchstens 16/27, also knapp 60 %, sind möglich (Betz-Gesetz). Auftriebsläufer kommen dieser Grenze viel näher als Widerstandsläufer.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Widerstandsprinzip: Wind drückt die Fläche in Windrichtung. Auftriebsprinzip: Das umströmte Profil erfährt eine Kraft quer zum Wind – moderne WKA nutzen das Auftriebsprinzip.</div>
+
+  <h3>🎯 Übung: Widerstand oder Auftrieb?</h3>
+  <p class="no-print"><span class="score" id="pr-score" aria-live="polite"></span></p>
+  <div id="pr">
+    <div class="sort-item" data-answer="Auftrieb"><p>a) Rotorblatt einer modernen Dreiblatt-WKA</p><div class="sort-btns no-print"></div><div class="sol"><strong>Auftrieb:</strong> Das Blatt hat ein Flügelprofil.</div></div>
+    <div class="sort-item" data-answer="Widerstand"><p>b) Schalenkreuz-Windmesser auf der Gondel</p><div class="sort-btns no-print"></div><div class="sol"><strong>Widerstand:</strong> Der Wind drückt in die offenen Schalen.</div></div>
+    <div class="sort-item" data-answer="Auftrieb"><p>c) Flugzeugflügel</p><div class="sort-btns no-print"></div><div class="sol"><strong>Auftrieb:</strong> Die Kraft wirkt quer zur Anströmung und hält das Flugzeug in der Luft.</div></div>
+    <div class="sort-item" data-answer="Widerstand"><p>d) Ein Regenschirm wird vom Wind weggedrückt</p><div class="sort-btns no-print"></div><div class="sol"><strong>Widerstand:</strong> Kraft in Windrichtung.</div></div>
+    <div class="sort-item" data-answer="Auftrieb"><p>e) Darrieus-Rotor</p><div class="sort-btns no-print"></div><div class="sol"><strong>Auftrieb:</strong> Seine Blätter haben ein Flügelprofil.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 UMWANDLUNG ============ -->
+<section id="umwandlung">
+  <h2><span class="num">4</span> Energieumwandlung in einer Windkraftanlage</h2>
+  <figure class="anim" id="anim-fluss">
+    <div class="a-title">Animation: Energiefluss</div>
+    <svg viewBox="0 0 420 210" role="img" aria-label="Energieflussdiagramm: Wind, Rotor, Getriebe, Generator, Netz"></svg>
+    <p class="a-cap"></p>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><input type="range" class="a-rng" min="0" max="1000" step="1" value="0" aria-label="Zeitschieber"></div>
+    <figcaption>Die Farbe der Punkte zeigt die Energieform: blau = Bewegungsenergie des Windes, orange = Rotationsenergie, gelb = elektrische Energie, rot = Wärme.</figcaption>
+  </figure>
+  <p class="big">Bewegungsenergie (Wind) → Rotationsenergie → elektrische Energie</p>
+  <p>Nicht die ganze Energie kommt im Netz an: Ein Teil bleibt im Wind (Betz-Grenze), ein Teil wird in Getriebe und Generator durch Reibung in <strong>Wärme</strong> umgewandelt. Das Verhältnis von genutzter zu zugeführter Energie heißt <strong>Wirkungsgrad</strong>.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Rotor: Bewegungsenergie → Rotationsenergie. Generator: Rotationsenergie → elektrische Energie. Verluste werden zu Wärme.</div>
+
+  <h3>🎯 Übung: Lückentext Energiekette</h3>
+  <p class="no-print"><span class="score" id="gap-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="gap">
+    Der Wind besitzt <span data-a="Bewegungsenergie" data-opts="Bewegungsenergie|elektrische Energie|chemische Energie"></span>.
+    Die Rotorblätter wandeln sie in <span data-a="Rotationsenergie" data-opts="Rotationsenergie|Wärme|Strahlungsenergie"></span> um.
+    Das <span data-a="Getriebe" data-opts="Getriebe|Fundament|Windmessgerät"></span> erhöht die Drehzahl.
+    Der <span data-a="Generator" data-opts="Generator|Turm|Rotor"></span> wandelt die Rotationsenergie in <span data-a="elektrische Energie" data-opts="elektrische Energie|Bewegungsenergie|Lageenergie"></span> um.
+    Durch Reibung entsteht unerwünschte <span data-a="Wärme" data-opts="Wärme|Spannung|Windenergie"></span>.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="gap-check">Prüfen</button><button type="button" class="btn" id="gap-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 5 AUFBAU ============ -->
+<section id="aufbau">
+  <h2><span class="num">5</span> Aufbau einer Windkraftanlage</h2>
+  <div class="two">
+    <figure style="margin:0">
+      <svg viewBox="0 0 420 430" id="wka" role="img" aria-label="Schnitt durch eine Windkraftanlage mit nummerierten Bauteilen"></svg>
+      <figcaption>Schnitt durch eine WKA mit Getriebe (vereinfacht, nicht maßstäblich). Tippe auf ein Bauteil oder eine Nummer.</figcaption>
+    </figure>
+    <div>
+      <div class="info" id="wka-info" aria-live="polite" style="min-height:7em"><span class="no-print">👆 Tippe auf ein Bauteil – hier erscheint, was es macht.</span></div>
+      <h3>🎯 Beschriftungsquiz</h3>
+      <p class="no-print">Welches Bauteil hat welche Nummer? <span class="score" id="quiz-score" aria-live="polite"></span></p>
+      <table class="fill tbl-quiz" id="quiz"><tbody></tbody></table>
+      <div class="btnrow no-print"><button type="button" class="btn primary" id="quiz-check">Prüfen</button><button type="button" class="btn" id="quiz-solve">Lösung zeigen</button></div>
+    </div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Rotor (Blätter + Nabe) → Welle → Getriebe → Generator. Alles sitzt in der Gondel auf dem Turm. Die Windrichtungsnachführung dreht die Gondel in den Wind, das Fundament hält die Anlage.</div>
+</section>
+
+<!-- ============ 6 AUFWIND ============ -->
+<section id="aufwind">
+  <h2><span class="num">6</span> Das Aufwindkraftwerk</h2>
+  <p>Ein Aufwindkraftwerk macht sich seinen Wind selbst – mit Sonnenwärme.</p>
+  <figure class="anim" id="anim-aufwind">
+    <div class="a-title">Animation: Aufwindkraftwerk</div>
+    <svg viewBox="0 0 420 270" role="img" aria-label="Aufwindkraftwerk: Glasdach, hoher Kamin, Turbine im Kaminfuß"></svg>
+    <p class="a-cap"></p>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><input type="range" class="a-rng" min="0" max="1000" step="1" value="0" aria-label="Zeitschieber"></div>
+    <figcaption>Tippe auf Glasdach, Kamin oder Turbine. Schema, nicht maßstäblich.</figcaption>
+  </figure>
+  <div class="info" id="aw-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf ein Bauteil.</span></div>
+  <div class="flowlist">
+    <div><b>1 Glasdach (Kollektor)</b>Die Sonne scheint durch ein großes, flaches Glasdach und erwärmt Boden und Luft darunter.</div>
+    <div><b>2 Kamin</b>Die warme, leichtere Luft strömt zur Mitte und steigt im hohen Kamin auf. Von außen strömt kühle Luft nach.</div>
+    <div><b>3 Turbine + Generator</b>Der Aufwind treibt im Kaminfuß eine Turbine an. Ein Generator erzeugt Strom.</div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Die Versuchsanlage in Spanien</strong>In Manzanares lief ab 1982 eine Versuchsanlage: Kamin rund 195 m hoch, Glasdach etwa 240 m Durchmesser, Spitzenleistung etwa 50 kW. 1989 zerstörte ein Sturm die Anlage. Zum Vergleich: Eine moderne WKA an Land schafft mehrere Megawatt.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Aufwindkraftwerk: Sonne erwärmt Luft unter einem Glasdach → warme Luft steigt im Kamin auf → Turbine und Generator erzeugen Strom. Es braucht sehr viel Fläche für wenig Leistung.</div>
+
+  <h3>🎯 Übung: richtig oder falsch?</h3>
+  <p class="no-print"><span class="score" id="aw-score" aria-live="polite"></span></p>
+  <div id="aw">
+    <div class="sort-item" data-answer="falsch"><p>a) Ein Aufwindkraftwerk braucht starken Wind von außen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Der Aufwind entsteht durch Sonnenwärme unter dem Glasdach.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Warme Luft steigt auf, weil sie leichter ist als kalte Luft.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig.</strong></div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Die Turbine sitzt unten im Kamin.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Dort strömt die ganze Luft hindurch.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Aufwindkraftwerke brauchen wenig Platz.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Das Glasdach muss riesig sein.</div></div>
+  </div>
+</section>
+
+<!-- ============ 7 GETRIEBE ============ -->
+<section id="getriebe">
+  <h2><span class="num">7</span> Das Getriebe einer Windkraftanlage</h2>
+  <p>Ein großer Rotor dreht sich <strong>langsam</strong>. Der Generator braucht aber eine <strong>hohe Drehzahl</strong>, zum Beispiel 1500 Umdrehungen pro Minute. Das Getriebe übersetzt die Drehung <strong>ins Schnelle</strong>.</p>
+  <figure class="anim" id="anim-zahnrad">
+    <div class="a-title">Animation: Zahnradgetriebe</div>
+    <svg viewBox="0 0 420 264" role="img" aria-label="Großes Antriebszahnrad treibt kleines Abtriebszahnrad"></svg>
+    <p class="a-cap"></p>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><input type="range" class="a-rng" min="0" max="1000" step="1" value="0" aria-label="Zeitschieber"></div>
+    <div class="ctl no-print">
+      <label for="z1">Zähne <span class="f">z</span>₁ (Antrieb)</label><input type="range" id="z1" min="24" max="60" step="6" value="48"><output id="z1-o"></output>
+      <label for="z2">Zähne <span class="f">z</span>₂ (Abtrieb)</label><input type="range" id="z2" min="8" max="30" step="2" value="12"><output id="z2-o"></output>
+    </div>
+    <div class="readout" aria-live="polite"><span id="g-i"></span><span id="g-n"></span></div>
+    <figcaption>Rot gestrichelt: Teilkreise. Die roten Punkte helfen beim Zählen der Umdrehungen.</figcaption>
+  </figure>
+  <p class="big"><span class="f">i</span> = <span class="f">n</span>₁ / <span class="f">n</span>₂ = <span class="f">z</span>₂ / <span class="f">z</span>₁</p>
+  <p>Index 1 = antreibendes Rad, Index 2 = angetriebenes Rad. Bei der <strong>Übersetzung ins Schnelle</strong> treibt ein großes Rad ein kleines an: <span class="f">n</span>₂ ist größer als <span class="f">n</span>₁, also gilt <strong><span class="f">i</span> &lt; 1</strong>. Ins Langsame gilt <span class="f">i</span> &gt; 1.</p>
+  <div class="calc" data-check="i=z2/z1;n2=n1/i">
+    <h4>Beispiel 1: Eine Zahnradstufe</h4>
+    <p><b>Gegeben:</b> <span class="g">z1 = 60</span>; <span class="g">z2 = 15</span>; <span class="g">n1 = 15 U/min</span></p>
+    <p><b>Gesucht:</b> Übersetzung <span class="f">i</span> und Drehzahl <span class="f">n</span>₂</p>
+    <p><b>Formel:</b> <span class="f">i</span> = <span class="f">z</span>₂ / <span class="f">z</span>₁; <span class="f">i</span> = <span class="f">n</span>₁ / <span class="f">n</span>₂ → <span class="f">n</span>₂ = <span class="f">n</span>₁ / <span class="f">i</span></p>
+    <p><b>Rechnung:</b> <span class="f">i</span> = 15 / 60 = 0,25; <span class="f">n</span>₂ = 15 U/min / 0,25 = 60 U/min</p>
+    <p><b>Antwort:</b> Die Übersetzung ist <span class="r">i = 0,25</span> (ins Schnelle). Das kleine Rad dreht sich mit <span class="r">n2 = 60 U/min</span>, also 4-mal so schnell.</p>
+  </div>
+  <div class="calc" data-check="i=n1/n2">
+    <h4>Beispiel 2: Vom Rotor zum Generator</h4>
+    <p><b>Gegeben:</b> Rotor <span class="g">n1 = 15 U/min</span> (Beispielwert); Generator <span class="g">n2 = 1500 U/min</span></p>
+    <p><b>Gesucht:</b> Gesamtübersetzung <span class="f">i</span></p>
+    <p><b>Formel:</b> <span class="f">i</span> = <span class="f">n</span>₁ / <span class="f">n</span>₂</p>
+    <p><b>Rechnung:</b> <span class="f">i</span> = 15 U/min / 1500 U/min = 0,01 = 1 : 100</p>
+    <p><b>Antwort:</b> Das Getriebe muss mit <span class="r">i = 0,01</span> übersetzen – der Generator dreht sich 100-mal so schnell wie der Rotor.</p>
+  </div>
+  <div class="calc" data-check="i=i1*i2">
+    <h4>Beispiel 3: Zwei Stufen hintereinander</h4>
+    <p><b>Gegeben:</b> Stufe 1 <span class="g">i1 = 0,1</span>; Stufe 2 <span class="g">i2 = 0,1</span></p>
+    <p><b>Gesucht:</b> Gesamtübersetzung <span class="f">i</span></p>
+    <p><b>Formel:</b> <span class="f">i</span> = <span class="f">i</span>₁ · <span class="f">i</span>₂</p>
+    <p><b>Rechnung:</b> <span class="f">i</span> = 0,1 · 0,1 = 0,01</p>
+    <p><b>Antwort:</b> Zwei Stufen mit je 1 : 10 ergeben zusammen <span class="r">i = 0,01</span> = 1 : 100. Deshalb haben WKA-Getriebe mehrere Stufen (eine bis vier).</p>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Ohne Getriebe?</strong>Es gibt auch <strong>getriebelose</strong> Anlagen (Direktantrieb). Der Rotor dreht den Generator direkt. Dafür braucht man einen Generator mit sehr vielen Magnetpolen und großem Durchmesser, der auch bei langsamer Drehung Strom erzeugt.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Das Getriebe einer WKA übersetzt ins Schnelle: großes Antriebsrad, kleines Abtriebsrad, <span class="f">i</span> &lt; 1. Es gilt <span class="f">i</span> = <span class="f">n</span>₁ / <span class="f">n</span>₂ = <span class="f">z</span>₂ / <span class="f">z</span>₁.</div>
+
+  <h3>🎯 Übung: Übersetzung berechnen</h3>
+  <p class="no-print">Trage <span class="f">i</span> als Dezimalzahl und <span class="f">n</span>₂ in U/min ein. <span class="score" id="gt-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="gt">
+    <tr><th><span class="f">z</span>₁</th><th><span class="f">z</span>₂</th><th><span class="f">n</span>₁ in U/min</th><th><span class="f">i</span></th><th><span class="f">n</span>₂ in U/min</th></tr>
+    <tr><td>60</td><td>15</td><td>10</td><td data-num="0.25"><input type="number" step="any" aria-label="i Zeile 1"></td><td data-num="40"><input type="number" step="any" aria-label="n2 Zeile 1"></td></tr>
+    <tr><td>50</td><td>10</td><td>12</td><td data-num="0.2"><input type="number" step="any" aria-label="i Zeile 2"></td><td data-num="60"><input type="number" step="any" aria-label="n2 Zeile 2"></td></tr>
+    <tr><td>40</td><td>20</td><td>30</td><td data-num="0.5"><input type="number" step="any" aria-label="i Zeile 3"></td><td data-num="60"><input type="number" step="any" aria-label="n2 Zeile 3"></td></tr>
+    <tr><td>15</td><td>60</td><td>100</td><td data-num="4"><input type="number" step="any" aria-label="i Zeile 4"></td><td data-num="25"><input type="number" step="any" aria-label="n2 Zeile 4"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="gt-check">Prüfen</button><button type="button" class="btn" id="gt-solve">Lösung zeigen</button></div>
+  <p class="gg">Achtung Zeile 4: Hier treibt das kleine Rad das große an – eine Übersetzung ins Langsame.</p>
+</section>
+
+<!-- ============ 8 GENERATOR ============ -->
+<section id="generator">
+  <h2><span class="num">8</span> Generator und Arten von Windkraftanlagen</h2>
+  <figure class="anim" id="anim-gen">
+    <div class="a-title">Animation: So erzeugt ein Generator Spannung</div>
+    <svg viewBox="0 0 420 210" role="img" aria-label="Drehender Magnet vor einer Spule, daneben der Spannungsverlauf"></svg>
+    <p class="a-cap"></p>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><input type="range" class="a-rng" min="0" max="1000" step="1" value="0" aria-label="Zeitschieber"></div>
+    <figcaption>Stark vereinfacht: ein drehender Magnet und eine Spule. Echte Generatoren haben viele Spulen und Magnetpole.</figcaption>
+  </figure>
+  <p>Im Generator dreht sich ein <strong>Magnet</strong> (oder Elektromagnet) gegenüber <strong>Spulen</strong>. Das Magnetfeld in den Spulen ändert sich ständig. Dadurch entsteht eine Spannung – das ist die <strong>elektromagnetische Induktion</strong>. Weil sich die Richtung des Magnetfelds bei jeder Umdrehung umkehrt, entsteht <strong>Wechselspannung</strong>. Mehr dazu auf der <a href="../../physik/elektrizitaet/#trafo">Physik-Lernseite</a>.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der Generator wandelt Rotationsenergie in elektrische Energie um. Grundlage ist die elektromagnetische Induktion.</div>
+
+  <h3>Arten von Windkraftanlagen</h3>
+  <div class="grid">
+    <div class="card"><h4>↔️ nach der Achse</h4><p><strong>Horizontalachse</strong> (Rotor dreht sich um eine waagerechte Achse, z. B. Dreiblattrotor) oder <strong>Vertikalachse</strong> (senkrechte Achse, z. B. Savonius, Darrieus).</p></div>
+    <div class="card"><h4>🌊 nach dem Standort</h4><p><strong>Onshore</strong> an Land oder <strong>Offshore</strong> im Meer. Auf See weht der Wind stärker und gleichmäßiger, Bau und Wartung sind aber teurer.</p></div>
+    <div class="card"><h4>⚙️ nach dem Antrieb</h4><p><strong>mit Getriebe</strong> oder <strong>getriebelos</strong> mit großem, vielpoligem Generator.</p></div>
+    <div class="card"><h4>📏 nach der Größe</h4><p><strong>Kleinwindanlagen</strong> für Haus, Garten oder Boot und <strong>Großanlagen</strong> für das Stromnetz.</p></div>
+    <div class="card"><h4>🌀 nach dem Prinzip</h4><p><strong>Widerstandsläufer</strong> oder <strong>Auftriebsläufer</strong> (→ Abschnitt 3).</p></div>
+  </div>
+</section>
+
+<!-- ============ 9 ROTOREN ============ -->
+<section id="rotoren">
+  <h2><span class="num">9</span> Rotorarten</h2>
+  <div class="btnrow no-print" id="rot-filter" role="group" aria-label="Rotoren filtern">
+    <button type="button" class="btn" data-f="alle" aria-pressed="true">alle</button>
+    <button type="button" class="btn" data-f="h" aria-pressed="false">waagerechte Achse</button>
+    <button type="button" class="btn" data-f="v" aria-pressed="false">senkrechte Achse</button>
+    <button type="button" class="btn" data-f="auftrieb" aria-pressed="false">Auftrieb</button>
+    <button type="button" class="btn" data-f="widerstand" aria-pressed="false">Widerstand</button>
+  </div>
+  <div class="gallery" id="gallery">
+    <div class="rot" data-achse="h" data-prinzip="auftrieb"><svg viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M58 118 L60 62 L62 118 Z" fill="var(--tower)" stroke="var(--line)"/>
+        <g class="spin" style="transform-origin:60px 55px"><g fill="var(--tower)" stroke="var(--line)" stroke-width="1.5"><path d="M60 55 L56 8 L63 8 Z"/><path d="M60 55 L18 80 L22 86 Z"/><path d="M60 55 L102 80 L98 86 Z"/></g></g>
+        <circle cx="60" cy="55" r="6" fill="var(--line)"/></svg>
+      <h4>Dreiblattrotor</h4><p class="tags"><span>waagerechte Achse</span><span>Auftrieb</span></p><p>Der häufigste Rotor heute. Schnellläufer, läuft ruhig und gleichmäßig, nutzt den Wind gut aus. Braucht eine Windrichtungsnachführung.</p></div>
+    <div class="rot" data-achse="h" data-prinzip=""><svg viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M52 118 L58 66 M68 118 L62 66 M54 104 L66 92" stroke="var(--line)" stroke-width="2.5"/>
+        <circle cx="60" cy="48" r="34" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <g id="vb-spokes" stroke="var(--line)" stroke-width="1.6"></g>
+        <path d="M64 48 H108 L114 38 V58 Z" fill="var(--sail)" stroke="var(--line)" stroke-width="2"/></svg>
+      <h4>Vielblattrotor (Westernmill)</h4><p class="tags"><span>waagerechte Achse</span><span>Langsamläufer</span></p><p>Viele Blätter, dreht sich langsam, hat aber viel Kraft (Drehmoment). Gut zum Wasserpumpen, später auch für Strom genutzt. Windfahne dreht ihn in den Wind.</p></div>
+    <div class="rot" data-achse="v" data-prinzip="widerstand"><svg viewBox="0 0 120 120" aria-hidden="true">
+        <line x1="60" y1="6" x2="60" y2="116" stroke="var(--line)" stroke-width="3"/>
+        <path d="M60 14 C30 14 30 60 60 60" fill="var(--sail)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M60 60 C90 60 90 106 60 106" fill="var(--sail)" stroke="var(--line)" stroke-width="2"/>
+        <text x="80" y="24" font-size="9" class="mut">von oben</text>
+        <path d="M82 44 a8 8 0 0 1 16 0 M92 44 a8 8 0 0 0 16 0" fill="none" stroke="var(--line)" stroke-width="2.5"/></svg>
+      <h4>Savonius-Rotor</h4><p class="tags"><span>senkrechte Achse</span><span>Widerstand</span></p><p>Zwei halbe „Tonnen“, von oben S-förmig. Arbeitet vor allem nach dem Widerstandsprinzip. Läuft schon bei schwachem Wind an, egal woher der Wind kommt. Wirkungsgrad gering – eher für Lüfter oder Pumpen.</p></div>
+    <div class="rot" data-achse="v" data-prinzip="auftrieb"><svg viewBox="0 0 120 120" aria-hidden="true">
+        <line x1="60" y1="4" x2="60" y2="116" stroke="var(--line)" stroke-width="3"/>
+        <path d="M60 10 C14 40 14 80 60 110" fill="none" stroke="var(--tower)" stroke-width="5"/>
+        <path d="M60 10 C106 40 106 80 60 110" fill="none" stroke="var(--tower)" stroke-width="5"/>
+        <path d="M60 10 C14 40 14 80 60 110 M60 10 C106 40 106 80 60 110" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+      <h4>Darrieus-Rotor</h4><p class="tags"><span>senkrechte Achse</span><span>Auftrieb</span></p><p>Gebogene Blätter mit Flügelprofil – sieht aus wie ein Schneebesen. Windrichtung egal. Läuft aber nicht von allein an und muss angeworfen werden (z. B. mit einem kleinen Savonius-Rotor).</p></div>
+    <div class="rot" data-achse="v" data-prinzip="auftrieb"><svg viewBox="0 0 120 120" aria-hidden="true">
+        <line x1="60" y1="4" x2="60" y2="116" stroke="var(--line)" stroke-width="3"/>
+        <path d="M22 36 H98 M22 84 H98" stroke="var(--line)" stroke-width="2"/>
+        <rect x="16" y="22" width="9" height="76" rx="4" fill="var(--tower)" stroke="var(--line)"/>
+        <rect x="95" y="22" width="9" height="76" rx="4" fill="var(--tower)" stroke="var(--line)"/></svg>
+      <h4>H-Rotor</h4><p class="tags"><span>senkrechte Achse</span><span>Auftrieb</span></p><p>Eine Darrieus-Bauform mit geraden, senkrechten Blättern an Tragarmen – von vorn wie ein „H“.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Waagerechte Achse: Dreiblattrotor (Auftrieb, Schnellläufer) und Vielblattrotor (Langsamläufer). Senkrechte Achse: Savonius (Widerstand), Darrieus und H-Rotor (Auftrieb) – sie funktionieren bei jeder Windrichtung.</div>
+
+  <h3>🎯 Übung: Rotor-Steckbriefe</h3>
+  <p class="no-print">Wähle Achse und Antriebsprinzip. <span class="score" id="rt-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="rt">
+    <tr><th>Rotor</th><th>Achse</th><th>Prinzip</th></tr>
+    <tr><td>Dreiblattrotor</td><td data-a="waagerecht"></td><td data-a="Auftrieb"></td></tr>
+    <tr><td>Savonius-Rotor</td><td data-a="senkrecht"></td><td data-a="Widerstand"></td></tr>
+    <tr><td>Darrieus-Rotor</td><td data-a="senkrecht"></td><td data-a="Auftrieb"></td></tr>
+    <tr><td>H-Rotor</td><td data-a="senkrecht"></td><td data-a="Auftrieb"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="rt-check">Prüfen</button><button type="button" class="btn" id="rt-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 10 STANDORT ============ -->
+<section id="standort">
+  <h2><span class="num">10</span> Standort, Vor- und Nachteile</h2>
+  <p>Die Leistung des Windes steigt mit der <strong>dritten Potenz</strong> der Windgeschwindigkeit: doppelt so schneller Wind → 2 · 2 · 2 = <strong>8-fache</strong> Leistung. Deshalb stehen WKA dort, wo der Wind stark und gleichmäßig weht: an der Küste, auf dem Meer, auf Anhöhen – und mit hohen Türmen, denn weiter oben weht der Wind stärker.</p>
+  <div class="card">
+    <div class="ctl">
+      <label for="v">Windgeschwindigkeit <span class="f">v</span></label><input type="range" id="v" min="0" max="15" step="1" value="10"><output id="v-o"></output>
+    </div>
+    <svg viewBox="0 0 400 70" id="v-bar" aria-hidden="true"></svg>
+    <div class="info" id="v-out" aria-live="polite"></div>
+  </div>
+  <div class="calc" data-check="F=(v2/v1)**3">
+    <h4>Beispiel 4: Doppelte Windgeschwindigkeit</h4>
+    <p><b>Gegeben:</b> <span class="g">v1 = 5 m/s</span>; <span class="g">v2 = 10 m/s</span></p>
+    <p><b>Gesucht:</b> Faktor <span class="f">F</span>, um den die Leistung des Windes steigt</p>
+    <p><b>Formel:</b> <span class="f">F</span> = (<span class="f">v</span>₂ / <span class="f">v</span>₁)³</p>
+    <p><b>Rechnung:</b> <span class="f">F</span> = (10 m/s / 5 m/s)³ = 2³ = 8</p>
+    <p><b>Antwort:</b> Der Wind hat <span class="r">F = 8</span>-mal so viel Leistung.</p>
+  </div>
+  <div class="two">
+    <div class="card"><h4>👍 Vorteile</h4><ul>
+      <li>erneuerbar, der Wind geht nicht aus</li>
+      <li>im Betrieb kein CO₂ und keine Abgase</li>
+      <li>kein Brennstoff nötig</li>
+      <li>Fläche darunter bleibt nutzbar, z. B. als Acker</li></ul></div>
+    <div class="card"><h4>👎 Nachteile</h4><ul>
+      <li>Leistung schwankt – bei Flaute kein Strom, Speicher und Netze nötig</li>
+      <li>verändert das Landschaftsbild</li>
+      <li>Geräusche und Schattenwurf für Anwohner</li>
+      <li>Gefahr für Vögel und Fledermäuse</li></ul></div>
+  </div>
+  <p>Weil WKA das Leben vor Ort verändern, gibt es <strong>Genehmigungsverfahren</strong>: Bürgerinnen und Bürger können sich informieren und Einwände vorbringen. Manche beteiligen sich auch finanziell an einem Windpark.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Je stärker der Wind, desto mehr Energie – doppelte Windgeschwindigkeit bringt die 8-fache Leistung. Windenergie ist sauber, aber nicht immer verfügbar.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Beschreibe die Energieumwandlung in einer Windkraftanlage.</summary>
+    <div class="loesung">Der Rotor wandelt die Bewegungsenergie des Windes in Rotationsenergie um. Das Getriebe erhöht die Drehzahl. Der Generator wandelt Rotationsenergie in elektrische Energie um. Ein Teil wird durch Reibung in Wärme umgewandelt.</div></details>
+  <details><summary>2. Erkläre, wie tagsüber an der Küste der Seewind entsteht.</summary>
+    <div class="loesung">Das Land erwärmt sich schneller als das Meer. Über dem Land steigt warme Luft auf, am Boden entsteht ein Tief. Über dem kühleren Meer sinkt Luft ab, es entsteht ein Hoch. Die Luft strömt am Boden vom Hoch zum Tief, also vom Meer zum Land.</div></details>
+  <details><summary>3. Vergleiche Widerstands- und Auftriebsprinzip.</summary>
+    <div class="loesung">Widerstand: Der Wind drückt auf eine Fläche, die Kraft wirkt in Windrichtung, die Fläche bleibt langsamer als der Wind – geringe Ausbeute. Auftrieb: Das Profil wird umströmt, oben Unterdruck, unten Überdruck, die Kraft wirkt quer zum Wind, die Blattspitzen laufen schneller als der Wind – hohe Ausbeute.</div></details>
+  <details><summary>4. Was unterscheidet eine Bockwindmühle von einer Holländerwindmühle?</summary>
+    <div class="loesung">Bei der Bockwindmühle wird das ganze Mühlenhaus auf dem Bock in den Wind gedreht. Bei der Holländerwindmühle steht der Turm fest, nur die Kappe mit den Flügeln dreht sich.</div></details>
+  <details><summary>5. Nenne acht Bauteile einer WKA und ihre Aufgabe.</summary>
+    <div class="loesung">Rotorblätter (fangen den Wind ein), Nabe (verbindet die Blätter mit der Welle, verstellt die Blätter), Gondel (Gehäuse für die Technik), Getriebe (übersetzt ins Schnelle), Generator (erzeugt Strom), Windrichtungsnachführung (dreht die Gondel in den Wind), Turm (trägt die Gondel hoch in den Wind), Fundament (hält die Anlage sicher im Boden).</div></details>
+  <details><summary>6. Ein Getriebe hat z₁ = 80 und z₂ = 20. Der Rotor dreht sich mit 12 U/min. Berechne i und n₂.</summary>
+    <div class="loesung"><div class="calc" data-check="i=z2/z1;n2=n1/i">
+      <p><b>Gegeben:</b> <span class="g">z1 = 80</span>; <span class="g">z2 = 20</span>; <span class="g">n1 = 12 U/min</span></p>
+      <p><b>Gesucht:</b> <span class="f">i</span> und <span class="f">n</span>₂</p>
+      <p><b>Formel:</b> <span class="f">i</span> = <span class="f">z</span>₂ / <span class="f">z</span>₁; <span class="f">n</span>₂ = <span class="f">n</span>₁ / <span class="f">i</span></p>
+      <p><b>Rechnung:</b> <span class="f">i</span> = 20 / 80 = 0,25; <span class="f">n</span>₂ = 12 U/min / 0,25 = 48 U/min</p>
+      <p><b>Antwort:</b> <span class="r">i = 0,25</span> (ins Schnelle), <span class="r">n2 = 48 U/min</span>.</p></div></div></details>
+  <details><summary>7. Der Rotor dreht sich mit 12 U/min, der Generator braucht 1500 U/min. Welche Gesamtübersetzung braucht das Getriebe?</summary>
+    <div class="loesung"><div class="calc" data-check="i=n1/n2">
+      <p><b>Gegeben:</b> <span class="g">n1 = 12 U/min</span>; <span class="g">n2 = 1500 U/min</span></p>
+      <p><b>Gesucht:</b> <span class="f">i</span></p>
+      <p><b>Formel:</b> <span class="f">i</span> = <span class="f">n</span>₁ / <span class="f">n</span>₂</p>
+      <p><b>Rechnung:</b> <span class="f">i</span> = 12 U/min / 1500 U/min = 0,008 = 1 : 125</p>
+      <p><b>Antwort:</b> <span class="r">i = 0,008</span>, der Generator dreht sich 125-mal so schnell.</p></div></div></details>
+  <details><summary>8. Erkläre die Funktion eines Aufwindkraftwerks.</summary>
+    <div class="loesung">Die Sonne erwärmt unter einem großen Glasdach Boden und Luft. Die warme Luft strömt zur Mitte und steigt im hohen Kamin auf. Dieser Aufwind treibt im Kaminfuß eine Turbine an, ein Generator erzeugt Strom.</div></details>
+  <details><summary>9. Warum laufen Savonius- und Darrieus-Rotoren bei jeder Windrichtung?</summary>
+    <div class="loesung">Sie drehen sich um eine senkrechte Achse. Der Wind trifft sie von jeder Seite gleich – eine Windrichtungsnachführung ist nicht nötig.</div></details>
+  <details><summary>10. Die Windgeschwindigkeit steigt von 4 m/s auf 8 m/s. Wie ändert sich die Leistung des Windes?</summary>
+    <div class="loesung"><div class="calc" data-check="F=(v2/v1)**3">
+      <p><b>Gegeben:</b> <span class="g">v1 = 4 m/s</span>; <span class="g">v2 = 8 m/s</span></p>
+      <p><b>Gesucht:</b> Faktor <span class="f">F</span></p>
+      <p><b>Formel:</b> <span class="f">F</span> = (<span class="f">v</span>₂ / <span class="f">v</span>₁)³</p>
+      <p><b>Rechnung:</b> <span class="f">F</span> = (8 / 4)³ = 2³ = 8</p>
+      <p><b>Antwort:</b> Die Leistung wird <span class="r">F = 8</span>-mal so groß.</p></div></div></details>
+  <details><summary>11. Nenne je zwei Vor- und Nachteile von Windkraftanlagen.</summary>
+    <div class="loesung">Vorteile: erneuerbar, kein CO₂ im Betrieb, kein Brennstoff, Fläche darunter nutzbar. Nachteile: schwankende Leistung, Landschaftsbild, Geräusche und Schattenwurf, Gefahr für Vögel.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Energieformen nennen und Energieumwandlungen beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann erneuerbare und nicht erneuerbare Energieträger unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Geschichte der Windenergie: persische Mühle, Bockwindmühle, Holländerwindmühle, Westernmill, moderne WKA.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wie Wind entsteht (Hoch, Tief, ungleiche Erwärmung).</label></li>
+    <li><label><input type="checkbox"> Ich kann Land- und Seewind erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Widerstands- und Auftriebsprinzip vergleichen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Energieumwandlung in einer WKA als Kette darstellen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Bauteile einer WKA benennen und ihre Aufgabe erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein Aufwindkraftwerk erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Übersetzung eines Getriebes berechnen (i = n₁ / n₂ = z₂ / z₁).</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wie ein Generator Spannung erzeugt.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Arten von WKA und die Rotorarten Dreiblatt, Vielblatt, Savonius, Darrieus, H-Rotor.</label></li>
+    <li><label><input type="checkbox"> Ich kann Vor- und Nachteile der Windenergie abwägen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 05.12.2026. Erklärungen vereinfacht, Zahlen gerundet.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Technik Sachsen-Anhalt, Stand 01.08.2019, Schuljahrgänge 9/10 („Anlage zur Nutzung erneuerbarer Energie“): <a href="https://back.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_tech_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Wikipedia: <a href="https://de.wikipedia.org/wiki/Windm%C3%BChle">Windmühle</a>, <a href="https://de.wikipedia.org/wiki/Westernmill">Westernmill</a>, <a href="https://de.wikipedia.org/wiki/Windkraftanlage">Windkraftanlage</a>, <a href="https://de.wikipedia.org/wiki/Aufwindkraftwerk">Aufwindkraftwerk</a>, <a href="https://de.wikipedia.org/wiki/Betzsches_Gesetz">Betzsches Gesetz</a>, <a href="https://de.wikipedia.org/wiki/Savonius-Rotor">Savonius-Rotor</a>, <a href="https://de.wikipedia.org/wiki/Darrieus-Rotor">Darrieus-Rotor</a></li>
+    <li>Übersetzungsformel wie im Technikunterricht Klasse 8 (TÜ Getriebe): i = n₁ / n₂ = z₂ / z₁</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Technik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function de(x, d) {
+    var s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s.replace(".", ",");
+  }
+  function f1(x) { return (Math.round(x * 10) / 10).toString(); }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- Generic: choice buttons ----------
+  function choice(container, scoreEl, defaultLabels) {
+    var items = container.querySelectorAll(".sort-item");
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      scoreEl.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = it.querySelector(".sort-btns");
+      defaultLabels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+  choice($("ern"), $("ern-score"), ["erneuerbar", "nicht erneuerbar"]);
+  choice($("pr"), $("pr-score"), ["Widerstand", "Auftrieb"]);
+  choice($("aw"), $("aw-score"), ["richtig", "falsch"]);
+
+  // ---------- Generic: select fill-in ----------
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function selectFill(root, cells, optsFor, scoreEl, checkBtn, solveBtn) {
+    cells.forEach(function (c) {
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", c.dataset.label || "Auswahl");
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "– wählen –"; sel.appendChild(o0);
+      optsFor(c).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.a;
+      c.appendChild(sel); c.appendChild(ans);
+      sel.addEventListener("change", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) { var ok = c.querySelector("select").value === c.dataset.a; c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++; });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+  selectFill($("gap"), Array.prototype.slice.call(document.querySelectorAll("#gap span[data-a]")), function (c) { return shuffle(c.dataset.opts.split("|")); }, $("gap-score"), $("gap-check"), $("gap-solve"));
+  selectFill($("rt"), Array.prototype.slice.call(document.querySelectorAll("#rt td[data-a]")), function (c) { return c.cellIndex === 1 ? ["waagerecht", "senkrecht"] : ["Widerstand", "Auftrieb"]; }, $("rt-score"), $("rt-check"), $("rt-solve"));
+
+  // ---------- Generic: numeric fill-in ----------
+  (function () {
+    var root = $("gt"), cells = root.querySelectorAll("td[data-num]");
+    cells.forEach(function (c) {
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.num.replace(".", ",");
+      c.appendChild(ans);
+      c.querySelector("input").addEventListener("input", function () { c.classList.remove("ok", "bad"); });
+    });
+    $("gt-check").addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) {
+        var v = parseFloat(String(c.querySelector("input").value).replace(",", ".")), a = parseFloat(c.dataset.num);
+        var ok = isFinite(v) && Math.abs(v - a) <= Math.abs(a) * 0.01;
+        c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++;
+      });
+      $("gt-score").textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    $("gt-solve").addEventListener("click", function () { root.classList.add("solved"); });
+  })();
+
+  // ---------- Order exercise ----------
+  (function () {
+    var list = $("ord"), lis = Array.prototype.slice.call(list.children);
+    [3, 0, 5, 2, 4, 1].forEach(function (i) { list.appendChild(lis[i]); });
+    lis.forEach(function (li) {
+      var up = document.createElement("button"); up.type = "button"; up.textContent = "↑"; up.className = "no-print"; up.setAttribute("aria-label", "nach oben");
+      var dn = document.createElement("button"); dn.type = "button"; dn.textContent = "↓"; dn.className = "no-print"; dn.setAttribute("aria-label", "nach unten");
+      up.addEventListener("click", function () { if (li.previousElementSibling) list.insertBefore(li, li.previousElementSibling); clear(); });
+      dn.addEventListener("click", function () { if (li.nextElementSibling) list.insertBefore(li.nextElementSibling, li); clear(); });
+      li.appendChild(up); li.appendChild(dn);
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ Platz " + li.dataset.pos; // shown in print
+      li.appendChild(ans);
+    });
+    function clear() { Array.prototype.forEach.call(list.children, function (li) { li.classList.remove("ok", "bad"); }); }
+    $("ord-check").addEventListener("click", function () {
+      var r = 0;
+      Array.prototype.forEach.call(list.children, function (li, i) { var ok = +li.dataset.pos === i + 1; li.classList.toggle("ok", ok); li.classList.toggle("bad", !ok); if (ok) r++; });
+      $("ord-score").textContent = r + " von 6 an der richtigen Stelle" + (r === 6 ? " 🎉" : "");
+    });
+  })();
+
+  // ---------- Click infos ----------
+  function partInfo(svg, out, texts) {
+    function h(e) {
+      var g = e.target.closest("[data-part]");
+      if (!g || !texts[g.dataset.part]) return;
+      out.innerHTML = texts[g.dataset.part];
+      svg.querySelectorAll(".sel").forEach(function (x) { x.classList.remove("sel"); });
+      svg.querySelectorAll('[data-part="' + g.dataset.part + '"]').forEach(function (x) { x.classList.add("sel"); });
+    }
+    svg.addEventListener("pointerdown", h);
+    svg.addEventListener("click", h);
+  }
+  partInfo($("prinzip"), $("pr-info"), {
+    schale: "<b>Fläche (z. B. Schale oder Brett)</b>: Der Wind prallt auf und drückt sie weg – wie bei einem Regenschirm.",
+    kraftw: "<b>Kraft in Windrichtung</b>: Die Fläche wird mitgeschoben. Sie kann höchstens so schnell werden wie der Wind selbst.",
+    profil: "<b>Flügelprofil</b>: oben stärker gewölbt, vorn rund, hinten spitz – wie bei einem Flugzeugflügel.",
+    druck: "<b>Druckunterschied</b>: Oben strömt die Luft schneller, der Druck sinkt (Unterdruck). Unten ist der Druck höher (Überdruck).",
+    auftrieb: "<b>Auftriebskraft</b>: Sie wirkt quer zur Windrichtung und zieht das Rotorblatt zur Seite – so dreht sich der Rotor."
+  });
+
+  // spokes for the many-blade wheels (westernmill icons)
+  (function () {
+    function spokes(g, cx, cy, r, n) {
+      var s = "";
+      for (var k = 0; k < n; k++) { var a = k * 2 * Math.PI / n; s += '<line x1="' + f1(cx + 4 * Math.cos(a)) + '" y1="' + f1(cy + 4 * Math.sin(a)) + '" x2="' + f1(cx + r * Math.cos(a)) + '" y2="' + f1(cy + r * Math.sin(a)) + '"/>'; }
+      g.innerHTML = s;
+    }
+    spokes($("wm-spokes"), 50, 32, 22, 18);
+    spokes($("vb-spokes"), 60, 48, 34, 24);
+  })();
+
+  // ---------- Rotor gallery filter ----------
+  document.querySelectorAll("#rot-filter button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.dataset.f;
+      document.querySelectorAll("#rot-filter button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      document.querySelectorAll("#gallery .rot").forEach(function (r) {
+        var show = f === "alle" || r.dataset.achse === f || r.dataset.prinzip === f;
+        r.classList.toggle("dim", !show);
+      });
+    });
+  });
+
+  // ---------- WKA cross-section with numbered parts ----------
+  var PARTS = [
+    ["blatt", "Rotorblatt", "Fängt den Wind ein. Durch sein Flügelprofil entsteht Auftrieb, der Rotor dreht sich. Moderne Anlagen haben drei Blätter."],
+    ["nabe", "Nabe", "Verbindet die Rotorblätter mit der Welle. In ihr sitzt die Blattverstellung: Bei Sturm werden die Blätter aus dem Wind gedreht."],
+    ["welle", "Rotorwelle", "Überträgt die langsame Drehung des Rotors zum Getriebe."],
+    ["getriebe", "Getriebe", "Übersetzt ins Schnelle: Aus wenigen Umdrehungen des Rotors werden viele Umdrehungen für den Generator."],
+    ["bremse", "Bremse", "Hält den Rotor an, z. B. für Wartung oder im Notfall. Jede Anlage hat zwei unabhängige Bremssysteme."],
+    ["generator", "Generator", "Wandelt die Rotationsenergie in elektrische Energie um."],
+    ["gondel", "Gondel", "Das Maschinenhaus oben auf dem Turm. Sie schützt Welle, Getriebe, Generator und Elektronik."],
+    ["messer", "Windmessgerät", "Misst Windgeschwindigkeit und Windrichtung. Die Steuerung startet die Anlage, dreht sie in den Wind oder schaltet sie bei Sturm ab."],
+    ["azimut", "Windrichtungsnachführung", "Elektromotoren drehen die Gondel mit dem Rotor auf dem Turm in den Wind."],
+    ["turm", "Turm", "Trägt Gondel und Rotor hoch hinauf, wo der Wind stärker und gleichmäßiger weht. Innen verlaufen Kabel und eine Leiter oder ein Aufzug."],
+    ["fundament", "Fundament", "Ein großer Betonsockel im Boden. Er gibt der Anlage die nötige Standsicherheit."],
+    ["trafo", "Transformator", "Erhöht die Spannung des Generators für die Einspeisung ins Stromnetz."]
+  ];
+  (function () {
+    var svg = $("wka");
+    var s = '<defs><marker id="ww" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563a8"/></marker></defs>';
+    s += '<g stroke="#2563a8" stroke-width="2" marker-end="url(#ww)" opacity=".7"><path d="M4 90 H40"/><path d="M4 140 H40"/><path d="M4 190 H40"/></g><text x="6" y="80" font-size="11" class="mut">Wind</text>';
+    s += '<rect x="0" y="372" width="420" height="58" fill="var(--soil)"/><line x1="0" y1="372" x2="420" y2="372" stroke="var(--line)" stroke-width="1.5"/>';
+    s += '<g data-part="fundament"><path d="M178 376 H300 L310 410 H168 Z" fill="var(--concrete)" stroke="var(--line)" stroke-width="1.5"/></g>';
+    s += '<g data-part="turm"><path d="M226 164 H250 L262 376 H214 Z" fill="var(--tower)" stroke="var(--line)" stroke-width="1.5"/></g>';
+    s += '<g data-part="trafo"><rect x="276" y="340" width="40" height="32" rx="3" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/><path d="M290 348 l6 8 h-5 l5 9" stroke="#eab308" stroke-width="2.5" fill="none"/></g>';
+    s += '<g data-part="azimut"><rect x="218" y="156" width="40" height="10" rx="2" fill="#eab308" stroke="var(--line)"/></g>';
+    s += '<g data-part="gondel"><path d="M150 112 H330 Q340 112 340 122 V150 Q340 158 330 158 H150 Z" fill="var(--nacelle)" stroke="var(--line)" stroke-width="2"/></g>';
+    s += '<g data-part="welle"><rect x="122" y="130" width="62" height="8" fill="var(--line)"/></g>';
+    s += '<g data-part="getriebe"><rect x="184" y="120" width="40" height="28" rx="3" fill="#c2702f" stroke="var(--line)"/><circle cx="196" cy="134" r="8" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 2"/><circle cx="214" cy="134" r="5" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 2"/></g>';
+    s += '<g data-part="bremse"><rect x="224" y="131" width="14" height="6" fill="var(--line)"/><rect x="236" y="120" width="6" height="28" rx="2" fill="#dc2626" stroke="var(--line)"/></g>';
+    s += '<g data-part="generator"><rect x="246" y="118" width="56" height="32" rx="4" fill="#2563a8" stroke="var(--line)"/><path d="M262 140 l6 -10 h-5 l6 -8" stroke="#fde047" stroke-width="2.5" fill="none"/></g>';
+    s += '<g data-part="messer"><line x1="318" y1="112" x2="318" y2="92" stroke="var(--line)" stroke-width="2"/><path d="M308 92 H328" stroke="var(--line)" stroke-width="2"/><circle cx="308" cy="92" r="3.5" fill="var(--line)"/><circle cx="328" cy="92" r="3.5" fill="var(--line)"/><path d="M322 100 H336 L338 96 V104 Z" fill="var(--line)"/></g>';
+    s += '<g data-part="blatt"><path d="M112 128 C104 90 104 40 114 6 C122 40 122 90 120 128 Z" fill="var(--blade)" stroke="var(--line)" stroke-width="1.5"/><path d="M112 140 C104 180 104 230 114 266 C122 230 122 180 120 140 Z" fill="var(--blade)" stroke="var(--line)" stroke-width="1.5"/></g>';
+    s += '<g data-part="nabe"><path d="M124 118 Q92 120 88 134 Q92 148 124 150 Z" fill="var(--blade)" stroke="var(--line)" stroke-width="2"/></g>';
+    var BADGE = { blatt: [140, 40, 116, 60], nabe: [70, 170, 98, 142], welle: [150, 186, 150, 138], getriebe: [190, 82, 200, 120], bremse: [232, 194, 239, 148], generator: [276, 194, 274, 150], gondel: [372, 128, 340, 134], messer: [358, 76, 334, 92], azimut: [180, 214, 222, 164], turm: [196, 290, 228, 290], fundament: [140, 400, 176, 394], trafo: [356, 352, 316, 356] };
+    PARTS.forEach(function (p, i) {
+      var b = BADGE[p[0]];
+      s += '<g data-part="' + p[0] + '"><line x1="' + b[0] + '" y1="' + b[1] + '" x2="' + b[2] + '" y2="' + b[3] + '" stroke="var(--muted)" stroke-width="1.2"/>' +
+        '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="11" class="badge"/><text x="' + b[0] + '" y="' + (b[1] + 4) + '" text-anchor="middle" font-size="12" font-weight="700" class="badge-t">' + (i + 1) + '</text></g>';
+    });
+    svg.innerHTML = s;
+    var texts = {};
+    PARTS.forEach(function (p, i) { texts[p[0]] = "<b>" + (i + 1) + " " + p[1] + "</b>: " + p[2]; });
+    partInfo(svg, $("wka-info"), texts);
+    // label quiz
+    var tb = $("quiz").querySelector("tbody"), rows = "";
+    PARTS.forEach(function (p, i) { rows += '<tr><td style="width:3rem;font-weight:700">' + (i + 1) + '</td><td data-a="' + p[1] + '" data-label="Bauteil Nummer ' + (i + 1) + '"></td></tr>'; });
+    tb.innerHTML = rows;
+    var names = PARTS.map(function (p) { return p[1]; }).sort(function (a, b) { return a.localeCompare(b, "de"); });
+    selectFill($("quiz"), Array.prototype.slice.call(tb.querySelectorAll("td[data-a]")), function () { return names.slice(); }, $("quiz-score"), $("quiz-check"), $("quiz-solve"));
+  })();
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = $(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    allAnims.push(function () { running = false; started = true; t = 1; show(); setBtn(); }); // no auto-restart after print
+    return { redraw: show };
+  }
+  function toEnd() { allAnims.forEach(function (f) { f(); }); }
+  window.addEventListener("beforeprint", toEnd);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+  function mix(c1, c2, k) { // mix two hex colours, k in [0,1]
+    var a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16), r = [16, 8, 0].map(function (sh) {
+      var x = (a >> sh) & 255, y = (b >> sh) & 255; return Math.round(x + (y - x) * k);
+    });
+    return "rgb(" + r.join(",") + ")";
+  }
+
+  // ---------- Animation: land and sea breeze over one day ----------
+  // hour h = 6 + 24 t; temperature difference land - sea D = sin(2 pi (t - 1/8)): max 15 h, min 3 h
+  function D(t) { return Math.sin(2 * Math.PI * (t - 0.125)); }
+  function PHI(t) { return 2.4 * (Math.cos(-Math.PI / 4) - Math.cos(2 * Math.PI * (t - 0.125))) / (2 * Math.PI) * 6; } // integral of D, scaled
+  function hourOf(t) { var h = (6 + 24 * t) % 24; return h; }
+  anim("anim-kueste", {
+    dauer: 18000,
+    frame: function (t) {
+      var h = hourOf(t), d = D(t), day = Math.max(0, Math.sin(Math.PI * (h - 6) / 12)), isDay = h >= 6 && h < 18;
+      var s = '<rect x="0" y="0" width="420" height="190" fill="' + mix("#1e293b", "#bfdbfe", day) + '"/>';
+      if (isDay) { var sx = 30 + (h - 6) / 12 * 360, sy = 70 - 50 * Math.sin(Math.PI * (h - 6) / 12); s += '<circle cx="' + f1(sx) + '" cy="' + f1(sy) + '" r="14" fill="#facc15"/>'; }
+      else { var hh = (h + 6) % 24, mx = 30 + hh / 12 * 360, my = 70 - 50 * Math.sin(Math.PI * hh / 12); s += '<circle cx="' + f1(mx) + '" cy="' + f1(my) + '" r="11" fill="#e5e7eb"/><circle cx="' + f1(mx + 5) + '" cy="' + f1(my - 3) + '" r="9" fill="' + mix("#1e293b", "#bfdbfe", day) + '"/>'; }
+      var warmL = Math.max(0, d), coolL = Math.max(0, -d);
+      s += '<path d="M0 190 H200 Q210 192 214 200 V260 H0 Z" fill="' + mix("#65a30d", "#c2410c", warmL * 0.55) + '"/>';
+      s += '<path d="M214 200 Q216 194 224 192 H420 V260 H214 Z" fill="' + mix("#1d4ed8", "#38bdf8", coolL * 0.4) + '"/>';
+      s += '<text x="40" y="236" font-size="14" font-weight="700" style="fill:#fff">Land</text><text x="340" y="236" font-size="14" font-weight="700" style="fill:#fff">Meer</text>';
+      var tl = d > 0.15 ? "warm" : d < -0.15 ? "kühl" : "", tsea = d > 0.15 ? "kühl" : d < -0.15 ? "warm" : "";
+      if (tl) { s += '<text x="40" y="254" font-size="11" style="fill:#fff">' + tl + '</text><text x="340" y="254" font-size="11" style="fill:#fff">' + tsea + '</text>'; }
+      // pressure letters at the ground
+      if (Math.abs(d) > 0.15) {
+        var landP = d > 0 ? "T" : "H", seaP = d > 0 ? "H" : "T";
+        s += '<text x="105" y="182" text-anchor="middle" font-size="20" font-weight="800" style="fill:' + (landP === "T" ? "#dc2626" : "#1d4ed8") + '">' + landP + '</text>';
+        s += '<text x="315" y="182" text-anchor="middle" font-size="20" font-weight="800" style="fill:' + (seaP === "T" ? "#dc2626" : "#1d4ed8") + '">' + seaP + '</text>';
+      }
+      // circulation loop: bottom sea->land (s 0..0.35), up over land (0.35..0.5), top land->sea (0.5..0.85), down over sea (0.85..1)
+      function pos(u) {
+        u = ((u % 1) + 1) % 1;
+        if (u < 0.35) return [330 - (u / 0.35) * 240, 160];
+        if (u < 0.5) return [90, 160 - (u - 0.35) / 0.15 * 80];
+        if (u < 0.85) return [90 + (u - 0.5) / 0.35 * 240, 80];
+        return [330, 80 + (u - 0.85) / 0.15 * 80];
+      }
+      var ph = PHI(t), op = Math.min(1, 0.15 + Math.abs(d));
+      for (var i = 0; i < 16; i++) { var p = pos(i / 16 + ph); s += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="4" fill="#fff" stroke="#334155" stroke-width="1" opacity="' + op.toFixed(2) + '"/>'; }
+      if (Math.abs(d) > 0.15) {
+        var seaw = d > 0, y = 145;
+        s += '<path d="' + (seaw ? "M300 " + y + " H130" : "M130 " + y + " H300") + '" stroke="#fff" stroke-width="4" opacity=".9"/>';
+        s += '<path d="' + (seaw ? "M130 " + y + " l12 -7 v14 Z" : "M300 " + y + " l-12 -7 v14 Z") + '" fill="#fff"/>';
+        s += '<text x="215" y="' + (y - 10) + '" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff;paint-order:stroke;stroke:#334155;stroke-width:3px">' + (seaw ? "Seewind" : "Landwind") + '</text>';
+      }
+      var hh2 = Math.floor(h), mm = Math.floor((h - hh2) * 60 / 15) * 15;
+      s += '<rect x="330" y="6" width="84" height="24" rx="6" fill="#0f172a" opacity=".75"/><text x="372" y="23" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff">' + hh2 + ':' + (mm < 10 ? "0" : "") + mm + ' Uhr</text>';
+      return s;
+    },
+    text: function (t) {
+      var d = D(t);
+      if (d > 0.15) return "Tag: Das Land ist wärmer als das Meer. Über dem Land steigt Luft auf (T), über dem Meer sinkt sie ab (H). Am Boden weht Seewind vom Meer zum Land.";
+      if (d < -0.15) return "Nacht: Das Land ist kühler als das Meer. Über dem Meer steigt Luft auf (T), über dem Land sinkt sie ab (H). Am Boden weht Landwind vom Land zum Meer.";
+      return "Übergang: Land und Meer sind etwa gleich warm – kaum Druckunterschied, kaum Wind.";
+    }
+  });
+
+  // ---------- Animation: energy flow in a wind turbine ----------
+  var ST = [
+    { n: "Wind", e: "Bewegungs-", e2: "energie", c: "#2563a8", x: 8 },
+    { n: "Rotor", e: "Rotations-", e2: "energie", c: "#ea580c", x: 92 },
+    { n: "Getriebe", e: "Rotations-", e2: "energie", c: "#ea580c", x: 176 },
+    { n: "Generator", e: "elektrische", e2: "Energie", c: "#ca8a04", x: 260 },
+    { n: "Netz", e: "elektrische", e2: "Energie", c: "#ca8a04", x: 344 }
+  ];
+  anim("anim-fluss", {
+    dauer: 12000,
+    frame: function (t) {
+      var stage = Math.min(4, Math.floor(t * 5.0001)), s = "";
+      ST.forEach(function (st, i) {
+        var on = i <= stage;
+        s += '<g opacity="' + (on ? 1 : 0.3) + '"><rect x="' + st.x + '" y="40" width="68" height="70" rx="8" fill="var(--card)" stroke="' + st.c + '" stroke-width="' + (i === stage && t < 1 ? 4 : 2) + '"/>' +
+          '<text x="' + (st.x + 34) + '" y="66" text-anchor="middle" font-size="12" font-weight="700">' + st.n + '</text>' +
+          '<text x="' + (st.x + 34) + '" y="84" text-anchor="middle" font-size="9.5" style="fill:' + st.c + '">' + st.e + '</text>' +
+          '<text x="' + (st.x + 34) + '" y="96" text-anchor="middle" font-size="9.5" style="fill:' + st.c + '">' + st.e2 + '</text></g>';
+        if (i < 4) s += '<path d="M' + (st.x + 68) + ' 75 H' + (st.x + 84) + '" stroke="var(--muted)" stroke-width="2" opacity="' + (i < stage ? 1 : 0.3) + '"/>';
+      });
+      // moving energy packets along the chain up to the active stage
+      var reach = Math.min(1, (stage + 1) / 5), xEnd = 8 + 68 + (ST[stage].x - 8);
+      for (var k = 0; k < 10; k++) {
+        var u = ((k / 10 + t * 6) % 1), x = 20 + u * (412 - 20);
+        if (x > xEnd + 60) continue;
+        var idx = Math.min(4, Math.floor((x - 8) / 84)), c = ST[idx].c;
+        s += '<circle cx="' + f1(x) + '" cy="125" r="5" fill="' + c + '"/>';
+      }
+      // heat losses at gear box and generator
+      [[176, 2], [260, 3]].forEach(function (q) {
+        if (stage >= q[1]) {
+          var x0 = q[0] + 34;
+          for (var j = 0; j < 3; j++) {
+            var v = ((t * 8 + j / 3) % 1);
+            s += '<circle cx="' + f1(x0 - 10 + j * 10) + '" cy="' + f1(140 + v * 40) + '" r="4" fill="#dc2626" opacity="' + (1 - v).toFixed(2) + '"/>';
+          }
+          s += '<text x="' + x0 + '" y="200" text-anchor="middle" font-size="11" style="fill:#dc2626">Wärme</text>';
+        }
+      });
+      s += '<text x="210" y="24" text-anchor="middle" font-size="12" class="mut">Energiefluss von links nach rechts</text>';
+      return s;
+    },
+    text: function (t) {
+      var stage = Math.min(4, Math.floor(t * 5.0001));
+      return [
+        "Der Wind besitzt Bewegungsenergie (kinetische Energie).",
+        "Die Rotorblätter nutzen das Auftriebsprinzip: Aus Bewegungsenergie wird Rotationsenergie.",
+        "Das Getriebe erhöht die Drehzahl. Durch Reibung entsteht etwas Wärme.",
+        "Der Generator wandelt Rotationsenergie in elektrische Energie um – auch hier entsteht Wärme.",
+        "Die elektrische Energie fließt über einen Transformator ins Stromnetz."
+      ][stage];
+    }
+  });
+
+  // ---------- Animation: solar updraft tower ----------
+  anim("anim-aufwind", {
+    dauer: 12000,
+    frame: function (t) {
+      var s = '<rect x="0" y="0" width="420" height="270" fill="transparent"/>';
+      s += '<circle cx="50" cy="40" r="16" fill="#facc15"/>';
+      for (var r = 0; r < 8; r++) { var ra = r * Math.PI / 4; s += '<line x1="' + f1(50 + 21 * Math.cos(ra)) + '" y1="' + f1(40 + 21 * Math.sin(ra)) + '" x2="' + f1(50 + 29 * Math.cos(ra)) + '" y2="' + f1(40 + 29 * Math.sin(ra)) + '" stroke="#facc15" stroke-width="2.5"/>'; }
+      s += '<path d="M78 66 L150 150" stroke="#facc15" stroke-width="2" stroke-dasharray="6 5"/>';
+      s += '<rect x="0" y="232" width="420" height="38" fill="var(--soil)"/>';
+      s += '<g data-part="dach"><path d="M14 214 L196 196 M224 196 L406 214" stroke="#38bdf8" stroke-width="5"/><path d="M14 214 V232 M406 214 V232" stroke="var(--line)" stroke-width="2"/><text x="96" y="192" font-size="11" class="mut">Glasdach</text></g>';
+      s += '<g data-part="kamin"><rect x="196" y="18" width="28" height="214" fill="var(--tower)" stroke="var(--line)" stroke-width="1.5"/><text x="234" y="60" font-size="11" class="mut">Kamin</text></g>';
+      var a = t * 2 * Math.PI * 8;
+      s += '<g data-part="turbine"><circle cx="210" cy="214" r="12" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>';
+      for (var b = 0; b < 3; b++) { var aa = a + b * 2 * Math.PI / 3; s += '<line x1="210" y1="214" x2="' + f1(210 + 11 * Math.cos(aa)) + '" y2="' + f1(214 + 4 * Math.sin(aa)) + '" stroke="var(--line)" stroke-width="2.5"/>'; }
+      s += '<text x="210" y="254" text-anchor="middle" font-size="11" font-weight="700">Turbine</text></g>';
+      // air particles: from both outer edges under the roof to the tower, then up the tower
+      function path(u, side) {
+        var xEdge = side < 0 ? 20 : 400, xT = 210;
+        if (u < 0.6) { var k = u / 0.6; return [xEdge + (xT - 10 * side - xEdge) * k, 224 - 4 * k, k * 0.6]; }
+        var k2 = (u - 0.6) / 0.4; return [xT - 6 * side, 210 - k2 * 190, 0.6 + k2 * 0.4];
+      }
+      for (var i = 0; i < 12; i++) {
+        [-1, 1].forEach(function (side) {
+          var u = ((i / 12 + t * 3) % 1), p = path(u, side);
+          s += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="3.5" fill="' + mix("#3b82f6", "#ef4444", Math.min(1, p[2] * 1.4)) + '"/>';
+        });
+      }
+      return s;
+    },
+    text: function (t) {
+      return t < 0.5 ? "Die Sonne erwärmt die Luft unter dem Glasdach. Die Luft strömt zur Mitte und wird dabei immer wärmer (blau → rot)."
+        : "Die warme Luft steigt im Kamin auf und treibt unten die Turbine an. Von außen strömt kühle Luft nach.";
+    }
+  });
+  partInfo($("anim-aufwind").querySelector("svg"), $("aw-info"), {
+    dach: "<b>Glasdach (Kollektor)</b>: groß, flach und lichtdurchlässig. Darunter erwärmt die Sonne Boden und Luft – wie in einem Gewächshaus.",
+    kamin: "<b>Kamin (Turm)</b>: sehr hoch. In ihm steigt die warme, leichtere Luft auf – ein starker Aufwind entsteht.",
+    turbine: "<b>Turbine</b> im Kaminfuß: Der Aufwind dreht sie. Sie treibt einen Generator an, der Strom erzeugt."
+  });
+
+  // ---------- Animation: gears (module geometry, pitch circles) ----------
+  var M = 3.4, CY = 128;
+  function gearPath(cx, cy, z, rot) {
+    var rp = z * M / 2, ro = rp + M, ri = rp - 1.25 * M, p = 2 * Math.PI / z, d = "";
+    var phase = Math.PI / z; // gap at angle 0 before rotation offset is applied by the caller
+    for (var k = 0; k < z; k++) {
+      var c = rot + phase + k * p;
+      var pts = [[ri, c - 0.5 * p], [ri, c - 0.28 * p], [ro, c - 0.13 * p], [ro, c + 0.13 * p], [ri, c + 0.28 * p]];
+      pts.forEach(function (q, j) { d += (k === 0 && j === 0 ? "M" : "L") + f1(cx + q[0] * Math.cos(q[1])) + " " + f1(cy + q[0] * Math.sin(q[1])); });
+    }
+    return d + "Z";
+  }
+  function gearVals() { return { z1: +$("z1").value, z2: +$("z2").value }; }
+  var gearAnim = anim("anim-zahnrad", {
+    dauer: 12000,
+    frame: function (t) {
+      var v = gearVals(), r1 = v.z1 * M / 2, r2 = v.z2 * M / 2, a = r1 + r2;
+      var x1 = 210 - r2, x2 = x1 + a; // centres the pair horizontally
+      var rot1 = t * 2 * Math.PI; // driver turns once
+      var rot2 = -rot1 * v.z1 / v.z2;
+      // driven gear: tooth (not gap) at angle pi -> phase2 = pi mod p2; gearPath adds pi/z, so subtract it
+      var p2 = 2 * Math.PI / v.z2, ph2 = (Math.PI % p2) - Math.PI / v.z2;
+      var s = "";
+      s += '<path d="' + gearPath(x1, CY, v.z1, rot1) + '" fill="var(--gear1)" stroke="var(--line)" stroke-width="1.2"/>';
+      s += '<path d="' + gearPath(x2, CY, v.z2, rot2 + ph2) + '" fill="var(--gear2)" stroke="var(--line)" stroke-width="1.2"/>';
+      s += '<circle cx="' + f1(x1) + '" cy="' + CY + '" r="' + f1(r1) + '" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>';
+      s += '<circle cx="' + f1(x2) + '" cy="' + CY + '" r="' + f1(r2) + '" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>';
+      s += '<circle cx="' + f1(x1) + '" cy="' + CY + '" r="6" fill="var(--line)"/><circle cx="' + f1(x2) + '" cy="' + CY + '" r="4" fill="var(--line)"/>';
+      s += '<circle cx="' + f1(x1 + r1 * 0.6 * Math.cos(rot1 - Math.PI / 2)) + '" cy="' + f1(CY + r1 * 0.6 * Math.sin(rot1 - Math.PI / 2)) + '" r="6" fill="#dc2626"/>';
+      s += '<circle cx="' + f1(x2 + r2 * 0.55 * Math.cos(rot2 - Math.PI / 2)) + '" cy="' + f1(CY + r2 * 0.55 * Math.sin(rot2 - Math.PI / 2)) + '" r="4" fill="#dc2626"/>';
+      s += '<text x="210" y="14" text-anchor="middle" font-size="12" font-weight="700">Antrieb z₁ = ' + v.z1 + '  ·  Abtrieb z₂ = ' + v.z2 + '</text>';
+      s += '<text x="10" y="258" font-size="12" class="mut">Umdrehungen – Antrieb: ' + de(t, 2) + ' · Abtrieb: ' + de(t * v.z1 / v.z2, 2) + '</text>';
+      return s;
+    },
+    text: function (t) {
+      var v = gearVals();
+      var k = v.z1 / v.z2;
+      return "Das Antriebsrad dreht sich einmal – das Abtriebsrad dreht sich in derselben Zeit " + de(k, 2) + "-mal, und zwar in die andere Richtung. " +
+        (k > 1 ? "Großes Rad treibt kleines an: Übersetzung ins Schnelle." : k < 1 ? "Kleines Rad treibt großes an: Übersetzung ins Langsame." : "Beide Räder sind gleich groß.");
+    }
+  });
+  function gearUpd() {
+    var v = gearVals(), i = v.z2 / v.z1;
+    $("z1-o").textContent = v.z1; $("z2-o").textContent = v.z2;
+    $("g-i").textContent = "i = z₂ / z₁ = " + v.z2 + " / " + v.z1 + " = " + de(i, 3) + (i < 1 ? " → ins Schnelle" : i > 1 ? " → ins Langsame" : "");
+    $("g-n").textContent = "Rotor 15 U/min → n₂ = " + de(15 / i, 1) + " U/min";
+    gearAnim.redraw();
+  }
+  ["z1", "z2"].forEach(function (id) { $(id).addEventListener("input", gearUpd); });
+  gearUpd();
+
+  // ---------- Animation: generator (rotating magnet in front of a coil) ----------
+  anim("anim-gen", {
+    dauer: 10000,
+    frame: function (t) {
+      var a = t * 2 * 2 * Math.PI, cx = 70, cy = 105, s = "";
+      // coil above the magnet
+      s += '<rect x="40" y="10" width="60" height="34" rx="4" fill="none" stroke="var(--line)" stroke-width="1.5"/>';
+      for (var k = 0; k < 7; k++) s += '<path d="M' + (44 + k * 8) + ' 8 V46" stroke="#c2702f" stroke-width="3"/>';
+      s += '<text x="108" y="30" font-size="11" class="mut">Spule</text>';
+      // rotating bar magnet
+      var dx = Math.sin(a) * 34, dy = -Math.cos(a) * 34, nx = cx + dx, ny = cy + dy, sx = cx - dx, sy = cy - dy;
+      s += '<line x1="' + f1(cx) + '" y1="' + cy + '" x2="' + f1(nx) + '" y2="' + f1(ny) + '" stroke="#dc2626" stroke-width="16" stroke-linecap="round"/>';
+      s += '<line x1="' + f1(cx) + '" y1="' + cy + '" x2="' + f1(sx) + '" y2="' + f1(sy) + '" stroke="#16a34a" stroke-width="16" stroke-linecap="round"/>';
+      s += '<text x="' + f1(cx + dx * 0.7) + '" y="' + f1(cy + dy * 0.7 + 4) + '" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">N</text>';
+      s += '<text x="' + f1(cx - dx * 0.7) + '" y="' + f1(cy - dy * 0.7 + 4) + '" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">S</text>';
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="var(--line)"/><text x="' + cx + '" y="170" text-anchor="middle" font-size="11" class="mut">Magnet dreht sich</text>';
+      // voltage graph: induced voltage ~ rate of change of the field through the coil
+      var gx0 = 170, gx1 = 410, gy = 105, ga = 55;
+      s += '<line x1="' + gx0 + '" y1="' + gy + '" x2="' + gx1 + '" y2="' + gy + '" stroke="var(--muted)"/><line x1="' + gx0 + '" y1="40" x2="' + gx0 + '" y2="170" stroke="var(--muted)"/>';
+      s += '<text x="' + (gx0 + 4) + '" y="40" font-size="11" font-weight="700">U</text><text x="' + gx1 + '" y="' + (gy + 16) + '" text-anchor="end" font-size="10" class="mut">Zeit →</text>';
+      var d = "", dd = "";
+      for (var i = 0; i <= 120; i++) {
+        var u = i / 120, x = gx0 + u * (gx1 - gx0), y = gy - ga * Math.sin(u * 4 * Math.PI);
+        dd += (i ? " L" : "M") + f1(x) + " " + f1(y);
+        if (u <= t + 1e-9) d += (i ? " L" : "M") + f1(x) + " " + f1(y);
+      }
+      s += '<path d="' + dd + '" fill="none" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="3 3" opacity=".5"/>';
+      if (d) s += '<path d="' + d + '" fill="none" stroke="#ca8a04" stroke-width="2.5"/>';
+      s += '<circle cx="' + f1(gx0 + t * (gx1 - gx0)) + '" cy="' + f1(gy - ga * Math.sin(t * 4 * Math.PI)) + '" r="4" fill="#ca8a04"/>';
+      s += '<text x="' + gx1 + '" y="200" text-anchor="end" font-size="11" class="mut">Umdrehungen: ' + de(t * 2, 2) + '</text>';
+      return s;
+    },
+    text: function (t) {
+      return "Bei jeder Umdrehung zeigt mal der Nordpol, mal der Südpol zur Spule. Das Magnetfeld in der Spule ändert sich ständig – es entsteht eine Wechselspannung (gelbe Kurve).";
+    }
+  });
+
+  // ---------- Wind speed slider: power ~ v^3 ----------
+  (function () {
+    function upd() {
+      var v = +$("v").value, rel = Math.pow(v / 5, 3), w = Math.min(380, rel * 380 / 27);
+      $("v-o").textContent = v + " m/s";
+      $("v-bar").innerHTML = '<rect x="10" y="20" width="380" height="26" rx="5" fill="var(--bg)" stroke="var(--border)"/>' +
+        '<rect x="10" y="20" width="' + f1(w) + '" height="26" rx="5" fill="#2563a8"/>' +
+        '<line x1="' + f1(10 + 380 / 27) + '" y1="14" x2="' + f1(10 + 380 / 27) + '" y2="52" stroke="var(--muted)" stroke-dasharray="3 2"/>' +
+        '<text x="' + f1(14 + 380 / 27) + '" y="64" font-size="10" class="mut">5 m/s</text><text x="390" y="64" text-anchor="end" font-size="10" class="mut">15 m/s = 27-fach</text>';
+      $("v-out").innerHTML = "Leistung des Windes im Vergleich zu 5 m/s: (" + v + " / 5)³ = <b>" + de(rel, 2) + "-fach</b>";
+    }
+    $("v").addEventListener("input", upd); upd();
+  })();
+
+  // ---------- Checklist ----------
+  (function () {
+    var boxes = document.querySelectorAll("#checklist input"), KEY = "technik9-windenergie-check", saved = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+    boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+    function upd() {
+      var st = [], done = 0;
+      boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+      $("bar").style.width = (done / boxes.length * 100) + "%";
+      $("ptext").textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    upd();
+  })();
+})();
+</script>
+</body>
+</html>
