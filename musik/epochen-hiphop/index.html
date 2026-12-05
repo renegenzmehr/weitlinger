@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barock, Bach, Romantik, Noten und HipHop</title>
+<style>
+  :root {
+    --bg: #f8f5fc; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #9333ea; --accent-soft: #f3e8fd;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e2dcea;
+    --ink: #1f2430; --paper: #ffffff; --key-b: #1f2430;
+    --ep1: #64748b; --ep2: #9333ea; --ep3: #2563eb; --ep4: #c026d3; --ep5: #0f766e; --ep6: #b45309;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15121b; --card: #1e1a26; --text: #e8e4ee; --muted: #a59db3;
+      --accent: #cf9cfb; --accent-soft: #33204a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #352d42;
+      --ink: #e8e4ee; --paper: #2a2433; --key-b: #0b090e;
+      --ep1: #94a3b8; --ep2: #c084fc; --ep3: #60a5fa; --ep4: #e879f9; --ep5: #2dd4bf; --ep6: #f59e0b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #581c87, #9333ea 60%, #c026d3); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+
+  .topics li { margin: .35rem 0; }
+
+  /* Sorting exercise */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #1a0b2a; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .hot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .flow-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+
+  /* ---------- additions for the music page ---------- */
+  .figwrap { margin: .8rem 0; }
+  .figwrap > svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+  .figwrap-narrow > svg { max-width: 480px; }
+  .print-only { display: none; }
+  .fig text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .fig .lab { fill: var(--text); font-size: 13px; font-weight: 600; }
+  .fig .small { fill: var(--muted); font-size: 11.5px; font-weight: 500; }
+  .fig .axis { stroke: var(--muted); stroke-width: 1.2; }
+  .fig .grid-l { stroke: var(--border); stroke-width: 1; }
+  .fig .ink { stroke: var(--ink); fill: none; }
+  .fig .inkf { fill: var(--ink); }
+  .hot { cursor: pointer; }
+  .hot .hl { transition: opacity .2s; }
+  .has-sel .hot:not(.sel) { opacity: .45; }
+  .hot.sel .bar, .hot.sel .tile { stroke: var(--text); stroke-width: 2.5; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .legendbtns { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .legendbtns button { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; border-radius: 999px; padding: .25rem .75rem;
+    border: 2px solid var(--c, var(--accent)); background: var(--card); color: var(--text); }
+  .legendbtns button[aria-pressed="true"] { background: var(--accent-soft); }
+
+  /* timeline */
+  .tl .bar { stroke: none; }
+  .tl .bt { fill: #fff; font-size: 13px; font-weight: 700; }
+  .tl .ytick { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+
+  /* fugue plan */
+  .fg .th { fill: var(--ep2); } .fg .cs { fill: var(--accent-soft); stroke: var(--ep2); stroke-width: 1; }
+  .fg .tt { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; }
+  .fg .ct { fill: var(--text); font-size: 11px; text-anchor: middle; }
+
+  /* bach map */
+  .map .route { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 4; }
+  .map .st circle { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+  .map .st text.n { fill: #fff; font-size: 12px; font-weight: 800; text-anchor: middle; }
+  .map .st.sel circle { fill: var(--orange); }
+  .map .other { fill: var(--muted); }
+  .map .lab { font-size: 15px; } .map .small { font-size: 13px; }
+  @media (prefers-color-scheme: dark) { .map .st text.n { fill: #1a0b2a; } }
+
+  /* dynamics animation */
+  .dyn .curveB { fill: none; stroke: var(--ep2); stroke-width: 3.5; stroke-linejoin: round; }
+  .dyn .curveR { fill: none; stroke: var(--ep4); stroke-width: 3.5; stroke-linejoin: round; }
+  .dyn .head { stroke: var(--orange); stroke-width: 2; stroke-dasharray: 4 3; }
+  .dyn .meterB { fill: var(--ep2); } .dyn .meterR { fill: var(--ep4); }
+  .dyn .meterbg { fill: none; stroke: var(--border); stroke-width: 1.5; }
+  .dyn .sym { fill: var(--text); font: italic 800 17px Georgia, "Times New Roman", serif; text-anchor: middle; opacity: .15; }
+  .dyn .sym.on { opacity: 1; }
+  .dyn .hp { fill: none; stroke: var(--text); stroke-width: 2; opacity: .15; }
+  .dyn .hp.on { opacity: 1; }
+  .dyn .ttl { fill: var(--text); font-size: 13.5px; font-weight: 700; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+
+  /* comparison table */
+  .vgl .cell { font: inherit; font-size: .9rem; width: 100%; min-height: 2.6em; text-align: left; padding: .35rem .5rem; border-radius: 8px; border: 2px dashed var(--accent); background: var(--card); color: var(--muted); cursor: pointer; }
+  .vgl .cell.ok { border: 2px solid var(--green); background: var(--green-soft); color: var(--text); }
+  .vgl .cell.bad { border: 2px solid var(--red); background: var(--red-soft); color: var(--text); }
+  .vgl td:first-child { font-weight: 700; width: 22%; }
+  .vgl td { padding: .4rem; }
+  .vgl .printans { display: none; }
+
+  /* staff + keyboard */
+  .staff .ln { stroke: var(--ink); stroke-width: 1.3; }
+  .staff .clef { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+  .staff .clefdot { fill: var(--ink); }
+  .staff .nh { fill: var(--ink); }
+  .staff .nh.space { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; }
+  .staff .nh.lineN { fill: var(--accent); }
+  .staff .stem { stroke: var(--ink); stroke-width: 1.6; }
+  .staff .nl { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: middle; }
+  .staff .whole { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+  .staff .sharp { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+  .kb .w { fill: #fdfcff; stroke: #4b4458; stroke-width: 1.2; cursor: pointer; }
+  .kb .b { fill: var(--key-b); stroke: #000; stroke-width: 1; cursor: pointer; }
+  .kb .w.on { fill: #e9d5ff; } .kb .b.on { fill: #7e22ce; }
+  .kb .w.good { fill: #bbf7d0; } .kb .w.wrong, .kb .b.wrong { fill: #fca5a5; }
+  .kb .kl { fill: #3b3448; font-size: 12px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+  .kb.nolabels .kl { display: none; }
+  .kb .grp { fill: none; stroke: var(--orange); stroke-width: 2; }
+  .modebar { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+  .kbmsg { font-weight: 600; min-height: 3em; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); margin: .4rem 0; }
+  .opts { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .92rem; margin: .3rem 0; }
+  .opts input { accent-color: var(--accent); transform: scale(1.15); margin-right: .3rem; }
+
+  /* bar filling */
+  .bar4 .slot { fill: var(--accent-soft); }
+  .bar4 .ts { fill: var(--ink); font: 800 22px Georgia, "Times New Roman", serif; text-anchor: middle; }
+  .bar4 .bl { stroke: var(--ink); stroke-width: 2; }
+
+  /* hiphop */
+  .hh .tile { stroke: none; }
+  .hh .tt { fill: #fff; font-size: 14px; font-weight: 800; text-anchor: middle; }
+  .hh .ic { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .hh .icf { fill: #fff; }
+  .hh .center { fill: var(--card); stroke: var(--text); stroke-width: 2.5; }
+  .hh .ct { fill: var(--text); font-size: 15px; font-weight: 800; text-anchor: middle; }
+  .hh .cs { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+
+  /* ordering + matching */
+  .termbank { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .termbank button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px; padding: .35rem .7rem;
+                     border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .termbank button:disabled { opacity: .35; cursor: default; }
+  .termbank button.bad, .match button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .ord-chain { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: .5rem 0; min-height: 2rem; }
+  .ord-chain li { background: var(--green-soft); border: 1px solid var(--green); border-radius: 8px; padding: .25rem .6rem; font-weight: 600; }
+  .ord-chain li + li::before { content: "→ "; color: var(--green); }
+  .match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: .5rem .8rem; }
+  .mcol { display: flex; flex-direction: column; gap: .4rem; }
+  .match button { font: inherit; font-size: .92rem; text-align: left; cursor: pointer; border-radius: 8px; padding: .4rem .6rem;
+                  border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .match .mcol:first-child button { font-weight: 700; border-color: var(--accent); color: var(--accent); }
+  .match button[aria-pressed="true"] { outline: 3px solid var(--accent); }
+  .match button.ok { background: var(--green-soft); border-color: var(--green); color: var(--text); opacity: .8; cursor: default; }
+  .match button .pairnum { display: inline-block; min-width: 1.4rem; font-weight: 700; color: var(--green); }
+
+  @media (hover: hover) { .hot:hover { filter: brightness(1.08); } }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div, .hot .hl { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    .figwrap, table, .card { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .print-only { display: block !important; }
+    .anim-live { display: none !important; }
+    .has-sel .hot:not(.sel) { opacity: 1; }
+    .vgl .cell { display: none; }
+    .vgl .printans { display: block; min-height: 2.2em; border-bottom: 1px solid #999; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Musik</a> › <span>Barock, Bach, Romantik, Noten und HipHop</span></div>
+  <h1>🎼 Barock, Bach, Romantik, Noten und HipHop</h1>
+  <p>Musik · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📒 Unterricht</a>
+  <a href="#epochen">1 Epochen</a>
+  <a href="#barock">2 Barock</a>
+  <a href="#bach">3 Bach</a>
+  <a href="#romantik">4 Romantik</a>
+  <a href="#vergleich">5 Vergleich</a>
+  <a href="#noten">6 Noten &amp; Klavier</a>
+  <a href="#hiphop">7 HipHop</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📒</span> Was haben wir im Unterricht gemacht?</h2>
+  <ul class="topics">
+    <li><strong>Barock</strong> – Zeitraum und Merkmale der Barockmusik (→ Abschnitt 2)</li>
+    <li><strong>Johann Sebastian Bach</strong> – Leben und Werke, Lernthema (→ Abschnitt 3)</li>
+    <li><strong>Test</strong> zu Barock und Bach – zum Wiederholen: Abschnitte 1–3, Übungen 1–5</li>
+    <li><strong>Romantik</strong> – Merkmale und Komponisten (→ Abschnitte 4 und 5)</li>
+    <li><strong>Klavier spielen, Noten lesen</strong> – Notennamen im Violinschlüssel, Notenwerte, Klaviertastatur (→ Abschnitt 6)</li>
+    <li><strong>HipHop</strong> – Entstehung, die vier Elemente, wichtige Namen (→ Abschnitt 7)</li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    Tippe Grafiken an – dann erscheinen Infos. Probiere die Animation zur Lautstärke aus, spiele auf der Klaviertastatur und mach die Übungen: Du bekommst sofort eine Rückmeldung. Am Ende hakst du in der Checkliste ab, was du schon kannst.
+  </div>
+</section>
+
+<!-- ============ 1 EPOCHEN ============ -->
+<section id="epochen">
+  <h2><span class="num">1</span> Die Epochen im Überblick</h2>
+  <p>Eine <strong>Epoche</strong> ist ein Zeitabschnitt, in dem Musik ähnliche Merkmale hat. Die Grenzen sind fließend – deshalb steht vor den Jahreszahlen immer „ca.“. Tippe auf einen Balken.</p>
+  <div class="figwrap"><svg class="fig tl" id="tl" viewBox="0 0 400 250" role="img" aria-label="Zeitstrahl der Musikepochen von der Renaissance bis zum HipHop">
+    <g class="grid">
+      <line class="grid-l" x1="20" y1="12" x2="20" y2="228"/><line class="grid-l" x1="77.6" y1="12" x2="77.6" y2="228"/><line class="grid-l" x1="135.2" y1="12" x2="135.2" y2="228"/>
+      <line class="grid-l" x1="192.8" y1="12" x2="192.8" y2="228"/><line class="grid-l" x1="250.4" y1="12" x2="250.4" y2="228"/><line class="grid-l" x1="308" y1="12" x2="308" y2="228"/><line class="grid-l" x1="365.6" y1="12" x2="365.6" y2="228"/>
+    </g>
+    <line class="axis" x1="14" y1="228" x2="388" y2="228"/>
+    <text class="ytick" x="20" y="244">1400</text><text class="ytick" x="77.6" y="244">1500</text><text class="ytick" x="135.2" y="244">1600</text><text class="ytick" x="192.8" y="244">1700</text><text class="ytick" x="250.4" y="244">1800</text><text class="ytick" x="308" y="244">1900</text><text class="ytick" x="365.6" y="244">2000</text>
+    <g class="hot" data-ep="ren" tabindex="0" role="button" aria-label="Renaissance"><rect class="bar" x="20" y="16" width="115.2" height="26" rx="6" style="fill:var(--ep1)"/><text class="bt" x="30" y="34">Renaissance</text></g>
+    <g class="hot" data-ep="bar" tabindex="0" role="button" aria-label="Barock"><rect class="bar" x="135.2" y="52" width="86.4" height="26" rx="6" style="fill:var(--ep2)"/><text class="bt" x="146" y="70">Barock</text></g>
+    <line x1="184.2" y1="84" x2="221.6" y2="84" style="stroke:var(--ep2);stroke-width:3"/><text class="small" x="180" y="88" style="text-anchor:end">J. S. Bach</text>
+    <g class="hot" data-ep="kla" tabindex="0" role="button" aria-label="Klassik"><rect class="bar" x="221.6" y="94" width="40.3" height="26" rx="6" style="fill:var(--ep3)"/><text class="lab" x="215" y="112" style="text-anchor:end">Klassik</text></g>
+    <g class="hot" data-ep="rom" tabindex="0" role="button" aria-label="Romantik"><rect class="bar" x="261.9" y="130" width="46.1" height="26" rx="6" style="fill:var(--ep4)"/><text class="lab" x="255" y="148" style="text-anchor:end">Romantik</text></g>
+    <g class="hot" data-ep="mod" tabindex="0" role="button" aria-label="20. Jahrhundert"><rect class="bar" x="308" y="166" width="57.6" height="26" rx="6" style="fill:var(--ep5)"/><text class="lab" x="301" y="184" style="text-anchor:end">20. Jahrhundert</text></g>
+    <g class="hot" data-ep="hip" tabindex="0" role="button" aria-label="HipHop"><rect class="bar" x="350.2" y="200" width="34" height="22" rx="6" style="fill:var(--ep6)"/><text class="lab" x="343" y="216" style="text-anchor:end">HipHop (ab 1973)</text></g>
+  </svg></div>
+  <div class="infobox" id="tl-info" aria-live="polite">Tippe auf eine Epoche im Zeitstrahl.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Reihenfolge: Renaissance → <strong>Barock (ca. 1600–1750)</strong> → Klassik → <strong>Romantik (ca. 1820–1900)</strong> → 20. Jahrhundert. Das Barock endet mit Bachs Tod 1750.</div>
+</section>
+
+<!-- ============ 2 BAROCK ============ -->
+<section id="barock">
+  <h2><span class="num">2</span> Barock (ca. 1600–1750)</h2>
+  <p>„Barock“ kommt vermutlich vom portugiesischen <em>barroco</em> – eine unregelmäßig geformte Perle. Kunst und Musik dieser Zeit sind prachtvoll, reich verziert und voller Gegensätze. Musik erklang vor allem in der <strong>Kirche</strong> und am <strong>Hof</strong> der Fürsten.</p>
+  <h3>Merkmale</h3>
+  <div class="grid">
+    <div class="card"><h4>🎹 Generalbass</h4><p>Ein Bassinstrument (z. B. Cello) spielt die tiefe Stimme durchgehend, ein <strong>Cembalo</strong> oder eine <strong>Orgel</strong> ergänzt die passenden Akkorde. Ziffern über den Bassnoten zeigen, welche Akkorde gemeint sind. Fachbegriff: <em>Basso continuo</em> = „durchgehender Bass“.</p></div>
+    <div class="card"><h4>📶 Terrassendynamik</h4><p>Die Lautstärke wechselt <strong>plötzlich</strong> zwischen laut (<em>forte</em>) und leise (<em>piano</em>) – wie Stufen einer Terrasse. Oft klingt das wie ein Echo. Langsames An- und Abschwellen ist selten.</p></div>
+    <div class="card"><h4>〰️ Verzierungen</h4><p>Melodietöne werden ausgeschmückt, z. B. mit dem <strong>Triller</strong> (schneller Wechsel zwischen zwei benachbarten Tönen). Viele Verzierungen ergänzten die Musiker beim Spielen selbst.</p></div>
+    <div class="card"><h4>🥁 Gleichmäßiger Puls</h4><p>Ein Satz läuft meist in <strong>gleichbleibendem Tempo</strong> und Rhythmus durch, wie ein Motor. Ein Satz drückt meist <strong>ein</strong> Grundgefühl aus (Affekt), z. B. Freude oder Trauer.</p></div>
+  </div>
+  <h3>Typische Formen</h3>
+  <div class="grid">
+    <div class="card"><h4>Fuge</h4><p>Mehrstimmiges Stück: Ein kurzes <strong>Thema</strong> erklingt nacheinander in allen Stimmen – jede Stimme ist gleich wichtig (<strong>Polyphonie</strong>). Meister der Fuge: Bach.</p></div>
+    <div class="card"><h4>Concerto (Konzert)</h4><p>Wechselspiel zwischen <strong>Solisten</strong> und dem ganzen Orchester (<em>Tutti</em>). Beim <strong>Concerto grosso</strong> spielt eine kleine Solistengruppe. Beispiel: Vivaldi, „Die vier Jahreszeiten“.</p></div>
+    <div class="card"><h4>Oratorium</h4><p>Großes Werk für Sänger, Chor und Orchester mit einer meist biblischen Handlung – aber <strong>ohne Bühne und Kostüme</strong>. Beispiele: Händel „Messias“, Bach „Weihnachtsoratorium“.</p></div>
+    <div class="card"><h4>Suite</h4><p>Folge von mehreren <strong>Tänzen</strong> in derselben Tonart, z. B. Allemande, Courante, Sarabande, Gigue. Beispiel: Händel „Wassermusik“.</p></div>
+  </div>
+  <p>Weitere Formen: <strong>Oper</strong> (entstand um 1600 in Italien), <strong>Kantate</strong> und <strong>Passion</strong>. Komponisten aus unserer Region (Mitteldeutschland): <strong>Johann Sebastian Bach</strong>, <strong>Georg Friedrich Händel</strong> (geboren in Halle), <strong>Georg Philipp Telemann</strong> (geboren in Magdeburg), <strong>Johann Friedrich Fasch</strong> (Zerbst). Aus Italien: <strong>Antonio Vivaldi</strong>.</p>
+
+  <h3>So ist eine Fuge gebaut</h3>
+  <div class="figwrap figwrap-narrow"><svg class="fig fg" viewBox="0 0 400 150" role="img" aria-label="Bauplan einer dreistimmigen Fuge: Das Thema setzt nacheinander in Sopran, Alt und Bass ein">
+    <text class="lab" x="4" y="32">Sopran</text><text class="lab" x="4" y="72">Alt</text><text class="lab" x="4" y="112">Bass</text>
+    <rect class="cs" x="62" y="17" width="96" height="22" rx="5" style="opacity:0"/>
+    <rect class="th" x="160" y="17" width="96" height="22" rx="5"/><text class="tt" x="208" y="32">Thema</text>
+    <rect class="cs" x="258" y="17" width="130" height="22" rx="5"/><text class="ct" x="323" y="32">Gegenstimme</text>
+    <rect class="th" x="62" y="57" width="96" height="22" rx="5"/><text class="tt" x="110" y="72">Thema</text>
+    <rect class="cs" x="160" y="57" width="96" height="22" rx="5"/><text class="ct" x="208" y="72">Gegenstimme</text>
+    <rect class="cs" x="258" y="57" width="130" height="22" rx="5"/><text class="ct" x="323" y="72">frei</text>
+    <rect class="th" x="258" y="97" width="96" height="22" rx="5"/><text class="tt" x="306" y="112">Thema</text>
+    <line class="axis" x1="62" y1="132" x2="392" y2="132"/><path d="M386 128 L392 132 L386 136" class="axis" style="fill:none"/>
+    <text class="small" x="225" y="147" style="text-anchor:middle">Zeit →  Die Stimmen setzen nacheinander mit dem Thema ein.</text>
+  </svg></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Barock (ca. 1600–1750): <strong>Generalbass, Terrassendynamik, Verzierungen</strong>, gleichmäßiger Puls. Formen: <strong>Fuge, Concerto, Oratorium, Suite</strong>.</div>
+</section>
+
+<!-- ============ 3 BACH ============ -->
+<section id="bach">
+  <h2><span class="num">3</span> Johann Sebastian Bach (1685–1750)</h2>
+  <p>Bach stammt aus einer großen Musikerfamilie. Er war <strong>Organist</strong>, <strong>Kapellmeister</strong> und <strong>Kantor</strong> – und lebte fast immer in Mitteldeutschland. Ausnahmen: seine Schulzeit in Lüneburg (1700–1702) und eine lange Reise zu Buxtehude nach Lübeck (1705/06). Tippe auf die Stationen seines Lebens.</p>
+  <div class="figwrap figwrap-narrow"><svg class="fig map" id="bmap" viewBox="0 0 400 270" role="img" aria-label="Lageskizze der Lebensstationen von Bach in Thüringen, Sachsen-Anhalt und Sachsen">
+    <path class="route" d="M60 200 L146 233 L78 151 L197 200 L284 40 L339 123"/>
+    <circle class="other" cx="284" cy="92" r="4"/><text class="small" x="276" y="96" style="text-anchor:end">Halle (Händel)</text>
+    <text class="small" x="384" y="22" style="text-anchor:end">N ↑</text>
+    <g class="st hot" data-st="0" tabindex="0" role="button" aria-label="Eisenach"><circle cx="60" cy="200" r="11"/><text class="n" x="60" y="204">1</text><text class="lab" x="52" y="226" style="text-anchor:middle">Eisenach</text></g>
+    <g class="st hot" data-st="1" tabindex="0" role="button" aria-label="Arnstadt"><circle cx="146" cy="233" r="11"/><text class="n" x="146" y="237">2</text><text class="lab" x="162" y="250">Arnstadt</text></g>
+    <g class="st hot" data-st="2" tabindex="0" role="button" aria-label="Mühlhausen"><circle cx="78" cy="151" r="11"/><text class="n" x="78" y="155">3</text><text class="lab" x="78" y="130" style="text-anchor:middle">Mühlhausen</text></g>
+    <g class="st hot" data-st="3" tabindex="0" role="button" aria-label="Weimar"><circle cx="197" cy="200" r="11"/><text class="n" x="197" y="204">4</text><text class="lab" x="213" y="205">Weimar</text></g>
+    <g class="st hot" data-st="4" tabindex="0" role="button" aria-label="Köthen"><circle cx="284" cy="40" r="11"/><text class="n" x="284" y="44">5</text><text class="lab" x="270" y="45" style="text-anchor:end">Köthen</text></g>
+    <g class="st hot" data-st="5" tabindex="0" role="button" aria-label="Leipzig"><circle cx="339" cy="123" r="11"/><text class="n" x="339" y="127">6</text><text class="lab" x="339" y="152" style="text-anchor:middle">Leipzig</text></g>
+    <text class="small" x="396" y="266" style="text-anchor:end">vereinfachte Lageskizze</text>
+  </svg></div>
+  <div class="infobox" id="bach-info" aria-live="polite">Tippe auf eine Station (1–6).</div>
+  <div class="table-wrap print-only"><table id="bach-print"></table></div>
+
+  <h3>Wichtige Werke</h3>
+  <div class="grid">
+    <div class="card"><h4>⛪ Kirchenmusik</h4><ul>
+      <li><strong>Matthäus-Passion</strong> und <strong>Johannes-Passion</strong> – die Leidensgeschichte Jesu</li>
+      <li><strong>Weihnachtsoratorium</strong> – sechs Teile für die Weihnachtszeit</li>
+      <li>über 200 erhaltene <strong>Kantaten</strong> für den Gottesdienst</li>
+      <li><strong>h-Moll-Messe</strong></li></ul></div>
+    <div class="card"><h4>🎻 Orchester</h4><ul>
+      <li><strong>Brandenburgische Konzerte</strong> – sechs Konzerte, einem Markgrafen von Brandenburg gewidmet</li>
+      <li><strong>Orchestersuiten</strong> – daraus stammt das bekannte „Air“</li></ul></div>
+    <div class="card"><h4>🎹 Tasteninstrumente</h4><ul>
+      <li><strong>Das Wohltemperierte Klavier</strong> – zwei Teile mit je 24 Präludien und Fugen, durch alle Dur- und Molltonarten</li>
+      <li>viele <strong>Orgelwerke</strong>: Präludien, Toccaten, Fugen</li>
+      <li><strong>Goldberg-Variationen</strong>, <strong>Die Kunst der Fuge</strong></li></ul></div>
+  </div>
+  <p>Bachs Werke sind im <strong>BWV</strong> (Bach-Werke-Verzeichnis) nummeriert. Nach seinem Tod galt seine Musik als altmodisch. 1829 führte <strong>Felix Mendelssohn Bartholdy</strong> die Matthäus-Passion in Berlin wieder auf – danach wurde Bach weltberühmt.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Bach: geboren <strong>1685 in Eisenach</strong>, gestorben <strong>1750 in Leipzig</strong>. Stationen: Arnstadt, Mühlhausen, Weimar, <strong>Köthen</strong> (heute Sachsen-Anhalt), <strong>Leipzig als Thomaskantor</strong>. Er schrieb für Kirche, Hof und Unterricht – nur keine Oper.</div>
+
+  <h3 class="no-print">🎯 Übung: Bachs Lebensweg in die richtige Reihenfolge</h3>
+  <p class="no-print">Tippe die Orte in der Reihenfolge an, in der Bach dort lebte und arbeitete. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <ol class="ord-chain no-print" id="ord-chain"></ol>
+  <div class="termbank no-print" id="ord-pool"></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="ord-reset">Neu mischen</button></div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf richtig oder falsch. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div id="rf" class="sortset" data-labels="richtig|falsch">
+    <div class="sort-item" data-answer="richtig"><p>a) Bach wurde in Eisenach geboren.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig.</strong> 1685 in Eisenach (Thüringen).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Bach schrieb die Matthäus-Passion in Köthen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch.</strong> Die Passionen entstanden in Leipzig, wo Bach Thomaskantor war. In Köthen schrieb er vor allem Instrumentalmusik.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Das Wohltemperierte Klavier enthält Präludien und Fugen in allen Dur- und Molltonarten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig.</strong> Jeder Teil hat 24 Paare – eins für jede Tonart.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Bach war vor allem als Opernkomponist berühmt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch.</strong> Bach schrieb keine Oper. Zu Lebzeiten war er vor allem als Orgelspieler bekannt.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Köthen liegt im heutigen Sachsen-Anhalt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig.</strong> Dort war Bach Hofkapellmeister bei Fürst Leopold.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Bachs Musik war nach seinem Tod sofort überall berühmt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch.</strong> Sie galt als altmodisch. Erst Mendelssohns Aufführung der Matthäus-Passion 1829 brachte die Wende.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 ROMANTIK ============ -->
+<section id="romantik">
+  <h2><span class="num">4</span> Romantik (ca. 1820–1900)</h2>
+  <p>Die Romantik beginnt nach der Klassik – erste romantische Werke gibt es schon ab etwa 1800, die Spätromantik reicht bis ins 20. Jahrhundert. Im Mittelpunkt stehen <strong>Gefühle</strong>, <strong>Natur</strong>, <strong>Sehnsucht</strong>, Träume und das Geheimnisvolle. Musik erklingt jetzt auch in großen Konzertsälen und im Wohnzimmer des Bürgertums.</p>
+  <h3>Merkmale</h3>
+  <div class="grid">
+    <div class="card"><h4>📈 Große Dynamik</h4><p>Lange <strong>crescendi</strong> (lauter werden) und <strong>decrescendi</strong> (leiser werden), riesige Unterschiede von ganz leise (<em>ppp</em>) bis ganz laut (<em>fff</em>).</p></div>
+    <div class="card"><h4>🎻 Großes Orchester</h4><p>Mehr Musiker und neue Klangfarben: Harfe, Tuba, viele Blechbläser. Das <strong>Klavier</strong> wird zum Lieblingsinstrument.</p></div>
+    <div class="card"><h4>🎨 Neue Klänge</h4><p>Reiche Harmonik mit vielen Halbtönen (Chromatik), überraschende Wendungen. Freies Tempo: Musiker dürfen das Tempo leicht dehnen (<em>rubato</em>).</p></div>
+    <div class="card"><h4>📖 Musik erzählt</h4><p><strong>Programmmusik</strong> erzählt eine Geschichte oder malt ein Bild ohne Worte. <strong>Virtuosen</strong> wie Liszt begeistern das Publikum.</p></div>
+  </div>
+  <h3>Typische Formen</h3>
+  <ul>
+    <li><strong>Kunstlied</strong> – ein Gedicht wird für Gesang und Klavier vertont. Beispiel: Franz Schubert, „Erlkönig“ (Gedicht von Goethe).</li>
+    <li><strong>Charakterstück</strong> – kurzes Klavierstück mit einer bestimmten Stimmung (z. B. Nocturne, Walzer, „Lied ohne Worte“).</li>
+    <li><strong>Sinfonie</strong> und <strong>sinfonische Dichtung</strong> – großes Orchesterwerk, oft mit Programm.</li>
+    <li><strong>Oper</strong> – bei Wagner „Musikdrama“ genannt.</li>
+  </ul>
+  <h3>Komponistinnen und Komponisten</h3>
+  <div class="grid">
+    <div class="card"><h4>Franz Schubert</h4><p>1797–1828, Wien. Über 600 Lieder, z. B. „Erlkönig“, „Die Forelle“.</p></div>
+    <div class="card"><h4>Felix Mendelssohn Bartholdy</h4><p>1809–1847. „Ein Sommernachtstraum“, Violinkonzert e-Moll; holte Bach zurück ins Konzert.</p></div>
+    <div class="card"><h4>Robert und Clara Schumann</h4><p>Robert (1810–1856): Klavierstücke und Lieder. Clara (1819–1896): berühmte Pianistin und Komponistin.</p></div>
+    <div class="card"><h4>Frédéric Chopin</h4><p>1810–1849, Polen/Paris. „Dichter des Klaviers“: Nocturnes, Walzer, Etüden.</p></div>
+    <div class="card"><h4>Franz Liszt</h4><p>1811–1886. Klaviervirtuose, erfand die sinfonische Dichtung.</p></div>
+    <div class="card"><h4>Richard Wagner</h4><p>1813–1883. Riesige Musikdramen, z. B. „Der Ring des Nibelungen“.</p></div>
+    <div class="card"><h4>Johannes Brahms</h4><p>1833–1897. Sinfonien, „Ungarische Tänze“, „Wiegenlied“.</p></div>
+    <div class="card"><h4>Peter Tschaikowsky</h4><p>1840–1893, Russland. Ballette „Schwanensee“, „Der Nussknacker“.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Romantik (ca. 1820–1900): <strong>Gefühl, Natur, Sehnsucht</strong>; große Dynamik mit crescendo und decrescendo; großes Orchester; Kunstlied und Klavierstück. Komponisten: Schubert, Schumann, Chopin, Liszt, Wagner, Brahms.</div>
+
+  <h3>🎯 Übung: Aus welcher Epoche?</h3>
+  <p class="no-print">Ordne jeden Namen seiner Epoche zu. <span class="score" id="ep-score" aria-live="polite"></span></p>
+  <div id="epsort" class="sortset" data-labels="Barock|Klassik|Romantik">
+    <div class="sort-item" data-answer="Barock"><p>a) Georg Friedrich Händel</p><div class="sort-btns no-print"></div><div class="sol"><strong>Barock</strong> – „Messias“, „Wassermusik“.</div></div>
+    <div class="sort-item" data-answer="Romantik"><p>b) Franz Schubert</p><div class="sort-btns no-print"></div><div class="sol"><strong>Romantik</strong> – Kunstlieder wie „Erlkönig“.</div></div>
+    <div class="sort-item" data-answer="Klassik"><p>c) Wolfgang Amadeus Mozart</p><div class="sort-btns no-print"></div><div class="sol"><strong>Klassik</strong> – „Die Zauberflöte“.</div></div>
+    <div class="sort-item" data-answer="Barock"><p>d) Antonio Vivaldi</p><div class="sort-btns no-print"></div><div class="sol"><strong>Barock</strong> – „Die vier Jahreszeiten“.</div></div>
+    <div class="sort-item" data-answer="Romantik"><p>e) Frédéric Chopin</p><div class="sort-btns no-print"></div><div class="sol"><strong>Romantik</strong> – Klavierstücke.</div></div>
+    <div class="sort-item" data-answer="Klassik"><p>f) Joseph Haydn</p><div class="sort-btns no-print"></div><div class="sol"><strong>Klassik</strong> – „Vater der Sinfonie“.</div></div>
+    <div class="sort-item" data-answer="Romantik"><p>g) Richard Wagner</p><div class="sort-btns no-print"></div><div class="sol"><strong>Romantik</strong> – Musikdramen.</div></div>
+    <div class="sort-item" data-answer="Barock"><p>h) Georg Philipp Telemann</p><div class="sort-btns no-print"></div><div class="sol"><strong>Barock</strong> – geboren in Magdeburg.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 VERGLEICH ============ -->
+<section id="vergleich">
+  <h2><span class="num">5</span> Barock und Romantik im Vergleich</h2>
+  <h3>Animation: Wie ändert sich die Lautstärke?</h3>
+  <p>Oben spielt ein Barock-Ensemble, unten ein romantisches Orchester. Starte die Animation und beobachte die Lautstärkekurve und die Säule rechts.</p>
+  <div class="anim">
+    <div class="figwrap figwrap-narrow anim-live"><svg class="fig dyn" id="dyn" viewBox="0 0 400 300" role="img" aria-label="Animation: Terrassendynamik im Barock im Vergleich zu crescendo und decrescendo in der Romantik">
+      <text class="ttl" x="50" y="18">Barock: Terrassendynamik</text>
+      <line class="grid-l" x1="50" y1="36" x2="340" y2="36"/><line class="grid-l" x1="50" y1="50" x2="340" y2="50"/><line class="grid-l" x1="50" y1="92" x2="340" y2="92"/><line class="grid-l" x1="50" y1="106" x2="340" y2="106"/>
+      <text class="small" x="44" y="40" style="text-anchor:end">ff</text><text class="small" x="44" y="54" style="text-anchor:end">f</text><text class="small" x="44" y="96" style="text-anchor:end">p</text><text class="small" x="44" y="110" style="text-anchor:end">pp</text>
+      <line class="axis" x1="50" y1="120" x2="340" y2="120"/>
+      <path class="curveB" d=""/>
+      <line class="head headB" x1="50" y1="28" x2="50" y2="120"/>
+      <rect class="meterbg" x="352" y="36" width="28" height="84" rx="3"/><rect class="meterB" x="352" y="120" width="28" height="0" rx="3"/>
+      <text class="sym symB" data-a="0" x="86" y="140">f</text><text class="sym symB" data-a="0.25" x="159" y="140">p</text><text class="sym symB" data-a="0.5" x="231" y="140">f</text><text class="sym symB" data-a="0.75" x="304" y="140">p</text>
+
+      <text class="ttl" x="50" y="168">Romantik: crescendo und decrescendo</text>
+      <line class="grid-l" x1="50" y1="186" x2="340" y2="186"/><line class="grid-l" x1="50" y1="200" x2="340" y2="200"/><line class="grid-l" x1="50" y1="242" x2="340" y2="242"/><line class="grid-l" x1="50" y1="256" x2="340" y2="256"/>
+      <text class="small" x="44" y="190" style="text-anchor:end">ff</text><text class="small" x="44" y="204" style="text-anchor:end">f</text><text class="small" x="44" y="246" style="text-anchor:end">p</text><text class="small" x="44" y="260" style="text-anchor:end">pp</text>
+      <line class="axis" x1="50" y1="270" x2="340" y2="270"/>
+      <path class="curveR" d=""/>
+      <line class="head headR" x1="50" y1="178" x2="50" y2="270"/>
+      <rect class="meterbg" x="352" y="186" width="28" height="84" rx="3"/><rect class="meterR" x="352" y="270" width="28" height="0" rx="3"/>
+      <text class="sym symR" data-a="0" x="64" y="292">pp</text>
+      <path class="hp hpR" data-a="0.1" d="M163 280 L83 286 L163 292"/>
+      <text class="sym symR" data-a="0.5" x="195" y="292">ff</text>
+      <path class="hp hpR" data-a="0.6" d="M228 280 L308 286 L228 292"/>
+      <text class="sym symR" data-a="0.95" x="330" y="292">pp</text>
+    </svg></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="an-play">▶ Start</button>
+      <input type="range" id="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="an-cap" aria-live="polite"></p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Barock: Lautstärke in <strong>Stufen</strong> (Terrassendynamik). Romantik: <strong>fließende Übergänge</strong> – crescendo (<em>cresc.</em>, Zeichen &lt;) und decrescendo (<em>decresc.</em>, Zeichen &gt;).</div>
+
+  <h3>🎯 Übung: Vergleichstabelle ausfüllen</h3>
+  <p class="no-print">Tippe auf ein Feld – bei jedem Tippen wechselt der Vorschlag. Grün = richtig, Rot = noch einmal tippen. <span class="score" id="vgl-score" aria-live="polite"></span></p>
+  <div class="table-wrap"><table class="vgl" id="vgl">
+    <tr><th>Merkmal</th><th>Barock</th><th>Romantik</th></tr>
+  </table></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="vgl-reset">Zurücksetzen</button><button type="button" class="btn" id="vgl-show">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 6 NOTEN & KLAVIER ============ -->
+<section id="noten">
+  <h2><span class="num">6</span> Noten lesen und Klavier spielen</h2>
+  <h3>Die Notennamen</h3>
+  <p>Die Stammtöne heißen <strong>c – d – e – f – g – a – h – c</strong>. Im Deutschen heißt der Ton zwischen a und c <strong>h</strong> (im Englischen „B“). Nach dem h beginnt alles von vorn, nur eine <strong>Oktave</strong> höher. Die Töne ab dem „mittleren c“ heißen eingestrichen: c¹, d¹, … h¹. Danach folgen die zweigestrichenen c², d², …</p>
+  <h3>Der Violinschlüssel</h3>
+  <p>Der <strong>Violinschlüssel</strong> (G-Schlüssel) kringelt sich um die <strong>2. Linie von unten</strong> – dort steht das <strong>g¹</strong>. Die Linien zählt man von unten nach oben.</p>
+  <div class="figwrap"><svg class="fig staff" id="staff-all" viewBox="0 0 400 140" role="img" aria-label="Notenzeile im Violinschlüssel mit den Tönen c eins bis a zwei und ihren Namen"></svg></div>
+  <p class="gg">Farbig gefüllt = Note <strong>auf</strong> einer Linie, hell = Note <strong>im Zwischenraum</strong>. c¹ und a² brauchen eine kleine <strong>Hilfslinie</strong>.</p>
+  <div class="box tipp"><strong class="label">💡 Eselsbrücken (Beispiele)</strong>Linien von unten: <strong>e – g – h – d – f</strong> („<strong>E</strong>s <strong>g</strong>eht <strong>h</strong>urtig <strong>d</strong>urch <strong>F</strong>leiß“). Zwischenräume von unten: <strong>f – a – c – e</strong> – das ergibt das Wort „FACE“.</div>
+
+  <h3>Die Klaviertastatur</h3>
+  <p>Die schwarzen Tasten liegen in <strong>Zweier-</strong> und <strong>Dreiergruppen</strong>. Das <strong>c</strong> ist immer die weiße Taste <strong>links neben den zwei schwarzen</strong>, das <strong>f</strong> liegt links neben den drei schwarzen. Eine schwarze Taste ist einen <strong>Halbton</strong> höher als die weiße links daneben: Mit ♯ (Kreuz) wird aus c ein <strong>cis</strong>, mit ♭ (b) wird aus d ein <strong>des</strong> – beides ist dieselbe Taste.</p>
+  <div class="modebar no-print" role="group" aria-label="Modus der Klaviertastatur">
+    <button type="button" class="btn" data-mode="explore" aria-pressed="true">🎹 Erkunden</button>
+    <button type="button" class="btn" data-mode="find" aria-pressed="false">🔎 Taste finden</button>
+    <button type="button" class="btn" data-mode="read" aria-pressed="false">🎼 Noten lesen</button>
+  </div>
+  <div class="opts no-print">
+    <label><input type="checkbox" id="kb-labels" checked> Tastennamen zeigen</label>
+    <label><input type="checkbox" id="kb-sound" checked> 🔊 Ton abspielen</label>
+    <span class="score" id="kb-score" aria-live="polite"></span>
+  </div>
+  <div class="figwrap figwrap-narrow"><svg class="fig staff" id="st" viewBox="0 0 220 120" role="img" aria-label="Notenzeile für die Klaviertastatur"></svg></div>
+  <div class="figwrap"><svg class="fig kb" id="kb" viewBox="0 0 422 180" role="img" aria-label="Klaviertastatur von c eins bis h zwei"></svg></div>
+  <div class="kbmsg no-print" id="kb-msg" aria-live="polite">Tippe auf eine Taste.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Violinschlüssel: Linien <strong>e¹ g¹ h¹ d² f²</strong>, Zwischenräume <strong>f¹ a¹ c² e²</strong>. Auf dem Klavier liegt das <strong>c</strong> links neben den zwei schwarzen Tasten.</div>
+
+  <h3>Die Notenwerte</h3>
+  <p>Der Notenwert sagt, wie <strong>lange</strong> ein Ton klingt. Im <strong>4/4-Takt</strong> hat jeder Takt vier Viertelschläge.</p>
+  <div class="figwrap"><svg class="fig staff" id="nw" viewBox="0 0 400 240" role="img" aria-label="Notenwert-Pyramide: eine Ganze gleich zwei Halbe gleich vier Viertel gleich acht Achtel"></svg></div>
+  <div class="table-wrap"><table>
+    <tr><th>Notenwert</th><th>Aussehen</th><th>Dauer im 4/4-Takt</th></tr>
+    <tr><td>Ganze Note</td><td>hohler Notenkopf, kein Hals</td><td>4 Schläge</td></tr>
+    <tr><td>Halbe Note</td><td>hohler Notenkopf mit Hals</td><td>2 Schläge</td></tr>
+    <tr><td>Viertelnote</td><td>gefüllter Kopf mit Hals</td><td>1 Schlag</td></tr>
+    <tr><td>Achtelnote</td><td>gefüllter Kopf, Hals mit Fähnchen (oder Balken)</td><td>½ Schlag</td></tr>
+    <tr><td>Sechzehntelnote</td><td>zwei Fähnchen (oder zwei Balken)</td><td>¼ Schlag</td></tr>
+  </table></div>
+  <p class="gg">Zu jedem Notenwert gibt es eine gleich lange <strong>Pause</strong>. Ein <strong>Punkt</strong> hinter der Note verlängert sie um die Hälfte: Eine punktierte Halbe dauert 3 Schläge.</p>
+
+  <h3>🎯 Übung: Fülle den 4/4-Takt</h3>
+  <p class="no-print">Tippe Notenwerte an, bis der Takt genau voll ist – also vier Schläge hat. <span class="score" id="bar-score" aria-live="polite"></span></p>
+  <div class="figwrap no-print"><svg class="fig staff bar4" id="bar4" viewBox="0 0 400 110" role="img" aria-label="Ein leerer 4/4-Takt zum Füllen mit Noten"></svg></div>
+  <div class="termbank no-print" id="bar-btns">
+    <button type="button" data-v="4">Ganze (4)</button><button type="button" data-v="2">Halbe (2)</button><button type="button" data-v="1">Viertel (1)</button><button type="button" data-v="0.5">Achtel (½)</button>
+    <button type="button" class="btn" id="bar-undo">↶ Zurück</button><button type="button" class="btn" id="bar-reset">Neuer Takt</button>
+  </div>
+  <p class="kbmsg no-print" id="bar-msg" aria-live="polite">Der Takt ist noch leer.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>1 Ganze = 2 Halbe = 4 Viertel = 8 Achtel. Ein 4/4-Takt ist voll, wenn die Notenwerte zusammen vier Viertel ergeben.</div>
+</section>
+
+<!-- ============ 7 HIPHOP ============ -->
+<section id="hiphop">
+  <h2><span class="num">7</span> HipHop</h2>
+  <p>HipHop entstand in den <strong>1970er-Jahren in der Bronx</strong>, einem armen Stadtteil von <strong>New York</strong>. Jugendliche – vor allem afroamerikanischer, karibischer und lateinamerikanischer Herkunft – feierten <strong>Block-Partys</strong> auf der Straße und in Gemeinschaftsräumen. Als Startpunkt gilt eine Party von <strong>DJ Kool Herc</strong> im Jahr <strong>1973</strong>. HipHop ist mehr als Musik: eine ganze <strong>Jugendkultur</strong> mit vier Elementen. Tippe sie an.</p>
+  <div class="figwrap figwrap-narrow"><svg class="fig hh" id="hh" viewBox="0 0 400 300" role="img" aria-label="Die vier Elemente des HipHop: Rap, DJing, Breaking und Graffiti">
+    <g class="hot" data-el="rap" tabindex="0" role="button" aria-label="Rap und MCing"><rect class="tile" x="10" y="10" width="185" height="135" rx="16" style="fill:var(--ep2)"/>
+      <rect class="ic" x="91" y="30" width="22" height="38" rx="11"/><path class="ic" d="M83 54 Q83 80 102 80 Q121 80 121 54 M102 80 V96 M90 96 H114"/>
+      <text class="tt" x="102" y="128">Rap / MCing</text></g>
+    <g class="hot" data-el="dj" tabindex="0" role="button" aria-label="DJing"><rect class="tile" x="205" y="10" width="185" height="135" rx="16" style="fill:var(--ep3)"/>
+      <rect class="ic" x="246" y="30" width="104" height="70" rx="8"/><circle class="ic" cx="286" cy="65" r="26"/><circle class="icf" cx="286" cy="65" r="4"/><path class="ic" d="M334 38 L334 72 L318 84"/>
+      <text class="tt" x="298" y="128">DJing</text></g>
+    <g class="hot" data-el="break" tabindex="0" role="button" aria-label="Breaking"><rect class="tile" x="10" y="155" width="185" height="135" rx="16" style="fill:var(--ep4)"/>
+      <path class="ic" d="M40 250 H165" style="stroke-width:2;opacity:.7"/><g transform="translate(212 0) scale(-1 1)"><circle class="icf" cx="80" cy="232" r="8"/><path class="ic" d="M90 250 L96 222 L126 192 M96 222 L112 234 L124 236 M126 192 L142 178 L164 188 M126 192 L124 170 L144 160" style="stroke-width:4"/></g>
+      <text class="tt" x="102" y="274">Breaking</text></g>
+    <g class="hot" data-el="graf" tabindex="0" role="button" aria-label="Graffiti"><rect class="tile" x="205" y="155" width="185" height="135" rx="16" style="fill:var(--ep6)"/>
+      <rect class="ic" x="234" y="196" width="30" height="58" rx="6"/><rect class="icf" x="242" y="184" width="14" height="12" rx="2"/><path class="ic" d="M262 188 L276 182 M264 194 L280 194 M262 200 L276 206"/>
+      <path class="ic" d="M296 228 Q306 196 318 226 Q330 256 342 222 Q352 196 364 228" style="stroke-width:4"/>
+      <text class="tt" x="298" y="274">Graffiti</text></g>
+    <circle class="center" cx="200" cy="150" r="52"/>
+    <text class="ct" x="200" y="148">HipHop</text><text class="cs" x="200" y="166">Bronx, 1970er</text>
+  </svg></div>
+  <div class="infobox" id="hh-info" aria-live="polite">Tippe auf ein Element.</div>
+
+  <h3>Wichtige Namen</h3>
+  <div class="grid">
+    <div class="card"><h4>DJ Kool Herc</h4><p>Gilt als „Vater des HipHop“. Er spielte den <strong>Break</strong> eines Songs (den Teil nur mit Schlagzeug) mit <strong>zwei gleichen Platten</strong> abwechselnd – so wurde der Break immer länger, und die Leute tanzten dazu.</p></div>
+    <div class="card"><h4>Grandmaster Flash</h4><p>Entwickelte die DJ-Technik weiter (genaues Mischen und Wiederholen von Breaks). Mit seiner Gruppe The Furious Five veröffentlichte er 1982 „The Message“ – einen frühen Rap über das harte Leben in der Großstadt.</p></div>
+    <div class="card"><h4>Sugarhill Gang</h4><p>„Rapper's Delight“ (1979) war der erste große Rap-Hit im Radio.</p></div>
+    <div class="card"><h4>Run-DMC</h4><p>Gruppe aus Queens, New York, in den 1980er-Jahren. Mischten Rap mit Rock („Walk This Way“, 1986, zusammen mit Aerosmith) und machten HipHop weltweit bekannt.</p></div>
+    <div class="card"><h4>Tupac Shakur und The Notorious B.I.G.</h4><p>Die bekanntesten Rapper der 1990er-Jahre – Tupac stand für die Westküste, Biggie für die Ostküste (New York). Ihr Streit wurde in den Medien zur „East Coast vs. West Coast“-Rivalität. Beide wurden jung bei Schüssen getötet.</p></div>
+    <div class="card"><h4>Eminem</h4><p>Rapper aus Detroit, ab Ende der 1990er-Jahre einer der erfolgreichsten Musiker der Welt. Für den Song „Lose Yourself“ aus dem Film „8 Mile“ bekam er einen Oscar.</p></div>
+  </div>
+  <h3>HipHop in Deutschland</h3>
+  <p>In den 1980er-Jahren kam HipHop über Filme und Platten nach Deutschland – zuerst wurde meist auf Englisch gerappt. Anfang der 1990er-Jahre setzte sich Rap auf Deutsch durch: <strong>Die Fantastischen Vier</strong> aus Stuttgart landeten 1992 mit „Die da!?!“ einen der ersten deutschsprachigen Rap-Hits. Die Gruppe <strong>Advanced Chemistry</strong> aus Heidelberg rappte im selben Jahr in „Fremd im eigenen Land“ gegen Rassismus. Heute gehört Deutschrap zu den erfolgreichsten Musikrichtungen in Deutschland.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>HipHop: entstanden in den <strong>1970ern in der Bronx (New York)</strong>. Vier Elemente: <strong>Rap/MCing, DJing, Breaking, Graffiti</strong>. Pioniere: DJ Kool Herc und Grandmaster Flash.</div>
+
+  <h3>🎯 Übung: Begriffe zuordnen</h3>
+  <p class="no-print">Tippe links einen Begriff an, dann rechts die passende Erklärung. <span class="score" id="match-score" aria-live="polite"></span></p>
+  <div class="match no-print" id="match"><div class="mcol" id="match-l"></div><div class="mcol" id="match-r"></div></div>
+  <div class="table-wrap print-only"><table id="match-print"></table></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="match-reset">Neu mischen</button></div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Nenne den Zeitraum des Barock und drei musikalische Merkmale.</summary>
+    <div class="loesung">Ca. 1600–1750. Merkmale: Generalbass (Basso continuo), Terrassendynamik, Verzierungen (z. B. Triller), gleichmäßiger Puls, ein Affekt pro Satz.</div></details>
+  <details><summary>2. Erkläre den Begriff Terrassendynamik.</summary>
+    <div class="loesung">Die Lautstärke wechselt plötzlich zwischen laut (forte) und leise (piano), wie die Stufen einer Terrasse – ohne langsames An- oder Abschwellen. Oft klingt das wie ein Echo.</div></details>
+  <details><summary>3. Was ist eine Fuge?</summary>
+    <div class="loesung">Ein mehrstimmiges Stück, in dem ein kurzes Thema nacheinander in allen Stimmen einsetzt. Alle Stimmen sind gleich wichtig (Polyphonie).</div></details>
+  <details><summary>4. Unterscheide Oratorium und Oper.</summary>
+    <div class="loesung">Beide haben Sänger, Chor und Orchester und erzählen eine Handlung. Die Oper wird auf der Bühne mit Kostümen und Kulissen gespielt, das Oratorium nur konzertant (ohne Bühne), meist mit biblischem Inhalt.</div></details>
+  <details><summary>5. Beschreibe Bachs Lebensweg mit den wichtigsten Stationen.</summary>
+    <div class="loesung">1685 in Eisenach geboren, früh Waise. Organist in Arnstadt (1703–1707) und Mühlhausen (1707–1708), Hoforganist und Konzertmeister in Weimar (1708–1717), Hofkapellmeister in Köthen (1717–1723), ab 1723 Thomaskantor in Leipzig, dort 1750 gestorben.</div></details>
+  <details><summary>6. Nenne drei Merkmale der Romantik und zwei Komponisten.</summary>
+    <div class="loesung">Gefühl, Natur und Sehnsucht im Mittelpunkt; crescendo und decrescendo mit großen Lautstärkeunterschieden; großes Orchester; Kunstlied und Klavierstück; Programmmusik. Komponisten: z. B. Schubert, Robert und Clara Schumann, Chopin, Liszt, Wagner, Brahms.</div></details>
+  <details><summary>7. Wie heißen die Töne auf den fünf Linien im Violinschlüssel (von unten)?</summary>
+    <div class="loesung">e¹ – g¹ – h¹ – d² – f². Die Zwischenräume: f¹ – a¹ – c² – e².</div></details>
+  <details><summary>8. Wie findest du auf dem Klavier jedes c?</summary>
+    <div class="loesung">Das c ist die weiße Taste direkt links neben einer Gruppe aus zwei schwarzen Tasten.</div></details>
+  <details><summary>9. Wie viele Achtelnoten passen in einen 4/4-Takt? Wie viele Halbe?</summary>
+    <div class="loesung">8 Achtel oder 2 Halbe (eine Viertel = zwei Achtel, eine Halbe = zwei Viertel).</div></details>
+  <details><summary>10. Nenne die vier Elemente des HipHop und erkläre eines.</summary>
+    <div class="loesung">Rap/MCing, DJing, Breaking, Graffiti. Beispiel DJing: Der DJ legt Platten auf, verlängert Breaks mit zwei gleichen Platten und scratcht.</div></details>
+  <details><summary>11. Wo und wann entstand HipHop?</summary>
+    <div class="loesung">In den 1970er-Jahren in der Bronx, New York. Als Startpunkt gilt eine Party von DJ Kool Herc 1973.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann die Epochen Renaissance, Barock, Klassik, Romantik in die richtige Reihenfolge bringen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne den Zeitraum des Barock (ca. 1600–1750).</label></li>
+    <li><label><input type="checkbox"> Ich kann Generalbass, Terrassendynamik und Verzierungen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Fuge, Concerto, Oratorium und Suite beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Bachs Lebensstationen von Eisenach bis Leipzig.</label></li>
+    <li><label><input type="checkbox"> Ich kann mindestens vier Werke von Bach nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne den Zeitraum und die Merkmale der Romantik.</label></li>
+    <li><label><input type="checkbox"> Ich kann vier Komponisten der Romantik nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Barock und Romantik vergleichen (Dynamik, Besetzung, Formen).</label></li>
+    <li><label><input type="checkbox"> Ich lese die Noten c¹ bis a² im Violinschlüssel sicher.</label></li>
+    <li><label><input type="checkbox"> Ich finde jede weiße Taste auf dem Klavier.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Notenwerte und fülle einen 4/4-Takt.</label></li>
+    <li><label><input type="checkbox"> Ich kann Entstehung und die vier Elemente des HipHop erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann wichtige HipHop-Künstler und deutschen HipHop einordnen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Die Texte sind vereinfacht nach diesen Quellen und üblichem Schulbuchwissen formuliert. Liedtexte werden bewusst nicht zitiert.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Musik Sachsen-Anhalt (Anpassung 2019), Schuljahrgänge 7/8 und 9/10: <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_musik_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Bach-Archiv Leipzig: <a href="https://www.bach-leipzig.de/">bach-leipzig.de</a></li>
+    <li>DJ Kool Herc und die Anfänge des HipHop: <a href="https://www.npr.org/2023/07/11/1186407223/50-years-ago-teenagers-partied-in-the-bronx-and-gave-rise-to-hip-hop">npr.org</a>, <a href="https://www.rollingstone.com/music/music-features/kool-herc-hip-hop-50-august-11-1973-1234802035/">rollingstone.com</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Musik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  // tap/keyboard activation for SVG hotspots
+  function hotspots(root, attr, onSel) {
+    $$(".hot", root).forEach(function (g) {
+      function go() { root.classList.add("has-sel"); $$(".hot", root).forEach(function (o) { o.classList.toggle("sel", o === g); }); onSel(g.getAttribute(attr)); }
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  }
+
+  // ---------- 1) epoch timeline ----------
+  var EP = {
+    ren: ["Renaissance (ca. 1400–1600)", "„Wiedergeburt“ der Antike. Vor allem mehrstimmiger Chorgesang, oft in der Kirche; daneben Tänze und weltliche Lieder.", "Josquin des Prez, Orlando di Lasso, Giovanni Pierluigi da Palestrina"],
+    bar: ["Barock (ca. 1600–1750)", "Generalbass, Terrassendynamik, Verzierungen, gleichmäßiger Puls. Formen: Fuge, Concerto, Oratorium, Suite, Oper.", "Johann Sebastian Bach, Georg Friedrich Händel, Antonio Vivaldi, Georg Philipp Telemann"],
+    kla: ["Klassik (ca. 1750–1820)", "Klare, ausgewogene Melodien, Begleitung statt Generalbass, crescendo kommt auf. Formen: Sinfonie, Sonate, Streichquartett, Oper.", "Joseph Haydn, Wolfgang Amadeus Mozart, Ludwig van Beethoven (Wiener Klassik)"],
+    rom: ["Romantik (ca. 1820–1900)", "Gefühl, Natur, Sehnsucht; große Dynamik, großes Orchester, Kunstlied, Klavierstück, Programmmusik.", "Franz Schubert, Robert und Clara Schumann, Frédéric Chopin, Richard Wagner, Johannes Brahms"],
+    mod: ["20. Jahrhundert (ca. 1900–2000)", "Neue Klänge bis hin zur Musik ohne Dur und Moll; daneben Jazz, Rock und Pop, Filmmusik und elektronische Musik.", "z. B. Arnold Schönberg, Igor Strawinsky – und viele Bands"],
+    hip: ["HipHop (ab 1973)", "Entstanden in der Bronx (New York). Rap über Beats aus Plattenspielern, dazu Breaking und Graffiti.", "DJ Kool Herc, Grandmaster Flash, Run-DMC (→ Abschnitt 7)"]
+  };
+  var tlInfo = $("#tl-info");
+  hotspots($("#tl"), "data-ep", function (k) {
+    var e = EP[k]; tlInfo.innerHTML = "<strong>" + e[0] + "</strong><br>" + e[1] + "<br><em>Komponisten/Namen:</em> " + e[2];
+  });
+
+  // ---------- 2) Bach map ----------
+  var BACH = [
+    ["Eisenach (1685)", "Geboren in einer Musikerfamilie. Mit neun Jahren verlor Bach beide Eltern und wuchs bei seinem älteren Bruder auf."],
+    ["Arnstadt (1703–1707)", "Erste Stelle als Organist. Er wanderte bis nach Lübeck, um den berühmten Organisten Dietrich Buxtehude zu hören."],
+    ["Mühlhausen (1707–1708)", "Organist an der Kirche St. Blasius. Er heiratete Maria Barbara Bach."],
+    ["Weimar (1708–1717)", "Hoforganist, später Konzertmeister beim Herzog. Viele Orgelwerke entstanden. Als er gehen wollte, kam er vier Wochen in Arrest."],
+    ["Köthen (1717–1723)", "Hofkapellmeister bei Fürst Leopold – heute Sachsen-Anhalt. Hier entstand vor allem Instrumentalmusik: Brandenburgische Konzerte, Wohltemperiertes Klavier (Teil 1). Nach dem Tod seiner ersten Frau heiratete er die Sängerin Anna Magdalena. Insgesamt hatte Bach 20 Kinder – viele starben schon als Kleinkinder."],
+    ["Leipzig (1723–1750)", "Thomaskantor: Er leitete den Thomanerchor, unterrichtete und schrieb Musik für die Gottesdienste – Kantaten, Passionen, Weihnachtsoratorium. Bach starb 1750 in Leipzig."]
+  ];
+  var bInfo = $("#bach-info");
+  hotspots($("#bmap"), "data-st", function (k) { var b = BACH[+k]; bInfo.innerHTML = "<strong>" + (+k + 1) + " · " + b[0] + "</strong><br>" + b[1]; });
+  var bp = $("#bach-print"); bp.innerHTML = "<tr><th>Station</th><th>Was geschah dort?</th></tr>" + BACH.map(function (b, i) { return "<tr><td>" + (i + 1) + " " + b[0] + "</td><td>" + b[1] + "</td></tr>"; }).join("");
+
+  // ---------- generic sorting exercises (true/false, epoch) ----------
+  $$(".sortset").forEach(function (set) {
+    var labels = set.getAttribute("data-labels").split("|");
+    var items = $$(".sort-item", set);
+    var score = document.getElementById(set.id === "rf" ? "rf-score" : "ep-score");
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  });
+
+  // ---------- Bach ordering ----------
+  var ORD = ["Eisenach", "Arnstadt", "Mühlhausen", "Weimar", "Köthen", "Leipzig"];
+  var ordPool = $("#ord-pool"), ordChain = $("#ord-chain"), ordScore = $("#ord-score"), ordPos = 0, ordErr = 0;
+  function ordStart() {
+    ordPos = 0; ordErr = 0; ordChain.innerHTML = ""; ordPool.innerHTML = ""; ordScore.textContent = "";
+    shuffle(ORD).forEach(function (t) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = t;
+      b.addEventListener("click", function () {
+        if (t === ORD[ordPos]) {
+          b.disabled = true; b.classList.remove("bad");
+          var li = document.createElement("li"); li.textContent = t; ordChain.appendChild(li); ordPos++;
+          ordScore.textContent = ordPos === ORD.length ? "Geschafft – mit " + ordErr + " Fehlversuch" + (ordErr === 1 ? "" : "en") + "!" : ordPos + " von " + ORD.length;
+        } else { ordErr++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600); ordScore.textContent = "Noch nicht – " + t + " kommt später."; }
+      });
+      ordPool.appendChild(b);
+    });
+  }
+  $("#ord-reset").addEventListener("click", ordStart);
+  ordStart();
+
+  // ---------- 5) dynamics animation: frame(t) is a pure function of t in [0,1] ----------
+  var D = $("#dyn"), DUR = 16000, X0 = 50, XW = 290;
+  function lvB(t) { return t < 0.25 ? 5 : t < 0.5 ? 2 : t < 0.75 ? 5 : 2; }
+  function lvR(t) { return t < 0.1 ? 1 : t < 0.5 ? 1 + 5 * (t - 0.1) / 0.4 : t < 0.6 ? 6 : t < 0.95 ? 6 - 5 * (t - 0.6) / 0.35 : 1; }
+  var NAMES = ["", "pp", "p", "mp", "mf", "f", "ff"];
+  function curve(fn, base, t) {
+    var pts = [], n = Math.max(1, Math.round(t * 400));
+    for (var i = 0; i <= n; i++) {
+      var u = t * i / n;
+      // draw step edges of the terraced curve as vertical lines
+      if (i > 0) { var prev = t * (i - 1) / n; if (fn(prev) !== fn(u) && fn === lvB) pts.push((X0 + XW * u).toFixed(1) + " " + (base - fn(prev) * 14).toFixed(1)); }
+      pts.push((X0 + XW * u).toFixed(1) + " " + (base - fn(u) * 14).toFixed(1));
+    }
+    return "M" + pts.join(" L");
+  }
+  var PH = [
+    "Barock: forte (f) – gleichbleibend kräftig. Romantik: beginnt pianissimo (pp) und schwillt allmählich an – crescendo.",
+    "Barock: plötzlich piano (p) – wie ein Echo. Eine neue Stufe. Romantik: das crescendo wächst weiter.",
+    "Barock: wieder forte – die nächste Terrasse. Romantik: fortissimo (ff), danach allmählich leiser – decrescendo.",
+    "Barock: zurück auf piano. Romantik: das decrescendo endet im pianissimo. Barock = Stufen, Romantik = fließende Übergänge."
+  ];
+  function frame(t, svg) {
+    svg = svg || D;
+    var x = X0 + XW * t, b = lvB(t), r = lvR(t);
+    $(".curveB", svg).setAttribute("d", curve(lvB, 120, t));
+    $(".curveR", svg).setAttribute("d", curve(lvR, 270, t));
+    $(".headB", svg).setAttribute("x1", x.toFixed(1)); $(".headB", svg).setAttribute("x2", x.toFixed(1));
+    $(".headR", svg).setAttribute("x1", x.toFixed(1)); $(".headR", svg).setAttribute("x2", x.toFixed(1));
+    var mB = $(".meterB", svg), mR = $(".meterR", svg);
+    mB.setAttribute("y", (120 - b * 14).toFixed(1)); mB.setAttribute("height", (b * 14).toFixed(1));
+    mR.setAttribute("y", (270 - r * 14).toFixed(1)); mR.setAttribute("height", (r * 14).toFixed(1));
+    $$(".sym, .hp", svg).forEach(function (s) { s.classList.toggle("on", t >= +s.getAttribute("data-a")); });
+    return { phase: Math.min(3, Math.floor(t * 4)), b: NAMES[b], r: NAMES[Math.round(r)] };
+  }
+  // static end image for printing
+  var printCopy = D.cloneNode(true);
+  printCopy.removeAttribute("id"); printCopy.removeAttribute("aria-label"); printCopy.setAttribute("aria-hidden", "true");
+  frame(1, printCopy);
+  var pw = document.createElement("div"); pw.className = "figwrap figwrap-narrow print-only"; pw.appendChild(printCopy);
+  $(".anim").insertBefore(pw, $(".anim .anim-ctl"));
+
+  var cap = $("#an-cap"), slider = $("#an-t"), btn = $("#an-play");
+  var T = 0, playing = false, last = 0;
+  function show(t) {
+    var f = frame(t);
+    cap.textContent = "Phase " + (f.phase + 1) + " von 4: " + PH[f.phase] + " (jetzt: Barock " + f.b + ", Romantik " + f.r + ")";
+    slider.value = Math.round(t * 1000);
+  }
+  function tick(now) {
+    if (!playing) return;
+    T = Math.min(1, T + (now - last) / DUR); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  btn.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) T = 0;
+    // reduced motion: jump through the four phases instead of a continuous run
+    if (reduce) { T = Math.min(1, (Math.floor(T * 4) + 1) / 4); show(T); stop(); return; }
+    playing = true; btn.textContent = "❚❚ Pause"; last = performance.now();
+    requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  show(0);
+  btn.textContent = "▶ Start";
+
+  // ---------- comparison table ----------
+  var VGL = [
+    ["Zeitraum", "ca. 1600–1750", "ca. 1820–1900"],
+    ["Lautstärke (Dynamik)", "Terrassendynamik: plötzliche Wechsel", "crescendo und decrescendo, riesige Unterschiede"],
+    ["Begleitung", "Generalbass mit Cembalo oder Orgel", "reiche Harmonik mit vielen Halbtönen"],
+    ["Besetzung", "kleines Ensemble, Cembalo, Orgel, Streicher", "großes Orchester, Klavier als Lieblingsinstrument"],
+    ["Typische Formen", "Fuge, Concerto, Oratorium, Suite", "Kunstlied, Charakterstück, sinfonische Dichtung"],
+    ["Ausdruck", "ein Grundgefühl pro Satz", "starke, wechselnde Gefühle, Sehnsucht, Natur"],
+    ["Komponisten", "Bach, Händel, Vivaldi", "Schubert, Chopin, Wagner"]
+  ];
+  var vgl = $("#vgl"), vglScore = $("#vgl-score");
+  VGL.forEach(function (row, i) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + row[0] + "</td>";
+    [1, 2].forEach(function (col) {
+      var td = document.createElement("td"), sel = document.createElement("button"), opts = shuffle([row[1], row[2]]), idx = -1;
+      sel.type = "button"; sel.className = "cell"; sel.textContent = "tippen …";
+      sel.setAttribute("data-row", i); sel.setAttribute("data-col", col);
+      sel.setAttribute("aria-label", row[0] + " – " + (col === 1 ? "Barock" : "Romantik"));
+      // each tap shows the next of the two statements
+      sel.addEventListener("click", function () {
+        idx = (idx + 1) % 2; sel.textContent = opts[idx];
+        sel.classList.remove("ok", "bad"); sel.classList.add(opts[idx] === row[col] ? "ok" : "bad");
+        vglUpd();
+      });
+      sel._reset = function () { idx = -1; sel.textContent = "tippen …"; sel.classList.remove("ok", "bad"); };
+      sel._solve = function () { idx = opts.indexOf(row[col]); sel.textContent = row[col]; sel.classList.remove("bad"); sel.classList.add("ok"); };
+      var pa = document.createElement("span"); pa.className = "printans";
+      td.appendChild(sel); td.appendChild(pa); tr.appendChild(td);
+    });
+    vgl.appendChild(tr);
+  });
+  function vglUpd() {
+    var n = $$("#vgl .cell.ok").length, all = VGL.length * 2;
+    vglScore.textContent = n + " von " + all + " richtig" + (n === all ? " – perfekt! 🎉" : "");
+  }
+  $("#vgl-reset").addEventListener("click", function () { $$("#vgl .cell").forEach(function (s) { s._reset(); }); vglUpd(); });
+  $("#vgl-show").addEventListener("click", function () { $$("#vgl .cell").forEach(function (s) { s._solve(); }); vglUpd(); });
+  vglUpd();
+
+  // ---------- staff helpers (treble clef; s = diatonic step above c1, y = 100 - 6 s) ----------
+  var LETTERS = ["c", "d", "e", "f", "g", "a", "h"];
+  function noteName(s) { return LETTERS[((s % 7) + 7) % 7] + (s < 7 ? "¹" : "²"); }
+  function drawStaff(svg, x1, x2, dy) {
+    dy = dy || 0;
+    [40, 52, 64, 76, 88].forEach(function (y) { el("line", { "class": "ln", x1: x1, y1: y + dy, x2: x2, y2: y + dy }, svg); });
+    // treble clef drawn as one path: spiral around the g1 line (y = 76)
+    var g = el("g", { transform: "translate(" + (x1 + 4) + " " + dy + ")" }, svg);
+    el("path", { "class": "clef", d: "M20 79 C14 79 13 71 19 69 C27 66 32 74 28 81 C24 89 10 88 9 77 C8 64 22 58 28 49 C34 40 34 27 29 22 C25 18 21 25 22 33 L27 104 C28 112 20 114 17 108" }, g);
+    el("circle", { "class": "clefdot", cx: 18, cy: 106, r: 3.2 }, g);
+  }
+  function ledger(svg, s, x, dy) {
+    dy = dy || 0;
+    if (s <= 0) for (var k = 0; k >= s; k -= 2) el("line", { "class": "ln", x1: x - 12, y1: 100 - 6 * k + dy, x2: x + 12, y2: 100 - 6 * k + dy }, svg);
+    if (s >= 12) for (var m = 12; m <= s; m += 2) el("line", { "class": "ln", x1: x - 12, y1: 100 - 6 * m + dy, x2: x + 12, y2: 100 - 6 * m + dy }, svg);
+  }
+  function head(svg, x, y, cls, id) {
+    var a = { "class": cls, cx: x, cy: y, rx: 7, ry: 5, transform: "rotate(-20 " + x + " " + y + ")" };
+    if (id) a.id = id;
+    return el("ellipse", a, svg);
+  }
+
+  // overview staff c1..a2 with names
+  var SA = $("#staff-all");
+  drawStaff(SA, 6, 394);
+  for (var s = 0; s <= 12; s++) {
+    var x = 78 + s * 24.5, y = 100 - 6 * s;
+    ledger(SA, s, x);
+    head(SA, x, y, "nh " + (s % 2 === 0 ? "lineN" : "space"));
+    el("text", { "class": "nl", x: x, y: 130 }, SA).textContent = noteName(s);
+  }
+
+  // ---------- interactive keyboard ----------
+  var KB = $("#kb"), ST = $("#st"), kbMsg = $("#kb-msg"), kbScore = $("#kb-score");
+  var WHITE = [], BLACK = [];
+  var WSEMI = [0, 2, 4, 5, 7, 9, 11];
+  for (var o = 0; o < 2; o++) for (var w = 0; w < 7; w++) WHITE.push({ id: LETTERS[w] + (o + 1), s: o * 7 + w, midi: 60 + o * 12 + WSEMI[w], name: LETTERS[w] + (o ? "²" : "¹"), letter: LETTERS[w] });
+  var BL = [["cis", "des", 0], ["dis", "es", 1], ["fis", "ges", 3], ["gis", "as", 4], ["ais", "b", 5]];
+  for (o = 0; o < 2; o++) BL.forEach(function (b) { BLACK.push({ id: b[0] + (o + 1), s: o * 7 + b[2], midi: 60 + o * 12 + WSEMI[b[2]] + 1, name: b[0] + (o ? "²" : "¹") + " / " + b[1] + (o ? "²" : "¹"), letter: null, black: true }); });
+  var keyEl = {};
+  WHITE.forEach(function (k, i) {
+    var r = el("rect", { "class": "w", x: 1 + 30 * i, y: 5, width: 30, height: 170, rx: 3, "data-key": k.id, tabindex: 0, role: "button", "aria-label": "Taste " + k.name }, KB);
+    keyEl[k.id] = r; r._k = k;
+    el("text", { "class": "kl", x: 16 + 30 * i, y: 162 }, KB).textContent = k.name;
+  });
+  BLACK.forEach(function (k) {
+    var r = el("rect", { "class": "b", x: 1 + 30 * (k.s + 1) - 9, y: 5, width: 18, height: 105, rx: 2, "data-key": k.id, tabindex: 0, role: "button", "aria-label": "Taste " + k.name }, KB);
+    keyEl[k.id] = r; r._k = k;
+  });
+  // staff for the keyboard: whole note at x = 140
+  drawStaff(ST, 4, 216, -8);
+  var stNote = el("g", {}, ST);
+  function showOnStaff(k) {
+    stNote.innerHTML = "";
+    if (!k) return;
+    var x = 140, y = 100 - 6 * k.s - 8;
+    ledger(stNote, k.s, x, -8);
+    head(stNote, x, y, "whole", "st-head").setAttribute("data-step", k.s);
+    if (k.black) el("path", { "class": "sharp", d: "M" + (x - 21) + " " + (y - 9) + " V" + (y + 9) + " M" + (x - 16) + " " + (y - 10) + " V" + (y + 8) + " M" + (x - 25) + " " + (y - 2) + " L" + (x - 12) + " " + (y - 5) + " M" + (x - 25) + " " + (y + 4) + " L" + (x - 12) + " " + (y + 1) }, stNote);
+  }
+  // sound: AudioContext is created only inside a click handler
+  var actx = null;
+  function play(k) {
+    if (!$("#kb-sound").checked) return;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      var f = 440 * Math.pow(2, (k.midi - 69) / 12), now = actx.currentTime;
+      var osc = actx.createOscillator(), g = actx.createGain();
+      osc.type = "triangle"; osc.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.3, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      osc.connect(g); g.connect(actx.destination); osc.start(now); osc.stop(now + 0.95);
+    } catch (e) { /* no audio available: silent */ }
+  }
+  var mode = "explore", target = null, kbRight = 0, kbTotal = 0;
+  function flash(r, cls) { r.classList.add(cls); setTimeout(function () { r.classList.remove(cls); }, 700); }
+  function newTask() {
+    if (mode === "find") {
+      target = LETTERS[Math.floor(Math.random() * 7)];
+      showOnStaff(null);
+      kbMsg.textContent = "Tippe auf ein " + target + " (egal welche Oktave).";
+    } else if (mode === "read") {
+      var s2; do { s2 = Math.floor(Math.random() * 13); } while (target && target.s === s2);
+      target = WHITE[s2];
+      showOnStaff(target);
+      kbMsg.textContent = "Welche Taste gehört zu dieser Note? Tippe sie an.";
+    }
+  }
+  function setScore() { kbScore.textContent = mode === "explore" ? "" : kbRight + " von " + kbTotal + " richtig"; }
+  function press(r) {
+    var k = r._k;
+    play(k);
+    if (mode === "explore") {
+      $$(".on", KB).forEach(function (o) { o.classList.remove("on"); }); r.classList.add("on");
+      showOnStaff(k);
+      kbMsg.textContent = k.black ? k.name + " – schwarze Taste: ♯ macht aus dem Ton links daneben einen Halbton höher (" + k.name.split(" / ")[0] + "), ♭ aus dem Ton rechts einen Halbton tiefer." : k.name + " – " + (k.s < 7 ? "eingestrichenes " : "zweigestrichenes ") + k.letter + ".";
+      return;
+    }
+    kbTotal++;
+    var ok = mode === "find" ? k.letter === target : k.id === target.id;
+    if (ok) {
+      kbRight++; flash(r, "good");
+      var was = k.name; setScore(); newTask();
+      kbMsg.textContent = "✓ Richtig, das war " + was + ". " + kbMsg.textContent;
+    } else {
+      flash(r, "wrong"); setScore();
+      if (mode === "read" && k.letter === target.letter) kbMsg.textContent = "✗ Fast: richtiger Name, aber falsche Oktave. Schau, ob die Note über oder unter dem h¹ (Mittellinie) steht.";
+      else kbMsg.textContent = "✗ Das war " + k.name + ". " + (mode === "find" ? "Gesucht: ein " + target + "." : "Zähle die Linien von unten: e¹ g¹ h¹ d² f².");
+    }
+  }
+  Object.keys(keyEl).forEach(function (id) {
+    var r = keyEl[id];
+    r.addEventListener("click", function () { press(r); });
+    r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(r); } });
+  });
+  $$(".modebar button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      mode = b.getAttribute("data-mode");
+      $$(".modebar button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      $$(".on", KB).forEach(function (o) { o.classList.remove("on"); });
+      kbRight = 0; kbTotal = 0; target = null; setScore();
+      // in the quiz modes the names would give the answer away
+      var lab = $("#kb-labels"); lab.checked = mode === "explore"; KB.classList.toggle("nolabels", !lab.checked);
+      if (mode === "explore") { showOnStaff(null); kbMsg.textContent = "Tippe auf eine Taste."; } else newTask();
+    });
+  });
+  $("#kb-labels").addEventListener("change", function () { KB.classList.toggle("nolabels", !this.checked); });
+  showOnStaff(WHITE[4]);
+
+  // ---------- note value pyramid ----------
+  var NW = $("#nw");
+  function note(svg, x, y, v, opt) {
+    opt = opt || {};
+    var hollow = v >= 2;
+    head(svg, x, y, hollow ? "whole" : "nh");
+    if (v < 4) el("line", { "class": "stem", x1: x + 6.3, y1: y - 1.5, x2: x + 6.3, y2: y - 30 }, svg);
+    if (v === 0.5 && !opt.beam) el("path", { "class": "stem", d: "M" + (x + 6.3) + " " + (y - 30) + " q 2 9 10 13 q 3 4 0 10", fill: "none" }, svg);
+  }
+  var ROWS = [["Ganze Note", "4 Schläge", 4, 1], ["Halbe Noten", "je 2 Schläge", 2, 2], ["Viertelnoten", "je 1 Schlag", 1, 4], ["Achtelnoten", "je ½ Schlag", 0.5, 8]];
+  ROWS.forEach(function (r, i) {
+    var y = 46 + i * 52;
+    el("text", { "class": "nl", x: 8, y: y - 6, style: "text-anchor:start" }, NW).textContent = r[0];
+    el("text", { "class": "nl", x: 8, y: y + 10, style: "text-anchor:start;font-weight:500;fill:var(--muted)" }, NW).textContent = r[1];
+    var w = 256 / r[3];
+    for (var j = 0; j < r[3]; j++) {
+      var x = 136 + w * j + w / 2 - 4;
+      note(NW, x, y, r[2], { beam: r[2] === 0.5 });
+      if (r[2] === 0.5 && j % 2 === 1) el("rect", { "class": "inkf", x: x - w + 5.3, y: y - 31, width: w + 2, height: 4.5 }, NW);
+    }
+    if (i < 3) el("line", { "class": "grid-l", x1: 130, y1: y + 19, x2: 396, y2: y + 19 }, NW);
+  });
+  el("text", { "class": "nl", x: 264, y: 234, style: "font-weight:500;fill:var(--muted)" }, NW).textContent = "Jede Zeile füllt dieselbe Zeit: einen 4/4-Takt.";
+
+  // ---------- fill a 4/4 bar ----------
+  var B4 = $("#bar4"), barNotes = [], barMsg = $("#bar-msg"), barScore = $("#bar-score"), barDone = 0;
+  function fmt(v) { var w = Math.floor(v), h = v - w > 0; return (w ? w : (h ? "" : "0")) + (h ? "½" : ""); }
+  function barDraw() {
+    B4.innerHTML = "";
+    drawStaff(B4, 4, 392, -12);
+    el("text", { "class": "ts", x: 62, y: 49 }, B4).textContent = "4";
+    el("text", { "class": "ts", x: 62, y: 73 }, B4).textContent = "4";
+    el("line", { "class": "bl", x1: 390, y1: 28, x2: 390, y2: 76 }, B4);
+    for (var b = 0; b < 4; b++) el("rect", { "class": "slot", x: 84 + b * 75, y: 92, width: 71, height: 8, rx: 3, opacity: .9 }, B4);
+    var pos = 0;
+    barNotes.forEach(function (v) {
+      note(B4, 96 + pos * 75, 52, v);
+      el("rect", { "class": "inkf", x: 84 + pos * 75, y: 92, width: v * 75 - 4, height: 8, rx: 3, style: "fill:var(--accent)" }, B4);
+      pos += v;
+    });
+  }
+  function barSum() { return barNotes.reduce(function (a, b) { return a + b; }, 0); }
+  function barUpd(extra) {
+    var s = barSum();
+    barMsg.textContent = (extra ? extra + " " : "") + (s === 4 ? "✓ Takt voll! Genau vier Viertel. Tippe auf „Neuer Takt“." : s === 0 ? "Der Takt ist noch leer." : "Im Takt: " + fmt(s) + " von 4 Schlägen – noch " + fmt(4 - s) + " frei.");
+    barScore.textContent = barDone ? barDone + " Takt" + (barDone === 1 ? "" : "e") + " gefüllt" : "";
+    barDraw();
+  }
+  $$("#bar-btns button[data-v]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = +b.getAttribute("data-v"), s = barSum();
+      if (s === 4) { barUpd("Der Takt ist schon voll."); return; }
+      if (s + v > 4) { barUpd("✗ Passt nicht mehr: " + b.textContent.split(" ")[0] + " ist zu lang."); return; }
+      barNotes.push(v);
+      if (barSum() === 4) barDone++;
+      barUpd();
+    });
+  });
+  $("#bar-undo").addEventListener("click", function () { if (barSum() === 4) barDone--; barNotes.pop(); barUpd(); });
+  $("#bar-reset").addEventListener("click", function () { barNotes = []; barUpd(); });
+  barUpd();
+
+  // ---------- 7) hiphop elements ----------
+  var HH = {
+    rap: ["Rap / MCing", "Der <strong>MC</strong> (Master of Ceremonies) spricht rhythmisch und in Reimen über einen Beat. Anfangs heizten MCs auf Partys nur die Gäste an – später wurde der Rap zum Mittelpunkt."],
+    dj: ["DJing", "Der <strong>DJ</strong> legt mit zwei Plattenspielern und einem Mischpult auf. Mit zwei gleichen Platten verlängert er den <strong>Break</strong>. Beim <strong>Scratching</strong> bewegt er die Platte rhythmisch vor und zurück. Aus dem DJing entstand der Beat des Rap."],
+    "break": ["Breaking", "Tanz der <strong>B-Boys</strong> und <strong>B-Girls</strong> zu den Breaks: Toprock (im Stehen), Footwork (am Boden), Freezes (Figuren einfrieren) und Powermoves (Drehungen). 2024 war Breaking erstmals olympisch."],
+    graf: ["Graffiti", "<strong>Writer</strong> sprühen kunstvolle Schriftzüge und Bilder, früher vor allem auf U-Bahn-Wagen in New York. Ohne Erlaubnis ist Sprühen <strong>Sachbeschädigung</strong> – heute gibt es legale Flächen und Auftragsarbeiten."]
+  };
+  var hhInfo = $("#hh-info");
+  hotspots($("#hh"), "data-el", function (k) { hhInfo.innerHTML = "<strong>" + HH[k][0] + "</strong><br>" + HH[k][1]; });
+
+  // ---------- matching ----------
+  var PAIRS = [
+    ["MC", "rappt, also spricht rhythmisch in Reimen über einen Beat"],
+    ["DJ", "legt Platten auf und mischt sie"],
+    ["B-Girl / B-Boy", "tanzt Breaking"],
+    ["Writer", "sprüht Graffiti-Schriftzüge"],
+    ["Break", "Teil eines Songs, in dem fast nur Schlagzeug spielt"],
+    ["Scratching", "Platte rhythmisch vor und zurück bewegen"]
+  ];
+  var mL = $("#match-l"), mR = $("#match-r"), mScore = $("#match-score"), selL = null, mDone = 0;
+  function mStart() {
+    mL.innerHTML = ""; mR.innerHTML = ""; selL = null; mDone = 0; mScore.textContent = "";
+    function mk(parent, txt, i) { var b = document.createElement("button"); b.type = "button"; b.dataset.i = i; b.textContent = txt; parent.appendChild(b); return b; }
+    shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) {
+      var b = mk(mL, PAIRS[i][0], i);
+      b.addEventListener("click", function () {
+        if (b.classList.contains("ok")) return;
+        $$("button", mL).forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true"); selL = b;
+      });
+    });
+    shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) {
+      var b = mk(mR, PAIRS[i][1], i);
+      b.addEventListener("click", function () {
+        if (!selL || b.classList.contains("ok")) return;
+        if (selL.dataset.i === b.dataset.i) {
+          mDone++;
+          [selL, b].forEach(function (x) { x.classList.add("ok"); x.setAttribute("aria-pressed", "false"); x.insertAdjacentHTML("afterbegin", "<span class=\"pairnum\">" + mDone + "</span>"); });
+          selL = null;
+          mScore.textContent = mDone + " von " + PAIRS.length + (mDone === PAIRS.length ? " – alles richtig! 🎉" : "");
+        } else { b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600); }
+      });
+    });
+  }
+  $("#match-reset").addEventListener("click", mStart);
+  mStart();
+  $("#match-print").innerHTML = "<tr><th>Begriff</th><th>Erklärung</th></tr>" + PAIRS.map(function (p) { return "<tr><td>" + p[0] + "</td><td>" + p[1] + "</td></tr>"; }).join("");
+
+  // ---------- checklist with progress ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "musik9-epochen-hiphop-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+})();
+</script>
+</body>
+</html>
