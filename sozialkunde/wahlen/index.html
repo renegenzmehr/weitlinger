@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wahlen und Grundgesetz</title>
+<style>
+  :root {
+    --bg: #f4f8f8; --card: #ffffff; --text: #1f2430; --muted: #566170;
+    --accent: #0e7479; --accent-soft: #dff2f2;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #d9e2e3; --seat-empty: #e3e9ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121a1c; --card: #1b2427; --text: #e6eaec; --muted: #9fabb2;
+      --accent: #4fc4c4; --accent-soft: #16343a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2f3d41; --seat-empty: #2a383c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #0a4f54, #0e7479 60%, #23897a); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 120px; }
+  @media (max-width: 500px) { section { padding: 1.1rem .9rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  th, td { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+  @media (max-width: 500px) { table { font-size: .86rem; } th, td { padding: .4rem .45rem; } }
+  .gg { font-size: .85rem; color: var(--muted); }
+  q { font-style: italic; }
+  .topics li { margin: .35rem 0; }
+
+  /* buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn, .pick { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok, .pick.ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad, .pick.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .pick[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .pick.ok, .pick:disabled { cursor: default; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, .pick.ok, .pick.bad,
+    .pick[aria-pressed="true"], h2 .num, .tile[aria-pressed="true"], .pillar-btn[aria-pressed="true"] { color: #0c1a1c; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+  .infobox { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 8px;
+             background: var(--bg); padding: .7rem 1rem; margin: .8rem 0; min-height: 4.2em; }
+  .infobox h4 { margin: 0 0 .3rem; color: var(--accent); }
+  .infobox p { margin: .2rem 0; }
+
+  /* principle tiles */
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin: 1rem 0 .4rem; }
+  @media (max-width: 620px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+  .tile { font: inherit; cursor: pointer; border: 2px solid var(--accent); border-radius: 12px; background: var(--card);
+          color: var(--accent); padding: .7rem .3rem; font-weight: 700; text-align: center; line-height: 1.25; }
+  .tile span { display: block; font-size: 1.6rem; }
+  .tile[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  /* ballot */
+  .ballot { max-width: 620px; margin: 1rem auto; border: 2px solid var(--text); background: #fffdf6; color: #1f2430; font-size: .85rem; }
+  @media (prefers-color-scheme: dark) { .ballot { background: #f3efe2; } }
+  .ballot .bhead { text-align: center; padding: .5rem; border-bottom: 2px solid #1f2430; }
+  .ballot .bhead b { font-size: 1.15rem; }
+  .ballot .bcols { display: grid; grid-template-columns: 1fr 1fr; }
+  .ballot .bcol + .bcol { border-left: 2px solid #1f2430; }
+  .ballot .btitle { font: inherit; width: 100%; cursor: pointer; border: 0; border-bottom: 2px solid #1f2430; padding: .45rem .4rem; text-align: center; line-height: 1.3; }
+  .ballot .bcol.erst .btitle { background: #1f2430; color: #fff; }
+  .ballot .bcol.zweit .btitle { background: #1d4f91; color: #fff; }
+  .ballot .btitle b { display: block; font-size: 1rem; }
+  .ballot .row { display: flex; align-items: center; gap: .4rem; min-height: 3.4rem; border-bottom: 1px solid #8a8f98; padding: .25rem .4rem; }
+  .ballot .row:last-child { border-bottom: 0; }
+  .ballot .bcol.zweit .row { flex-direction: row; }
+    .ballot .row .txt { flex: 1; line-height: 1.2; }
+  .ballot .row .txt small { display: block; color: #4a4f58; }
+  .ballot .nr { font-weight: 700; width: 1.2rem; text-align: center; }
+  .ballot .circle { font: inherit; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 50%; border: 2px solid #1f2430; background: #fff;
+                    cursor: pointer; font-size: 1.3rem; line-height: 1; font-weight: 700; color: #1f2430; padding: 0; }
+  .ballot .bcol.zweit .circle { border-color: #1d4f91; color: #1d4f91; }
+  .ballot .circle[aria-pressed="true"]::after { content: "✕"; }
+  .ballot .row.empty { background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(0,0,0,.05) 6px 12px); }
+  .ballot .muster { text-align: center; font-size: .75rem; padding: .25rem; border-top: 2px solid #1f2430; color: #4a4f58; }
+
+  /* figures */
+  .fig { display: block; width: 100%; height: auto; margin: .5rem auto; }
+  .figwrap { max-width: 640px; margin: 0 auto; }
+  .print-only { display: none; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .t-text { fill: var(--text); } .t-muted { fill: var(--muted); }
+  .seat { stroke: none; }
+  .seat.empty { fill: var(--seat-empty); }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range], .param input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  .param { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .5rem .8rem; border: 1px dashed var(--accent); border-radius: 10px; margin: .5rem 0; }
+  .param label { font-weight: 600; }
+  .param output { font-weight: 700; color: var(--accent); min-width: 3.5em; }
+  .legend { list-style: none; padding: 0; margin: .4rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .3rem .8rem; font-size: .92rem; }
+  .legend li { display: flex; align-items: center; gap: .4rem; }
+  .legend .sw { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+  .legend li.out { color: var(--muted); text-decoration: line-through; }
+  .legend b { margin-left: auto; }
+
+  /* direct mandates and second-vote coverage */
+  .wk-list { list-style: none; padding: 0; margin: .6rem 0; }
+  .wk-list li { display: grid; grid-template-columns: 6.4rem 3.4rem 1fr 6.4rem; gap: .5rem; align-items: center; padding: .25rem 0; font-size: .92rem; }
+  .wk-list .bar { height: 14px; border-radius: 4px; background: #2f7fb5; }
+  .wk-list li.no .bar { background: var(--muted); opacity: .5; }
+  .wk-list .st { font-weight: 700; color: var(--green); }
+  .wk-list li.no .st { color: var(--red); }
+  .wk-extra { font-weight: 600; color: var(--accent); }
+
+  /* age timeline */
+  .age-btn { cursor: pointer; }
+  .age-btn circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .age-btn text { fill: var(--accent); font-weight: 700; font-size: 11px; }
+  .age-btn.on circle { fill: var(--accent); }
+  .age-btn.on text { fill: var(--card); }
+  .age-btn.reached circle { stroke: var(--green); }
+  .age-btn:focus-visible circle { stroke-width: 4; }
+  .age-list { list-style: none; padding: 0; margin: .5rem 0; }
+  .age-list li { padding: .35rem .6rem; margin: .25rem 0; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+  .age-list li b { color: var(--accent); }
+  .age-list li.new { border-color: var(--green); background: var(--green-soft); }
+
+  /* constitution */
+  .gg-stack { display: grid; gap: .3rem; margin: .8rem 0; }
+  .gg-part { font: inherit; text-align: left; cursor: pointer; border: 1px solid var(--border); border-left: 6px solid var(--accent);
+             background: var(--bg); color: var(--text); border-radius: 8px; padding: .35rem .7rem; display: flex; gap: .6rem; align-items: baseline; }
+  .gg-part .r { margin-left: auto; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+  .gg-part.big { border-left-color: var(--green); font-weight: 700; padding: .6rem .7rem; }
+  .gg-part[aria-pressed="true"] { background: var(--accent-soft); }
+  .pillar-btn { cursor: pointer; }
+  .pillar-btn .p { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .pillar-btn text { fill: var(--accent); font-weight: 700; }
+  .pillar-btn[aria-pressed="true"] .p { fill: var(--accent); }
+  .pillar-btn[aria-pressed="true"] text { fill: var(--card); }
+
+  /* matching exercise */
+  .match { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  @media (max-width: 620px) {
+    .match { grid-template-columns: 1fr; }
+    /* articles as a sticky chip bar above the situations, so both stay in view */
+    .match .col.r { order: -1; flex-direction: row; flex-wrap: wrap; gap: .3rem; position: sticky; top: 52px; z-index: 5;
+                    background: var(--card); padding: .4rem 0; border-bottom: 1px solid var(--border); }
+    .match .col.r .pick { font-size: .8rem; padding: .25rem .5rem; }
+    .match .col.r .pick.ok { display: none; }
+  }
+  .match .col { display: flex; flex-direction: column; gap: .4rem; }
+  .match .pick { text-align: left; font-weight: 500; }
+  .match .pick.ok { font-weight: 600; }
+  .match-msg { min-height: 1.6em; font-weight: 600; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    .figwrap, .ballot, table { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .print-only { display: block !important; }
+    .anim-live { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Sozialkunde</a> › <span>Wahlen und Grundgesetz</span></div>
+  <h1>🗳️ Wahlen und Grundgesetz</h1>
+  <p>Sozialkunde · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📒 Unterricht</a>
+  <a href="#grundsaetze">1 Grundsätze</a>
+  <a href="#wahlrecht">2 Wahlrecht</a>
+  <a href="#stimmzettel">3 Stimmzettel</a>
+  <a href="#sitze">4 Sitzverteilung</a>
+  <a href="#landtag">5 Landtag</a>
+  <a href="#alter">6 Altersstufen</a>
+  <a href="#grundgesetz">7 Grundgesetz</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📒</span> Was haben wir im Unterricht gemacht?</h2>
+  <ul class="topics">
+    <li><strong>Wahlen zum Bundestag:</strong> Wahlrechtsgrundsätze (allgemein, unmittelbar, frei, gleich, geheim – Art. 38 GG), aktives und passives Wahlrecht, Erst- und Zweitstimme, Wahlkreise, personalisierte Verhältniswahl, Fünf-Prozent-Hürde und Grundmandatsklausel, Sitzverteilung</li>
+    <li><strong>Landtag Sachsen-Anhalt:</strong> Wahlsystem, Wahlalter, Zahl der Sitze</li>
+    <li><strong>Rechtliche Stellung des Menschen:</strong> Rechtsfähigkeit ab Geburt und die Altersstufen (Geschäftsfähigkeit, Strafmündigkeit, Religionsmündigkeit, Wahlalter …)</li>
+    <li><strong>Grundgesetz:</strong> Aufbau, Grundrechte (Art. 1–19), Verfassungsprinzipien (Art. 20)</li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 Passt dazu</strong>
+    Die Lernseite <a href="../extremismus/">Fremdenfeindlichkeit und Extremismus</a> erklärt die freiheitliche demokratische Grundordnung, die Gewaltenteilung und die Meinungsfreiheit – das hängt eng mit dem Grundgesetz zusammen.
+  </div>
+</section>
+
+<!-- ============ 1 GRUNDSÄTZE ============ -->
+<section id="grundsaetze">
+  <h2><span class="num">1</span> Die fünf Wahlrechtsgrundsätze</h2>
+  <p><q>Die Abgeordneten des Deutschen Bundestages werden in allgemeiner, unmittelbarer, freier, gleicher und geheimer Wahl gewählt.</q> <span class="gg">(Art. 38 Abs. 1 Satz 1 GG)</span></p>
+  <p class="no-print">Tippe auf einen Grundsatz – du siehst, was er bedeutet und wie ein Verstoß aussehen würde.</p>
+  <div class="tiles no-print" id="gs-tiles">
+    <button type="button" class="tile" data-k="allgemein" aria-pressed="false"><span>👥</span>allgemein</button>
+    <button type="button" class="tile" data-k="unmittelbar" aria-pressed="false"><span>➡️</span>unmittelbar</button>
+    <button type="button" class="tile" data-k="frei" aria-pressed="false"><span>🕊️</span>frei</button>
+    <button type="button" class="tile" data-k="gleich" aria-pressed="false"><span>⚖️</span>gleich</button>
+    <button type="button" class="tile" data-k="geheim" aria-pressed="false"><span>🔒</span>geheim</button>
+  </div>
+  <div class="infobox no-print" id="gs-info" aria-live="polite"><p>Wähle oben einen Grundsatz.</p></div>
+  <div class="table-wrap print-only">
+  <table>
+    <tr><th>Grundsatz</th><th>Bedeutung</th></tr>
+    <tr><td>allgemein</td><td>Alle deutschen Staatsbürgerinnen und -bürger ab 18 dürfen wählen – unabhängig von Geschlecht, Einkommen, Religion, Beruf.</td></tr>
+    <tr><td>unmittelbar</td><td>Die Abgeordneten werden direkt gewählt, ohne Zwischeninstanz (keine Wahlleute).</td></tr>
+    <tr><td>frei</td><td>Kein Druck, keine Drohung, keine Bestechung. Auch das Recht, nicht zu wählen.</td></tr>
+    <tr><td>gleich</td><td>Jede Stimme hat das gleiche Gewicht.</td></tr>
+    <tr><td>geheim</td><td>Niemand kann nachvollziehen, wie du gewählt hast (Wahlkabine, Umschlag).</td></tr>
+  </table>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Allgemein, unmittelbar, frei, gleich, geheim – diese fünf Grundsätze stehen in Art. 38 GG. Wird einer verletzt, ist die Wahl nicht demokratisch.</div>
+
+  <h3>🎯 Übung: Welcher Grundsatz wird verletzt?</h3>
+  <p class="no-print">Tippe den passenden Grundsatz an. <span class="score" id="gs-score" aria-live="polite"></span></p>
+  <div id="gs-sort">
+    <div class="sort-item" data-answer="allgemein"><p>a) Nur wer ein eigenes Haus besitzt, darf wählen.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>allgemein:</strong> Das Wahlrecht darf nicht vom Besitz abhängen.</div></div>
+    <div class="sort-item" data-answer="geheim"><p>b) Im Wahllokal gibt es keine Kabine – alle sehen, wo du dein Kreuz machst.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>geheim:</strong> Niemand darf sehen können, wie du wählst.</div></div>
+    <div class="sort-item" data-answer="frei"><p>c) Eine Chefin droht ihren Angestellten mit Kündigung, wenn sie nicht Partei X wählen.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>frei:</strong> Wählerinnen und Wähler dürfen nicht unter Druck gesetzt werden.</div></div>
+    <div class="sort-item" data-answer="gleich"><p>d) Die Stimmen von Menschen mit Abitur zählen doppelt.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>gleich:</strong> Jede Stimme muss das gleiche Gewicht haben.</div></div>
+    <div class="sort-item" data-answer="unmittelbar"><p>e) Die Bürger wählen Wahlleute, und diese bestimmen danach die Abgeordneten.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>unmittelbar:</strong> Zwischen Wähler und Abgeordnetem darf keine weitere Instanz stehen.</div></div>
+    <div class="sort-item" data-answer="allgemein"><p>f) Frauen dürfen nicht wählen. (In Deutschland war das bis 1918 so.)</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>allgemein:</strong> Das Geschlecht darf beim Wahlrecht keine Rolle spielen.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 WAHLRECHT ============ -->
+<section id="wahlrecht">
+  <h2><span class="num">2</span> Aktives und passives Wahlrecht</h2>
+  <div class="grid">
+    <div class="card"><h4>🗳️ Aktives Wahlrecht</h4><p>= das Recht zu <strong>wählen</strong>.</p>
+      <p>Bundestag: alle Deutschen, die am Wahltag <strong>18</strong> sind und seit mindestens drei Monaten in Deutschland wohnen <span class="gg">(Art. 38 Abs. 2 GG, § 12 BWahlG)</span>.</p></div>
+    <div class="card"><h4>🙋 Passives Wahlrecht</h4><p>= das Recht, <strong>gewählt zu werden</strong> (Wählbarkeit).</p>
+      <p>Bundestag: alle Deutschen, die am Wahltag <strong>18</strong> sind <span class="gg">(Art. 38 Abs. 2 GG, § 15 BWahlG)</span>.</p></div>
+  </div>
+  <h3>Wahlalter in Sachsen-Anhalt im Überblick</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Wahl</th><th>wählen (aktiv) ab</th><th>gewählt werden (passiv) ab</th></tr>
+    <tr><td>Bundestag</td><td><strong>18</strong></td><td><strong>18</strong></td></tr>
+    <tr><td>Landtag Sachsen-Anhalt</td><td><strong>18</strong></td><td><strong>18</strong> (und seit 6 Monaten Wohnsitz im Land)</td></tr>
+    <tr><td>Kommunalwahl in Sachsen-Anhalt (Gemeinderat, Kreistag, Bürgermeister)</td><td><strong>16</strong></td><td><strong>18</strong> (Gemeinderat, Kreistag)</td></tr>
+    <tr><td>Europawahl</td><td><strong>16</strong></td><td><strong>18</strong></td></tr>
+  </table>
+  </div>
+  <p class="gg">Quellen: Art. 38 GG, §§ 12, 15 BWahlG; Art. 42 Landesverfassung, §§ 2, 6 Landeswahlgesetz LSA; Landeswahlleiterin Sachsen-Anhalt (Kommunalwahl nach §§ 21, 23, 40 KVG LSA); §§ 6, 6b Europawahlgesetz. Einige andere Länder lassen schon 16-Jährige bei der Landtagswahl wählen – Sachsen-Anhalt nicht.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Aktiv</strong> = selbst wählen, <strong>passiv</strong> = gewählt werden. Für den Bundestag gilt beides ab 18.</div>
+</section>
+
+<!-- ============ 3 STIMMZETTEL ============ -->
+<section id="stimmzettel">
+  <h2><span class="num">3</span> Erst- und Zweitstimme</h2>
+  <p>Bei der Bundestagswahl hast du <strong>zwei Stimmen</strong> <span class="gg">(§ 1 Abs. 2 BWahlG)</span>. Deutschland ist in <strong>299 Wahlkreise</strong> eingeteilt. Der Stimmzettel ist überall gleich aufgebaut: zwei Spalten. Die Namen darauf sind aber von Wahlkreis zu Wahlkreis (und die Listen von Land zu Land) verschieden.</p>
+  <p class="no-print">Setze deine Kreuze auf dem Muster-Stimmzettel. Tippe auch auf die Spaltenköpfe.</p>
+  <div class="ballot" id="ballot">
+    <div class="bhead"><b>Stimmzettel</b><br>für die Wahl zum Deutschen Bundestag im Wahlkreis 999 Musterstadt<br><b>Sie haben 2 Stimmen</b></div>
+    <div class="bcols">
+      <div class="bcol erst">
+        <button type="button" class="btitle">hier 1 Stimme<b>Erststimme</b>für die Wahl einer Person im Wahlkreis</button>
+        <div class="row"><span class="nr">1</span><span class="txt">Anna Beispiel<small>Partei A</small></span><button type="button" class="circle" aria-pressed="false" aria-label="Erststimme Anna Beispiel" data-name="Anna Beispiel" data-party="Partei A"></button></div>
+        <div class="row"><span class="nr">2</span><span class="txt">Ben Muster<small>Partei B</small></span><button type="button" class="circle" aria-pressed="false" aria-label="Erststimme Ben Muster" data-name="Ben Muster" data-party="Partei B"></button></div>
+        <div class="row"><span class="nr">3</span><span class="txt">Clara Probe<small>Partei C</small></span><button type="button" class="circle" aria-pressed="false" aria-label="Erststimme Clara Probe" data-name="Clara Probe" data-party="Partei C"></button></div>
+        <div class="row"><span class="nr">4</span><span class="txt">David Test<small>Partei D</small></span><button type="button" class="circle" aria-pressed="false" aria-label="Erststimme David Test" data-name="David Test" data-party="Partei D"></button></div>
+        <div class="row empty"><span class="nr">5</span><span class="txt"><small>Partei E stellt hier keine Person auf</small></span></div>
+      </div>
+      <div class="bcol zweit">
+        <button type="button" class="btitle">hier 1 Stimme<b>Zweitstimme</b>für die Wahl einer Partei (Landesliste)</button>
+        <div class="row"><button type="button" class="circle" aria-pressed="false" aria-label="Zweitstimme Partei A" data-party="Partei A"></button><span class="txt"><b>Partei A</b><small>A. Beispiel, F. Name, …</small></span></div>
+        <div class="row"><button type="button" class="circle" aria-pressed="false" aria-label="Zweitstimme Partei B" data-party="Partei B"></button><span class="txt"><b>Partei B</b><small>K. Lang, B. Muster, …</small></span></div>
+        <div class="row"><button type="button" class="circle" aria-pressed="false" aria-label="Zweitstimme Partei C" data-party="Partei C"></button><span class="txt"><b>Partei C</b><small>C. Probe, M. Weg, …</small></span></div>
+        <div class="row"><button type="button" class="circle" aria-pressed="false" aria-label="Zweitstimme Partei D" data-party="Partei D"></button><span class="txt"><b>Partei D</b><small>S. Ruhe, D. Test, …</small></span></div>
+        <div class="row"><button type="button" class="circle" aria-pressed="false" aria-label="Zweitstimme Partei E" data-party="Partei E"></button><span class="txt"><b>Partei E</b><small>T. Feld, U. Rand, …</small></span></div>
+      </div>
+    </div>
+    <div class="muster">MUSTER – erfundene Personen und Parteien, vereinfacht</div>
+  </div>
+  <div class="infobox no-print" id="ballot-info" aria-live="polite"></div>
+  <div class="grid">
+    <div class="card"><h4>Erststimme (links)</h4><p>Wahl einer <strong>Person</strong> im Wahlkreis. Wer die meisten Erststimmen hat, gewinnt den Wahlkreis (Mehrheitswahl) – den Sitz bekommt sie aber nur mit <strong>Zweitstimmendeckung</strong>.</p></div>
+    <div class="card"><h4>Zweitstimme (rechts)</h4><p>Wahl einer <strong>Partei</strong> mit ihrer Landesliste. Sie entscheidet, wie viele Sitze jede Partei im Bundestag bekommt (Verhältniswahl).</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>Zweitstimme</strong> ist die wichtigere Stimme: Sie bestimmt die Sitzverteilung. Mit der Erststimme wählst du eine Person aus deinem Wahlkreis.</div>
+</section>
+
+<!-- ============ 4 SITZVERTEILUNG ============ -->
+<section id="sitze">
+  <h2><span class="num">4</span> Personalisierte Verhältniswahl und Sitzverteilung</h2>
+  <p>Das Wahlsystem verbindet die <strong>Personenwahl im Wahlkreis</strong> (Erststimme) mit der <strong>Verhältniswahl</strong> der Parteien (Zweitstimme). Deshalb heißt es <strong>personalisierte Verhältniswahl</strong>.</p>
+  <div class="box"><strong class="label">🔄 Neu seit der Wahlrechtsreform 2023 (zuerst angewendet bei der Bundestagswahl 2025)</strong>
+    Der Bundestag hat regulär genau <strong>630 Sitze</strong> <span class="gg">(§ 1 Abs. 1 BWahlG)</span>. Überhang- und Ausgleichsmandate gibt es nicht mehr. Stattdessen gilt die <strong>Zweitstimmendeckung</strong>: Eine Partei bekommt nie mehr Sitze, als ihr nach Zweitstimmen zustehen.</div>
+
+  <h3>So werden die Sitze verteilt</h3>
+  <ol>
+    <li><strong>Sperrklausel:</strong> Nur Parteien mit mindestens <strong>5 % der Zweitstimmen</strong> bekommen Sitze. Ausnahme 1: Die Partei gewinnt mindestens <strong>drei Wahlkreise</strong> (<strong>Grundmandatsklausel</strong>). Ausnahme 2: Parteien nationaler Minderheiten (z. B. der SSW der dänischen Minderheit) <span class="gg">(§ 4 BWahlG)</span>.</li>
+    <li><strong>Verteilung:</strong> Die 630 Sitze werden nach den Zweitstimmen auf diese Parteien verteilt – mit dem Rechenverfahren <strong>Sainte-Laguë/Schepers</strong>.</li>
+    <li><strong>Besetzung:</strong> Die Sitze einer Partei gehen in jedem Bundesland zuerst an ihre Wahlkreissieger, der Rest an die Personen auf der Landesliste.</li>
+  </ol>
+
+  <h3>▶ Animation: Von den Stimmen zu den Sitzen</h3>
+  <p class="no-print">Starte die Animation. Mit dem Schieber unten veränderst du die Hürde – die Sitzverteilung rechnet sich sofort neu. Alle Parteien und Zahlen sind erfunden.</p>
+  <div class="anim">
+    <div class="figwrap anim-live">
+      <svg class="fig" id="seat-svg" viewBox="0 0 600 600" role="img" aria-label="Halbkreis mit 630 Sitzen und Balkendiagramm der Zweitstimmen">
+        <g class="seats"></g>
+        <text class="seat-total t-text" x="300" y="292" text-anchor="middle" font-size="20" font-weight="700"></text>
+        <g class="bars"></g>
+      </svg>
+    </div>
+    <div class="figwrap print-only" id="seat-print"></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="seat-play">▶ Start</button>
+      <input type="range" id="seat-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="seat-cap" aria-live="polite"></p>
+    <div class="param no-print">
+      <label for="hurdle">Sperrklausel:</label>
+      <input type="range" id="hurdle" min="1" max="10" step="0.5" value="5">
+      <output id="hurdle-out">5 %</output>
+      <label style="font-weight:400"><input type="checkbox" id="gmk" checked> Grundmandatsklausel (3 Wahlkreise)</label>
+    </div>
+    <ul class="legend" id="seat-legend" aria-live="polite"></ul>
+    <p class="gg">* Sonstige = viele Kleinstparteien, jede unter 1 %. Partei G hat zwar weniger als 5 %, aber drei Wahlkreise gewonnen. Probiere: Was passiert mit Partei F bei 4 %? Mit Partei E bei 8 %? Mit Partei G ohne Grundmandatsklausel?</p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Zweitstimmen bestimmen, wie viele der 630 Sitze eine Partei bekommt. Parteien unter 5 % gehen leer aus – außer sie gewinnen mindestens drei Wahlkreise (Grundmandatsklausel).</div>
+
+  <h3>Zweitstimmendeckung: Wer aus dem Wahlkreis zieht ein?</h3>
+  <p>Erfundenes Beispiel: Partei B hat in einem Bundesland sechs Wahlkreise gewonnen. Die Wahlkreissieger werden nach ihrem Erststimmenanteil gereiht <span class="gg">(§ 6 Abs. 1 BWahlG)</span>. Stelle ein, wie viele Sitze Partei B in diesem Land nach Zweitstimmen zustehen.</p>
+  <div class="param no-print">
+    <label for="wk-n">Sitze für Partei B nach Zweitstimmen:</label>
+    <input type="range" id="wk-n" min="0" max="9" step="1" value="4">
+    <output id="wk-out">4</output>
+  </div>
+  <ul class="wk-list" id="wk-list"></ul>
+  <p class="wk-extra" id="wk-extra" aria-live="polite"></p>
+  <div class="box"><strong class="label">📌 Echt passiert</strong>Bei der Bundestagswahl 2025 zogen <strong>23</strong> Wahlkreissieger nicht in den Bundestag ein, weil ihre Sitze nicht durch Zweitstimmen gedeckt waren. Diese Wahlkreise haben keinen direkt gewählten Abgeordneten. <span class="gg">(Quelle: bundestag.de)</span></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Wer einen Wahlkreis gewinnt, bekommt nur dann sicher einen Sitz, wenn seine Partei im Land genug Zweitstimmen hat. Die Wahlkreissieger mit dem kleinsten Erststimmenanteil gehen sonst leer aus.</div>
+  <p class="gg">Über das Bundestagswahlrecht wird weiter politisch gestritten. Stand dieser Seite: geltendes Bundeswahlgesetz, geprüft im Dezember 2026.</p>
+</section>
+
+<!-- ============ 5 LANDTAG ============ -->
+<section id="landtag">
+  <h2><span class="num">5</span> Der Landtag von Sachsen-Anhalt</h2>
+  <p>Der <strong>Landtag</strong> ist das Parlament unseres Bundeslandes. Er sitzt in <strong>Magdeburg</strong>, macht die Landesgesetze (z. B. das Schulgesetz), beschließt den Landeshaushalt und wählt den Ministerpräsidenten oder die Ministerpräsidentin. Er wird für <strong>fünf Jahre</strong> gewählt <span class="gg">(Art. 43 Landesverfassung)</span>.</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th></th><th>Bundestag</th><th>Landtag Sachsen-Anhalt</th></tr>
+    <tr><td>Wahlsystem</td><td>personalisierte Verhältniswahl</td><td>personalisierte Verhältniswahl</td></tr>
+    <tr><td>Stimmen</td><td>Erst- und Zweitstimme</td><td>Erst- und Zweitstimme</td></tr>
+    <tr><td>Wahlkreise</td><td>299</td><td>41</td></tr>
+    <tr><td>Größe</td><td>regulär 630</td><td>mindestens 83, davon 41 direkt</td></tr>
+    <tr><td>Wahlkreis&shy;sieger</td><td>Sitz nur mit Zweitstimmen&shy;deckung</td><td>immer gewählt</td></tr>
+    <tr><td>Überhang</td><td>gibt es nicht mehr</td><td>Mehrsitze + Ausgleichssitze</td></tr>
+    <tr><td>Sperrklausel</td><td>5 % oder 3 Wahlkreise</td><td>5 %</td></tr>
+    <tr><td>Wahlalter</td><td>18 / 18</td><td>18 / 18</td></tr>
+  </table>
+  </div>
+  <p class="gg">Quellen: Art. 42 Abs. 1 und 2 Landesverfassung (<q>die Persönlichkeitswahl mit den Grundsätzen der Verhältniswahl</q> verbinden), §§ 1, 10, 33, 35 Landeswahlgesetz (LWG).</p>
+  <p>Ein wichtiger Unterschied: Im Landtag ist jeder Wahlkreissieger gewählt (§ 33 LWG). Gewinnt eine Partei mehr Wahlkreise, als ihr nach Zweitstimmen zustehen, behält sie diese <strong>Mehrsitze</strong>. Die anderen Parteien bekommen dafür <strong>Ausgleichssitze</strong> – der Landtag wird größer (§ 35 Abs. 8 LWG).</p>
+  <div class="grid">
+    <div class="card"><h4>📏 Wie groß ist der Landtag?</h4><p>Die Größe hängt vom Ergebnis ab. Nach der Landtagswahl 2021 hatte der Landtag wegen Mehr- und Ausgleichssitzen <strong>97</strong> Abgeordnete. Bei der Landtagswahl 2026 entstanden keine Mehrsitze – der neue Landtag hat genau <strong>83</strong> Abgeordnete.</p></div>
+    <div class="card"><h4>🧮 Wie wird gerechnet?</h4><p>Die Sitze werden im Verhältnis der Zweitstimmen verteilt: Jede Partei bekommt zuerst die ganzen Zahlen, die restlichen Sitze gehen an die größten Nachkommareste (§ 35 Abs. 5 LWG). Fachleute nennen das Verfahren nach <strong>Hare/Niemeyer</strong>.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Landtag Sachsen-Anhalt: personalisierte Verhältniswahl mit zwei Stimmen, 41 Wahlkreise, mindestens 83 Sitze, 5-%-Hürde, Wahl alle fünf Jahre ab 18. Bei Kommunalwahlen darfst du in Sachsen-Anhalt schon ab 16 wählen.</div>
+  <h3>🎯 Übung: Bundestag oder Landtag?</h3>
+  <p class="no-print">Für welches Parlament gilt die Aussage? <span class="score" id="lt-score" aria-live="polite"></span></p>
+  <div id="lt-sort">
+    <div class="sort-item" data-answer="Landtag"><p>a) Gewinnt eine Partei zu viele Wahlkreise, wird das Parlament durch Ausgleichssitze größer.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Landtag:</strong> Im Landtagswahlrecht gibt es Mehr- und Ausgleichssitze, im Bundestag seit der Reform nicht mehr.</div></div>
+    <div class="sort-item" data-answer="Bundestag"><p>b) Es gibt 299 Wahlkreise.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Bundestag.</strong> Sachsen-Anhalt hat für die Landtagswahl 41 Wahlkreise.</div></div>
+    <div class="sort-item" data-answer="beide"><p>c) Jeder Wähler hat eine Erst- und eine Zweitstimme.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Beide</strong> wählen nach personalisierter Verhältniswahl mit zwei Stimmen.</div></div>
+    <div class="sort-item" data-answer="Bundestag"><p>d) Ein Wahlkreissieger bekommt seinen Sitz nur, wenn er durch Zweitstimmen gedeckt ist.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Bundestag</strong> (Zweitstimmendeckung). Im Landtag ist gewählt, wer die meisten Erststimmen hat.</div></div>
+    <div class="sort-item" data-answer="beide"><p>e) Wählen darf man ab 18.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Beide.</strong> Ab 16 gilt in Sachsen-Anhalt nur bei Kommunal- und Europawahlen.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 ALTERSSTUFEN ============ -->
+<section id="alter">
+  <h2><span class="num">6</span> Rechtliche Stellung des Menschen – die Altersstufen</h2>
+  <p>Mit der <strong>Geburt</strong> wird jeder Mensch <strong>rechtsfähig</strong>: Er hat Rechte und Pflichten – ein Baby kann zum Beispiel schon erben. Was man selbst rechtlich tun darf und wofür man verantwortlich ist, wächst dann Stufe für Stufe mit dem Alter.</p>
+  <p class="no-print">Schiebe den Regler auf ein Alter oder tippe auf eine Zahl im Zeitstrahl.</p>
+  <div class="figwrap">
+    <svg class="fig" id="age-svg" viewBox="0 0 460 82" role="img" aria-label="Zeitstrahl der rechtlichen Altersstufen von der Geburt bis 21 Jahre"></svg>
+  </div>
+  <div class="param no-print">
+    <label for="age">Alter:</label>
+    <input type="range" id="age" min="0" max="21" step="1" value="14">
+    <output id="age-out">14 Jahre</output>
+  </div>
+  <div class="no-print">
+    <ul class="age-list" id="age-list" aria-live="polite"></ul>
+    <p class="wk-extra" id="age-next"></p>
+  </div>
+  <div class="print-only" id="age-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Rechtsfähig ab Geburt, beschränkt geschäftsfähig ab 7, strafmündig und religionsmündig ab 14, volljährig und voll geschäftsfähig ab 18.</div>
+
+  <h3>🎯 Übung: richtig oder falsch?</h3>
+  <p class="no-print"><span class="score" id="age-score" aria-live="polite"></span></p>
+  <div id="age-tf">
+    <div class="sort-item" data-answer="richtig"><p>a) Ein neugeborenes Baby kann ein Haus erben.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Rechtsfähig ist man ab der Geburt (§ 1 BGB).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Jonas (6) kauft sich ein Spielzeugauto. Der Kauf ist wirksam.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Unter 7 Jahren ist man geschäftsunfähig – der Vertrag ist nichtig (§§ 104, 105 BGB).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Mia (12) kauft mit ihrem Taschengeld ein Comic. Der Kauf ist wirksam.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Mia ist beschränkt geschäftsfähig. Kleine Käufe mit Mitteln, die ihr dafür überlassen wurden, sind wirksam (Taschengeldparagraf, § 110 BGB).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Leon (13) beschädigt absichtlich ein Auto. Er kann dafür vom Jugendgericht bestraft werden.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Unter 14 Jahren ist man schuldunfähig (§ 19 StGB). Für den Schaden kann er aber zivilrechtlich haften (§ 828 BGB).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Tim (14) entscheidet selbst, ob er einer Religionsgemeinschaft angehören will.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Ab 14 ist man religionsmündig (§ 5 RelKErzG).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Lea (17) darf bei der Bundestagswahl wählen.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Für den Bundestag gilt das Wahlalter 18 (Art. 38 Abs. 2 GG).</div></div>
+  </div>
+</section>
+
+<!-- ============ 7 GRUNDGESETZ ============ -->
+<section id="grundgesetz">
+  <h2><span class="num">7</span> Das Grundgesetz</h2>
+  <p>Das <strong>Grundgesetz</strong> (GG) ist die Verfassung der Bundesrepublik Deutschland. Es trat 1949 in Kraft. Es steht über allen anderen Gesetzen: Kein Gesetz darf ihm widersprechen.</p>
+
+  <h3>Aufbau</h3>
+  <p class="no-print">Das GG hat eine Präambel und 14 Abschnitte. Tippe auf einen Abschnitt.</p>
+  <div class="gg-stack" id="gg-stack">
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Die Einleitung. Sie beginnt mit den Worten „Im Bewußtsein seiner Verantwortung vor Gott und den Menschen“ und nennt das Ziel: als gleichberechtigtes Glied in einem vereinten Europa dem Frieden der Welt zu dienen."><span class="n">Präambel</span><span class="r">Vorwort</span></button>
+    <button type="button" class="gg-part big" aria-pressed="false" data-info="Die Grundrechte stehen ganz vorn – mit Absicht: Nach der NS-Diktatur sollte klar sein, dass der Staat für den Menschen da ist und nicht umgekehrt. Art. 1: „Die Würde des Menschen ist unantastbar.“"><span class="n">I. Die Grundrechte</span><span class="r">Art. 1–19</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Hier stehen die Verfassungsprinzipien (Art. 20), die Rolle der Parteien (Art. 21) und das Verhältnis von Bund und Ländern."><span class="n">II. Der Bund und die Länder</span><span class="r">Art. 20–37</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Wahl und Aufgaben des Bundestages. Art. 38 enthält die Wahlrechtsgrundsätze und das Wahlalter."><span class="n">III. Der Bundestag</span><span class="r">Art. 38–49</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Über den Bundesrat wirken die Länder bei der Gesetzgebung des Bundes mit."><span class="n">IV. Der Bundesrat</span><span class="r">Art. 50–53</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Ein Ausschuss aus Mitgliedern von Bundestag und Bundesrat, der vor allem im Verteidigungsfall wichtig ist."><span class="n">IVa. Gemeinsamer Ausschuss</span><span class="r">Art. 53a</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Das Staatsoberhaupt: Wahl durch die Bundesversammlung, Aufgaben."><span class="n">V. Der Bundespräsident</span><span class="r">Art. 54–61</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Bundeskanzler oder Bundeskanzlerin und die Bundesministerinnen und -minister."><span class="n">VI. Die Bundesregierung</span><span class="r">Art. 62–69</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Wer welche Gesetze machen darf und wie ein Bundesgesetz entsteht."><span class="n">VII. Die Gesetzgebung des Bundes</span><span class="r">Art. 70–82</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Wer die Bundesgesetze ausführt – meist die Länder – und welche Bundesverwaltung es gibt."><span class="n">VIII. Ausführung der Bundesgesetze, Bundesverwaltung</span><span class="r">Art. 83–91</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Aufgaben, die Bund und Länder gemeinsam erledigen."><span class="n">VIIIa. Gemeinschaftsaufgaben, Verwaltungszusammenarbeit</span><span class="r">Art. 91a–91e</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Gerichte, Bundesverfassungsgericht, Unabhängigkeit der Richterinnen und Richter, Rechte vor Gericht."><span class="n">IX. Die Rechtsprechung</span><span class="r">Art. 92–104</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Steuern und Haushalt: Wer bekommt welche Einnahmen?"><span class="n">X. Das Finanzwesen</span><span class="r">Art. 104a–115</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Regeln für den Fall, dass Deutschland mit Waffengewalt angegriffen wird."><span class="n">Xa. Verteidigungsfall</span><span class="r">Art. 115a–115l</span></button>
+    <button type="button" class="gg-part" aria-pressed="false" data-info="Übergangs- und Schlussbestimmungen, z. B. wer Deutscher ist (Art. 116) und die Geltungsdauer (Art. 146)."><span class="n">XI. Übergangs- und Schlussbestimmungen</span><span class="r">Art. 116–146</span></button>
+  </div>
+  <div class="infobox no-print" id="gg-info" aria-live="polite"><p>Tippe auf einen Abschnitt.</p></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Das Grundgesetz beginnt mit den Grundrechten (Art. 1–19). Danach folgen die Regeln für den Staat: Bund und Länder, Bundestag, Bundesrat, Bundespräsident, Bundesregierung, Gesetzgebung, Rechtsprechung, Finanzen.</div>
+
+  <h3>Die Grundrechte (Art. 1–19)</h3>
+  <div class="grid">
+    <div class="card"><h4>🌍 Menschenrechte (Jedermannsrechte)</h4><p>Gelten für <strong>alle Menschen</strong> in Deutschland. Erkennen: Steht im Artikel <em>nicht</em> „Alle Deutschen“ oder „Kein Deutscher“, ist es ein Menschenrecht – z. B. Menschenwürde (Art. 1), freie Entfaltung (Art. 2), Gleichheit (Art. 3), Glaubensfreiheit (Art. 4), Meinungsfreiheit (Art. 5), Petitionsrecht (Art. 17).</p></div>
+    <div class="card"><h4>🇩🇪 Bürgerrechte (Deutschenrechte)</h4><p>Gelten nur für <strong>Deutsche</strong>. Im Text steht „Alle Deutschen“ – z. B. Versammlungsfreiheit (Art. 8), Vereinigungsfreiheit (Art. 9 Abs. 1), Freizügigkeit (Art. 11), Berufsfreiheit (Art. 12 Abs. 1).</p></div>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Art.</th><th>Grundrecht (Kurzfassung)</th></tr>
+    <tr><td>1</td><td>Schutz der Menschenwürde</td></tr>
+    <tr><td>2</td><td>Freie Entfaltung der Persönlichkeit, Recht auf Leben und körperliche Unversehrtheit, Freiheit der Person</td></tr>
+    <tr><td>3</td><td>Gleichheit vor dem Gesetz, Gleichberechtigung von Männern und Frauen, Verbot von Benachteiligung</td></tr>
+    <tr><td>4</td><td>Glaubens-, Gewissens- und Bekenntnisfreiheit</td></tr>
+    <tr><td>5</td><td>Meinungs-, Informations-, Presse- und Rundfunkfreiheit; Kunst und Wissenschaft sind frei</td></tr>
+    <tr><td>6</td><td>Schutz von Ehe und Familie, Elternrecht</td></tr>
+    <tr><td>7</td><td>Schulwesen unter staatlicher Aufsicht, Religionsunterricht</td></tr>
+    <tr><td>8</td><td>Versammlungsfreiheit</td></tr>
+    <tr><td>9</td><td>Vereinigungsfreiheit</td></tr>
+    <tr><td>10</td><td>Brief-, Post- und Fernmeldegeheimnis</td></tr>
+    <tr><td>11</td><td>Freizügigkeit (überall in Deutschland wohnen dürfen)</td></tr>
+    <tr><td>12</td><td>Freie Wahl von Beruf, Arbeitsplatz und Ausbildungsstätte</td></tr>
+    <tr><td>13</td><td>Unverletzlichkeit der Wohnung</td></tr>
+    <tr><td>14</td><td>Eigentum und Erbrecht – „Eigentum verpflichtet.“</td></tr>
+    <tr><td>16, 16a</td><td>Schutz der Staatsangehörigkeit, Auslieferungsverbot; Asylrecht für politisch Verfolgte</td></tr>
+    <tr><td>17</td><td>Petitionsrecht (Bitten und Beschwerden an Behörden und Parlament)</td></tr>
+    <tr><td>19</td><td>Einschränkung von Grundrechten nur durch Gesetz; <q>In keinem Falle darf ein Grundrecht in seinem Wesensgehalt angetastet werden.</q> (Abs. 2); Rechtsweg zu den Gerichten</td></tr>
+  </table>
+  </div>
+  <p class="gg">Kurzfassungen selbst formuliert – das Grundgesetz hat keine amtlichen Artikelüberschriften. Art. 12a, 15, 17a und 18 sind hier ausgelassen.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Grundrechte schützen dich vor allem <strong>gegenüber dem Staat</strong> (Abwehrrechte). Menschenrechte gelten für alle, Bürgerrechte nur für Deutsche.</div>
+
+  <h3>🎯 Übung: Welches Grundrecht ist betroffen?</h3>
+  <p class="no-print">Tippe links eine Situation an, dann rechts das passende Grundrecht. <span class="score" id="gr-score" aria-live="polite"></span></p>
+  <div class="match no-print" id="gr-match">
+    <div class="col l">
+      <button type="button" class="pick" data-key="13" aria-pressed="false">Die Polizei will ohne richterliche Anordnung deine Wohnung durchsuchen.</button>
+      <button type="button" class="pick" data-key="5" aria-pressed="false">Die Schülerzeitung kritisiert den Bürgermeister.</button>
+      <button type="button" class="pick" data-key="8" aria-pressed="false">Jugendliche demonstrieren friedlich gegen die Schließung ihres Jugendclubs.</button>
+      <button type="button" class="pick" data-key="12" aria-pressed="false">Sara wird Tischlerin, obwohl ihre Eltern sich etwas anderes wünschen.</button>
+      <button type="button" class="pick" data-key="4" aria-pressed="false">Ein Mann besucht regelmäßig den Gottesdienst seiner Gemeinde.</button>
+      <button type="button" class="pick" data-key="10" aria-pressed="false">Eine Behörde will ohne Erlaubnis private Briefe öffnen.</button>
+      <button type="button" class="pick" data-key="17" aria-pressed="false">Eltern schreiben eine Beschwerde an den Landtag.</button>
+      <button type="button" class="pick" data-key="11" aria-pressed="false">Familie Krüger zieht von Magdeburg nach München.</button>
+    </div>
+    <div class="col r">
+      <button type="button" class="pick" data-key="4">Art. 4 Glaubensfreiheit</button>
+      <button type="button" class="pick" data-key="17">Art. 17 Petitionsrecht</button>
+      <button type="button" class="pick" data-key="8">Art. 8 Versammlungsfreiheit</button>
+      <button type="button" class="pick" data-key="11">Art. 11 Freizügigkeit</button>
+      <button type="button" class="pick" data-key="13">Art. 13 Unverletzlichkeit der Wohnung</button>
+      <button type="button" class="pick" data-key="5">Art. 5 Meinungs- und Pressefreiheit</button>
+      <button type="button" class="pick" data-key="10">Art. 10 Briefgeheimnis</button>
+      <button type="button" class="pick" data-key="12">Art. 12 Berufsfreiheit</button>
+    </div>
+    <p class="match-msg" aria-live="polite"></p>
+  </div>
+  <p class="print-only">Zuordnung: Wohnungsdurchsuchung – Art. 13 · Schülerzeitung – Art. 5 · Demonstration – Art. 8 · Berufswahl – Art. 12 · Gottesdienst – Art. 4 · Briefe öffnen – Art. 10 · Beschwerde an den Landtag – Art. 17 · Umzug – Art. 11</p>
+
+  <h3>Die Verfassungsprinzipien (Art. 20 GG)</h3>
+  <p><q>Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat.</q> <span class="gg">(Art. 20 Abs. 1 GG)</span> Zusammen mit Abs. 2 und 3 ergeben sich fünf Prinzipien. Sie tragen den Staat wie Säulen ein Haus. <span class="no-print">Tippe auf eine Säule, das Dach oder das Fundament.</span></p>
+  <div class="figwrap">
+    <svg class="fig" id="house-svg" viewBox="0 0 600 330" role="img" aria-label="Haus mit fünf Säulen: Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat, Republik">
+      <g class="pillar-btn" data-k="roof" tabindex="0" role="button" aria-pressed="false">
+        <path class="p" d="M26 94 L300 12 L574 94 Z"/>
+        <text x="300" y="70" text-anchor="middle" font-size="18">Ewigkeitsklausel (Art. 79 Abs. 3)</text>
+      </g>
+      <g class="pillar-btn" data-k="demokratie" tabindex="0" role="button" aria-pressed="false"><rect class="p" x="37" y="102" width="102" height="160" rx="4"/><text x="88" y="188" text-anchor="middle" font-size="17">Demokratie</text></g>
+      <g class="pillar-btn" data-k="rechtsstaat" tabindex="0" role="button" aria-pressed="false"><rect class="p" x="143" y="102" width="102" height="160" rx="4"/><text x="194" y="188" text-anchor="middle" font-size="17">Rechtsstaat</text></g>
+      <g class="pillar-btn" data-k="sozialstaat" tabindex="0" role="button" aria-pressed="false"><rect class="p" x="249" y="102" width="102" height="160" rx="4"/><text x="300" y="188" text-anchor="middle" font-size="17">Sozialstaat</text></g>
+      <g class="pillar-btn" data-k="bundesstaat" tabindex="0" role="button" aria-pressed="false"><rect class="p" x="355" y="102" width="102" height="160" rx="4"/><text x="406" y="188" text-anchor="middle" font-size="17">Bundesstaat</text></g>
+      <g class="pillar-btn" data-k="republik" tabindex="0" role="button" aria-pressed="false"><rect class="p" x="461" y="102" width="102" height="160" rx="4"/><text x="512" y="188" text-anchor="middle" font-size="17">Republik</text></g>
+      <g class="pillar-btn" data-k="fundament" tabindex="0" role="button" aria-pressed="false"><rect class="p" x="26" y="270" width="548" height="48" rx="4"/><text x="300" y="300" text-anchor="middle" font-size="18">Fundament: Menschenwürde und Grundrechte (Art. 1–19)</text></g>
+    </svg>
+  </div>
+  <div class="infobox no-print" id="pr-info" aria-live="polite"><p>Tippe auf einen Teil des Hauses.</p></div>
+  <div class="table-wrap print-only">
+  <table>
+    <tr><th>Prinzip</th><th>Bedeutung</th></tr>
+    <tr><td>Demokratie</td><td>Alle Staatsgewalt geht vom Volke aus (Wahlen, Abstimmungen).</td></tr>
+    <tr><td>Rechtsstaat</td><td>Staat an Gesetz und Recht gebunden, Gewaltenteilung, unabhängige Gerichte.</td></tr>
+    <tr><td>Sozialstaat</td><td>Staat sorgt für soziale Sicherheit und Ausgleich.</td></tr>
+    <tr><td>Bundesstaat</td><td>Bund und 16 Länder teilen sich die Staatsgewalt.</td></tr>
+    <tr><td>Republik</td><td>Staatsoberhaupt auf Zeit gewählt, kein König.</td></tr>
+  </table>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Fünf Verfassungsprinzipien: Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat, Republik. Sie und die Menschenwürde dürfen nie abgeschafft werden – auch nicht mit einer Grundgesetzänderung (Art. 79 Abs. 3).</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Nenne die fünf Wahlrechtsgrundsätze und erkläre zwei davon.</summary>
+    <div class="loesung">Allgemein, unmittelbar, frei, gleich, geheim (Art. 38 GG). Z. B. <em>gleich:</em> Jede Stimme hat das gleiche Gewicht. <em>Geheim:</em> Niemand kann nachvollziehen, wie jemand gewählt hat.</div></details>
+  <details><summary>2. Erkläre den Unterschied zwischen aktivem und passivem Wahlrecht.</summary>
+    <div class="loesung">Aktiv = selbst wählen dürfen, passiv = gewählt werden können. Beim Bundestag beides ab 18.</div></details>
+  <details><summary>3. Wozu dient die Erststimme, wozu die Zweitstimme?</summary>
+    <div class="loesung">Erststimme: Wahl einer Person im Wahlkreis. Zweitstimme: Wahl einer Partei (Landesliste); sie bestimmt, wie viele Sitze jede Partei im Bundestag bekommt.</div></details>
+  <details><summary>4. Warum heißt das Wahlsystem „personalisierte Verhältniswahl“?</summary>
+    <div class="loesung">Die Sitze werden im Verhältnis der Zweitstimmen verteilt (Verhältniswahl). Gleichzeitig werden in den Wahlkreisen Personen gewählt (personalisiert).</div></details>
+  <details><summary>5. Eine Partei bekommt 4,3 % der Zweitstimmen und gewinnt drei Wahlkreise. Zieht sie in den Bundestag ein?</summary>
+    <div class="loesung"><strong>Ja.</strong> Wegen der Grundmandatsklausel wird sie bei der Sitzverteilung berücksichtigt und bekommt Sitze entsprechend ihren Zweitstimmen.</div></details>
+  <details><summary>6. Was bedeutet „Zweitstimmendeckung“? Was passiert, wenn eine Partei in einem Land mehr Wahlkreise gewinnt, als ihr Sitze zustehen?</summary>
+    <div class="loesung">Eine Partei bekommt nur so viele Sitze, wie ihr nach Zweitstimmen zustehen. Gewinnt sie mehr Wahlkreise, gehen die Wahlkreissieger mit dem geringsten Erststimmenanteil leer aus. Überhang- und Ausgleichsmandate gibt es seit der Reform nicht mehr; der Bundestag hat regulär 630 Sitze.</div></details>
+  <details><summary>7. Nenne die Altersstufen für Geschäftsfähigkeit und Strafmündigkeit.</summary>
+    <div class="loesung">Geschäftsunfähig unter 7, beschränkt geschäftsfähig von 7 bis 17, voll geschäftsfähig ab 18. Strafmündig ab 14 (Jugendstrafrecht), Heranwachsende 18–20 können noch nach Jugendstrafrecht behandelt werden.</div></details>
+  <details><summary>8. Erkläre den Unterschied zwischen Menschenrechten und Bürgerrechten im Grundgesetz. Nenne je ein Beispiel.</summary>
+    <div class="loesung">Menschenrechte gelten für alle Menschen (z. B. Art. 1 Menschenwürde, Art. 5 Meinungsfreiheit). Bürgerrechte gelten nur für Deutsche (z. B. Art. 8 Versammlungsfreiheit, Art. 12 Berufsfreiheit).</div></details>
+  <details><summary>9. Nenne die fünf Verfassungsprinzipien aus Art. 20 GG.</summary>
+    <div class="loesung">Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat, Republik.</div></details>
+  <details><summary>10. Könnte der Bundestag mit Zweidrittelmehrheit die Bundesländer abschaffen?</summary>
+    <div class="loesung"><strong>Nein.</strong> Die Gliederung des Bundes in Länder ist durch die Ewigkeitsklausel (Art. 79 Abs. 3 GG) geschützt – genau wie die Grundsätze aus Art. 1 und Art. 20.</div></details>
+  <details><summary>11. Vergleiche die Wahl zum Landtag Sachsen-Anhalt mit der Bundestagswahl: eine Gemeinsamkeit, zwei Unterschiede.</summary>
+    <div class="loesung">Gemeinsam: personalisierte Verhältniswahl mit Erst- und Zweitstimme, 5-%-Hürde, Wahlalter 18. Unterschiede: Landtag 41 Wahlkreise statt 299; Landtag mindestens 83 Sitze und kann durch Mehr- und Ausgleichssitze wachsen, Bundestag regulär fest 630 Sitze; im Landtag zieht jeder Wahlkreissieger ein, im Bundestag nur mit Zweitstimmendeckung; Grundmandatsklausel nur beim Bundestag.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann die fünf Wahlrechtsgrundsätze nennen und erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann aktives und passives Wahlrecht unterscheiden und kenne das Wahlalter.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wofür Erst- und Zweitstimme da sind.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, was ein Wahlkreis ist und wie viele es gibt.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Begriff „personalisierte Verhältniswahl“ erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Fünf-Prozent-Hürde und Grundmandatsklausel erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann beschreiben, wie die 630 Sitze verteilt werden und was Zweitstimmendeckung bedeutet.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Wahlsystem, Wahlalter und Größe des Landtags von Sachsen-Anhalt.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die wichtigsten rechtlichen Altersstufen von der Geburt bis 21.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Aufbau des Grundgesetzes beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Grundrechte Situationen zuordnen und Menschen- von Bürgerrechten unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann die fünf Verfassungsprinzipien erklären und weiß, was die Ewigkeitsklausel schützt.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Alle Seiten abgerufen am 05.12.2026. Erklärungen vereinfacht nach diesen Quellen; wörtliche Zitate stehen in Anführungszeichen. Parteien, Personen und Zahlen in Stimmzettel und Animation sind erfunden.</p>
+  <ul class="quellen">
+    <li>Grundgesetz: <a href="https://www.gesetze-im-internet.de/gg/index.html">Inhaltsübersicht</a>, <a href="https://www.gesetze-im-internet.de/gg/art_19.html">Art. 19</a>, <a href="https://www.gesetze-im-internet.de/gg/art_20.html">Art. 20</a>, <a href="https://www.gesetze-im-internet.de/gg/art_38.html">Art. 38</a>, <a href="https://www.gesetze-im-internet.de/gg/art_79.html">Art. 79 GG</a></li>
+    <li>Bundeswahlgesetz: <a href="https://www.gesetze-im-internet.de/bwahlg/__1.html">§ 1</a>, <a href="https://www.gesetze-im-internet.de/bwahlg/__4.html">§ 4 (mit Maßgabe des BVerfG vom 30.07.2024 zur Grundmandatsklausel)</a>, <a href="https://www.gesetze-im-internet.de/bwahlg/__5.html">§ 5</a>, <a href="https://www.gesetze-im-internet.de/bwahlg/__6.html">§ 6</a>, <a href="https://www.gesetze-im-internet.de/bwahlg/__12.html">§ 12</a>, <a href="https://www.gesetze-im-internet.de/bwahlg/__15.html">§ 15 BWahlG</a></li>
+    <li>Die Bundeswahlleiterin: <a href="https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/19_25_zwei-stimmen.html">Zwei Stimmen</a>; <a href="https://www.bundeswahlleiterin.de/service/glossar/s/sainte-lague-schepers.html">Glossar Sainte-Laguë/Schepers</a>; <a href="https://www.bundeswahlleiterin.de/service/glossar/w/wahlrechtsgrundsaetze.html">Glossar Wahlrechtsgrundsätze</a></li>
+    <li>Deutscher Bundestag: <a href="https://www.bundestag.de/parlament/bundestagswahl/wahlrechtsgrundsaetze-1021218">Wahlrechtsgrundsätze</a>; <a href="https://www.bundestag.de/dokumente/textarchiv/2025/kw09-wahlkreis-unbesetzt-1055568">23 Wahlkreise unbesetzt (2025)</a></li>
+    <li>bpb, Das junge Politik-Lexikon: <a href="https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/321372/wahlgrundsaetze/">Wahlgrundsätze</a></li>
+    <li>Landtag von Sachsen-Anhalt, Rechtsgrundlagen: <a href="https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Rechtsgrundlagen/Gesetze_8.WP/20260601_Landesverfassung_LV1.pdf">Landesverfassung (Art. 42, 43)</a>; <a href="https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Rechtsgrundlagen/Gesetze_8.WP/20260310_Wahlgesetz_LWG.pdf">Landeswahlgesetz (§§ 1, 2, 6, 10, 33, 35)</a></li>
+    <li>Statistisches Landesamt: <a href="https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/downloads/Sitzverteilung_Abgeordnete_LT_2026.pdf">Landtagswahl 2026 – gewählte Abgeordnete, endgültiges Ergebnis</a>; Vergleich 2021: <a href="https://wahlrecht.de/news/2026/landtagswahl-sachsen-anhalt-2026.html">wahlrecht.de</a></li>
+    <li>Landeswahlleiterin Sachsen-Anhalt: <a href="https://wahlen.sachsen-anhalt.de/die-landeswahlleiterin/europa-und-kommunalwahlen-ab-16-jahren">Europa- und Kommunalwahlen ab 16 Jahren</a>; <a href="https://wahlen.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MI/wahlen/PDF/2024_Durchfuehrungserlass.pdf">Durchführungserlass Kommunalwahlen 2024</a></li>
+    <li>Europawahlgesetz: <a href="https://www.gesetze-im-internet.de/euwg/__6.html">§ 6</a>, <a href="https://www.gesetze-im-internet.de/euwg/__6b.html">§ 6b EuWG</a></li>
+    <li>Altersstufen: <a href="https://www.gesetze-im-internet.de/bgb/__1.html">§ 1</a>, <a href="https://www.gesetze-im-internet.de/bgb/__2.html">§ 2</a>, <a href="https://www.gesetze-im-internet.de/bgb/__104.html">§ 104</a>, <a href="https://www.gesetze-im-internet.de/bgb/__106.html">§ 106</a>, <a href="https://www.gesetze-im-internet.de/bgb/__110.html">§ 110</a>, <a href="https://www.gesetze-im-internet.de/bgb/__828.html">§ 828</a>, <a href="https://www.gesetze-im-internet.de/bgb/__1303.html">§ 1303 BGB</a>; <a href="https://www.gesetze-im-internet.de/stgb/__19.html">§ 19 StGB</a>; <a href="https://www.gesetze-im-internet.de/jgg/__1.html">§ 1 JGG</a>; <a href="https://www.gesetze-im-internet.de/kerzg/__5.html">§ 5 Gesetz über die religiöse Kindererziehung</a>; <a href="https://www.gesetze-im-internet.de/fev_2010/__10.html">§ 10 FeV</a>; <a href="https://www.gesetze-im-internet.de/jarbschg/__5.html">§ 5 JArbSchG</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Sozialkunde</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+window.__AGES__ = [
+  { age: 0, txt: "<strong>rechtsfähig</strong> – du hast Rechte und Pflichten, kannst z. B. erben", law: "§ 1 BGB", short: "rechtsfähig" },
+  { age: 7, txt: "<strong>beschränkt geschäftsfähig</strong> – Verträge brauchen meist die Zustimmung der Eltern; Käufe vom Taschengeld sind wirksam (Taschengeldparagraf). Vorher: geschäftsunfähig", law: "§§ 104, 106, 110 BGB", short: "beschränkt geschäftsfähig, Taschengeldparagraf" },
+  { age: 7, txt: "<strong>bedingt deliktsfähig</strong> – du kannst für Schäden haften, die du anderen zufügst, wenn du die Einsicht dafür hattest", law: "§ 828 BGB", short: "bedingt deliktsfähig" },
+  { age: 10, txt: "Haftung auch bei <strong>Unfällen im Straßenverkehr</strong> (mit Auto, Bahn); vorher nur bei Absicht", law: "§ 828 Abs. 2 BGB", short: "Haftung auch bei Verkehrsunfällen" },
+  { age: 12, txt: "Du darfst <strong>nicht gegen deinen Willen</strong> in einer anderen Religion erzogen werden", law: "§ 5 RelKErzG", short: "keine andere Religion gegen deinen Willen" },
+  { age: 13, txt: "<strong>Leichte Jobs</strong> (z. B. Zeitungen austragen, Nachhilfe) mit Einwilligung der Eltern, höchstens 2 Stunden täglich, nicht zwischen 18 und 8 Uhr", law: "§ 5 Abs. 3 JArbSchG", short: "leichte Jobs mit Einwilligung der Eltern" },
+  { age: 14, txt: "<strong>strafmündig</strong> – als Jugendliche oder Jugendlicher nach Jugendstrafrecht verantwortlich. Vorher: schuldunfähig", law: "§ 19 StGB, §§ 1, 3 JGG", short: "strafmündig und religionsmündig" },
+  { age: 14, txt: "<strong>religionsmündig</strong> – du entscheidest selbst über deine Religion", law: "§ 5 RelKErzG", short: "religionsmündig" },
+  { age: 15, txt: "<strong>Mofa</strong> (mit Prüfbescheinigung) und Führerschein <strong>Klasse AM</strong> (Moped)", law: "§§ 5, 10 FeV", short: "Mofa und Führerschein AM" },
+  { age: 16, txt: "<strong>Wählen bei Kommunal- und Europawahlen</strong> (in Sachsen-Anhalt)", law: "KVG LSA, § 6 EuWG", short: "Kommunal- und Europawahl" },
+  { age: 17, txt: "<strong>Begleitetes Fahren</strong> mit Führerschein Klasse B", law: "§ 10 FeV", short: "Begleitetes Fahren ab 17" },
+  { age: 18, txt: "<strong>volljährig</strong> und <strong>voll geschäftsfähig</strong>; wählen und gewählt werden bei Bundestags- und Landtagswahl; Heirat möglich; Führerschein B allein. Bis 20 bist du <strong>Heranwachsender</strong> – das Jugendstrafrecht kann noch angewendet werden", law: "§ 2 BGB, Art. 38 GG, § 1303 BGB, § 1 JGG", short: "volljährig – voll geschäftsfähig, Bundestags- und Landtagswahl" },
+  { age: 21, txt: "Immer <strong>Erwachsenenstrafrecht</strong>", law: "§ 1 Abs. 2 JGG", short: "immer Erwachsenenstrafrecht" }
+];
+window.__PRINCIPLES__ = {
+  roof: ["Ewigkeitsklausel (Art. 79 Abs. 3 GG)", "Das Dach schützt das ganze Haus: Die Gliederung in Länder, die Mitwirkung der Länder an der Gesetzgebung und die Grundsätze aus Art. 1 und Art. 20 dürfen nie geändert werden – auch nicht mit Zweidrittelmehrheit. So kann niemand die Demokratie „legal“ abschaffen."],
+  demokratie: ["Demokratie", "„Alle Staatsgewalt geht vom Volke aus.“ (Art. 20 Abs. 2) Das Volk wählt das Parlament in freien Wahlen. Es gibt mehrere Parteien und eine Opposition. Mehr über Gewaltenteilung und Meinungsfreiheit: Lernseite Extremismus."],
+  rechtsstaat: ["Rechtsstaat", "Gesetzgebung ist an die Verfassung gebunden, Regierung, Verwaltung und Gerichte an Gesetz und Recht (Art. 20 Abs. 3). Die Gewalten sind geteilt, Gerichte sind unabhängig. Jeder kann sich vor Gericht gegen den Staat wehren."],
+  sozialstaat: ["Sozialstaat", "Der Staat sorgt für soziale Gerechtigkeit und Sicherheit – z. B. durch Kranken-, Renten- und Arbeitslosenversicherung, Grundsicherung oder Kindergeld. (Art. 20 Abs. 1: „sozialer Bundesstaat“)"],
+  bundesstaat: ["Bundesstaat", "Deutschland besteht aus dem Bund und 16 Ländern. Die Länder haben eigene Parlamente, Regierungen und Gesetze – z. B. für Schule und Polizei. Über den Bundesrat wirken sie bei Bundesgesetzen mit."],
+  republik: ["Republik", "Das Staatsoberhaupt ist kein König, sondern wird auf Zeit gewählt: Der Bundespräsident oder die Bundespräsidentin wird von der Bundesversammlung für fünf Jahre gewählt."],
+  fundament: ["Fundament: Menschenwürde und Grundrechte", "„Die Würde des Menschen ist unantastbar.“ (Art. 1 Abs. 1) Darauf baut alles auf. Art. 20 Abs. 4 gibt allen Deutschen sogar ein Widerstandsrecht gegen jeden, der diese Ordnung beseitigen will – wenn andere Abhilfe nicht möglich ist."]
+};
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- generic single-choice exercise: first attempt counts ----------
+  function makeSort(rootSel, labels, scoreSel) {
+    var items = $$(rootSel + " .sort-item"), score = $(scoreSel);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  }
+
+  // ---------- generic matching exercise: tap left, then right ----------
+  function makeMatch(rootSel, scoreSel) {
+    var root = $(rootSel), score = $(scoreSel), msg = $(".match-msg", root);
+    var left = $$(".col.l .pick", root), right = $$(".col.r .pick", root), sel = null, done = 0;
+    function upd() { score.textContent = done + " von " + left.length + " zugeordnet" + (done === left.length ? " – alles richtig! 🎉" : ""); }
+    left.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.classList.contains("ok")) return;
+        left.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true"); sel = b; msg.textContent = "Jetzt das passende Grundrecht antippen.";
+      });
+    });
+    right.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!sel || b.classList.contains("ok")) { if (!sel) msg.textContent = "Tippe zuerst links eine Situation an."; return; }
+        if (sel.dataset.key === b.dataset.key) {
+          sel.classList.add("ok"); b.classList.add("ok"); sel.setAttribute("aria-pressed", "false");
+          sel.disabled = true; b.disabled = true; sel.textContent += " → " + b.textContent;
+          done++; sel = null; msg.textContent = "Richtig!";
+        } else {
+          b.classList.add("bad"); msg.textContent = "Passt nicht – versuch es noch einmal.";
+          setTimeout(function () { b.classList.remove("bad"); }, 700);
+        }
+        upd();
+      });
+    });
+    upd();
+  }
+
+  // ---------- generic animation player: frame(t) is a pure function of t in [0,1] ----------
+  function makePlayer(opts) {
+    var btn = opts.btn, slider = opts.slider, T = 0, playing = false, last = 0;
+    function show(t) { opts.show(t); slider.value = Math.round(t * 1000); }
+    function tick(now) {
+      if (!playing) return;
+      T = Math.min(1, T + (now - last) / opts.dur); last = now;
+      show(T);
+      if (T >= 1) { stop(); return; }
+      requestAnimationFrame(tick);
+    }
+    function stop() { playing = false; btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+    btn.addEventListener("click", function () {
+      if (playing) { stop(); return; }
+      if (T >= 1) T = 0;
+      // reduced motion: jump straight to the end image
+      if (reduce) { T = 1; show(T); stop(); return; }
+      playing = true; btn.textContent = "❚❚ Pause"; last = performance.now();
+      requestAnimationFrame(tick);
+    });
+    slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+    btn.textContent = "▶ Start";
+    show(0);
+    return { redraw: function () { show(T); }, get t() { return T; } };
+  }
+  // print copy of an animated svg in its end state (independent of beforeprint)
+  function printCopy(svg, holder, frameEnd, frameNow) {
+    frameEnd();
+    var c = svg.cloneNode(true);
+    c.removeAttribute("id"); c.removeAttribute("aria-label"); c.setAttribute("aria-hidden", "true");
+    holder.innerHTML = ""; holder.appendChild(c);
+    frameNow();
+  }
+
+  // ---------- 1) principles of elections ----------
+  var GS = {
+    allgemein: ["allgemein", "Alle deutschen Staatsbürgerinnen und -bürger ab 18 Jahren dürfen wählen – egal ob arm oder reich, Frau oder Mann, mit oder ohne Schulabschluss.", "Verstoß wäre: Nur wer Steuern zahlt oder ein Haus besitzt, darf wählen."],
+    unmittelbar: ["unmittelbar", "Du wählst die Abgeordneten direkt. Zwischen deiner Stimme und dem Ergebnis steht keine weitere Person, die noch einmal entscheidet.", "Verstoß wäre: Du wählst Wahlleute, und erst diese bestimmen die Abgeordneten."],
+    frei: ["frei", "Niemand darf dich unter Druck setzen, bedrohen oder bestechen. Du entscheidest selbst, ob und wen du wählst – in Deutschland gibt es keine Wahlpflicht.", "Verstoß wäre: Ein Chef droht mit Kündigung, wenn seine Leute nicht Partei X wählen."],
+    gleich: ["gleich", "Jede Stimme zählt gleich viel. Keine Stimme wiegt doppelt.", "Verstoß wäre: Die Stimmen von Reichen zählen dreifach."],
+    geheim: ["geheim", "Niemand darf erfahren, wie du gewählt hast. Dafür gibt es die Wahlkabine, gefaltete Stimmzettel und bei der Briefwahl einen eigenen Umschlag.", "Verstoß wäre: Gewählt wird öffentlich per Handzeichen oder ohne Wahlkabine."]
+  };
+  var gsInfo = $("#gs-info");
+  $$("#gs-tiles .tile").forEach(function (t) {
+    t.addEventListener("click", function () {
+      $$("#gs-tiles .tile").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      t.setAttribute("aria-pressed", "true");
+      var d = GS[t.dataset.k];
+      gsInfo.innerHTML = "<h4>" + d[0] + "</h4><p>" + d[1] + "</p><p><em>" + d[2] + "</em></p>";
+    });
+  });
+  makeSort("#gs-sort", ["allgemein", "unmittelbar", "frei", "gleich", "geheim"], "#gs-score");
+
+  // ---------- 3) ballot ----------
+  var bInfo = $("#ballot-info"), pick = { erst: null, zweit: null };
+  function ballotText() {
+    var e = pick.erst, z = pick.zweit, h = "";
+    if (!e && !z) { bInfo.innerHTML = "<p>Tippe auf einen Kreis, um dein Kreuz zu setzen.</p>"; return; }
+    if (e) h += "<p><strong>Erststimme für " + e.dataset.name + " (" + e.dataset.party + "):</strong> Du entscheidest mit, wer im Wahlkreis vorn liegt. Wer die meisten Erststimmen hat, gewinnt den Wahlkreis – einen Sitz bekommt die Person aber nur, wenn ihre Partei genug Zweitstimmen hat (Zweitstimmendeckung, → Abschnitt 4).</p>";
+    if (z) h += "<p><strong>Zweitstimme für " + z.dataset.party + ":</strong> Diese Stimme entscheidet, wie viele der 630 Sitze die Partei insgesamt bekommt. Sie ist die wichtigere Stimme.</p>";
+    if (e && z && e.dataset.party !== z.dataset.party) h += "<p>🔀 Du hast deine Stimmen auf zwei Parteien verteilt. Das heißt <strong>Stimmensplitting</strong> und ist erlaubt.</p>";
+    if (e && !z) h += "<p>Du darfst auch nur eine Stimme abgeben – die andere zählt dann einfach nicht.</p>";
+    bInfo.innerHTML = h;
+  }
+  $$(".ballot .circle").forEach(function (c) {
+    c.addEventListener("click", function () {
+      var col = c.closest(".bcol").classList.contains("erst") ? "erst" : "zweit";
+      var was = c.getAttribute("aria-pressed") === "true";
+      $$(".ballot ." + col + " .circle").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      if (!was) c.setAttribute("aria-pressed", "true");
+      pick[col] = was ? null : c;
+      ballotText();
+    });
+  });
+  $$(".ballot .btitle").forEach(function (b) {
+    b.addEventListener("click", function () {
+      bInfo.innerHTML = b.closest(".bcol").classList.contains("erst")
+        ? "<p><strong>Linke Spalte – Erststimme:</strong> Hier wählst du eine Person aus deinem Wahlkreis. Deutschland ist in 299 Wahlkreise eingeteilt. Mehr als ein Kreuz in dieser Spalte macht die Erststimme ungültig.</p>"
+        : "<p><strong>Rechte Spalte – Zweitstimme:</strong> Hier wählst du eine Partei mit ihrer Landesliste. Die Zweitstimme bestimmt die Sitzverteilung im Bundestag. Mehr als ein Kreuz in dieser Spalte macht die Zweitstimme ungültig.</p>";
+    });
+  });
+  ballotText();
+
+  // ---------- 4) seat allocation animation (fictional parties) ----------
+  var SEATS = 630;
+  var PARTIES = [
+    { k: "A", name: "Partei A", v: 28.0, wk: 150, col: "#7b5ea7" },
+    { k: "B", name: "Partei B", v: 22.0, wk: 95, col: "#2f7fb5" },
+    { k: "C", name: "Partei C", v: 15.0, wk: 31, col: "#d9822b" },
+    { k: "D", name: "Partei D", v: 12.0, wk: 20, col: "#5d8a2f" },
+    { k: "E", name: "Partei E", v: 7.5, wk: 0, col: "#b0912a" },
+    { k: "F", name: "Partei F", v: 4.6, wk: 0, col: "#a0522d" },
+    { k: "G", name: "Partei G", v: 4.2, wk: 3, col: "#c2477f" },
+    { k: "S", name: "Sonstige*", v: 6.7, wk: 0, col: "#8a949c", tiny: true }
+  ];
+  // Sainte-Laguë/Schepers as highest averages with divisors 0.5, 1.5, 2.5, ...
+  function allocate(hurdle, useGmk) {
+    var q = PARTIES.map(function (p) { return !p.tiny && (p.v >= hurdle || (useGmk && p.wk >= 3)); });
+    var seats = PARTIES.map(function () { return 0; });
+    for (var s = 0; s < SEATS; s++) {
+      var best = -1, bv = -1;
+      PARTIES.forEach(function (p, i) { if (q[i]) { var h = p.v / (seats[i] + 0.5); if (h > bv) { bv = h; best = i; } } });
+      seats[best]++;
+    }
+    return { q: q, seats: seats };
+  }
+  var sv = $("#seat-svg"), gSeats = $(".seats", sv), gBars = $(".bars", sv);
+  // hemicycle layout: 12 rows, seats per row proportional to radius, then sorted left to right
+  var seatPos = [], ROWS = 12, R0 = 118, R1 = 288, CX = 300, CY = 300;
+  (function () {
+    var radii = [], sum = 0, i, k;
+    for (k = 0; k < ROWS; k++) { radii.push(R0 + (R1 - R0) * k / (ROWS - 1)); sum += radii[k]; }
+    var counts = radii.map(function (r) { return Math.round(SEATS * r / sum); });
+    var diff = SEATS - counts.reduce(function (a, c) { return a + c; }, 0);
+    counts[ROWS - 1] += diff;
+    for (k = 0; k < ROWS; k++) for (i = 0; i < counts[k]; i++) {
+      var a = Math.PI * (1 - i / (counts[k] - 1));
+      seatPos.push({ a: a, x: CX + radii[k] * Math.cos(a), y: CY - radii[k] * Math.sin(a) });
+    }
+    seatPos.sort(function (p, q) { return q.a - p.a; });
+  })();
+  var seatEls = seatPos.map(function (p) { return el("circle", { "class": "seat empty", cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 5.2 }, gSeats); });
+  var seatTotal = $(".seat-total", sv);
+  var BX = 130, BW = 340, BMAX = 35, BY = 340, BH = 31;
+  var barEls = PARTIES.map(function (p, i) {
+    var y = BY + i * BH;
+    el("text", { x: BX - 8, y: y + 18, "text-anchor": "end", "class": "t-text", "font-size": 17 }, gBars).textContent = p.name;
+    var r = el("rect", { x: BX, y: y + 3, height: 20, width: 0, rx: 3, fill: p.col }, gBars);
+    var t = el("text", { x: BX + 6, y: y + 19, "class": "t-text", "font-size": 15.5, "font-weight": 700 }, gBars);
+    return { r: r, t: t };
+  });
+  el("line", { x1: BX, y1: BY - 4, x2: BX, y2: BY + PARTIES.length * BH, "class": "axis", stroke: "currentColor", "stroke-width": 1 }, gBars);
+  var hLine = el("line", { y1: BY - 14, y2: BY + PARTIES.length * BH + 2, stroke: "#c53030", "stroke-width": 2.5, "stroke-dasharray": "6 4" }, gBars);
+  var hText = el("text", { y: BY - 18, "text-anchor": "middle", fill: "#c53030", "font-size": 14, "font-weight": 700 }, gBars);
+  var hurdleIn = $("#hurdle"), hurdleOut = $("#hurdle-out"), gmkIn = $("#gmk"), legend = $("#seat-legend");
+  var res = null;
+  var CAPS = [
+    "Schritt 1: Die Zweitstimmen werden ausgezählt. Jeder Balken zeigt den Anteil einer Partei.",
+    "Schritt 2: Sperrklausel – nur Parteien über der Hürde oder mit mindestens drei gewonnenen Wahlkreisen (Grundmandatsklausel) kommen in den Bundestag.",
+    "Schritt 3: Die 630 Sitze werden im Verhältnis der Zweitstimmen verteilt – aber nur unter den Parteien, die im Parlament sind.",
+    "Ergebnis: So viele Sitze bekommt jede Partei. Die Stimmen für Parteien unter der Hürde fallen weg."
+  ];
+  function fmt(x) { return String(x).replace(".", ","); }
+  function seatFrame(t) {
+    var h = +hurdleIn.value, p1 = clamp(t / 0.3, 0, 1), p2 = clamp((t - 0.3) / 0.15, 0, 1), p3 = clamp((t - 0.45) / 0.5, 0, 1);
+    PARTIES.forEach(function (p, i) {
+      var w = BW * p.v / BMAX * p1, b = barEls[i];
+      b.r.setAttribute("width", w.toFixed(1));
+      var out = p2 > 0.5 && !res.q[i];
+      b.r.setAttribute("fill", out ? "#9aa3a9" : p.col);
+      b.r.setAttribute("opacity", out ? 0.55 : 1);
+      var txt = p1 > 0 ? fmt((p.v * p1).toFixed(1)) + " %" : "";
+      if (p2 > 0.5 && p.wk >= 3 && p.v < h && res.q[i]) txt += " ✔ 3 Wahlkreise";
+      if (p2 > 0.5 && !res.q[i]) txt += p.tiny ? " (je unter 1 %)" : " ✘";
+      if (t >= 0.95 && res.q[i]) txt += " → " + res.seats[i] + " Sitze";
+      b.t.textContent = txt;
+      b.t.setAttribute("x", (BX + w + 6).toFixed(1));
+    });
+    var hx = BX + BW * h / BMAX;
+    hLine.setAttribute("x1", hx); hLine.setAttribute("x2", hx); hLine.setAttribute("opacity", p2);
+    hText.setAttribute("x", hx); hText.setAttribute("opacity", p2); hText.textContent = fmt(h) + "-%-Hürde";
+    // seats fill in party order
+    var n = Math.round(p3 * SEATS), order = [];
+    PARTIES.forEach(function (p, i) { for (var s = 0; s < res.seats[i]; s++) order.push(p.col); });
+    seatEls.forEach(function (c, i) {
+      if (i < n) { c.setAttribute("class", "seat"); c.setAttribute("fill", order[i]); }
+      else { c.setAttribute("class", "seat empty"); c.removeAttribute("fill"); }
+    });
+    seatTotal.textContent = n + " von " + SEATS + " Sitzen";
+    return t < 0.3 ? 0 : t < 0.45 ? 1 : t < 0.95 ? 2 : 3;
+  }
+  var seatCap = $("#seat-cap"), lastStep = -1;
+  function seatShow(t) { var s = seatFrame(t); if (s !== lastStep) { lastStep = s; seatCap.textContent = CAPS[s]; } }
+  function recompute() {
+    res = allocate(+hurdleIn.value, gmkIn.checked);
+    hurdleOut.textContent = fmt(hurdleIn.value) + " %";
+    legend.innerHTML = "";
+    PARTIES.forEach(function (p, i) {
+      var li = document.createElement("li");
+      li.dataset.party = p.k; li.dataset.seats = res.seats[i];
+      if (!res.q[i]) li.className = "out";
+      li.innerHTML = '<span class="sw" style="background:' + p.col + '"></span>' + p.name + " (" + fmt(p.v.toFixed(1)) + " %)<b>" + res.seats[i] + "</b>";
+      legend.appendChild(li);
+    });
+  }
+  recompute();
+  var seatPlayer = makePlayer({ btn: $("#seat-play"), slider: $("#seat-t"), dur: 14000, show: seatShow });
+  function seatPrint() { printCopy(sv, $("#seat-print"), function () { seatFrame(1); }, seatPlayer.redraw); }
+  function onParam() { recompute(); lastStep = -1; seatPrint(); }
+  hurdleIn.addEventListener("input", onParam);
+  gmkIn.addEventListener("change", onParam);
+  seatPrint();
+
+  // ---------- 4b) second-vote coverage within one federal state ----------
+  var WK = [["Nordheim", 38.2], ["Seeburg", 35.9], ["Altdorf", 33.1], ["Lindenau", 31.4], ["Bergfeld", 29.8], ["Talhausen", 27.5]];
+  var wkIn = $("#wk-n"), wkOut = $("#wk-out"), wkList = $("#wk-list"), wkExtra = $("#wk-extra");
+  WK.forEach(function (w, i) {
+    var li = document.createElement("li");
+    li.innerHTML = "<span>" + (i + 1) + ". " + w[0] + "</span><span>" + w[1].toFixed(1).replace(".", ",") + " %</span><span><span class=\"bar\" style=\"display:block;width:" + (w[1] / 40 * 100).toFixed(0) + "%\"></span></span><span class=\"st\"></span>";
+    wkList.appendChild(li);
+  });
+  function wkUpd() {
+    var n = +wkIn.value;
+    wkOut.textContent = n;
+    $$("li", wkList).forEach(function (li, i) {
+      var ok = i < n;
+      li.classList.toggle("no", !ok);
+      $(".st", li).textContent = ok ? "✔ Sitz" : "✘ kein Sitz";
+    });
+    wkExtra.textContent = n > WK.length ? "+ " + (n - WK.length) + " weitere Sitz(e) über die Landesliste"
+      : n < WK.length ? (WK.length - n) + " Wahlkreissieger gehen leer aus – ihr Wahlkreis hat dann keinen direkt gewählten Abgeordneten der Partei B."
+      : "Alle Sitze gehen an die Wahlkreissieger, die Landesliste kommt nicht zum Zug.";
+  }
+  wkIn.addEventListener("input", wkUpd); wkUpd();
+
+  // ---------- 6) age timeline ----------
+  var AGES = window.__AGES__;
+  var asvg = $("#age-svg"), aIn = $("#age"), aOut = $("#age-out"), aList = $("#age-list"), aNext = $("#age-next");
+  var AX0 = 16, AX1 = 432, AY = 40, ages = [];
+  AGES.forEach(function (a) { if (ages.indexOf(a.age) < 0) ages.push(a.age); });
+  function ax(age) { return AX0 + (AX1 - AX0) * age / 21; }
+  el("line", { x1: AX0 - 10, y1: AY, x2: AX1 + 16, y2: AY, stroke: "currentColor", "stroke-width": 2, "class": "t-muted" }, asvg);
+  el("path", { d: "M" + (AX1 + 22) + " " + AY + " l-10 -6 v12 z", fill: "currentColor", "class": "t-muted" }, asvg);
+  for (var y = 0; y <= 21; y++) {
+    el("line", { x1: ax(y), y1: AY - 5, x2: ax(y), y2: AY + 5, stroke: "currentColor", "class": "t-muted" }, asvg);
+    if (ages.indexOf(y) < 0 && y % 1 === 0) el("text", { x: ax(y), y: AY + 22, "text-anchor": "middle", "font-size": 10, "class": "t-muted" }, asvg).textContent = y;
+  }
+  el("text", { x: AX1 + 22, y: AY + 34, "text-anchor": "end", "font-size": 11, "class": "t-muted" }, asvg).textContent = "Alter in Jahren";
+  var ageBtns = ages.map(function (a) {
+    var g = el("g", { "class": "age-btn", tabindex: 0, role: "button", "aria-label": "Alter " + a }, asvg);
+    el("circle", { cx: ax(a), cy: AY, r: 9.4 }, g);
+    el("text", { x: ax(a), y: AY + 4, "text-anchor": "middle" }, g).textContent = a;
+    function go() { aIn.value = a; ageUpd(); }
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    return { a: a, g: g };
+  });
+  function ageUpd() {
+    var v = +aIn.value;
+    aOut.textContent = v === 0 ? "Geburt" : v + " Jahre";
+    ageBtns.forEach(function (b) { b.g.classList.toggle("on", b.a === v); b.g.classList.toggle("reached", b.a < v); });
+    aList.innerHTML = "";
+    AGES.filter(function (a) { return a.age <= v; }).forEach(function (a) {
+      var li = document.createElement("li");
+      if (a.age === v) li.className = "new";
+      li.innerHTML = "<b>ab " + (a.age === 0 ? "Geburt" : a.age) + ":</b> " + a.txt + ' <span class="gg">(' + a.law + ")</span>";
+      aList.appendChild(li);
+    });
+    var nx = AGES.filter(function (a) { return a.age > v; })[0];
+    aNext.textContent = nx ? "Als Nächstes mit " + nx.age + ": " + nx.short : "Jetzt gilt alles – du bist in jedem Bereich erwachsen.";
+  }
+  aIn.addEventListener("input", ageUpd); ageUpd();
+  // print: full list of all age stages
+  $("#age-print").innerHTML = "<ul class=\"age-list\">" + AGES.map(function (a) {
+    return "<li><b>ab " + (a.age === 0 ? "Geburt" : a.age) + ":</b> " + a.txt + ' <span class="gg">(' + a.law + ")</span></li>";
+  }).join("") + "</ul>";
+  makeSort("#lt-sort", ["Bundestag", "Landtag", "beide"], "#lt-score");
+  makeSort("#age-tf", ["richtig", "falsch"], "#age-score");
+
+  // ---------- 7) constitution structure and principles ----------
+  var ggInfo = $("#gg-info");
+  $$(".gg-part").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$(".gg-part").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      b.after(ggInfo);
+      ggInfo.innerHTML = "<h4>" + $(".n", b).textContent + "</h4><p>" + b.dataset.info + "</p>";
+    });
+  });
+  var PR = window.__PRINCIPLES__, prInfo = $("#pr-info");
+  $$(".pillar-btn").forEach(function (g) {
+    function go() {
+      $$(".pillar-btn").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      g.setAttribute("aria-pressed", "true");
+      var d = PR[g.dataset.k];
+      prInfo.innerHTML = "<h4>" + d[0] + "</h4><p>" + d[1] + "</p>";
+    }
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  makeMatch("#gr-match", "#gr-score");
+
+  // ---------- checklist ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "sozialkunde9-wahlen-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+  function upd() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  upd();
+})();
+
+</script>
+</body>
+</html>
