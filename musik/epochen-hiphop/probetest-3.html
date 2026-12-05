@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 3 · Musik 9 · Barock, Romantik und HipHop</title>
+<style>
+:root{
+  --bg:#f8f5fc; --card:#ffffff; --text:#1f2430; --muted:#5b6475; --line:#e2dcea; --paper:#ffffff;
+  --accent:#9333ea; --accent-soft:#f3e8fd; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15121b; --card:#1e1a26; --text:#e8e4ee; --muted:#a59db3; --line:#352d42; --paper:#2a2433;
+    --accent:#cf9cfb; --accent-soft:#33204a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15121b; --card:#1e1a26; --text:#e8e4ee; --muted:#a59db3; --line:#352d42; --paper:#2a2433;
+  --accent:#cf9cfb; --accent-soft:#33204a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#581c87,#9333ea 60%,#c026d3);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1f0f33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1f0f33}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1f0f33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1f0f33}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+figure.fig{margin:8px 0 12px;padding:10px;border:1px dashed var(--line);border-radius:8px}
+figure.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.fig figcaption{font-size:.88rem;color:var(--muted);text-align:center;margin-top:4px}
+.g-txt{fill:var(--text);font:600 14px system-ui,sans-serif;text-anchor:middle}
+.g-sm{fill:var(--muted);font:500 13px system-ui,sans-serif;text-anchor:middle}
+.g-let{fill:var(--accent);font:800 20px system-ui,sans-serif;text-anchor:middle}
+.g-num{fill:var(--text);font:700 15px system-ui,sans-serif;text-anchor:middle}
+.g-ax{stroke:var(--muted);stroke-width:1.5;fill:none}
+.g-bar{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.g-ln{stroke:var(--text);stroke-width:1.3}
+.g-bl{stroke:var(--text);stroke-width:2}
+.g-clef{fill:none;stroke:var(--text);stroke-width:2.6;stroke-linecap:round}
+.g-clefdot{fill:var(--text)}
+.g-hd{fill:var(--text)}
+.g-ho{fill:var(--paper);stroke:var(--text);stroke-width:2}
+.g-stem{stroke:var(--text);stroke-width:1.6}
+.g-flag{fill:none;stroke:var(--text);stroke-width:2.4;stroke-linecap:round}
+.g-ts{fill:var(--text);font:800 22px Georgia,serif;text-anchor:middle}
+.g-gap{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.g-wk{fill:#fff;stroke:#1f2430;stroke-width:1.5}
+.g-bk{fill:#1f2430}
+.g-mk{fill:#6b21a8}
+.g-mkt{fill:#fff;font:800 15px system-ui,sans-serif;text-anchor:middle}
+.g-curve{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linejoin:round}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  :root:root:root{--bg:#fff;--card:#fff;--text:#000;--muted:#444;--line:#999;--accent:#6b21a8;--accent-soft:#f1e6fb;--paper:#fff;--warn:#9a6411;--warn-soft:#fbf1df}
+  figure.fig{break-inside:avoid}
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Musik</a> › <a href="./">Barock, Bach, Romantik, Noten und HipHop</a> › <span>Probe-LK 3</span></div>
+  <h1>Probe-LK 3 · Musik Klasse 9 <span class="fire">🔥 Schwer</span></h1>
+  <p>Leistungskontrolle Barock, Romantik, Noten und HipHop: Dynamik deuten, Noten und Takt, Bachs Lebensweg, ein Werk einordnen, Anfänge des HipHop</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 16 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="16" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="4">
+    <h3>Aufgabe 1 – Lautstärke im Vergleich <span class="pkt">(4 P.)</span></h3>
+    <figure class="fig"><svg viewBox="0 0 520 230" role="img" aria-label="Zwei Lautstärkekurven A und B über der Zeit"><text class="g-let" x="18" y="52">A</text><text class="g-sm" x="66" y="22">laut</text><text class="g-sm" x="66" y="86">leise</text><path class="g-ax" d="M96 8 V96 H510"/><path class="g-curve" d="M100 84 C180 84 230 60 300 20 C360 -2 400 60 430 70 C460 80 480 84 505 84"/><text class="g-let" x="18" y="164">B</text><text class="g-sm" x="66" y="134">laut</text><text class="g-sm" x="66" y="198">leise</text><path class="g-ax" d="M96 120 V208 H510"/><path class="g-curve" d="M100 132 H180 V190 H260 V132 H340 V190 H420 V132 H505"/><text class="g-sm" x="480" y="226">Zeit →</text></svg><figcaption>Lautstärke zweier Musikstücke über die Zeit</figcaption></figure><div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Ordne</strong> jede Kurve einer Epoche zu. <em>(1 P.)</em></p><div class="row auto-item" data-correct="Romantik" data-solution="Romantik"><label class="q" for="a1-0">Kurve A</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="Barock">Barock</option><option value="Romantik">Romantik</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Barock" data-solution="Barock"><label class="q" for="a1-1">Kurve B</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Barock">Barock</option><option value="Romantik">Romantik</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="3" data-id="a1b"><label for="a1b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Erläutere</strong> deine Zuordnung. Verwende die Fachbegriffe und nenne einen Grund, warum romantische Musik so große Lautstärkeunterschiede erreichen kann. <em>(3 P.)</em></label><textarea id="a1b" rows="6"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>a) (1 P.)</strong></p><p>A = Romantik (fließendes An- und Abschwellen) · B = Barock (Stufen) <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (3 P.)</strong></p><p>Kurve <strong>B</strong> springt plötzlich zwischen laut und leise und bleibt dazwischen gleich – das ist die <strong>Terrassendynamik</strong> des Barock (forte – piano, wie ein Echo). Kurve <strong>A</strong> wird langsam lauter und wieder leiser: <strong>crescendo</strong> und <strong>decrescendo</strong>, typisch für die Romantik. Die Romantik nutzt ein <strong>großes Orchester</strong> mit vielen Bläsern (Blech, Tuba) – deshalb reicht die Lautstärke von ganz leise (ppp) bis ganz laut (fff).</p><p class="hint">Bewertung: 1 P. Terrassendynamik an B erklärt, 1 P. crescendo/decrescendo an A erklärt, 1 P. Grund (großes Orchester / mehr Musiker).</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="4">
+    <h3>Aufgabe 2 – Noten und Takt <span class="pkt">(4 P.)</span></h3>
+    <figure class="fig"><svg viewBox="0 0 466 150" role="img" aria-label="Zwei Takte im Vier-Viertel-Takt, im zweiten Takt fehlt etwas"><line class="g-ln" x1="6" y1="40" x2="460" y2="40"/><line class="g-ln" x1="6" y1="52" x2="460" y2="52"/><line class="g-ln" x1="6" y1="64" x2="460" y2="64"/><line class="g-ln" x1="6" y1="76" x2="460" y2="76"/><line class="g-ln" x1="6" y1="88" x2="460" y2="88"/><g transform="translate(10 0)"><path class="g-clef" d="M20 79 C14 79 13 71 19 69 C27 66 32 74 28 81 C24 89 10 88 9 77 C8 64 22 58 28 49 C34 40 34 27 29 22 C25 18 21 25 22 33 L27 104 C28 112 20 114 17 108"/><circle class="g-clefdot" cx="18" cy="106" r="3.2"/></g><text class="g-ts" x="66" y="61">4</text><text class="g-ts" x="66" y="85">4</text><g class="mel" data-n="1"><ellipse class="g-ho" cx="110" cy="76" rx="7" ry="5.5" transform="rotate(-20 110 76)"/><line class="g-stem" x1="116.5" y1="76" x2="116.5" y2="40"/></g><text class="g-num" x="110" y="140">1</text><g class="mel" data-n="2"><ellipse class="g-hd" cx="180" cy="64" rx="7" ry="5.5" transform="rotate(-20 180 64)"/><line class="g-stem" x1="173.5" y1="64" x2="173.5" y2="100"/></g><text class="g-num" x="180" y="140">2</text><g class="mel" data-n="3"><ellipse class="g-hd" cx="230" cy="52" rx="7" ry="5.5" transform="rotate(-20 230 52)"/><line class="g-stem" x1="223.5" y1="52" x2="223.5" y2="88"/></g><text class="g-num" x="230" y="140">3</text><g class="mel" data-n="4"><ellipse class="g-ho" cx="300" cy="58" rx="7" ry="5.5" transform="rotate(-20 300 58)"/><line class="g-stem" x1="293.5" y1="58" x2="293.5" y2="94"/></g><text class="g-num" x="300" y="140">4</text><line class="g-bl" x1="265" y1="40" x2="265" y2="88"/><rect class="g-gap" x="350" y="44" width="80" height="40" rx="6"/><text class="g-let" x="390" y="71">?</text><line class="g-bl" x1="458" y1="40" x2="458" y2="88"/></svg><figcaption>Zwei Takte im 4/4-Takt – im zweiten Takt fehlt ein Notenwert</figcaption></figure><div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Benenne</strong> die Noten 1 bis 4. <em>(2 P.)</em></p><div class="row auto-item" data-correct="g¹" data-solution="g¹"><label class="q" for="a2-0">Note 1</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="c¹">c¹</option><option value="d¹">d¹</option><option value="e¹">e¹</option><option value="f¹">f¹</option><option value="g¹">g¹</option><option value="a¹">a¹</option><option value="h¹">h¹</option><option value="c²">c²</option><option value="d²">d²</option><option value="e²">e²</option><option value="f²">f²</option><option value="g²">g²</option><option value="a²">a²</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="h¹" data-solution="h¹"><label class="q" for="a2-1">Note 2</label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="c¹">c¹</option><option value="d¹">d¹</option><option value="e¹">e¹</option><option value="f¹">f¹</option><option value="g¹">g¹</option><option value="a¹">a¹</option><option value="h¹">h¹</option><option value="c²">c²</option><option value="d²">d²</option><option value="e²">e²</option><option value="f²">f²</option><option value="g²">g²</option><option value="a²">a²</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="d²" data-solution="d²"><label class="q" for="a2-2">Note 3</label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="c¹">c¹</option><option value="d¹">d¹</option><option value="e¹">e¹</option><option value="f¹">f¹</option><option value="g¹">g¹</option><option value="a¹">a¹</option><option value="h¹">h¹</option><option value="c²">c²</option><option value="d²">d²</option><option value="e²">e²</option><option value="f²">f²</option><option value="g²">g²</option><option value="a²">a²</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="c²" data-solution="c²"><label class="q" for="a2-3">Note 4</label><span class="ctl"><select id="a2-3"><option value="">–</option><option value="c¹">c¹</option><option value="d¹">d¹</option><option value="e¹">e¹</option><option value="f¹">f¹</option><option value="g¹">g¹</option><option value="a¹">a¹</option><option value="h¹">h¹</option><option value="c²">c²</option><option value="d²">d²</option><option value="e²">e²</option><option value="f²">f²</option><option value="g²">g²</option><option value="a²">a²</option></select><span class="fb"></span></span></div></div><div class="part"><p>b) <span class="afb" title="Anforderungsbereich">AFB II</span> Bei „?“ fehlt <strong>ein</strong> Notenwert, damit Takt 2 voll ist. <strong>Bestimme</strong> ihn. <em>(1 P.)</em></p><div class="row auto-item" data-correct="Halbe Note" data-solution="Halbe Note"><label class="q" for="a2-4">Fehlender Notenwert</label><span class="ctl"><select id="a2-4"><option value="">–</option><option value="Ganze Note">Ganze Note</option><option value="Halbe Note">Halbe Note</option><option value="Viertelnote">Viertelnote</option><option value="Achtelnote">Achtelnote</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="a2c"><label for="a2c">c) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Begründe</strong> mit Schlägen, dass Takt 1 voll ist. <em>(1 P.)</em></label><textarea id="a2c" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><p>1 g¹ · 2 h¹ · 3 d² · 4 c² <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><p><strong>Halbe Note</strong>: Takt 2 hat schon eine Halbe (2 Schläge), es fehlen 2 Schläge.</p></div><div class="eh-part"><p><strong>c) (1 P.)</strong></p><p>Halbe (2) + Viertel (1) + Viertel (1) = 4 Schläge = ein voller 4/4-Takt.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Bachs Lebensweg <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Bringe</strong> Bachs Arbeitsorte in die richtige Reihenfolge (1 = zuerst). <em>(2 P.)</em></p><div class="row auto-item" data-correct="3" data-solution="3"><label class="q" for="a3-0">Köthen</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="1" data-solution="1"><label class="q" for="a3-1">Arnstadt</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="4" data-solution="4"><label class="q" for="a3-2">Leipzig</label><span class="ctl"><select id="a3-2"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="2" data-solution="2"><label class="q" for="a3-3">Weimar</label><span class="ctl"><select id="a3-3"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="a3b"><label for="a3b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> Nach Bachs Tod galt seine Musik als altmodisch. <strong>Erkläre</strong>, wie er trotzdem weltberühmt wurde. <em>(1 P.)</em></label><textarea id="a3b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><p>1 Arnstadt (Organist) → 2 Weimar (Hoforganist, Konzertmeister) → 3 Köthen (Hofkapellmeister) → 4 Leipzig (Thomaskantor)</p><p class="hint">Je 0,5 P. (Mühlhausen liegt zwischen Arnstadt und Weimar und wird hier nicht abgefragt.)</p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><p><strong>Felix Mendelssohn Bartholdy</strong> führte <strong>1829</strong> in Berlin die Matthäus-Passion wieder auf. Danach wurde Bachs Musik wieder gespielt und weltberühmt.</p><p class="hint">Bewertung: 1 P. Mendelssohn und Wiederaufführung der Matthäus-Passion (Jahreszahl nicht nötig).</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Ein Werk einordnen <span class="pkt">(3 P.)</span></h3>
+    <div class="material"><strong>Steckbrief eines Werkes:</strong> sechs Teile · Solisten, Chor und Orchester mit Pauken und Trompeten · Text nach der Bibel: die Geburt Jesu · aufgeführt in der Kirche, ohne Bühne und Kostüme · Cello und Orgel spielen durchgehend die tiefe Stimme und die Akkorde · die Lautstärke wechselt oft plötzlich zwischen laut und leise</div><div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Bestimme</strong> Gattung und Epoche. <em>(1 P.)</em></p><div class="row auto-item" data-correct="Oratorium" data-solution="Oratorium"><label class="q" for="a4-0">Gattung</label><span class="ctl"><select id="a4-0"><option value="">–</option><option value="Fuge">Fuge</option><option value="Concerto">Concerto</option><option value="Oratorium">Oratorium</option><option value="Suite">Suite</option><option value="Oper">Oper</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Barock" data-solution="Barock"><label class="q" for="a4-1">Epoche</label><span class="ctl"><select id="a4-1"><option value="">–</option><option value="Renaissance">Renaissance</option><option value="Barock">Barock</option><option value="Klassik">Klassik</option><option value="Romantik">Romantik</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="2" data-id="a4b"><label for="a4b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Begründe</strong> beide Zuordnungen mit Angaben aus dem Steckbrief. Erkläre dabei auch, warum es keine Oper ist. <em>(2 P.)</em></label><textarea id="a4b" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (1 P.)</strong></p><p>Oratorium · Barock <span class="hint">– je 0,5 P.</span> (Es passt zu Bachs Weihnachtsoratorium.)</p></div><div class="eh-part"><p><strong>b) (2 P.)</strong></p><p><strong>Oratorium:</strong> Solisten, Chor und Orchester erzählen eine biblische Handlung. Eine Oper würde auf der Bühne mit Kostümen und Kulissen gespielt – das fehlt hier. <strong>Barock:</strong> Die durchgehende tiefe Stimme mit Akkorden ist der Generalbass (Basso continuo), der plötzliche Wechsel zwischen laut und leise ist Terrassendynamik.</p><p class="hint">Bewertung: 1 P. Oratorium mit Abgrenzung zur Oper (keine Bühne/Kostüme), 1 P. Barock mit zwei Merkmalen (Generalbass, Terrassendynamik); nur ein Merkmal 0,5 P.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="2">
+    <h3>Aufgabe 5 – Wie HipHop begann <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a5"><label for="a5"><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Erkläre</strong>, wie DJ Kool Herc den Break eines Songs verlängerte und welchem HipHop-Element das half. <em>(2 P.)</em></label><textarea id="a5" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p>Der Break ist der Teil eines Songs, in dem nur Schlagzeug spielt. DJ Kool Herc legte <strong>zwei gleiche Platten</strong> auf und spielte den Break <strong>abwechselnd</strong> von beiden – so wurde er immer länger. Zu diesen langen Breaks tanzten die Leute: Daraus entstand das <strong>Breaking</strong> (B-Boys und B-Girls). Aus dem DJing entstand außerdem der Beat für den Rap.</p><p class="hint">Bewertung: 1 P. Technik (zwei gleiche Platten, abwechselnd), 1 P. Bezug zum Breaking (Tanz zu den Breaks). Bezug zum Rap-Beat ebenfalls 1 P.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>16–15</td><td>14–12</td><td>11–10</td><td>9–7</td><td>6–4</td><td>3–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Musik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      var line = document.createElement("span");
+      line.className = chosen ? "chosen" : "blank";
+      line.textContent = chosen || "\u00a0";
+      span.appendChild(line);
+      if (!chosen && opts.length) span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
