@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 3 · Physik 9 · Elektrizitätslehre</title>
+<style>
+:root{
+  --bg:#f8f6f4; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#e4dcd6;
+  --accent:#c2410c; --accent-soft:#fdece3; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+    --accent:#fb9a62; --accent-soft:#3a241a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+  --accent:#fb9a62; --accent-soft:#3a241a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#7c2d12,#c2410c 60%,#ea580c);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1a0f08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1a0f08}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1a0f08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1a0f08}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto;color:var(--text)}
+.fig text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:currentColor}
+.fig .ln{stroke:currentColor;fill:none;stroke-width:2}
+.fig .grid{stroke:var(--line);fill:none;stroke-width:1}
+.fig .kurve{stroke:var(--accent);fill:none;stroke-width:3}
+.fig .dot{fill:currentColor}
+.fig .bg{fill:var(--card);stroke:currentColor;stroke-width:2}
+.figcap{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 8px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+  .fig{color:#000}
+  .fig .grid{stroke:#bbb}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Physik</a> › <a href="./">Elektrizitätslehre</a> › <span>Probe-LK 3</span></div>
+  <h1>Probe-LK 3 · Physik Klasse 9 <span class="fire">🔥 Schwer</span></h1>
+  <p>Leistungskontrolle Elektrizitätslehre: Kennlinien, Widerstand von Lampen und Drähten, Transformator, Stand-by</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> Taschenrechner &nbsp;·&nbsp; <strong>Gesamt:</strong> 16 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben und Rechnungen vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Bei Rechnungen gilt immer: gegeben → gesucht → Lösung → Antwort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="16" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="4">
+    <h3>Aufgabe 1 – Kennlinien vergleichen <span class="pkt">(4 P.)</span></h3>
+    <p>Ein Konstantandraht und eine Glühlampe wurden nacheinander untersucht. Das Diagramm zeigt die beiden Kennlinien 1 und 2.</p><figure style="margin:0"><svg class="fig" viewBox="0 0 380 280" role="img" aria-label="I-U-Diagramm mit Kennlinie 1 als gerade Linie und Kennlinie 2 als gekrümmte Linie, beide enden bei 12 Volt und 0,3 Ampere">
+  <path class="grid" d="M56 236 V36"/><path class="grid" d="M81 236 V36"/><path class="grid" d="M106 236 V36"/><path class="grid" d="M131 236 V36"/><path class="grid" d="M156 236 V36"/><path class="grid" d="M181 236 V36"/><path class="grid" d="M206 236 V36"/><path class="grid" d="M231 236 V36"/><path class="grid" d="M256 236 V36"/><path class="grid" d="M281 236 V36"/><path class="grid" d="M306 236 V36"/><path class="grid" d="M331 236 V36"/><path class="grid" d="M356 236 V36"/><path class="grid" d="M56 236 H356"/><path class="grid" d="M56 211 H356"/><path class="grid" d="M56 186 H356"/><path class="grid" d="M56 161 H356"/><path class="grid" d="M56 136 H356"/><path class="grid" d="M56 111 H356"/><path class="grid" d="M56 85.99999999999997 H356"/><path class="grid" d="M56 60.99999999999997 H356"/><path class="grid" d="M56 36 H356"/><path class="ln" d="M56 26 V236 H368"/>
+  <text x="56" y="254" text-anchor="middle">0</text><text x="106" y="254" text-anchor="middle">2</text><text x="156" y="254" text-anchor="middle">4</text><text x="206" y="254" text-anchor="middle">6</text><text x="256" y="254" text-anchor="middle">8</text><text x="306" y="254" text-anchor="middle">10</text><text x="356" y="254" text-anchor="middle">12</text><text x="50" y="240" text-anchor="end">0</text><text x="50" y="215" text-anchor="end">0,05</text><text x="50" y="190" text-anchor="end">0,1</text><text x="50" y="165" text-anchor="end">0,15</text><text x="50" y="140" text-anchor="end">0,2</text><text x="50" y="115" text-anchor="end">0,25</text><text x="50" y="89.99999999999997" text-anchor="end">0,3</text><text x="50" y="64.99999999999997" text-anchor="end">0,35</text><text x="50" y="40" text-anchor="end">0,4</text><text x="364" y="270" text-anchor="end">U in V</text><text x="10" y="20">I in A</text>
+  <polyline class="kurve" points="56.0,236.0 62.3,232.9 68.5,229.8 74.8,226.6 81.0,223.5 87.3,220.4 93.5,217.3 99.8,214.1 106.0,211.0 112.3,207.9 118.5,204.8 124.8,201.6 131.0,198.5 137.3,195.4 143.5,192.3 149.8,189.1 156.0,186.0 162.3,182.9 168.5,179.8 174.8,176.6 181.0,173.5 187.3,170.4 193.5,167.3 199.8,164.1 206.0,161.0 212.3,157.9 218.5,154.8 224.8,151.6 231.0,148.5 237.3,145.4 243.5,142.3 249.8,139.1 256.0,136.0 262.3,132.9 268.5,129.8 274.8,126.6 281.0,123.5 287.3,120.4 293.5,117.3 299.8,114.1 306.0,111.0 312.3,107.9 318.5,104.8 324.8,101.6 331.0,98.5 337.3,95.4 343.5,92.3 349.8,89.1 356.0,86.0"/><text x="215" y="180" style="font-weight:700">1</text><polyline class="kurve" points="56.0,236.0 62.3,228.4 68.5,221.3 74.8,214.6 81.0,208.2 87.3,202.2 93.5,196.5 99.8,191.1 106.0,186.0 112.3,181.1 118.5,176.5 124.8,172.0 131.0,167.8 137.3,163.8 143.5,159.9 149.8,156.2 156.0,152.7 162.3,149.3 168.5,146.0 174.8,142.9 181.0,139.8 187.3,136.9 193.5,134.1 199.8,131.5 206.0,128.9 212.3,126.4 218.5,123.9 224.8,121.6 231.0,119.3 237.3,117.1 243.5,115.0 249.8,113.0 256.0,111.0 262.3,109.1 268.5,107.2 274.8,105.4 281.0,103.6 287.3,101.9 293.5,100.3 299.8,98.7 306.0,97.1 312.3,95.6 318.5,94.1 324.8,92.7 331.0,91.3 337.3,89.9 343.5,88.6 349.8,87.3 356.0,86.0"/><text x="186" y="120" style="font-weight:700">2</text>
+</svg></figure><div class="part"><p>a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Wähle</strong> aus. <em>(2 P.)</em></p><div class="row auto-item" data-correct="Kennlinie 2" data-solution="Kennlinie 2"><label class="q" for="a1-0">Die Kennlinie der Glühlampe ist …</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="Kennlinie 1">Kennlinie 1</option><option value="Kennlinie 2">Kennlinie 2</option></select><span class="fb"></span></span></div><div class="row auto-item stack" data-correct="größer" data-solution="größer"><label class="q" for="a1-1">Mit steigender Spannung wird der Widerstand der Glühlampe …</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="kleiner">kleiner</option><option value="größer">größer</option><option value="nicht anders">nicht anders</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="a1b"><label for="a1b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Erkläre</strong>, warum die Kennlinie der Glühlampe immer flacher wird. <em>(1 P.)</em></label><textarea id="a1b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="part open" data-max="1" data-id="a1c"><label for="a1c">c) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Berechne</strong> den Widerstand des Konstantandrahts mit einem Wertepaar aus dem Diagramm. <em>(1 P.)</em></label><textarea id="a1c" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><p>Glühlampe: <strong>Kennlinie 2</strong> (gekrümmt, keine Ursprungsgerade) · ihr Widerstand wird <strong>größer</strong> <span class="hint">– je 1 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><p>Mit steigender Spannung fließt mehr Strom, der Glühdraht wird heiß. Ein warmer Draht hat einen größeren Widerstand – die Stromstärke steigt deshalb immer weniger an. Die Temperatur bleibt nicht gleich, also gilt das ohmsche Gesetz hier nicht.</p><p class="hint">Bewertung: 0,5 P. Draht wird heiß, 0,5 P. Widerstand steigt mit der Temperatur.</p></div><div class="eh-part"><p><strong>c) (1 P.)</strong></p><p><strong>Gegeben:</strong> z. B. U = 8 V; I = 0,2 A (Kennlinie 1)<br><strong>Gesucht:</strong> Widerstand R<br><strong>Lösung:</strong> R = U / I = 8 V / 0,2 A = <strong>40 Ω</strong><br><strong>Antwort:</strong> Der Konstantandraht hat 40 Ω.</p><p class="hint">Bewertung: Ablesen und Rechnung 0,5 P., Ergebnis 0,5 P. Jedes Wertepaar der Geraden liefert 40 Ω (z. B. 12 V / 0,3 A, 4 V / 0,1 A).</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – Zwei Lampen <span class="pkt">(3 P.)</span></h3>
+    <p>Zwei Lampen sind für 230 V gebaut. Lampe A hat 23 W, Lampe B hat 115 W.</p><div class="part open" data-max="3" data-id="a2"><label for="a2"><span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Berechne</strong> für beide Lampen die Stromstärke und den Widerstand. <strong>Begründe</strong>, warum die Lampe mit der kleineren Leistung den größeren Widerstand hat. <em>(3 P.)</em></label><textarea id="a2" rows="7"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>Gegeben:</strong> U = 230 V; P<sub>A</sub> = 23 W; P<sub>B</sub> = 115 W<br><strong>Gesucht:</strong> I<sub>A</sub>, R<sub>A</sub>, I<sub>B</sub>, R<sub>B</sub><br><strong>Lösung:</strong> I<sub>A</sub> = P / U = 23 W / 230 V = 0,1 A; R<sub>A</sub> = U / I = 230 V / 0,1 A = <strong>2300 Ω</strong><br>I<sub>B</sub> = 115 W / 230 V = 0,5 A; R<sub>B</sub> = 230 V / 0,5 A = <strong>460 Ω</strong><br><strong>Antwort:</strong> Lampe A hat 2300 Ω, Lampe B 460 Ω. Bei gleicher Spannung bedeutet kleinere Leistung (P = U · I) einen kleineren Strom – und ein kleiner Strom bei gleicher Spannung heißt großer Widerstand (R = U / I).</p><p class="hint">Bewertung: Lampe A 1 P. (I und R je 0,5 P.), Lampe B 1 P., Begründung 1 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Widerstand eines Drahtes <span class="pkt">(3 P.)</span></h3>
+    <p>Ein Draht hat den Widerstand 10 Ω. Das Material und die Temperatur bleiben gleich.</p><div class="part"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Gib</strong> den neuen Widerstand <strong>an</strong>. <em>(3 P.)</em></p><div class="row auto-item" data-correct="20 Ω" data-solution="20 Ω"><label class="q" for="a3-0">a) Der Draht ist doppelt so lang.</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="2,5 Ω">2,5 Ω</option><option value="5 Ω">5 Ω</option><option value="10 Ω">10 Ω</option><option value="20 Ω">20 Ω</option><option value="40 Ω">40 Ω</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="5 Ω" data-solution="5 Ω"><label class="q" for="a3-1">b) Der Draht hat den doppelten Querschnitt.</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="2,5 Ω">2,5 Ω</option><option value="5 Ω">5 Ω</option><option value="10 Ω">10 Ω</option><option value="20 Ω">20 Ω</option><option value="40 Ω">40 Ω</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="10 Ω" data-solution="10 Ω"><label class="q" for="a3-2">c) Der Draht ist doppelt so lang und hat den doppelten Querschnitt.</label><span class="ctl"><select id="a3-2"><option value="">–</option><option value="2,5 Ω">2,5 Ω</option><option value="5 Ω">5 Ω</option><option value="10 Ω">10 Ω</option><option value="20 Ω">20 Ω</option><option value="40 Ω">40 Ω</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> a) doppelte Länge → doppelter Widerstand: <strong>20 Ω</strong> · b) doppelter Querschnitt → halber Widerstand: <strong>5 Ω</strong> · c) beides: 10 Ω · 2 : 2 = <strong>10 Ω</strong> <span class="hint">– je 1 P.</span></p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Transformator im Ladegerät <span class="pkt">(3 P.)</span></h3>
+    <p>Ein Ladegerät soll aus <em>U</em><sub>1</sub> = 230 V die Spannung <em>U</em><sub>2</sub> = 11,5 V machen. Die Primärspule hat <em>N</em><sub>1</sub> = 1600 Windungen. Der Transformator ist unbelastet.</p><div class="part open" data-max="2" data-id="a4a"><label for="a4a">a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Berechne</strong> die Windungszahl der Sekundärspule. <em>(2 P.)</em></label><textarea id="a4a" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div><div class="part open" data-max="1" data-id="a4b"><label for="a4b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> Jemand schließt die Primärspule an eine 12-V-Autobatterie (Gleichspannung) an. <strong>Begründe</strong>, welche Spannung an der Sekundärspule entsteht. <em>(1 P.)</em></label><textarea id="a4b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><p><strong>Gegeben:</strong> U<sub>1</sub> = 230 V; U<sub>2</sub> = 11,5 V; N<sub>1</sub> = 1600<br><strong>Gesucht:</strong> Windungszahl N<sub>2</sub><br><strong>Lösung:</strong> U<sub>1</sub> / U<sub>2</sub> = N<sub>1</sub> / N<sub>2</sub> → N<sub>2</sub> = N<sub>1</sub> · U<sub>2</sub> / U<sub>1</sub> = 1600 · 11,5 V / 230 V = <strong>80</strong><br><strong>Antwort:</strong> Die Sekundärspule braucht 80 Windungen.</p><p class="hint">Bewertung: Formel umgestellt 1 P., Rechnung mit Ergebnis 0,5 P., Antwortsatz 0,5 P.</p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><p><strong>0 V</strong> (nur beim Ein- und Ausschalten kurz eine Spannung). Gleichspannung erzeugt ein Magnetfeld, das sich nicht ändert. Nur ein sich änderndes Magnetfeld induziert eine Spannung.</p><p class="hint">Bewertung: 0,5 P. „keine Spannung“, 0,5 P. Begründung (konstantes Magnetfeld induziert nichts).</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="3">
+    <h3>Aufgabe 5 – Stand-by und Heizlüfter <span class="pkt">(3 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a5a"><label for="a5a">a) <span class="afb" title="Anforderungsbereich">AFB II</span> Ein Fernseher braucht im Stand-by 0,5 W. Er steht 20 Stunden am Tag im Stand-by, ein ganzes Jahr lang (365 Tage). <strong>Berechne</strong> die elektrische Arbeit in kWh und die Kosten bei 0,35 € pro kWh (Beispielpreis). <em>(2 P.)</em></label><textarea id="a5a" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div><div class="part open" data-max="1" data-id="a5b"><label for="a5b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> Ein Heizlüfter wandelt in 30 Minuten 1 kWh um. <strong>Berechne</strong> seine Leistung in Watt. <em>(1 P.)</em></label><textarea id="a5b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><p><strong>Gegeben:</strong> P = 0,5 W = 0,0005 kW; t = 20 h pro Tag; 365 Tage; Preis 0,35 €/kWh<br><strong>Gesucht:</strong> elektrische Arbeit W und Kosten K<br><strong>Lösung:</strong> W = 0,0005 kW · 20 h · 365 = <strong>3,65 kWh</strong>; K = 3,65 kWh · 0,35 €/kWh ≈ <strong>1,28 €</strong><br><strong>Antwort:</strong> Der Stand-by braucht im Jahr 3,65 kWh und kostet etwa 1,28 €.</p><p class="hint">Bewertung: Umrechnen in kW 0,5 P., Arbeit 0,5 P., Kosten 0,5 P., Antwortsatz 0,5 P. Rechnen in Wh ist auch richtig: 0,5 W · 20 h · 365 = 3650 Wh.</p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><p><strong>Gegeben:</strong> W = 1 kWh; t = 30 min = 0,5 h<br><strong>Gesucht:</strong> Leistung P<br><strong>Lösung:</strong> W = P · t → P = W / t = 1 kWh / 0,5 h = 2 kW = <strong>2000 W</strong><br><strong>Antwort:</strong> Der Heizlüfter hat eine Leistung von 2000 W.</p><p class="hint">Bewertung: Formel umgestellt und Zeit in h 0,5 P., Ergebnis in W 0,5 P.</p></div></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>16–15</td><td>14–12</td><td>11–10</td><td>9–7</td><td>6–4</td><td>3–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Physik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      var line = document.createElement("span");
+      line.className = chosen ? "chosen" : "blank";
+      line.textContent = chosen || "\u00a0";
+      span.appendChild(line);
+      if (!chosen && opts.length) span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
