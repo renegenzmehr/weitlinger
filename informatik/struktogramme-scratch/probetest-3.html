@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 3 · Informatik 9 · Struktogramme und Scratch</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#dde1ea;
+  --accent:#4338ca; --accent-soft:#e8e8fb; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+    --accent:#a5a8f5; --accent-soft:#25264a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+  --accent:#a5a8f5; --accent-soft:#25264a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#312e81,#4338ca 60%,#6366f1);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0c1a1c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#0c1a1c}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#0c1a1c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#0c1a1c}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+.sg .blk{fill:var(--card);stroke:currentColor;stroke-width:1.5}
+.sg .sl{stroke:currentColor;stroke-width:1.5;fill:none}
+.fig.sg text.sm{font-size:12px;font-weight:600;fill:var(--muted)}
+details.eh .sg{margin:8px 0}
+.figrow{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-start}
+.figrow>div{flex:1 1 180px;min-width:0}
+.figrow p{margin:6px 0 0}
+.scratch{margin:8px 0 12px;font:600 .92rem system-ui,sans-serif}
+.sb{display:block;width:fit-content;max-width:100%;margin:2px 0;padding:5px 10px;border-radius:6px;color:#fff;background:#FFAB19;border:1px solid #CF8B17}
+.sb.ev{background:#c99400;border-color:#a37800;border-radius:14px 14px 6px 6px}
+.sb.vr{background:#d96d00;border-color:#b35a00}
+.sb.se{background:#2e8eb8;border-color:#237399}
+.sb.lk{background:#7a4fd6;border-color:#6340b0}
+.sb.ctl{background:#c77d0a;border-color:#a36608}
+.sb-in{margin:5px 0 3px 14px}
+.drawbox{display:none}
+@media print{.drawbox{display:block;height:9.5cm;margin-top:6px;border:1.5px solid #555;border-radius:4px;break-inside:avoid}}
+.sbin{display:inline-block;background:#fff;color:#333;border-radius:10px;padding:0 7px;font-weight:500}
+.sbop{display:inline-block;background:#59c059;border:1px solid #389438;border-radius:6px;padding:0 6px}
+.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto;color:var(--text)}
+.fig text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:currentColor}
+.fig .ln{stroke:currentColor;fill:none;stroke-width:2}
+.fig .grid{stroke:var(--line);fill:none;stroke-width:1}
+.fig .kurve{stroke:var(--accent);fill:none;stroke-width:3}
+.fig .dot{fill:currentColor}
+.fig .bg{fill:var(--card);stroke:currentColor;stroke-width:2}
+.figcap{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 8px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+  .fig{color:#000}
+  .fig .grid{stroke:#bbb}
+  .sb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Informatik</a> › <a href="./">Algorithmen, Struktogramme und Scratch</a> › <span>Probe-LK 3</span></div>
+  <h1>Probe-LK 3 · Informatik Klasse 9 <span class="fire">🔥 Schwer</span></h1>
+  <p>Leistungskontrolle Algorithmen und Struktogramme: verschachteltes Struktogramm, Scratch zum Struktogramm, Fallunterscheidung, Fehler finden</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine (Lineal zum Zeichnen) &nbsp;·&nbsp; <strong>Gesamt:</strong> 16 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben und Struktogrammen vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="16" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="4">
+    <h3>Aufgabe 1 – Verschachteltes Struktogramm <span class="pkt">(4 P.)</span></h3>
+    <figure style="margin:0"><svg class="fig sg" viewBox="-2 -2 364 242" style="max-width:364px" role="img" aria-label="Struktogramm mit Verzweigung in einer Wiederholung mit Vorprüfung"><rect class="blk" x="0" y="0" width="360" height="32"/><text x="8" y="21" class="st">summe ← 0</text><rect class="blk" x="0" y="32" width="360" height="32"/><text x="8" y="53" class="st">zahl ← 1</text><path class="blk" d="M0 64 H360 V96 H22 V206 H0 Z"/><text x="8" y="85" class="st">solange zahl ≤ 6</text><rect class="blk" x="22" y="96" width="338" height="46"/><path class="sl" d="M22 96 L191 142 L360 96"/><text x="191" y="114" class="st" text-anchor="middle">zahl mod 3 = 0?</text><text x="27" y="136" class="sm">ja</text><text x="355" y="136" class="sm" text-anchor="end">nein</text><rect class="blk" x="22" y="142" width="169" height="32"/><text x="30" y="163" class="st">summe ← summe + zahl</text><rect class="blk" x="191" y="142" width="169" height="32"/><text x="275.5" y="163" class="st" text-anchor="middle">∅</text><rect class="blk" x="22" y="174" width="338" height="32"/><text x="30" y="195" class="st">zahl ← zahl + 1</text><rect class="blk" x="0" y="206" width="360" height="32"/><text x="8" y="227" class="st">Ausgabe: summe</text></svg></figure><p class="hint">„zahl mod 3“ ist der Rest beim Teilen durch 3.</p><div class="part"><p>a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Gib an</strong>. <em>(2 P.)</em></p><div class="row auto-item" data-correct="9" data-solution="9"><label class="q" for="a1-0">Ausgabe</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="6">6</option><option value="9">9</option><option value="18">18</option><option value="21">21</option></select><span class="fb"></span></span></div><div class="row auto-item stack" data-correct="7" data-solution="7"><label class="q" for="a1-1">Wie oft wird die Bedingung „zahl ≤ 6“ geprüft?</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="a1b"><label for="a1b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Beschreibe</strong> in einem Satz, was der Algorithmus berechnet. <em>(1 P.)</em></label><textarea id="a1b" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div><div class="part open" data-max="1" data-id="a1c"><label for="a1c">c) <span class="afb" title="Anforderungsbereich">AFB III</span> Der Algorithmus soll dasselbe für alle Zahlen von 1 bis 30 berechnen. <strong>Gib an</strong>, was du ändern musst. <em>(1 P.)</em></label><textarea id="a1c" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><p>Ausgabe <strong>9</strong> (3 + 6) · Die Bedingung wird <strong>7</strong>-mal geprüft: für zahl = 1 bis 6 ist sie wahr, bei zahl = 7 falsch. <span class="hint">– je 1 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><p>Er addiert alle Zahlen von 1 bis 6, die durch 3 teilbar sind, und gibt die Summe aus.</p></div><div class="eh-part"><p><strong>c) (1 P.)</strong></p><p>Die Bedingung der Schleife ändern: <strong>solange zahl ≤ 30</strong>. Alles andere bleibt gleich – der Algorithmus ist allgemein.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="4">
+    <h3>Aufgabe 2 – Von Scratch zum Struktogramm <span class="pkt">(4 P.)</span></h3>
+    <p>Ein Scratch-Skript:</p><div class="scratch"><div class="sb ev">Wenn ⚑ angeklickt wird</div><div class="sb vr">setze versuche auf <span class="sbin">0</span></div><div class="sb ctl">wiederhole bis <span class="sbop">Antwort = <span class="sbin">7</span></span><div class="sb-in"><div class="sb se">frage <span class="sbin">Wie viel ist 3 + 4?</span> und warte</div><div class="sb vr">ändere versuche um <span class="sbin">1</span></div></div></div><div class="sb lk">sage versuche</div></div><div class="part"><p>a) <span class="afb" title="Anforderungsbereich">AFB II</span> Im Struktogramm wird die Schleife eine Wiederholung mit Vorprüfung. <strong>Wähle</strong> ihre Bedingung. <em>(1 P.)</em></p><div class="row auto-item stack" data-correct="solange antwort ≠ 7" data-solution="solange antwort ≠ 7"><label class="q" for="a2-0">Bedingung im Struktogramm</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="solange antwort = 7">solange antwort = 7</option><option value="solange antwort ≠ 7">solange antwort ≠ 7</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="3" data-id="a2b"><label for="a2b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Zeichne</strong> das Struktogramm zu dem Skript. <em>(3 P.)</em></label><textarea id="a2b" rows="7"></textarea><div class="drawbox" aria-hidden="true"></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>a) (1 P.)</strong></p><p><strong>solange antwort ≠ 7</strong> – „wiederhole bis“ läuft, bis die Bedingung wahr wird; die Vorprüfung braucht die umgedrehte Bedingung.</p></div><div class="eh-part"><p><strong>b) (3 P.)</strong></p><svg class="fig sg" viewBox="-2 -2 324 164" style="max-width:324px" role="img" aria-label="Lösung: Struktogramm zum Scratch-Skript"><rect class="blk" x="0" y="0" width="320" height="32"/><text x="8" y="21" class="st">versuche ← 0</text><path class="blk" d="M0 32 H320 V64 H22 V128 H0 Z"/><text x="8" y="53" class="st">solange antwort ≠ 7</text><rect class="blk" x="22" y="64" width="298" height="32"/><text x="30" y="85" class="st">Eingabe: antwort („Wie viel ist 3 + 4?“)</text><rect class="blk" x="22" y="96" width="298" height="32"/><text x="30" y="117" class="st">versuche ← versuche + 1</text><rect class="blk" x="0" y="128" width="320" height="32"/><text x="8" y="149" class="st">Ausgabe: versuche</text></svg><p class="hint">Bewertung: 1 P. Zuweisung versuche ← 0 vor der Schleife, 1 P. Schleife mit richtiger Bedingung, 1 P. Eingabe und Erhöhen im Schleifenkörper, Ausgabe nach der Schleife. Auch richtig: Wiederholung mit Nachprüfung „bis antwort = 7“ – die Frage wird ja mindestens einmal gestellt.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Fallunterscheidung <span class="pkt">(3 P.)</span></h3>
+    <figure style="margin:0"><svg class="fig sg" viewBox="-2 -2 334 120" style="max-width:334px" role="img" aria-label="Struktogramm mit Fallunterscheidung nach note"><rect class="blk" x="0" y="0" width="330" height="32"/><text x="8" y="21" class="st">Eingabe: note</text><rect class="blk" x="0" y="32" width="330" height="52"/><path class="sl" d="M0 32 L220 84 L330 32"/><text x="220" y="49" class="st" text-anchor="middle">note</text><text x="55" y="78" class="sm" text-anchor="middle">1</text><rect class="blk" x="0" y="84" width="110" height="32"/><text x="55" y="105" class="st" text-anchor="middle">„sehr gut“</text><text x="165" y="78" class="sm" text-anchor="middle">2</text><rect class="blk" x="110" y="84" width="110" height="32"/><text x="165" y="105" class="st" text-anchor="middle">„gut“</text><text x="275" y="78" class="sm" text-anchor="middle">sonst</text><rect class="blk" x="220" y="84" width="110" height="32"/><text x="275" y="105" class="st" text-anchor="middle">„weiter üben“</text></svg></figure><p class="hint">In den Fällen steht jeweils die Ausgabe.</p><div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Gib</strong> die Ausgabe <strong>an</strong>. <em>(1 P.)</em></p><div class="row auto-item" data-correct="„gut“" data-solution="„gut“"><label class="q" for="a3-0">Eingabe note = 2</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="„sehr gut“">„sehr gut“</option><option value="„gut“">„gut“</option><option value="„weiter üben“">„weiter üben“</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="„weiter üben“" data-solution="„weiter üben“"><label class="q" for="a3-1">Eingabe note = 5</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="„sehr gut“">„sehr gut“</option><option value="„gut“">„gut“</option><option value="„weiter üben“">„weiter üben“</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="2" data-id="a3b"><label for="a3b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> Scratch hat keinen Block für die Fallunterscheidung. <strong>Beschreibe</strong>, wie du dieses Struktogramm in Scratch umsetzt. <em>(2 P.)</em></label><textarea id="a3b" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (1 P.)</strong></p><p>note = 2: <strong>„gut“</strong> · note = 5: <strong>„weiter üben“</strong> (sonst-Fall) <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (2 P.)</strong></p><p>Mit <strong>verschachtelten „falls … dann … sonst“-Blöcken</strong>: falls note = 1 dann sage „sehr gut“, sonst [falls note = 2 dann sage „gut“, sonst sage „weiter üben“]. Davor „frage … und warte“ für die Eingabe.</p><p class="hint">Bewertung: 1 P. verschachtelte falls-sonst-Blöcke, 1 P. richtige Bedingungen und Ausgaben in der richtigen Reihenfolge.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Fehler im Algorithmus <span class="pkt">(3 P.)</span></h3>
+    <figure style="margin:0"><svg class="fig sg" viewBox="-2 -2 244 132" style="max-width:244px" role="img" aria-label="Struktogramm mit Wiederholung mit Vorprüfung"><rect class="blk" x="0" y="0" width="240" height="32"/><text x="8" y="21" class="st">zahl ← 1</text><path class="blk" d="M0 32 H240 V64 H22 V96 H0 Z"/><text x="8" y="53" class="st">solange zahl ≠ 10</text><rect class="blk" x="22" y="64" width="218" height="32"/><text x="30" y="85" class="st">zahl ← zahl + 2</text><rect class="blk" x="0" y="96" width="240" height="32"/><text x="8" y="117" class="st">Ausgabe: zahl</text></svg></figure><div class="part"><p>a) <span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Untersuche</strong> das Struktogramm. <em>(2 P.)</em></p><div class="row auto-item stack" data-correct="Die Schleife endet nie." data-solution="Die Schleife endet nie."><label class="q" for="a4-0">Was passiert?</label><span class="ctl"><select id="a4-0"><option value="">–</option><option value="Ausgabe 10">Ausgabe 10</option><option value="Ausgabe 11">Ausgabe 11</option><option value="Die Schleife endet nie.">Die Schleife endet nie.</option></select><span class="fb"></span></span></div><div class="row auto-item stack" data-correct="endlich" data-solution="endlich"><label class="q" for="a4-1">Welche Eigenschaft eines Algorithmus ist verletzt?</label><span class="ctl"><select id="a4-1"><option value="">–</option><option value="endlich">endlich</option><option value="eindeutig">eindeutig</option><option value="ausführbar">ausführbar</option><option value="allgemein">allgemein</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="a4b"><label for="a4b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Verbessere</strong> die Bedingung so, dass die Schleife endet, und gib die neue Ausgabe an. <em>(1 P.)</em></label><textarea id="a4b" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><p>zahl nimmt die Werte 1, 3, 5, 7, 9, 11, … an – sie ist immer ungerade und wird nie 10. <strong>Die Schleife endet nie.</strong> Verletzt ist <strong>endlich</strong>. <span class="hint">– je 1 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><p>z. B. <strong>solange zahl &lt; 10</strong> – dann endet die Schleife bei zahl = 11, Ausgabe <strong>11</strong>.</p><p class="hint">Bewertung: 0,5 P. Bedingung, 0,5 P. passende Ausgabe. Auch richtig: Startwert 0 statt 1 (dann Ausgabe 10).</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="2">
+    <h3>Aufgabe 5 – Vor- und Nachprüfung im Alltag <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a5"><label for="a5"><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Vergleiche</strong> die Wiederholung mit Vorprüfung und mit Nachprüfung. <strong>Nenne</strong> zu jeder ein Beispiel aus dem Alltag. <em>(2 P.)</em></label><textarea id="a5" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>Vorprüfung:</strong> Die Bedingung wird vor jedem Durchlauf geprüft – die Schleife läuft eventuell keinmal. Beispiel: „Solange Teig da ist, backe einen Pfannkuchen.“ <strong>Nachprüfung:</strong> Erst ausführen, dann prüfen – die Schleife läuft mindestens einmal. Beispiel: „Würfle, bis du eine 6 hast.“</p><p class="hint">Bewertung: je Schleifenart 0,5 P. für das Merkmal (keinmal / mindestens einmal) und 0,5 P. für ein passendes Beispiel.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>16–15</td><td>14–12</td><td>11–10</td><td>9–7</td><td>6–4</td><td>3–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Informatik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      var line = document.createElement("span");
+      line.className = chosen ? "chosen" : "blank";
+      line.textContent = chosen || "\u00a0";
+      span.appendChild(line);
+      if (!chosen && opts.length) span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
