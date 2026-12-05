@@ -297,5 +297,43 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
   document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
 })();
 </script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      var line = document.createElement("span");
+      line.className = chosen ? "chosen" : "blank";
+      line.textContent = chosen || "\u00a0";
+      span.appendChild(line);
+      if (!chosen && opts.length) span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
 </body>
 </html>
