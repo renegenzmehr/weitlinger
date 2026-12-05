@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zentren, Peripherie und Globalisierung</title>
+<style>
+  :root {
+    --bg: #f8f5f0; --card: #ffffff; --text: #1f2430; --muted: #5f6672;
+    --accent: #b45309; --accent-soft: #fdf0e1;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --teal: #0e7490; --teal-soft: #e0f1f5;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e4ddd2;
+    --land: #e3dccf; --sea: #eaf2f5; --line: #6b7280;
+    --zent: #0f5f73; --zent2: #3a9bb0; --mitte: #c9b27a; --peri: #e0a330; --peri2: #c2410c;
+    --raw: #8a5a2b; --goods: #1d6fd1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f; --card: #211d17; --text: #ece7df; --muted: #aaa294;
+      --accent: #f0a95b; --accent-soft: #3a2a18;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --teal: #5cc8de; --teal-soft: #15343c;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #3a332a;
+      --land: #3a3d3f; --sea: #182327; --line: #9aa3ad;
+      --zent: #5ec4dc; --zent2: #a6dbe6; --mitte: #b9a774; --peri: #f2c25e; --peri2: #f27b4c;
+      --raw: #e0a46a; --goods: #7fb2ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #78350f, #b45309 60%, #0e7490); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  .crumbs { font-size: .95rem; margin-bottom: .7rem; opacity: .9; }
+  .crumbs a { color: inherit; text-decoration: underline; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 500px) { section { padding: 1.1rem .9rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; overflow-wrap: anywhere; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--teal); background: var(--teal-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .grid.small { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .4rem; font-size: 1.08rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .ico { font-size: 1.7rem; line-height: 1; display: block; margin-bottom: .3rem; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .lead { font-size: 1.05rem; }
+
+  figure { margin: 1rem 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { font-size: .88rem; color: var(--muted); margin-top: .35rem; }
+  .fig-narrow { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .mapwrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--sea); }
+  .mapwrap svg { min-width: 680px; }
+  .swipe { display: none; font-size: .82rem; color: var(--muted); margin: .2rem 0 0; text-align: center; }
+  @media (max-width: 700px) { .swipe { display: block; } }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--text); }
+  .land { fill: var(--land); stroke: none; }
+  .sea { fill: var(--sea); }
+
+  /* Buttons & exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #17140f; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  .ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .6rem 0; }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible,
+  svg [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .lessons { list-style: none; padding: 0; margin: .6rem 0; counter-reset: ls; }
+  .lessons li { counter-increment: ls; position: relative; padding: .55rem .8rem .55rem 2.9rem; margin-bottom: .45rem;
+                border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+  .lessons li::before { content: counter(ls); position: absolute; left: .7rem; top: .55rem; width: 1.6rem; height: 1.6rem;
+                border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+  /* Brazil map */
+  .br { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { .br { grid-template-columns: 1fr; } }
+  .reg { cursor: pointer; }
+  .reg path { stroke: var(--card); stroke-width: 2; transition: opacity .2s; }
+  .reg.sel path { stroke: var(--text); stroke-width: 3.5; }
+  .info { min-height: 2.4rem; padding: .6rem .9rem; border-radius: 8px; background: var(--accent-soft); margin: .5rem 0; }
+  .info h4 { margin: 0 0 .3rem; }
+  .info p { margin: .2rem 0; }
+  .print-show { display: none; }
+  .key { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .88rem; margin: .4rem 0; }
+  .key i { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: -2px; margin-right: .3rem; }
+
+  /* Push/pull migration */
+  .mig { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: center; margin: 1rem 0; }
+  .mig .push { background: var(--red-soft); border-color: var(--red); }
+  .mig .pull { background: var(--green-soft); border-color: var(--green); }
+  .mig ul { list-style: none; padding: 0; }
+  .mig li { margin: .25rem 0; }
+  .mig .pp { font-weight: 700; font-size: .9rem; }
+  .mig .push .pp { color: var(--red); } .mig .pull .pp { color: var(--green); }
+  .mig .arrow { text-align: center; color: var(--accent); font-weight: 800; }
+  .mig .arrow b { display: block; font-size: 2.4rem; line-height: 1; }
+  .mig .arrow small { display: block; color: var(--muted); font-weight: 400; }
+  @media (max-width: 640px) { .mig { grid-template-columns: 1fr; } .mig .arrow b { transform: rotate(90deg); } }
+  /* Share bars */
+  .share { margin: .6rem 0; }
+  .share .row { display: grid; grid-template-columns: 7.5rem 1fr 3.2rem; gap: .5rem; align-items: center; font-size: .9rem; margin: .25rem 0; }
+  .share .trk { height: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .share .fill { display: block; height: 100%; border-radius: 999px; }
+
+  /* Animation controls */
+  .anim { border: 1px solid var(--border); border-radius: 12px; padding: .7rem; background: var(--bg); }
+  .a-ctl { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; }
+  .a-btn { min-width: 2.6rem; }
+  .a-rng { flex: 1; min-width: 0; accent-color: var(--accent); margin: 0; }
+  .a-cap { font-weight: 600; min-height: 3.2em; margin: .5rem 0 0; }
+
+  /* Smartphone journey */
+  .stations { list-style: none; padding: 0; margin: .8rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; }
+  .stations li { border: 1px solid var(--border); border-radius: 10px; padding: .55rem .8rem; background: var(--bg); transition: opacity .3s; }
+  .stations li b { color: var(--accent); }
+  .stations li .n { display: inline-flex; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent); color: #fff;
+                    align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; margin-right: .35rem; }
+  @media (prefers-color-scheme: dark) { .stations li .n { color: #17140f; } }
+  .stations li.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+  .stations.js li.later { opacity: .35; }
+
+  /* 2x2 matrix */
+  .matrix { display: grid; grid-template-columns: 7rem 1fr 1fr; gap: .5rem; margin: 1rem 0; font-size: .92rem; }
+  .matrix > div { border-radius: 10px; padding: .6rem .7rem; }
+  .matrix .hd { font-weight: 700; text-align: center; align-self: end; }
+  .matrix .rh { font-weight: 700; display: flex; align-items: center; }
+  .matrix .pro { background: var(--green-soft); border: 1px solid var(--green); }
+  .matrix .con { background: var(--red-soft); border: 1px solid var(--red); }
+  .matrix ul { margin: 0; padding-left: 1.1rem; }
+  @media (max-width: 600px) {
+    .matrix { grid-template-columns: 1fr; }
+    .matrix .hd.blank { display: none; }
+    .matrix .hd { display: none; }
+    .matrix .pro::before { content: "👍 Vorteile"; font-weight: 700; display: block; }
+    .matrix .con::before { content: "👎 Nachteile"; font-weight: 700; display: block; }
+  }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div, .stations li, .reg path { transition: none; }
+  }
+  @media print {
+    *, *::before { transition: none !important; }
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, .card, .anim { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .print-show { display: block; }
+    .stations.js li.later { opacity: 1; }
+    .mapwrap { overflow: visible; }
+    .mapwrap svg { min-width: 0; }
+    #brinfo { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Geografie</a> › <span>Zentren, Peripherie und Globalisierung</span></div>
+  <h1>🌐 Zentren, Peripherie und Globalisierung</h1>
+  <p>Geografie · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📒 Unterricht</a>
+  <a href="#begriffe">1 Zentrum/Peripherie</a>
+  <a href="#brasilien">2 Brasilien</a>
+  <a href="#verflechtung">3 Verflechtungen</a>
+  <a href="#globalisierung">4 Globalisierung</a>
+  <a href="#smartphone">5 Smartphone</a>
+  <a href="#bewertung">6 Vor- und Nachteile</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📒</span> Was haben wir im Unterricht gemacht?</h2>
+  <p>Nach den <a href="../ungleichheiten/">globalen Ungleichheiten</a> ging es um die Frage: <strong>Wie hängen reiche und arme Räume zusammen?</strong></p>
+  <ol class="lessons">
+    <li><a href="#begriffe"><strong>Zentrum und Peripherie</strong></a> – zwei Begriffe, mit denen man Ungleichheit im Raum beschreibt.</li>
+    <li><a href="#brasilien"><strong>Disparitäten in Brasilien</strong></a> – reicher Südosten, armer Nordosten, Amazonien, Landflucht und Favelas.</li>
+    <li><a href="#verflechtung"><strong>Weltweite Verflechtungen</strong></a> – Rohstoffe aus der Peripherie, Fertigwaren aus den Zentren, Abhängigkeiten.</li>
+    <li><a href="#globalisierung"><strong>Globalisierung</strong></a> – was das ist und warum sie möglich wurde.</li>
+    <li><a href="#smartphone"><strong>Die Weltreise eines Smartphones</strong></a> – von der Mine bis zum Schrottplatz.</li>
+    <li><a href="#bewertung"><strong>Vor- und Nachteile der Globalisierung</strong></a> – für Industrie- und Entwicklungsländer.</li>
+  </ol>
+  <div class="box tipp">
+    <strong class="label">💡 Tipp</strong>
+    Brasilien liegt in Südamerika – mehr zum Doppelkontinent findest du bei <a href="../amerika/">Doppelkontinent Amerika</a>. Grundbegriffe wie HDI, Industrie- und Entwicklungsland stehen auf der Seite <a href="../ungleichheiten/">Globale Ungleichheiten</a>.
+  </div>
+</section>
+
+<!-- ============ 1 BEGRIFFE ============ -->
+<section id="begriffe">
+  <h2><span class="num">1</span> Zentrum und Peripherie</h2>
+  <div class="grid">
+    <div class="card"><span class="ico">🏙️</span><h4>Zentrum</h4><p>Ein Raum, in dem sich <strong>Wirtschaft, Arbeitsplätze, Geld, Wissen und Macht</strong> ballen. Hier werden Entscheidungen getroffen. Die Menschen haben meist gute Einkommen, Schulen und Ärzte.</p></div>
+    <div class="card"><span class="ico">🌾</span><h4>Peripherie</h4><p>Ein <strong>Randraum</strong> (griech. <em>periphéreia</em> = Umkreis): wirtschaftlich schwach, wenig Industrie, schlechtere Versorgung. Die Peripherie liefert oft Rohstoffe und Arbeitskräfte – und ist vom Zentrum abhängig.</p></div>
+  </div>
+  <figure class="fig-narrow">
+    <svg viewBox="0 0 400 330" role="img" aria-label="Schema: Das Zentrum in der Mitte, die Peripherie als Ring darum. Aus der Peripherie fließen Rohstoffe, Arbeitskräfte und Nahrungsmittel ins Zentrum. Aus dem Zentrum fließen Fertigwaren, Geld für Investitionen und Entscheidungen in die Peripherie.">
+      <defs>
+        <marker id="m-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--raw)"/></marker>
+        <marker id="m-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--goods)"/></marker>
+      </defs>
+      <circle cx="200" cy="165" r="150" fill="var(--peri)" opacity=".28"/>
+      <circle cx="200" cy="165" r="150" fill="none" stroke="var(--peri)" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="200" cy="165" r="58" fill="var(--zent)" opacity=".9"/>
+      <text x="200" y="161" text-anchor="middle" font-size="17" font-weight="800" style="fill:#fff">Zentrum</text>
+      <text x="200" y="181" text-anchor="middle" font-size="18">🏙️</text>
+      <text x="200" y="38" text-anchor="middle" font-size="15" font-weight="800">Peripherie</text>
+      <path d="M70 120 Q100 110 140 140" fill="none" stroke="var(--raw)" stroke-width="4" marker-end="url(#m-in)"/>
+      <text x="14" y="76" font-size="12.5" font-weight="700" style="fill:var(--raw)">Rohstoffe,</text>
+      <text x="14" y="91" font-size="12.5" font-weight="700" style="fill:var(--raw)">Nahrungsmittel</text>
+      <path d="M95 255 Q120 225 155 205" fill="none" stroke="var(--raw)" stroke-width="4" marker-end="url(#m-in)"/>
+      <text x="40" y="275" font-size="12.5" font-weight="700" style="fill:var(--raw)">Arbeitskräfte</text>
+      <path d="M258 150 Q300 120 335 118" fill="none" stroke="var(--goods)" stroke-width="4" marker-end="url(#m-out)"/>
+      <text x="290" y="100" font-size="12.5" font-weight="700" style="fill:var(--goods)">Fertigwaren</text>
+      <path d="M250 200 Q285 235 310 255" fill="none" stroke="var(--goods)" stroke-width="4" marker-end="url(#m-out)"/>
+      <text x="265" y="280" font-size="12.5" font-weight="700" style="fill:var(--goods)">Geld, Entscheidungen</text>
+    </svg>
+    <figcaption>Braune Pfeile: von der Peripherie ins Zentrum. Blaue Pfeile: vom Zentrum in die Peripherie.</figcaption>
+  </figure>
+  <h3>Zentrum und Peripherie gibt es auf jeder Ebene</h3>
+  <div class="grid small">
+    <div class="card"><span class="ico">🌍</span><h4>Welt</h4><p>Nordamerika, Europa, Ostasien ↔ große Teile Afrikas und Südasiens</p></div>
+    <div class="card"><span class="ico">🇧🇷</span><h4>Land</h4><p>Südosten Brasiliens ↔ Nordosten und Amazonien</p></div>
+    <div class="card"><span class="ico">🏘️</span><h4>Stadt</h4><p>moderne Innenstadt ↔ Favelas am Stadtrand</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Zentren und Peripherien sind <strong>miteinander verbunden</strong>: durch Waren, Geld und Menschen. Die Zentren profitieren meist stärker. Man spricht von einem <strong>Zentrum-Peripherie-Gefälle</strong>.</div>
+</section>
+
+<!-- ============ 2 BRASILIEN ============ -->
+<section id="brasilien">
+  <h2><span class="num">2</span> Disparitäten in Brasilien</h2>
+  <p class="lead">Brasilien ist das größte Land Südamerikas und hat über 200 Millionen Einwohner. Sein HDI liegt bei 0,798 („hoch“). Doch dieser Durchschnitt verdeckt riesige Unterschiede zwischen den Regionen.</p>
+  <div class="br">
+    <figure style="margin:0">
+      <svg id="brmap" viewBox="0 0 420 410" role="img" aria-label="Karte Brasiliens mit fünf Großregionen: Norden (Amazonien), Nordosten, Mittelwesten mit der Hauptstadt Brasília, Südosten mit São Paulo und Rio de Janeiro, Süden. Südosten und Süden sind das wirtschaftliche Zentrum, Nordosten und Norden die Peripherie."></svg>
+      <div class="key"><span><i style="background:var(--zent)"></i>Zentrum</span><span><i style="background:var(--zent2)"></i>wohlhabend</span><span><i style="background:var(--mitte)"></i>Aufholregion</span><span><i style="background:var(--peri)"></i>Peripherie</span><span><i style="background:var(--peri2)"></i>arme Peripherie</span></div>
+    </figure>
+    <div>
+      <p class="no-print"><strong>Tippe eine Region an.</strong></p>
+      <div class="info" id="brinfo" aria-live="polite"><p>Hier erscheint die Beschreibung der Region.</p></div>
+      <div class="print-show" id="brprint"></div>
+    </div>
+  </div>
+
+  <h3>Südosten und Nordosten im Vergleich</h3>
+  <div class="share" id="share"></div>
+  <p class="gg">Anteile an ganz Brasilien, gerundet. Bevölkerung: Volkszählung 2022. Wirtschaftsleistung (BIP): 2023.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Im <strong>Südosten</strong> leben gut zwei von fünf Menschen, aber dort entsteht <strong>mehr als die Hälfte</strong> der Wirtschaftsleistung. Im <strong>Nordosten</strong> lebt rund ein Viertel der Menschen, dort entsteht aber nur rund <strong>ein Siebtel</strong>. Der Südosten ist das <strong>Zentrum</strong>, Nordosten und Amazonien sind die <strong>Peripherie</strong>.</div>
+
+  <h3>Landflucht: vom Nordosten nach São Paulo</h3>
+  <div class="mig" role="group" aria-label="Landflucht vom Nordosten nach São Paulo mit Push- und Pull-Faktoren">
+    <div class="card push"><h4>🌵 Nordosten</h4><p class="pp">wegdrücken (Push)</p><ul><li>☀️ Dürre, Missernten</li><li>💸 Armut, kaum Arbeit</li><li>🏞️ Land gehört Großgrundbesitzern</li><li>🏥 wenige Ärzte und Schulen</li></ul></div>
+    <div class="arrow"><span>Landflucht</span><b aria-hidden="true">➜</b><small>Binnenwanderung</small></div>
+    <div class="card pull"><h4>🏙️ São Paulo</h4><p class="pp">anziehen (Pull)</p><ul><li>🏭 Arbeit in Industrie und auf dem Bau</li><li>🏫 Schulen, Krankenhäuser</li><li>💡 Strom, Wasser, Läden</li><li>🌟 Hoffnung auf ein besseres Leben</li></ul></div>
+  </div>
+  <p>Die Wirklichkeit ist oft hart: Viele finden <strong>keine feste Arbeit und keine bezahlbare Wohnung</strong>. Sie bauen sich ein Haus in einer <strong>Favela</strong>.</p>
+
+  <h3>Favelas – die Stadt der Gegensätze</h3>
+  <figure>
+    <svg viewBox="0 0 640 230" role="img" aria-label="Zeichnung einer brasilianischen Großstadt: links moderne Hochhäuser mit Büros und Wohnungen, rechts am steilen Hang eine Favela aus vielen kleinen, selbst gebauten Häusern.">
+      <rect x="0" y="0" width="640" height="230" fill="var(--sea)"/>
+      <g id="skyline"></g>
+      <path d="M330 230 L330 200 Q430 60 640 40 L640 230 Z" fill="var(--land)"/>
+      <g id="favela"></g>
+      <rect x="0" y="200" width="640" height="30" fill="var(--land)"/>
+      <text x="150" y="224" text-anchor="middle" font-size="21" font-weight="800">Innenstadt</text>
+      <text x="490" y="224" text-anchor="middle" font-size="21" font-weight="800">Favela am Hang</text>
+    </svg>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>🏚️ Was ist eine Favela?</h4><p>Eine <strong>informelle Siedlung</strong>: Die Menschen bauen ihre Häuser selbst, oft ohne Erlaubnis, auf Flächen, die sonst niemand will – steile Hänge, Flussufer, Stadtrand.</p></div>
+    <div class="card"><h4>⚠️ Probleme</h4><ul><li>oft keine Abwasserleitung, Müll</li><li>Erdrutsche bei Starkregen</li><li>Kriminalität, Bandengewalt</li><li>Arbeit oft nur im informellen Sektor (z. B. Straßenverkauf)</li></ul></div>
+    <div class="card"><h4>🤝 Aber auch</h4><ul><li>enger Zusammenhalt, Läden, Werkstätten</li><li>viele Bewohner arbeiten in der Stadt</li><li>manche Favelas wurden ausgebaut: Strom, Wasser, Schulen</li></ul></div>
+  </div>
+
+  <h3>🎯 Übung: Push oder Pull?</h3>
+  <p class="no-print">Drückt der Grund die Menschen aus dem Nordosten weg (Push) oder zieht er sie in die Stadt (Pull)? <span class="score" id="s1-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s1" data-labels="Push|Pull">
+    <div class="sort-item" data-answer="Push"><p>a) Seit drei Jahren hat es kaum geregnet.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Push:</strong> Dürre vertreibt die Menschen.</div></div>
+    <div class="sort-item" data-answer="Pull"><p>b) In São Paulo werden Bauarbeiter gesucht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Pull:</strong> Arbeitsplätze locken.</div></div>
+    <div class="sort-item" data-answer="Push"><p>c) Die Familie hat kein eigenes Land, der Großgrundbesitzer zahlt kaum Lohn.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Push:</strong> ungleiche Landverteilung.</div></div>
+    <div class="sort-item" data-answer="Pull"><p>d) In der Stadt gibt es ein Krankenhaus und eine weiterführende Schule.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Pull:</strong> bessere Versorgung.</div></div>
+    <div class="sort-item" data-answer="Push"><p>e) Im Dorf gibt es keinen Arzt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Push:</strong> schlechte Versorgung.</div></div>
+    <div class="sort-item" data-answer="Pull"><p>f) Der Cousin erzählt am Telefon vom guten Leben in Rio.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Pull:</strong> Hoffnung auf ein besseres Leben – auch wenn es nicht immer stimmt.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 VERFLECHTUNGEN ============ -->
+<section id="verflechtung">
+  <h2><span class="num">3</span> Weltweite Verflechtungen</h2>
+  <p class="lead">Auch weltweit gibt es Zentren und Peripherien. Sie sind durch <strong>Handelsströme</strong> eng verbunden. Starte die Animation!</p>
+  <div class="anim" id="an-flows">
+    <div class="mapwrap"><svg viewBox="0 0 1000 400" role="img" aria-label="Animation auf einer Weltkarte: Zuerst fließen Rohstoffe als braune Punkte aus Südamerika, Afrika, dem Nahen Osten und Australien in die Zentren Nordamerika, Europa und Ostasien. Dort werden Waren hergestellt. Dann fließen Fertigwaren als blaue Punkte zurück in die ganze Welt."></svg></div><p class="swipe no-print">↔ Karte zur Seite wischen</p>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><input type="range" class="a-rng" min="0" max="1000" step="1" value="0" aria-label="Zeitschieber"></div>
+    <p class="a-cap" aria-live="polite"></p>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>🟤 Aus der Peripherie</h4><p><strong>Rohstoffe</strong> und einfache Agrarprodukte: Erdöl, Erze, Kupfer, Kobalt, Kaffee, Kakao, Soja. Sie werden meist <strong>unverarbeitet</strong> und billig verkauft.</p></div>
+    <div class="card"><h4>🔵 Aus den Zentren</h4><p><strong>Fertigwaren</strong>: Maschinen, Autos, Elektronik, Medikamente. In ihnen steckt viel Wissen und Arbeit – sie sind <strong>viel teurer</strong>.</p></div>
+  </div>
+  <h3>Wo bleibt der Wert? Beispiel Schokolade</h3>
+  <figure class="fig-narrow">
+    <svg viewBox="0 0 420 170" role="img" aria-label="Wertschöpfungskette Schokolade: Kakaobohnen aus Westafrika werden in Europa geröstet, zu Schokolade verarbeitet, verpackt, beworben und verkauft. Je weiter hinten in der Kette, desto mehr Wert kommt hinzu. Der größte Teil des Preises bleibt in den Zentren.">
+      <g id="chain"></g>
+    </svg>
+    <figcaption>Die Bauern in der Peripherie bekommen nur einen kleinen Teil vom Preis der Tafel. Das meiste verdienen Verarbeitung, Marken und Handel in den Zentren.</figcaption>
+  </figure>
+  <h3>Gegenseitige Abhängigkeiten</h3>
+  <div class="grid">
+    <div class="card"><h4>Die Peripherie ist abhängig …</h4><ul><li>von den <strong>Rohstoffpreisen</strong> auf dem Weltmarkt – fallen sie, fehlt dem Land Geld</li><li>von Käufern, Firmen und Krediten aus den Zentren</li><li>oft von nur <strong>einem oder wenigen Exportgütern</strong></li></ul></div>
+    <div class="card"><h4>… aber auch die Zentren</h4><ul><li>brauchen Rohstoffe, die sie selbst nicht haben (z. B. Kobalt, Seltene Erden)</li><li>Lieferketten können reißen: Fehlt ein Teil, stehen Fabriken still</li></ul></div>
+  </div>
+  <div class="box achtung"><strong class="label">⚠ Das Bild verändert sich</strong>Die Welt ist nicht mehr so einfach aufgeteilt wie früher. <strong>China</strong> ist heute selbst ein großes Zentrum und die „Werkbank der Welt“. Schwellenländer wie Brasilien oder Indien exportieren auch Flugzeuge, Autos oder Software.</div>
+</section>
+
+<!-- ============ 4 GLOBALISIERUNG ============ -->
+<section id="globalisierung">
+  <h2><span class="num">4</span> Globalisierung</h2>
+  <p class="lead"><strong>Globalisierung</strong> bedeutet: Länder, Firmen und Menschen auf der ganzen Welt werden immer enger miteinander <strong>verflochten</strong> – durch Handel, Geld, Informationen und Reisen. Ein Produkt wird oft in vielen Ländern hergestellt.</p>
+  <h3>Was hat die Globalisierung möglich gemacht?</h3>
+  <div class="grid small">
+    <div class="card"><span class="ico">🚢</span><h4>Containerschiffe</h4><p>Waren lassen sich billig in genormten Containern um die Welt schicken.</p></div>
+    <div class="card"><span class="ico">✈️</span><h4>Flugzeuge</h4><p>Eilige Bauteile und Menschen sind in Stunden auf einem anderen Kontinent.</p></div>
+    <div class="card"><span class="ico">🌐</span><h4>Internet</h4><p>Firmen steuern Fabriken in anderen Ländern in Echtzeit.</p></div>
+    <div class="card"><span class="ico">🤝</span><h4>Freihandel</h4><p>Weniger Zölle und Handelsschranken zwischen vielen Ländern.</p></div>
+    <div class="card"><span class="ico">💶</span><h4>Lohnunterschiede</h4><p>Firmen lassen dort produzieren, wo es am billigsten ist.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ursachen der Globalisierung: <strong>billiger Transport</strong>, <strong>schnelle Kommunikation</strong>, <strong>Abbau von Handelsschranken</strong> und <strong>Lohnunterschiede</strong>. Firmen, die in vielen Ländern tätig sind, heißen <strong>Global Player</strong> oder multinationale Konzerne.</div>
+</section>
+
+<!-- ============ 5 SMARTPHONE ============ -->
+<section id="smartphone">
+  <h2><span class="num">5</span> Die Weltreise eines Smartphones</h2>
+  <p class="lead">Ein Smartphone enthält Rohstoffe und Bauteile aus vielen Ländern. Geh die Reise Schritt für Schritt mit.</p>
+  <figure>
+    <div class="mapwrap"><svg id="spmap" viewBox="0 0 1000 400" role="img" aria-label="Weltkarte mit den Stationen eines Smartphones: 1 Kobalt und Coltan aus der Demokratischen Republik Kongo, 2 Seltene Erden aus China, 3 Lithium aus Australien und Chile, 4 Entwicklung in den USA, 5 Chips aus Taiwan und Südkorea, 6 Montage in China, 7 Verkauf in Deutschland, 8 Entsorgung: Elektroschrott landet teils in Westafrika."></svg></div><p class="swipe no-print">↔ Karte zur Seite wischen</p>
+  </figure>
+  <div class="ctl no-print">
+    <button type="button" class="btn" id="sp-prev">◀ Zurück</button>
+    <button type="button" class="btn primary" id="sp-next">Nächste Station ▶</button>
+    <button type="button" class="btn" id="sp-all">Ganze Reise</button>
+    <span class="score" id="sp-state" aria-live="polite"></span>
+  </div>
+  <ol class="stations" id="stations">
+    <li><span class="n">1</span><b>Kobalt und Coltan – DR Kongo</b><br>Kobalt für den Akku, Coltan (Tantal) für winzige Kondensatoren. Rund drei Viertel des Kobalts der Welt kommen aus der DR Kongo. Im Kleinbergbau arbeiten Menschen oft ohne Schutz, teilweise auch Kinder.</li>
+    <li><span class="n">2</span><b>Seltene Erden – China</b><br>Für Lautsprecher, Vibration und Bildschirm. Mehr als zwei Drittel werden in China gefördert. Der Abbau belastet Böden und Wasser.</li>
+    <li><span class="n">3</span><b>Lithium – Australien und Chile</b><br>Für den Akku. In Chiles Atacama-Wüste wird es aus salzigem Grundwasser gewonnen – in einer der trockensten Gegenden der Erde.</li>
+    <li><span class="n">4</span><b>Entwicklung und Design – USA</b><br>Ideen, Software und Design entstehen oft in Kalifornien oder Südkorea. Hier wird viel Geld verdient.</li>
+    <li><span class="n">5</span><b>Chips und Bauteile – Taiwan, Südkorea, Japan</b><br>Prozessoren, Speicher und Displays sind Hightech und kommen vor allem aus Ostasien.</li>
+    <li><span class="n">6</span><b>Montage – China</b><br>In riesigen Fabriken setzen Arbeiterinnen und Arbeiter die Teile zusammen – oft mit langen Arbeitszeiten. Zunehmend auch in Indien und Vietnam.</li>
+    <li><span class="n">7</span><b>Verkauf – Deutschland und weltweit</b><br>Per Containerschiff und Flugzeug in die Läden. Viele nutzen ihr Handy nur wenige Jahre.</li>
+    <li><span class="n">8</span><b>Entsorgung – Recycling oder Schrottplatz</b><br>Im Recycling lassen sich Metalle zurückgewinnen. Ein Teil des Elektroschrotts wird aber – oft illegal – nach Westafrika oder Asien gebracht und dort ohne Schutz zerlegt.</li>
+  </ol>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>Rohstoffe</strong> kommen oft aus der <strong>Peripherie</strong>, <strong>Entwicklung und Verkauf</strong> mit dem größten Gewinn liegen in den <strong>Zentren</strong>. Die Arbeit mit den größten Risiken für Gesundheit und Umwelt – Bergbau und Schrott – findet meist in ärmeren Ländern statt.</div>
+  <div class="box tipp"><strong class="label">💡 Was kann ich tun?</strong>Handy länger nutzen, reparieren lassen, gebraucht kaufen, alte Geräte bei einer Sammelstelle abgeben statt in der Schublade zu lassen.</div>
+</section>
+
+<!-- ============ 6 BEWERTUNG ============ -->
+<section id="bewertung">
+  <h2><span class="num">6</span> Vor- und Nachteile der Globalisierung</h2>
+  <h3>🎯 Übung: Sortiere ein!</h3>
+  <p class="no-print">Für wen ist es ein Vorteil, für wen ein Nachteil? <span class="score" id="s2-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s2" data-labels="Industrieland: Vorteil|Industrieland: Nachteil|Entwicklungsland: Vorteil|Entwicklungsland: Nachteil">
+    <div class="sort-item" data-answer="Industrieland: Vorteil"><p>a) Deutsche Firmen verkaufen Autos und Maschinen in die ganze Welt.</p><div class="sort-btns no-print"></div><div class="sol">Neue Absatzmärkte sind ein <strong>Vorteil für Industrieländer</strong>.</div></div>
+    <div class="sort-item" data-answer="Industrieland: Nachteil"><p>b) Eine Textilfabrik in Sachsen schließt, weil im Ausland billiger genäht wird.</p><div class="sort-btns no-print"></div><div class="sol">Verlust von Arbeitsplätzen – ein <strong>Nachteil für Industrieländer</strong>.</div></div>
+    <div class="sort-item" data-answer="Entwicklungsland: Vorteil"><p>c) Eine neue Fabrik schafft tausende Arbeitsplätze, die Menschen haben ein Einkommen.</p><div class="sort-btns no-print"></div><div class="sol">Arbeit und Einkommen – ein <strong>Vorteil für Entwicklungsländer</strong>.</div></div>
+    <div class="sort-item" data-answer="Entwicklungsland: Nachteil"><p>d) Niedrige Löhne, lange Arbeitszeiten, kaum Arbeitsschutz.</p><div class="sort-btns no-print"></div><div class="sol">Ausbeutung – ein <strong>Nachteil für Entwicklungsländer</strong>.</div></div>
+    <div class="sort-item" data-answer="Industrieland: Vorteil"><p>e) Kleidung und Elektronik werden für uns billiger.</p><div class="sort-btns no-print"></div><div class="sol">Günstige Waren – ein <strong>Vorteil für Verbraucher in Industrieländern</strong>.</div></div>
+    <div class="sort-item" data-answer="Entwicklungsland: Nachteil"><p>f) Durch den Bergbau werden Flüsse vergiftet und Wälder abgeholzt.</p><div class="sort-btns no-print"></div><div class="sol">Umweltschäden – ein <strong>Nachteil für Entwicklungsländer</strong>.</div></div>
+    <div class="sort-item" data-answer="Entwicklungsland: Vorteil"><p>g) Ausländische Firmen bringen Technik und Wissen ins Land, Einheimische werden ausgebildet.</p><div class="sort-btns no-print"></div><div class="sol">Wissenstransfer – ein <strong>Vorteil für Entwicklungsländer</strong>.</div></div>
+    <div class="sort-item" data-answer="Industrieland: Nachteil"><p>h) Ein Containerschiff steckt fest – in Europa fehlen plötzlich Bauteile, Fabriken stehen still.</p><div class="sort-btns no-print"></div><div class="sol">Abhängigkeit von Lieferketten – ein <strong>Nachteil für Industrieländer</strong>.</div></div>
+    <div class="sort-item" data-answer="Entwicklungsland: Nachteil"><p>i) Der Kupferpreis fällt auf dem Weltmarkt – das Land verliert seine wichtigsten Einnahmen.</p><div class="sort-btns no-print"></div><div class="sol">Abhängigkeit von Rohstoffpreisen – ein <strong>Nachteil für Entwicklungsländer</strong>.</div></div>
+    <div class="sort-item" data-answer="Entwicklungsland: Vorteil"><p>j) Bauern können ihren Kaffee jetzt direkt in viele Länder verkaufen.</p><div class="sort-btns no-print"></div><div class="sol">Zugang zum Weltmarkt – ein <strong>Vorteil für Entwicklungsländer</strong>.</div></div>
+  </div>
+
+  <h3>Überblick</h3>
+  <div class="matrix">
+    <div class="hd blank"></div><div class="hd">👍 Vorteile</div><div class="hd">👎 Nachteile</div>
+    <div class="rh">🏙️ Industrieländer</div>
+    <div class="pro"><ul><li>neue Absatzmärkte, Gewinne</li><li>billige Waren und Rohstoffe</li><li>große Auswahl</li></ul></div>
+    <div class="con"><ul><li>Arbeitsplätze wandern ab</li><li>Druck auf Löhne</li><li>Abhängigkeit von Lieferketten</li></ul></div>
+    <div class="rh">🌾 Entwicklungsländer</div>
+    <div class="pro"><ul><li>Arbeitsplätze, Einkommen</li><li>Technik und Wissen</li><li>Zugang zum Weltmarkt</li></ul></div>
+    <div class="con"><ul><li>niedrige Löhne, schlechte Arbeitsbedingungen</li><li>Umweltschäden</li><li>Abhängigkeit von Rohstoffpreisen</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Globalisierung hat <strong>Gewinner und Verlierer</strong> – in Industrie- und in Entwicklungsländern. Ob sie mehr nützt oder schadet, hängt von fairen Regeln ab: Mindestlöhne, Umweltschutz, Lieferkettengesetze, fairer Handel.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Erkläre die Begriffe Zentrum und Peripherie.</summary>
+    <div class="loesung"><strong>Zentrum:</strong> Raum, in dem sich Wirtschaft, Arbeitsplätze, Geld und Macht ballen. <strong>Peripherie:</strong> wirtschaftlich schwacher Randraum, liefert Rohstoffe und Arbeitskräfte und ist vom Zentrum abhängig.</div></details>
+  <details><summary>2. Beschreibe die räumlichen Disparitäten in Brasilien.</summary>
+    <div class="loesung">Der <strong>Südosten</strong> (São Paulo, Rio de Janeiro) ist das wirtschaftliche Zentrum mit Industrie und Banken; dort entsteht mehr als die Hälfte der Wirtschaftsleistung. Der <strong>Nordosten</strong> ist arm, im Landesinneren gibt es Dürren. <strong>Amazonien</strong> ist dünn besiedelt. Der Süden ist wohlhabend, der Mittelwesten holt mit Landwirtschaft auf.</div></details>
+  <details><summary>3. Erkläre Landflucht am Beispiel Brasiliens mit Push- und Pull-Faktoren.</summary>
+    <div class="loesung">Push (Nordosten): Dürre, Armut, kaum Arbeit, Land gehört Großgrundbesitzern, schlechte Versorgung. Pull (São Paulo): Arbeitsplätze, Schulen, Krankenhäuser, Hoffnung. Viele finden keine feste Arbeit und keine bezahlbare Wohnung und ziehen in Favelas.</div></details>
+  <details><summary>4. Was ist eine Favela? Nenne zwei Probleme.</summary>
+    <div class="loesung">Eine informelle, selbst gebaute Siedlung an Hängen oder am Stadtrand. Probleme: fehlende Abwasserleitungen, Erdrutsche, Kriminalität, unsichere Arbeit.</div></details>
+  <details><summary>5. Beschreibe die Handelsströme zwischen Zentren und Peripherien.</summary>
+    <div class="loesung">Aus der Peripherie kommen billige Rohstoffe (Erdöl, Erze, Kaffee, Kakao) in die Zentren. Dort werden daraus teure Fertigwaren (Maschinen, Autos, Elektronik), die in die ganze Welt verkauft werden. Der größte Teil des Werts entsteht in den Zentren.</div></details>
+  <details><summary>6. Warum sind Rohstoffländer besonders abhängig?</summary>
+    <div class="loesung">Sie verdienen oft fast nur an einem oder wenigen Rohstoffen. Fällt deren Preis auf dem Weltmarkt, fehlen dem Land die Einnahmen. Außerdem fehlt eigene Industrie, die mehr Wert schaffen würde.</div></details>
+  <details><summary>7. Erkläre den Begriff Globalisierung und nenne drei Ursachen.</summary>
+    <div class="loesung">Weltweite Verflechtung von Wirtschaft, Politik und Kultur. Ursachen: billiger Transport (Containerschiffe), Internet und schnelle Kommunikation, Abbau von Zöllen (Freihandel), Lohnunterschiede.</div></details>
+  <details><summary>8. Beschreibe die Weltreise eines Smartphones in vier Stationen.</summary>
+    <div class="loesung">Z. B.: Kobalt aus der DR Kongo → Seltene Erden aus China → Entwicklung in den USA → Chips aus Taiwan → Montage in China → Verkauf in Deutschland → Elektroschrott teils in Westafrika.</div></details>
+  <details><summary>9. Nenne je einen Vor- und einen Nachteil der Globalisierung für Industrie- und für Entwicklungsländer.</summary>
+    <div class="loesung">Industrieland: Vorteil neue Absatzmärkte/billige Waren, Nachteil Abwanderung von Arbeitsplätzen. Entwicklungsland: Vorteil Arbeitsplätze und Wissen, Nachteil niedrige Löhne und Umweltschäden.</div></details>
+  <details><summary>10. Beurteile: „Von der Globalisierung profitieren nur die reichen Länder.“</summary>
+    <div class="loesung">Teilweise richtig: Der größte Teil des Werts bleibt in den Zentren, Risiken wie Bergbau und Elektroschrott tragen ärmere Länder. Aber: Auch Entwicklungs- und Schwellenländer gewinnen Arbeitsplätze, Wissen und Exportchancen (z. B. China). Und auch in reichen Ländern gibt es Verlierer. Ein begründetes Urteil wägt beides ab.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Zentrum und Peripherie erklären – auf Welt-, Landes- und Stadtebene.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Großregionen Brasiliens auf der Karte zeigen und beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Disparitäten zwischen Südosten und Nordosten mit Zahlen belegen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Landflucht mit Push- und Pull-Faktoren erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, was Favelas sind und welche Probleme es dort gibt.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Handelsströme zwischen Zentren und Peripherien beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Abhängigkeiten zwischen Zentren und Peripherien erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Begriff Globalisierung erklären und Ursachen nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Weltreise eines Smartphones beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Vor- und Nachteile der Globalisierung für Industrie- und Entwicklungsländer nennen und beurteilen.</label></li>
+  </ul>
+  <div class="box tipp"><strong class="label">⬅️ Zurück</strong><a href="../ungleichheiten/">Globale Ungleichheiten</a> – HDI, Grundbedürfnisse, Entwicklungszusammenarbeit. · <a href="../amerika/">Doppelkontinent Amerika</a></div>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 05.12.2026. Zahlen sind gerundet.</p>
+  <ul class="quellen">
+    <li>Brasilien, HDI 0,798: UNDP, Human Development Report 2026, Statistical Annex, Table 1: <a href="https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf">hdr.undp.org/…/HDR26_Statistical_Annex_HDI_Table.pdf</a></li>
+    <li>Bevölkerung (IBGE-Volkszählung 2022: Brasilien 203,1 Mio., Südosten 41,8 %, Nordosten 26,9 %), Bericht der Agência Brasil: <a href="https://www.opovo.com.br/noticias/economia/2023/06/28/populacao-do-brasil-passa-de-203-milhoes-mostra-censo-2022.html">opovo.com.br/…/populacao-do-brasil-passa-de-203-milhoes-mostra-censo-2022</a></li>
+    <li>Anteil am BIP 2023 (Südosten 53,0 %, Nordosten 13,8 %), IBGE Contas Regionais, Bericht der Agência Gov: <a href="https://agenciagov.ebc.com.br/noticias/202511/pib-cresce-em-todos-os-27-estados-do-pais-em-2023">agenciagov.ebc.com.br/…/pib-cresce-em-todos-os-27-estados-do-pais-em-2023</a></li>
+    <li>Rohstoffe (Förderung 2025): U.S. Geological Survey, Mineral Commodity Summaries 2026 – Kobalt, Seltene Erden, Tantal, Lithium: <a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf">pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Geografie</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Sorting exercises (generic) ----------
+  document.querySelectorAll(".sorter").forEach(function (box) {
+    var labels = box.dataset.labels.split("|");
+    var items = box.querySelectorAll(".sort-item");
+    var score = document.getElementById(box.id + "-score");
+    function updateScore() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var btns = it.querySelector(".sort-btns");
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          btns.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          updateScore();
+        });
+        btns.appendChild(b);
+      });
+    });
+    updateScore();
+  });
+
+  // ---------- World map geometry (very simplified, lon/lat; same as page "ungleichheiten") ----------
+  var LAND = [
+    // North America
+    [[-168,65.5],[-162,70],[-156,71.3],[-140,69.6],[-128,70],[-115,68.5],[-95,71.5],[-82,69],[-80,63],[-94,59],[-92,57],[-82,55],[-79,52],[-77,60],[-70,61],[-64,60],[-56,52],[-60,47],[-66,44.5],[-70,42],[-74,40.5],[-76,37],[-75.5,35.2],[-81,31.5],[-80,27],[-80.2,25.2],[-82,26.5],[-83,29.5],[-89,30.2],[-94,29.5],[-97.5,26],[-97.5,21.5],[-95,18.5],[-91,19],[-90.5,21],[-87,21.5],[-88,16],[-84,15.5],[-83.5,11],[-81.5,9],[-79.5,9.5],[-77.5,8.5],[-78,7.5],[-80,7.5],[-82,8.3],[-85.7,10],[-87,13],[-91.5,14],[-94.5,16],[-96.5,15.7],[-105,19.5],[-105.5,23],[-109,26],[-112.5,29.5],[-114.7,31.5],[-112,26],[-110,23],[-112,24.5],[-115,28],[-117,32.5],[-120.5,34.5],[-124,40.5],[-124,46],[-123,49],[-128,51],[-133,55],[-140,59.8],[-148,60.5],[-152,59],[-158,56.5],[-164,54.5],[-157,58.7],[-162,60],[-166,62],[-165,64.5]],
+    // Greenland
+    [[-73,78],[-60,82],[-30,83.5],[-20,80],[-18,75],[-22,70],[-32,68],[-40,65],[-43,60],[-48,61],[-52,65],[-54,69],[-56,73],[-66,76]],
+    // South America
+    [[-77.5,8.5],[-72,12],[-63,10.7],[-60,8.5],[-52,5],[-50,0],[-44,-2.5],[-35,-5.2],[-35,-9],[-39,-14],[-39,-17.5],[-41,-22],[-44.7,-23.4],[-48.5,-26],[-48.8,-28.5],[-53,-33.7],[-58,-34.5],[-57,-37],[-62,-39],[-65,-41],[-65,-45],[-67.5,-46.5],[-66,-48],[-69,-51],[-68.5,-53],[-71,-54.5],[-74.5,-52],[-75.5,-48],[-74,-43],[-73.5,-37],[-71.5,-30],[-70.3,-18.5],[-75.5,-15],[-80,-7],[-81,-4.5],[-80,-1],[-80,1.5],[-78.5,2.5],[-77.3,4],[-77.5,6.5]],
+    // Eurasia
+    [[-9,37],[-9,43],[-1.5,43.5],[-4.5,48.5],[1.5,50.9],[4,51.5],[8.5,53.7],[8.5,57],[10.5,57.7],[12.5,56],[10.8,54],[14,54],[21,55],[21.5,57.5],[24,57.5],[23.5,59.5],[30,60],[22.5,60.5],[21.5,63],[25.5,65],[22,65.8],[17.5,62.5],[19,60],[16.5,56.5],[13,55.5],[11,58.8],[8,58],[5.5,59],[5,62],[11,64.5],[14.5,68],[19,70],[26,71],[30,70],[40,67.5],[41,66.5],[33,66],[37,64.5],[44,66],[53,68.5],[60,69.5],[68,68.8],[73,72.8],[80,72],[87,75],[100,77],[105,77.7],[112,74],[127,73.5],[140,72.5],[150,71.5],[160,69.6],[170,70],[180,68.8],[180,65],[178,64.5],[172,64],[170,60],[163,59.8],[162,56],[156.7,51],[155.5,55],[156,57.5],[163,62],[155,59.3],[143,59.3],[137,54],[141,52.5],[140,48],[135,43.5],[129.5,42.5],[129.5,40],[128.5,38],[129.5,35.2],[126.5,34.4],[126.5,37.5],[124.5,39.7],[121.5,39],[121.5,41],[117.8,39],[118.8,37.5],[122.5,37],[120.5,36],[119.5,34.5],[121.8,31],[121.9,30],[120,26.5],[116.5,23],[110.5,21],[108,21.5],[106,19],[108.8,15.5],[109,11.5],[105,8.5],[105,10.5],[102.5,12.5],[100.5,13.5],[100,12],[99.2,9],[100.5,7],[103.5,3.5],[104.2,1.3],[101,2.8],[98.5,7.8],[98.5,12],[97.6,16.5],[94.5,16],[94,19.5],[92,21.5],[90,22],[87,21.5],[86.8,20],[84,18],[80.3,15.8],[80,10],[77.5,8],[76.3,9.5],[73,17.5],[72.6,21.4],[70,22.3],[68.4,23.6],[66.7,25.4],[61.5,25.2],[57.3,25.8],[56.4,27.1],[54.5,26.5],[51.5,27.9],[48.6,30],[47.9,29.9],[50,26.5],[51.5,24.5],[54,24.1],[56.2,26.2],[56.4,24.2],[58.8,22.5],[59.8,22.3],[57.7,18.9],[55.3,17.2],[52,15.9],[45,13],[43.3,12.7],[42.6,16.5],[39,21.5],[37,25],[35,28],[34.9,29.5],[34.2,31.3],[35,33],[36,35],[36,36.8],[32.5,36.1],[30,36.2],[27.3,37],[26.3,39.4],[26,40.8],[23.5,40.2],[24,38],[22.7,36.5],[21.1,37.8],[19.5,41.7],[15.6,44.2],[13.6,45.7],[12.3,44.3],[16,41.5],[18.5,40.2],[16,38],[15.6,40],[12.5,41.8],[10.3,43.8],[8.8,44.4],[6.5,43.1],[3.1,43.1],[3.2,41.9],[0.5,40.5],[-0.4,39.4],[0,38.6],[-2.1,36.7],[-5.6,36],[-6.4,36.8]],
+    // Great Britain, Ireland
+    [[-5.7,50],[1.4,51.2],[1.7,52.7],[0,53.5],[-1.6,55.6],[-2,57.6],[-3.3,58.6],[-5,58.6],[-6.2,56.5],[-4.9,55],[-3,53.4],[-4.6,52.8],[-5.2,51.7],[-3,51.4]],
+    [[-6,52],[-6,54],[-7.5,55.3],[-10,54],[-10,51.6]],
+    // Iceland
+    [[-22.5,64],[-21,66.3],[-15,66.5],[-13.6,65],[-18,63.4]],
+    // Japan
+    [[130,31.2],[131.5,31.2],[132,33.8],[135,33.5],[136.9,34.3],[139,34.9],[140.8,35.7],[141,38.3],[142,39.6],[141.5,41.4],[140,40.6],[139.8,39.5],[138.5,37.5],[136.8,37.2],[135.4,35.6],[132.5,35.4],[131,34.4]],
+    [[140,41.5],[141.5,42.6],[143.3,42],[145.5,43.3],[144.5,44],[141.8,45.4],[141.3,43.3]],
+    // Africa
+    [[-17,21],[-16.5,24],[-13,27.6],[-9.7,30.5],[-9.5,32.6],[-6.8,34],[-5.9,35.8],[-2.2,35.1],[1,36.5],[8,36.9],[10.2,37.2],[11,36.9],[10.2,34.3],[11.5,33.1],[15.3,32.3],[19,30.3],[20,31.9],[25,31.7],[29,30.9],[32.3,31.3],[34.2,31.3],[34.9,29.5],[33,28],[35.5,24],[37.2,21],[38.5,18],[39.7,15.5],[43.3,12.6],[44.3,10.4],[51.2,11.8],[50.9,10.3],[49.5,6.7],[47.7,4.2],[43.5,0],[41,-2],[40,-3.5],[39.2,-6.5],[39.6,-10],[40.5,-14],[40.6,-15.5],[37,-17.5],[35.3,-22],[35.5,-24.1],[32.8,-26],[32.5,-28.6],[30,-31.3],[27.5,-33.3],[25.6,-34],[22.5,-34],[20,-34.8],[18.4,-34.1],[18.2,-31.6],[17.3,-29],[15.2,-27],[14.5,-22.9],[11.8,-17.3],[12.3,-13.5],[13.6,-12],[13.2,-8.9],[12.2,-5.8],[11.1,-3.9],[9.3,-1],[9.5,1],[9.8,3],[8.5,4.5],[6,4.3],[5,5.8],[3.4,6.4],[1.1,6],[-2,4.8],[-4.5,5.2],[-7.5,4.4],[-9.3,5.5],[-12,7.5],[-13.3,9],[-15,11],[-16.7,12.4],[-17.5,14.7],[-16.5,16.2],[-16.1,18.5]],
+    // Madagascar
+    [[49.3,-12],[50.4,-15.4],[49.6,-17],[47.1,-24.9],[45.2,-25.5],[43.7,-23.5],[43.3,-21.8],[44.4,-19.8],[44,-17],[46.3,-15.8],[48,-13.8]],
+    // Sri Lanka, Taiwan
+    [[79.8,9.8],[81.9,7.5],[81.2,6.2],[80,6]], [[120.1,23],[121.5,25.2],[121.9,24.5],[120.8,22]],
+    // Indonesia, New Guinea, Philippines
+    [[95.3,5.6],[98,4],[104,-2],[106,-6],[102,-4],[97.5,1.5]],
+    [[105.2,-6.8],[114.5,-7.7],[114,-8.7],[106,-7.8]],
+    [[109,1.5],[110,-1.5],[116,-4],[117,1],[119,5],[117,7],[113,3]],
+    [[119.5,-5.5],[120.5,0.5],[125,1.5],[121.5,-1],[123,-4.5],[121,-3]],
+    [[131,-1],[134,-1],[141,-2.6],[147,-6],[150.5,-10.5],[147,-10],[143,-9],[141,-9.2],[138,-8],[135,-4],[132,-4]],
+    [[120,18.5],[122.3,18.4],[124,13],[125.5,9],[126.3,6.5],[125.5,6],[122,7],[121.5,11],[120.5,14.5]],
+    // Australia
+    [[113.5,-22],[114,-26],[115,-34],[118,-35],[123.5,-34],[126,-32.3],[131,-31.5],[134,-32.5],[137.8,-35.5],[140,-38],[144,-38.3],[146.3,-39],[150,-37.5],[153,-31],[153.5,-25],[150.5,-22.3],[146,-18.5],[145.3,-15],[143.5,-14],[142.5,-10.7],[141.5,-13.5],[141.5,-17],[139.5,-17.4],[136,-15],[137,-12],[132.5,-11.5],[130,-13],[129.5,-15],[126,-14],[122,-17.5],[119,-20],[114.5,-21.5]],
+    // New Zealand
+    [[172.7,-34.5],[174.5,-36.5],[178.5,-37.7],[176.8,-39.5],[175,-41.5],[173,-39.5],[174.5,-38.5]],
+    [[172.7,-40.5],[174.3,-41.7],[171,-44.5],[169,-46.6],[166.5,-46],[168.5,-44],[171.5,-41.8]]
+  ];
+  var LAKES = [
+    // Black Sea, Caspian Sea
+    [[28,41.2],[29.1,41.2],[33,42],[36,41.7],[41.5,41.5],[41.6,42.6],[37.8,44.6],[36.5,45.2],[35,45.6],[33.6,44.5],[32.5,45.4],[33.5,46],[31,46.6],[30.2,45.8],[29.7,45],[28.6,44.2],[28,42.8]],
+    [[47,44.8],[49,46.5],[51.5,47],[53,45.3],[51.3,44.5],[50.8,44.1],[52.8,41.8],[53.9,40.6],[53.9,37.3],[51,36.7],[49,38],[49.4,40.3],[47.5,41.5],[47.5,43]],
+    // Hudson Bay (cut out from North America)
+    [[-94,59],[-92,57],[-82,55],[-79,52],[-77,60],[-78,62.5],[-86,64],[-94,61]]
+  ];
+  function P(lon, lat) { return [(lon + 180) * 1000 / 360, (84 - lat) * 1000 / 360]; }
+  function path(pts, close) {
+    return pts.map(function (p, i) { var q = P(p[0], p[1]); return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("") + (close === false ? "" : "Z");
+  }
+  var BASE = (function () {
+    var s = '<rect class="sea" x="0" y="0" width="1000" height="400"/>';
+    s += '<path class="land" d="' + LAND.map(function (p) { return path(p); }).join("") + '"/>';
+    s += '<path class="sea" d="' + LAKES.map(function (p) { return path(p); }).join("") + '"/>';
+    return s;
+  })();
+
+  // ---------- Brazil map: five macro regions (lon/lat, simplified) ----------
+  function B(lon, lat) { return [(lon + 75) * 10, (6 - lat) * 10]; }
+  function bpath(pts) { return pts.map(function (p, i) { var q = B(p[0], p[1]); return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("") + "Z"; }
+  var REG = [
+    { id: "N", name: "Norden (Amazonien)", fill: "var(--peri)", lab: [-62, -8], pts: [[-60,5.2],[-51.5,4.4],[-50,1.8],[-50,-0.5],[-48,-1],[-46.3,-1.1],[-48,-5.5],[-47.5,-7],[-46,-9],[-46.5,-12.8],[-50.5,-13],[-50.5,-9.8],[-58,-8.8],[-61,-10.5],[-60.5,-13.6],[-65,-12],[-65.4,-10.4],[-69.5,-11],[-73,-9.4],[-73,-7.3],[-70,-4.3],[-69.9,-1],[-69.6,1.2],[-67,2],[-64,4]],
+      txt: "<strong>Peripherie.</strong> Größter Regenwald der Erde, sehr dünn besiedelt, kaum Straßen. Hier werden Holz und Erze gewonnen, Wald wird für Weiden und Soja abgeholzt. Städte: Manaus, Belém." },
+    { id: "NE", name: "Nordosten", fill: "var(--peri2)", lab: [-41.5, -10.8], pts: [[-46.3,-1.1],[-44.5,-2.5],[-41.5,-2.9],[-38.5,-3.7],[-35.2,-5.3],[-34.8,-7.5],[-35.3,-9.5],[-37,-11],[-38.5,-13],[-39,-17.5],[-39.7,-18.3],[-41,-16],[-44.2,-14.3],[-46,-15],[-46.5,-12.8],[-46,-9],[-47.5,-7],[-48,-5.5]],
+      txt: "<strong>Ärmste Region, Peripherie.</strong> Im Landesinneren der trockene <strong>Sertão</strong> mit langen Dürren. An der Küste seit der Kolonialzeit Zuckerrohr auf großen Plantagen. Rund ein Viertel der Einwohner, aber nur etwa ein Siebtel der Wirtschaftsleistung. Viele zogen in den Südosten. Städte: Salvador, Recife, Fortaleza." },
+    { id: "CO", name: "Mittelwesten", fill: "var(--mitte)", lab: [-55, -15], pts: [[-50.5,-9.8],[-50.5,-13],[-46.5,-12.8],[-46,-15],[-47.4,-17],[-48.5,-18.6],[-50.8,-19.5],[-51.5,-20],[-52.6,-22.4],[-53.7,-23.7],[-54.3,-24],[-55.5,-22.5],[-58,-22],[-57.8,-20],[-58.2,-17.5],[-60.2,-16.3],[-60.5,-13.6],[-61,-10.5],[-58,-8.8]],
+      txt: "<strong>Aufholregion.</strong> Hier liegt die Hauptstadt <strong>Brasília</strong> (seit 1960). Riesige Soja- und Rinderfarmen – die Savanne wurde erst in den letzten Jahrzehnten erschlossen. Moderne Landwirtschaft, aber auf Kosten der Natur." },
+    { id: "SE", name: "Südosten", fill: "var(--zent)", lab: [-46, -19.5], pts: [[-39.7,-18.3],[-40,-20],[-41,-22],[-43.2,-23],[-44.7,-23.4],[-46.4,-24],[-48.1,-25.2],[-49.2,-23.3],[-51,-22.7],[-52.6,-22.4],[-51.5,-20],[-50.8,-19.5],[-48.5,-18.6],[-47.4,-17],[-46,-15],[-44.2,-14.3],[-41,-16]],
+      txt: "<strong>Wirtschaftliches Zentrum.</strong> Die Großstädte <strong>São Paulo</strong>, <strong>Rio de Janeiro</strong> und Belo Horizonte. Industrie (Autos, Maschinen, Flugzeuge), Banken, große Häfen. Gut zwei von fünf Einwohnern leben hier, und hier entsteht mehr als die Hälfte der Wirtschaftsleistung." },
+    { id: "S", name: "Süden", fill: "var(--zent2)", lab: [-52, -28.5], pts: [[-48.1,-25.2],[-48.5,-26],[-48.6,-28.5],[-50.5,-31],[-52.5,-33.7],[-53.5,-33.7],[-57.6,-30.2],[-55.7,-28],[-53.8,-27],[-54.6,-25.6],[-54.3,-24],[-53.7,-23.7],[-52.6,-22.4],[-51,-22.7],[-49.2,-23.3]],
+      txt: "<strong>Wohlhabend.</strong> Gemäßigtes Klima, moderne Landwirtschaft und Industrie, viele Nachfahren europäischer Einwanderer. Städte: Porto Alegre, Curitiba." }
+  ];
+  var CITIES = [["São Paulo", -46.6, -23.55, "end", 0], ["Rio de Janeiro", -43.2, -22.9, "start", 14], ["Brasília", -47.9, -15.8, "end", 0], ["Salvador", -38.5, -13, "end", 0], ["Recife", -34.9, -8.05, "end", 0], ["Manaus", -60, -3.1, "middle", -10], ["Fortaleza", -38.5, -3.7, "end", 0], ["Porto Alegre", -51.2, -30, "end", 0]];
+  (function () {
+    var svg = document.getElementById("brmap"), s = "", pr = "";
+    REG.forEach(function (r) {
+      s += '<g class="reg" data-r="' + r.id + '" tabindex="0" role="button" aria-label="' + r.name + '"><path d="' + bpath(r.pts) + '" fill="' + r.fill + '"/></g>';
+      pr += "<h4>" + r.name + "</h4><p>" + r.txt + "</p>";
+    });
+    CITIES.forEach(function (c) {
+      var p = B(c[1], c[2]), dx = c[3] === "end" ? -8 : c[3] === "start" ? 8 : 0;
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="var(--card)" stroke="var(--text)" stroke-width="2" pointer-events="none"/>';
+      s += '<text x="' + (p[0] + dx) + '" y="' + (p[1] + 4 + c[4]) + '" text-anchor="' + c[3] + '" font-size="13" font-weight="700" pointer-events="none" paint-order="stroke" stroke="var(--card)" stroke-width="3">' + c[0] + "</text>";
+    });
+    REG.forEach(function (r) {
+      var p = B(r.lab[0], r.lab[1]);
+      s += '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="middle" font-size="14" font-weight="800" pointer-events="none" paint-order="stroke" stroke="var(--card)" stroke-width="3.5">' + r.name.replace(" (Amazonien)", "") + "</text>";
+    });
+    s += '<text x="415" y="402" text-anchor="end" font-size="12" style="fill:var(--muted)">Atlantik</text>';
+    svg.innerHTML = s;
+    document.getElementById("brprint").innerHTML = pr;
+    var info = document.getElementById("brinfo");
+    function sel(id) {
+      var r = REG.filter(function (x) { return x.id === id; })[0];
+      svg.querySelectorAll(".reg").forEach(function (g) { g.classList.toggle("sel", g.dataset.r === id); });
+      info.innerHTML = "<h4>" + r.name + "</h4><p>" + r.txt + "</p>";
+    }
+    svg.querySelectorAll(".reg").forEach(function (g) {
+      g.addEventListener("click", function () { sel(g.dataset.r); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sel(g.dataset.r); } });
+    });
+  })();
+
+  // ---------- Share bars Southeast vs Northeast ----------
+  (function () {
+    var D = [["Südosten", "Bevölkerung", 42, "var(--zent)"], ["Südosten", "Wirtschaft", 53, "var(--zent)"], ["Nordosten", "Bevölkerung", 27, "var(--peri2)"], ["Nordosten", "Wirtschaft", 14, "var(--peri2)"]], h = "";
+    D.forEach(function (d) {
+      h += '<div class="row"><span>' + (d[1] === "Bevölkerung" ? "👪 " : "🏭 ") + d[0] + "<br><small>" + d[1] + '</small></span><span class="trk"><span class="fill" style="width:' + d[2] + "%;background:" + d[3] + (d[1] === "Bevölkerung" ? ";opacity:.55" : "") + '"></span></span><span>' + d[2] + " %</span></div>";
+    });
+    document.getElementById("share").innerHTML = h;
+  })();
+
+  // ---------- Favela drawing ----------
+  (function () {
+    var sky = "", fav = "";
+    var T = [[20, 70, 34], [60, 40, 30], [96, 90, 28], [130, 55, 36], [172, 25, 30], [208, 80, 32], [246, 60, 28], [280, 100, 30]];
+    T.forEach(function (t) {
+      sky += '<rect x="' + t[0] + '" y="' + t[1] + '" width="' + t[2] + '" height="' + (200 - t[1]) + '" fill="var(--zent)" opacity=".85"/>';
+      for (var y = t[1] + 8; y < 192; y += 14) for (var x = t[0] + 5; x < t[0] + t[2] - 6; x += 9) sky += '<rect x="' + x + '" y="' + y + '" width="4" height="6" fill="var(--sea)"/>';
+    });
+    var cols = ["var(--peri)", "var(--peri2)", "var(--teal)", "var(--green)", "var(--mitte)", "var(--red)"], k = 0;
+    // houses follow the hill curve Q(330,200)->(430,60)->(640,40)
+    for (var u = 0.06; u < 0.98; u += 0.045) {
+      var x = (1 - u) * (1 - u) * 330 + 2 * (1 - u) * u * 430 + u * u * 640, y = (1 - u) * (1 - u) * 200 + 2 * (1 - u) * u * 60 + u * u * 40;
+      for (var r = 0; r < 4; r++) {
+        var yy = y + 6 + r * 24; if (yy > 186) break;
+        fav += '<rect x="' + (x - 9 + (r % 2) * 6) + '" y="' + yy + '" width="18" height="16" fill="' + cols[k++ % cols.length] + '" stroke="var(--text)" stroke-width=".6"/>';
+      }
+    }
+    document.getElementById("skyline").innerHTML = sky;
+    document.getElementById("favela").innerHTML = fav;
+  })();
+
+  // ---------- Value chain chocolate ----------
+  (function () {
+    var st = [["🌱", "Kakao", "Westafrika"], ["🚢", "Transport", ""], ["🏭", "Verarbeitung", "Europa"], ["🏷️", "Marke,", "Werbung"], ["🛒", "Handel", ""]], s = "";
+    st.forEach(function (x, i) {
+      var cx = 42 + i * 84, h = [10, 16, 42, 66, 84][i];
+      s += '<rect x="' + (cx - 24) + '" y="' + (112 - h) + '" width="48" height="' + h + '" rx="4" fill="' + (i === 0 ? "var(--raw)" : "var(--goods)") + '" opacity="' + (0.45 + i * 0.13) + '"/>';
+      s += '<text x="' + cx + '" y="' + (106 - h) + '" text-anchor="middle" font-size="20">' + x[0] + "</text>";
+      s += '<text x="' + cx + '" y="130" text-anchor="middle" font-size="12" font-weight="700">' + x[1] + "</text>";
+      if (x[2]) s += '<text x="' + cx + '" y="145" text-anchor="middle" font-size="11.5">' + x[2] + "</text>";
+      if (i < st.length - 1) s += '<text x="' + (cx + 42) + '" y="100" text-anchor="middle" font-size="15" style="fill:var(--muted)">›</text>';
+    });
+    s += '<text x="210" y="166" text-anchor="middle" font-size="12" style="fill:var(--muted)">Höhe der Säule = Wert der Ware nach diesem Schritt (schematisch)</text>';
+    document.getElementById("chain").innerHTML = s;
+  })();
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = document.getElementById(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    allAnims.push(function () { running = false; t = 1; show(); setBtn(); });
+  }
+  function toEnd() { allAnims.forEach(function (f) { f(); }); }
+  window.addEventListener("beforeprint", toEnd);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+
+  // ---------- Animation: raw materials in, finished goods out ----------
+  var CENT = { NA: [-90, 40, "Nordamerika"], EU: [10, 50, "Europa"], OA: [118, 33, "Ostasien"] };
+  // [from lon, lat, to centre, label]
+  var RAW = [[-50, -12, "EU", "Soja, Eisenerz"], [-55, -8, "OA", "Soja"], [-70, -24, "OA", "Kupfer"], [-70, -24, "NA", "Kupfer"], [-2, 7, "EU", "Kakao"], [25, -5, "OA", "Kobalt"], [25, -5, "EU", "Kobalt"], [48, 26, "OA", "Erdöl"], [48, 26, "EU", "Erdöl"], [122, -25, "OA", "Eisenerz"], [38, 5, "EU", "Kaffee"], [-75, 4, "NA", "Kaffee"]];
+  // source labels: [lon, lat, text, dx, dy, anchor]
+  var SRC = [[-50, -12, "Soja, Eisenerz", 10, 18, "start"], [-70, -24, "Kupfer", -10, 5, "end"], [-2, 7, "Kakao", -10, 18, "end"], [25, -5, "Kobalt", -10, 18, "end"], [48, 26, "Erdöl", 10, 18, "start"], [122, -25, "Eisenerz", 0, 24, "middle"], [38, 5, "Kaffee", 10, 6, "start"], [-75, 4, "Kaffee", -10, 5, "end"]];
+  var GOODS = [["EU", -47, -15], ["EU", 30, 2], ["EU", 45, 28], ["NA", -65, -20], ["NA", -100, 22], ["OA", 80, 22], ["OA", 30, -10], ["OA", 135, -28], ["OA", 0, 10], ["EU", -95, 40], ["OA", -90, 40], ["OA", 10, 50]];
+  function curve(a, b) {
+    var p = P(a[0], a[1]), q = P(b[0], b[1]), mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
+    var c = [mx - dy / L * L * 0.18, my + dx / L * L * 0.18];
+    return { p: p, q: q, c: c, at: function (u) { var v = 1 - u; return [v * v * p[0] + 2 * v * u * c[0] + u * u * q[0], v * v * p[1] + 2 * v * u * c[1] + u * u * q[1]]; } };
+  }
+  function seg(cv, u) {
+    // partial quadratic curve from 0 to u (de Casteljau split)
+    var p = cv.p, c = cv.c, q = cv.q, c1 = [p[0] + (c[0] - p[0]) * u, p[1] + (c[1] - p[1]) * u], e = cv.at(u);
+    return "M" + p[0].toFixed(1) + " " + p[1].toFixed(1) + " Q" + c1[0].toFixed(1) + " " + c1[1].toFixed(1) + " " + e[0].toFixed(1) + " " + e[1].toFixed(1);
+  }
+  var RC = RAW.map(function (r) { var c = CENT[r[2]]; return curve([r[0], r[1]], [c[0], c[1]]); });
+  var GC = GOODS.map(function (g) { var c = CENT[g[0]]; return curve([c[0], c[1]], [g[1], g[2]]); });
+  // snap to 1 near the end so that no moving marker is left in the end image
+  function clamp(x) { return x > 0.995 ? 1 : Math.max(0, x); }
+  function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  anim("an-flows", {
+    dauer: 14000,
+    frame: function (t) {
+      var s = BASE + '<defs><marker id="ar-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--raw)"/></marker><marker id="ar-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--goods)"/></marker></defs>';
+      var u1 = ease(clamp((t - 0.04) / 0.38)), pulse = clamp((t - 0.42) / 0.14), u3 = ease(clamp((t - 0.56) / 0.38));
+      // raw material routes grow, with dots at the head
+      RC.forEach(function (cv, i) {
+        var u = clamp(u1 * 1.15 - (i % 4) * 0.05);
+        if (u <= 0) return;
+        s += '<path d="' + seg(cv, u) + '" fill="none" stroke="var(--raw)" stroke-width="3" opacity=".8"' + (u >= 1 ? ' marker-end="url(#ar-r)"' : "") + "/>";
+        if (u < 1) { var h = cv.at(u); s += '<circle cx="' + h[0].toFixed(1) + '" cy="' + h[1].toFixed(1) + '" r="7" fill="var(--raw)"/>'; }
+      });
+      GC.forEach(function (cv, i) {
+        var u = clamp(u3 * 1.15 - (i % 4) * 0.05);
+        if (u <= 0) return;
+        s += '<path d="' + seg(cv, u) + '" fill="none" stroke="var(--goods)" stroke-width="3" opacity=".85" stroke-dasharray="8 4"' + (u >= 1 ? ' marker-end="url(#ar-g)"' : "") + "/>";
+        if (u < 1) { var h = cv.at(u); s += '<rect x="' + (h[0] - 6).toFixed(1) + '" y="' + (h[1] - 6).toFixed(1) + '" width="12" height="12" rx="2" fill="var(--goods)"/>'; }
+      });
+      // peripheries (sources) with product labels, then centres
+      RAW.forEach(function (r) { var p = P(r[0], r[1]); s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6" fill="var(--peri)" stroke="var(--card)" stroke-width="1.5"/>'; });
+      if (t >= 0.04) SRC.forEach(function (r) { var p = P(r[0], r[1]); s += '<text x="' + (p[0] + r[3]).toFixed(1) + '" y="' + (p[1] + r[4]).toFixed(1) + '" text-anchor="' + r[5] + '" font-size="14" font-weight="700" paint-order="stroke" stroke="var(--sea)" stroke-width="4" style="fill:var(--raw)">' + r[2] + "</text>"; });
+      Object.keys(CENT).forEach(function (k) {
+        var c = CENT[k], p = P(c[0], c[1]), glow = t >= 0.42 ? 14 + 10 * Math.sin(Math.PI * Math.min(1, pulse)) : 14;
+        s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + glow.toFixed(1) + '" fill="var(--zent)" stroke="var(--card)" stroke-width="2"/>';
+        s += '<text x="' + p[0] + '" y="' + (p[1] - glow - 6) + '" text-anchor="middle" font-size="17" font-weight="800" paint-order="stroke" stroke="var(--sea)" stroke-width="4">' + c[2] + "</text>";
+        if (t >= 0.42) s += '<text x="' + p[0] + '" y="' + (p[1] + 6) + '" text-anchor="middle" font-size="15">🏭</text>';
+      });
+      // legend in the empty South Pacific
+      s += '<rect x="14" y="300" width="230" height="90" rx="8" fill="var(--card)" stroke="var(--border)"/>';
+      s += '<circle cx="34" cy="322" r="9" fill="var(--zent)"/><text x="52" y="327" font-size="15">Zentrum</text>';
+      s += '<circle cx="150" cy="322" r="6" fill="var(--peri)"/><text x="164" y="327" font-size="15">Peripherie</text>';
+      s += '<line x1="24" y1="350" x2="48" y2="350" stroke="var(--raw)" stroke-width="4"/><text x="56" y="355" font-size="15">Rohstoffe</text>';
+      s += '<line x1="24" y1="376" x2="48" y2="376" stroke="var(--goods)" stroke-width="4" stroke-dasharray="8 4"/><text x="56" y="381" font-size="15">Fertigwaren</text>';
+      return s;
+    },
+    text: function (t) {
+      if (t < 0.04) return "Start: Die drei großen Zentren der Weltwirtschaft – und die Peripherien.";
+      if (t < 0.42) return "① Rohstoffe fließen aus der Peripherie in die Zentren: Erdöl, Erze, Kupfer, Kobalt, Soja, Kaffee, Kakao.";
+      if (t < 0.56) return "② In den Fabriken der Zentren werden daraus Waren hergestellt – hier entsteht der meiste Wert.";
+      if (t < 1) return "③ Teure Fertigwaren gehen in die ganze Welt – auch zurück in die Peripherie: Maschinen, Autos, Elektronik.";
+      return "Ergebnis: Die Peripherie liefert billige Rohstoffe und kauft teure Fertigwaren. Die Zentren verdienen am meisten.";
+    }
+  });
+
+  // ---------- Smartphone journey ----------
+  // each station: list of [lon, lat] markers; the route connects the first marker of each station
+  var SP = [[[25, -4]], [[110, 42]], [[134, -25], [-69, -23.5]], [[-120, 37]], [[121, 23.7], [128, 36.5]], [[113.6, 34.5]], [[10, 51]], [[-1, 7]]];
+  var spSvg = document.getElementById("spmap"), spList = document.getElementById("stations"), spItems = spList.querySelectorAll("li"), spShown = 1;
+  function spDraw() {
+    var s = BASE + '<defs><marker id="ar-s" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>';
+    for (var i = 1; i < spShown; i++) {
+      var cv = curve(SP[i - 1][0], SP[i][0]);
+      s += '<path d="' + seg(cv, 1) + '" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ar-s)"/>';
+    }
+    for (var j = 0; j < spShown; j++) {
+      SP[j].forEach(function (m) {
+        var p = P(m[0], m[1]), cur = j === spShown - 1;
+        s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (cur ? 14 : 12) + '" fill="var(--accent)" stroke="' + (cur ? "var(--text)" : "var(--card)") + '" stroke-width="' + (cur ? 3 : 2) + '"/>';
+        s += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--card)">' + (j + 1) + "</text>";
+      });
+    }
+    spSvg.innerHTML = s;
+    spItems.forEach(function (li, k) { li.classList.toggle("later", k >= spShown); li.classList.toggle("cur", k === spShown - 1); });
+    document.getElementById("sp-state").textContent = "Station " + spShown + " von " + SP.length;
+    document.getElementById("sp-next").disabled = spShown >= SP.length;
+    document.getElementById("sp-prev").disabled = spShown <= 1;
+  }
+  spList.classList.add("js");
+  document.getElementById("sp-next").addEventListener("click", function () { if (spShown < SP.length) { spShown++; spDraw(); } });
+  document.getElementById("sp-prev").addEventListener("click", function () { if (spShown > 1) { spShown--; spDraw(); } });
+  document.getElementById("sp-all").addEventListener("click", function () { spShown = SP.length; spDraw(); });
+  spDraw();
+  // print shows the whole journey
+  function spEnd() { spShown = SP.length; spDraw(); }
+  window.addEventListener("beforeprint", spEnd);
+  if (window.matchMedia) {
+    var mq2 = window.matchMedia("print");
+    var onPrint2 = function (e) { if (e.matches) spEnd(); };
+    if (mq2.addEventListener) mq2.addEventListener("change", onPrint2); else if (mq2.addListener) mq2.addListener(onPrint2);
+  }
+
+
+  // print: open all solution blocks (closed <details> are not painted reliably)
+  function openDetails() { document.querySelectorAll("details").forEach(function (d) { d.open = true; }); }
+  window.addEventListener("beforeprint", openDetails);
+  if (window.matchMedia) {
+    var mqd = window.matchMedia("print");
+    var onPrintD = function (e) { if (e.matches) openDetails(); };
+    if (mqd.addEventListener) mqd.addEventListener("change", onPrintD); else if (mqd.addListener) mqd.addListener(onPrintD);
+  }
+
+  // ---------- Checklist with progress ----------
+  var boxes = document.querySelectorAll("#checklist input"), bar = document.getElementById("bar"), ptext = document.getElementById("ptext");
+  var KEY = "geografie9-globalisierung-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+})();
+</script>
+</body>
+</html>
