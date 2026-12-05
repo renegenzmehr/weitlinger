@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romeo und Julia</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --text: #1f2430; --muted: #566170;
+    --accent: #2f6fdf; --accent-soft: #e6eefc;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --purple: #7a4bc4; --purple-soft: #efe7fb;
+    --border: #d9dfea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121722; --card: #1b2130; --text: #e6eaf0; --muted: #9fa9b8;
+      --accent: #6b9cff; --accent-soft: #222d45;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --purple: #b99af0; --purple-soft: #2c2342;
+      --border: #2f3747;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #1f4fae, #2f6fdf); color: #fff; padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  .crumbs { font-size: .95rem; margin-bottom: .7rem; opacity: .9; }
+  .crumbs a { color: inherit; text-decoration: underline; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 90px; }
+  h3[id], .info-fig[id] { scroll-margin-top: 90px; }
+  @media (max-width: 500px) { section { padding: 1.1rem .9rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin: 1.4rem 0 .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .grid.small { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .7rem; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+         background: var(--accent-soft); color: var(--accent); margin-right: .3rem; }
+  .unterricht li { margin: .3rem 0; }
+  .unterricht li::marker { color: var(--accent); }
+
+  /* figures */
+  .figwrap { margin: 1rem 0; }
+  .fig { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+  .fig text { font-family: inherit; fill: var(--text); }
+  .fig .muted { fill: var(--muted); }
+  .fig .acc { fill: var(--accent); }
+  .fig .hot { cursor: pointer; }
+  .fig .hot:focus { outline: none; }
+  .fig .hot:focus-visible .hl, .fig .hot:hover .hl { stroke: var(--orange); stroke-width: 3; }
+  .fig .hot.sel .hl { stroke: var(--orange); stroke-width: 3.5; }
+  .hint { font-size: .9rem; color: var(--muted); margin: .2rem 0 .4rem; text-align: center; }
+  .info-panel { border: 1px solid var(--border); border-left: 5px solid var(--orange); border-radius: 10px;
+                background: var(--orange-soft); padding: .7rem 1rem; margin: .6rem 0 1rem; min-height: 3.2em; }
+  .info-panel h4 { margin: 0 0 .25rem; }
+  .info-panel p { margin: .2rem 0; }
+  .info-list { display: none; }
+  .info-list > div { margin: .4rem 0; }
+  .info-list dt { font-weight: 700; }
+  .info-list dd { margin: 0 0 .3rem; }
+  .print-only { display: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: .4rem 0; }
+
+  /* buttons and exercises */
+  .btn, .sort-btns button, .chips button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .btn.primary, .chips button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  .drill .row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; padding: .5rem .3rem;
+                border-top: 1px solid var(--border); }
+  .drill .row > span { min-width: 0; }
+  .drill select, .drill input[type=text] { font: inherit; font-size: .95rem; padding: .2rem .4rem; border-radius: 6px;
+                border: 1px solid var(--border); background: var(--card); color: var(--text); max-width: 100%; }
+  .drill input[type=text] { width: 9.5rem; }
+  .drill input.w-s { width: 6.5rem; }
+  .drill .ok { border-color: var(--green); background: var(--green-soft); }
+  .drill .bad { border-color: var(--red); background: var(--red-soft); }
+  .drill .mark { font-weight: 700; width: 1.2rem; display: inline-block; }
+  .drill .mark.ok { color: var(--green); background: none; } .drill .mark.bad { color: var(--red); background: none; }
+  .print-ans { display: none; }
+  .fill-table { display: grid; gap: .4rem; }
+  .fill-table .row { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: .4rem; border-top: 1px solid var(--border); padding: .4rem 0; align-items: center; }
+  .fill-table .row.head { font-weight: 700; color: var(--accent); border-top: 0; }
+  .fill-table .cell { display: flex; align-items: center; gap: .2rem; min-width: 0; }
+  .fill-table .cell input[type=text] { flex: 1 1 auto; min-width: 0; width: 100%; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .chips button[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1220; }
+  }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* flip cards */
+  .flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .flip { font: inherit; cursor: pointer; min-height: 4.6rem; border-radius: 12px; border: 1px solid var(--border);
+          background: var(--bg); color: var(--text); padding: .5rem; text-align: center; display: flex; align-items: center; justify-content: center; }
+  .flip .back { display: none; color: var(--accent); }
+  .flip .front { font-weight: 700; }
+  .flip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .flip[aria-pressed="true"] .front { display: none; }
+  .flip[aria-pressed="true"] .back { display: block; }
+
+  /* animation */
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  footer a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; border: 0; padding: .5rem 0; }
+    .figwrap, .card, .box { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .print-only { display: block !important; }
+    .anim-live, .info-panel { display: none !important; }
+    .info-list { display: block !important; font-size: .9rem; }
+    .flip .back { display: block !important; }
+    .flip .front { display: block !important; }
+    .flip { flex-direction: column; }
+    .print-ans { display: inline !important; font-weight: 700; color: #1f8a57; }
+  }
+  @media (max-width: 420px) {
+    .grid.small .card { padding: .7rem .65rem; }
+    .grid.small .card h4 { font-size: 1rem; overflow-wrap: anywhere; }
+  }
+
+  /* Globe */
+  .globe .g-ring { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 1.5; }
+  .globe .g-ring-t { fill: var(--orange); }
+  .globe .g-yard { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.2; }
+  .globe .g-people circle { fill: var(--muted); opacity: .55; }
+  .globe .g-house { fill: var(--purple-soft); stroke: var(--purple); stroke-width: 1.5; }
+  .globe .g-stage { fill: #b98a5a; stroke: #7a5530; stroke-width: 1.5; }
+  .globe .g-stage-t { fill: #fff; }
+  .globe .g-trap { fill: #7a5530; }
+  .globe .g-roof { fill: var(--accent-soft); fill-opacity: .9; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .globe .g-door { fill: var(--card); stroke: var(--text); stroke-width: 1.5; }
+  /* Dramenkurve */
+  .kurve .k-axis { stroke: var(--muted); stroke-width: 1.5; }
+  .kurve .k-axis-f { fill: var(--muted); }
+  .kurve .k-act0 { fill: var(--accent-soft); opacity: .55; }
+  .kurve .k-act1 { fill: var(--bg); opacity: .8; }
+  .kurve .k-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+  .kurve .k-dot { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .kurve .hot.sel .k-dot { fill: var(--orange); }
+  .kurve .k-note { fill: var(--orange); font-style: italic; font-weight: 700; }
+  /* Figurenkonstellation */
+  .konst .box-mont { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .konst .box-cap { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+  .konst .t-mont { fill: var(--accent); } .konst .t-cap { fill: var(--red); }
+  .konst .feud { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 7 4; }
+  .konst .t-feud { fill: var(--red); }
+  .konst .node rect { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+  .konst .f-neutral rect { fill: var(--purple-soft); stroke: var(--purple); }
+  .konst .rel path { fill: none; stroke-width: 2.2; }
+  .konst .rel text { font-weight: 700; display: none; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+  .konst .rel-liebe path { stroke: #d6336c; } .konst .rel-liebe text { fill: #d6336c; }
+  .konst .rel-freund path { stroke: var(--green); } .konst .rel-freund text { fill: var(--green); }
+  .konst .rel-feind path { stroke: var(--red); stroke-dasharray: 5 3; } .konst .rel-feind text { fill: var(--red); }
+  .konst .rel-verwandt path { stroke: var(--purple); stroke-dasharray: 2 3; } .konst .rel-verwandt text { fill: var(--purple); }
+  .konst.filtered .rel { opacity: .08; }
+  .konst.filtered .rel.on { opacity: 1; }
+  .konst.filtered .rel.on text { display: block; }
+  .konst.filtered .rel.on path { stroke-width: 3; }
+  @media (prefers-color-scheme: dark) { .konst .rel-liebe path { stroke: #f783ac; } .konst .rel-liebe text { fill: #f783ac; } }
+  /* Zeitleiste */
+  .days { list-style: none; padding: 0; margin: 1rem 0; position: relative; }
+  .days::before { content: ""; position: absolute; left: 1.55rem; top: .5rem; bottom: .5rem; width: 3px; background: var(--accent); opacity: .35; }
+  .days > li { position: relative; padding-left: 3.6rem; margin-bottom: 1rem; }
+  .days .day { position: absolute; left: 0; top: 0; width: 3.2rem; text-align: center; font-weight: 800; font-size: .8rem;
+               background: var(--accent); color: #fff; border-radius: 999px; padding: .25rem 0; }
+  @media (prefers-color-scheme: dark) { .days .day { color: #0c1220; } }
+  .days ul { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+  .days ul li { padding: .4rem .7rem; border-top: 1px solid var(--border); }
+  .days ul li:first-child { border-top: 0; }
+  .days .tod { display: inline-block; width: 1.3rem; }
+  /* innerer Monolog */
+  .mono-text { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: .8rem 1rem; line-height: 2; font-size: 1.02rem; }
+  .mono-text .seg { font: inherit; display: inline; padding: 0 .15rem; margin: 0; cursor: pointer; color: var(--text); background: transparent;
+                    border: 0; border-bottom: 2px dashed var(--border); border-radius: 3px; text-align: left; }
+  .mono-text .seg.found { background: var(--green-soft); border-bottom-color: var(--green); }
+  .mono-text .seg.wrong { background: var(--red-soft); border-bottom-color: var(--red); }
+  .mono-text.show-ich .w-ich { background: var(--purple-soft); color: var(--purple); font-weight: 700; border-radius: 3px; }
+  .mono-text.show-pr .w-pr { background: var(--orange-soft); color: var(--orange); font-weight: 700; border-radius: 3px; }
+  .steps { padding-left: 1.4rem; } .steps li { margin: .35rem 0; } .steps b { color: var(--accent); }
+  /* Tempus animation */
+  .tempus .t-axis { stroke: var(--text); stroke-width: 2.5; } .tempus .t-axis-f { fill: var(--text); }
+  .tempus .t-now { stroke: var(--accent); stroke-width: 3; }
+  .tempus .t-dot circle { fill: var(--orange); stroke: var(--card); stroke-width: 2; }
+  .tempus .t-ref circle { fill: var(--card); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 2; }
+  .tempus .t-ref text { fill: var(--muted); }
+  .tempus .t-arc { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .tempus .t-name { fill: var(--orange); }
+  .tempus .t-all circle { fill: var(--orange); }
+  .tempus .t-all text { fill: var(--text); font-weight: 700; }
+  @media print { .mono-text .seg { border-bottom: 0; } }
+  .konst .kill-f { fill: var(--red); }
+
+</style>
+</head>
+<body class="de">
+<header>
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Deutsch</a> › <span>Romeo und Julia</span></div>
+  <h1>🎭 Romeo und Julia</h1>
+  <p>Deutsch · Klasse 9 · Shakespeares Tragödie, Drama-Grundbegriffe, innerer Monolog</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📋 Unterricht</a>
+  <a href="#shakespeare">1 Shakespeare</a>
+  <a href="#drama">2 Drama</a>
+  <a href="#konflikt">3 Konflikt &amp; Prolog</a>
+  <a href="#handlung">4 Handlung</a>
+  <a href="#figuren">5 Figuren</a>
+  <a href="#monolog">6 Innerer Monolog</a>
+  <a href="#tempus">7 Tempus</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📋</span> Was haben wir im Unterricht gemacht?</h2>
+  <ul class="unterricht">
+    <li><a href="#shakespeare">William Shakespeare</a> – Leben, Globe Theatre, seine Zeit</li>
+    <li><a href="#konflikt">Der Ausgangskonflikt</a> – die Fehde zwischen Montague und Capulet</li>
+    <li><a href="#prolog">Der Prolog</a></li>
+    <li><a href="#handlung">Akt 1 bis 3 und weiter</a> – Inhalt Akt für Akt, Schlüsselszenen</li>
+    <li><a href="#figuren">Die Figuren Romeo und Julia</a> – Charakterisierung</li>
+    <li><a href="#konst">Weitere Figuren</a> – Amme, Lorenzo, Mercutio, Tybalt, Benvolio, Paris, Eltern</li>
+    <li>Test zu Romeo und Julia</li>
+    <li><a href="#monolog">Der innere Monolog</a> – Merkmale und Schreibanleitung</li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 Zur Wiederholung</strong>
+    Davor war das Thema <strong>Sachtexte</strong> dran – dafür gibt es eine eigene Lernseite: <a href="../sachtexte/">Sachtexte lesen und verstehen →</a>. Kurz wiederholt wird hier außerdem das <a href="#tempus">Tempus</a> (die sechs Zeitformen). Die <a href="#drama">Drama-Grundbegriffe</a> brauchst du für jede Aufgabe zum Stück.
+  </div>
+  <p class="gg">Shakespeare-Stellen stehen hier nur sinngemäß nach den gängigen deutschen Übersetzungen, nicht wörtlich. Szenenangaben wie „2,2“ bedeuten: 2. Akt, 2. Szene.</p>
+</section>
+
+<!-- ============ 1 SHAKESPEARE ============ -->
+<section id="shakespeare">
+  <h2><span class="num">1</span> William Shakespeare und seine Zeit</h2>
+  <div class="grid">
+    <div class="card"><h4>👤 Leben in Kürze</h4><ul>
+      <li>Getauft <strong>1564</strong> in <strong>Stratford-upon-Avon</strong> (England). Sein genauer Geburtstag ist nicht bekannt.</li>
+      <li>Mit 18 heiratet er Anne Hathaway, sie bekommen drei Kinder.</li>
+      <li>Ab etwa 1590 arbeitet er in <strong>London</strong> als Schauspieler und Theaterautor, später ist er Mitbesitzer einer Schauspieltruppe und des Globe Theatre.</li>
+      <li>Er schreibt fast 40 Theaterstücke – Tragödien, Komödien, Königsdramen – und 154 Sonette (Gedichte).</li>
+      <li>Gestorben <strong>1616</strong> in Stratford.</li></ul></div>
+    <div class="card"><h4>📜 Romeo und Julia</h4><ul>
+      <li>Geschrieben um <strong>1595</strong>, eine <strong>Tragödie</strong> in 5 Akten.</li>
+      <li>Ort: <strong>Verona</strong> in Italien, Romeo flieht später nach <strong>Mantua</strong>.</li>
+      <li>Die Geschichte hat Shakespeare nicht erfunden: Er nutzte als Vorlage ein englisches Versgedicht von Arthur Brooke.</li>
+      <li>Das Stück ist älter als das Globe Theatre und wurde zuerst in anderen Londoner Theatern gespielt.</li></ul></div>
+    <div class="card"><h4>👑 Seine Zeit</h4><ul>
+      <li><strong>Elisabethanisches Zeitalter:</strong> Königin Elisabeth I. regiert England von 1558 bis 1603.</li>
+      <li>Theater ist Unterhaltung für alle: vom Lehrling bis zum Adligen.</li>
+      <li>Eltern bestimmen, wen ihre Kinder heiraten – besonders Töchter müssen gehorchen.</li>
+      <li>Immer wieder bricht die <strong>Pest</strong> aus, dann bleiben die Theater geschlossen. Auch im Stück spielt die Pest eine Rolle (5,2).</li></ul></div>
+  </div>
+
+  <h3>Das Globe Theatre – tippe auf die Teile</h3>
+  <div class="info-fig" data-start="buehne">
+    <div class="figwrap"><svg class="fig globe" viewBox="0 0 360 340" role="img" aria-label="Globe Theatre von oben: Galerien, Hof, Bühne, Bühnendach, Garderobenhaus und Eingang">
+  <g class="hot" data-key="galerien" aria-label="Galerien"><path class="hl g-ring" fill-rule="evenodd" d="M201.9 41.7 L243.6 55.3 L279 81 L304.7 116.4 L318.3 158.1 L318.3 201.9 L304.7 243.6 L279 279 L243.6 304.7 L201.9 318.3 L158.1 318.3 L116.4 304.7 L81 279 L55.3 243.6 L41.7 201.9 L41.7 158.1 L55.3 116.4 L81 81 L116.4 55.3 L158.1 41.7 Z M164.7 83.2 L135.5 92.7 L110.7 110.7 L92.7 135.5 L83.2 164.7 L83.2 195.3 L92.7 224.5 L110.7 249.3 L135.5 267.3 L164.7 276.8 L195.3 276.8 L224.5 267.3 L249.3 249.3 L267.3 224.5 L276.8 195.3 L276.8 164.7 L267.3 135.5 L249.3 110.7 L224.5 92.7 L195.3 83.2 Z"/></g>
+  <g class="hot" data-key="hof" aria-label="Hof"><path class="hl g-yard" d="M195.3 83.2 L224.5 92.7 L249.3 110.7 L267.3 135.5 L276.8 164.7 L276.8 195.3 L267.3 224.5 L249.3 249.3 L224.5 267.3 L195.3 276.8 L164.7 276.8 L135.5 267.3 L110.7 249.3 L92.7 224.5 L83.2 195.3 L83.2 164.7 L92.7 135.5 L110.7 110.7 L135.5 92.7 L164.7 83.2 Z"/>
+    <g class="g-people"><circle cx="120" cy="215" r="4"/><circle cx="140" cy="245" r="4"/><circle cx="168" cy="262" r="4"/><circle cx="200" cy="258" r="4"/><circle cx="228" cy="240" r="4"/><circle cx="246" cy="212" r="4"/><circle cx="110" cy="185" r="4"/><circle cx="252" cy="182" r="4"/><circle cx="150" cy="225" r="4"/><circle cx="212" cy="226" r="4"/><circle cx="182" cy="238" r="4"/></g>
+    <text x="180" y="290" text-anchor="middle" font-size="12" font-weight="700">Hof (Stehplätze)</text></g>
+  <g class="hot" data-key="garderobe" aria-label="Garderobenhaus"><rect class="hl g-house" x="118" y="24" width="124" height="52" rx="4"/>
+    <text x="180" y="45" text-anchor="middle" font-size="11.5" font-weight="700">Garderobenhaus</text>
+    <text x="180" y="60" text-anchor="middle" font-size="10" class="muted">(„Tiring House“)</text></g>
+  <g class="hot" data-key="buehne" aria-label="Bühne"><rect class="hl g-stage" x="132" y="76" width="96" height="90" rx="2"/>
+    <rect x="166" y="128" width="28" height="16" class="g-trap"/>
+    <text x="180" y="160" text-anchor="middle" font-size="12" font-weight="700" class="g-stage-t">Bühne</text></g>
+  <g class="hot" data-key="dach" aria-label="Bühnendach"><rect class="hl g-roof" x="138" y="80" width="84" height="40" rx="2"/>
+    <text x="180" y="104" text-anchor="middle" font-size="10.5" font-weight="700">Bühnendach</text></g>
+  <g class="hot" data-key="eingang" aria-label="Eingang"><rect class="hl g-door" x="164" y="306" width="32" height="20" rx="3"/>
+    <text x="206" y="332" font-size="11" font-weight="700">Eingang</text></g>
+  <text x="300" y="300" text-anchor="middle" font-size="11" font-weight="700" class="g-ring-t">Galerien</text>
+  <text x="60" y="300" text-anchor="middle" font-size="10" class="muted">offenes Dach</text>
+  <text x="60" y="312" text-anchor="middle" font-size="10" class="muted">über dem Hof</text>
+</svg></div>
+    <p class="hint no-print">Ansicht von oben (vereinfacht). Tippe auf Bühne, Hof, Galerien, Dach, Garderobenhaus oder Eingang.</p>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="buehne"><dt>Bühne</dt><dd>Die Bühne ragt weit in den Hof hinein. Die Zuschauer stehen an drei Seiten – ganz nah am Geschehen. Es gibt kaum Kulissen: Wo und wann eine Szene spielt, erfährt man aus dem, was die Figuren sagen. Eine Falltür im Boden dient z. B. für Gräber oder Geister.</dd><dd>Alle Rollen spielen Männer – Frauenrollen wie Julia übernehmen Jungen oder junge Männer.</dd></div>
+      <div data-key="hof"><dt>Hof (Stehplätze)</dt><dd>Hier stehen die einfachen Leute, die „groundlings“. Der Stehplatz kostet nur einen Penny. Über dem Hof ist kein Dach – gespielt wird nachmittags bei Tageslicht, und bei Regen wird man nass.</dd></div>
+      <div data-key="galerien"><dt>Galerien</dt><dd>Drei Stockwerke mit überdachten Sitzplätzen rund um den Hof. Sie kosten mehr als die Stehplätze. Insgesamt passen bis zu etwa 3000 Menschen ins Theater.</dd><dd>Das Gebäude ist eigentlich kein Kreis, sondern ein Vieleck mit etwa 20 Seiten.</dd></div>
+      <div data-key="dach"><dt>Bühnendach („Himmel“)</dt><dd>Ein Dach auf Säulen schützt Schauspieler und teure Kostüme vor Regen. Seine Unterseite ist bemalt und heißt „heavens“, also Himmel.</dd></div>
+      <div data-key="garderobe"><dt>Garderobenhaus („Tiring House“)</dt><dd>Hier ziehen sich die Schauspieler um und warten auf ihren Auftritt. Durch Türen kommen sie auf die Bühne. Darüber liegt eine Galerie: Dort kann eine Figur „oben“ stehen – so wie Julia am Fenster in der berühmten Balkonszene (2,2). Das Wort „Balkon“ steht übrigens gar nicht im Stück.</dd></div>
+      <div data-key="eingang"><dt>Eingang und Geschichte</dt><dd>Das Globe wird 1599 am Südufer der Themse in London gebaut. 1613 brennt es ab: Bei einer Aufführung setzt ein Kanonenschuss das Strohdach in Brand. Ein Jahr später steht es wieder. Seit 1997 gibt es in London einen Nachbau, „Shakespeare’s Globe“.</dd></div>
+    </dl>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Shakespeare (1564–1616) ist Englands berühmtester Dramatiker. Seine Stücke liefen in offenen Theatern wie dem Globe – mit Stehplätzen im Hof, kaum Kulissen und nur männlichen Schauspielern.</div>
+</section>
+
+<!-- ============ 2 DRAMA ============ -->
+<section id="drama">
+  <h2><span class="num">2</span> Drama-Grundbegriffe</h2>
+  <p>Ein <strong>Drama</strong> ist ein Text, der für die Bühne geschrieben ist. Es gibt keinen Erzähler: Die Handlung entsteht nur durch das, was die Figuren sagen und tun.</p>
+  <div class="grid small">
+    <div class="card"><h4>Akt</h4><p>Großer Abschnitt des Dramas (auch „Aufzug“). Romeo und Julia hat <strong>5 Akte</strong>.</p></div>
+    <div class="card"><h4>Szene</h4><p>Kleinerer Abschnitt in einem Akt (auch „Auftritt“). Eine neue Szene beginnt meist, wenn Ort oder Zeit wechseln.</p></div>
+    <div class="card"><h4>Dialog</h4><p>Gespräch zwischen zwei oder mehr Figuren.</p></div>
+    <div class="card"><h4>Monolog</h4><p>Eine Figur spricht <strong>allein</strong> auf der Bühne laut ihre Gedanken aus. So erfährt das Publikum, was in ihr vorgeht.</p></div>
+    <div class="card"><h4>Regie&shy;anweisung</h4><p>Hinweise des Autors, meist kursiv oder in Klammern: wer auftritt, wo, wie gesprochen wird (<em>Nebentext</em>). Was die Figuren sagen, ist der <em>Haupttext</em>.</p></div>
+    <div class="card"><h4>Prolog</h4><p>Vorrede vor dem eigentlichen Stück. Bei Romeo und Julia spricht ein Chor 14 Verse (ein Sonett).</p></div>
+    <div class="card"><h4>Tragödie</h4><p>Trauerspiel: Die Hauptfiguren geraten in einen Konflikt, aus dem sie nicht herauskommen, und gehen am Ende zugrunde. Das Gegenteil ist die Komödie.</p></div>
+    <div class="card"><h4>Figuren&shy;konstellation</h4><p>Wie die Figuren zueinander stehen: verwandt, befreundet, verliebt, verfeindet.</p></div>
+  </div>
+
+  <h3>Aufbau in fünf Akten (nach Gustav Freytag)</h3>
+  <p>Viele klassische Dramen folgen diesem Spannungsbogen – die „Dramenkurve“ zu Romeo und Julia findest du in <a href="#handlung">Abschnitt 4</a>.</p>
+  <div class="grid small">
+    <div class="card"><h4>1 Exposition</h4><p>Einführung: Ort, Zeit, Figuren, Ausgangslage.</p></div>
+    <div class="card"><h4>2 Steigende Handlung</h4><p>Der Konflikt entwickelt sich. Das <strong>erregende Moment</strong> setzt alles in Gang.</p></div>
+    <div class="card"><h4>3 Höhepunkt</h4><p>Der Konflikt spitzt sich zu, die Handlung kippt (<strong>Wendepunkt</strong>).</p></div>
+    <div class="card"><h4>4 Fallende Handlung</h4><p>Es geht auf das Ende zu. Ein <strong>retardierendes Moment</strong> verzögert es und weckt noch einmal Hoffnung.</p></div>
+    <div class="card"><h4>5 Katastrophe</h4><p>Bei der Tragödie: der Untergang der Hauptfiguren.</p></div>
+  </div>
+
+  <h3>🎯 Übung: Welcher Begriff passt?</h3>
+  <div class="drill" id="ex-begriffe">
+    <p class="no-print">Wähle den passenden Begriff. <span class="score" aria-live="polite"></span></p>
+    <div class="row"><span>a) Julia spricht allein in ihrem Zimmer laut über ihre Angst.</span><select data-answer="Monolog" data-opts="Akt|Szene|Dialog|Monolog|Regieanweisung|Prolog|Tragödie"></select></div>
+    <div class="row"><span>b) <em>(Romeo springt über die Mauer.)</em></span><select data-answer="Regieanweisung" data-opts="Akt|Szene|Dialog|Monolog|Regieanweisung|Prolog|Tragödie"></select></div>
+    <div class="row"><span>c) Der Chor erzählt vor Beginn, worum es geht.</span><select data-answer="Prolog" data-opts="Akt|Szene|Dialog|Monolog|Regieanweisung|Prolog|Tragödie"></select></div>
+    <div class="row"><span>d) Romeo und Lorenzo sprechen über die Trauung.</span><select data-answer="Dialog" data-opts="Akt|Szene|Dialog|Monolog|Regieanweisung|Prolog|Tragödie"></select></div>
+    <div class="row"><span>e) Das Stück endet mit dem Tod der Hauptfiguren.</span><select data-answer="Tragödie" data-opts="Akt|Szene|Dialog|Monolog|Regieanweisung|Prolog|Tragödie"></select></div>
+    <div class="row"><span>f) Einer von fünf großen Abschnitten des Stücks.</span><select data-answer="Akt" data-opts="Akt|Szene|Dialog|Monolog|Regieanweisung|Prolog|Tragödie"></select></div>
+    <div class="row"><span>g) Der Ort wechselt vom Garten in Lorenzos Zelle – es beginnt eine neue …</span><select data-answer="Szene" data-opts="Akt|Szene|Dialog|Monolog|Regieanweisung|Prolog|Tragödie"></select></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Drama besteht aus Akten und Szenen, die Handlung entsteht aus Dialogen und Monologen. Regieanweisungen sind der Nebentext.</div>
+</section>
+
+<!-- ============ 3 KONFLIKT & PROLOG ============ -->
+<section id="konflikt">
+  <h2><span class="num">3</span> Ausgangskonflikt und Prolog</h2>
+  <h3>Die Fehde</h3>
+  <p>In Verona sind zwei angesehene Familien seit langer Zeit verfeindet: die <strong>Montagues</strong> und die <strong>Capulets</strong>. Warum, sagt das Stück nicht – es ist ein „alter Streit“. Schon die Diener prügeln sich auf der Straße.</p>
+  <div class="grid">
+    <div class="card"><h4>⚔ Was in 1,1 passiert</h4><ul>
+      <li>Diener beider Häuser provozieren sich, es kommt zum Kampf.</li>
+      <li>Benvolio (Montague) will Frieden stiften, Tybalt (Capulet) will kämpfen – er hasst sinngemäß das Wort „Frieden“.</li>
+      <li>Der <strong>Fürst</strong> droht: Wer den Frieden noch einmal bricht, wird mit dem <strong>Tod</strong> bestraft.</li>
+      <li>Romeo ist nicht dabei: Er ist unglücklich in Rosalinde verliebt.</li></ul></div>
+    <div class="card"><h4>💔 Zwei Konflikte</h4>
+      <p><strong>Äußerer Konflikt:</strong> der Hass zwischen den Familien.</p>
+      <p><strong>Innerer Konflikt:</strong> Romeo und Julia lieben sich – und gehören zu den Familien, die sich hassen. Liebe gegen Familie, Gefühl gegen Gehorsam.</p></div>
+  </div>
+
+  <h3 id="prolog">Der Prolog</h3>
+  <p>Vor dem ersten Akt tritt ein <strong>Chor</strong> auf und spricht 14 Verse – ein Sonett. Sinngemäß sagt er:</p>
+  <div class="box"><strong class="label">Der Prolog – sinngemäß, nicht wörtlich</strong>
+    Zwei gleich angesehene Familien im schönen Verona. Ein alter Hass bricht neu aus, Bürger vergießen Bürgerblut. Aus diesen verfeindeten Häusern stammen zwei Liebende, die unter einem Unstern stehen. Erst ihr Tod beendet den Streit der Eltern. Davon handelt das Stück – etwa zwei Stunden lang.</div>
+  <div class="grid small">
+    <div class="card"><h4>Was verrät er?</h4><p>Ort, Familien, Fehde – <strong>und das Ende</strong>: Die Liebenden sterben.</p></div>
+    <div class="card"><h4>Warum?</h4><p>Die Spannung liegt nicht im <em>Ob</em>, sondern im <em>Wie</em>: Wie kommt es dazu?</p></div>
+    <div class="card"><h4>„Unstern“</h4><p>Das Schicksal ist gegen die beiden. Viele Zufälle führen zur Katastrophe.</p></div>
+  </div>
+  <h3>🎯 Lückentext zum Prolog</h3>
+  <div class="drill" id="ex-prolog">
+    <p class="no-print">Wähle das passende Wort. <span class="score" aria-live="polite"></span></p>
+    <div class="row"><span>Der Prolog wird von einem</span><select data-answer="Chor" data-opts="Chor|Diener|Fürsten"></select><span>gesprochen.</span></div>
+    <div class="row"><span>Er besteht aus</span><select data-answer="14" data-opts="5|14|20"></select><span>Versen, einem Sonett.</span></div>
+    <div class="row"><span>Die Handlung spielt in</span><select data-answer="Verona" data-opts="London|Verona|Mantua"></select><span>.</span></div>
+    <div class="row"><span>Der Prolog verrät schon das</span><select data-answer="Ende" data-opts="Ende|Rezept|Hochzeitsdatum"></select><span>des Stücks.</span></div>
+    <div class="row"><span>Erst der</span><select data-answer="Tod" data-opts="Tod|Ball|Fürst"></select><span>der Liebenden beendet den Streit der Familien.</span></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der Ausgangskonflikt ist die Fehde der Montagues und Capulets. Der Prolog fasst die ganze Handlung vorab zusammen – auch den Tod der Liebenden.</div>
+</section>
+
+<!-- ============ 4 HANDLUNG ============ -->
+<section id="handlung">
+  <h2><span class="num">4</span> Die Handlung Akt für Akt</h2>
+  <div class="info-fig" data-start="a1" id="kurve">
+    <div class="chips no-print">
+      <button type="button" class="hot" data-key="a1">1. Akt</button>
+      <button type="button" class="hot" data-key="a2">2. Akt</button>
+      <button type="button" class="hot" data-key="a3">3. Akt</button>
+      <button type="button" class="hot" data-key="a4">4. Akt</button>
+      <button type="button" class="hot" data-key="a5">5. Akt</button>
+    </div>
+    <div class="figwrap"><svg class="fig kurve" viewBox="0 0 380 290" role="img" aria-label="Dramenkurve mit fünf Akten und anklickbaren Schlüsselszenen">
+  <defs><marker id="k-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="k-axis-f"/></marker></defs>
+  <line x1="10" y1="232" x2="10" y2="22" class="k-axis" marker-end="url(#k-arr)"/>
+  <text x="16" y="24" font-size="10" class="muted">Spannung</text>
+  <line x1="10" y1="232" x2="372" y2="232" class="k-axis"/>
+  <rect x="15" y="30" width="75" height="202" class="k-act k-act0"/>
+  <text x="52.5" y="248" text-anchor="middle" font-size="11" font-weight="700" class="acc">1. Akt</text>
+  <text x="52.5" y="262" text-anchor="middle" font-size="9.5">Exposition</text>
+  <text x="52.5" y="274" text-anchor="middle" font-size="9.5"></text>
+  <rect x="90" y="30" width="75" height="202" class="k-act k-act1"/>
+  <text x="127.5" y="248" text-anchor="middle" font-size="11" font-weight="700" class="acc">2. Akt</text>
+  <text x="127.5" y="262" text-anchor="middle" font-size="9.5">steigende</text>
+  <text x="127.5" y="274" text-anchor="middle" font-size="9.5">Handlung</text>
+  <rect x="165" y="30" width="75" height="202" class="k-act k-act0"/>
+  <text x="202.5" y="248" text-anchor="middle" font-size="11" font-weight="700" class="acc">3. Akt</text>
+  <text x="202.5" y="262" text-anchor="middle" font-size="9.5">Höhepunkt,</text>
+  <text x="202.5" y="274" text-anchor="middle" font-size="9.5">Wende</text>
+  <rect x="240" y="30" width="60" height="202" class="k-act k-act1"/>
+  <text x="270" y="248" text-anchor="middle" font-size="11" font-weight="700" class="acc">4. Akt</text>
+  <text x="270" y="262" text-anchor="middle" font-size="9.5">fallende</text>
+  <text x="270" y="274" text-anchor="middle" font-size="9.5">Handlung</text>
+  <rect x="300" y="30" width="70" height="202" class="k-act k-act0"/>
+  <text x="335" y="248" text-anchor="middle" font-size="11" font-weight="700" class="acc">5. Akt</text>
+  <text x="335" y="262" text-anchor="middle" font-size="9.5">Kata-</text>
+  <text x="335" y="274" text-anchor="middle" font-size="9.5">strophe</text>
+  <polyline class="k-line" points="14,214 32,205 72,186 112,155 148,122 196,52 226,80 254,104 284,126 318,164 352,204 368,214"/>
+  <text x="46" y="148" text-anchor="middle" font-size="8.5" class="k-note">erregendes</text><text x="46" y="159" text-anchor="middle" font-size="8.5" class="k-note">Moment ↘</text>
+  <text x="196" y="40" text-anchor="middle" font-size="8.5" class="k-note">Wendepunkt</text>
+  <text x="266" y="94" font-size="8.5" class="k-note">retardierendes Moment</text>
+  <g class="hot" data-key="s11" aria-label="Szene 1,1"><circle class="hl k-dot" cx="32" cy="205" r="8"/><text x="32" y="193" text-anchor="middle" font-size="9.5" font-weight="700">1,1</text></g>
+  <g class="hot" data-key="s15" aria-label="Szene 1,5"><circle class="hl k-dot" cx="72" cy="186" r="8"/><text x="72" y="174" text-anchor="middle" font-size="9.5" font-weight="700">1,5</text></g>
+  <g class="hot" data-key="s22" aria-label="Szene 2,2"><circle class="hl k-dot" cx="112" cy="155" r="8"/><text x="112" y="143" text-anchor="middle" font-size="9.5" font-weight="700">2,2</text></g>
+  <g class="hot" data-key="s26" aria-label="Szene 2,6"><circle class="hl k-dot" cx="148" cy="122" r="8"/><text x="148" y="110" text-anchor="middle" font-size="9.5" font-weight="700">2,6</text></g>
+  <g class="hot" data-key="s31" aria-label="Szene 3,1"><circle class="hl k-dot" cx="196" cy="52" r="8"/><text x="196" y="74" text-anchor="middle" font-size="9.5" font-weight="700">3,1</text></g>
+  <g class="hot" data-key="s35" aria-label="Szene 3,5"><circle class="hl k-dot" cx="226" cy="80" r="8"/><text x="226" y="68" text-anchor="middle" font-size="9.5" font-weight="700">3,5</text></g>
+  <g class="hot" data-key="s41" aria-label="Szene 4,1"><circle class="hl k-dot" cx="254" cy="104" r="8"/><text x="254" y="92" text-anchor="middle" font-size="9.5" font-weight="700">4,1</text></g>
+  <g class="hot" data-key="s43" aria-label="Szene 4,3"><circle class="hl k-dot" cx="284" cy="126" r="8"/><text x="284" y="114" text-anchor="middle" font-size="9.5" font-weight="700">4,3</text></g>
+  <g class="hot" data-key="s51" aria-label="Szene 5,1"><circle class="hl k-dot" cx="318" cy="164" r="8"/><text x="318" y="152" text-anchor="middle" font-size="9.5" font-weight="700">5,1</text></g>
+  <g class="hot" data-key="s53" aria-label="Szene 5,3"><circle class="hl k-dot" cx="352" cy="204" r="8"/><text x="352" y="192" text-anchor="middle" font-size="9.5" font-weight="700">5,3</text></g>
+</svg></div>
+    <p class="hint no-print">Tippe auf einen Akt oder auf einen Punkt der Kurve (Szene).</p>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="a1"><dt>1. Akt – Exposition</dt><dd>Straßenkampf in Verona, der Fürst droht mit der Todesstrafe. Romeo ist in Rosalinde verliebt. Graf Paris möchte Julia heiraten. Der Vater findet sie noch zu jung, erlaubt Paris aber, um sie zu werben; die Mutter rät Julia, sich Paris auf dem Fest anzusehen. Die Capulets geben ein Fest. Romeo geht maskiert hin, sieht Julia und verliebt sich sofort. Erst danach erfahren beide, dass sie zur verfeindeten Familie gehören.</dd></div>
+      <div data-key="a2"><dt>2. Akt – steigende Handlung</dt><dd>Romeo klettert in den Garten der Capulets. Julia steht oben am Fenster, beide gestehen sich ihre Liebe und beschließen zu heiraten. Bruder Lorenzo ist bereit, sie zu trauen – er hofft, so die Familien zu versöhnen. Die Amme bringt die Nachrichten hin und her. Am Nachmittag werden Romeo und Julia heimlich getraut.</dd></div>
+      <div data-key="a3"><dt>3. Akt – Höhepunkt und Wende</dt><dd>Tybalt fordert Romeo zum Kampf. Romeo will nicht – Tybalt ist jetzt sein Verwandter. Mercutio kämpft an seiner Stelle und wird tödlich verwundet, als Romeo dazwischengeht. Wütend tötet Romeo Tybalt. Der Fürst verbannt Romeo nach Mantua. Nach einer heimlichen Hochzeitsnacht muss Romeo fliehen. Julias Vater bestimmt, dass sie bald Paris heiraten soll. Als Julia sich weigert, droht er, sie zu verstoßen. Die Amme rät zur Heirat mit Paris – Julia vertraut ihr nicht mehr.</dd></div>
+      <div data-key="a4"><dt>4. Akt – fallende Handlung</dt><dd>Julia bittet Lorenzo verzweifelt um Hilfe. Er gibt ihr einen Schlaftrunk: Sie soll wie tot wirken, in der Familiengruft erwachen und mit Romeo nach Mantua fliehen. Romeo soll per Brief eingeweiht werden. Der Vater verlegt die Hochzeit noch einen Tag vor. Julia trinkt den Trank. Am Morgen findet die Amme sie „tot“ – aus der Hochzeit wird eine Beerdigung.</dd></div>
+      <div data-key="a5"><dt>5. Akt – Katastrophe</dt><dd>Lorenzos Brief erreicht Romeo nicht, weil der Bote wegen der Pest festgehalten wird. Romeos Diener Balthasar meldet ihm Julias Tod. Romeo kauft Gift und reitet nach Verona. In der Gruft tötet er Paris, trinkt das Gift und stirbt neben Julia. Julia erwacht, sieht den toten Romeo und ersticht sich mit seinem Dolch. Vor den Toten versöhnen sich die Familien.</dd></div>
+      <div data-key="s11"><dt>1,1 – Straßenkampf</dt><dd>Die Diener beginnen einen Streit, Tybalt heizt ihn an. Der Fürst droht jedem mit dem Tod, der den Frieden noch einmal bricht. <em>Exposition: Wir lernen die Fehde kennen.</em></dd></div>
+      <div data-key="s15"><dt>1,5 – Die Ballszene</dt><dd>Auf dem Fest der Capulets sieht Romeo Julia und verliebt sich auf den ersten Blick. Tybalt erkennt Romeo an der Stimme und will ihn mit dem Degen angreifen, doch der alte Capulet hält ihn zurück. Romeo und Julia sprechen, küssen sich – und erfahren erst danach, wer der andere ist. <em>Erregendes Moment: Jetzt beginnt die Liebesgeschichte.</em></dd></div>
+      <div data-key="s22"><dt>2,2 – Die Balkonszene</dt><dd>Nachts im Garten der Capulets. Julia steht oben am Fenster und spricht – sie glaubt, allein zu sein – über ihre Liebe. Sinngemäß: Was bedeutet schon ein Name? Romeo wäre auch ohne den Namen Montague der, den sie liebt. Romeo zeigt sich, beide gestehen sich ihre Liebe. Julia hat Bedenken, dass alles zu schnell geht, und schlägt doch die Heirat vor.</dd></div>
+      <div data-key="s26"><dt>2,6 – Die Trauung</dt><dd>In Lorenzos Zelle. Lorenzo warnt Romeo vor zu heftiger Liebe, dann traut er die beiden heimlich. Er hofft, dass die Ehe die Familien versöhnt.</dd></div>
+      <div data-key="s31"><dt>3,1 – Tod von Mercutio und Tybalt, Romeos Verbannung</dt><dd>Tybalt fordert Romeo heraus. Romeo lehnt ab, Mercutio kämpft für ihn. Als Romeo dazwischengeht, trifft Tybalt Mercutio tödlich – unter Romeos Arm hindurch. Mercutio verflucht sinngemäß beide Häuser. Romeo tötet Tybalt aus Rache. Der Fürst verbannt Romeo aus Verona. <em>Höhepunkt und Wendepunkt: Ab jetzt geht alles schief.</em></dd></div>
+      <div data-key="s35"><dt>3,5 – Abschied und Streit mit dem Vater</dt><dd>Am Morgen nach der Hochzeitsnacht muss Romeo fliehen (Lerche oder Nachtigall?). Danach soll Julia Paris heiraten. Sie weigert sich, der Vater tobt und droht, sie zu verstoßen. Die Amme rät ihr, Paris zu nehmen – Julia ist jetzt allein.</dd></div>
+      <div data-key="s41"><dt>4,1 – Lorenzos Plan</dt><dd>Julia will lieber sterben als Paris heiraten. Lorenzo gibt ihr einen Schlaftrunk, der sie wie tot erscheinen lässt. <em>Retardierendes Moment: Noch einmal gibt es Hoffnung auf ein gutes Ende.</em></dd></div>
+      <div data-key="s43"><dt>4,3 – Der Schlaftrunk</dt><dd>Allein in ihrem Zimmer hat Julia große Angst: Wirkt der Trank? Will Lorenzo sie vergiften? Wird sie in der Gruft verrückt? Dann trinkt sie für Romeo.</dd></div>
+      <div data-key="s51"><dt>5,1 – Die falsche Nachricht</dt><dd>In Mantua erfährt Romeo von Balthasar, Julia sei tot. Lorenzos Brief hat er nicht bekommen. Er kauft bei einem armen Apotheker Gift.</dd></div>
+      <div data-key="s53"><dt>5,3 – Das Ende in der Gruft</dt><dd>Paris trauert an der Gruft, Romeo tötet ihn im Kampf. Romeo küsst Julia ein letztes Mal und trinkt das Gift. Kurz darauf erwacht Julia, Lorenzo kommt zu spät und flieht. Julia ersticht sich. Lorenzo erklärt alles, die Väter reichen sich die Hand und wollen goldene Statuen der beiden errichten. <em>Katastrophe – und Versöhnung.</em></dd></div>
+    </dl>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Erregendes Moment: das Treffen auf dem Ball (1,5). Höhepunkt und Wende: Tybalts Tod und Romeos Verbannung (3,1). Retardierendes Moment: Lorenzos Plan mit dem Schlaftrunk (4,1). Katastrophe: der Tod der Liebenden (5,3).</div>
+
+  <h3>Zeitleiste: Alles geschieht in wenigen Tagen</h3>
+  <ol class="days">
+    <li><div class="day">Tag 1</div><ul>
+      <li><span class="tod">☀</span> <span class="tag">1,1</span> Straßenkampf, Drohung des Fürsten</li>
+      <li><span class="tod">🌙</span> <span class="tag">1,5</span> Ball bei den Capulets: Romeo und Julia verlieben sich</li>
+      <li><span class="tod">🌙</span> <span class="tag">2,2</span> Spät in der Nacht: Balkonszene</li></ul></li>
+    <li><div class="day">Tag 2</div><ul>
+      <li><span class="tod">☀</span> <span class="tag">2,3</span> Früh: Romeo bittet Lorenzo um die Trauung</li>
+      <li><span class="tod">☀</span> <span class="tag">2,6</span> Nachmittag: heimliche Trauung</li>
+      <li><span class="tod">☀</span> <span class="tag">3,1</span> Kurz danach: Mercutio und Tybalt sterben, Romeo wird verbannt</li>
+      <li><span class="tod">🌙</span> <span class="tag">3,4</span> Abends: Capulet verspricht Julia an Paris – Hochzeitsnacht von Romeo und Julia</li></ul></li>
+    <li><div class="day">Tag 3</div><ul>
+      <li><span class="tod">☀</span> <span class="tag">3,5</span> Morgengrauen: Romeo flieht nach Mantua, Julia soll Paris heiraten</li>
+      <li><span class="tod">☀</span> <span class="tag">4,1</span> Lorenzo gibt Julia den Schlaftrunk</li>
+      <li><span class="tod">☀</span> <span class="tag">4,2</span> Die Hochzeit mit Paris wird auf den nächsten Tag vorverlegt</li>
+      <li><span class="tod">🌙</span> <span class="tag">4,3</span> Julia trinkt den Trank</li></ul></li>
+    <li><div class="day">Tag 4</div><ul>
+      <li><span class="tod">☀</span> <span class="tag">4,5</span> Morgens: Julia wird „tot“ gefunden und in die Gruft gebracht</li>
+      <li><span class="tod">☀</span> <span class="tag">5,1</span> Romeo erfährt in Mantua von Julias „Tod“ und kauft Gift</li>
+      <li><span class="tod">🌙</span> <span class="tag">5,3</span> Nachts in der Gruft: Paris, Romeo und Julia sterben</li></ul></li>
+    <li><div class="day">Tag 5</div><ul>
+      <li><span class="tod">☀</span> <span class="tag">5,3</span> Im Morgengrauen: Lorenzo erklärt alles, die Familien versöhnen sich</li></ul></li>
+  </ol>
+  <div class="box tipp"><strong class="label">💡 Warum so schnell?</strong>Zwischen dem ersten Blick und dem Tod liegen nur wenige Tage – am Morgen des fünften Tages ist alles vorbei. Das Tempo zeigt, wie überstürzt alle handeln – die Liebenden, aber auch die Eltern und Lorenzo.</div>
+
+  <h3>🎯 Übung: Szene → Akt</h3>
+  <div class="sort-ex" id="ex-akt" data-options="1. Akt|2. Akt|3. Akt|4. Akt|5. Akt">
+    <p class="no-print">In welchem Akt passiert das? <span class="score" aria-live="polite"></span></p>
+    <div class="sort-item" data-answer="3. Akt"><p>a) Romeo tötet Tybalt.</p><div class="sort-btns no-print"></div><div class="sol">3. Akt, 1. Szene – der Wendepunkt.</div></div>
+    <div class="sort-item" data-answer="1. Akt"><p>b) Romeo und Julia küssen sich auf dem Fest.</p><div class="sort-btns no-print"></div><div class="sol">1. Akt, 5. Szene – die Ballszene.</div></div>
+    <div class="sort-item" data-answer="4. Akt"><p>c) Julia trinkt den Schlaftrunk.</p><div class="sort-btns no-print"></div><div class="sol">4. Akt, 3. Szene.</div></div>
+    <div class="sort-item" data-answer="2. Akt"><p>d) Lorenzo traut die beiden heimlich.</p><div class="sort-btns no-print"></div><div class="sol">2. Akt, 6. Szene.</div></div>
+    <div class="sort-item" data-answer="5. Akt"><p>e) Romeo kauft Gift bei einem Apotheker.</p><div class="sort-btns no-print"></div><div class="sol">5. Akt, 1. Szene.</div></div>
+    <div class="sort-item" data-answer="1. Akt"><p>f) Der Fürst droht jedem Störenfried mit dem Tod.</p><div class="sort-btns no-print"></div><div class="sol">1. Akt, 1. Szene.</div></div>
+    <div class="sort-item" data-answer="3. Akt"><p>g) Julias Vater droht, sie zu verstoßen.</p><div class="sort-btns no-print"></div><div class="sol">3. Akt, 5. Szene.</div></div>
+    <div class="sort-item" data-answer="2. Akt"><p>h) Julia steht nachts am Fenster, Romeo hört ihr zu.</p><div class="sort-btns no-print"></div><div class="sol">2. Akt, 2. Szene – die Balkonszene.</div></div>
+    <div class="sort-item" data-answer="5. Akt"><p>i) Die Väter reichen sich die Hand.</p><div class="sort-btns no-print"></div><div class="sol">5. Akt, 3. Szene.</div></div>
+    <div class="sort-item" data-answer="4. Akt"><p>j) Die Amme findet Julia scheinbar tot.</p><div class="sort-btns no-print"></div><div class="sol">4. Akt, 5. Szene.</div></div>
+  </div>
+
+  <h3>🎯 Richtig oder falsch?</h3>
+  <div class="sort-ex" id="ex-rf" data-options="richtig|falsch">
+    <p class="no-print"><span class="score" aria-live="polite"></span></p>
+    <div class="sort-item" data-answer="richtig"><p>a) Romeo kommt maskiert zum Fest der Capulets.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – nur so kann er als Montague unerkannt hinein.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Tybalt tötet Romeo im Zweikampf.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – Tybalt tötet Mercutio, Romeo tötet Tybalt.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Lorenzo hofft, dass die Ehe die Familien versöhnt.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – deshalb traut er die beiden.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Der Fürst verurteilt Romeo zum Tod.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – er verbannt ihn nach Mantua.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) Romeo erhält Lorenzos Brief, kommt aber zu spät.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – der Brief erreicht ihn nie, der Bote wird wegen der Pest festgehalten.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) Am Ende versöhnen sich die Familien.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – genau wie im Prolog angekündigt.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 FIGUREN ============ -->
+<section id="figuren">
+  <h2><span class="num">5</span> Die Figuren</h2>
+  <h3>Figurenkonstellation – tippe auf eine Figur</h3>
+  <div class="info-fig" data-start="romeo" id="konst">
+    <div class="chips no-print" id="rel-filter">
+      <button type="button" data-set="alle" aria-pressed="true">Alle</button>
+      <button type="button" data-set="liebe" aria-pressed="false">♥ Liebe</button>
+      <button type="button" data-set="freund" aria-pressed="false">Freundschaft &amp; Hilfe</button>
+      <button type="button" data-set="feind" aria-pressed="false">⚔ Tod</button>
+      <button type="button" data-set="verwandt" aria-pressed="false">Verwandtschaft</button>
+    </div>
+    <div class="figwrap"><svg class="fig konst" viewBox="0 0 360 430" role="img" aria-label="Figurenkonstellation: Haus Montague links, Haus Capulet rechts, in der Mitte Fürst, Mercutio, Paris und Lorenzo">
+  <defs><marker id="kill-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="kill-f"/></marker></defs>
+  <rect x="4" y="74" width="114" height="296" rx="12" class="box-mont"/>
+  <rect x="242" y="74" width="114" height="296" rx="12" class="box-cap"/>
+  <text x="61" y="96" text-anchor="middle" font-size="12" font-weight="800" class="t-mont">Haus Montague</text>
+  <text x="299" y="96" text-anchor="middle" font-size="12" font-weight="800" class="t-cap">Haus Capulet</text>
+  <path d="M61 370 L61 394 L299 394 L299 370" class="feud"/>
+  <text x="180" y="416" text-anchor="middle" font-size="12" font-weight="800" class="t-feud">⚔ alte Fehde zwischen den Familien</text>
+  <g class="rels"><g class="rel rel-liebe" data-set="liebe"><path d="M113 216 L247 216"/><text x="180" y="209" text-anchor="middle" font-size="9">♥ heimlich verheiratet</text></g><g class="rel rel-liebe" data-set="liebe"><path d="M222 176 L250 199"/><text x="274" y="186" text-anchor="middle" font-size="9">wirbt um</text></g><g class="rel rel-freund" data-set="freund"><path d="M140 116 L100 199"/><text x="106" y="160" text-anchor="middle" font-size="9">Freunde</text></g><g class="rel rel-freund" data-set="freund"><path d="M61 233 L61 273"/><text x="40" y="256" text-anchor="middle" font-size="9">Freunde</text></g><g class="rel rel-freund" data-set="freund"><path d="M299 273 L299 233"/><text x="322" y="256" text-anchor="middle" font-size="9">vertraut</text></g><g class="rel rel-freund" data-set="freund"><path d="M130 286 L95 233"/><text x="126" y="258" text-anchor="middle" font-size="9">hilft</text></g><g class="rel rel-freund" data-set="freund"><path d="M230 286 L265 233"/><text x="236" y="258" text-anchor="middle" font-size="9">hilft</text></g><g class="rel rel-feind" data-set="feind"><path d="M247 344 C 236 300, 232 190, 222 120" marker-end="url(#kill-arr)"/><text x="232" y="254" text-anchor="middle" font-size="9">tötet</text></g><g class="rel rel-feind" data-set="feind"><path d="M100 233 Q 130 400 252 352" marker-end="url(#kill-arr)"/><text x="152" y="362" text-anchor="middle" font-size="9">tötet</text></g><g class="rel rel-feind" data-set="feind"><path d="M113 206 L130 174" marker-end="url(#kill-arr)"/><text x="108" y="190" text-anchor="middle" font-size="9">tötet</text></g><g class="rel rel-verwandt" data-set="verwandt"><path d="M180 51 L180 91"/><text x="204" y="74" text-anchor="middle" font-size="9">verwandt</text></g><g class="rel rel-verwandt" data-set="verwandt"><path d="M246 42 L236 54 L236 156 L230 160"/><text x="213" y="140" text-anchor="middle" font-size="9">verwandt</text></g><g class="rel rel-verwandt" data-set="verwandt"><path d="M61 145 L61 199"/><text x="40" y="172" text-anchor="middle" font-size="9">Eltern</text></g><g class="rel rel-verwandt" data-set="verwandt"><path d="M299 145 L299 199"/><text x="320" y="172" text-anchor="middle" font-size="9">Eltern</text></g></g>
+  <g class="hot node f-neutral" data-key="fuerst" aria-label="Fürst Escalus"><rect class="hl" x="114" y="17" width="132" height="34" rx="8"/>
+    <text x="180" y="31" text-anchor="middle" font-size="11.5" font-weight="700">Fürst Escalus</text><text x="180" y="44" text-anchor="middle" font-size="9.5" class="muted">Herrscher von Verona</text></g>
+  <g class="hot node f-neutral" data-key="mercutio" aria-label="Mercutio"><rect class="hl" x="130" y="91" width="100" height="34" rx="8"/>
+    <text x="180" y="105" text-anchor="middle" font-size="11.5" font-weight="700">Mercutio †</text><text x="180" y="118" text-anchor="middle" font-size="9.5" class="muted">Romeos Freund</text></g>
+  <g class="hot node f-neutral" data-key="paris" aria-label="Graf Paris"><rect class="hl" x="130" y="147" width="100" height="34" rx="8"/>
+    <text x="180" y="161" text-anchor="middle" font-size="11.5" font-weight="700">Graf Paris †</text><text x="180" y="174" text-anchor="middle" font-size="9.5" class="muted">will Julia heiraten</text></g>
+  <g class="hot node f-neutral" data-key="lorenzo" aria-label="Bruder Lorenzo"><rect class="hl" x="130" y="273" width="100" height="34" rx="8"/>
+    <text x="180" y="287" text-anchor="middle" font-size="11.5" font-weight="700">Bruder Lorenzo</text><text x="180" y="300" text-anchor="middle" font-size="9.5" class="muted">Mönch, Ratgeber</text></g>
+  <g class="hot node f-mont" data-key="mont" aria-label="Herr und Frau"><rect class="hl" x="9" y="111" width="104" height="34" rx="8"/>
+    <text x="61" y="125" text-anchor="middle" font-size="11.5" font-weight="700">Herr und Frau</text><text x="61" y="138" text-anchor="middle" font-size="9.5" class="muted">Montague</text></g>
+  <g class="hot node f-mont" data-key="romeo" aria-label="Romeo"><rect class="hl" x="9" y="199" width="104" height="34" rx="8"/>
+    <text x="61" y="213" text-anchor="middle" font-size="11.5" font-weight="700">Romeo †</text><text x="61" y="226" text-anchor="middle" font-size="9.5" class="muted">Sohn</text></g>
+  <g class="hot node f-mont" data-key="benvolio" aria-label="Benvolio"><rect class="hl" x="9" y="273" width="104" height="34" rx="8"/>
+    <text x="61" y="287" text-anchor="middle" font-size="11.5" font-weight="700">Benvolio</text><text x="61" y="300" text-anchor="middle" font-size="9.5" class="muted">Cousin, Freund</text></g>
+  <g class="hot node f-mont" data-key="balthasar" aria-label="Balthasar"><rect class="hl" x="9" y="329" width="104" height="34" rx="8"/>
+    <text x="61" y="343" text-anchor="middle" font-size="11.5" font-weight="700">Balthasar</text><text x="61" y="356" text-anchor="middle" font-size="9.5" class="muted">Romeos Diener</text></g>
+  <g class="hot node f-cap" data-key="cap" aria-label="Herr und Frau"><rect class="hl" x="247" y="111" width="104" height="34" rx="8"/>
+    <text x="299" y="125" text-anchor="middle" font-size="11.5" font-weight="700">Herr und Frau</text><text x="299" y="138" text-anchor="middle" font-size="9.5" class="muted">Capulet</text></g>
+  <g class="hot node f-cap" data-key="julia" aria-label="Julia"><rect class="hl" x="247" y="199" width="104" height="34" rx="8"/>
+    <text x="299" y="213" text-anchor="middle" font-size="11.5" font-weight="700">Julia †</text><text x="299" y="226" text-anchor="middle" font-size="9.5" class="muted">Tochter</text></g>
+  <g class="hot node f-cap" data-key="amme" aria-label="Amme"><rect class="hl" x="247" y="273" width="104" height="34" rx="8"/>
+    <text x="299" y="287" text-anchor="middle" font-size="11.5" font-weight="700">Amme</text><text x="299" y="300" text-anchor="middle" font-size="9.5" class="muted">Julias Vertraute</text></g>
+  <g class="hot node f-cap" data-key="tybalt" aria-label="Tybalt"><rect class="hl" x="247" y="329" width="104" height="34" rx="8"/>
+    <text x="299" y="343" text-anchor="middle" font-size="11.5" font-weight="700">Tybalt †</text><text x="299" y="356" text-anchor="middle" font-size="9.5" class="muted">Cousin</text></g>
+</svg></div>
+    <p class="hint no-print">† = stirbt im Stück. Die Knöpfe oben zeigen die Beziehungen einzeln.</p>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="romeo"><dt>Romeo Montague</dt><dd>Sohn der Montagues. Leidenschaftlich, verliebt sich schnell – erst in Rosalinde, dann in Julia. Handelt oft vorschnell. Tötet Tybalt (3,1) und Paris (5,3), nimmt Gift und stirbt neben Julia.</dd></div>
+      <div data-key="julia"><dt>Julia Capulet</dt><dd>Einzige Tochter der Capulets, noch keine 14 Jahre alt. Zuerst gehorsam, dann immer entschlossener und mutiger. Stellt sich gegen die Eltern, nimmt den Schlaftrunk und ersticht sich am Ende mit Romeos Dolch.</dd></div>
+      <div data-key="fuerst"><dt>Fürst Escalus</dt><dd>Herrscher von Verona. Er will den Frieden und droht in 1,1 mit der Todesstrafe. In 3,1 verbannt er Romeo. Mercutio und Paris sind mit ihm verwandt – er verliert also selbst zwei Angehörige.</dd></div>
+      <div data-key="mercutio"><dt>Mercutio</dt><dd>Romeos bester Freund, Verwandter des Fürsten – gehört also zu keiner der beiden Familien. Witzig, spöttisch, spielt gern mit Worten, aber auch hitzköpfig. Kämpft für Romeo gegen Tybalt und stirbt. Sterbend verflucht er sinngemäß beide Häuser.</dd></div>
+      <div data-key="paris"><dt>Graf Paris</dt><dd>Junger Adliger, Verwandter des Fürsten. Wirbt bei Julias Vater um sie – Julia selbst fragt er kaum. Er weiß nichts von Romeo. Romeo tötet ihn an der Gruft (5,3).</dd></div>
+      <div data-key="lorenzo"><dt>Bruder Lorenzo</dt><dd>Franziskanermönch, kennt sich mit Kräutern aus, Ratgeber von Romeo und Julia. Traut sie heimlich (2,6), weil er die Familien versöhnen will. Erfindet den Plan mit dem Schlaftrunk (4,1). Sein Plan scheitert, er flieht aus der Gruft und erklärt am Ende alles.</dd></div>
+      <div data-key="mont"><dt>Herr und Frau Montague</dt><dd>Romeos Eltern. Sie sorgen sich um ihren schwermütigen Sohn (1,1), wissen aber nichts von seiner Liebe. Frau Montague stirbt aus Kummer über Romeos Verbannung (5,3). Am Ende reicht Montague dem alten Capulet die Hand.</dd></div>
+      <div data-key="cap"><dt>Herr und Frau Capulet</dt><dd>Julias Eltern. Der Vater wirkt zuerst gütig, wird aber jähzornig, als Julia Paris nicht heiraten will (3,5). Die Mutter ist kühl und hält zum Vater. Beide wissen nichts von der heimlichen Ehe.</dd></div>
+      <div data-key="benvolio"><dt>Benvolio</dt><dd>Romeos Cousin und Freund, Neffe des alten Montague. Friedlich, will Streit schlichten (1,1) und berichtet dem Fürsten in 3,1, was geschehen ist.</dd></div>
+      <div data-key="balthasar"><dt>Balthasar</dt><dd>Romeos Diener. Er bringt Romeo in Mantua die Nachricht von Julias „Tod“ (5,1) und begleitet ihn zur Gruft.</dd></div>
+      <div data-key="amme"><dt>Die Amme</dt><dd>Hat Julia großgezogen, ist ihre engste Vertraute. Redselig und derb. Hilft bei der heimlichen Heirat und überbringt Botschaften. In 3,5 rät sie Julia, Paris zu heiraten – danach vertraut Julia ihr nicht mehr.</dd></div>
+      <div data-key="tybalt"><dt>Tybalt</dt><dd>Julias Cousin, Neffe von Frau Capulet. Stolz, aggressiv, ein gefährlicher Fechter, hasst die Montagues. Erkennt Romeo auf dem Ball (1,5), fordert ihn heraus, tötet Mercutio und wird von Romeo getötet (3,1).</dd></div>
+    </dl>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Romeo und Julia stehen zwischen zwei verfeindeten Häusern. Mercutio und Paris gehören zum Fürsten, Lorenzo und die Amme helfen dem Paar – und können es am Ende nicht retten.</div>
+
+  <h3>Romeo und Julia charakterisieren</h3>
+  <div class="grid">
+    <div class="card"><h4>Romeo</h4><ul>
+      <li><strong>gefühlsbetont, schwärmerisch:</strong> leidet zuerst an der Liebe zu Rosalinde (1,1), vergisst sie sofort, als er Julia sieht (1,5).</li>
+      <li><strong>mutig, risikofreudig:</strong> klettert nachts in den Garten der Feinde (2,2).</li>
+      <li><strong>friedlich – bis zur Wut:</strong> will nicht gegen Tybalt kämpfen, tötet ihn dann aber aus Rache für Mercutio (3,1).</li>
+      <li><strong>verzweifelt, vorschnell:</strong> wirft sich bei Lorenzo weinend zu Boden (3,3), prüft Julias „Tod“ nicht nach und nimmt Gift (5,3).</li></ul></div>
+    <div class="card"><h4>Julia</h4><ul>
+      <li><strong>jung und zunächst gehorsam:</strong> noch keine 14, will sich Paris „ansehen“, wie die Mutter es wünscht (1,3).</li>
+      <li><strong>klug und nachdenklich:</strong> fürchtet in der Balkonszene, dass alles zu schnell geht (2,2).</li>
+      <li><strong>entschlossen, selbstständig:</strong> trennt sich innerlich von der Amme (3,5), widersetzt sich dem Vater, geht allein zu Lorenzo (4,1).</li>
+      <li><strong>mutig:</strong> trinkt trotz großer Angst den Trank (4,3).</li></ul></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 So schreibst du eine Charakterisierung</strong>
+    <ol style="margin:.3rem 0 0;padding-left:1.3rem">
+      <li><strong>Einleitung:</strong> Name, Alter, Familie, Stellung im Stück.</li>
+      <li><strong>Hauptteil:</strong> Eigenschaften mit Belegen (Akt, Szene): Verhalten, Gefühle und Gedanken, Beziehung zu anderen, Entwicklung im Stück.</li>
+      <li><strong>Schluss:</strong> zusammenfassen und eigene Meinung begründen.</li>
+    </ol>
+    Schreib im <strong>Präsens</strong>. <em>Direkte</em> Charakterisierung: Eine Figur sagt etwas über eine andere. <em>Indirekte</em>: Du schließt aus Handlungen und Worten auf die Eigenschaften.</div>
+
+  <h3 id="weitere">🎯 Übung: Wer ist das?</h3>
+  <div class="drill" id="ex-wer">
+    <p class="no-print">Wähle die passende Figur. <span class="score" aria-live="polite"></span></p>
+    <div class="row"><span>a) Er traut das Paar heimlich und hat den Schlaftrunk.</span><select data-answer="Lorenzo" data-opts="Amme|Benvolio|Lorenzo|Mercutio|Paris|Tybalt"></select></div>
+    <div class="row"><span>b) Sie rät Julia, Paris zu heiraten.</span><select data-answer="Amme" data-opts="Amme|Benvolio|Lorenzo|Mercutio|Paris|Tybalt"></select></div>
+    <div class="row"><span>c) Er erkennt Romeo auf dem Ball und will ihn mit dem Degen angreifen.</span><select data-answer="Tybalt" data-opts="Amme|Benvolio|Lorenzo|Mercutio|Paris|Tybalt"></select></div>
+    <div class="row"><span>d) Verwandter des Fürsten, Romeos Freund, stirbt in 3,1.</span><select data-answer="Mercutio" data-opts="Amme|Benvolio|Lorenzo|Mercutio|Paris|Tybalt"></select></div>
+    <div class="row"><span>e) Er will Julia heiraten und stirbt an der Gruft.</span><select data-answer="Paris" data-opts="Amme|Benvolio|Lorenzo|Mercutio|Paris|Tybalt"></select></div>
+    <div class="row"><span>f) Romeos Cousin, der in 1,1 Frieden stiften will.</span><select data-answer="Benvolio" data-opts="Amme|Benvolio|Lorenzo|Mercutio|Paris|Tybalt"></select></div>
+  </div>
+</section>
+
+<!-- ============ 6 INNERER MONOLOG ============ -->
+<section id="monolog">
+  <h2><span class="num">6</span> Der innere Monolog</h2>
+  <p>Ein <strong>innerer Monolog</strong> gibt wieder, was eine Figur in einem bestimmten Moment <strong>denkt und fühlt</strong> – so, als könnte man ihr in den Kopf schauen. Anders als der Monolog auf der Bühne wird er nicht laut gesprochen.</p>
+  <div class="grid small">
+    <div class="card"><h4>👤 Ich-Form</h4><p>Die Figur denkt über sich selbst: ich, mir, mich, mein.</p></div>
+    <div class="card"><h4>⏱ Präsens</h4><p>Die Gedanken laufen <em>jetzt</em> ab. Rückblicke dürfen im Perfekt stehen.</p></div>
+    <div class="card"><h4>💭 Gedanken und Gefühle</h4><p>Angst, Hoffnung, Wut, Zweifel – auch körperlich: Herzklopfen, Zittern.</p></div>
+    <div class="card"><h4>❓ Fragen</h4><p>Die Figur fragt sich selbst oder jemanden, der nicht da ist.</p></div>
+    <div class="card"><h4>❗ Ausrufe</h4><p>Kurze, heftige Sätze zeigen starke Gefühle.</p></div>
+    <div class="card"><h4>〰 Gedanken&shy;sprünge</h4><p>Abgebrochene Sätze (…), plötzlich ein neues Thema – Gedanken springen.</p></div>
+  </div>
+
+  <h3>🎯 Merkmale im Beispieltext finden</h3>
+  <p>Ein selbst geschriebener innerer Monolog aus Julias Sicht in 4,3 – kurz bevor sie den Schlaftrunk nimmt. Wähle oben ein Merkmal und tippe auf alle Sätze, die es zeigen.</p>
+  <div id="mono">
+    <div class="chips no-print" id="mono-chips">
+      <button type="button" data-f="frage" aria-pressed="true">❓ Fragen</button>
+      <button type="button" data-f="ausruf" aria-pressed="false">❗ Ausrufe</button>
+      <button type="button" data-f="sprung" aria-pressed="false">〰 Gedankensprünge</button>
+      <button type="button" data-f="gefuehl" aria-pressed="false">💭 Gefühle</button>
+      <button type="button" data-show="ich" aria-pressed="false">👤 Ich-Form zeigen</button>
+      <button type="button" data-show="pr" aria-pressed="false">⏱ Präsens zeigen</button>
+    </div>
+    <p class="score no-print" id="mono-score" aria-live="polite"></p>
+    <div class="mono-text">
+      <button type="button" class="seg" data-f="">Jetzt <span class="w-pr">bin</span> <span class="w-ich">ich</span> allein.</button>
+      <button type="button" class="seg" data-f="">Die Amme <span class="w-pr">ist</span> bei der Mutter, niemand <span class="w-pr">hört</span> mich.</button>
+      <button type="button" class="seg" data-f="">Das Fläschchen <span class="w-pr">liegt</span> kalt in <span class="w-ich">meiner</span> Hand.</button>
+      <button type="button" class="seg" data-f="frage">Was, wenn der Trank gar nicht <span class="w-pr">wirkt</span>?</button>
+      <button type="button" class="seg" data-f="frage"><span class="w-pr">Muss</span> <span class="w-ich">ich</span> dann morgen früh Paris heiraten?</button>
+      <button type="button" class="seg" data-f="ausruf">Niemals!</button>
+      <button type="button" class="seg" data-f="sprung">Lieber …</button>
+      <button type="button" class="seg" data-f="frage">Und wenn Lorenzo <span class="w-ich">mich</span> vergiften <span class="w-pr">will</span>, damit niemand von der Trauung <span class="w-pr">erfährt</span>?</button>
+      <button type="button" class="seg" data-f="">Nein, er <span class="w-pr">ist</span> ein guter Mann – er hat uns doch selbst getraut.</button>
+      <button type="button" class="seg" data-f="ausruf sprung">Aber die Gruft!</button>
+      <button type="button" class="seg" data-f="sprung"><span class="w-ich">Ich</span> <span class="w-pr">wache</span> auf, und um <span class="w-ich">mich</span> herum <span class="w-pr">liegen</span> die Knochen <span class="w-ich">meiner</span> Vorfahren, Tybalt frisch begraben …</button>
+      <button type="button" class="seg" data-f="gefuehl"><span class="w-ich">Mir</span> <span class="w-pr">wird</span> ganz schwindlig.</button>
+      <button type="button" class="seg" data-f="gefuehl"><span class="w-ich">Mein</span> Herz <span class="w-pr">schlägt</span> bis in die Ohren.</button>
+      <button type="button" class="seg" data-f="frage sprung">Romeo, wo <span class="w-pr">bist</span> du jetzt?</button>
+      <button type="button" class="seg" data-f="frage"><span class="w-pr">Denkst</span> du an <span class="w-ich">mich</span>?</button>
+      <button type="button" class="seg" data-f="gefuehl"><span class="w-ich">Ich</span> <span class="w-pr">habe</span> solche Angst – und doch <span class="w-pr">darf</span> <span class="w-ich">ich</span> nicht länger warten.</button>
+      <button type="button" class="seg" data-f="ausruf">Romeo, für dich!</button>
+    </div>
+    <div class="print-only gg">Lösung: Fragen – „Was, wenn …“, „Muss ich …“, „Und wenn Lorenzo …“, „Romeo, wo bist du jetzt?“, „Denkst du an mich?“ · Ausrufe – „Niemals!“, „Aber die Gruft!“, „Romeo, für dich!“ · Gedankensprünge – „Lieber …“, „Aber die Gruft!“, „Ich wache auf … frisch begraben …“, „Romeo, wo bist du jetzt?“ · Gefühle – „Mir wird ganz schwindlig.“, „Mein Herz schlägt …“, „Ich habe solche Angst …“</div>
+  </div>
+
+  <h3>Schreibanleitung: So schreibst du einen inneren Monolog</h3>
+  <ol class="steps">
+    <li><b>Situation klären:</b> Welche Figur? Welche Szene? Was ist gerade passiert, was weiß die Figur – und was weiß sie <em>nicht</em>?</li>
+    <li><b>Gefühle sammeln:</b> Notiere Stichwörter: Angst, Wut, Sehnsucht, Zweifel, Hoffnung …</li>
+    <li><b>Mitten hinein:</b> Beginne direkt in den Gedanken, ohne Einleitung („Jetzt bin ich allein.“).</li>
+    <li><b>Ich-Form und Präsens:</b> Rückblicke im Perfekt („er hat uns getraut“).</li>
+    <li><b>Lebendig schreiben:</b> Fragen, Ausrufe, kurze Sätze, abgebrochene Gedanken (…), Gedankensprünge.</li>
+    <li><b>Zur Figur passend:</b> Sprache, Alter und Wissen der Figur beachten. Nichts erfinden, was dem Stück widerspricht.</li>
+    <li><b>Schluss:</b> mit einer Entscheidung, einem Vorsatz oder einer offenen Frage enden.</li>
+    <li><b>Überarbeiten:</b> Alle Merkmale drin? Keine Redebegleitsätze wie „dachte sie“?</li>
+  </ol>
+  <div class="box tipp"><strong class="label">💡 Gute Momente für einen inneren Monolog</strong>Romeo nach Tybalts Tod (3,1) · Julia nach dem Streit mit dem Vater (3,5) · Lorenzo, als er von Romeos Verbannung hört · Romeo in Mantua, als Balthasar die Nachricht bringt (5,1).</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Innerer Monolog = stummes Selbstgespräch in Ich-Form und Präsens, mit Gefühlen, Fragen, Ausrufen und Gedankensprüngen.</div>
+</section>
+
+<!-- ============ 7 TEMPUS ============ -->
+<section id="tempus">
+  <h2><span class="num">7</span> Wiederholung: Tempus – die sechs Zeitformen</h2>
+  <div class="anim">
+    <div class="figwrap anim-live"><svg class="fig anim-svg tempus" viewBox="0 0 360 200" role="img" aria-label="Zeitstrahl der sechs Zeitformen">
+  <defs><marker id="t-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="t-axis-f"/></marker></defs>
+  <text class="t-sent" x="180" y="26" text-anchor="middle" font-size="14" font-weight="700"></text>
+  <text class="t-form muted" x="180" y="46" text-anchor="middle" font-size="11"></text>
+  <line x1="12" y1="130" x2="348" y2="130" class="t-axis" marker-end="url(#t-arr)"/>
+  <line x1="200" y1="112" x2="200" y2="148" class="t-now"/>
+  <text x="200" y="164" text-anchor="middle" font-size="10.5" font-weight="700" class="acc">jetzt</text>
+  <text x="80" y="168" text-anchor="middle" font-size="10.5" class="muted">Vergangenheit</text>
+  <text x="300" y="164" text-anchor="middle" font-size="10.5" class="muted">Zukunft</text>
+  <g class="t-ref"><circle r="6" cx="0" cy="130"/><text y="147" text-anchor="middle" font-size="9" x="0"></text></g>
+  <path class="t-arc" d=""/>
+  <g class="t-all"></g>
+  <g class="t-dot"><circle r="9" cx="0" cy="130"/></g>
+  <text class="t-name" x="0" y="100" text-anchor="middle" font-size="12.5" font-weight="800"></text>
+  <text class="t-step muted" x="350" y="192" text-anchor="end" font-size="9.5"></text>
+</svg></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary an-play">▶ Start</button>
+      <input type="range" class="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="t-cap" aria-live="polite"></p>
+  </div>
+  <div class="grid small">
+    <div class="card"><h4>Präsens</h4><p>Gegenwart, auch Allgemeingültiges</p><p><em>Romeo flieht. · Julia liest.</em></p><p class="gg">Personalform des Verbs</p></div>
+    <div class="card"><h4>Präteritum</h4><p>Vergangenheit, vor allem in Erzählungen</p><p><em>Romeo floh. · Julia las.</em></p><p class="gg">einfache Vergangenheitsform</p></div>
+    <div class="card"><h4>Perfekt</h4><p>Vergangenheit, vor allem beim Sprechen</p><p><em>Romeo ist geflohen. · Julia hat gelesen.</em></p><p class="gg">haben/sein im Präsens + Partizip II</p></div>
+    <div class="card"><h4>Plusquam&shy;perfekt</h4><p>Vorvergangenheit: noch früher als etwas Vergangenes</p><p><em>Romeo war geflohen. · Julia hatte gelesen.</em></p><p class="gg">haben/sein im Präteritum + Partizip II</p></div>
+    <div class="card"><h4>Futur I</h4><p>Zukunft, auch Vermutung</p><p><em>Romeo wird fliehen. · Julia wird lesen.</em></p><p class="gg">werden + Infinitiv</p></div>
+    <div class="card"><h4>Futur II</h4><p>In der Zukunft schon abgeschlossen</p><p><em>Romeo wird geflohen sein. · Julia wird gelesen haben.</em></p><p class="gg">werden + Partizip II + sein/haben</p></div>
+  </div>
+  <h3>🎯 Welche Zeitform ist das?</h3>
+  <div class="drill" id="ex-tempus">
+    <p class="no-print"><span class="score" aria-live="polite"></span></p>
+    <div class="row"><span>a) Tybalt hatte Mercutio verletzt.</span><select data-answer="Plusquamperfekt" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>b) Julia trinkt den Trank.</span><select data-answer="Präsens" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>c) Der Bote wird den Brief bis morgen gebracht haben.</span><select data-answer="Futur II" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>d) Romeo ist nach Mantua geritten.</span><select data-answer="Perfekt" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>e) Die Amme rief nach Julia.</span><select data-answer="Präteritum" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>f) Paris wird Julia heiraten.</span><select data-answer="Futur I" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+  </div>
+  <h3>🎯 Ausfülltabelle: Präteritum und Perfekt</h3>
+  <div class="drill fill-table" id="ex-formen" style="--cols:3">
+    <p class="no-print">Schreib die Form mit Pronomen. <span class="score" aria-live="polite"></span> <button type="button" class="btn show-sol">Lösung zeigen</button></p>
+    <div class="row head"><span>Präsens</span><span>Präteritum</span><span>Perfekt</span></div>
+    <div class="row"><span>sie läuft</span><input type="text" data-answer="sie lief" aria-label="Präteritum von sie läuft"><input type="text" data-answer="sie ist gelaufen" aria-label="Perfekt von sie läuft"></div>
+    <div class="row"><span>er nimmt</span><input type="text" data-answer="er nahm" aria-label="Präteritum von er nimmt"><input type="text" data-answer="er hat genommen" aria-label="Perfekt von er nimmt"></div>
+    <div class="row"><span>ich denke</span><input type="text" data-answer="ich dachte" aria-label="Präteritum von ich denke"><input type="text" data-answer="ich habe gedacht" aria-label="Perfekt von ich denke"></div>
+    <div class="row"><span>wir treffen</span><input type="text" data-answer="wir trafen" aria-label="Präteritum von wir treffen"><input type="text" data-answer="wir haben getroffen" aria-label="Perfekt von wir treffen"></div>
+    <div class="row"><span>du stirbst</span><input type="text" data-answer="du starbst" aria-label="Präteritum von du stirbst"><input type="text" data-answer="du bist gestorben" aria-label="Perfekt von du stirbst"></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Drei einfache Zeitformen (Präsens, Präteritum, Futur I) und drei zusammengesetzte (Perfekt, Plusquamperfekt, Futur II). Zusammengesetzte Formen bildest du mit haben, sein oder werden.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Nenne drei Stationen aus Shakespeares Leben.</summary>
+    <div class="loesung">Getauft 1564 in Stratford-upon-Avon · ab etwa 1590 Schauspieler und Autor in London · Mitbesitzer des Globe Theatre · fast 40 Stücke und 154 Sonette · gestorben 1616 in Stratford.</div></details>
+  <details><summary>2. Beschreibe drei Besonderheiten des Globe Theatre.</summary>
+    <div class="loesung">Offener Hof mit billigen Stehplätzen, überdachte Galerien mit Sitzplätzen, Bühne ragt in den Hof, kaum Kulissen, Aufführung bei Tageslicht, nur männliche Schauspieler.</div></details>
+  <details><summary>3. Was ist der Ausgangskonflikt des Stücks?</summary>
+    <div class="loesung">Die alte Fehde zwischen den Familien Montague und Capulet in Verona. Romeo und Julia lieben sich, obwohl ihre Familien verfeindet sind.</div></details>
+  <details><summary>4. Warum verrät der Prolog schon das Ende?</summary>
+    <div class="loesung">Die Spannung entsteht nicht aus der Frage, <em>ob</em> die Liebenden sterben, sondern <em>wie</em> es dazu kommt. Das Publikum verfolgt, wie sich das Unglück Schritt für Schritt aufbaut.</div></details>
+  <details><summary>5. Ordne die Szenen 1,5 · 3,1 · 4,1 · 5,3 den Teilen der Dramenkurve zu.</summary>
+    <div class="loesung">1,5 erregendes Moment · 3,1 Höhepunkt/Wendepunkt · 4,1 retardierendes Moment · 5,3 Katastrophe.</div></details>
+  <details><summary>6. Warum ist 3,1 der Wendepunkt?</summary>
+    <div class="loesung">Bis dahin läuft alles für das Paar: Sie sind verheiratet. Mit Mercutios und Tybalts Tod und Romeos Verbannung kippt die Handlung – ab jetzt führt alles in die Katastrophe.</div></details>
+  <details><summary>7. Wer trägt Schuld am Tod der Liebenden? Nenne mindestens drei Gründe.</summary>
+    <div class="loesung">Mehrere Antworten sind möglich, wenn du sie begründest: die Fehde der Familien, Romeos vorschnelles Handeln, der Vater, der Julia zur Heirat zwingt, Lorenzos riskanter Plan, die Amme, die Julia im Stich lässt, und der Zufall – der Brief erreicht Romeo nicht.</div></details>
+  <details><summary>8. Charakterisiere Julia in drei Sätzen mit Belegen.</summary>
+    <div class="loesung">Beispiel: Julia ist am Anfang ein gehorsames Mädchen von noch nicht 14 Jahren, das sich Paris ansehen will, weil die Mutter es wünscht (1,3). Sie ist klug und vorsichtig, denn sie fürchtet in der Balkonszene, dass alles zu schnell geht (2,2). Im Lauf des Stücks wird sie selbstständig und mutig: Sie widersetzt sich dem Vater und nimmt trotz großer Angst den Schlaftrunk (3,5; 4,3).</div></details>
+  <details><summary>9. Was unterscheidet einen Monolog im Drama von einem inneren Monolog?</summary>
+    <div class="loesung">Den Monolog spricht eine Figur laut allein auf der Bühne. Der innere Monolog ist ein stummes Gedankenspiel – man „hört“ nur die Gedanken.</div></details>
+  <details><summary>10. Nenne sechs Merkmale des inneren Monologs.</summary>
+    <div class="loesung">Ich-Form, Präsens, Gedanken und Gefühle, Fragen, Ausrufe, Gedankensprünge (auch abgebrochene Sätze, kurze Sätze, keine Redebegleitsätze).</div></details>
+  <details><summary>11. Setze ins Plusquamperfekt und ins Futur II: „Romeo kauft Gift.“</summary>
+    <div class="loesung">Plusquamperfekt: Romeo hatte Gift gekauft. · Futur II: Romeo wird Gift gekauft haben.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Wichtiges über Shakespeares Leben und seine Zeit sagen.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Globe Theatre beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Drama-Grundbegriffe: Akt, Szene, Dialog, Monolog, Regieanweisung, Prolog, Tragödie.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Aufbau eines Dramas in fünf Akten erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Ausgangskonflikt und den Inhalt des Prologs wiedergeben.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Inhalt jedes Akts kurz zusammenfassen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Schlüsselszenen: Ball, Balkon, Trauung, 3,1, Schlaftrunk, Ende.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Figurenkonstellation erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Romeo und Julia mit Belegen charakterisieren.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Nebenfiguren und ihre Rolle beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Merkmale des inneren Monologs.</label></li>
+    <li><label><input type="checkbox"> Ich kann einen inneren Monolog aus Sicht einer Figur schreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann die sechs Zeitformen bilden und erkennen.</label></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../">← zurück zu Deutsch</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  // Shared helpers for the learning pages: exercises, click infos, flip cards, animation, checklist.
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function norm(s) { return String(s).trim().toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, " ").replace(/[.!]$/, ""); }
+
+  // ---------- 1) choice buttons: .sort-ex[data-options] > .sort-item[data-answer] ----------
+  $$(".sort-ex").forEach(function (ex) {
+    var labels = ex.getAttribute("data-options").split("|");
+    var items = $$(".sort-item", ex), score = $(".score", ex);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- 2) drills: select[data-answer] / input[data-answer], instant feedback ----------
+  $$(".drill").forEach(function (ex) {
+    var fields = $$("select[data-answer], input[data-answer]", ex), score = $(".score", ex);
+    fields.forEach(function (f) {
+      if (f.tagName === "SELECT" && f.hasAttribute("data-opts")) {
+        ["–"].concat(f.getAttribute("data-opts").split("|")).forEach(function (o, i) {
+          var op = document.createElement("option"); op.value = i ? o : ""; op.textContent = o; f.appendChild(op);
+        });
+      }
+      // in fill tables keep field, mark and print answer together in one grid cell
+      if (f.closest(".fill-table") && f.parentElement.classList.contains("row")) {
+        var cell = document.createElement("span"); cell.className = "cell";
+        f.parentNode.insertBefore(cell, f); cell.appendChild(f);
+      }
+      var mark = document.createElement("span"); mark.className = "mark"; mark.setAttribute("aria-hidden", "true");
+      var pa = document.createElement("span"); pa.className = "print-ans"; pa.textContent = " " + f.getAttribute("data-answer").split("|")[0];
+      f.insertAdjacentElement("afterend", pa); f.insertAdjacentElement("afterend", mark);
+      f.addEventListener("change", function () { check(f, mark); upd(); });
+    });
+    function check(f, mark) {
+      var v = norm(f.value);
+      f.classList.remove("ok", "bad"); mark.classList.remove("ok", "bad"); mark.textContent = "";
+      if (!v) { f.removeAttribute("aria-invalid"); return; }
+      var ok = f.getAttribute("data-answer").split("|").some(function (a) { return norm(a) === v; });
+      f.classList.add(ok ? "ok" : "bad"); mark.classList.add(ok ? "ok" : "bad"); mark.textContent = ok ? "✓" : "✗";
+      f.setAttribute("aria-invalid", ok ? "false" : "true");
+    }
+    function upd() {
+      if (!score) return;
+      var right = fields.filter(function (f) { return f.classList.contains("ok"); }).length;
+      var done = fields.filter(function (f) { return f.value; }).length;
+      score.textContent = done ? right + " von " + fields.length + " richtig" + (right === fields.length ? " – super! 🎉" : "") : "";
+    }
+    var solve = $(".show-sol", ex);
+    if (solve) solve.addEventListener("click", function () {
+      fields.forEach(function (f) { f.value = f.getAttribute("data-answer").split("|")[0]; f.dispatchEvent(new Event("change")); });
+    });
+    upd();
+  });
+
+  // ---------- 3) click infos: .info-fig contains .hot[data-key], .info-panel and dl.info-list ----------
+  $$(".info-fig").forEach(function (fig) {
+    var panel = $(".info-panel", fig), list = $(".info-list", fig), hots = $$(".hot", fig);
+    function show(key) {
+      var d = $('[data-key="' + key + '"]', list);
+      hots.forEach(function (h) { h.classList.toggle("sel", h.getAttribute("data-key") === key); if (h.tagName === "BUTTON") h.setAttribute("aria-pressed", h.getAttribute("data-key") === key ? "true" : "false"); });
+      panel.innerHTML = "<h4>" + $("dt", d).innerHTML + "</h4>" + $$("dd", d).map(function (x) { return "<p>" + x.innerHTML + "</p>"; }).join("");
+      fig.dispatchEvent(new CustomEvent("infoshow", { detail: key }));
+    }
+    hots.forEach(function (h) {
+      if (h.tagName !== "BUTTON") { h.setAttribute("tabindex", "0"); h.setAttribute("role", "button"); }
+      h.addEventListener("click", function () { show(h.getAttribute("data-key")); });
+      h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(h.getAttribute("data-key")); } });
+    });
+    panel.setAttribute("aria-live", "polite");
+    if (fig.hasAttribute("data-start")) show(fig.getAttribute("data-start"));
+  });
+
+  // ---------- 4) flip cards ----------
+  $$(".flip").forEach(function (b) {
+    b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
+  });
+  $$("[data-flip-all]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var cards = $$(".flip", document.getElementById(b.getAttribute("data-flip-all")));
+      var to = cards.some(function (c) { return c.getAttribute("aria-pressed") !== "true"; }) ? "true" : "false";
+      cards.forEach(function (c) { c.setAttribute("aria-pressed", to); });
+    });
+  });
+
+  // ---------- 5) animation: frame(t) is a pure function of t in [0,1]; print shows the end frame ----------
+  function makeAnim(root, frame, dur) {
+    var svg = $(".anim-svg", root), play = $(".an-play", root), slider = $(".an-t", root);
+    var t = 0, run = false, last = 0;
+    function set(v) { t = Math.max(0, Math.min(1, v)); slider.value = Math.round(t * 1000); frame(t); }
+    function tick(now) {
+      if (!run) return;
+      var dt = last ? now - last : 0; last = now;
+      if (t >= 1) { run = false; play.textContent = "▶ Nochmal"; return; }
+      set(t + dt / dur);
+      requestAnimationFrame(tick);
+    }
+    play.addEventListener("click", function () {
+      if (run) { run = false; play.textContent = "▶ Weiter"; return; }
+      if (t >= 1) set(0);
+      run = true; last = 0; play.textContent = "⏸ Pause"; requestAnimationFrame(tick);
+    });
+    slider.addEventListener("input", function () { run = false; play.textContent = "▶ Start"; set(slider.value / 1000); });
+    // static print copy of the end frame
+    frame(1);
+    var copy = svg.cloneNode(true); copy.classList.remove("anim-svg"); copy.removeAttribute("id");
+    var pw = document.createElement("div"); pw.className = "figwrap print-only"; pw.appendChild(copy);
+    svg.closest(".anim-live").insertAdjacentElement("afterend", pw);
+    set(0);
+    return { set: set };
+  }
+
+  // ---------- 6) checklist with progress ----------
+  function checklist(key) {
+    var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+    function update() {
+      var st = [], done = 0;
+      boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+      bar.style.width = (done / boxes.length * 100) + "%";
+      ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+      try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {}
+    }
+    update();
+  }
+
+  // ---------- figure constellation: relation filter ----------
+  var konst = $(".konst");
+  $$("#rel-filter button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var set = b.getAttribute("data-set");
+      $$("#rel-filter button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      konst.classList.toggle("filtered", set !== "alle");
+      $$(".rel", konst).forEach(function (r) { r.classList.toggle("on", r.getAttribute("data-set") === set); });
+    });
+  });
+
+  // ---------- inner monologue: find sentences with a feature ----------
+  var NAMES = { frage: "Fragen", ausruf: "Ausrufe", sprung: "Gedankensprünge", gefuehl: "Gefühlssätze" };
+  var segs = $$("#mono .seg"), monoText = $("#mono .mono-text"), monoScore = $("#mono-score");
+  var cur = "frage", found = { frage: [], ausruf: [], sprung: [], gefuehl: [] };
+  function has(s, f) { return (" " + s.getAttribute("data-f") + " ").indexOf(" " + f + " ") >= 0; }
+  function paintMono() {
+    var need = segs.filter(function (s) { return has(s, cur); }).length;
+    segs.forEach(function (s, i) { s.classList.toggle("found", found[cur].indexOf(i) >= 0); s.classList.remove("wrong"); });
+    monoScore.textContent = found[cur].length + " von " + need + " " + NAMES[cur] + " gefunden" + (found[cur].length === need ? " – alle! 🎉" : "");
+  }
+  segs.forEach(function (s, i) {
+    s.addEventListener("click", function () {
+      if (has(s, cur)) { if (found[cur].indexOf(i) < 0) found[cur].push(i); paintMono(); }
+      else { s.classList.add("wrong"); setTimeout(function () { s.classList.remove("wrong"); }, 900); }
+    });
+  });
+  $$("#mono-chips button[data-f]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      cur = b.getAttribute("data-f");
+      $$("#mono-chips button[data-f]").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      paintMono();
+    });
+  });
+  $$("#mono-chips button[data-show]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      monoText.classList.toggle("show-" + b.getAttribute("data-show"), on);
+    });
+  });
+  paintMono();
+
+  // ---------- tempus timeline animation ----------
+  var TENSES = [
+    { n: "Präsens", x: 200, s: "Romeo flieht nach Mantua.", f: "Personalform des Verbs", c: "Präsens: Es passiert jetzt. Auch für Dinge, die immer gelten." },
+    { n: "Präteritum", x: 125, s: "Romeo floh nach Mantua.", f: "einfache Vergangenheitsform", c: "Präteritum: Es ist vorbei. Typisch für geschriebene Erzählungen." },
+    { n: "Perfekt", x: 125, s: "Romeo ist nach Mantua geflohen.", f: "sein/haben im Präsens + Partizip II", c: "Perfekt: ebenfalls vorbei – gleiche Zeitstufe wie das Präteritum, typisch beim Sprechen." },
+    { n: "Plusquamperfekt", x: 60, ref: 125, rl: "danach: Präteritum", s: "Romeo war nach Mantua geflohen.", f: "sein/haben im Präteritum + Partizip II", c: "Plusquamperfekt: noch früher als ein anderes vergangenes Ereignis (Vorvergangenheit)." },
+    { n: "Futur I", x: 270, s: "Romeo wird nach Mantua fliehen.", f: "werden + Infinitiv", c: "Futur I: Es passiert später. Auch für Vermutungen." },
+    { n: "Futur II", x: 282, ref: 332, rl: "bis morgen", s: "Romeo wird nach Mantua geflohen sein.", f: "werden + Partizip II + sein/haben", c: "Futur II: Zu einem Zeitpunkt in der Zukunft ist es schon abgeschlossen." },
+  ];
+  var tsvg = $(".tempus"), SEG = TENSES.length + 1;
+  var tAll = $(".t-all", tsvg), tDot = $(".t-dot", tsvg), tRef = $(".t-ref", tsvg), tArc = $(".t-arc", tsvg);
+  var NS = "http://www.w3.org/2000/svg";
+  [[60, "Plusquamperfekt", 108], [125, "Präteritum", 90], [125, "Perfekt", 108], [200, "Präsens", 108], [262, "Futur I", 108], [318, "Futur II", 90]].forEach(function (a) {
+    var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", a[0]); c.setAttribute("cy", 130); c.setAttribute("r", 6); tAll.appendChild(c);
+    var t = document.createElementNS(NS, "text"); t.setAttribute("x", a[0]); t.setAttribute("y", a[2]); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "9.5"); t.textContent = a[1]; tAll.appendChild(t);
+  });
+  function ease(p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+  function tframe(t) {
+    var idx = Math.min(SEG - 1, Math.floor(t * SEG)), p = Math.min(1, t * SEG - idx);
+    if (t >= 1) { idx = SEG - 1; p = 1; }
+    var sent = $(".t-sent", tsvg), form = $(".t-form", tsvg), name = $(".t-name", tsvg), step = $(".t-step", tsvg), cap = $("#t-cap");
+    step.textContent = "Schritt " + (idx + 1) + " von " + SEG;
+    if (idx === SEG - 1) {
+      tAll.style.display = ""; tDot.style.display = "none"; tRef.style.display = "none"; tArc.style.display = "none"; name.textContent = "";
+      sent.textContent = "Alle sechs Zeitformen auf einen Blick"; form.textContent = "Präteritum und Perfekt: gleiche Zeitstufe";
+      cap.textContent = "Überblick: Vorvergangenheit – Vergangenheit – Gegenwart – Zukunft.";
+      return;
+    }
+    var T = TENSES[idx], prevX = idx ? TENSES[idx - 1].x : 200;
+    var x = prevX + (T.x - prevX) * ease(Math.min(1, p / .35));
+    tAll.style.display = "none"; tDot.style.display = "";
+    tDot.firstElementChild.setAttribute("cx", x);
+    var show = (idx === 0 || p >= .35) ? 1 : 0;
+    sent.textContent = T.s; sent.style.opacity = show; form.textContent = T.f; form.style.opacity = show;
+    name.textContent = T.n; name.setAttribute("x", Math.max(48, Math.min(312, x))); name.style.opacity = show;
+    if (T.ref && show) {
+      tRef.style.display = ""; tArc.style.display = "";
+      tRef.firstElementChild.setAttribute("cx", T.ref);
+      var rt = tRef.lastElementChild; rt.setAttribute("x", Math.min(320, T.ref)); rt.textContent = T.rl;
+      tArc.setAttribute("d", "M" + T.x + " 120 Q " + (T.x + T.ref) / 2 + " 104 " + T.ref + " 120");
+    } else { tRef.style.display = "none"; tArc.style.display = "none"; }
+    cap.textContent = T.c;
+  }
+  makeAnim($("#tempus .anim"), tframe, 21000);
+
+  checklist("deutsch9-romeo-julia-check");
+
+})();
+</script>
+</body>
+</html>
