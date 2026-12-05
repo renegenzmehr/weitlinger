@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 2 · Biologie 9 · Das Auge</title>
+<style>
+:root{
+  --bg:#f5f8f2; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#dbe3d3;
+  --accent:#4d7c0f; --accent-soft:#eef6e0; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141a12; --card:#1d2419; --text:#e6e8ee; --muted:#9aa3b5; --line:#34402c;
+    --accent:#a3d65c; --accent-soft:#26331a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141a12; --card:#1d2419; --text:#e6e8ee; --muted:#9aa3b5; --line:#34402c;
+  --accent:#a3d65c; --accent-soft:#26331a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#365314,#4d7c0f 60%,#65a30d);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#15200b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#15200b}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#15200b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#15200b}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+}
+
+.figwrap{margin:8px 0 12px}
+.figwrap > svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.figwrap.narrow > svg{max-width:420px}
+.figcap{font-size:.9rem;color:var(--muted);text-align:center;margin:4px 0 0}
+.lbl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:22px}
+.lbl-grid .row .q{flex:0 0 auto;font-weight:700}
+.wortliste{margin:6px 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:8px;font-size:.95rem}
+.gaptext{line-height:2;margin:6px 0 10px}
+.gap{display:inline-block;min-width:2.2em;padding:0 6px;border-bottom:2px solid var(--accent);font-weight:700;text-align:center}
+@media print{
+  .lbl-grid .ctl:has(.lines) select,.sel-print-line select{display:none}
+  .lbl-grid .lines,.sel-print-line .lines{display:inline-block;width:11em;vertical-align:bottom}
+  .lbl-grid .lines span,.sel-print-line .lines span{height:1.4em}
+  .figwrap > svg{max-width:15cm}
+}
+:root{--e-sclera: #f4f1ea; --e-sclera-s: #a89f8c; --e-chor: #a54848; --e-ret: #f2a65a; --e-vit: #eaf4fb; --e-cor: #cfe6f6; --e-cor-s: #4f8fc9; --e-aq: #e2f1fb; --e-iris: #8b5a2b; --e-lens: #fff3c4; --e-lens-s: #c9a227; --e-cil: #d86a6a; --e-cil-s: #9c3838; --e-fib: #6b7280; --e-mus: #e7a3a3; --e-mus-s: #b05a5a; --e-nerve: #e2b007; --e-nerve-s: #a07a00; --e-mac: #f5c400; --e-blind: #f8fafc; --e-lead: #3a4150; --e-badge: #ffffff; --e-badge-t: #1f2430; --e-hl: #f59e0b; --e-ray: #e8a400; --e-img: #d9480f; --e-imp: #f59e0b; --f-text:#1f2430; --f-line:#3a4150;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--e-sclera: #c9c2b2; --e-sclera-s: #9a9384; --e-chor: #8a3a3a; --e-ret: #b8742f; --e-vit: #1c2a36; --e-cor: #24476a; --e-cor-s: #7fb2f0; --e-aq: #1e3550; --e-iris: #b98552; --e-lens: #5a4d1c; --e-lens-s: #e8c547; --e-cil: #b65454; --e-cil-s: #f0a0a0; --e-fib: #b8bec8; --e-mus: #7a3e3e; --e-mus-s: #e09a9a; --e-nerve: #c99a06; --e-nerve-s: #f5c518; --e-mac: #f5c518; --e-blind: #0f1115; --e-lead: #c9ced8; --e-badge: #1b2427; --e-badge-t: #eef1f4; --e-hl: #fbbf24; --e-ray: #fcd34d; --e-img: #fb923c; --e-imp: #fbbf24; --f-text:#e6eaec; --f-line:#c9ced8;}}
+:root[data-theme="dark"]{--e-sclera: #c9c2b2; --e-sclera-s: #9a9384; --e-chor: #8a3a3a; --e-ret: #b8742f; --e-vit: #1c2a36; --e-cor: #24476a; --e-cor-s: #7fb2f0; --e-aq: #1e3550; --e-iris: #b98552; --e-lens: #5a4d1c; --e-lens-s: #e8c547; --e-cil: #b65454; --e-cil-s: #f0a0a0; --e-fib: #b8bec8; --e-mus: #7a3e3e; --e-mus-s: #e09a9a; --e-nerve: #c99a06; --e-nerve-s: #f5c518; --e-mac: #f5c518; --e-blind: #0f1115; --e-lead: #c9ced8; --e-badge: #1b2427; --e-badge-t: #eef1f4; --e-hl: #fbbf24; --e-ray: #fcd34d; --e-img: #fb923c; --e-imp: #fbbf24; --f-text:#e6eaec; --f-line:#c9ced8;}
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--e-sclera: #f4f1ea; --e-sclera-s: #a89f8c; --e-chor: #a54848; --e-ret: #f2a65a; --e-vit: #eaf4fb; --e-cor: #cfe6f6; --e-cor-s: #4f8fc9; --e-aq: #e2f1fb; --e-iris: #8b5a2b; --e-lens: #fff3c4; --e-lens-s: #c9a227; --e-cil: #d86a6a; --e-cil-s: #9c3838; --e-fib: #6b7280; --e-mus: #e7a3a3; --e-mus-s: #b05a5a; --e-nerve: #e2b007; --e-nerve-s: #a07a00; --e-mac: #f5c400; --e-blind: #f8fafc; --e-lead: #3a4150; --e-badge: #ffffff; --e-badge-t: #1f2430; --e-hl: #f59e0b; --e-ray: #e8a400; --e-img: #d9480f; --e-imp: #f59e0b; --f-text:#1f2430; --f-line:#3a4150;}}
+@media (max-width: 620px) { .eye .badge circle { r: 19.5px; } .eye .badge text { font-size: 23px; } .eye .lead { stroke-width: 2; } }
+.eye .sclera { fill: var(--e-sclera); stroke: var(--e-sclera-s); stroke-width: 1.2; }
+.eye .choroid { fill: var(--e-chor); }
+.eye .retina { fill: var(--e-ret); }
+.eye .vitreous { fill: var(--e-vit); }
+.eye .cornea { fill: var(--e-cor); stroke: var(--e-cor-s); stroke-width: 1.5; }
+.eye .aq { fill: var(--e-aq); }
+.eye .irisf { fill: var(--e-iris); }
+.eye .pup { stroke: var(--e-lead); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.eye .lens { fill: var(--e-lens); stroke: var(--e-lens-s); stroke-width: 2; }
+.eye .cil { fill: var(--e-cil); stroke: var(--e-cil-s); stroke-width: 1.2; }
+.eye .fib { fill: none; stroke: var(--e-fib); stroke-width: 1.4; }
+.eye .muscle-o { fill: none; stroke: var(--e-mus-s); stroke-width: 18; }
+.eye .muscle-i { fill: none; stroke: var(--e-mus); stroke-width: 15; }
+.eye .nerve { fill: var(--e-nerve); stroke: var(--e-nerve-s); stroke-width: 1.2; }
+.eye .nfib { fill: none; stroke: var(--e-nerve-s); stroke-width: 1; opacity: .6; }
+.eye .macula { fill: var(--e-mac); stroke: var(--e-nerve-s); stroke-width: 1; }
+.eye .blind { fill: var(--e-blind); stroke: var(--e-lead); stroke-width: 1.4; }
+.eye .axis-l { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 5; opacity: .5; }
+.eye .hit { fill: transparent; stroke: transparent; stroke-width: 14; pointer-events: all; }
+.eye .lead { stroke: var(--e-lead); stroke-width: 1.4; }
+.eye .dot { fill: var(--e-lead); }
+.eye .badge circle { fill: var(--e-badge); stroke: var(--e-lead); stroke-width: 2; }
+.eye .badge text { fill: var(--e-badge-t); font: 700 17px system-ui, sans-serif; text-anchor: middle; }
+.bf text{fill:var(--f-text);font:600 14px system-ui,sans-serif}
+.bf .ttl{font:800 16px system-ui,sans-serif}
+.bf .lens{fill:var(--e-lens);stroke:var(--e-lens-s);stroke-width:2}
+.bf .cil{fill:var(--e-cil);stroke:var(--e-cil-s);stroke-width:1.2}
+.bf .fib{fill:none;stroke:var(--e-fib);stroke-width:1.6}
+.bf .ball{fill:var(--e-vit);stroke:var(--e-sclera-s);stroke-width:2}
+.bf .ret{fill:none;stroke:var(--e-ret);stroke-width:6;stroke-linecap:round}
+.bf .ray{fill:none;stroke:var(--e-ray);stroke-width:2}
+.bf .ray.dot{stroke-dasharray:4 4}
+.bf .focus{fill:var(--e-img)}
+.bf .focus.hollow{fill:none;stroke:var(--e-img);stroke-width:2}
+.bf .sep{stroke:var(--f-line);stroke-width:1;opacity:.3}
+.bf .small{font:500 12px system-ui,sans-serif}
+
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#f5f8f2; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#dbe3d3; --accent:#4d7c0f; --accent-soft:#eef6e0; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea; --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;}}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Biologie</a> › <a href="./">Das Auge</a> › <span>Probe-LK 2</span></div>
+  <h1>Probe-LK 2 · Biologie Klasse 9</h1>
+  <p>Leistungskontrolle Das Auge: Aufbau des Auges, Akkommodation, Reizbarkeit, Fehlsichtigkeit, Augenschutz</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 15 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="15" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="4">
+    <h3>Aufgabe 1 – Das Auge beschriften <span class="pkt">(4 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Beschrifte</strong> die Abbildung: Wähle zu jeder Nummer den passenden Begriff. <em>(4 P.)</em></p><div class="figwrap"><svg class="eye quiz" id="a1-svg" viewBox="-8 -12 616 424" role="img" aria-labelledby="a1-svg-t"><title id="a1-svg-t">Querschnitt durch das Auge mit Nummern (ohne Beschriftung)</title>
+  <g class="part" data-part="augenmuskel"><path class="muscle-o" d="M275 61 C380 20 515 80 568 214"/><path class="muscle-i" d="M275 61 C380 20 515 80 568 214"/><path class="muscle-o" d="M275 339 C380 380 515 340 568 280"/><path class="muscle-i" d="M275 339 C380 380 515 340 568 280"/></g>
+  <g class="part" data-part="lederhaut"><path class="sclera" d="M203.9 121.7 A140 140 0 1 1 203.9 278.3 L211.4 273.3 A131 131 0 1 0 211.4 126.7Z"/></g>
+  <g class="part" data-part="aderhaut"><path class="choroid" d="M215.4 121.2 A131 131 0 1 1 215.4 278.8 L221 274.6 A124 124 0 1 0 221 125.4Z"/></g>
+  <g class="part" data-part="glaskoerper"><path class="vitreous" d="M235.8 118.7 A117 117 0 1 1 235.8 281.3Z"/></g>
+  <g class="part" data-part="netzhaut"><path class="retina" d="M237 107.9 A124 124 0 1 1 237 292.1 L241.7 286.9 A117 117 0 1 0 241.7 113.1Z"/></g>
+  <g class="part" data-part="sehnerv"><path class="nerve" d="M434.4 224.3 C480 228 540 236 600 236 L600 268 C540 268 480 262 426.9 247.6Z"/><path class="nfib" d="M440 236 C500 242 550 250 600 252"/></g>
+  <g class="part" data-part="gelberfleck"><circle class="hit" cx="440" cy="200" r="11"/><ellipse class="macula" cx="440" cy="200" rx="4.5" ry="10"/></g>
+  <g class="part" data-part="blinderfleck"><circle class="hit" cx="433.2" cy="236.8" r="10"/><circle class="blind" cx="433.2" cy="236.8" r="5.5"/></g>
+  <g class="part" data-part="hornhaut"><path class="hit" d="M203.9 121.7 Q120 200 203.9 278.3"/><path class="cornea" d="M203.9 121.7 Q118 200 203.9 278.3 L211.4 273.3 Q130 200 211.4 126.7Z"/></g>
+  <g class="part" data-part="kammer"><path class="aq" d="M211.4 126.7 Q130 200 211.4 273.3 L214 271 L214 221 L227 214 L227 186 L214 179 L214 129Z"/></g>
+  <g class="part" data-part="iris"><rect class="irisf" x="213" y="128" width="7" height="52" rx="3"/><rect class="irisf" x="213" y="220" width="7" height="52" rx="3"/></g>
+  <g class="part" data-part="pupille"><rect class="hit" x="210" y="181" width="14" height="38" style="stroke-width:0"/><path class="pup" d="M216.5 182 V218"/></g>
+  <g class="part" data-part="baender"><path class="hit" d="M227 136 L233 162 M231 136 L241 156 M235 135 L249 162 M227 264 L233 238 M231 264 L241 244 M235 265 L249 238" style="stroke-width:9"/><path class="fib" d="M227 136 L233 162 M231 136 L241 156 M235 135 L249 162 M227 264 L233 238 M231 264 L241 244 M235 265 L249 238"/></g>
+  <g class="part" data-part="ziliarmuskel"><ellipse class="cil" cx="230" cy="125" rx="9" ry="12"/><ellipse class="cil" cx="230" cy="275" rx="9" ry="12"/></g>
+  <g class="part" data-part="linse"><ellipse class="lens" cx="241" cy="200" rx="16" ry="44"/></g>
+  <path class="axis-l" d="M100 200 H440" aria-hidden="true"/>
+  <g class="leads" aria-hidden="true"><line class="lead" x1="88" y1="95" x2="172" y2="168"/><circle class="dot" cx="172" cy="168" r="2.6"/><line class="lead" x1="38" y1="200" x2="190" y2="200"/><circle class="dot" cx="190" cy="200" r="2.6"/><line class="lead" x1="170" y1="28" x2="229" y2="122"/><circle class="dot" cx="229" cy="122" r="2.6"/><line class="lead" x1="275" y1="25" x2="237" y2="147"/><circle class="dot" cx="237" cy="147" r="2.6"/><line class="lead" x1="405" y1="22" x2="353" y2="78"/><circle class="dot" cx="353" cy="78" r="2.6"/><line class="lead" x1="522" y1="176" x2="443" y2="200"/><circle class="dot" cx="443" cy="200" r="2.6"/><line class="lead" x1="480" y1="300" x2="433" y2="238"/><circle class="dot" cx="433" cy="238" r="2.6"/><line class="lead" x1="545" y1="38" x2="445" y2="72"/><circle class="dot" cx="445" cy="72" r="2.6"/></g>
+  <g class="badge" data-part="hornhaut" data-num="8" tabindex="0" role="button" aria-label="Nummer 8"><circle cx="88" cy="95" r="15"/><text x="88" y="96" dominant-baseline="central">8</text></g><g class="badge" data-part="kammer" data-num="5" tabindex="0" role="button" aria-label="Nummer 5"><circle cx="38" cy="200" r="15"/><text x="38" y="201" dominant-baseline="central">5</text></g><g class="badge" data-part="ziliarmuskel" data-num="1" tabindex="0" role="button" aria-label="Nummer 1"><circle cx="170" cy="28" r="15"/><text x="170" y="29" dominant-baseline="central">1</text></g><g class="badge" data-part="baender" data-num="3" tabindex="0" role="button" aria-label="Nummer 3"><circle cx="275" cy="25" r="15"/><text x="275" y="26" dominant-baseline="central">3</text></g><g class="badge" data-part="aderhaut" data-num="4" tabindex="0" role="button" aria-label="Nummer 4"><circle cx="405" cy="22" r="15"/><text x="405" y="23" dominant-baseline="central">4</text></g><g class="badge" data-part="gelberfleck" data-num="2" tabindex="0" role="button" aria-label="Nummer 2"><circle cx="522" cy="176" r="15"/><text x="522" y="177" dominant-baseline="central">2</text></g><g class="badge" data-part="blinderfleck" data-num="6" tabindex="0" role="button" aria-label="Nummer 6"><circle cx="480" cy="300" r="15"/><text x="480" y="301" dominant-baseline="central">6</text></g><g class="badge" data-part="augenmuskel" data-num="7" tabindex="0" role="button" aria-label="Nummer 7"><circle cx="545" cy="38" r="15"/><text x="545" y="39" dominant-baseline="central">7</text></g>
+</svg></div><p class="figcap">Licht fällt von links ein.</p><p class="wortliste"><strong>Begriffe</strong> (nicht alle werden gebraucht): Aderhaut · Augenmuskeln · blinder Fleck · gelber Fleck · Glaskörper · Hornhaut · Iris (Regenbogenhaut) · Lederhaut · Linse · Linsenbänder · Netzhaut · Pupille · Sehnerv · vordere Augenkammer · Ziliarmuskel</p><div class="lbl-grid"><div class="row auto-item" data-correct="Ziliarmuskel" data-solution="Ziliarmuskel"><label class="q" for="a1-1">Nr. 1</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Aderhaut">Aderhaut</option><option value="Augenmuskeln">Augenmuskeln</option><option value="blinder Fleck">blinder Fleck</option><option value="gelber Fleck">gelber Fleck</option><option value="Glaskörper">Glaskörper</option><option value="Hornhaut">Hornhaut</option><option value="Iris (Regenbogenhaut)">Iris (Regenbogenhaut)</option><option value="Lederhaut">Lederhaut</option><option value="Linse">Linse</option><option value="Linsenbänder">Linsenbänder</option><option value="Netzhaut">Netzhaut</option><option value="Pupille">Pupille</option><option value="Sehnerv">Sehnerv</option><option value="vordere Augenkammer">vordere Augenkammer</option><option value="Ziliarmuskel">Ziliarmuskel</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="gelber Fleck" data-solution="gelber Fleck"><label class="q" for="a1-2">Nr. 2</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="Aderhaut">Aderhaut</option><option value="Augenmuskeln">Augenmuskeln</option><option value="blinder Fleck">blinder Fleck</option><option value="gelber Fleck">gelber Fleck</option><option value="Glaskörper">Glaskörper</option><option value="Hornhaut">Hornhaut</option><option value="Iris (Regenbogenhaut)">Iris (Regenbogenhaut)</option><option value="Lederhaut">Lederhaut</option><option value="Linse">Linse</option><option value="Linsenbänder">Linsenbänder</option><option value="Netzhaut">Netzhaut</option><option value="Pupille">Pupille</option><option value="Sehnerv">Sehnerv</option><option value="vordere Augenkammer">vordere Augenkammer</option><option value="Ziliarmuskel">Ziliarmuskel</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Linsenbänder" data-solution="Linsenbänder"><label class="q" for="a1-3">Nr. 3</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="Aderhaut">Aderhaut</option><option value="Augenmuskeln">Augenmuskeln</option><option value="blinder Fleck">blinder Fleck</option><option value="gelber Fleck">gelber Fleck</option><option value="Glaskörper">Glaskörper</option><option value="Hornhaut">Hornhaut</option><option value="Iris (Regenbogenhaut)">Iris (Regenbogenhaut)</option><option value="Lederhaut">Lederhaut</option><option value="Linse">Linse</option><option value="Linsenbänder">Linsenbänder</option><option value="Netzhaut">Netzhaut</option><option value="Pupille">Pupille</option><option value="Sehnerv">Sehnerv</option><option value="vordere Augenkammer">vordere Augenkammer</option><option value="Ziliarmuskel">Ziliarmuskel</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Aderhaut" data-solution="Aderhaut"><label class="q" for="a1-4">Nr. 4</label><span class="ctl"><select id="a1-4"><option value="">–</option><option value="Aderhaut">Aderhaut</option><option value="Augenmuskeln">Augenmuskeln</option><option value="blinder Fleck">blinder Fleck</option><option value="gelber Fleck">gelber Fleck</option><option value="Glaskörper">Glaskörper</option><option value="Hornhaut">Hornhaut</option><option value="Iris (Regenbogenhaut)">Iris (Regenbogenhaut)</option><option value="Lederhaut">Lederhaut</option><option value="Linse">Linse</option><option value="Linsenbänder">Linsenbänder</option><option value="Netzhaut">Netzhaut</option><option value="Pupille">Pupille</option><option value="Sehnerv">Sehnerv</option><option value="vordere Augenkammer">vordere Augenkammer</option><option value="Ziliarmuskel">Ziliarmuskel</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="vordere Augenkammer" data-solution="vordere Augenkammer"><label class="q" for="a1-5">Nr. 5</label><span class="ctl"><select id="a1-5"><option value="">–</option><option value="Aderhaut">Aderhaut</option><option value="Augenmuskeln">Augenmuskeln</option><option value="blinder Fleck">blinder Fleck</option><option value="gelber Fleck">gelber Fleck</option><option value="Glaskörper">Glaskörper</option><option value="Hornhaut">Hornhaut</option><option value="Iris (Regenbogenhaut)">Iris (Regenbogenhaut)</option><option value="Lederhaut">Lederhaut</option><option value="Linse">Linse</option><option value="Linsenbänder">Linsenbänder</option><option value="Netzhaut">Netzhaut</option><option value="Pupille">Pupille</option><option value="Sehnerv">Sehnerv</option><option value="vordere Augenkammer">vordere Augenkammer</option><option value="Ziliarmuskel">Ziliarmuskel</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="blinder Fleck" data-solution="blinder Fleck"><label class="q" for="a1-6">Nr. 6</label><span class="ctl"><select id="a1-6"><option value="">–</option><option value="Aderhaut">Aderhaut</option><option value="Augenmuskeln">Augenmuskeln</option><option value="blinder Fleck">blinder Fleck</option><option value="gelber Fleck">gelber Fleck</option><option value="Glaskörper">Glaskörper</option><option value="Hornhaut">Hornhaut</option><option value="Iris (Regenbogenhaut)">Iris (Regenbogenhaut)</option><option value="Lederhaut">Lederhaut</option><option value="Linse">Linse</option><option value="Linsenbänder">Linsenbänder</option><option value="Netzhaut">Netzhaut</option><option value="Pupille">Pupille</option><option value="Sehnerv">Sehnerv</option><option value="vordere Augenkammer">vordere Augenkammer</option><option value="Ziliarmuskel">Ziliarmuskel</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Augenmuskeln" data-solution="Augenmuskeln"><label class="q" for="a1-7">Nr. 7</label><span class="ctl"><select id="a1-7"><option value="">–</option><option value="Aderhaut">Aderhaut</option><option value="Augenmuskeln">Augenmuskeln</option><option value="blinder Fleck">blinder Fleck</option><option value="gelber Fleck">gelber Fleck</option><option value="Glaskörper">Glaskörper</option><option value="Hornhaut">Hornhaut</option><option value="Iris (Regenbogenhaut)">Iris (Regenbogenhaut)</option><option value="Lederhaut">Lederhaut</option><option value="Linse">Linse</option><option value="Linsenbänder">Linsenbänder</option><option value="Netzhaut">Netzhaut</option><option value="Pupille">Pupille</option><option value="Sehnerv">Sehnerv</option><option value="vordere Augenkammer">vordere Augenkammer</option><option value="Ziliarmuskel">Ziliarmuskel</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Hornhaut" data-solution="Hornhaut"><label class="q" for="a1-8">Nr. 8</label><span class="ctl"><select id="a1-8"><option value="">–</option><option value="Aderhaut">Aderhaut</option><option value="Augenmuskeln">Augenmuskeln</option><option value="blinder Fleck">blinder Fleck</option><option value="gelber Fleck">gelber Fleck</option><option value="Glaskörper">Glaskörper</option><option value="Hornhaut">Hornhaut</option><option value="Iris (Regenbogenhaut)">Iris (Regenbogenhaut)</option><option value="Lederhaut">Lederhaut</option><option value="Linse">Linse</option><option value="Linsenbänder">Linsenbänder</option><option value="Netzhaut">Netzhaut</option><option value="Pupille">Pupille</option><option value="Sehnerv">Sehnerv</option><option value="vordere Augenkammer">vordere Augenkammer</option><option value="Ziliarmuskel">Ziliarmuskel</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><p><strong>(4 P.)</strong> 1 = Ziliarmuskel · 2 = gelber Fleck · 3 = Linsenbänder · 4 = Aderhaut · 5 = vordere Augenkammer · 6 = blinder Fleck · 7 = Augenmuskeln · 8 = Hornhaut</p><p class="hint">Je richtiger Beschriftung 0,5 P. Gleichwertig: Iris = Regenbogenhaut.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – Akkommodation <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB II</span> Die Bilder zeigen die Linse mit Ziliarmuskel und Linsenbändern. <strong>Werte</strong> die Bilder <strong>aus</strong>. <em>(3 P.)</em></p><div class="figwrap narrow"><svg class="bf" id="a2-svg" viewBox="0 0 360 460" role="img" aria-labelledby="a2-svg-t"><title id="a2-svg-t">Linse mit Ziliarmuskel und Linsenbändern in zwei Zuständen, Bild A und Bild B</title>
+<text class="ttl" x="14" y="38">Bild A</text><path class="fib" d="M174 79.5 C183 70.1 165 60.7 174 51"/><path class="fib" d="M180 79.5 C189 70.1 171 60.7 180 51"/><path class="fib" d="M186 79.5 C195 70.1 177 60.7 186 51"/><ellipse class="cil" cx="180" cy="38" rx="15" ry="13"/><path class="fib" d="M174 160.5 C183 169.9 165 179.3 174 189"/><path class="fib" d="M180 160.5 C189 169.9 171 179.3 180 189"/><path class="fib" d="M186 160.5 C195 169.9 177 179.3 186 189"/><ellipse class="cil" cx="180" cy="202" rx="15" ry="13"/><ellipse class="lens" cx="180" cy="120" rx="21" ry="44"/><line class="sep" x1="10" y1="232" x2="350" y2="232"/><text class="ttl" x="14" y="263">Bild B</text><path class="fib" d="M174 297.2 L174 266"/><path class="fib" d="M180 297.2 L180 266"/><path class="fib" d="M186 297.2 L186 266"/><ellipse class="cil" cx="180" cy="249" rx="9" ry="17"/><path class="fib" d="M174 392.8 L174 424"/><path class="fib" d="M180 392.8 L180 424"/><path class="fib" d="M186 392.8 L186 424"/><ellipse class="cil" cx="180" cy="441" rx="9" ry="17"/><ellipse class="lens" cx="180" cy="345" rx="9" ry="52"/>
+<text class="small" x="250" y="125">Linse</text><text class="small" x="250" y="350">Linse</text></svg></div><div class="lbl-grid"><div class="row auto-item" data-correct="Nähe" data-solution="Nähe"><label class="q" for="a2-0">Bild A: Sehen in die …</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="Nähe">Nähe</option><option value="Ferne">Ferne</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="angespannt" data-solution="angespannt"><label class="q" for="a2-1">Bild A: Ziliarmuskel</label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="angespannt">angespannt</option><option value="entspannt">entspannt</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="locker" data-solution="locker"><label class="q" for="a2-2">Bild A: Linsenbänder</label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="gespannt">gespannt</option><option value="locker">locker</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Ferne" data-solution="Ferne"><label class="q" for="a2-3">Bild B: Sehen in die …</label><span class="ctl"><select id="a2-3"><option value="">–</option><option value="Nähe">Nähe</option><option value="Ferne">Ferne</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="entspannt" data-solution="entspannt"><label class="q" for="a2-4">Bild B: Ziliarmuskel</label><span class="ctl"><select id="a2-4"><option value="">–</option><option value="angespannt">angespannt</option><option value="entspannt">entspannt</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="gespannt" data-solution="gespannt"><label class="q" for="a2-5">Bild B: Linsenbänder</label><span class="ctl"><select id="a2-5"><option value="">–</option><option value="gespannt">gespannt</option><option value="locker">locker</option></select><span class="fb"></span></span></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> Bild A: Linse dick → Nahakkommodation, Ziliarmuskel angespannt, Linsenbänder locker · Bild B: Linse flach → Fernakkommodation, Ziliarmuskel entspannt, Linsenbänder gespannt <span class="hint">– je 0,5 P.</span></p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Reiz und Sinnesorgan <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jedem Reiz das Sinnesorgan <strong>zu</strong>, das ihn aufnimmt. <em>(3 P.)</em></p><div class="row auto-item" data-correct="Auge" data-solution="Auge"><label class="q" for="a3-0">Licht</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="Auge">Auge</option><option value="Ohr (Schnecke)">Ohr (Schnecke)</option><option value="Ohr (Gleichgewichtsorgan)">Ohr (Gleichgewichtsorgan)</option><option value="Nase">Nase</option><option value="Zunge">Zunge</option><option value="Haut">Haut</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Ohr (Schnecke)" data-solution="Ohr (Schnecke)"><label class="q" for="a3-1">Schall</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="Auge">Auge</option><option value="Ohr (Schnecke)">Ohr (Schnecke)</option><option value="Ohr (Gleichgewichtsorgan)">Ohr (Gleichgewichtsorgan)</option><option value="Nase">Nase</option><option value="Zunge">Zunge</option><option value="Haut">Haut</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Nase" data-solution="Nase"><label class="q" for="a3-2">Duftstoffe</label><span class="ctl"><select id="a3-2"><option value="">–</option><option value="Auge">Auge</option><option value="Ohr (Schnecke)">Ohr (Schnecke)</option><option value="Ohr (Gleichgewichtsorgan)">Ohr (Gleichgewichtsorgan)</option><option value="Nase">Nase</option><option value="Zunge">Zunge</option><option value="Haut">Haut</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Haut" data-solution="Haut"><label class="q" for="a3-3">Wärme</label><span class="ctl"><select id="a3-3"><option value="">–</option><option value="Auge">Auge</option><option value="Ohr (Schnecke)">Ohr (Schnecke)</option><option value="Ohr (Gleichgewichtsorgan)">Ohr (Gleichgewichtsorgan)</option><option value="Nase">Nase</option><option value="Zunge">Zunge</option><option value="Haut">Haut</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Zunge" data-solution="Zunge"><label class="q" for="a3-4">Geschmacksstoffe</label><span class="ctl"><select id="a3-4"><option value="">–</option><option value="Auge">Auge</option><option value="Ohr (Schnecke)">Ohr (Schnecke)</option><option value="Ohr (Gleichgewichtsorgan)">Ohr (Gleichgewichtsorgan)</option><option value="Nase">Nase</option><option value="Zunge">Zunge</option><option value="Haut">Haut</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Ohr (Gleichgewichtsorgan)" data-solution="Ohr (Gleichgewichtsorgan)"><label class="q" for="a3-5">Drehung des Kopfes</label><span class="ctl"><select id="a3-5"><option value="">–</option><option value="Auge">Auge</option><option value="Ohr (Schnecke)">Ohr (Schnecke)</option><option value="Ohr (Gleichgewichtsorgan)">Ohr (Gleichgewichtsorgan)</option><option value="Nase">Nase</option><option value="Zunge">Zunge</option><option value="Haut">Haut</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> Licht = Auge · Schall = Ohr (Schnecke) · Duftstoffe = Nase · Wärme = Haut · Geschmacksstoffe = Zunge · Drehung des Kopfes = Ohr (Gleichgewichtsorgan) <span class="hint">– je 0,5 P.</span></p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Die Tafel ist unscharf <span class="pkt">(3 P.)</span></h3>
+    <div class="part open" data-max="3" data-id="a4"><label for="a4"><span class="afb" title="Anforderungsbereich">AFB II</span> Lena sieht die Schrift an der Tafel verschwommen, ihr Buch auf dem Tisch aber scharf. <strong>Erkläre</strong> Lenas Fehlsichtigkeit und wie man sie korrigiert. <em>(3 P.)</em></label><textarea id="a4" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p>Lena ist <strong>kurzsichtig</strong> (1 P.). Ihr Augapfel ist zu lang (oder die Linse bricht zu stark) – das scharfe Bild ferner Gegenstände entsteht <strong>vor der Netzhaut</strong> (1 P.). Korrektur: Brille oder Kontaktlinsen mit <strong>Zerstreuungslinsen</strong> (Minusgläser, in der Mitte dünner); der Brennpunkt rückt nach hinten auf die Netzhaut (1 P.).</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="2">
+    <h3>Aufgabe 5 – Das Auge schützt sich <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a5"><label for="a5"><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Nenne</strong> zwei natürliche Schutzeinrichtungen des Auges und jeweils ihre Aufgabe. <em>(2 P.)</em></label><textarea id="a5" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p>Zwei von: Augenhöhle (Knochen schützen vor Stößen) · Augenbrauen (leiten Schweiß und Regen ab) · Lider und Wimpern (halten Staub ab, Lidschlussreflex) · Tränenflüssigkeit (hält die Hornhaut feucht, spült Staub weg, tötet Keime) · Pupillenreflex (weniger Licht bei Helligkeit).</p><p class="hint">Je Schutzeinrichtung mit Aufgabe 1 P., ohne Aufgabe 0,5 P.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>15–14</td><td>13–12</td><td>11–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Biologie</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  figure,h2,h3,h4,.task-head{break-after:avoid}
+  thead{display:table-header-group}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts")) continue;
+        if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field
+      var key = opts.join("|");
+      if (shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
