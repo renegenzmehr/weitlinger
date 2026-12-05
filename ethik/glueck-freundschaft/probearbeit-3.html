@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probearbeit 3 · Ethik 9</title>
+<style>
+:root{
+  --bg:#faf5f7; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#ead8e1;
+  --accent:#be185d; --accent-soft:#fbe7f0; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1418; --card:#261c22; --text:#e6eaec; --muted:#9fabb2; --line:#45313c;
+    --accent:#f38bb9; --accent-soft:#3a1d2b; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1418; --card:#261c22; --text:#e6eaec; --muted:#9fabb2; --line:#45313c;
+  --accent:#f38bb9; --accent-soft:#3a1d2b; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#831843,#be185d 60%,#db2777);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1b1418}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1b1418}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1b1418}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1b1418}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Ethik</a> › <a href="./">Glück, Freundschaft und Beziehungen</a> › <span>Probearbeit 3</span></div>
+  <h1>Probearbeit 3 · Ethik Klasse 9 <span class="fire">🔥 Schwer</span></h1>
+  <p>Anwenden, prüfen, beurteilen – Glück, Zufriedenheit, Gerechtigkeit, Freundschaft, Empathie und Liebe</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 45 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 35 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 45 Minuten und bearbeite alles direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="35" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="3">
+    <h3>Aufgabe 1 – Glücksarten begründet zuordnen <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Bestimme</strong> die Glücksart und <strong>begründe</strong> kurz. <em>(3 P.)</em></p><div class="row auto-item stack" data-correct="Glück der Fülle" data-solution="Glück der Fülle"><span class="q">a) Nach einem anstrengenden Jahr mit Streit in der Familie sagt Selin: „Es war schwer, aber wir haben viel geredet und sind uns nähergekommen. Ich bin froh über dieses Jahr.“</span><span class="ctl"><label class="opt"><input type="radio" name="a1a-0" value="Zufallsglück"> Zufallsglück</label><label class="opt"><input type="radio" name="a1a-0" value="Wohlfühlglück"> Wohlfühlglück</label><label class="opt"><input type="radio" name="a1a-0" value="Glück der Fülle"> Glück der Fülle</label><span class="fb"></span></span><div class="part open" data-max="0.5" data-id="a1a-0-b"><label class="hintline" for="a1a-0-b">Begründung (0,5 P.)</label><textarea id="a1a-0-b" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div></div><div class="row auto-item stack" data-correct="Wohlfühlglück" data-solution="Wohlfühlglück"><span class="q">b) Am ersten warmen Frühlingstag liegt Tom mit einem Eis in der Sonne.</span><span class="ctl"><label class="opt"><input type="radio" name="a1a-1" value="Zufallsglück"> Zufallsglück</label><label class="opt"><input type="radio" name="a1a-1" value="Wohlfühlglück"> Wohlfühlglück</label><label class="opt"><input type="radio" name="a1a-1" value="Glück der Fülle"> Glück der Fülle</label><span class="fb"></span></span><div class="part open" data-max="0.5" data-id="a1a-1-b"><label class="hintline" for="a1a-1-b">Begründung (0,5 P.)</label><textarea id="a1a-1-b" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div></div><div class="row auto-item stack" data-correct="Zufallsglück" data-solution="Zufallsglück"><span class="q">c) Der Bus hat Verspätung – genau deshalb erwischt Ida ihn noch und kommt pünktlich zur Prüfung.</span><span class="ctl"><label class="opt"><input type="radio" name="a1a-2" value="Zufallsglück"> Zufallsglück</label><label class="opt"><input type="radio" name="a1a-2" value="Wohlfühlglück"> Wohlfühlglück</label><label class="opt"><input type="radio" name="a1a-2" value="Glück der Fülle"> Glück der Fülle</label><span class="fb"></span></span><div class="part open" data-max="0.5" data-id="a1a-2-b"><label class="hintline" for="a1a-2-b">Begründung (0,5 P.)</label><textarea id="a1a-2-b" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong></p><ul><li>a) <strong>Glück der Fülle</strong> – Das Schwere gehört dazu, trotzdem erscheint das Ganze sinnvoll – typisch für das Glück der Fülle.</li><li>b) <strong>Wohlfühlglück</strong> – Ein angenehmer Moment voller Genuss – Wohlfühlglück.</li><li>c) <strong>Zufallsglück</strong> – Ein nicht planbarer Zufall von außen – Zufallsglück.</li></ul><p class="hint">Je Beispiel 0,5 P. für die richtige Glücksart (automatisch) und 0,5 P. für eine passende Begründung (Selbstbewertung).</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – Gedankenexperiment: Zufriedenheit ohne Freiheit? <span class="pkt">(3 P.)</span></h3>
+    <div class="material"><p><strong>Die Stadt Zufriedheim (erfunden):</strong> In Zufriedheim bekommt jeder Mensch alles, was er braucht: gutes Essen, eine schöne Wohnung, Unterhaltung rund um die Uhr. Eine Regierung entscheidet für alle, welchen Beruf sie lernen, mit wem sie befreundet sind und wo sie wohnen. Kritik ist nicht erlaubt. Umfragen zeigen: 95 % der Menschen sagen, sie seien zufrieden.</p></div>
+    <div class="part open" data-max="3" data-id="a2a"><label for="a2a"><span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Prüfe</strong> mithilfe von Martha Nussbaums Fähigkeiten-Modell, ob die Menschen in Zufriedheim ein gutes Leben führen. <em>(3 P.)</em></label><textarea id="a2a" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>(3 P.)</strong></p><p>Erfüllt sind z. B. Leben, körperliche Gesundheit, Spiel (Unterhaltung). Verletzt sind z. B. <strong>praktische Vernunft</strong> (sich ein eigenes Bild vom guten Leben machen und das eigene Leben planen), <strong>Zugehörigkeit</strong> (Freundschaften selbst wählen), <strong>Kontrolle über die eigene Umwelt</strong> (politisch mitbestimmen, frei sprechen; Beruf wählen) und <strong>Sinne, Vorstellungskraft und Denken</strong> (freie Meinungsäußerung). <strong>Ergebnis:</strong> Nach Nussbaum fehlen zentrale Fähigkeiten – das Leben ist nicht menschenwürdig, auch wenn die Menschen sich zufrieden fühlen.</p><p class="hint">Bewertung: 1 P. für eine erfüllte Fähigkeit, 1 P. für mindestens zwei verletzte Fähigkeiten mit Bezug zum Material, 1 P. für ein Ergebnis, das aus der Prüfung folgt.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Gerechtigkeit und Zufriedenheit <span class="pkt">(3 P.)</span></h3>
+    <p>Zwei Geschwister helfen gleich lange im Garten. Die ältere Schwester bekommt 10 Euro, der jüngere Bruder 5 Euro – „weil du noch klein bist“.</p>
+    <div class="part open" data-max="3" data-id="a3a"><label for="a3a"><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Erkläre</strong> an diesem Beispiel, warum Gerechtigkeit für Zufriedenheit wichtig ist. Nenne dabei einen Maßstab, nach dem man hier gerecht verteilen könnte. <em>(3 P.)</em></label><textarea id="a3a" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>(3 P.)</strong></p><p>Der Bruder hat genauso viel geleistet und bekommt trotzdem weniger. Er vergleicht sich und fühlt sich ungerecht behandelt – deshalb ist er unzufrieden, obwohl 5 Euro an sich nicht wenig sind. <strong>Maßstab:</strong> gleiche Leistung → gleicher Lohn (Leistungsgerechtigkeit) oder Gleichheit (jeder gleich viel). Nach Bedarf zu verteilen, wäre nur gerecht, wenn einer mehr braucht – das ist hier nicht der Fall.</p><p class="hint">Bewertung: 1 P. Vergleich/Gefühl der Ungerechtigkeit, 1 P. Folge: Unzufriedenheit, 1 P. passender Maßstab (Leistung, Gleichheit, Bedarf) mit Bezug zum Fall.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="4">
+    <h3>Aufgabe 4 – Freundschaft heute – passt Aristoteles noch? <span class="pkt">(4 P.)</span></h3>
+    <div class="material"><p><strong>Fall:</strong> Lukas hat über 300 Kontakte in einem Online-Spiel. Mit vielen spielt er nur, weil sie gut im Team sind. Mit zwei von ihnen chattet er seit Jahren jeden Abend – auch über Probleme zu Hause. Getroffen hat er sie noch nie.</p></div>
+    <div class="part open" data-max="4" data-id="a4a"><label for="a4a"><span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Ordne</strong> die vielen Team-Kontakte nach Aristoteles ein und <strong>beurteile</strong>, ob die zwei Chatfreunde Tugendfreunde sein können, obwohl sie sich nie getroffen haben. <em>(4 P.)</em></label><textarea id="a4a" rows="6"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>(4 P.)</strong></p><p><strong>Team-Kontakte:</strong> Nutzenfreundschaften (gut im Team, Vorteil im Spiel), teils auch Lustfreundschaften (Spielspaß).</p><p><strong>Dafür:</strong> Vertrauen, Zeit und Interesse am anderen um seiner selbst willen sind auch online möglich. <strong>Dagegen:</strong> Für Aristoteles braucht Tugendfreundschaft gemeinsames Leben und viel gemeinsame Zeit; online sieht man nur einen Ausschnitt, der Charakter zeigt sich im Handeln (z. B. wenn man einander wirklich hilft). <strong>Urteil:</strong> beide Richtungen möglich, wenn begründet.</p><p class="hint">Bewertung: 1 P. Team-Kontakte richtig eingeordnet, 1 P. Argument dafür, 1 P. Argument dagegen mit Bezug zu Aristoteles' Merkmalen, 1 P. begründetes Urteil.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="3">
+    <h3>Aufgabe 5 – Empathie – immer gut? <span class="pkt">(3 P.)</span></h3>
+    <div class="part"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(3 P.)</em></p><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">a) Empathie allein sagt noch nichts darüber, ob jemand helfen will – auch wer manipulieren will, kann sich gut in andere hineinversetzen.</span><span class="ctl"><label class="opt"><input type="radio" name="a5a-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5a-0" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">b) Mitgefühl bedeutet, dass man genau dasselbe Leid fühlt wie der andere.</span><span class="ctl"><label class="opt"><input type="radio" name="a5a-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5a-1" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">c) Wer ständig mitleidet, kann selbst erschöpft werden und anderen dann schlechter helfen.</span><span class="ctl"><label class="opt"><input type="radio" name="a5a-2" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5a-2" value="falsch"> falsch</label><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong></p><ul><li>a) <strong>richtig</strong> – Empathie ist die Fähigkeit, Gefühle zu erkennen und nachzuempfinden – wofür man sie einsetzt, ist eine andere Frage.</li><li>b) <strong>falsch</strong> – Das beschreibt eher Mitleid (Leiden mit). Mitgefühl heißt: für den anderen fühlen und helfen wollen, ohne selbst unterzugehen.</li><li>c) <strong>richtig</strong> – Mitleiden kann überfordern – Mitgefühl hält handlungsfähig.</li></ul><p class="hint">Je richtiger Antwort 1 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-6" data-pts="7">
+    <h3>Aufgabe 6 – Liebe nach Fromm: Formen und Besitzdenken <span class="pkt">(7 P.)</span></h3>
+    <div class="part"><p>a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Ordne</strong> jeder Beschreibung die Form der Liebe nach Fromm zu. Eine Form bleibt übrig. <em>(4 P.)</em></p><ul class="defs"><li><strong>N</strong> Nächstenliebe</li><li><strong>M</strong> Mutterliebe</li><li><strong>E</strong> erotische Liebe</li><li><strong>S</strong> Selbstliebe</li><li><strong>G</strong> Liebe zu Gott</li></ul><div class="row auto-item" data-correct="S" data-solution="S"><label class="q" for="a6a-0">Sie wird oft mit Egoismus verwechselt. Für Fromm ist aber gerade der Egoist jemand, dem sie fehlt.</label><span class="ctl"><select id="a6a-0"><option value="">–</option><option value="N">N</option><option value="M">M</option><option value="E">E</option><option value="S">S</option><option value="G">G</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="N" data-solution="N"><label class="q" for="a6a-1">Sie ist Liebe zwischen Gleichen und für Fromm die Grundlage aller anderen Formen.</label><span class="ctl"><select id="a6a-1"><option value="">–</option><option value="N">N</option><option value="M">M</option><option value="E">E</option><option value="S">S</option><option value="G">G</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="E" data-solution="E"><label class="q" for="a6a-2">Sie ist exklusiv auf einen Menschen gerichtet. Für Fromm ist sie nicht nur ein Gefühl, sondern auch eine Entscheidung und ein Versprechen.</label><span class="ctl"><select id="a6a-2"><option value="">–</option><option value="N">N</option><option value="M">M</option><option value="E">E</option><option value="S">S</option><option value="G">G</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="M" data-solution="M"><label class="q" for="a6a-3">Sie ist bedingungslos und muss nicht verdient werden. Zu ihr gehört, das Kind am Ende loslassen zu können.</label><span class="ctl"><select id="a6a-3"><option value="">–</option><option value="N">N</option><option value="M">M</option><option value="E">E</option><option value="S">S</option><option value="G">G</option></select><span class="fb"></span></span></div></div>
+    <div class="part open" data-max="3" data-id="a6b"><label for="a6b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> Ein Song-Text (erfunden) sagt: „Du gehörst nur mir. Ich will immer wissen, wo du bist. Das ist wahre Liebe.“ <strong>Prüfe</strong> mit Fromm, ob der Song-Text „wahre Liebe“ beschreibt. <em>(3 P.)</em></label><textarea id="a6b" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (7 P.)</summary><p><strong>a) (4 P.)</strong> Sie wird oft mit Egoismus verwechselt. Für Fromm ist aber gerade der Egoist jemand, dem sie fehlt. = S · Sie ist Liebe zwischen Gleichen und für Fromm die Grundlage aller anderen Formen. = N · Sie ist exklusiv auf einen Menschen gerichtet. Für Fromm ist sie nicht nur ein Gefühl, sondern auch eine Entscheidung und ein Versprechen. = E · Sie ist bedingungslos und muss nicht verdient werden. Zu ihr gehört, das Kind am Ende loslassen zu können. = M <span class="hint">– je 1 P.</span></p><div class="eh-part"><p><strong>b) (3 P.)</strong></p><p>Der Text beschreibt Besitz und Kontrolle („gehörst nur mir“, „immer wissen, wo du bist“). Das widerspricht der <strong>Achtung</strong> (den anderen frei sein lassen) und dem Gedanken, dass Liebe ein Geben ist. Fürsorge und Verantwortung werden zu Kontrolle verzerrt. <strong>Ergebnis:</strong> Nach Fromm ist das keine reife Liebe, sondern eher Besitzdenken (Haben statt Sein).</p><p class="hint">Bewertung: 1 P. Merkmale des Textes richtig erfasst (Besitz, Kontrolle), 1 P. Gegenüberstellung mit mindestens einem Element nach Fromm, 1 P. begründetes Ergebnis.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-7" data-pts="12">
+    <h3>Aufgabe 7 – Ethisches Urteil <span class="pkt">(12 P.)</span></h3>
+    <p>In einer Umfrage unter Jugendlichen sagen viele, Freunde seien ihnen wichtiger als Geld. Andere meinen: „Mit Geld kann ich mir alles kaufen, was mich glücklich macht – auch Freunde.“</p>
+    <div class="part open" data-max="12" data-id="a7a"><label for="a7a"><span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Beurteile</strong> in einem schriftlichen ethischen Urteil die Frage: <strong>Machen Freunde glücklicher als Geld?</strong> Beziehe mindestens zwei Theorien aus dem Unterricht ein (z. B. Glücksarten, Nussbaum, Aristoteles, Fromm). <em>(12 P.)</em></label><textarea id="a7a" rows="6"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (12 P.)</summary><div class="eh-part"><p><strong>(12 P.)</strong></p><p><strong>Aufbau (nach Funktion bewertet):</strong></p><ul><li><strong>Einleitung:</strong> Problemfrage nennen und kurz sagen, worum es geht: Was trägt mehr zum Glück bei – Freundschaft oder Geld? (Konflikt: äußere Güter gegen Beziehungen)</li><li><strong>Argumente dafür</strong> – mindestens zwei, jeweils mit Begründung und Beispiel. Mögliche Argumente: <em>Für Freunde:</em> Tugendfreundschaft (Aristoteles) ist beständig, Geld kann man verlieren · Freunde helfen in schweren Zeiten und tragen zum Glück der Fülle bei · Zugehörigkeit ist bei Nussbaum eine zentrale Fähigkeit · echte Freunde kann man nicht kaufen – mit Geld „gekaufte“ Freunde sind höchstens Nutzenfreunde.</li><li><strong>Argumente dagegen</strong> – mindestens zwei, jeweils mit Begründung und Beispiel. Mögliche Argumente: <em>Für Geld:</em> Ohne Geld fehlen Grundlagen wie Gesundheit, Wohnung, Bildung (Nussbaum) · Geld ermöglicht Wohlfühlglück und Freizeit mit Freunden · Armut belastet auch Freundschaften · wer sich ungerecht behandelt fühlt, ist unzufrieden – Geld kann Gerechtigkeit fördern.</li><li><strong>Abwägung:</strong> Argumente vergleichen und gewichten („Wichtiger ist …, weil …“), Bezug auf einen Wert oder eine Theorie aus dem Unterricht.</li><li><strong>Urteil:</strong> eigene, klare Antwort auf die Frage, die sich aus der Abwägung ergibt. Erwartbar ist z. B.: „Freunde tragen mehr zum dauerhaften Glück bei – Geld ist nötig, aber nur bis zu einer Grundlage.“ Auch eine andere Gewichtung ist richtig, wenn sie begründet ist.</li></ul><p>Zusätzlich: mindestens zwei Theorien richtig angewendet (je 0,5 P.) und eine Bedingung oder Einschränkung im Urteil (z. B. „wenn die Grundbedürfnisse gesichert sind“).</p><p class="hint">Hattet ihr im Unterricht andere Namen oder eine andere Reihenfolge für die Schritte, gilt euer Tafelbild. Bewertet wird, ob jede Aufgabe des Textes erfüllt ist.</p><p class="hint">Bewertung: Einleitung mit Problemfrage 1 P. · Argumente dafür 3 P. (je Argument mit Begründung und Beispiel 1,5 P.) · Argumente dagegen 3 P. · Abwägung 1,5 P. · begründetes Urteil 1,5 P. · zwei Theorien richtig angewendet 1 P. · Bedingung/Einschränkung im Urteil 1 P. Ein Argument ohne Begründung zählt höchstens 0,5 P.</p></div></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>35–33</td><td>32–27</td><td>26–21</td><td>20–14</td><td>13–7</td><td>6–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Ethik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Arbeit genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+</body>
+</html>
