@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Globale Ungleichheiten</title>
+<style>
+  :root {
+    --bg: #f8f5f0; --card: #ffffff; --text: #1f2430; --muted: #5f6672;
+    --accent: #b45309; --accent-soft: #fdf0e1;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --teal: #0e7490; --teal-soft: #e0f1f5;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e4ddd2;
+    --land: #e3dccf; --sea: #eaf2f5; --line: #6b7280;
+    /* HDI groups: very high -> low */
+    --h4: #0f5f73; --h3: #3a9bb0; --h2: #e0a330; --h1: #c2410c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f; --card: #211d17; --text: #ece7df; --muted: #aaa294;
+      --accent: #f0a95b; --accent-soft: #3a2a18;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --teal: #5cc8de; --teal-soft: #15343c;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #3a332a;
+      --land: #3a3d3f; --sea: #182327; --line: #9aa3ad;
+      --h4: #5ec4dc; --h3: #a6dbe6; --h2: #f2c25e; --h1: #f27b4c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #78350f, #b45309 60%, #0e7490); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  .crumbs { font-size: .95rem; margin-bottom: .7rem; opacity: .9; }
+  .crumbs a { color: inherit; text-decoration: underline; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 500px) { section { padding: 1.1rem .9rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--teal); background: var(--teal-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .grid.small { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .4rem; font-size: 1.08rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .ico { font-size: 1.7rem; line-height: 1; display: block; margin-bottom: .3rem; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .lead { font-size: 1.05rem; }
+
+  /* Figures */
+  figure { margin: 1rem 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { font-size: .88rem; color: var(--muted); margin-top: .35rem; }
+  .fig-narrow { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .mapwrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--sea); }
+  .mapwrap svg { min-width: 680px; }
+  .swipe { display: none; font-size: .82rem; color: var(--muted); margin: .2rem 0 0; text-align: center; }
+  @media (max-width: 700px) { .swipe { display: block; } }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--text); }
+  .land { fill: var(--land); stroke: none; }
+  .sea { fill: var(--sea); }
+
+  /* Buttons & exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #17140f; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  .ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .6rem 0; }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+  svg [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Lesson overview */
+  .lessons { list-style: none; padding: 0; margin: .6rem 0; counter-reset: ls; }
+  .lessons li { counter-increment: ls; position: relative; padding: .55rem .8rem .55rem 2.9rem; margin-bottom: .45rem;
+                border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+  .lessons li::before { content: counter(ls); position: absolute; left: .7rem; top: .55rem; width: 1.6rem; height: 1.6rem;
+                border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+  /* Country comparison bars */
+  .cmp-sel { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .6rem 0 1rem; }
+  .cmp-sel label { font-weight: 600; font-size: .92rem; }
+  .cmp-sel select { width: 100%; font: inherit; padding: .35rem .5rem; border-radius: 8px; border: 1px solid var(--border);
+                    background: var(--card); color: var(--text); margin-top: .2rem; }
+  .cmp-row { margin: .7rem 0; }
+  .cmp-row .lbl { font-weight: 600; font-size: .95rem; }
+  .bar { display: grid; grid-template-columns: 6.8rem 1fr 4.8rem; align-items: center; gap: .5rem; margin: .2rem 0; font-size: .88rem; }
+  .bar .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar .trk { height: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 999px; transition: width .4s; }
+  .bar.a .fill { background: var(--teal); }
+  .bar.b .fill { background: var(--accent); }
+  .bar .val { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* HDI calculator */
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { .calc { grid-template-columns: 1fr; } }
+  .sl { margin: .5rem 0 .8rem; }
+  .sl label { display: flex; justify-content: space-between; gap: .5rem; font-size: .92rem; font-weight: 600; }
+  .sl label span { font-weight: 400; font-variant-numeric: tabular-nums; }
+  .sl input { width: 100%; margin: .2rem 0 0; accent-color: var(--accent); }
+  h2 { overflow-wrap: anywhere; hyphens: manual; }
+  .hdi-out { font-size: 1.15rem; font-weight: 700; }
+  .chip { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .85rem; font-weight: 700; color: #fff; }
+  .chip.g4 { background: var(--h4); } .chip.g3 { background: var(--h3); } .chip.g2 { background: var(--h2); } .chip.g1 { background: var(--h1); }
+  @media (prefers-color-scheme: dark) { .chip { color: #17140f; } }
+  @media (prefers-color-scheme: light) { .chip.g3, .chip.g2 { color: #1f2430; } }
+
+  /* Map legend & info */
+  .legend { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .legend button { font: inherit; font-size: .88rem; cursor: pointer; border-radius: 999px; padding: .25rem .7rem;
+                   border: 1px solid var(--border); background: var(--card); color: var(--text); display: inline-flex; align-items: center; gap: .4rem; }
+  .legend button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+  .legend i { width: .9rem; height: .9rem; border-radius: 50%; display: inline-block; }
+  .info { min-height: 2.4rem; padding: .45rem .8rem; border-radius: 8px; background: var(--accent-soft); margin: .5rem 0; }
+  .dot { cursor: pointer; stroke: var(--card); stroke-width: 1.5; transition: opacity .25s; }
+  .dot.dim { opacity: .12; }
+  .dot.sel { stroke: var(--text); stroke-width: 3; }
+  .clist { columns: 2 220px; font-size: .88rem; margin: .4rem 0; padding-left: 1.1rem; }
+  .clist li { break-inside: avoid; }
+  details.more { border: 1px dashed var(--border); border-radius: 10px; padding: .5rem .9rem; margin: .7rem 0; background: var(--bg); }
+
+  /* Step graphics (vicious circle) */
+  .stepper .node { transition: opacity .35s; }
+  .stepper.js .node.later { opacity: .15; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div, .bar .fill, .stepper .node, .dot { transition: none; }
+  }
+  @media print {
+    *, *::before { transition: none !important; }
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, .card { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .stepper.js .node.later { opacity: 1; }
+    .dot.dim { opacity: 1; }
+    .mapwrap { overflow: visible; }
+    .mapwrap svg { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Geografie</a> › <span>Globale Ungleichheiten</span></div>
+  <h1>🌍 Globale Ungleichheiten</h1>
+  <p>Geografie · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📒 Unterricht</a>
+  <a href="#entwicklung">1 Entwicklungsstand</a>
+  <a href="#grundbeduerfnisse">2 Grundbedürfnisse</a>
+  <a href="#disparitaeten">3 Disparitäten</a>
+  <a href="#hdi">4 HDI</a>
+  <a href="#weltkarte">5 HDI weltweit</a>
+  <a href="#ez">6 Zusammenarbeit</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📒</span> Was haben wir im Unterricht gemacht?</h2>
+  <p>In dieser Reihe ging es um die Frage: <strong>Warum geht es Menschen in manchen Ländern viel besser als in anderen – und was kann man dagegen tun?</strong></p>
+  <ol class="lessons">
+    <li><a href="#entwicklung"><strong>Entwicklungsstand von Staaten</strong></a> – Woran erkennt man, wie entwickelt ein Land ist? Industrie-, Schwellen- und Entwicklungsländer, Globaler Norden und Süden.</li>
+    <li><a href="#grundbeduerfnisse"><strong>Grundbedürfnisse</strong></a> – Was braucht jeder Mensch zum Leben?</li>
+    <li><a href="#disparitaeten"><strong>Räumliche Disparitäten und ihre Ursachen</strong></a> – natürliche, historische, wirtschaftliche und politische Gründe.</li>
+    <li><a href="#hdi"><strong>Der HDI</strong></a> – wie die Vereinten Nationen Entwicklung mit einer Zahl zwischen 0 und 1 messen.</li>
+    <li><a href="#weltkarte"><strong>Verteilung weltweit</strong></a> – wo die Länder mit sehr hohem und niedrigem HDI liegen.</li>
+    <li><a href="#ez"><strong>Entwicklungszusammenarbeit</strong></a> – Ziele, Hilfe zur Selbsthilfe, wer hilft, Beispiele und Kritik.</li>
+  </ol>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit dieser Seite</strong>
+    Probier die Grafiken aus: Länder vergleichen, den HDI selbst berechnen, die Weltkarte antippen. Danach die Übungen machen und am Ende die Checkliste abhaken.
+    Weiter geht es mit <a href="../globalisierung/">Zentren, Peripherie und Globalisierung</a>. Den Naturraum Amerikas findest du bei <a href="../amerika/">Doppelkontinent Amerika</a>.
+  </div>
+</section>
+
+<!-- ============ 1 ENTWICKLUNGSSTAND ============ -->
+<section id="entwicklung">
+  <h2><span class="num">1</span> Entwicklungsstand von Staaten</h2>
+  <p class="lead">Wie gut leben die Menschen in einem Land? Das kann man nicht mit einem einzigen Blick sagen. Geografen nutzen dafür <strong>Indikatoren</strong>: messbare Merkmale, die man zwischen Ländern vergleichen kann.</p>
+
+  <h3>Wichtige Indikatoren</h3>
+  <div class="grid small">
+    <div class="card"><span class="ico">💶</span><h4>Einkommen pro Kopf</h4><p>Wie viel Geld im Land pro Einwohner erwirtschaftet wird (BNE pro Kopf).</p></div>
+    <div class="card"><span class="ico">❤️</span><h4>Lebenserwartung</h4><p>Wie alt ein Neugeborenes im Durchschnitt wird.</p></div>
+    <div class="card"><span class="ico">👶</span><h4>Kindersterblichkeit</h4><p>Wie viele Kinder vor ihrem 5. Geburtstag sterben.</p></div>
+    <div class="card"><span class="ico">📚</span><h4>Bildung</h4><p>Wie lange Kinder zur Schule gehen, wie viele Erwachsene lesen und schreiben können.</p></div>
+    <div class="card"><span class="ico">🚰</span><h4>Wasser und Hygiene</h4><p>Wie viele Menschen sauberes Trinkwasser und eine Toilette haben.</p></div>
+    <div class="card"><span class="ico">🏭</span><h4>Wirtschaftsbereiche</h4><p>Arbeiten die meisten in der Landwirtschaft – oder in Industrie und Dienstleistung?</p></div>
+    <div class="card"><span class="ico">🩺</span><h4>Gesundheit</h4><p>Wie viele Ärztinnen und Ärzte es pro Einwohner gibt.</p></div>
+    <div class="card"><span class="ico">👪</span><h4>Bevölkerung</h4><p>Wie schnell die Bevölkerung wächst, wie viele Kinder eine Frau bekommt.</p></div>
+  </div>
+
+  <h3>🔎 Ländervergleich</h3>
+  <p class="no-print">Wähle zwei Länder. Die Balken zeigen echte Werte aus dem Bericht über die menschliche Entwicklung 2026 (Werte für 2025).</p>
+  <div class="cmp-sel no-print">
+    <label>Land A (blau)<select id="cmpA"></select></label>
+    <label>Land B (orange)<select id="cmpB"></select></label>
+  </div>
+  <div id="cmp" aria-live="polite"></div>
+  <p class="gg">BNE pro Kopf = Bruttonationaleinkommen pro Einwohner in US-Dollar, umgerechnet nach Kaufkraft (KKP, Stand 2021). Lebenserwartung bei Geburt, Schuljahre: siehe <a href="#hdi">Abschnitt 4</a>.</p>
+
+  <h3>Industrieland, Schwellenland, Entwicklungsland</h3>
+  <div class="grid">
+    <div class="card"><span class="ico">🏙️</span><h4>Industrieland</h4>
+      <ul><li>hohes Einkommen, viel Industrie und Dienstleistung</li><li>gute Schulen, gute Gesundheitsversorgung</li><li>hohe Lebenserwartung</li></ul>
+      <p class="gg">z. B. Deutschland, Japan, USA</p></div>
+    <div class="card"><span class="ico">🏗️</span><h4>Schwellenland</h4>
+      <ul><li>Industrie wächst schnell, auf der „Schwelle“ zum Industrieland</li><li>großer Gegensatz zwischen reichen und armen Regionen</li><li>oft noch viel Armut auf dem Land</li></ul>
+      <p class="gg">z. B. Brasilien, Indien, Mexiko, Südafrika</p></div>
+    <div class="card"><span class="ico">🌾</span><h4>Entwicklungsland</h4>
+      <ul><li>niedriges Einkommen, viele arbeiten in der Landwirtschaft</li><li>Grundbedürfnisse oft nicht gedeckt</li><li>geringe Lebenserwartung, wenig Schulbildung</li></ul>
+      <p class="gg">z. B. Niger, Tschad, Südsudan</p></div>
+  </div>
+
+  <h3>Globaler Norden und Globaler Süden</h3>
+  <figure>
+    <div class="mapwrap"><svg id="nsmap" viewBox="0 0 1000 400" role="img" aria-label="Schematische Weltkarte mit einer vereinfachten Linie zwischen Globalem Norden und Globalem Süden. Nordamerika, Europa, Russland, Japan, Australien und Neuseeland liegen im Globalen Norden; Lateinamerika, Afrika und große Teile Asiens im Globalen Süden."></svg></div><p class="swipe no-print">↔ Karte zur Seite wischen</p>
+    <figcaption>Vereinfachte Nord-Süd-Linie (nach dem Brandt-Bericht von 1980). Achtung: Australien und Neuseeland liegen auf der Südhalbkugel – gehören aber zum Globalen Norden.</figcaption>
+  </figure>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    <strong>Globaler Norden</strong> = wirtschaftlich reiche, privilegierte Länder. <strong>Globaler Süden</strong> = Länder, die wirtschaftlich und politisch benachteiligt sind. Die Begriffe beschreiben keine Himmelsrichtung, sondern eine <strong>Stellung in der Welt</strong>. Viele finden sie besser als „Entwicklungsland“, weil das so klingt, als wäre ein Land „zurück“.
+  </div>
+  <div class="box achtung">
+    <strong class="label">⚠ Vorsicht beim Einteilen</strong>
+    Jede Einteilung vereinfacht. Auch in reichen Ländern gibt es Armut, und in Schwellenländern gibt es sehr reiche Viertel. Ein Land kann bei der Bildung gut sein und beim Einkommen schwach.
+  </div>
+
+  <h3>🎯 Übung: Welcher Ländertyp passt?</h3>
+  <p class="no-print">Tippe bei jeder Beschreibung auf den passenden Begriff. <span class="score" id="s1-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s1" data-labels="Industrieland|Schwellenland|Entwicklungsland">
+    <div class="sort-item" data-answer="Entwicklungsland"><p>a) Die meisten Menschen leben von der Landwirtschaft. Viele Kinder gehen nur wenige Jahre zur Schule.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Entwicklungsland:</strong> Landwirtschaft dominiert, die Bildung ist gering.</div></div>
+    <div class="sort-item" data-answer="Schwellenland"><p>b) In den Städten entstehen schnell neue Fabriken und Hochhäuser, auf dem Land leben viele Menschen noch in Armut.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Schwellenland:</strong> schnelles Wachstum der Industrie, aber große Gegensätze.</div></div>
+    <div class="sort-item" data-answer="Industrieland"><p>c) Fast alle arbeiten in Industrie oder Dienstleistung, die Lebenserwartung liegt über 80 Jahren.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Industrieland:</strong> hohes Einkommen, moderne Wirtschaft, sehr gute Versorgung.</div></div>
+    <div class="sort-item" data-answer="Entwicklungsland"><p>d) Viele Familien haben kein sauberes Trinkwasser im Haus, Krankenhäuser sind weit weg.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Entwicklungsland:</strong> Grundbedürfnisse sind nicht gedeckt.</div></div>
+    <div class="sort-item" data-answer="Schwellenland"><p>e) Das Land exportiert inzwischen Autos und Flugzeuge, aber in den Großstädten gibt es riesige Elendsviertel.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Schwellenland:</strong> moderne Industrie neben Armut – typisch z. B. für Brasilien.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 GRUNDBEDÜRFNISSE ============ -->
+<section id="grundbeduerfnisse">
+  <h2><span class="num">2</span> Grundbedürfnisse</h2>
+  <p class="lead"><strong>Grundbedürfnisse</strong> sind Dinge, die jeder Mensch für ein menschenwürdiges Leben braucht – egal, wo er wohnt. Sind sie nicht gedeckt, spricht man von <strong>Armut</strong>.</p>
+  <figure class="fig-narrow">
+    <svg viewBox="0 0 400 270" role="img" aria-label="Pyramide der Grundbedürfnisse. Unten, als Grundlage zum Überleben: Nahrung, Trinkwasser, Kleidung, Wohnen. In der Mitte, grundlegende Dienste: Gesundheit, Bildung, Hygiene, Energie. Oben, für ein selbstbestimmtes Leben: Arbeit, Sicherheit, Mitbestimmung.">
+      <polygon points="200,4 280,94 120,94" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+      <polygon points="122,98 278,98 330,175 70,175" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <polygon points="66,180 334,180 395,262 5,262" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+      <text x="200" y="50" text-anchor="middle" font-size="18">⚖️</text>
+      <text x="200" y="72" text-anchor="middle" font-size="11">Arbeit · Sicherheit</text>
+      <text x="200" y="88" text-anchor="middle" font-size="11">Mitbestimmung</text>
+      <text x="200" y="122" text-anchor="middle" font-size="12" font-weight="700">grundlegende Dienste</text>
+      <text x="200" y="146" text-anchor="middle" font-size="13">🩺 Gesundheit · 📚 Bildung</text>
+      <text x="200" y="166" text-anchor="middle" font-size="13">🧼 Hygiene · 💡 Energie</text>
+      <text x="200" y="205" text-anchor="middle" font-size="12" font-weight="700">zum Überleben</text>
+      <text x="200" y="230" text-anchor="middle" font-size="14">🍚 Nahrung · 🚰 Trinkwasser</text>
+      <text x="200" y="252" text-anchor="middle" font-size="14">👕 Kleidung · 🏠 Wohnen</text>
+    </svg>
+    <figcaption>Unten das, was man zum Überleben braucht. Darauf bauen Gesundheit und Bildung auf. Ganz oben: Arbeit, Sicherheit und Mitbestimmung.</figcaption>
+  </figure>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Materielle Grundbedürfnisse: <strong>Nahrung, Trinkwasser, Kleidung, Wohnen</strong>. Dazu kommen grundlegende Dienste wie <strong>Gesundheit</strong> und <strong>Bildung</strong> sowie <strong>Arbeit, Sicherheit und Mitbestimmung</strong>.
+  </div>
+
+  <h3>🎯 Übung: Grundbedürfnis oder Wunsch?</h3>
+  <p class="no-print">Nicht alles, was man gern hätte, braucht man zum Leben. Entscheide! <span class="score" id="s2-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s2" data-labels="Grundbedürfnis|Wunsch">
+    <div class="sort-item" data-answer="Grundbedürfnis"><p>🚰 Sauberes Trinkwasser</p><div class="sort-btns no-print"></div><div class="sol">Ohne Wasser kann niemand überleben.</div></div>
+    <div class="sort-item" data-answer="Wunsch"><p>🎮 Eine Spielkonsole</p><div class="sort-btns no-print"></div><div class="sol">Schön, aber nicht lebensnotwendig.</div></div>
+    <div class="sort-item" data-answer="Grundbedürfnis"><p>💉 Impfungen und ein Arzt in der Nähe</p><div class="sort-btns no-print"></div><div class="sol">Gesundheitsversorgung gehört zu den grundlegenden Diensten.</div></div>
+    <div class="sort-item" data-answer="Grundbedürfnis"><p>🏫 Ein Platz in einer Schule</p><div class="sort-btns no-print"></div><div class="sol">Bildung ist ein Grundbedürfnis – und ein Menschenrecht.</div></div>
+    <div class="sort-item" data-answer="Wunsch"><p>👟 Markenschuhe</p><div class="sort-btns no-print"></div><div class="sol">Kleidung ist ein Grundbedürfnis – die Marke nicht.</div></div>
+    <div class="sort-item" data-answer="Grundbedürfnis"><p>🏠 Ein Dach über dem Kopf</p><div class="sort-btns no-print"></div><div class="sol">Wohnen schützt vor Kälte, Hitze und Regen.</div></div>
+    <div class="sort-item" data-answer="Wunsch"><p>✈️ Urlaubsreise ans Meer</p><div class="sort-btns no-print"></div><div class="sol">Ein Wunsch, kein Grundbedürfnis.</div></div>
+    <div class="sort-item" data-answer="Grundbedürfnis"><p>🚽 Eine Toilette und Seife</p><div class="sort-btns no-print"></div><div class="sol">Hygiene verhindert Krankheiten wie Durchfall.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 DISPARITÄTEN ============ -->
+<section id="disparitaeten">
+  <h2><span class="num">3</span> Räumliche Disparitäten und ihre Ursachen</h2>
+  <p class="lead"><strong>Räumliche Disparitäten</strong> sind Unterschiede in den Lebensbedingungen zwischen Räumen – etwa beim Einkommen, bei der Versorgung oder bei den Arbeitsplätzen.</p>
+
+  <h3>Disparitäten gibt es auf jeder Ebene</h3>
+  <div class="grid small">
+    <div class="card"><span class="ico">🌍</span><h4>weltweit</h4><p>zwischen Globalem Norden und Globalem Süden</p></div>
+    <div class="card"><span class="ico">🗺️</span><h4>innerhalb eines Landes</h4><p>z. B. Südosten und Nordosten Brasiliens (<a href="../globalisierung/#brasilien">Seite 2</a>)</p></div>
+    <div class="card"><span class="ico">🏘️</span><h4>Stadt und Land</h4><p>Jobs, Ärzte und Schulen konzentrieren sich in Städten.</p></div>
+    <div class="card"><span class="ico">🏚️</span><h4>innerhalb einer Stadt</h4><p>reiches Viertel neben Elendsviertel (Favela)</p></div>
+  </div>
+
+  <h3>Ursachen</h3>
+  <div class="grid">
+    <div class="card"><span class="ico">🌵</span><h4>natürliche</h4><ul><li>Dürren, Wüsten, extreme Hitze</li><li>Naturkatastrophen (Überschwemmungen, Wirbelstürme)</li><li>Binnenlage ohne Zugang zum Meer</li><li>Krankheiten wie Malaria</li></ul></div>
+    <div class="card"><span class="ico">⛓️</span><h4>historische / koloniale</h4><ul><li>Kolonialmächte holten Rohstoffe und Menschen (Sklaverei)</li><li>Grenzen wurden mit dem Lineal gezogen, ohne Rücksicht auf Völker</li><li>Anbau für den Export (Monokulturen) statt für die eigene Ernährung</li></ul></div>
+    <div class="card"><span class="ico">💰</span><h4>wirtschaftliche</h4><ul><li>Abhängigkeit vom Export weniger Rohstoffe</li><li>schwankende und niedrige Rohstoffpreise</li><li>Schulden, wenig eigene Industrie</li></ul></div>
+    <div class="card"><span class="ico">🏛️</span><h4>politische</h4><ul><li>Kriege und Bürgerkriege</li><li>Korruption, schwache Verwaltung</li><li>fehlende Investitionen in Schulen und Krankenhäuser</li></ul></div>
+  </div>
+
+  <h3>Der Teufelskreis der Armut</h3>
+  <p>Die Ursachen hängen zusammen und verstärken sich gegenseitig. Klick dich durch den Kreis.</p>
+  <figure class="fig-narrow">
+    <svg id="vc" class="stepper" viewBox="0 0 400 330" role="img" aria-label="Teufelskreis der Armut in fünf Schritten: geringes Einkommen, deshalb schlechte Ernährung und wenig Geld für Schule, deshalb häufig krank und wenig Bildung, deshalb geringe Arbeitsleistung und schlecht bezahlte Arbeit, deshalb wieder geringes Einkommen."></svg>
+  </figure>
+  <div class="ctl no-print">
+    <button type="button" class="btn primary" id="vc-next">Nächster Schritt</button>
+    <button type="button" class="btn" id="vc-all">Alle zeigen</button>
+    <span class="score" id="vc-state" aria-live="polite"></span>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Den Kreis durchbrechen</strong>Wo kann man ansetzen? Zum Beispiel bei der <strong>Bildung</strong>: Wer lesen, rechnen und einen Beruf lernen kann, findet bessere Arbeit. Oder bei der <strong>Gesundheit</strong>: Sauberes Wasser und Impfungen verhindern Krankheiten. Genau hier setzt die <a href="#ez">Entwicklungszusammenarbeit</a> an.</div>
+
+  <h3>🎯 Übung: Welche Ursache ist das?</h3>
+  <p class="no-print">Ordne jede Aussage einer Ursachengruppe zu. <span class="score" id="s3-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s3" data-labels="natürlich|historisch/kolonial|wirtschaftlich|politisch">
+    <div class="sort-item" data-answer="natürlich"><p>a) In der Sahelzone bleibt der Regen oft jahrelang aus, die Ernten vertrocknen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Natürlich:</strong> Dürre ist eine Ursache aus der Natur.</div></div>
+    <div class="sort-item" data-answer="historisch/kolonial"><p>b) Viele Grenzen in Afrika wurden von europäischen Mächten gezogen und trennen Volksgruppen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Historisch/kolonial:</strong> eine Folge der Kolonialzeit.</div></div>
+    <div class="sort-item" data-answer="wirtschaftlich"><p>c) Ein Land verdient fast sein ganzes Geld mit dem Export von Kupfer. Fällt der Preis, fehlt das Geld.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Wirtschaftlich:</strong> Abhängigkeit von einem Rohstoff.</div></div>
+    <div class="sort-item" data-answer="politisch"><p>d) Seit Jahren herrscht Bürgerkrieg, Schulen und Krankenhäuser sind zerstört.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Politisch:</strong> Krieg zerstört, was aufgebaut wurde.</div></div>
+    <div class="sort-item" data-answer="politisch"><p>e) Hilfsgelder verschwinden in den Taschen von Beamten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Politisch:</strong> Korruption.</div></div>
+    <div class="sort-item" data-answer="historisch/kolonial"><p>f) Auf den besten Böden wird seit der Kolonialzeit Zuckerrohr für den Export angebaut.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Historisch/kolonial:</strong> Monokulturen aus der Kolonialzeit.</div></div>
+    <div class="sort-item" data-answer="natürlich"><p>g) Ein Wirbelsturm zerstört Häuser, Straßen und Felder.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Natürlich:</strong> Naturkatastrophe.</div></div>
+    <div class="sort-item" data-answer="wirtschaftlich"><p>h) Das Land muss einen großen Teil seiner Einnahmen für die Rückzahlung von Schulden ausgeben.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Wirtschaftlich:</strong> Verschuldung.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 HDI ============ -->
+<section id="hdi">
+  <h2><span class="num">4</span> Der HDI – Entwicklung in einer Zahl</h2>
+  <p class="lead">Geld allein sagt nicht, wie gut Menschen leben. Deshalb berechnen die Vereinten Nationen (UN) seit 1990 den <strong>HDI</strong> (Human Development Index, auf Deutsch: <strong>Index der menschlichen Entwicklung</strong>). Er setzt sich aus drei Bausteinen zusammen.</p>
+
+  <figure class="fig-narrow">
+    <svg viewBox="0 0 420 300" role="img" aria-label="Der HDI als Haus mit drei Säulen. Säule Gesundheit: Lebenserwartung bei Geburt. Säule Bildung: erwartete Schuljahre und durchschnittliche Schuljahre. Säule Einkommen: Bruttonationaleinkommen pro Kopf in Kaufkraftparität. Das Dach ist der HDI, ein Wert zwischen 0 und 1.">
+      <polygon points="210,8 405,78 15,78" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+      <text x="210" y="50" text-anchor="middle" font-size="22" font-weight="800" style="fill:var(--accent)">HDI</text>
+      <text x="210" y="70" text-anchor="middle" font-size="12">Wert zwischen 0 und 1</text>
+      <g>
+        <rect x="30" y="86" width="110" height="170" rx="6" fill="var(--bg)" stroke="var(--h1)" stroke-width="2"/>
+        <text x="85" y="122" text-anchor="middle" font-size="28">❤️</text>
+        <text x="85" y="150" text-anchor="middle" font-size="14" font-weight="700">Gesundheit</text>
+        <text x="85" y="180" text-anchor="middle" font-size="11">Lebens-</text>
+        <text x="85" y="194" text-anchor="middle" font-size="11">erwartung</text>
+        <text x="85" y="208" text-anchor="middle" font-size="11">bei Geburt</text>
+      </g>
+      <g>
+        <rect x="155" y="86" width="110" height="170" rx="6" fill="var(--bg)" stroke="var(--teal)" stroke-width="2"/>
+        <text x="210" y="122" text-anchor="middle" font-size="28">📚</text>
+        <text x="210" y="150" text-anchor="middle" font-size="14" font-weight="700">Bildung</text>
+        <text x="210" y="180" text-anchor="middle" font-size="11">erwartete</text>
+        <text x="210" y="194" text-anchor="middle" font-size="11">Schuljahre</text>
+        <text x="210" y="212" text-anchor="middle" font-size="11">+ durchschnittl.</text>
+        <text x="210" y="226" text-anchor="middle" font-size="11">Schuljahre</text>
+      </g>
+      <g>
+        <rect x="280" y="86" width="110" height="170" rx="6" fill="var(--bg)" stroke="var(--green)" stroke-width="2"/>
+        <text x="335" y="122" text-anchor="middle" font-size="28">💶</text>
+        <text x="335" y="150" text-anchor="middle" font-size="14" font-weight="700">Einkommen</text>
+        <text x="335" y="180" text-anchor="middle" font-size="11">BNE pro Kopf</text>
+        <text x="335" y="194" text-anchor="middle" font-size="11">in Kaufkraft-</text>
+        <text x="335" y="208" text-anchor="middle" font-size="11">parität (KKP)</text>
+      </g>
+      <rect x="10" y="262" width="400" height="26" rx="4" fill="var(--land)"/>
+      <text x="210" y="280" text-anchor="middle" font-size="12">Daten der Vereinten Nationen für jedes Land</text>
+    </svg>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>❤️ Gesundheit</h4><p><strong>Lebenserwartung bei Geburt:</strong> Wie viele Jahre ein Baby, das heute geboren wird, durchschnittlich lebt.</p></div>
+    <div class="card"><h4>📚 Bildung</h4><p><strong>Erwartete Schuljahre:</strong> wie lange ein Kind, das jetzt eingeschult wird, voraussichtlich lernt.<br><strong>Durchschnittliche Schuljahre:</strong> wie lange Erwachsene ab 25 Jahren tatsächlich zur Schule gegangen sind.</p></div>
+    <div class="card"><h4>💶 Einkommen</h4><p><strong>BNE pro Kopf in KKP:</strong> Einkommen pro Einwohner, in Dollar umgerechnet nach <strong>Kaufkraft</strong> – also danach, wie viel man im Land davon tatsächlich kaufen kann.</p></div>
+  </div>
+
+  <h3>Die Einteilung</h3>
+  <figure>
+    <svg id="scale" viewBox="0 0 400 94" role="img" aria-label="Skala von 0 bis 1. Niedrig: unter 0,550. Mittel: 0,550 bis 0,699. Hoch: 0,700 bis 0,799. Sehr hoch: ab 0,800."></svg>
+  </figure>
+  <div class="grid small">
+    <div class="card"><span class="chip g4">sehr hoch</span><p><strong>ab 0,800</strong></p></div>
+    <div class="card"><span class="chip g3">hoch</span><p><strong>0,700 – 0,799</strong></p></div>
+    <div class="card"><span class="chip g2">mittel</span><p><strong>0,550 – 0,699</strong></p></div>
+    <div class="card"><span class="chip g1">niedrig</span><p><strong>unter 0,550</strong></p></div>
+  </div>
+
+  <h3>🧮 HDI-Rechner: Bau dir den HDI selbst</h3>
+  <p class="no-print">Wähle ein Land oder schiebe die Regler. Jede Säule wird in einen Wert zwischen 0 und 1 umgerechnet, daraus entsteht der HDI.</p>
+  <div class="ctl no-print" id="presets"></div>
+  <div class="calc">
+    <div class="no-print">
+      <div class="sl"><label for="inLE">❤️ Lebenserwartung <span id="vLE"></span></label><input type="range" id="inLE" min="20" max="85" step="0.1"></div>
+      <div class="sl"><label for="inEYS">📚 erwartete Schuljahre <span id="vEYS"></span></label><input type="range" id="inEYS" min="0" max="20" step="0.1"></div>
+      <div class="sl"><label for="inMYS">📚 durchschnittliche Schuljahre <span id="vMYS"></span></label><input type="range" id="inMYS" min="0" max="15" step="0.1"></div>
+      <div class="sl"><label for="inGNI">💶 BNE pro Kopf (KKP) <span id="vGNI"></span></label><input type="range" id="inGNI" min="0" max="1000" step="1"></div>
+    </div>
+    <div>
+      <svg id="calc-svg" viewBox="0 0 360 250" role="img" aria-label="Drei Säulen für Gesundheit, Bildung und Einkommen, jeweils zwischen 0 und 1 hoch, und daneben der daraus berechnete HDI."></svg>
+      <p class="hdi-out" aria-live="polite">HDI: <span id="hdiVal"></span> <span id="hdiCat" class="chip"></span></p>
+      <p class="gg" id="calc-note"></p>
+    </div>
+  </div>
+  <div class="box tipp">
+    <strong class="label">💡 Probier das aus</strong>
+    Wähle <em>Deutschland</em> und ziehe nur die Lebenserwartung ganz nach unten. Der HDI stürzt ab, obwohl Bildung und Einkommen gleich bleiben. Ein sehr schwacher Baustein lässt sich <strong>nicht</strong> durch zwei starke ausgleichen – deshalb ist der HDI kein einfacher Durchschnitt.
+  </div>
+  <details class="more"><summary>So rechnet die UN genau (für Profis)</summary>
+    <div class="loesung">
+      <p>Jeder Wert wird zwischen einem Mindest- und einem Höchstwert eingeordnet: Lebenserwartung 20 bis 85 Jahre, erwartete Schuljahre 0 bis 18, durchschnittliche Schuljahre 0 bis 15, Einkommen 100 bis 75 000 Dollar.</p>
+      <p><strong>Gesundheit</strong> = (Lebenserwartung − 20) ÷ (85 − 20)<br>
+      <strong>Bildung</strong> = Mittelwert aus (erwartete Schuljahre ÷ 18) und (durchschnittliche Schuljahre ÷ 15)<br>
+      <strong>Einkommen</strong>: Hier rechnet die UN mit dem Logarithmus, weil die ersten 1000 Dollar mehr verändern als zusätzliche 1000 Dollar bei Reichen.<br>
+      <strong>HDI</strong> = dritte Wurzel aus (Gesundheit × Bildung × Einkommen) – das ist das <em>geometrische Mittel</em>.</p>
+    </div>
+  </details>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Der HDI verbindet <strong>Gesundheit</strong> (Lebenserwartung bei Geburt), <strong>Bildung</strong> (erwartete und durchschnittliche Schuljahre) und <strong>Einkommen</strong> (BNE pro Kopf in KKP). Er liegt zwischen <strong>0 und 1</strong>: je näher an 1, desto höher die Entwicklung.
+  </div>
+  <div class="box achtung">
+    <strong class="label">⚠ Was der HDI nicht zeigt</strong>
+    Der HDI ist ein Durchschnitt für das ganze Land. Er zeigt nicht, wie ungleich Einkommen verteilt sind, ob Menschen frei sind oder wie stark ein Land die Umwelt belastet.
+  </div>
+</section>
+
+<!-- ============ 5 HDI WELTWEIT ============ -->
+<section id="weltkarte">
+  <h2><span class="num">5</span> Der HDI weltweit</h2>
+  <p class="no-print">Jeder Punkt ist ein Land (Auswahl). Tippe einen Punkt an oder wähle unten eine Gruppe, um sie hervorzuheben.</p>
+  <div class="legend no-print" id="legend"></div>
+  <figure>
+    <div class="mapwrap"><svg id="hdimap" viewBox="0 0 1000 400" role="img" aria-label="Schematische Weltkarte mit Ländern als farbige Punkte nach HDI-Gruppe. Sehr hoch vor allem in Nordamerika, Europa, Russland, Ostasien, Australien und am Persischen Golf. Hoch vor allem in Lateinamerika, Nordafrika, Süd-Ost-Asien. Mittel und niedrig vor allem in Afrika südlich der Sahara und Südasien."></svg></div><p class="swipe no-print">↔ Karte zur Seite wischen</p>
+    <figcaption>Schematische Karte (ohne Antarktis). Werte: Bericht über die menschliche Entwicklung 2026, Werte für 2025.</figcaption>
+  </figure>
+  <div class="info" id="mapinfo" aria-live="polite">Tippe einen Punkt an.</div>
+
+  <h3>Wie viele Länder gehören zu welcher Gruppe?</h3>
+  <figure class="fig-narrow">
+    <svg id="countbars" viewBox="0 0 420 190" role="img" aria-label="Säulendiagramm: Von 193 Ländern haben 82 einen sehr hohen, 45 einen hohen, 41 einen mittleren und 25 einen niedrigen HDI."></svg>
+    <figcaption>193 Länder mit HDI-Wert, Bericht 2026.</figcaption>
+  </figure>
+  <div class="box merke">
+    <strong class="label">✔ Das zeigt die Karte</strong>
+    <strong>Sehr hoch:</strong> Europa, Nordamerika, Australien und Neuseeland, Japan und Südkorea, Russland, die Golfstaaten, einige Länder Südamerikas (z. B. Chile, Argentinien) und inzwischen auch China.<br>
+    <strong>Niedrig:</strong> 25 Länder – fast alle in <strong>Afrika südlich der Sahara</strong>. Außerhalb Afrikas nur Afghanistan und Jemen.<br>
+    Weltweit liegt der HDI bei rund 0,76.
+  </div>
+  <details class="more"><summary>Alle Länder auf der Karte als Liste</summary>
+    <div id="clist-wrap"></div>
+  </details>
+
+  <h3>🎯 Übung: Stimmt das?</h3>
+  <p class="no-print">Schau dir Karte und Diagramm an. <span class="score" id="s4-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s4" data-labels="richtig|falsch">
+    <div class="sort-item" data-answer="richtig"><p>a) Die Länder mit niedrigem HDI liegen fast alle in Afrika.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig.</strong> 23 von 25 liegen in Afrika, dazu Afghanistan und Jemen.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Alle Länder der Südhalbkugel haben einen niedrigen HDI.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch.</strong> Australien, Neuseeland, Chile und Argentinien haben einen sehr hohen HDI.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Die meisten Länder der Welt haben einen hohen oder sehr hohen HDI.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig.</strong> 82 + 45 = 127 von 193 Ländern.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Brasilien hat einen niedrigen HDI.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch.</strong> Brasilien liegt mit 0,798 in der Gruppe „hoch“ – knapp unter „sehr hoch“.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 ENTWICKLUNGSZUSAMMENARBEIT ============ -->
+<section id="ez">
+  <h2><span class="num">6</span> Entwicklungs&shy;zusammenarbeit</h2>
+  <p class="lead">Früher sagte man „Entwicklungshilfe“: Reiche Länder geben, arme Länder nehmen. Heute heißt es <strong>Entwicklungszusammenarbeit</strong> – die Länder sollen als <strong>Partner</strong> gemeinsam an Lösungen arbeiten.</p>
+
+  <h3>Ziele</h3>
+  <p>2015 haben die Vereinten Nationen die <strong>Agenda 2030</strong> mit <strong>17 Zielen für nachhaltige Entwicklung</strong> beschlossen. Einige davon:</p>
+  <div class="grid small">
+    <div class="card"><span class="ico">🍞</span><h4>Kein Hunger</h4><p>Ernährung für alle sichern</p></div>
+    <div class="card"><span class="ico">💶</span><h4>Keine Armut</h4><p>extreme Armut beenden</p></div>
+    <div class="card"><span class="ico">🩺</span><h4>Gesundheit</h4><p>Kinder- und Müttersterblichkeit senken</p></div>
+    <div class="card"><span class="ico">📚</span><h4>Bildung</h4><p>gute Schulen für alle Kinder</p></div>
+    <div class="card"><span class="ico">🚰</span><h4>Wasser</h4><p>sauberes Wasser und Toiletten</p></div>
+    <div class="card"><span class="ico">🌱</span><h4>Klima und Umwelt</h4><p>Natur schützen, Klimawandel bremsen</p></div>
+  </div>
+
+  <h3>Hilfe zur Selbsthilfe</h3>
+  <figure>
+    <div class="grid" style="margin:0">
+    <svg viewBox="0 0 300 200" role="img" aria-label="Fisch schenken: Jemand bekommt einen Fisch geschenkt. Das hilft sofort, aber nur einen Tag, und macht abhängig von neuen Spenden – kurzfristig.">
+      <rect x="3" y="3" width="294" height="194" rx="12" fill="var(--red-soft)" stroke="var(--red)" stroke-width="2"/>
+      <text x="150" y="32" text-anchor="middle" font-size="18" font-weight="700">Fisch schenken</text>
+      <text x="85" y="95" text-anchor="middle" font-size="44">🙋</text>
+      <text x="150" y="88" text-anchor="middle" font-size="22">➜</text>
+      <text x="215" y="95" text-anchor="middle" font-size="44">🐟</text>
+      <text x="150" y="132" text-anchor="middle" font-size="14.5">hilft sofort – aber nur einen Tag,</text>
+      <text x="150" y="152" text-anchor="middle" font-size="14.5">macht abhängig von Spenden</text>
+      <text x="150" y="182" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--red)">kurzfristig</text>
+    </svg>
+    <svg viewBox="0 0 300 200" role="img" aria-label="Fischen lernen: Jemand lernt fischen und bekommt eine Angel. Wissen und Werkzeug bleiben, die Menschen versorgen sich selbst – langfristig.">
+      <rect x="3" y="3" width="294" height="194" rx="12" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+      <text x="150" y="32" text-anchor="middle" font-size="18" font-weight="700">Fischen lernen</text>
+      <text x="85" y="95" text-anchor="middle" font-size="44">🧑‍🏫</text>
+      <text x="150" y="88" text-anchor="middle" font-size="22">➜</text>
+      <text x="215" y="95" text-anchor="middle" font-size="44">🎣</text>
+      <text x="150" y="132" text-anchor="middle" font-size="14.5">Wissen und Werkzeug bleiben,</text>
+      <text x="150" y="152" text-anchor="middle" font-size="14.5">Menschen versorgen sich selbst</text>
+      <text x="150" y="182" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--green)">langfristig</text>
+    </svg>
+    </div>
+    <figcaption>Ein Sprichwort sagt: „Gib einem Menschen einen Fisch, und er hat einen Tag zu essen. Lehre ihn fischen, und er hat sein Leben lang zu essen.“</figcaption>
+  </figure>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    <strong>Hilfe zur Selbsthilfe</strong> heißt: Menschen werden befähigt, ihre Lage <strong>selbst und dauerhaft</strong> zu verbessern – durch Wissen, Ausbildung und passende Technik. Die Menschen vor Ort planen mit und übernehmen das Projekt später selbst. Bei Katastrophen ist dagegen schnelle <strong>Nothilfe</strong> nötig (Wasser, Zelte, Medizin).
+  </div>
+
+  <h3>Wer hilft?</h3>
+  <div class="grid">
+    <div class="card"><span class="ico">🏛️</span><h4>staatlich</h4><ul>
+      <li>Bundesministerium für wirtschaftliche Zusammenarbeit und Entwicklung (BMZ)</li>
+      <li>GIZ – schickt Fachleute, berät, bildet aus</li>
+      <li>KfW – gibt Kredite und Zuschüsse, z. B. für Kraftwerke oder Wasserleitungen</li>
+      <li>EU, Vereinte Nationen (z. B. UNICEF), Weltbank</li></ul></div>
+    <div class="card"><span class="ico">🙋</span><h4>nichtstaatlich (NGOs)</h4><ul>
+      <li>Hilfsorganisationen, z. B. Brot für die Welt, Misereor, Welthungerhilfe</li>
+      <li>Nothilfe, z. B. Ärzte ohne Grenzen, Rotes Kreuz</li>
+      <li>Vereine, Stiftungen, Kirchengemeinden, Schulpartnerschaften</li>
+      <li>Fairer Handel: faire Preise für Bauern</li></ul></div>
+  </div>
+  <p class="gg">NGO = Non-Governmental Organization, auf Deutsch Nichtregierungsorganisation. Schon 1970 haben die reichen Länder bei den UN zugesagt, 0,7 % ihres Bruttonationaleinkommens für Entwicklungszusammenarbeit auszugeben. Nur wenige Länder erreichen dieses Ziel.</p>
+
+  <h3>Beispiele für Projekte</h3>
+  <div class="grid small">
+    <div class="card"><span class="ico">🚰</span><h4>Brunnenbau</h4><p>Ein Dorfkomitee lernt, den Brunnen selbst zu warten und zu reparieren.</p></div>
+    <div class="card"><span class="ico">👩‍🏫</span><h4>Schule und Lehrkräfte</h4><p>Nicht nur Gebäude bauen, sondern Lehrerinnen und Lehrer ausbilden.</p></div>
+    <div class="card"><span class="ico">🪙</span><h4>Kleinkredite</h4><p>Kleine Kredite, oft für Frauen, z. B. für eine Nähmaschine oder einen Marktstand.</p></div>
+    <div class="card"><span class="ico">🌾</span><h4>Landwirtschaft</h4><p>Bauern lernen Bewässerung und dürrefestes Saatgut kennen.</p></div>
+    <div class="card"><span class="ico">☀️</span><h4>Solarstrom</h4><p>Solaranlagen für Krankenstationen und Schulen, Einheimische werden zu Technikern ausgebildet.</p></div>
+  </div>
+
+  <h3>Kritik an der Entwicklungszusammenarbeit</h3>
+  <div class="grid">
+    <div class="card"><h4>👎 Kritik</h4><ul>
+      <li>Geld versickert durch Korruption.</li>
+      <li>Hilfe kann abhängig machen statt selbstständig.</li>
+      <li>Geberländer verfolgen eigene Interessen (Aufträge für eigene Firmen, Rohstoffe, weniger Migration).</li>
+      <li>Projekte werden ohne die Menschen vor Ort geplant – z. B. Brunnen ohne Ersatzteile.</li>
+      <li>Kostenlose Hilfsgüter (z. B. Altkleider, Lebensmittel) können lokale Händler und Bauern verdrängen.</li></ul></div>
+    <div class="card"><h4>👍 Was dagegen spricht</h4><ul>
+      <li>Impfungen, Schulen und Brunnen haben vielen Menschen das Leben verbessert.</li>
+      <li>Gute Projekte beziehen die Menschen vor Ort von Anfang an ein.</li>
+      <li>Ohne Nothilfe würden bei Katastrophen viel mehr Menschen sterben.</li>
+      <li>Fairer Handel und faire Regeln im Welthandel können mehr bewirken als Spenden.</li></ul></div>
+  </div>
+
+  <h3>🎯 Übung: Ist das Hilfe zur Selbsthilfe?</h3>
+  <p class="no-print"><span class="score" id="s5-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s5" data-labels="ja|nein">
+    <div class="sort-item" data-answer="ja"><p>a) Frauen eines Dorfes bekommen einen Kleinkredit und eröffnen eine Bäckerei.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Ja.</strong> Sie verdienen selbst Geld und zahlen den Kredit zurück.</div></div>
+    <div class="sort-item" data-answer="nein"><p>b) Ein reiches Land schickt jedes Jahr kostenlos Weizen in ein Land.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Nein.</strong> Das macht abhängig und kann einheimische Bauern verdrängen. (In einer Hungersnot ist es als Nothilfe trotzdem richtig.)</div></div>
+    <div class="sort-item" data-answer="ja"><p>c) Bauern lernen, wie sie mit Tröpfchenbewässerung Wasser sparen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Ja.</strong> Das Wissen bleibt im Dorf.</div></div>
+    <div class="sort-item" data-answer="nein"><p>d) Eine ausländische Firma baut ein Krankenhaus, aber niemand vor Ort wird als Pflegekraft ausgebildet.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Nein.</strong> Ohne ausgebildetes Personal steht das Gebäude bald leer.</div></div>
+    <div class="sort-item" data-answer="ja"><p>e) Jugendliche machen eine Ausbildung als Solartechniker und warten die Anlagen im Ort.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Ja.</strong> Ausbildung schafft Arbeit und hält die Technik am Laufen.</div></div>
+  </div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Nenne vier Indikatoren, mit denen man den Entwicklungsstand eines Landes messen kann.</summary>
+    <div class="loesung">Z. B. Einkommen pro Kopf (BNE), Lebenserwartung, Kindersterblichkeit, Schulbesuch/Alphabetisierung, Zugang zu sauberem Wasser, Anteil der Beschäftigten in der Landwirtschaft, Ärzte pro Einwohner, Bevölkerungswachstum.</div></details>
+  <details><summary>2. Erkläre den Unterschied zwischen Industrieland, Schwellenland und Entwicklungsland.</summary>
+    <div class="loesung"><strong>Industrieland:</strong> hohes Einkommen, viel Industrie und Dienstleistung, gute Versorgung. <strong>Schwellenland:</strong> Industrie wächst schnell, aber große Gegensätze zwischen Arm und Reich. <strong>Entwicklungsland:</strong> niedriges Einkommen, viele arbeiten in der Landwirtschaft, Grundbedürfnisse oft nicht gedeckt.</div></details>
+  <details><summary>3. Warum spricht man heute oft vom „Globalen Süden“ statt von „Entwicklungsländern“?</summary>
+    <div class="loesung">„Entwicklungsland“ klingt, als wären diese Länder zurückgeblieben und müssten so werden wie die Industrieländer. „Globaler Süden“ beschreibt die benachteiligte Stellung in der Welt, ohne abzuwerten. Es ist keine Himmelsrichtung: Australien liegt im Süden, gehört aber zum Globalen Norden.</div></details>
+  <details><summary>4. Nenne die materiellen Grundbedürfnisse und zwei grundlegende Dienste.</summary>
+    <div class="loesung">Nahrung, Trinkwasser, Kleidung, Wohnen. Dienste: z. B. Gesundheit, Bildung, Hygiene, Energie.</div></details>
+  <details><summary>5. Was sind räumliche Disparitäten? Nenne je eine natürliche, koloniale, wirtschaftliche und politische Ursache.</summary>
+    <div class="loesung">Unterschiede in den Lebensbedingungen zwischen Räumen. Natürlich: Dürre. Kolonial: willkürliche Grenzen, Monokulturen. Wirtschaftlich: Abhängigkeit von einem Rohstoff, Schulden. Politisch: Krieg, Korruption.</div></details>
+  <details><summary>6. Erkläre den Teufelskreis der Armut.</summary>
+    <div class="loesung">Geringes Einkommen → schlechte Ernährung und kein Geld für Schule → Krankheit und wenig Bildung → geringe Arbeitsleistung und nur schlecht bezahlte Arbeit → wieder geringes Einkommen. Die Ursachen verstärken sich gegenseitig.</div></details>
+  <details><summary>7. Aus welchen drei Bereichen und welchen Daten setzt sich der HDI zusammen?</summary>
+    <div class="loesung"><strong>Gesundheit:</strong> Lebenserwartung bei Geburt. <strong>Bildung:</strong> erwartete Schuljahre und durchschnittliche Schuljahre. <strong>Einkommen:</strong> BNE pro Kopf in Kaufkraftparität.</div></details>
+  <details><summary>8. Ein Land hat einen HDI von 0,712. Zu welcher Gruppe gehört es? Und eines mit 0,548?</summary>
+    <div class="loesung">0,712 → <strong>hoch</strong> (0,700 – 0,799). 0,548 → <strong>niedrig</strong> (unter 0,550).</div></details>
+  <details><summary>9. Beschreibe die Verteilung der HDI-Gruppen auf der Welt.</summary>
+    <div class="loesung">Sehr hoher HDI vor allem in Europa, Nordamerika, Australien/Neuseeland, Japan, Südkorea, Russland und den Golfstaaten. Hoch vor allem in Lateinamerika, Nordafrika und Teilen Asiens. Mittel vor allem in Südasien und Teilen Afrikas. Niedrig fast nur in Afrika südlich der Sahara (dazu Afghanistan und Jemen).</div></details>
+  <details><summary>10. Was bedeutet „Hilfe zur Selbsthilfe“? Nenne ein Beispiel.</summary>
+    <div class="loesung">Menschen werden befähigt, ihre Lebensbedingungen selbst und dauerhaft zu verbessern. Beispiel: Ein Dorfkomitee lernt, seinen Brunnen selbst zu reparieren; Bauern lernen Bewässerung.</div></details>
+  <details><summary>11. Beurteile: „Entwicklungszusammenarbeit bringt nichts, das Geld kommt sowieso nicht an.“</summary>
+    <div class="loesung">Teilweise berechtigt: Korruption, Abhängigkeit und Eigeninteressen der Geber gibt es. Aber: Viele Projekte (Impfungen, Schulen, Brunnen) haben Leben verbessert, besonders wenn die Menschen vor Ort mitplanen. Ein begründetes Urteil wägt beide Seiten ab.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Indikatoren für den Entwicklungsstand nennen und erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Industrie-, Schwellen- und Entwicklungsland unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Begriffe Globaler Norden und Globaler Süden erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Grundbedürfnisse.</label></li>
+    <li><label><input type="checkbox"> Ich kann räumliche Disparitäten erklären und Beispiele nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne natürliche, koloniale, wirtschaftliche und politische Ursachen.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Teufelskreis der Armut erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die drei Bereiche des HDI und ihre Daten.</label></li>
+    <li><label><input type="checkbox"> Ich kenne den Wertebereich und die vier HDI-Gruppen mit Grenzwerten.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Verteilung der HDI-Gruppen auf der Weltkarte beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Ziele der Entwicklungszusammenarbeit nennen und „Hilfe zur Selbsthilfe“ erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kenne staatliche und nichtstaatliche Organisationen und Beispiele.</label></li>
+    <li><label><input type="checkbox"> Ich kann Kritik an der Entwicklungszusammenarbeit nennen und beurteilen.</label></li>
+  </ul>
+  <div class="box tipp"><strong class="label">➡️ Weiter</strong><a href="../globalisierung/">Zentren, Peripherie und Globalisierung</a> – Brasilien, Welthandel und die Weltreise eines Smartphones. · <a href="../amerika/">Doppelkontinent Amerika</a></div>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 05.12.2026. Die HDI-Werte stammen aus dem Bericht über die menschliche Entwicklung 2026 (Werte für das Jahr 2025). Neuere Berichte können andere Werte enthalten.</p>
+  <ul class="quellen">
+    <li>UNDP, Human Development Report 2026, Statistical Annex, Table 1 (HDI und Teilwerte, Gruppen): <a href="https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf">hdr.undp.org/…/HDR26_Statistical_Annex_HDI_Table.pdf</a></li>
+    <li>UNDP, Human Development Report 2025, Technical Notes (Berechnung, Mindest- und Höchstwerte): <a href="https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Technical_Notes.pdf">hdr.undp.org/…/HDR25_Technical_Notes.pdf</a></li>
+    <li>UNDP, Human Development Index – Erklärung: <a href="https://hdr.undp.org/data-center/human-development-index">hdr.undp.org/data-center/human-development-index</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Geografie</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+
+  // ---------- Sorting exercises (generic) ----------
+  document.querySelectorAll(".sorter").forEach(function (box) {
+    var labels = box.dataset.labels.split("|");
+    var items = box.querySelectorAll(".sort-item");
+    var score = document.getElementById(box.id + "-score");
+    function updateScore() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var btns = it.querySelector(".sort-btns");
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          btns.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          updateScore();
+        });
+        btns.appendChild(b);
+      });
+    });
+    updateScore();
+  });
+
+  // ---------- Country data: HDR 2026, values for 2025 ----------
+  // [name, life expectancy, expected schooling, mean schooling, GNI per capita (2021 PPP $), HDI]
+  var C = {
+    NOR: ["Norwegen", 83.6, 18.5, 13.2, 111360, 0.973],
+    DEU: ["Deutschland", 81.7, 17.3, 14.4, 65266, 0.963],
+    BRA: ["Brasilien", 76.2, 16.1, 8.7, 19226, 0.798],
+    IDN: ["Indonesien", 71.4, 15.4, 9.0, 14414, 0.756],
+    IND: ["Indien", 72.5, 13.0, 7.3, 10332, 0.700],
+    KEN: ["Kenia", 64.0, 11.7, 8.7, 5881, 0.635],
+    NER: ["Niger", 61.7, 9.3, 2.5, 2129, 0.466],
+    SSD: ["Südsudan", 57.9, 5.7, 4.6, 1253, 0.410]
+  };
+  var ORDER = ["NOR", "DEU", "BRA", "IDN", "IND", "KEN", "NER", "SSD"];
+  function fmt(n, d) { return n.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function group(h) { return h >= 0.8 ? 4 : h >= 0.7 ? 3 : h >= 0.55 ? 2 : 1; }
+  var GNAME = { 4: "sehr hoch", 3: "hoch", 2: "mittel", 1: "niedrig" };
+
+  // ---------- Country comparison ----------
+  var selA = document.getElementById("cmpA"), selB = document.getElementById("cmpB"), cmp = document.getElementById("cmp");
+  ORDER.forEach(function (k) {
+    [selA, selB].forEach(function (s) { var o = document.createElement("option"); o.value = k; o.textContent = C[k][0]; s.appendChild(o); });
+  });
+  selA.value = "DEU"; selB.value = "NER";
+  var ROWS = [
+    { lbl: "❤️ Lebenserwartung bei Geburt", i: 1, max: 90, f: function (v) { return fmt(v, 1) + " J."; } },
+    { lbl: "📚 erwartete Schuljahre", i: 2, max: 20, f: function (v) { return fmt(v, 1) + " J."; } },
+    { lbl: "📚 durchschnittliche Schuljahre (Erwachsene)", i: 3, max: 15, f: function (v) { return fmt(v, 1) + " J."; } },
+    { lbl: "💶 BNE pro Kopf (KKP)", i: 4, max: 115000, f: function (v) { return fmt(Math.round(v / 100) * 100, 0) + " $"; } },
+    { lbl: "🏠 HDI", i: 5, max: 1, f: function (v) { return fmt(v, 3); } }
+  ];
+  function drawCmp() {
+    var a = C[selA.value], b = C[selB.value], h = "";
+    ROWS.forEach(function (r) {
+      h += '<div class="cmp-row"><div class="lbl">' + r.lbl + "</div>";
+      [[a, "a"], [b, "b"]].forEach(function (p) {
+        var v = p[0][r.i], w = Math.max(1, Math.min(100, v / r.max * 100));
+        h += '<div class="bar ' + p[1] + '"><span class="nm">' + p[0][0] + '</span><span class="trk"><span class="fill" style="display:block;width:' + w.toFixed(1) + '%"></span></span><span class="val">' + r.f(v) + "</span></div>";
+      });
+      h += "</div>";
+    });
+    var ra = Math.round(a[4] / b[4]), rb = Math.round(b[4] / a[4]);
+    if (ra >= 2) h += '<p class="gg">Das Einkommen pro Kopf ist in ' + a[0] + " etwa " + ra + "-mal so hoch wie in " + b[0] + ".</p>";
+    else if (rb >= 2) h += '<p class="gg">Das Einkommen pro Kopf ist in ' + b[0] + " etwa " + rb + "-mal so hoch wie in " + a[0] + ".</p>";
+    cmp.innerHTML = h;
+  }
+  selA.addEventListener("change", drawCmp); selB.addEventListener("change", drawCmp);
+  drawCmp();
+
+  // ---------- World map geometry (very simplified, lon/lat) ----------
+  var LAND = [
+    // North America
+    [[-168,65.5],[-162,70],[-156,71.3],[-140,69.6],[-128,70],[-115,68.5],[-95,71.5],[-82,69],[-80,63],[-94,59],[-92,57],[-82,55],[-79,52],[-77,60],[-70,61],[-64,60],[-56,52],[-60,47],[-66,44.5],[-70,42],[-74,40.5],[-76,37],[-75.5,35.2],[-81,31.5],[-80,27],[-80.2,25.2],[-82,26.5],[-83,29.5],[-89,30.2],[-94,29.5],[-97.5,26],[-97.5,21.5],[-95,18.5],[-91,19],[-90.5,21],[-87,21.5],[-88,16],[-84,15.5],[-83.5,11],[-81.5,9],[-79.5,9.5],[-77.5,8.5],[-78,7.5],[-80,7.5],[-82,8.3],[-85.7,10],[-87,13],[-91.5,14],[-94.5,16],[-96.5,15.7],[-105,19.5],[-105.5,23],[-109,26],[-112.5,29.5],[-114.7,31.5],[-112,26],[-110,23],[-112,24.5],[-115,28],[-117,32.5],[-120.5,34.5],[-124,40.5],[-124,46],[-123,49],[-128,51],[-133,55],[-140,59.8],[-148,60.5],[-152,59],[-158,56.5],[-164,54.5],[-157,58.7],[-162,60],[-166,62],[-165,64.5]],
+    // Greenland
+    [[-73,78],[-60,82],[-30,83.5],[-20,80],[-18,75],[-22,70],[-32,68],[-40,65],[-43,60],[-48,61],[-52,65],[-54,69],[-56,73],[-66,76]],
+    // South America
+    [[-77.5,8.5],[-72,12],[-63,10.7],[-60,8.5],[-52,5],[-50,0],[-44,-2.5],[-35,-5.2],[-35,-9],[-39,-14],[-39,-17.5],[-41,-22],[-44.7,-23.4],[-48.5,-26],[-48.8,-28.5],[-53,-33.7],[-58,-34.5],[-57,-37],[-62,-39],[-65,-41],[-65,-45],[-67.5,-46.5],[-66,-48],[-69,-51],[-68.5,-53],[-71,-54.5],[-74.5,-52],[-75.5,-48],[-74,-43],[-73.5,-37],[-71.5,-30],[-70.3,-18.5],[-75.5,-15],[-80,-7],[-81,-4.5],[-80,-1],[-80,1.5],[-78.5,2.5],[-77.3,4],[-77.5,6.5]],
+    // Eurasia
+    [[-9,37],[-9,43],[-1.5,43.5],[-4.5,48.5],[1.5,50.9],[4,51.5],[8.5,53.7],[8.5,57],[10.5,57.7],[12.5,56],[10.8,54],[14,54],[21,55],[21.5,57.5],[24,57.5],[23.5,59.5],[30,60],[22.5,60.5],[21.5,63],[25.5,65],[22,65.8],[17.5,62.5],[19,60],[16.5,56.5],[13,55.5],[11,58.8],[8,58],[5.5,59],[5,62],[11,64.5],[14.5,68],[19,70],[26,71],[30,70],[40,67.5],[41,66.5],[33,66],[37,64.5],[44,66],[53,68.5],[60,69.5],[68,68.8],[73,72.8],[80,72],[87,75],[100,77],[105,77.7],[112,74],[127,73.5],[140,72.5],[150,71.5],[160,69.6],[170,70],[180,68.8],[180,65],[178,64.5],[172,64],[170,60],[163,59.8],[162,56],[156.7,51],[155.5,55],[156,57.5],[163,62],[155,59.3],[143,59.3],[137,54],[141,52.5],[140,48],[135,43.5],[129.5,42.5],[129.5,40],[128.5,38],[129.5,35.2],[126.5,34.4],[126.5,37.5],[124.5,39.7],[121.5,39],[121.5,41],[117.8,39],[118.8,37.5],[122.5,37],[120.5,36],[119.5,34.5],[121.8,31],[121.9,30],[120,26.5],[116.5,23],[110.5,21],[108,21.5],[106,19],[108.8,15.5],[109,11.5],[105,8.5],[105,10.5],[102.5,12.5],[100.5,13.5],[100,12],[99.2,9],[100.5,7],[103.5,3.5],[104.2,1.3],[101,2.8],[98.5,7.8],[98.5,12],[97.6,16.5],[94.5,16],[94,19.5],[92,21.5],[90,22],[87,21.5],[86.8,20],[84,18],[80.3,15.8],[80,10],[77.5,8],[76.3,9.5],[73,17.5],[72.6,21.4],[70,22.3],[68.4,23.6],[66.7,25.4],[61.5,25.2],[57.3,25.8],[56.4,27.1],[54.5,26.5],[51.5,27.9],[48.6,30],[47.9,29.9],[50,26.5],[51.5,24.5],[54,24.1],[56.2,26.2],[56.4,24.2],[58.8,22.5],[59.8,22.3],[57.7,18.9],[55.3,17.2],[52,15.9],[45,13],[43.3,12.7],[42.6,16.5],[39,21.5],[37,25],[35,28],[34.9,29.5],[34.2,31.3],[35,33],[36,35],[36,36.8],[32.5,36.1],[30,36.2],[27.3,37],[26.3,39.4],[26,40.8],[23.5,40.2],[24,38],[22.7,36.5],[21.1,37.8],[19.5,41.7],[15.6,44.2],[13.6,45.7],[12.3,44.3],[16,41.5],[18.5,40.2],[16,38],[15.6,40],[12.5,41.8],[10.3,43.8],[8.8,44.4],[6.5,43.1],[3.1,43.1],[3.2,41.9],[0.5,40.5],[-0.4,39.4],[0,38.6],[-2.1,36.7],[-5.6,36],[-6.4,36.8]],
+    // Great Britain, Ireland
+    [[-5.7,50],[1.4,51.2],[1.7,52.7],[0,53.5],[-1.6,55.6],[-2,57.6],[-3.3,58.6],[-5,58.6],[-6.2,56.5],[-4.9,55],[-3,53.4],[-4.6,52.8],[-5.2,51.7],[-3,51.4]],
+    [[-6,52],[-6,54],[-7.5,55.3],[-10,54],[-10,51.6]],
+    // Iceland
+    [[-22.5,64],[-21,66.3],[-15,66.5],[-13.6,65],[-18,63.4]],
+    // Japan
+    [[130,31.2],[131.5,31.2],[132,33.8],[135,33.5],[136.9,34.3],[139,34.9],[140.8,35.7],[141,38.3],[142,39.6],[141.5,41.4],[140,40.6],[139.8,39.5],[138.5,37.5],[136.8,37.2],[135.4,35.6],[132.5,35.4],[131,34.4]],
+    [[140,41.5],[141.5,42.6],[143.3,42],[145.5,43.3],[144.5,44],[141.8,45.4],[141.3,43.3]],
+    // Africa
+    [[-17,21],[-16.5,24],[-13,27.6],[-9.7,30.5],[-9.5,32.6],[-6.8,34],[-5.9,35.8],[-2.2,35.1],[1,36.5],[8,36.9],[10.2,37.2],[11,36.9],[10.2,34.3],[11.5,33.1],[15.3,32.3],[19,30.3],[20,31.9],[25,31.7],[29,30.9],[32.3,31.3],[34.2,31.3],[34.9,29.5],[33,28],[35.5,24],[37.2,21],[38.5,18],[39.7,15.5],[43.3,12.6],[44.3,10.4],[51.2,11.8],[50.9,10.3],[49.5,6.7],[47.7,4.2],[43.5,0],[41,-2],[40,-3.5],[39.2,-6.5],[39.6,-10],[40.5,-14],[40.6,-15.5],[37,-17.5],[35.3,-22],[35.5,-24.1],[32.8,-26],[32.5,-28.6],[30,-31.3],[27.5,-33.3],[25.6,-34],[22.5,-34],[20,-34.8],[18.4,-34.1],[18.2,-31.6],[17.3,-29],[15.2,-27],[14.5,-22.9],[11.8,-17.3],[12.3,-13.5],[13.6,-12],[13.2,-8.9],[12.2,-5.8],[11.1,-3.9],[9.3,-1],[9.5,1],[9.8,3],[8.5,4.5],[6,4.3],[5,5.8],[3.4,6.4],[1.1,6],[-2,4.8],[-4.5,5.2],[-7.5,4.4],[-9.3,5.5],[-12,7.5],[-13.3,9],[-15,11],[-16.7,12.4],[-17.5,14.7],[-16.5,16.2],[-16.1,18.5]],
+    // Madagascar
+    [[49.3,-12],[50.4,-15.4],[49.6,-17],[47.1,-24.9],[45.2,-25.5],[43.7,-23.5],[43.3,-21.8],[44.4,-19.8],[44,-17],[46.3,-15.8],[48,-13.8]],
+    // Sri Lanka, Taiwan
+    [[79.8,9.8],[81.9,7.5],[81.2,6.2],[80,6]], [[120.1,23],[121.5,25.2],[121.9,24.5],[120.8,22]],
+    // Indonesia, New Guinea, Philippines
+    [[95.3,5.6],[98,4],[104,-2],[106,-6],[102,-4],[97.5,1.5]],
+    [[105.2,-6.8],[114.5,-7.7],[114,-8.7],[106,-7.8]],
+    [[109,1.5],[110,-1.5],[116,-4],[117,1],[119,5],[117,7],[113,3]],
+    [[119.5,-5.5],[120.5,0.5],[125,1.5],[121.5,-1],[123,-4.5],[121,-3]],
+    [[131,-1],[134,-1],[141,-2.6],[147,-6],[150.5,-10.5],[147,-10],[143,-9],[141,-9.2],[138,-8],[135,-4],[132,-4]],
+    [[120,18.5],[122.3,18.4],[124,13],[125.5,9],[126.3,6.5],[125.5,6],[122,7],[121.5,11],[120.5,14.5]],
+    // Australia
+    [[113.5,-22],[114,-26],[115,-34],[118,-35],[123.5,-34],[126,-32.3],[131,-31.5],[134,-32.5],[137.8,-35.5],[140,-38],[144,-38.3],[146.3,-39],[150,-37.5],[153,-31],[153.5,-25],[150.5,-22.3],[146,-18.5],[145.3,-15],[143.5,-14],[142.5,-10.7],[141.5,-13.5],[141.5,-17],[139.5,-17.4],[136,-15],[137,-12],[132.5,-11.5],[130,-13],[129.5,-15],[126,-14],[122,-17.5],[119,-20],[114.5,-21.5]],
+    // New Zealand
+    [[172.7,-34.5],[174.5,-36.5],[178.5,-37.7],[176.8,-39.5],[175,-41.5],[173,-39.5],[174.5,-38.5]],
+    [[172.7,-40.5],[174.3,-41.7],[171,-44.5],[169,-46.6],[166.5,-46],[168.5,-44],[171.5,-41.8]]
+  ];
+  var LAKES = [
+    // Black Sea, Caspian Sea
+    [[28,41.2],[29.1,41.2],[33,42],[36,41.7],[41.5,41.5],[41.6,42.6],[37.8,44.6],[36.5,45.2],[35,45.6],[33.6,44.5],[32.5,45.4],[33.5,46],[31,46.6],[30.2,45.8],[29.7,45],[28.6,44.2],[28,42.8]],
+    [[47,44.8],[49,46.5],[51.5,47],[53,45.3],[51.3,44.5],[50.8,44.1],[52.8,41.8],[53.9,40.6],[53.9,37.3],[51,36.7],[49,38],[49.4,40.3],[47.5,41.5],[47.5,43]],
+    // Hudson Bay (cut out from North America)
+    [[-94,59],[-92,57],[-82,55],[-79,52],[-77,60],[-78,62.5],[-86,64],[-94,61]]
+  ];
+  function P(lon, lat) { return [(lon + 180) * 1000 / 360, (84 - lat) * 1000 / 360]; }
+  function path(pts, close) {
+    return pts.map(function (p, i) { var q = P(p[0], p[1]); return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("") + (close === false ? "" : "Z");
+  }
+  function baseMap(svg) {
+    var s = '<rect class="sea" x="0" y="0" width="1000" height="400"/>';
+    s += '<path class="land" d="' + LAND.map(function (p) { return path(p); }).join("") + '"/>';
+    s += '<path class="sea" d="' + LAKES.map(function (p) { return path(p); }).join("") + '"/>';
+    // equator
+    var e = P(0, 0)[1];
+    s += '<line x1="0" y1="' + e + '" x2="1000" y2="' + e + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 6" opacity=".6"/>';
+    s += '<text x="6" y="' + (e - 5) + '" font-size="12" style="fill:var(--muted)">Äquator</text>';
+    svg.innerHTML = s;
+  }
+
+  // ---------- North/South map ----------
+  var ns = document.getElementById("nsmap");
+  baseMap(ns);
+  var BRANDT = [[-180,30],[-117,32.5],[-97,25.8],[-80,24],[-40,32],[-10,35.5],[10,37.5],[26,35],[36,36.5],[44,37.5],[44.5,39.5],[48,38.5],[54,37.5],[61,36],[67,37.2],[72,37],[75,38.5],[80,42],[83,45],[87,49],[98,52],[108,50],[118,52],[127,50],[135,48],[131,43],[128,32],[140,20],[155,0],[155,-8],[142,-10.5],[130,-10],[110,-12],[110,-50],[180,-50]];
+  ns.insertAdjacentHTML("beforeend",
+    '<path d="' + path(BRANDT, false) + '" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>' +
+    '<text x="' + P(-115, 55)[0] + '" y="' + P(-115, 55)[1] + '" font-size="22" font-weight="800" style="fill:var(--teal)">Globaler Norden</text>' +
+    '<text x="' + P(55, 58)[0] + '" y="' + P(55, 58)[1] + '" font-size="22" font-weight="800" style="fill:var(--teal)">Globaler Norden</text>' +
+    '<text x="' + P(125, -42)[0] + '" y="' + P(125, -42)[1] + '" font-size="15" font-weight="800" style="fill:var(--teal)">Globaler Norden</text>' +
+    '<text x="' + P(-75, -25)[0] + '" y="' + P(-75, -25)[1] + '" font-size="22" font-weight="800" style="fill:var(--accent)">Globaler Süden</text>' +
+    '<text x="' + P(10, 3)[0] + '" y="' + P(10, 3)[1] + '" font-size="22" font-weight="800" style="fill:var(--accent)">Globaler Süden</text>');
+
+  // ---------- Vicious circle (stepper) ----------
+  var vc = document.getElementById("vc");
+  var VC = [
+    ["💶", "geringes Einkommen", ""],
+    ["🍚", "schlechte Ernährung,", "kein Geld für Schule"],
+    ["🤒", "häufig krank,", "wenig Bildung"],
+    ["⛏️", "geringe Leistung,", "schlecht bezahlte Arbeit"],
+    ["📉", "kaum Geld zum Sparen", "und Investieren"]
+  ];
+  (function () {
+    // nodes on an ellipse so that the boxes do not overlap
+    var cx = 200, cy = 160, RX = 136, RY = 112, s = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>';
+    var pos = VC.map(function (n, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / VC.length; return [cx + RX * Math.cos(a), cy + RY * Math.sin(a), a]; });
+    s += '<text x="' + cx + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--red)">Armut</text>';
+    VC.forEach(function (n, i) {
+      var a1 = pos[i][2] + 0.45, a2 = pos[i][2] + 2 * Math.PI / VC.length - 0.45, rx = RX - 18, ry = RY - 18;
+      var x1 = cx + rx * Math.cos(a1), y1 = cy + ry * Math.sin(a1), x2 = cx + rx * Math.cos(a2), y2 = cy + ry * Math.sin(a2);
+      s += '<g class="node" data-i="' + i + '">';
+      s += '<path d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + " A" + rx + " " + ry + " 0 0 1 " + x2.toFixed(1) + " " + y2.toFixed(1) + '" fill="none" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/>';
+      s += '<rect x="' + (pos[i][0] - 64) + '" y="' + (pos[i][1] - 30) + '" width="128" height="60" rx="10" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>';
+      s += '<text x="' + pos[i][0] + '" y="' + (pos[i][1] - 8) + '" text-anchor="middle" font-size="17">' + n[0] + "</text>";
+      s += '<text x="' + pos[i][0] + '" y="' + (pos[i][1] + 10) + '" text-anchor="middle" font-size="11.5" font-weight="700">' + n[1] + "</text>";
+      if (n[2]) s += '<text x="' + pos[i][0] + '" y="' + (pos[i][1] + 24) + '" text-anchor="middle" font-size="11.5" font-weight="700">' + n[2] + "</text>";
+      s += "</g>";
+    });
+    vc.innerHTML = s;
+  })();
+  (function () {
+    var nodes = vc.querySelectorAll(".node"), shown = 1, st = document.getElementById("vc-state"), next = document.getElementById("vc-next");
+    vc.classList.add("js");
+    function paint() {
+      nodes.forEach(function (n, i) { n.classList.toggle("later", i >= shown); });
+      st.textContent = "Schritt " + shown + " von " + nodes.length + (shown === nodes.length ? " – und wieder von vorn!" : "");
+      next.disabled = shown >= nodes.length;
+    }
+    next.addEventListener("click", function () { if (shown < nodes.length) { shown++; paint(); } });
+    document.getElementById("vc-all").addEventListener("click", function () { shown = nodes.length; paint(); });
+    paint();
+  })();
+
+  // ---------- HDI scale ----------
+  (function () {
+    var svg = document.getElementById("scale"), x0 = 14, w = 372;
+    function X(v) { return x0 + v * w; }
+    var bands = [[0, 0.55, 1], [0.55, 0.7, 2], [0.7, 0.8, 3], [0.8, 1, 4]], s = "";
+    bands.forEach(function (b) {
+      s += '<rect x="' + X(b[0]) + '" y="22" width="' + (X(b[1]) - X(b[0])) + '" height="28" fill="var(--h' + b[2] + ')"/>';
+      s += '<text x="' + (X(b[0]) + X(b[1])) / 2 + '" y="16" text-anchor="middle" font-size="12" font-weight="700">' + GNAME[b[2]] + "</text>";
+    });
+    [0, 0.55, 0.7, 0.8, 1].forEach(function (v) {
+      s += '<line x1="' + X(v) + '" y1="20" x2="' + X(v) + '" y2="56" stroke="var(--text)" stroke-width="1.5"/>';
+      s += '<text x="' + X(v) + '" y="70" text-anchor="middle" font-size="12">' + fmt(v, v === 0 || v === 1 ? 0 : 2) + "</text>";
+    });
+    s += '<text x="' + X(0.963) + '" y="88" text-anchor="end" font-size="11" style="fill:var(--muted)">Deutschland ▲</text>';
+    s += '<text x="' + X(0.466) + '" y="88" text-anchor="middle" font-size="11" style="fill:var(--muted)">▲ Niger</text>';
+    svg.innerHTML = s;
+  })();
+
+  // ---------- HDI calculator (UNDP method, HDR technical notes) ----------
+  function hdiParts(le, eys, mys, gni) {
+    var h = (le - 20) / 65;
+    var e = (Math.min(eys, 18) / 18 + Math.min(mys, 15) / 15) / 2;
+    var i = (Math.log(Math.min(Math.max(gni, 100), 75000)) - Math.log(100)) / (Math.log(75000) - Math.log(100));
+    h = Math.max(0, Math.min(1, h)); e = Math.max(0, Math.min(1, e)); i = Math.max(0, Math.min(1, i));
+    return { h: h, e: e, i: i, hdi: Math.cbrt(h * e * i) };
+  }
+  window.__hdiParts = hdiParts; // exposed for the automated check
+  var inLE = document.getElementById("inLE"), inEYS = document.getElementById("inEYS"), inMYS = document.getElementById("inMYS"), inGNI = document.getElementById("inGNI");
+  var GMIN = Math.log(100), GMAX = Math.log(120000);
+  function gniFromSlider(v) { return Math.exp(GMIN + (GMAX - GMIN) * v / 1000); }
+  function sliderFromGni(g) { return Math.round((Math.log(g) - GMIN) / (GMAX - GMIN) * 1000); }
+  var gniExact = null; // exact preset value until the slider is moved
+  var calcSvg = document.getElementById("calc-svg");
+  function drawCalc() {
+    var le = +inLE.value, eys = +inEYS.value, mys = +inMYS.value;
+    var gni = gniExact !== null ? gniExact : gniFromSlider(+inGNI.value);
+    var r = hdiParts(le, eys, mys, gni);
+    document.getElementById("vLE").textContent = fmt(le, 1) + " Jahre";
+    document.getElementById("vEYS").textContent = fmt(eys, 1) + " Jahre";
+    document.getElementById("vMYS").textContent = fmt(mys, 1) + " Jahre";
+    document.getElementById("vGNI").textContent = fmt(Math.round(gni / 100) * 100, 0) + " $";
+    var base = 205, top = 25, H = base - top, s = "";
+    for (var k = 0; k <= 4; k++) {
+      var y = base - H * k / 4;
+      s += '<line x1="34" y1="' + y + '" x2="352" y2="' + y + '" stroke="var(--border)" stroke-width="1"/>';
+      s += '<text x="28" y="' + (y + 4) + '" text-anchor="end" font-size="11" style="fill:var(--muted)">' + fmt(k / 4, 2) + "</text>";
+    }
+    var cols = [["❤️", "Gesundheit", r.h, "var(--h1)"], ["📚", "Bildung", r.e, "var(--teal)"], ["💶", "Einkommen", r.i, "var(--green)"]];
+    cols.forEach(function (c, j) {
+      var x = 48 + j * 70, hh = H * c[2];
+      s += '<rect x="' + x + '" y="' + (base - hh) + '" width="50" height="' + hh + '" rx="4" fill="' + c[3] + '"/>';
+      s += '<text x="' + (x + 25) + '" y="' + (base - hh - 6) + '" text-anchor="middle" font-size="12" font-weight="700">' + fmt(c[2], 2) + "</text>";
+      s += '<text x="' + (x + 25) + '" y="' + (base + 18) + '" text-anchor="middle" font-size="15">' + c[0] + "</text>";
+      s += '<text x="' + (x + 25) + '" y="' + (base + 36) + '" text-anchor="middle" font-size="10.5">' + c[1] + "</text>";
+    });
+    s += '<text x="268" y="' + (base - H / 2 + 5) + '" text-anchor="middle" font-size="22" style="fill:var(--accent)">➜</text>';
+    var g = group(r.hdi), hx = 292, hh2 = H * r.hdi;
+    s += '<rect x="' + hx + '" y="' + (base - hh2) + '" width="54" height="' + hh2 + '" rx="4" fill="var(--h' + g + ')" stroke="var(--text)" stroke-width="1.5"/>';
+    s += '<text x="' + (hx + 27) + '" y="' + (base - hh2 - 6) + '" text-anchor="middle" font-size="13" font-weight="800">' + fmt(r.hdi, 3) + "</text>";
+    s += '<text x="' + (hx + 27) + '" y="' + (base + 18) + '" text-anchor="middle" font-size="14" font-weight="800" style="fill:var(--accent)">HDI</text>';
+    calcSvg.innerHTML = s;
+    document.getElementById("hdiVal").textContent = fmt(r.hdi, 3);
+    var cat = document.getElementById("hdiCat");
+    cat.textContent = GNAME[g]; cat.className = "chip g" + g;
+    var note = document.getElementById("calc-note"), pk = presetKey;
+    note.textContent = pk ? "Offizieller Wert für " + C[pk][0] + ": " + fmt(C[pk][5], 3) + " (Bericht 2026). Kleine Abweichungen kommen vom Runden." : "Eigene Werte – kein echtes Land.";
+  }
+  var presetKey = null, pbox = document.getElementById("presets");
+  function setPreset(k) {
+    presetKey = k; var c = C[k];
+    inLE.value = c[1]; inEYS.value = c[2]; inMYS.value = c[3]; inGNI.value = sliderFromGni(c[4]); gniExact = c[4];
+    pbox.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); });
+    drawCalc();
+  }
+  ["DEU", "BRA", "IDN", "KEN", "NER"].forEach(function (k) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.dataset.k = k; b.textContent = C[k][0];
+    b.addEventListener("click", function () { setPreset(k); }); pbox.appendChild(b);
+  });
+  [inLE, inEYS, inMYS, inGNI].forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      if (inp === inGNI) gniExact = null;
+      presetKey = null; pbox.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      drawCalc();
+    });
+  });
+  setPreset("DEU");
+
+  // ---------- HDI world map ----------
+  // [name, lon, lat, HDI 2025 (HDR 2026)]
+  var M = [
+    ["Island",-19,65,0.975],["Norwegen",10,61,0.973],["Schweden",16,62.5,0.962],["Finnland",26,63,0.950],["Deutschland",10,51,0.963],["Vereinigtes Königreich",-2,53,0.948],["Frankreich",2.5,46.5,0.924],["Spanien",-3.7,40,0.926],["Italien",13,42.5,0.921],["Polen",19,52,0.918],["Griechenland",22,39.5,0.917],["Ukraine",32,49,0.807],["Russland",90,62,0.853],["Kasachstan",67,48,0.863],["Türkei",35,39,0.864],
+    ["USA",-100,39,0.940],["Kanada",-105,57,0.938],["Mexiko",-102,23.5,0.802],["Kuba",-79,21.7,0.761],["Haiti",-72.5,19,0.554],["Guatemala",-90.3,15.5,0.666],["Kolumbien",-73,4,0.798],["Venezuela",-66,7,0.719],["Peru",-75,-9.5,0.802],["Bolivien",-64.5,-17,0.742],["Brasilien",-52,-10,0.798],["Paraguay",-58,-23.5,0.767],["Chile",-71,-32,0.897],["Argentinien",-65,-35,0.861],["Uruguay",-56,-33,0.859],
+    ["Marokko",-7,32,0.722],["Algerien",3,28,0.775],["Libyen",17,27,0.722],["Ägypten",30,27,0.741],["Mauretanien",-10,20,0.578],["Mali",-2,17.5,0.427],["Niger",9,17,0.466],["Tschad",19,15,0.435],["Sudan",30,15,0.489],["Senegal",-14.5,14.5,0.543],["Burkina Faso",-1.5,12.3,0.464],["Guinea",-11,10.5,0.513],["Sierra Leone",-11.8,8.5,0.503],["Côte d’Ivoire",-5.5,7.5,0.590],["Ghana",-1,8,0.640],["Nigeria",8,9.5,0.568],["Kamerun",12.5,5,0.595],["Zentralafrik. Republik",21,6.5,0.432],["Südsudan",31,7,0.410],["Äthiopien",39,8.5,0.533],["Somalia",46,6,0.416],["Kenia",38,0.5,0.635],["Uganda",32.5,1.5,0.585],["DR Kongo",23,-3,0.534],["Gabun",11.7,-0.8,0.746],["Tansania",35,-6,0.570],["Angola",18,-12,0.624],["Sambia",27,-14,0.600],["Mosambik",35,-17,0.503],["Simbabwe",30,-19,0.626],["Namibia",17,-22,0.738],["Botsuana",24,-22,0.733],["Südafrika",24,-29,0.727],["Madagaskar",47,-19,0.480],
+    ["Saudi-Arabien",45,24,0.922],["Ver. Arab. Emirate",54.3,23.8,0.950],["Oman",57,21,0.858],["Jemen",47,15.5,0.487],["Irak",44,33,0.696],["Syrien",38.5,35,0.563],["Iran",54,32,0.804],["Afghanistan",66,34,0.502],["Pakistan",69,30,0.560],["Indien",79,22,0.700],["Nepal",84,28.3,0.633],["Bangladesch",90,24,0.681],["Sri Lanka",80.7,7.8,0.779],["Myanmar",96,21,0.614],["Thailand",101,15,0.796],["Kambodscha",105,12.5,0.629],["Vietnam",106,16,0.769],["China",104,35,0.813],["Mongolei",104,47,0.771],["Südkorea",128,36.5,0.948],["Japan",138,36,0.930],["Philippinen",122,12,0.723],["Malaysia",102,4,0.819],["Indonesien",115,-2,0.756],["Papua-Neuguinea",145,-6.5,0.590],["Australien",134,-25,0.961],["Neuseeland",172,-41,0.941]
+  ];
+  var hm = document.getElementById("hdimap"), info = document.getElementById("mapinfo"), active = 0;
+  baseMap(hm);
+  var dots = "";
+  M.forEach(function (c, i) {
+    var p = P(c[1], c[2]), g = group(c[3]);
+    dots += '<circle class="dot" data-i="' + i + '" data-g="' + g + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="8.5" fill="var(--h' + g + ')" tabindex="0" role="button" aria-label="' + c[0] + ", HDI " + fmt(c[3], 3) + '"/>';
+  });
+  // legend inside the map (South Pacific is empty) so that it also appears in print
+  dots += '<rect x="14" y="268" width="150" height="122" rx="8" fill="var(--card)" stroke="var(--border)"/>';
+  dots += '<text x="26" y="290" font-size="15" font-weight="700">HDI</text>';
+  [4, 3, 2, 1].forEach(function (g, j) {
+    dots += '<circle cx="34" cy="' + (310 + j * 22) + '" r="8" fill="var(--h' + g + ')"/><text x="50" y="' + (315 + j * 22) + '" font-size="15">' + GNAME[g] + "</text>";
+  });
+  hm.insertAdjacentHTML("beforeend", dots);
+  function showCountry(i) {
+    var c = M[i], g = group(c[3]);
+    hm.querySelectorAll(".dot").forEach(function (d) { d.classList.toggle("sel", +d.dataset.i === i); });
+    info.innerHTML = "<strong>" + c[0] + "</strong>: HDI " + fmt(c[3], 3) + ' <span class="chip g' + g + '">' + GNAME[g] + "</span>";
+  }
+  hm.querySelectorAll(".dot").forEach(function (d) {
+    d.addEventListener("click", function () { showCountry(+d.dataset.i); });
+    d.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); showCountry(+d.dataset.i); } });
+  });
+  var leg = document.getElementById("legend");
+  [4, 3, 2, 1].forEach(function (g) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.dataset.g = g;
+    b.innerHTML = '<i style="background:var(--h' + g + ')"></i>' + GNAME[g];
+    b.addEventListener("click", function () {
+      active = active === g ? 0 : g;
+      leg.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", +o.dataset.g === active ? "true" : "false"); });
+      hm.querySelectorAll(".dot").forEach(function (d) { d.classList.toggle("dim", active !== 0 && +d.dataset.g !== active); });
+      var n = M.filter(function (c) { return group(c[3]) === g; }).length;
+      info.textContent = active ? "Hervorgehoben: " + GNAME[g] + " (" + n + " Länder auf der Karte)" : "Alle Gruppen sichtbar.";
+    });
+    leg.appendChild(b);
+  });
+  // list for print and screen readers
+  var lw = document.getElementById("clist-wrap"), lh = "";
+  [4, 3, 2, 1].forEach(function (g) {
+    var list = M.filter(function (c) { return group(c[3]) === g; }).sort(function (a, b) { return b[3] - a[3]; });
+    lh += '<p><span class="chip g' + g + '">' + GNAME[g] + '</span></p><ul class="clist">' + list.map(function (c) { return "<li>" + c[0] + " " + fmt(c[3], 3) + "</li>"; }).join("") + "</ul>";
+  });
+  lw.innerHTML = lh;
+
+  // ---------- Count bars ----------
+  (function () {
+    var svg = document.getElementById("countbars"), data = [[4, 82], [3, 45], [2, 41], [1, 25]], s = "", base = 150, sc = 1.4;
+    data.forEach(function (d, j) {
+      var x = 30 + j * 98, h = d[1] * sc;
+      s += '<rect x="' + x + '" y="' + (base - h) + '" width="70" height="' + h + '" rx="4" fill="var(--h' + d[0] + ')"/>';
+      s += '<text x="' + (x + 35) + '" y="' + (base - h - 6) + '" text-anchor="middle" font-size="15" font-weight="800">' + d[1] + "</text>";
+      s += '<text x="' + (x + 35) + '" y="' + (base + 20) + '" text-anchor="middle" font-size="13">' + GNAME[d[0]] + "</text>";
+    });
+    s += '<line x1="20" y1="' + base + '" x2="410" y2="' + base + '" stroke="var(--text)" stroke-width="1.5"/>';
+    svg.innerHTML = s;
+  })();
+
+
+  // print: open all solution blocks (closed <details> are not painted reliably)
+  function openDetails() { document.querySelectorAll("details").forEach(function (d) { d.open = true; }); }
+  window.addEventListener("beforeprint", openDetails);
+  if (window.matchMedia) {
+    var mqd = window.matchMedia("print");
+    var onPrintD = function (e) { if (e.matches) openDetails(); };
+    if (mqd.addEventListener) mqd.addEventListener("change", onPrintD); else if (mqd.addListener) mqd.addListener(onPrintD);
+  }
+
+  // ---------- Checklist with progress ----------
+  var boxes = document.querySelectorAll("#checklist input"), bar = document.getElementById("bar"), ptext = document.getElementById("ptext");
+  var KEY = "geografie9-ungleichheiten-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+})();
+</script>
+</body>
+</html>
