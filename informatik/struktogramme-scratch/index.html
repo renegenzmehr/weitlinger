@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithmen, Struktogramme und Scratch</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #4338ca; --accent-soft: #e8e8fb;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #dde1ea;
+    --s-fill: #ffffff; --s-line: #1f2430; --s-hl: #fde68a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #a5a8f5; --accent-soft: #25264a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2e3442;
+      --s-fill: #1d212b; --s-line: #c9cedb; --s-hl: #6b5512;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #312e81, #4338ca 60%, #6366f1); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  code { font-family: Consolas, "Courier New", monospace; background: var(--bg); padding: 0 .25rem; border-radius: 4px; }
+  .unterricht li { margin: .3rem 0; }
+
+  /* Sorting exercise */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1a1c; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .flow-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+
+  /* ---------- additions for this page ---------- */
+  .print-only { display: none; }
+  .figwrap { margin: .8rem 0; }
+  .figwrap svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  /* structogram drawing */
+  .sg .blk { fill: var(--s-fill); stroke: var(--s-line); stroke-width: 1.5; transition: fill .25s; }
+  .sg .blk.hl { fill: var(--s-hl); stroke-width: 3; }
+  .sg .sl { stroke: var(--s-line); stroke-width: 1.5; fill: none; }
+  .sg .st { fill: var(--text); font: 500 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .sg .sm { fill: var(--muted); font: 600 11px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  /* scratch-like blocks (own drawing, colours like the block categories) */
+  .sb .sbt { fill: #fff; font: 600 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .sb .sbit { fill: #575e75; font: 600 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .sb .sbin { fill: #fff; stroke: #c6c9d2; }
+  /* element gallery */
+  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .gal button { font: inherit; cursor: pointer; border: 2px solid var(--border); border-radius: 12px; background: var(--bg);
+                color: var(--text); padding: .5rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+  .gal button svg { width: 100%; height: auto; max-height: 130px; }
+  .gal button b { font-size: .9rem; line-height: 1.25; text-align: center; }
+  .gal button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  @media (hover: hover) { .gal button:hover { border-color: var(--accent); } }
+  .infobox { border: 2px solid var(--accent); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .infobox h4 { margin: 0 0 .3rem; color: var(--accent); }
+  .infobox p { margin: .25rem 0; }
+  .infobox .sbfig svg { max-width: 260px; display: block; margin: .3rem 0; }
+  .gal-print { display: none; }
+  /* walkthrough */
+  .dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 760px) { .dl { grid-template-columns: minmax(0, 1fr); } }
+  .vars { display: flex; flex-wrap: wrap; gap: .5rem; margin: .3rem 0 .6rem; }
+  .vars div { border: 2px solid var(--accent); border-radius: 10px; padding: .25rem .7rem; background: var(--bg); font-weight: 700; }
+  .vars div span { display: inline-block; min-width: 1.6rem; text-align: center; color: var(--accent); font-size: 1.15rem; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 160px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  .trace { font-size: .9rem; margin: .4rem 0; }
+  .trace td, .trace th { padding: .3rem .45rem; }
+  .trace td:nth-child(3), .trace td:nth-child(4), .trace th:nth-child(3), .trace th:nth-child(4) { text-align: center; width: 3.6rem; }
+  .trace td:first-child, .trace th:first-child { text-align: center; width: 2.4rem; }
+  .trace tr.later { display: none; }
+  .trace tr.now td { background: var(--s-hl); font-weight: 700; }
+  .trace .chg { color: var(--accent); font-weight: 800; }
+  .tracewrap { max-height: 22rem; overflow-y: auto; }
+  /* reading exercises */
+  .lese { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .lese .card svg { display: block; max-width: 100%; height: auto; margin: .3rem auto; }
+  .ans { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .ans input { font: inherit; width: 5rem; padding: .25rem .4rem; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+  .fb { font-weight: 700; min-height: 1.4em; }
+  .fb.ok { color: var(--green); } .fb.bad { color: var(--red); }
+  /* matching */
+  .match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem .8rem; }
+  .mcol { display: flex; flex-direction: column; gap: .5rem; }
+  .match button { font: inherit; font-size: .92rem; text-align: left; cursor: pointer; border-radius: 10px; padding: .4rem;
+                  border: 2px solid var(--border); background: var(--bg); color: var(--text); }
+  .match button svg { display: block; max-width: 100%; height: auto; }
+  @media (max-width: 620px) { .match { grid-template-columns: minmax(0, 1fr); } }
+  .match .mcol:first-child button { border-color: var(--accent); }
+  .match button[aria-pressed="true"] { outline: 3px solid var(--accent); }
+  .match button.ok { background: var(--green-soft); border-color: var(--green); cursor: default; }
+  .match button.bad { background: var(--red-soft); border-color: var(--red); }
+  .match .pairnum { display: inline-block; font-weight: 800; color: var(--green); min-height: 1.2em; }
+  .mhead { font-weight: 700; color: var(--muted); font-size: .9rem; }
+  /* puzzle */
+  .pool { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .sbtn { font: 600 .9rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; border-radius: 8px;
+          padding: .4rem .7rem; border: 2px solid rgba(0,0,0,.18); color: #fff; text-align: left; }
+  .sbtn.ev { background: #cc9900; } .sbtn.ctl { background: #c77d06; } .sbtn.vr { background: #d9700f; } .sbtn.lk { background: #7e55e6; }
+  .sbtn:disabled { opacity: .3; cursor: default; }
+  .sbtn.bad { outline: 3px solid var(--red); }
+  .script { list-style: none; padding: 0; margin: .5rem 0; min-height: 2.4rem; display: flex; flex-direction: column; gap: 3px; }
+  .script li { display: inline-block; align-self: flex-start; }
+  .script li.in1 { margin-left: 1.6rem; }
+  .script li .sbtn { cursor: default; }
+  /* fill-in structogram */
+  .gaps { display: grid; gap: .5rem; margin: .6rem 0; }
+  .gaps label { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .gaps select { font: inherit; padding: .25rem .4rem; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); max-width: 100%; }
+  .gaps select.ok { border-color: var(--green); box-shadow: 0 0 0 2px var(--green); }
+  .gaps select.bad { border-color: var(--red); box-shadow: 0 0 0 2px var(--red); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 620px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  .pair figure { margin: 0; border: 1px solid var(--border); border-radius: 10px; padding: .5rem; background: var(--bg); }
+  .pair figcaption { font-weight: 700; font-size: .9rem; color: var(--muted); margin-bottom: .3rem; }
+  .pair svg { display: block; max-width: 100%; height: auto; }
+  .props { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .7rem; margin: 1rem 0; }
+  .props .card b.big { display: block; font-size: 1.1rem; color: var(--accent); }
+  .props .card .neg { font-size: .88rem; color: var(--muted); }
+  .sblist { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .sblist figure { margin: 0; border: 1px solid var(--border); border-radius: 10px; padding: .5rem .6rem; background: var(--bg); }
+  .sblist svg { display: block; max-width: 100%; height: auto; }
+  .sblist figcaption { font-size: .88rem; margin-top: .3rem; }
+  .chip { display: inline-block; font-weight: 600; font-size: .88rem; color: #fff; border-radius: 6px; padding: 0 .4rem; white-space: nowrap; }
+  @media (max-width: 520px) {
+    table { font-size: .85rem; } th, td { padding: .35rem .4rem; hyphens: manual; overflow-wrap: break-word; }
+    .chip { white-space: normal; }
+  }
+  .chip.ctl { background: #c77d06; } .chip.vr { background: #d9700f; } .chip.lk { background: #7e55e6; } .chip.se { background: #2e8eb8; } .chip.op { background: #389438; } .chip.ev { background: #cc9900; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div, .sg .blk { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    .card, figure, .figwrap, details { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .print-only { display: block !important; }
+    .anim-live { display: none !important; }
+    .trace tr.later { display: table-row; }
+    .trace tr.now td { background: none; font-weight: 400; }
+    .tracewrap { max-height: none; overflow: visible; }
+    .gal-print { display: block; }
+    .gal, #gal-info { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Informatik</a> › <span>Algorithmen, Struktogramme und Scratch</span></div>
+  <h1>💻 Algorithmen, Struktogramme und Scratch</h1>
+  <p>Informatik · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📒 Unterricht</a>
+  <a href="#algorithmen">1 Algorithmen</a>
+  <a href="#elemente">2 Struktogramm-Elemente</a>
+  <a href="#lesen">3 Lesen</a>
+  <a href="#zeichnen">4 Zeichnen</a>
+  <a href="#scratch">5 Scratch</a>
+  <a href="#uebersetzen">6 Struktogramm ↔ Scratch</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📒</span> Was haben wir im Unterricht gemacht?</h2>
+  <ul class="unterricht">
+    <li><strong>Algorithmen:</strong> Was ist ein Algorithmus? Eigenschaften: endlich, eindeutig, ausführbar, allgemein (→ Abschnitt 1)</li>
+    <li><strong>Struktogramme</strong> nach DIN 66261 (Nassi-Shneiderman): Anweisung, Sequenz, Verzweigung, Fallunterscheidung, Wiederholung mit Vor- und Nachprüfung, Zählschleife (→ 2)</li>
+    <li>Struktogramme <strong>lesen</strong> (→ 3) und <strong>zeichnen</strong> (→ 4)</li>
+    <li><strong>Test</strong> Struktogramme (→ Übungen)</li>
+    <li><strong>Vom Struktogramm zu Scratch</strong> und <strong>von Scratch zum Struktogramm</strong>: wiederhole, wiederhole bis, falls-dann-sonst, Variablen (→ 5 und 6)</li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So nutzt du die Seite</strong>
+    Tippe Grafiken an, lass den Struktogramm-Durchlauf Schritt für Schritt laufen und mach die Übungen – du bekommst sofort Rückmeldung. Unten hakst du in der Checkliste ab, was du schon kannst.
+  </div>
+</section>
+
+<!-- ============ 1 ALGORITHMEN ============ -->
+<section id="algorithmen">
+  <h2><span class="num">1</span> Algorithmen</h2>
+  <p>Ein <strong>Algorithmus</strong> ist eine <strong>endliche</strong> Folge von <strong>eindeutigen</strong> und <strong>ausführbaren</strong> Anweisungen, mit der man eine ganze <strong>Klasse von Aufgaben</strong> löst. Beispiele aus dem Alltag: Kochrezept, Bauanleitung, Wegbeschreibung, schriftliches Addieren.</p>
+  <p class="gg">Der Name geht auf den persischen Mathematiker al-Chwarizmi (9. Jahrhundert) zurück.</p>
+
+  <h3>Die vier Eigenschaften</h3>
+  <div class="props">
+    <div class="card"><b class="big">⏹ endlich</b><p>Die Beschreibung ist endlich lang, und der Algorithmus <strong>hält nach endlich vielen Schritten an</strong>.</p><p class="neg">✗ „Gehe einen Schritt. Fang wieder von vorn an.“ – hört nie auf.</p></div>
+    <div class="card"><b class="big">🎯 eindeutig</b><p>Jeder Schritt ist <strong>klar formuliert</strong>, und es steht fest, welcher Schritt als Nächstes kommt.</p><p class="neg">✗ „Nimm etwas Salz.“ – wie viel ist „etwas“?</p></div>
+    <div class="card"><b class="big">🛠 ausführbar</b><p>Jeder Schritt kann vom Ausführenden (Mensch oder Computer) <strong>wirklich ausgeführt</strong> werden.</p><p class="neg">✗ „Springe 10 Meter hoch.“ – unmöglich.</p></div>
+    <div class="card"><b class="big">🌍 allgemein</b><p>Der Algorithmus löst <strong>nicht nur einen Einzelfall</strong>, sondern alle Aufgaben derselben Art.</p><p class="neg">✗ „Rechne 3 + 4.“ – klappt nur für diese zwei Zahlen. Besser: „Addiere a und b.“</p></div>
+  </div>
+
+  <h3>Darstellungsformen</h3>
+  <p>Einen Algorithmus kann man aufschreiben als <strong>Text</strong> (Umgangssprache), als <strong>Struktogramm</strong>, als <strong>Programmablaufplan</strong> (Flussdiagramm) oder direkt als <strong>Programm</strong>, zum Beispiel in Scratch. Ein Computer kann nur das Programm ausführen – Struktogramme helfen beim Planen.</p>
+
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Algorithmus ist eine Handlungsvorschrift mit endlich vielen, eindeutigen und ausführbaren Schritten, die eine ganze Klasse von Problemen löst.</div>
+
+  <h3>🎯 Übung: Welche Eigenschaft fehlt?</h3>
+  <p class="no-print">Tippe bei jeder Anweisung an, welche Eigenschaft verletzt ist. <span class="score" id="eig-score" aria-live="polite"></span></p>
+  <div id="eig" data-labels="endlich|eindeutig|ausführbar|allgemein">
+    <div class="sort-item" data-answer="eindeutig"><p>a) „Gib eine Prise Zucker dazu und rühre ein bisschen.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>eindeutig</strong> fehlt: „eine Prise“ und „ein bisschen“ sind ungenau.</div></div>
+    <div class="sort-item" data-answer="endlich"><p>b) „1. Schreibe eine Zahl auf. 2. Addiere 1. 3. Gehe zurück zu Schritt 2.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>endlich</strong> fehlt: Es gibt kein Ende.</div></div>
+    <div class="sort-item" data-answer="ausführbar"><p>c) „Lies die Gedanken deines Gegenübers und schreibe sie auf.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>ausführbar</strong> fehlt: Das kann niemand.</div></div>
+    <div class="sort-item" data-answer="allgemein"><p>d) „So berechnest du die Fläche eines Rechtecks: Rechne 5 · 3.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>allgemein</strong> fehlt: Es klappt nur für ein Rechteck mit 5 und 3. Allgemein: Länge · Breite.</div></div>
+    <div class="sort-item" data-answer="eindeutig"><p>e) „Biege an der nächsten Kreuzung links oder rechts ab.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>eindeutig</strong> fehlt: Es ist nicht festgelegt, welcher Weg gilt.</div></div>
+    <div class="sort-item" data-answer="endlich"><p>f) „Zähle alle natürlichen Zahlen auf: 1, 2, 3, …“</p><div class="sort-btns no-print"></div><div class="sol"><strong>endlich</strong> fehlt: Es gibt unendlich viele natürliche Zahlen.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 ELEMENTE ============ -->
+<section id="elemente">
+  <h2><span class="num">2</span> Struktogramm-Elemente (DIN 66261)</h2>
+  <p>Struktogramme heißen auch <strong>Nassi-Shneiderman-Diagramme</strong> – nach Isaac Nassi und Ben Shneiderman, die sie 1972/73 entwickelt haben. In Deutschland sind die Sinnbilder in der Norm <strong>DIN 66261</strong> festgelegt. Jedes Element ist ein Rechteck (Strukturblock). Gelesen wird <strong>von oben nach unten</strong>.</p>
+  <p class="no-print"><strong>Tippe ein Element an</strong> – darunter erscheinen Erklärung, Beispiel und der passende Scratch-Block.</p>
+  <div class="gal no-print" id="gal"></div>
+  <div class="infobox no-print" id="gal-info" aria-live="polite"><p>Noch nichts ausgewählt.</p></div>
+  <div class="gal-print" id="gal-print"></div>
+
+  <h3>Die drei Grundstrukturen</h3>
+  <div class="grid">
+    <div class="card"><h4>➡️ Folge (Sequenz)</h4><p>Anweisungen nacheinander, von oben nach unten.</p></div>
+    <div class="card"><h4>🔀 Auswahl (Verzweigung)</h4><p>Eine Bedingung entscheidet, welcher Weg genommen wird: ein-, zweiseitig oder Fallunterscheidung.</p></div>
+    <div class="card"><h4>🔁 Wiederholung (Schleife)</h4><p>Ein Teil wird mehrfach ausgeführt: mit Vorprüfung, mit Nachprüfung oder als Zählschleife.</p></div>
+  </div>
+
+  <h3>Vorprüfung oder Nachprüfung?</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th></th><th>Wiederholung mit Vorprüfung</th><th>Wiederholung mit Nachprüfung</th></tr>
+    <tr><td><strong>auch</strong></td><td>kopfgesteuerte, abweisende Schleife</td><td>fußgesteuerte, nicht abweisende Schleife</td></tr>
+    <tr><td><strong>Prüfung</strong></td><td>oben – geprüft <strong>vor</strong> jedem Durchlauf</td><td>unten – geprüft <strong>nach</strong> jedem Durchlauf</td></tr>
+    <tr><td><strong>Durchläufe</strong></td><td>eventuell <strong>keinmal</strong></td><td>mindestens <strong>einmal</strong></td></tr>
+    <tr><td><strong>Alltag</strong></td><td>„Solange Teig da ist, backe einen Pfannkuchen.“</td><td>„Würfle – bis du eine 6 hast.“</td></tr>
+  </table>
+  </div>
+
+  <h3>Regeln beim Zeichnen</h3>
+  <ul>
+    <li>Jeder Block hat <strong>genau einen Eingang oben und einen Ausgang unten</strong>. Sprünge gibt es nicht.</li>
+    <li>Blöcke liegen <strong>ganz in</strong> anderen Blöcken oder <strong>untereinander</strong> – nie halb überlappend.</li>
+    <li>Leere Blöcke sind nur in Verzweigungen erlaubt (hier mit ∅ markiert).</li>
+    <li>Zuweisungen schreibt man mit Pfeil: <code>zahl ← 1</code> heißt „zahl bekommt den Wert 1“. Manche Bücher schreiben <code>zahl := 1</code>.</li>
+  </ul>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Struktogramme bestehen aus drei Grundstrukturen: Folge, Auswahl und Wiederholung. Die Vorprüfung läuft eventuell keinmal, die Nachprüfung mindestens einmal.</div>
+
+  <h3>🎯 Übung: Signalwörter – welche Struktur passt?</h3>
+  <p class="no-print">Achte auf Wörter wie <em>falls</em>, <em>je nach</em>, <em>solange</em>, <em>bis</em> oder <em>n-mal</em>. <span class="score" id="sig-score" aria-live="polite"></span></p>
+  <div id="sig" data-labels="Verzweigung|Fallunterscheidung|Zählschleife|Vorprüfung|Nachprüfung">
+    <div class="sort-item" data-answer="Verzweigung"><p>a) „Falls es regnet, nimm den Schirm mit.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Verzweigung</strong> (einseitig): nur wenn die Bedingung stimmt, passiert etwas.</div></div>
+    <div class="sort-item" data-answer="Fallunterscheidung"><p>b) „Je nach Wochentag: Montag Sport, Dienstag Kunst, Mittwoch Musik, sonst frei.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Fallunterscheidung:</strong> Ein Wert (der Wochentag) wählt einen von mehreren Fällen.</div></div>
+    <div class="sort-item" data-answer="Zählschleife"><p>c) „Laufe 5 Runden um den Sportplatz.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Zählschleife:</strong> Die Anzahl steht vorher fest.</div></div>
+    <div class="sort-item" data-answer="Vorprüfung"><p>d) „Solange noch Teig in der Schüssel ist, backe einen Pfannkuchen.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Vorprüfung:</strong> Ist die Schüssel schon leer, wird gar nicht gebacken.</div></div>
+    <div class="sort-item" data-answer="Nachprüfung"><p>e) „Würfle – und würfle so lange weiter, bis du eine 6 hast.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Nachprüfung:</strong> Du würfelst mindestens einmal, erst danach wird geprüft.</div></div>
+    <div class="sort-item" data-answer="Zählschleife"><p>f) „Klatsche dreimal in die Hände.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Zählschleife:</strong> genau 3 Wiederholungen.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 LESEN ============ -->
+<section id="lesen">
+  <h2><span class="num">3</span> Struktogramme lesen: der Durchlauf</h2>
+  <p>Ein Struktogramm liest du, indem du es <strong>Schritt für Schritt „von Hand“ ausführst</strong> und dir die Werte der Variablen in einer Tabelle notierst (Schreibtischtest). Probier es aus: Das Programm addiert alle <strong>geraden</strong> Zahlen von 1 bis 5.</p>
+  <div class="dl">
+    <div>
+      <div class="anim">
+        <div class="figwrap anim-live"><svg class="sg" id="dl-svg" role="img" aria-label="Struktogramm: gerade Zahlen von 1 bis 5 addieren"></svg></div>
+      </div>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn" id="dl-back" aria-label="Schritt zurück">◀</button>
+        <button type="button" class="btn primary" id="dl-step">Schritt ▶</button>
+        <button type="button" class="btn" id="dl-play">▶ Start</button>
+        <button type="button" class="btn" id="dl-reset">↺</button>
+      </div>
+      <div class="anim-ctl no-print"><input type="range" id="dl-t" min="0" max="1000" value="0" aria-label="Zeitpunkt des Durchlaufs"></div>
+    </div>
+    <div>
+      <p class="anim-cap no-print" id="dl-cap" aria-live="polite"></p>
+      <div class="vars no-print"><div>zahl = <span id="v-zahl">–</span></div><div>summe = <span id="v-summe">–</span></div></div>
+      <div class="table-wrap tracewrap"><table class="trace" id="dl-table"><thead><tr><th>Nr.</th><th>Was passiert?</th><th>zahl</th><th>summe</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Beim Schreibtischtest gehst du jeden Block der Reihe nach durch, prüfst jede Bedingung neu und trägst jede Wertänderung in die Variablentabelle ein.</div>
+
+  <h3>🎯 Übung: Was wird ausgegeben?</h3>
+  <p class="no-print">Führe die Struktogramme im Kopf aus und gib das Ergebnis ein.</p>
+  <div class="lese">
+    <div class="card"><h4>a) Zählschleife</h4><svg class="sg" id="le-a" role="img" aria-label="Struktogramm a"></svg>
+      <div class="ans no-print"><label for="in-a">Ausgabe:</label><input id="in-a" inputmode="numeric" autocomplete="off"><button type="button" class="btn" data-check="a">Prüfen</button></div>
+      <div class="fb no-print" id="fb-a" aria-live="polite"></div><div class="sol print-only"><strong>Lösung:</strong> 16 (2 → 4 → 8 → 16)</div></div>
+    <div class="card"><h4>b) Vorprüfung</h4><svg class="sg" id="le-b" role="img" aria-label="Struktogramm b"></svg>
+      <div class="ans no-print"><label for="in-b">Ausgabe:</label><input id="in-b" inputmode="numeric" autocomplete="off"><button type="button" class="btn" data-check="b">Prüfen</button></div>
+      <div class="fb no-print" id="fb-b" aria-live="polite"></div><div class="sol print-only"><strong>Lösung:</strong> 10 – die Bedingung ist schon am Anfang falsch, die Schleife läuft keinmal.</div></div>
+    <div class="card"><h4>c) Nachprüfung</h4><svg class="sg" id="le-c" role="img" aria-label="Struktogramm c"></svg>
+      <div class="ans no-print"><label for="in-c">Ausgabe:</label><input id="in-c" inputmode="numeric" autocomplete="off"><button type="button" class="btn" data-check="c">Prüfen</button></div>
+      <div class="fb no-print" id="fb-c" aria-live="polite"></div><div class="sol print-only"><strong>Lösung:</strong> 11 – der Körper läuft einmal, erst dann wird geprüft.</div></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Vergleiche b und c</strong>Gleicher Startwert, gleiche Anweisung – trotzdem verschiedene Ergebnisse. Genau das ist der Unterschied zwischen Vor- und Nachprüfung.</div>
+</section>
+
+<!-- ============ 4 ZEICHNEN ============ -->
+<section id="zeichnen">
+  <h2><span class="num">4</span> Struktogramme zeichnen</h2>
+  <h3>In fünf Schritten zum Struktogramm</h3>
+  <ol>
+    <li><strong>Aufgabe verstehen:</strong> Was wird eingegeben, was soll herauskommen?</li>
+    <li><strong>Variablen festlegen:</strong> Welche Werte muss sich das Programm merken? Gib ihnen sprechende Namen (<code>alter</code>, <code>summe</code>).</li>
+    <li><strong>Grobstruktur wählen:</strong> Signalwörter helfen – <em>falls</em> → Verzweigung, <em>solange</em> → Vorprüfung, <em>bis</em> → oft Nachprüfung, <em>n-mal</em> → Zählschleife.</li>
+    <li><strong>Von außen nach innen zeichnen:</strong> erst den großen Rahmen, dann die Blöcke darin.</li>
+    <li><strong>Testen:</strong> mit einem Schreibtischtest und Beispielwerten.</li>
+  </ol>
+
+  <h3>Beispiel: Kinokasse</h3>
+  <p><em>Aufgabe:</em> Das Programm fragt nach dem Alter. Wer jünger als 14 ist, zahlt 5 €, alle anderen 8 €. Der Preis wird ausgegeben.</p>
+  <div class="pair">
+    <figure><figcaption>Text</figcaption>
+      <ol style="margin:.2rem 0;padding-left:1.3rem"><li>Frage nach dem Alter.</li><li>Falls alter &lt; 14: preis ← 5, sonst preis ← 8.</li><li>Gib den Preis aus.</li></ol></figure>
+    <figure><figcaption>Struktogramm</figcaption><svg class="sg" id="kino-sg" role="img" aria-label="Struktogramm Kinokasse"></svg></figure>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Erst Eingabe, Verarbeitung und Ausgabe klären, dann die passende Struktur wählen und das fertige Struktogramm mit Beispielwerten testen.</div>
+</section>
+
+<!-- ============ 5 SCRATCH ============ -->
+<section id="scratch">
+  <h2><span class="num">5</span> Scratch: Blöcke und Variablen</h2>
+  <p>In <strong>Scratch</strong> programmierst du mit Blöcken, die wie Puzzleteile ineinandergreifen. Die Farbe zeigt die Kategorie. Hier die wichtigsten Blöcke für unser Thema (nachgezeichnet, Beschriftung wie in der deutschen Scratch-Version):</p>
+  <div class="sblist" id="sblist"></div>
+
+  <h3>Variablen</h3>
+  <p>Eine <strong>Variable</strong> ist wie eine beschriftete Schachtel, in der sich das Programm einen Wert merkt. Du legst sie in Scratch unter „Variablen“ mit „Neue Variable“ an.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Struk&shy;to&shy;gramm</th><th>Scratch</th><th>Bedeutung</th></tr>
+    <tr><td><code>punkte ← 0</code></td><td><span class="chip vr">setze punkte auf 0</span></td><td>Wert festlegen (Zuweisung)</td></tr>
+    <tr><td><code>punkte ← punkte + 1</code></td><td><span class="chip vr">ändere punkte um 1</span></td><td>Wert um 1 erhöhen (mit −1 verringern)</td></tr>
+    <tr><td><code>punkte</code> in einer Bedingung</td><td><span class="chip vr">(punkte)</span> im Operator, z. B. <span class="chip op">punkte &gt; 10</span></td><td>Wert lesen</td></tr>
+  </table></div>
+
+  <div class="box achtung"><strong class="label">⚠ Drei Stolperfallen</strong>
+    <ul style="margin:.3rem 0 0;padding-left:1.2rem">
+      <li><strong>„wiederhole bis“ prüft vorher</strong> – wie die Vorprüfung im Struktogramm. Aber: Die Schleife läuft, <em>bis</em> die Bedingung <strong>wahr</strong> wird. Im Struktogramm steht bei der Vorprüfung meist „<em>solange</em> …“. Beim Übersetzen musst du die Bedingung deshalb <strong>umdrehen</strong>: „solange zahl ≤ 5“ wird zu „wiederhole bis zahl &gt; 5“.</li>
+      <li><strong>Keine Nachprüfung in Scratch:</strong> Es gibt keinen Block, der erst ausführt und dann prüft. Lösung: Den Inhalt einmal vor die Schleife setzen und dann „wiederhole bis“ benutzen.</li>
+      <li><strong>Keine Fallunterscheidung in Scratch:</strong> Es gibt keinen eigenen Block dafür. Lösung: mehrere „falls … dann … sonst“ ineinanderstecken.</li>
+    </ul></div>
+  <div class="pair">
+    <figure><figcaption>Struktogramm: Vorprüfung mit „solange“</figcaption><svg class="sg" id="rand-sg" role="img" aria-label="Struktogramm: solange Rand nicht berührt, gehe 10er Schritt"></svg></figure>
+    <figure><figcaption>Scratch: „wiederhole bis“ mit umgedrehter Bedingung</figcaption><svg class="sb" id="rand-sb" role="img" aria-label="Scratch: wiederhole bis wird Rand berührt, gehe 10 er Schritt"></svg></figure>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Variablen speichern Werte: „setze … auf“ legt einen Wert fest, „ändere … um“ verändert ihn. „wiederhole bis“ braucht die umgedrehte Bedingung der Struktogramm-Vorprüfung.</div>
+</section>
+
+<!-- ============ 6 ÜBERSETZEN ============ -->
+<section id="uebersetzen">
+  <h2><span class="num">6</span> Vom Struktogramm zu Scratch – und zurück</h2>
+  <h3>Übersetzungstabelle</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Struk&shy;to&shy;gramm</th><th>Scratch</th></tr>
+    <tr><td>Anweisung / Folge</td><td>einzelne Blöcke, untereinander gesteckt</td></tr>
+    <tr><td>Eingabe: <code>alter</code></td><td><span class="chip se">frage … und warte</span>, der Wert steht dann in <span class="chip se">Antwort</span></td></tr>
+    <tr><td>Ausgabe: <code>summe</code></td><td><span class="chip lk">sage summe</span></td></tr>
+    <tr><td>einseitige Verzweigung</td><td><span class="chip ctl">falls …, dann</span></td></tr>
+    <tr><td>zweiseitige Verzweigung</td><td><span class="chip ctl">falls …, dann … sonst</span></td></tr>
+    <tr><td>Fall&shy;unter&shy;scheidung</td><td><em>kein eigener Block</em> – verschachtelte <span class="chip ctl">falls … sonst</span></td></tr>
+    <tr><td>Zählschleife (n-mal)</td><td><span class="chip ctl">wiederhole n mal</span></td></tr>
+    <tr><td>Vorprüfung „solange B“</td><td><span class="chip ctl">wiederhole bis</span> mit <strong>umgedrehter</strong> Bedingung (nicht B)</td></tr>
+    <tr><td>Nachprüfung</td><td><em>kein eigener Block</em> – Inhalt einmal davor, dann <span class="chip ctl">wiederhole bis</span></td></tr>
+    <tr><td>Endlosschleife</td><td><span class="chip ctl">wiederhole fortlaufend</span></td></tr>
+  </table></div>
+
+  <h3>Unser Durchlauf-Programm in beiden Formen</h3>
+  <div class="pair">
+    <figure><figcaption>Struktogramm</figcaption><svg class="sg" id="cmp-sg" role="img" aria-label="Struktogramm gerade Zahlen addieren"></svg></figure>
+    <figure><figcaption>Scratch</figcaption><svg class="sb" id="cmp-sb" role="img" aria-label="Scratch-Skript gerade Zahlen addieren"></svg></figure>
+  </div>
+  <p class="gg">„zahl mod 2“ ist der Rest beim Teilen durch 2. Ist er 0, ist die Zahl gerade.</p>
+
+  <h3>🎯 Übung: Struktogramm ↔ Scratch zuordnen</h3>
+  <p class="no-print">Tippe links ein Struktogramm an, dann rechts den passenden Scratch-Block. <span class="score" id="match-score" aria-live="polite"></span></p>
+  <div class="match no-print" id="match"><div class="mcol" id="match-l"><div class="mhead">Struktogramm</div></div><div class="mcol" id="match-r"><div class="mhead">Scratch</div></div></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="match-reset">Neu mischen</button></div>
+
+  <h3>🧩 Puzzle: Blöcke in die richtige Reihenfolge</h3>
+  <p><em>Ziel:</em> Die Figur zählt laut von 10 rückwärts bis 1 und sagt danach „Start!“.</p>
+  <p class="no-print">Tippe die Blöcke in der richtigen Reihenfolge an. <span class="score" id="puz-score" aria-live="polite"></span></p>
+  <ol class="script" id="puz-script"></ol>
+  <div class="pool no-print" id="puz-pool"></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="puz-reset">Neu mischen</button></div>
+  <div class="sol print-only"><strong>Lösung:</strong> Wenn ⚑ angeklickt wird → setze zähler auf 10 → wiederhole 10 mal [ sage zähler für 1 Sekunden → ändere zähler um −1 ] → sage Start!</div>
+
+  <h3>🎯 Übung: Von Scratch zum Struktogramm</h3>
+  <p>Übersetze das Scratch-Skript. Wähle für jede Lücke im Struktogramm den passenden Inhalt.</p>
+  <div class="pair">
+    <figure><figcaption>Scratch</figcaption><svg class="sb" id="gap-sb" role="img" aria-label="Scratch-Skript Kinokasse"></svg></figure>
+    <figure><figcaption>Struktogramm mit Lücken</figcaption><svg class="sg" id="gap-sg" role="img" aria-label="Struktogramm mit Lücken A bis D"></svg></figure>
+  </div>
+  <div class="gaps no-print" id="gaps">
+    <label>Ⓐ <select data-ok="Eingabe: alter"><option value="">– wählen –</option><option>Eingabe: alter</option><option>Ausgabe: alter</option><option>alter ← 14</option></select></label>
+    <label>Ⓑ <select data-ok="alter &lt; 14"><option value="">– wählen –</option><option>alter &gt; 14</option><option>alter &lt; 14</option><option>alter = 14</option></select></label>
+    <label>Ⓒ <select data-ok="Ausgabe: „Kinderticket: 5 €“"><option value="">– wählen –</option><option>Ausgabe: „Ticket: 8 €“</option><option>Ausgabe: „Kinderticket: 5 €“</option><option>∅ (leer)</option></select></label>
+    <label>Ⓓ <select data-ok="Ausgabe: „Ticket: 8 €“"><option value="">– wählen –</option><option>∅ (leer)</option><option>Ausgabe: „Kinderticket: 5 €“</option><option>Ausgabe: „Ticket: 8 €“</option></select></label>
+  </div>
+  <div class="flow-ctl no-print"><button type="button" class="btn primary" id="gaps-check">Prüfen</button><span class="fb" id="gaps-fb" aria-live="polite"></span></div>
+  <div class="sol print-only"><strong>Lösung:</strong> Ⓐ Eingabe: alter · Ⓑ alter &lt; 14 · Ⓒ Ausgabe: „Kinderticket: 5 €“ · Ⓓ Ausgabe: „Ticket: 8 €“</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Beim Übersetzen bleibt die Struktur gleich: Jeder Struktogramm-Block wird zu einem Scratch-Block und umgekehrt. Nur bei „solange“/„bis“ musst du die Bedingung umdrehen.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen wie im Test – mit Lösungen</h2>
+
+  <details><summary>1. Nenne die vier Eigenschaften eines Algorithmus und erkläre eine davon.</summary>
+    <div class="loesung">endlich, eindeutig, ausführbar, allgemein. <em>Beispiel eindeutig:</em> Jeder Schritt ist klar formuliert und es steht fest, welcher Schritt als Nächstes kommt.</div></details>
+
+  <details><summary>2. Erkläre den Unterschied zwischen Wiederholung mit Vorprüfung und mit Nachprüfung.</summary>
+    <div class="loesung">Bei der <strong>Vorprüfung</strong> wird die Bedingung vor jedem Durchlauf geprüft – ist sie schon am Anfang nicht erfüllt, läuft die Schleife keinmal. Bei der <strong>Nachprüfung</strong> wird erst ausgeführt und dann geprüft – die Schleife läuft mindestens einmal.</div></details>
+
+  <details><summary>3. Zeichne ein Struktogramm: Eine Zahl wird eingegeben. Ist sie größer als 0, wird „positiv“ ausgegeben, sonst „nicht positiv“.</summary>
+    <div class="loesung"><svg class="sg" id="u3" role="img" aria-label="Lösung Aufgabe 3"></svg></div></details>
+
+  <details><summary>4. Zeichne ein Struktogramm für einen Countdown: Ausgabe 10, 9, …, 1, danach „Start!“. Benutze eine Wiederholung mit Vorprüfung.</summary>
+    <div class="loesung"><svg class="sg" id="u4" role="img" aria-label="Lösung Aufgabe 4"></svg></div></details>
+
+  <details><summary>5. Schreibtischtest: x ← 1; solange x &lt; 20: x ← x · 3; Ausgabe x. Welche Werte nimmt x an, was wird ausgegeben?</summary>
+    <div class="loesung">x: 1 → 3 → 9 → 27. Bei 27 ist „27 &lt; 20“ falsch, die Schleife endet. Ausgabe: <strong>27</strong>.</div></details>
+
+  <details><summary>6. Übersetze in Scratch: Fallunterscheidung nach note – 1: „sehr gut“, 2: „gut“, sonst: „weiter üben“.</summary>
+    <div class="loesung"><p style="margin:.2rem 0">Scratch hat keinen Block für die Fallunterscheidung – also verschachtelte falls-sonst-Blöcke:</p><svg class="sb" id="u6" role="img" aria-label="Lösung Aufgabe 6 in Scratch"></svg></div></details>
+
+  <details><summary>7. Übersetze das Scratch-Skript in ein Struktogramm.</summary>
+    <div class="loesung" style="display:block"><svg class="sb" id="u7sb" role="img" aria-label="Scratch-Skript Passwortabfrage"></svg></div>
+    <div class="loesung"><strong>Lösung:</strong> Aus „wiederhole bis Antwort = 1234“ wird „solange antwort ≠ 1234“.<svg class="sg" id="u7" role="img" aria-label="Lösung Aufgabe 7"></svg></div></details>
+
+  <details><summary>8. Warum ist „Rühre, bis es gut ist“ keine gute Anweisung für einen Algorithmus?</summary>
+    <div class="loesung">Sie ist nicht <strong>eindeutig</strong>: Was „gut“ ist, legt jeder anders fest. Besser: „Rühre 2 Minuten“ oder „Rühre, bis keine Klümpchen mehr zu sehen sind“.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, was ein Algorithmus ist.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die vier Eigenschaften und finde Beispiele, die sie verletzen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne alle Struktogramm-Elemente nach DIN 66261 und kann sie zeichnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Vor- und Nachprüfung unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich erkenne an Signalwörtern, welche Struktur passt.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein Struktogramm mit einem Schreibtischtest durchgehen.</label></li>
+    <li><label><input type="checkbox"> Ich kann zu einer Aufgabe ein Struktogramm zeichnen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Scratch-Blöcke wiederhole, wiederhole bis, falls-dann-sonst und die Variablen-Blöcke.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein Struktogramm in Scratch übersetzen und umgekehrt.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, warum ich bei „wiederhole bis“ die Bedingung umdrehen muss.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Die Scratch-Blöcke sind nachgezeichnet (keine Bildschirmfotos). Ihre Beschriftung folgt der deutschen Übersetzung von Scratch 3.</p>
+  <ul class="quellen">
+    <li>Wikipedia: Nassi-Shneiderman-Diagramm (Elemente, DIN 66261): <a href="https://de.wikipedia.org/wiki/Nassi-Shneiderman-Diagramm">de.wikipedia.org/wiki/Nassi-Shneiderman-Diagramm</a></li>
+    <li>Scratch-Übersetzungen (Deutsch) der Scratch Foundation: <a href="https://github.com/scratchfoundation/scratch-l10n/blob/master/editor/blocks/de.json">github.com/scratchfoundation/scratch-l10n</a></li>
+    <li>Scratch-Wiki: Repeat Until () (block): <a href="https://en.scratch-wiki.info/wiki/Repeat_Until_()_(block)">en.scratch-wiki.info</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Informatik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+  function txt(g, x, y, s, cls, anchor) { var t = el("text", { x: x, y: y, "class": cls }, g); if (anchor) t.setAttribute("text-anchor", anchor); t.textContent = s; return t; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // ================= structogram renderer (DIN 66261 style) =================
+  var SH = { a: 32, ifh: 46, caseh: 52, lh: 32, bar: 22 };
+  function hList(L, w) { if (!L || !L.length) return SH.a; var s = 0; L.forEach(function (n) { s += hNode(n, w); }); return s; }
+  function hNode(n, w) {
+    switch (n.t) {
+      case "a": return SH.a;
+      case "if": return SH.ifh + Math.max(hList(n.yes, w / 2), hList(n.no, w / 2));
+      case "case": var cw = w / n.cases.length; return SH.caseh + Math.max.apply(null, n.cases.map(function (c) { return hList(c.b, cw); }));
+      case "while": case "for": return SH.lh + hList(n.body, w - SH.bar);
+      case "until": return hList(n.body, w - SH.bar) + SH.lh;
+    }
+  }
+  function blk(g, d, id, isRect) {
+    var e = isRect ? el("rect", { x: d[0], y: d[1], width: d[2], height: d[3], "class": "blk" }, g) : el("path", { d: d, "class": "blk" }, g);
+    if (id) e.setAttribute("data-id", id);
+    return e;
+  }
+  function dList(g, L, x, y, w, H) {
+    if (!L || !L.length) { blk(g, [x, y, w, H], null, true); txt(g, x + w / 2, y + H / 2 + 5, "∅", "st", "middle"); return; }
+    var used = 0;
+    L.forEach(function (n, i) { var h = (i === L.length - 1) ? H - used : hNode(n, w); dNode(g, n, x, y + used, w, h); used += h; });
+  }
+  function dNode(g, n, x, y, w, h) {
+    var p;
+    if (n.t === "a") {
+      blk(g, [x, y, w, h], n.id, true);
+      if (n.c) txt(g, x + w / 2, y + h / 2 + 5, n.s, "st", "middle"); else txt(g, x + 8, y + h / 2 + 5, n.s, "st");
+    } else if (n.t === "if") {
+      blk(g, [x, y, w, SH.ifh], n.id, true);
+      el("path", { d: "M" + x + " " + y + " L" + (x + w / 2) + " " + (y + SH.ifh) + " L" + (x + w) + " " + y, "class": "sl" }, g);
+      txt(g, x + w / 2, y + 18, n.s, "st", "middle");
+      txt(g, x + 5, y + SH.ifh - 6, "ja", "sm"); txt(g, x + w - 5, y + SH.ifh - 6, "nein", "sm", "end");
+      dList(g, n.yes, x, y + SH.ifh, w / 2, h - SH.ifh);
+      dList(g, n.no, x + w / 2, y + SH.ifh, w / 2, h - SH.ifh);
+    } else if (n.t === "case") {
+      var k = n.cases.length, cw = w / k, px = x + cw * (k - 1);
+      blk(g, [x, y, w, SH.caseh], n.id, true);
+      el("path", { d: "M" + x + " " + y + " L" + px + " " + (y + SH.caseh) + " L" + (x + w) + " " + y, "class": "sl" }, g);
+      txt(g, px, y + 17, n.s, "st", "middle");
+      n.cases.forEach(function (c, i) {
+        txt(g, x + cw * i + cw / 2, y + SH.caseh - 6, c.l, "sm", "middle");
+        dList(g, c.b, x + cw * i, y + SH.caseh, cw, h - SH.caseh);
+      });
+    } else if (n.t === "while" || n.t === "for") {
+      p = "M" + x + " " + y + " H" + (x + w) + " V" + (y + SH.lh) + " H" + (x + SH.bar) + " V" + (y + h) + " H" + x + " Z";
+      blk(g, p, n.id);
+      txt(g, x + 8, y + 21, n.s, "st");
+      dList(g, n.body, x + SH.bar, y + SH.lh, w - SH.bar, h - SH.lh);
+    } else if (n.t === "until") {
+      p = "M" + x + " " + y + " H" + (x + SH.bar) + " V" + (y + h - SH.lh) + " H" + (x + w) + " V" + (y + h) + " H" + x + " Z";
+      blk(g, p, n.id);
+      txt(g, x + 8, y + h - 11, n.s, "st");
+      dList(g, n.body, x + SH.bar, y, w - SH.bar, h - SH.lh);
+    }
+  }
+  function drawS(svg, L, W) {
+    var H = hList(L, W);
+    svg.setAttribute("viewBox", "-2 -2 " + (W + 4) + " " + (H + 4));
+    svg.setAttribute("width", W + 4);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    dList(svg, L, 0, 0, W, H);
+    return svg;
+  }
+  function newSvg(cls) { var s = document.createElementNS(NS, "svg"); s.setAttribute("class", cls); s.setAttribute("aria-hidden", "true"); return s; }
+
+  // ================= scratch-like block renderer (own drawing) =================
+  var SCOL = { ev: ["#FFBF00", "#CC9900"], ctl: ["#FFAB19", "#CF8B17"], vr: ["#FF8C1A", "#DB6E00"], lk: ["#9966FF", "#774DCB"],
+               op: ["#59C059", "#389438"], se: ["#5CB1D6", "#2E8EB8"], mo: ["#4C97FF", "#3373CC"] };
+  var cv = document.createElement("canvas").getContext("2d");
+  cv.font = "600 12px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  function tw(s) { return cv.measureText(s).width; }
+  function gapBefore(p, i) { return i === 0 ? 0 : (typeof p === "string" && p.charAt(0) === ",") ? 1 : 5; }
+  function mRow(ps) { var w = 0, h = 0; ps.forEach(function (p, i) { var m = mP(p); w += m.w + gapBefore(p, i); h = Math.max(h, m.h); }); return { w: w, h: h }; }
+  function mP(p) {
+    var m, h;
+    if (typeof p === "string") return { w: tw(p), h: 16 };
+    if (p.n !== undefined) return { w: Math.max(24, tw(p.n) + 16), h: 24 };
+    if (p.dd !== undefined) return { w: tw(p.dd + " ▾") + 16, h: 24 };
+    if (p.flag) return { w: 18, h: 18 };
+    if (p.r !== undefined) {
+      if (typeof p.r === "string") return { w: Math.max(24, tw(p.r) + 18), h: 24 };
+      m = mRow(p.r); return { w: m.w + 14, h: Math.max(24, m.h + 6) };
+    }
+    if (p.b !== undefined) { m = mRow(p.b); h = Math.max(24, m.h + 6); return { w: p.b.length ? m.w + h : 40, h: h }; }
+  }
+  function rRow(g, ps, x, cy, cat) { ps.forEach(function (p, i) { x += gapBefore(p, i); var m = mP(p); rP(g, p, x, cy, m, cat); x += m.w; }); }
+  function rP(g, p, x, cy, m, cat) {
+    var c;
+    if (typeof p === "string") { txt(g, x, cy + 4.5, p, "sbt"); return; }
+    if (p.n !== undefined) { el("rect", { x: x, y: cy - 12, width: m.w, height: 24, rx: 12, "class": "sbin" }, g); txt(g, x + m.w / 2, cy + 4.5, p.n, "sbit", "middle"); return; }
+    if (p.dd !== undefined) { c = SCOL[p.c || cat]; el("rect", { x: x, y: cy - 12, width: m.w, height: 24, rx: 4, fill: c[1], stroke: c[1] }, g); txt(g, x + 8, cy + 4.5, p.dd + " ▾", "sbt"); return; }
+    if (p.flag) {
+      el("path", { d: "M" + (x + 3) + " " + (cy + 9) + " V" + (cy - 8), stroke: "#45993d", "stroke-width": 2, fill: "none" }, g);
+      el("path", { d: "M" + (x + 4) + " " + (cy - 8) + " Q" + (x + 9) + " " + (cy - 11) + " " + (x + 12) + " " + (cy - 7) + " T" + (x + 17) + " " + (cy - 6) + " V" + (cy + 1) + " Q" + (x + 13) + " " + (cy - 2) + " " + (x + 9) + " " + (cy + 1) + " T" + (x + 4) + " " + cy + " Z", fill: "#4cbf56", stroke: "#45993d" }, g);
+      return;
+    }
+    if (p.r !== undefined) {
+      c = SCOL[p.c];
+      el("rect", { x: x, y: cy - m.h / 2, width: m.w, height: m.h, rx: m.h / 2, fill: c[0], stroke: c[1] }, g);
+      if (typeof p.r === "string") txt(g, x + m.w / 2, cy + 4.5, p.r, "sbt", "middle"); else rRow(g, p.r, x + 7, cy, p.c);
+      return;
+    }
+    if (p.b !== undefined) {
+      c = SCOL[p.c]; var h = m.h;
+      el("path", { d: "M" + x + " " + cy + " L" + (x + h / 2) + " " + (cy - h / 2) + " H" + (x + m.w - h / 2) + " L" + (x + m.w) + " " + cy + " L" + (x + m.w - h / 2) + " " + (cy + h / 2) + " H" + (x + h / 2) + " Z", fill: c[0], stroke: c[1] }, g);
+      rRow(g, p.b, x + h / 2, cy, p.c);
+    }
+  }
+  function headH(b) { return Math.max(40, mRow(b.p).h + 16); }
+  function wBlock(b) { return Math.max(mRow(b.p).w + 16, b.k === "hat" ? 110 : (b.k === "st" ? 56 : 110)); }
+  function hStack(L) { var s = 0; (L || []).forEach(function (b) { s += hB(b); }); return s; }
+  function hB(b) {
+    if (b.k === "hat") return headH(b) + 16;
+    if (b.k === "st") return headH(b);
+    if (b.k === "c") return headH(b) + Math.max(24, hStack(b.body)) + 24;
+    if (b.k === "ce") return headH(b) + Math.max(24, hStack(b.body)) + 24 + Math.max(24, hStack(b.els)) + 24;
+  }
+  function maxW(L, x) { var m = 0; (L || []).forEach(function (b) { m = Math.max(m, x + wBlock(b), maxW(b.body, x + 16), maxW(b.els, x + 16)); }); return m; }
+  function cPath(x, y, w, h, inners, cap) {
+    var d = "M" + x + " " + (y + 4) + " Q" + x + " " + y + " " + (x + 4) + " " + y + " H" + (x + 12) + " l6 6 h20 l6 -6 H" + (x + w - 4) +
+            " Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + 4) + " V" + (y + h - 4) + " Q" + (x + w) + " " + (y + h) + " " + (x + w - 4) + " " + (y + h) +
+            " H" + (x + 60) + " l-6 6 h-20 l-6 -6 H" + (x + 16);
+    var cy = y + h;
+    inners.forEach(function (ih, i) {
+      cy += ih;
+      d += " V" + cy + " H" + (x + 28) + " l6 6 h20 l6 -6 H" + (x + w - 4) + " Q" + (x + w) + " " + cy + " " + (x + w) + " " + (cy + 4) +
+           " V" + (cy + 20) + " Q" + (x + w) + " " + (cy + 24) + " " + (x + w - 4) + " " + (cy + 24);
+      if (i < inners.length - 1) { d += " H" + (x + 60) + " l-6 6 h-20 l-6 -6 H" + (x + 16); cy += 24; }
+      else d += (cap ? "" : " H" + (x + 44) + " l-6 6 h-20 l-6 -6") + " H" + (x + 4) + " Q" + x + " " + (cy + 24) + " " + x + " " + (cy + 20) + " Z";
+    });
+    return d;
+  }
+  function sStack(g, L, x, y) { (L || []).forEach(function (b) { y = sBlock(g, b, x, y); }); return y; }
+  function sBlock(g, b, x, y) {
+    var c = SCOL[b.c], w = wBlock(b), h = headH(b), d, attrs;
+    attrs = function (dd) { return { d: dd, fill: c[0], stroke: c[1], "stroke-width": 1 }; };
+    if (b.k === "hat") {
+      var H = h + 16;
+      d = "M" + x + " " + (y + 16) + " C" + (x + 20) + " " + (y - 4) + " " + (x + 60) + " " + (y - 4) + " " + (x + 80) + " " + (y + 16) + " H" + (x + w - 4) +
+          " Q" + (x + w) + " " + (y + 16) + " " + (x + w) + " " + (y + 20) + " V" + (y + H - 4) + " Q" + (x + w) + " " + (y + H) + " " + (x + w - 4) + " " + (y + H) +
+          " H" + (x + 44) + " l-6 6 h-20 l-6 -6 H" + (x + 4) + " Q" + x + " " + (y + H) + " " + x + " " + (y + H - 4) + " Z";
+      el("path", attrs(d), g); rRow(g, b.p, x + 8, y + 16 + h / 2, b.c); return y + H;
+    }
+    if (b.k === "st") {
+      d = "M" + x + " " + (y + 4) + " Q" + x + " " + y + " " + (x + 4) + " " + y + " H" + (x + 12) + " l6 6 h20 l6 -6 H" + (x + w - 4) +
+          " Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + 4) + " V" + (y + h - 4) + " Q" + (x + w) + " " + (y + h) + " " + (x + w - 4) + " " + (y + h) +
+          " H" + (x + 44) + " l-6 6 h-20 l-6 -6 H" + (x + 4) + " Q" + x + " " + (y + h) + " " + x + " " + (y + h - 4) + " Z";
+      el("path", attrs(d), g); rRow(g, b.p, x + 8, y + h / 2, b.c); return y + h;
+    }
+    var i1 = Math.max(24, hStack(b.body)), inners = [i1];
+    if (b.k === "ce") inners.push(Math.max(24, hStack(b.els)));
+    el("path", attrs(cPath(x, y, w, h, inners, b.cap)), g);
+    rRow(g, b.p, x + 8, y + h / 2, b.c);
+    sStack(g, b.body, x + 16, y + h);
+    var yy = y + h + i1;
+    if (b.k === "ce") { txt(g, x + 8, yy + 16.5, "sonst", "sbt"); sStack(g, b.els, x + 16, yy + 24); yy += 24 + inners[1]; }
+    return yy + 24;
+  }
+  function drawB(svg, L) {
+    var W = maxW(L, 0), H = hStack(L);
+    var top = (L[0] && L[0].k === "hat") ? 0 : 0;
+    svg.setAttribute("viewBox", "-1 " + (top - 2) + " " + (W + 2) + " " + (H + 10));
+    svg.setAttribute("width", W + 2);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    sStack(svg, L, 0, 0);
+    return svg;
+  }
+  // block shorthands
+  function V(name) { return { r: name, c: "vr" }; }
+  function N(v) { return { n: String(v) }; }
+  function DD(v) { return { dd: v }; }
+  var HAT = { k: "hat", c: "ev", p: ["Wenn", { flag: 1 }, "angeklickt wird"] };
+
+  // ================= 1) sorting exercises (properties, signal words) =================
+  function sorter(rootId, scoreId) {
+    var root = document.getElementById(rootId), LABELS = root.getAttribute("data-labels").split("|");
+    var items = $$(".sort-item", root), score = document.getElementById(scoreId);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      LABELS.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+  sorter("eig", "eig-score");
+  sorter("sig", "sig-score");
+
+  // ================= 2) element gallery =================
+  var A = function (s, id, c) { return { t: "a", s: s, id: id, c: c }; };
+  var GAL = [
+    { key: "anw", name: "Anweisung", sg: [A("Anweisung", null, 1)],
+      txt: "Ein Rechteck steht für <strong>eine Anweisung</strong>: eine Zuweisung (<code>zahl ← 0</code>), eine Eingabe oder eine Ausgabe.",
+      bsp: "<code>punkte ← 0</code> · <code>Ausgabe: „Hallo“</code>",
+      sb: [{ k: "st", c: "lk", p: ["sage", N("Hallo!")] }], sbTxt: "ein einzelner Stapelblock" },
+    { key: "seq", name: "Folge (Sequenz)", sg: [A("Anweisung 1"), A("Anweisung 2"), A("Anweisung 3")],
+      txt: "Mehrere Anweisungen <strong>untereinander</strong> werden nacheinander von oben nach unten ausgeführt.",
+      bsp: "Eingabe: a → Eingabe: b → summe ← a + b → Ausgabe: summe",
+      sb: [{ k: "st", c: "vr", p: ["setze", DD("punkte"), "auf", N(0)] }, { k: "st", c: "lk", p: ["sage", N("Los!")] }], sbTxt: "Blöcke untereinander zusammengesteckt" },
+    { key: "if1", name: "einseitige Verzweigung", sg: [{ t: "if", s: "Bedingung?", yes: [A("Anw.")], no: [] }],
+      txt: "Ist die Bedingung erfüllt (<strong>ja</strong>), wird der ja-Zweig ausgeführt. Sonst passiert nichts – der nein-Zweig bleibt leer (∅).",
+      bsp: "falls punkte &gt; 10: Ausgabe „Super!“",
+      sb: [{ k: "c", c: "ctl", p: ["falls", { b: [V("punkte"), ">", N(10)], c: "op" }, ", dann"], body: [{ k: "st", c: "lk", p: ["sage", N("Super!")] }] }], sbTxt: "falls …, dann" },
+    { key: "if2", name: "zweiseitige Verzweigung", sg: [{ t: "if", s: "Bedingung?", yes: [A("Anw. 1")], no: [A("Anw. 2")] }],
+      txt: "Je nach Bedingung wird <strong>entweder</strong> der ja-Zweig <strong>oder</strong> der nein-Zweig ausgeführt – nie beide.",
+      bsp: "falls alter &lt; 14: preis ← 5, sonst: preis ← 8",
+      sb: [{ k: "ce", c: "ctl", p: ["falls", { b: [V("alter"), "<", N(14)], c: "op" }, ", dann"], body: [{ k: "st", c: "vr", p: ["setze", DD("preis"), "auf", N(5)] }], els: [{ k: "st", c: "vr", p: ["setze", DD("preis"), "auf", N(8)] }] }], sbTxt: "falls …, dann … sonst" },
+    { key: "case", name: "Fallunterscheidung", sg: [{ t: "case", s: "note", cases: [{ l: "1", b: [A("Anw. 1")] }, { l: "2", b: [A("Anw. 2")] }, { l: "sonst", b: [A("Anw. 3")] }] }],
+      txt: "Der <strong>Wert einer Variablen</strong> entscheidet, welcher von mehreren Zweigen ausgeführt wird. Passt kein Wert, gilt der sonst-Zweig. Auch: Mehrfachauswahl.",
+      bsp: "note 1: „sehr gut“ · note 2: „gut“ · sonst: „weiter üben“",
+      sb: null, sbTxt: "<strong>gibt es nicht</strong> – stattdessen verschachtelte „falls … dann … sonst“ (siehe Übung 6)" },
+    { key: "vor", name: "Wiederholung mit Vorprüfung", sg: [{ t: "while", s: "solange Bedingung", body: [A("Anweisungen")] }],
+      txt: "Die Bedingung steht <strong>oben</strong> und wird <strong>vor</strong> jedem Durchlauf geprüft. Solange sie erfüllt ist, wird wiederholt. Ist sie schon am Anfang falsch, läuft die Schleife <strong>keinmal</strong>. Auch: kopfgesteuerte Schleife.",
+      bsp: "solange zahl ≤ 5: summe ← summe + zahl, zahl ← zahl + 1",
+      sb: [{ k: "c", c: "ctl", p: ["wiederhole bis", { b: [V("zahl"), ">", N(5)], c: "op" }], body: [{ k: "st", c: "vr", p: ["ändere", DD("zahl"), "um", N(1)] }] }], sbTxt: "„wiederhole bis“ mit <strong>umgedrehter</strong> Bedingung" },
+    { key: "nach", name: "Wiederholung mit Nachprüfung", sg: [{ t: "until", s: "bis Bedingung", body: [A("Anweisungen")] }],
+      txt: "Die Bedingung steht <strong>unten</strong> und wird erst <strong>nach</strong> dem Durchlauf geprüft – die Schleife läuft also <strong>mindestens einmal</strong>. Auch: fußgesteuerte Schleife. Manche Bücher schreiben unten „solange …“ statt „bis …“.",
+      bsp: "würfle · bis augenzahl = 6",
+      sb: null, sbTxt: "<strong>gibt es nicht</strong> – Inhalt einmal vor die Schleife setzen, dann „wiederhole bis“" },
+    { key: "zaehl", name: "Zählschleife", sg: [{ t: "for", s: "für i von 1 bis 10", body: [A("Anweisungen")] }],
+      txt: "Die <strong>Anzahl der Durchläufe steht vorher fest</strong>. Eine Zählvariable läuft vom Startwert bis zum Endwert. Sie wird gezeichnet wie die Vorprüfung.",
+      bsp: "wiederhole 4-mal: gehe 10er Schritt, drehe dich um 90 Grad (Quadrat)",
+      sb: [{ k: "st", c: "vr", p: ["setze", DD("i"), "auf", N(1)] }, { k: "c", c: "ctl", p: ["wiederhole", N(10), "mal"], body: [{ k: "st", c: "lk", p: ["sage", V("i")] }, { k: "st", c: "vr", p: ["ändere", DD("i"), "um", N(1)] }] }], sbTxt: "„wiederhole … mal“ – eine Zählvariable baust du selbst: vorher „setze i auf 1“ (Startwert), in der Schleife „ändere i um 1“" }
+  ];
+  var gal = $("#gal"), info = $("#gal-info"), galPrint = $("#gal-print");
+  GAL.forEach(function (e) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("data-key", e.key); b.setAttribute("aria-pressed", "false");
+    b.appendChild(drawS(newSvg("sg"), e.sg, 170));
+    var nm = document.createElement("b"); nm.textContent = e.name; b.appendChild(nm);
+    b.addEventListener("click", function () { galSelect(e.key); });
+    gal.appendChild(b);
+    // print version: figure plus text, always visible
+    var card = document.createElement("div"); card.className = "card"; card.style.margin = ".6rem 0";
+    card.innerHTML = "<h4>" + e.name + "</h4>";
+    card.appendChild(drawS(newSvg("sg"), e.sg, 200));
+    var p = document.createElement("p"); p.innerHTML = e.txt + " <em>Scratch:</em> " + e.sbTxt + "."; card.appendChild(p);
+    galPrint.appendChild(card);
+  });
+  function galSelect(key) {
+    var e = GAL.filter(function (x) { return x.key === key; })[0];
+    $$("button", gal).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-key") === key ? "true" : "false"); });
+    info.innerHTML = "<h4>" + e.name + "</h4><p>" + e.txt + "</p><p><strong>Beispiel:</strong> " + e.bsp + "</p><p><strong>In Scratch:</strong> " + e.sbTxt + "</p>";
+    if (e.sb) { var f = document.createElement("div"); f.className = "sbfig"; f.appendChild(drawB(newSvg("sb"), e.sb)); info.appendChild(f); }
+  }
+
+  // ================= 3) walkthrough: precomputed trace, frame(t) is a pure function of t =================
+  var DL = [A("zahl ← 1", "b1"), A("summe ← 0", "b2"),
+    { t: "while", s: "solange zahl ≤ 5", id: "loop", body: [
+      { t: "if", s: "zahl gerade?", id: "cond", yes: [A("summe ← summe + zahl", "add")], no: [A("∅", "nop", 1)] },
+      A("zahl ← zahl + 1", "inc")] },
+    A("Ausgabe: summe", "out")];
+  var dlSvg = drawS($("#dl-svg"), DL, 340);
+  // simulate once to build the trace (hl = highlighted block ids)
+  var TR = [], z = 1, s = null;
+  TR.push({ hl: ["b1"], z: z, s: s, ch: "z", txt: "zahl bekommt den Startwert 1." });
+  s = 0; TR.push({ hl: ["b2"], z: z, s: s, ch: "s", txt: "summe bekommt den Startwert 0." });
+  for (;;) {
+    var ok = z <= 5;
+    TR.push({ hl: ["loop"], z: z, s: s, txt: "Prüfen: Ist " + z + " ≤ 5? " + (ok ? "Ja → Schleife läuft." : "Nein → Schleife endet.") });
+    if (!ok) break;
+    var ev = z % 2 === 0;
+    TR.push({ hl: ev ? ["cond"] : ["cond", "nop"], z: z, s: s, txt: "Ist " + z + " gerade? " + (ev ? "Ja → ja-Zweig." : "Nein → nein-Zweig: nichts tun.") });
+    if (ev) { s += z; TR.push({ hl: ["add"], z: z, s: s, ch: "s", txt: "summe ← " + (s - z) + " + " + z + " = " + s }); }
+    z++; TR.push({ hl: ["inc"], z: z, s: s, ch: "z", txt: "zahl ← " + (z - 1) + " + 1 = " + z });
+  }
+  TR.push({ hl: ["out"], z: z, s: s, txt: "Ausgabe: " + s + " (2 + 4)" });
+  var NST = TR.length;
+  var tbody = $("#dl-table tbody");
+  TR.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + r.txt + "</td><td" + (r.ch === "z" ? " class=\"chg\"" : "") + ">" + r.z + "</td><td" + (r.ch === "s" ? " class=\"chg\"" : "") + ">" + (r.s === null ? "–" : r.s) + "</td>";
+    tbody.appendChild(tr);
+  });
+  var rows = $$("tr", tbody);
+  function stepOf(t) { return Math.min(NST - 1, Math.round(t * (NST - 1))); }
+  function frame(svg, t) {
+    var k = stepOf(t), hl = TR[k].hl;
+    $$(".blk", svg).forEach(function (b) { b.classList.toggle("hl", hl.indexOf(b.getAttribute("data-id")) >= 0); });
+    return k;
+  }
+  // static end frame for printing
+  frame(dlSvg, 1);
+  var printCopy = dlSvg.cloneNode(true);
+  printCopy.removeAttribute("id"); printCopy.removeAttribute("aria-label"); printCopy.setAttribute("aria-hidden", "true");
+  var pw = document.createElement("div"); pw.className = "figwrap print-only"; pw.appendChild(printCopy);
+  $(".anim").appendChild(pw);
+
+  var cap = $("#dl-cap"), slider = $("#dl-t"), playBtn = $("#dl-play"), vz = $("#v-zahl"), vs = $("#v-summe");
+  var T = 0, playing = false, last = 0, DUR = NST * 1400;
+  function show(t) {
+    var k = frame(dlSvg, t), r = TR[k];
+    rows.forEach(function (row, i) { row.classList.toggle("later", i > k); row.classList.toggle("now", i === k); });
+    cap.textContent = "Schritt " + (k + 1) + " von " + NST + ": " + r.txt;
+    vz.textContent = r.z; vs.textContent = r.s === null ? "–" : r.s;
+    slider.value = Math.round(t * 1000);
+    $("#dl-back").disabled = k === 0; $("#dl-step").disabled = k === NST - 1;
+    var wrap = $(".tracewrap"); if (rows[k] && wrap.scrollHeight > wrap.clientHeight) wrap.scrollTop = Math.max(0, rows[k].offsetTop - wrap.clientHeight + rows[k].offsetHeight + 4);
+  }
+  function stop() { playing = false; playBtn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  function tick(now) {
+    if (!playing) return;
+    T = Math.min(1, T + (now - last) / DUR); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) T = 0;
+    playing = true; playBtn.textContent = "❚❚ Pause"; last = performance.now();
+    requestAnimationFrame(tick);
+  });
+  function goStep(k) { if (playing) stop(); k = Math.max(0, Math.min(NST - 1, k)); T = k / (NST - 1); show(T); playBtn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Start"; }
+  $("#dl-step").addEventListener("click", function () { goStep(stepOf(T) + 1); });
+  $("#dl-back").addEventListener("click", function () { goStep(stepOf(T) - 1); });
+  $("#dl-reset").addEventListener("click", function () { goStep(0); });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); playBtn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  show(0);
+  playBtn.textContent = "▶ Start";
+
+  // reading exercises
+  drawS($("#le-a"), [A("x ← 2"), { t: "for", s: "wiederhole 3-mal", body: [A("x ← x · 2")] }, A("Ausgabe: x")], 220);
+  drawS($("#le-b"), [A("i ← 10"), { t: "while", s: "solange i < 5", body: [A("i ← i + 1")] }, A("Ausgabe: i")], 220);
+  drawS($("#le-c"), [A("i ← 10"), { t: "until", s: "bis i ≥ 5", body: [A("i ← i + 1")] }, A("Ausgabe: i")], 220);
+  var LESE = { a: ["16", "Richtig! x verdoppelt sich dreimal: 2 → 4 → 8 → 16."], b: ["10", "Richtig! 10 < 5 ist falsch – die Schleife läuft keinmal."], c: ["11", "Richtig! Erst einmal ausführen (11), dann prüfen: 11 ≥ 5 → fertig."] };
+  var LESE_HINT = { a: "Noch nicht. Rechne die drei Durchläufe einzeln aus.", b: "Noch nicht. Prüfe die Bedingung, bevor du die Schleife betrittst.", c: "Noch nicht. Bei der Nachprüfung wird zuerst ausgeführt." };
+  $$("[data-check]").forEach(function (b) {
+    var k = b.getAttribute("data-check"), inp = $("#in-" + k), fb = $("#fb-" + k);
+    function chk() { var ok = inp.value.trim() === LESE[k][0]; fb.textContent = ok ? "✓ " + LESE[k][1] : "✗ " + LESE_HINT[k]; fb.className = "fb " + (ok ? "ok" : "bad"); }
+    b.addEventListener("click", chk);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") chk(); });
+  });
+
+  // ================= 4) drawing example =================
+  drawS($("#kino-sg"), [A("Eingabe: alter"), { t: "if", s: "alter < 14?", yes: [A("preis ← 5")], no: [A("preis ← 8")] }, A("Ausgabe: preis")], 300);
+
+  // ================= 5) scratch block list =================
+  var SBL = [
+    [[HAT, { k: "st", c: "lk", p: ["sage", N("Hallo!"), "für", N(2), "Sekunden"] }], "<span class=\"chip ev\">Ereignis</span> startet das Skript · <span class=\"chip lk\">Aussehen</span> Ausgabe"],
+    [[{ k: "st", c: "se", p: ["frage", N("Wie alt bist du?"), "und warte"] }, { k: "st", c: "lk", p: ["sage", { r: "Antwort", c: "se" }] }], "<span class=\"chip se\">Fühlen</span> Eingabe – die Eingabe steht in „Antwort“"],
+    [[{ k: "st", c: "vr", p: ["setze", DD("punkte"), "auf", N(0)] }, { k: "st", c: "vr", p: ["ändere", DD("punkte"), "um", N(1)] }], "<span class=\"chip vr\">Variablen</span> Wert festlegen und verändern"],
+    [[{ k: "c", c: "ctl", p: ["wiederhole", N(10), "mal"], body: [] }], "Zählschleife"],
+    [[{ k: "c", c: "ctl", p: ["wiederhole bis", { b: [], c: "op" }], body: [] }], "bedingte Schleife (prüft vorher, läuft bis Bedingung wahr)"],
+    [[{ k: "c", c: "ctl", p: ["wiederhole fortlaufend"], body: [], cap: true }], "Endlosschleife (unten kein Anschluss)"],
+    [[{ k: "c", c: "ctl", p: ["falls", { b: [], c: "op" }, ", dann"], body: [] }], "einseitige Verzweigung"],
+    [[{ k: "ce", c: "ctl", p: ["falls", { b: [], c: "op" }, ", dann"], body: [], els: [] }], "zweiseitige Verzweigung"]
+  ];
+  var sbl = $("#sblist");
+  SBL.forEach(function (e) {
+    var f = document.createElement("figure");
+    f.appendChild(drawB(newSvg("sb"), e[0]));
+    var fc = document.createElement("figcaption"); fc.innerHTML = e[1]; f.appendChild(fc);
+    sbl.appendChild(f);
+  });
+  // empty boolean slot: give it the slot look (darker, no text)
+  $$("#sblist path[fill='#59C059']").forEach(function (p) { p.setAttribute("fill", "#cf8b17"); p.setAttribute("stroke", "#cf8b17"); p.setAttribute("opacity", ".6"); });
+  drawS($("#rand-sg"), [{ t: "while", s: "solange Rand nicht berührt", body: [A("gehe 10er-Schritt")] }], 260);
+  drawB($("#rand-sb"), [{ k: "c", c: "ctl", p: ["wiederhole bis", { b: ["wird", DD("Rand"), "berührt?"], c: "se" }], body: [{ k: "st", c: "mo", p: ["gehe", N(10), "er Schritt"] }] }]);
+
+  // ================= 6) translation =================
+  drawS($("#cmp-sg"), DL, 340);
+  drawB($("#cmp-sb"), [HAT,
+    { k: "st", c: "vr", p: ["setze", DD("zahl"), "auf", N(1)] },
+    { k: "st", c: "vr", p: ["setze", DD("summe"), "auf", N(0)] },
+    { k: "c", c: "ctl", p: ["wiederhole bis", { b: [V("zahl"), ">", N(5)], c: "op" }], body: [
+      { k: "c", c: "ctl", p: ["falls", { b: [{ r: [V("zahl"), "mod", N(2)], c: "op" }, "=", N(0)], c: "op" }, ", dann"], body: [
+        { k: "st", c: "vr", p: ["ändere", DD("summe"), "um", V("zahl")] }] },
+      { k: "st", c: "vr", p: ["ändere", DD("zahl"), "um", N(1)] }] },
+    { k: "st", c: "lk", p: ["sage", V("summe")] }]);
+
+  // matching: structogram <-> scratch (left fixed, right shuffled)
+  var MP = [
+    { sg: [A("Ausgabe: „Hallo!“")], sb: [{ k: "st", c: "lk", p: ["sage", N("Hallo!")] }] },
+    { sg: [A("punkte ← 0"), A("Ausgabe: „Los!“")], sb: [{ k: "st", c: "vr", p: ["setze", DD("punkte"), "auf", N(0)] }, { k: "st", c: "lk", p: ["sage", N("Los!")] }] },
+    { sg: [{ t: "if", s: "punkte > 10?", yes: [A("Ausgabe: „Super!“")], no: [] }], sb: [{ k: "c", c: "ctl", p: ["falls", { b: [V("punkte"), ">", N(10)], c: "op" }, ", dann"], body: [{ k: "st", c: "lk", p: ["sage", N("Super!")] }] }] },
+    { sg: [{ t: "if", s: "punkte > 10?", yes: [A("Ausgabe: „Super!“")], no: [A("Ausgabe: „Weiter!“")] }], sb: [{ k: "ce", c: "ctl", p: ["falls", { b: [V("punkte"), ">", N(10)], c: "op" }, ", dann"], body: [{ k: "st", c: "lk", p: ["sage", N("Super!")] }], els: [{ k: "st", c: "lk", p: ["sage", N("Weiter!")] }] }] },
+    { sg: [{ t: "for", s: "wiederhole 4-mal", body: [A("gehe 10er-Schritt")] }], sb: [{ k: "c", c: "ctl", p: ["wiederhole", N(4), "mal"], body: [{ k: "st", c: "mo", p: ["gehe", N(10), "er Schritt"] }] }] },
+    { sg: [{ t: "while", s: "solange Rand nicht berührt", body: [A("gehe 10er-Schritt")] }], sb: [{ k: "c", c: "ctl", p: ["wiederhole bis", { b: ["wird", DD("Rand"), "berührt?"], c: "se" }], body: [{ k: "st", c: "mo", p: ["gehe", N(10), "er Schritt"] }] }] }
+  ];
+  var mL = $("#match-l"), mR = $("#match-r"), mScore = $("#match-score"), mSel = null, mDone = 0, mErr = 0;
+  function mBtn(i, svg) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-i", i); b.setAttribute("aria-pressed", "false");
+    var n = document.createElement("span"); n.className = "pairnum"; b.appendChild(n); b.appendChild(svg); return b;
+  }
+  function mUpd() { mScore.textContent = mDone + " von " + MP.length + " Paaren" + (mDone === MP.length ? " – fertig mit " + mErr + " Fehler" + (mErr === 1 ? "" : "n") + "! 🎉" : ""); }
+  function mStart() {
+    $$("button", mL).concat($$("button", mR)).forEach(function (b) { b.parentNode.removeChild(b); });
+    mSel = null; mDone = 0; mErr = 0;
+    MP.forEach(function (m, i) {
+      var b = mBtn(i, drawS(newSvg("sg"), m.sg, 290)); b.setAttribute("aria-label", "Struktogramm " + (i + 1));
+      b.addEventListener("click", function () {
+        if (b.classList.contains("ok")) return;
+        $$("button", mL).forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true"); mSel = b;
+      });
+      mL.appendChild(b);
+    });
+    shuffle(MP.map(function (m, i) { return i; })).forEach(function (i) {
+      var b = mBtn(i, drawB(newSvg("sb"), MP[i].sb)); b.setAttribute("aria-label", "Scratch-Block");
+      b.addEventListener("click", function () {
+        if (!mSel || b.classList.contains("ok")) return;
+        if (mSel.getAttribute("data-i") === b.getAttribute("data-i")) {
+          mDone++;
+          [mSel, b].forEach(function (x) { x.classList.add("ok"); x.setAttribute("aria-pressed", "false"); $(".pairnum", x).textContent = "✓ " + mDone; });
+          mSel = null;
+        } else {
+          mErr++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 700);
+        }
+        mUpd();
+      });
+      mR.appendChild(b);
+    });
+    mUpd();
+  }
+  $("#match-reset").addEventListener("click", mStart);
+  mStart();
+
+  // puzzle: tap blocks in the right order
+  var PZ = [
+    { t: "Wenn ⚑ angeklickt wird", c: "ev", in: 0 },
+    { t: "setze zähler auf 10", c: "vr", in: 0 },
+    { t: "wiederhole 10 mal", c: "ctl", in: 0 },
+    { t: "sage zähler für 1 Sekunden", c: "lk", in: 1 },
+    { t: "ändere zähler um −1", c: "vr", in: 1 },
+    { t: "sage Start!", c: "lk", in: 0 }
+  ];
+  var pPool = $("#puz-pool"), pScript = $("#puz-script"), pScore = $("#puz-score"), pNext = 0, pErr = 0;
+  function pUpd() { pScore.textContent = pNext === PZ.length ? "Geschafft – mit " + pErr + " Fehlversuch" + (pErr === 1 ? "" : "en") + "! 🎉" : pNext + " von " + PZ.length + " Blöcken richtig gesetzt"; }
+  function pStart() {
+    pPool.innerHTML = ""; pScript.innerHTML = ""; pNext = 0; pErr = 0;
+    shuffle(PZ.map(function (p, i) { return i; })).forEach(function (i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "sbtn " + PZ[i].c; b.textContent = PZ[i].t; b.setAttribute("data-i", i);
+      b.addEventListener("click", function () {
+        if (i === pNext) {
+          b.disabled = true;
+          var li = document.createElement("li"); if (PZ[i].in) li.className = "in1";
+          var s = document.createElement("span"); s.className = "sbtn " + PZ[i].c; s.textContent = PZ[i].t; li.appendChild(s);
+          if (i === 2) { var e = document.createElement("span"); e.className = "gg"; e.textContent = "  ⤵ Inhalt eingerückt"; li.appendChild(e); }
+          pScript.appendChild(li); pNext++;
+        } else { pErr++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 700); }
+        pUpd();
+      });
+      pPool.appendChild(b);
+    });
+    pUpd();
+  }
+  $("#puz-reset").addEventListener("click", pStart);
+  pStart();
+
+  // scratch -> structogram with gaps
+  drawB($("#gap-sb"), [HAT,
+    { k: "st", c: "se", p: ["frage", N("Wie alt bist du?"), "und warte"] },
+    { k: "ce", c: "ctl", p: ["falls", { b: [{ r: "Antwort", c: "se" }, "<", N(14)], c: "op" }, ", dann"],
+      body: [{ k: "st", c: "lk", p: ["sage", N("Kinderticket: 5 €")] }], els: [{ k: "st", c: "lk", p: ["sage", N("Ticket: 8 €")] }] }]);
+  drawS($("#gap-sg"), [A("Ⓐ ……………", null, 1), { t: "if", s: "Ⓑ ………… ?", yes: [A("Ⓒ ………", null, 1)], no: [A("Ⓓ ………", null, 1)] }], 280);
+  $("#gaps-check").addEventListener("click", function () {
+    var sel = $$("#gaps select"), n = 0;
+    sel.forEach(function (s) { var ok = s.value === s.getAttribute("data-ok"); s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok); if (ok) n++; });
+    var fb = $("#gaps-fb");
+    fb.textContent = n === sel.length ? "✓ Alles richtig! Aus „frage … und warte“ wird „Eingabe“, aus „falls … sonst“ die zweiseitige Verzweigung." : n + " von " + sel.length + " richtig – rot markierte Lücken noch einmal prüfen.";
+    fb.className = "fb " + (n === sel.length ? "ok" : "bad");
+  });
+
+  // ================= exercises: solution drawings =================
+  drawS($("#u3"), [A("Eingabe: zahl"), { t: "if", s: "zahl > 0?", yes: [A("Ausgabe: „positiv“")], no: [A("Ausgabe: „nicht positiv“")] }], 320);
+  drawS($("#u4"), [A("zahl ← 10"), { t: "while", s: "solange zahl ≥ 1", body: [A("Ausgabe: zahl"), A("zahl ← zahl − 1")] }, A("Ausgabe: „Start!“")], 280);
+  drawB($("#u6"), [{ k: "ce", c: "ctl", p: ["falls", { b: [V("note"), "=", N(1)], c: "op" }, ", dann"], body: [{ k: "st", c: "lk", p: ["sage", N("sehr gut")] }],
+    els: [{ k: "ce", c: "ctl", p: ["falls", { b: [V("note"), "=", N(2)], c: "op" }, ", dann"], body: [{ k: "st", c: "lk", p: ["sage", N("gut")] }], els: [{ k: "st", c: "lk", p: ["sage", N("weiter üben")] }] }] }]);
+  drawB($("#u7sb"), [HAT,
+    { k: "st", c: "se", p: ["frage", N("Passwort?"), "und warte"] },
+    { k: "c", c: "ctl", p: ["wiederhole bis", { b: [{ r: "Antwort", c: "se" }, "=", N(1234)], c: "op" }], body: [
+      { k: "st", c: "lk", p: ["sage", N("Falsch!"), "für", N(1), "Sekunden"] },
+      { k: "st", c: "se", p: ["frage", N("Passwort?"), "und warte"] }] },
+    { k: "st", c: "lk", p: ["sage", N("Willkommen!")] }]);
+  drawS($("#u7"), [A("Eingabe: antwort"), { t: "while", s: "solange antwort ≠ 1234", body: [A("Ausgabe: „Falsch!“"), A("Eingabe: antwort")] }, A("Ausgabe: „Willkommen!“")], 300);
+
+  // ================= checklist with progress (per-viewer convenience only) =================
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "informatik9-struktogramme-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+  void reduce;
+})();
+</script>
+</body>
+</html>
