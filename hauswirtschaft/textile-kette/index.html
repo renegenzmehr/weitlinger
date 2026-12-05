@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die textile Kette</title>
+<style>
+  :root {
+    --bg: #faf6ee; --card: #ffffff; --text: #1f2430; --muted: #5e5a50;
+    --accent: #a16207; --accent-soft: #fbf3dc;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #c2410c; --orange-soft: #fdeee4;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e5dccb;
+    --land: #e3d3ad; --coast: #b49f72; --sea: #dcebf5;
+    --warp: #a16207; --weft: #f2d58a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f; --card: #211d16; --text: #ece7dc; --muted: #a89f8c;
+      --accent: #e8c25a; --accent-soft: #372e15;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a066; --orange-soft: #3a2619;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #3a3325;
+      --land: #4a4131; --coast: #776a4e; --sea: #15232e;
+      --warp: #e8c25a; --weft: #8a6a2a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #713f12, #a16207 60%, #ca8a04); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .topics li { margin: .35rem 0; }
+
+  /* buttons and simple exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num, .flow li::before,
+    .bin button.cur, .termbank button.bad { color: #1a1408; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select { font: inherit; font-size: .92rem; padding: .2rem .3rem; border-radius: 6px; border: 2px solid var(--border);
+           background: var(--card); color: var(--text); max-width: 100%; }
+  select.ok { border-color: var(--green); background: var(--green-soft); }
+  select.bad { border-color: var(--red); background: var(--red-soft); }
+  .gap-text { line-height: 2.3; }
+
+  /* step flow */
+  .flow { list-style: none; padding: 0; margin: 1rem 0; counter-reset: st; }
+  .flow li { counter-increment: st; position: relative; padding: .6rem 1rem .6rem 3.2rem; margin-bottom: .5rem;
+             border: 1px solid var(--border); border-radius: 10px; background: var(--bg); transition: opacity .35s, transform .35s; }
+  .flow li::before { content: counter(st); position: absolute; left: .8rem; top: .6rem; width: 1.8rem; height: 1.8rem;
+             border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .flow li b { color: var(--accent); }
+  .flow.js li.later { opacity: .18; transform: translateX(8px); }
+  .flow li.now { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .flow li.todo { opacity: .45; }
+  .flow-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+
+  /* figures */
+  .figwrap { margin: 1rem auto; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .fig-ring > svg { max-width: 480px; }
+  .fig-map > svg { max-width: 820px; border-radius: 10px; border: 1px solid var(--border); }
+  .print-only { display: none; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .fig text { font-family: system-ui, "Segoe UI", sans-serif; }
+
+  /* ring of the textile chain */
+  .ring .nc { fill: var(--card); stroke: var(--accent); stroke-width: 3; }
+  .ring .ni { font-size: 27px; text-anchor: middle; }
+  .ring .nl { font-size: 12px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+  .ring .nb { fill: var(--accent); }
+  .ring .nbt { fill: #fff; font-size: 13px; font-weight: 800; text-anchor: middle; }
+  .ring .rarr { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .ring .rarr.back { stroke: var(--green); stroke-dasharray: 6 5; }
+  .ring .rh { fill: var(--accent); }
+  .ring .rlab { fill: var(--green); font-size: 14px; font-weight: 700; text-anchor: middle; }
+  .ring .ctr1 { fill: var(--accent); font-size: 22px; font-weight: 800; text-anchor: middle; }
+  .ring .ctr2 { fill: var(--muted); font-size: 13px; text-anchor: middle; }
+  .ring .node { cursor: pointer; }
+  .ring .node.sel .nc { fill: var(--accent-soft); stroke-width: 5; }
+  @media (prefers-color-scheme: dark) { .ring .nbt { fill: #1a1408; } }
+
+  /* world map */
+  .map .seabg { fill: var(--sea); }
+  .map .land { fill: var(--land); stroke: var(--coast); stroke-width: .8; stroke-linejoin: round; }
+  .map .inner { fill: var(--sea); stroke: var(--coast); stroke-width: .8; }
+  .map .leg { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .map .dot { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+  .map .lead { stroke: var(--muted); stroke-width: 1.2; }
+  .map .badge circle { fill: var(--card); stroke: var(--muted); stroke-width: 2; }
+  .map .badge text { fill: var(--muted); font-size: 14px; font-weight: 800; text-anchor: middle; }
+  .map .badge.done circle { fill: var(--accent); stroke: var(--accent); }
+  .map .badge.done text { fill: #fff; }
+  .map .badge.cur circle { stroke: var(--text); stroke-width: 3; }
+  .map .plab { font-size: 14px; font-weight: 700; fill: var(--text); paint-order: stroke; stroke: var(--sea); stroke-width: 4px; stroke-linejoin: round; }
+  .map .plab.cur { fill: var(--accent); }
+  .map .mk circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .map .mk text { font-size: 17px; text-anchor: middle; }
+  .map .sea-t { fill: var(--muted); font-size: 12px; font-style: italic; text-anchor: middle; }
+  @media (prefers-color-scheme: dark) { .map .badge.done text { fill: #1a1408; } }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+
+  /* fabric structures */
+  .fab .weft { fill: var(--weft); stroke: var(--coast); stroke-width: 1; }
+  .fab .warp { fill: var(--warp); stroke: var(--coast); stroke-width: 1; }
+  .fab .loop { fill: none; stroke: var(--accent); stroke-width: 4; }
+  .fab .fib { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: .8; }
+  .fabgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0; }
+  .fabgrid figure { margin: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: .6rem; }
+  .fabgrid svg { width: 100%; max-width: 180px; height: auto; display: block; margin: 0 auto .3rem; }
+  .fabgrid figcaption { font-size: .9rem; }
+  .fabgrid figcaption b { display: block; color: var(--accent); font-size: 1rem; }
+  @media (max-width: 620px) { .fabgrid { grid-template-columns: minmax(0, 1fr); } .fabgrid figure { display: grid; grid-template-columns: 110px 1fr; gap: .7rem; align-items: center; } .fabgrid svg { margin: 0; } }
+
+  /* fill-in table */
+  .ftab { table-layout: fixed; }
+  .ftab td:first-child { font-weight: 700; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+  .ftab th:first-child { width: 32%; }
+  @media (max-width: 520px) { .ftab td, .ftab th { padding: .4rem .3rem; } .ftab select { font-size: .85rem; } }
+  .vgl { font-size: .88rem; }
+  .vgl th, .vgl td { padding: .4rem .4rem; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+  @media (max-width: 520px) { .vgl { font-size: .8rem; } .vgl th, .vgl td { padding: .3rem .25rem; } }
+  .ftab select { width: 100%; }
+
+  /* fibre tree */
+  .tree ul { list-style: none; margin: 0; padding-left: 1.4rem; position: relative; }
+  .tree > ul { padding-left: 0; }
+  .tree li { position: relative; padding: .25rem 0 .25rem .9rem; }
+  .tree ul ul li::before { content: ""; position: absolute; left: -.5rem; top: 0; bottom: 0; border-left: 2px solid var(--border); }
+  .tree ul ul li:last-child::before { bottom: auto; height: 1.15rem; }
+  .tree ul ul li::after { content: ""; position: absolute; left: -.5rem; top: 1.15rem; width: 1.2rem; border-top: 2px solid var(--border); }
+  .tree button { font: inherit; cursor: pointer; border-radius: 8px; padding: .25rem .7rem; text-align: left; }
+  .tree .tn { font-weight: 700; border: 2px solid var(--accent); background: var(--accent-soft); color: var(--text); }
+  .tree .tn::before { content: "▸ "; color: var(--accent); }
+  .tree .tn[aria-expanded="true"]::before { content: "▾ "; }
+  .tree .tn small { font-weight: 500; color: var(--muted); }
+  .tree .leaf { border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; }
+  .tree .leaf[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .tree .leaves { display: flex; flex-wrap: wrap; gap: .4rem; padding: .3rem 0 .2rem 1.4rem; }
+  .tree .leaves li { padding: 0; }
+  .tree .leaves li::before, .tree .leaves li::after { display: none; }
+  .tag-n { color: var(--green); } .tag-c { color: var(--orange); }
+
+  /* sorter */
+  .sorter-card { font-size: 1.3rem; font-weight: 800; text-align: center; padding: .6rem; border: 2px dashed var(--accent);
+                 border-radius: 12px; margin: .6rem 0; background: var(--accent-soft); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .6rem; }
+  .bin { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: .5rem; }
+  .bin button { width: 100%; font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; border-radius: 8px; padding: .4rem;
+                border: 2px solid var(--accent); background: var(--card); color: var(--accent); }
+  .bin button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .bin ul { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem; min-height: 1.6rem; }
+  .bin li { background: var(--green-soft); border: 1px solid var(--green); border-radius: 6px; padding: 0 .45rem; font-size: .9rem; }
+
+  /* order exercise */
+  .termbank { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .termbank button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px; padding: .35rem .7rem;
+                     border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .termbank button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .ord-chain { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: .5rem 0; min-height: 2rem; }
+  .ord-chain li { background: var(--green-soft); border: 1px solid var(--green); border-radius: 8px; padding: .25rem .6rem; font-weight: 600; }
+  .ord-chain li + li::before { content: "→ "; color: var(--green); }
+
+  /* process figures */
+  .proc .lbl { font-size: 16px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+  .proc .lbl.l { text-anchor: start; }
+  .proc .sm { font-size: 14px; font-weight: 500; fill: var(--muted); }
+  .proc .arr { stroke: var(--accent); stroke-width: 3; fill: none; }
+  .proc .arrh { fill: var(--accent); }
+  .proc .fb { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+  .proc .mach { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .proc .hot { fill: #f97316; opacity: .85; }
+  .proc .gran { fill: var(--muted); }
+  .proc .fil { stroke: var(--accent); stroke-width: 1.8; }
+  .proc .air { stroke: #3b82f6; stroke-width: 2; fill: none; }
+  .proc .airh { fill: #3b82f6; }
+
+  /* care symbols */
+  .ps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; margin: 1rem 0; }
+  .ps figure { margin: 0; border: 1px solid var(--border); border-radius: 12px; padding: .6rem; background: var(--bg); text-align: center; }
+  .ps figcaption { font-size: .9rem; }
+  .ps figcaption b { display: block; color: var(--accent); }
+  .sym { width: 64px; height: 64px; color: var(--text); }
+  .sym * { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .sym text { fill: currentColor; stroke: none; font: 700 17px system-ui, sans-serif; text-anchor: middle; }
+  .sym .dt { fill: currentColor; stroke: none; }
+  .sym .x { stroke: var(--red); stroke-width: 3.5; }
+  .symq { display: grid; grid-template-columns: 64px 1fr; gap: .3rem .8rem; align-items: center; border-top: 1px solid var(--border); padding: .5rem 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow li, .progress > div { transition: none; }
+    .flow.js li.later { transform: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: avoid-page; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .flow.js li.later { opacity: 1; transform: none; }
+    .flow li.todo { opacity: 1; }
+    .flow li.now { box-shadow: none; border-color: var(--border); }
+    .print-only { display: block !important; }
+    .anim-live { display: none; }
+    .tree ul[hidden] { display: block !important; }
+    .figwrap > svg { max-width: 16cm; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Hauswirtschaft</a> › <span>Die textile Kette</span></div>
+  <h1>👕 Die textile Kette</h1>
+  <p>Hauswirtschaft · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📒 Unterricht</a>
+  <a href="#kette">1 Textile Kette</a>
+  <a href="#weltreise">2 Weltreise</a>
+  <a href="#textilien">3 Textilien</a>
+  <a href="#fasern">4 Fasern</a>
+  <a href="#herstellung">5 Herstellung</a>
+  <a href="#pflege">6 Pflege &amp; Umwelt</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📒</span> Was haben wir im Unterricht gemacht?</h2>
+  <ul class="topics">
+    <li><strong>Die textile Kette</strong> – Begriff und Stufen vom Rohstoff bis zur Entsorgung → <a href="#kette">Abschnitt 1</a> und <a href="#weltreise">2</a></li>
+    <li><strong>Einteilung der Textilien</strong> – nach Verwendung und nach Art der Fläche → <a href="#textilien">Abschnitt 3</a></li>
+    <li><strong>Einteilung der textilen Fasern</strong> – Naturfasern und Chemiefasern → <a href="#fasern">Abschnitt 4</a></li>
+    <li><strong>Test zur textilen Kette</strong> – zum Wiederholen: <a href="#uebungen">Übungen</a> und <a href="#check">Checkliste</a></li>
+    <li><strong>Herstellung</strong> – vom Garn zum fertigen Kleidungsstück → <a href="#herstellung">Abschnitt 5</a></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Abschnitt 6 (Pflegesymbole und Nachhaltigkeit) ist Zusatzwissen, das gut zur textilen Kette passt.
+  </div>
+</section>
+
+<!-- ============ 1 TEXTILE KETTE ============ -->
+<section id="kette">
+  <h2><span class="num">1</span> Die textile Kette</h2>
+  <p>Die <strong>textile Kette</strong> beschreibt alle Stationen, die ein Textil durchläuft – von der <strong>Gewinnung des Rohstoffs</strong> über die <strong>Herstellung</strong> und den <strong>Handel</strong> bis zum <strong>Gebrauch</strong> und zur <strong>Entsorgung</strong>. Tippe auf eine Stufe.</p>
+  <div class="figwrap fig-ring"><svg class="fig ring" id="ring" viewBox="0 0 440 440" role="group" aria-label="Kreis der textilen Kette mit acht Stufen">
+<defs><marker id="rh" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="rh" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+<text class="ctr1" x="220" y="210">Die textile</text>
+<text class="ctr1" x="220" y="236">Kette</text>
+<text class="ctr2" x="220" y="260">vom Rohstoff</text>
+<text class="ctr2" x="220" y="277">bis zur Entsorgung</text>
+<path class="rarr" d="M269.2 65.7 A162 162 0 0 1 294.3 76.1" marker-end="url(#rh)"/>
+<path class="rarr" d="M363.9 145.7 A162 162 0 0 1 374.3 170.8" marker-end="url(#rh)"/>
+<path class="rarr" d="M374.3 269.2 A162 162 0 0 1 363.9 294.3" marker-end="url(#rh)"/>
+<path class="rarr" d="M294.3 363.9 A162 162 0 0 1 269.2 374.3" marker-end="url(#rh)"/>
+<path class="rarr" d="M170.8 374.3 A162 162 0 0 1 145.7 363.9" marker-end="url(#rh)"/>
+<path class="rarr" d="M76.1 294.3 A162 162 0 0 1 65.7 269.2" marker-end="url(#rh)"/>
+<path class="rarr" d="M65.7 170.8 A162 162 0 0 1 76.1 145.7" marker-end="url(#rh)"/>
+<path class="rarr back" d="M145.7 76.1 A162 162 0 0 1 170.8 65.7" marker-end="url(#rh)"/>
+<g class="node" data-i="0" tabindex="0" role="button" aria-label="Stufe 1: Rohstoff"><circle class="nc" cx="220.0" cy="58.0" r="42"/><text class="ni" x="220.0" y="54.0">🌱</text><text class="nl" x="220.0" y="81.0">Rohstoff</text><circle class="nb" cx="250.0" cy="28.0" r="12"/><text class="nbt" x="250.0" y="32.5">1</text></g>
+<g class="node" data-i="1" tabindex="0" role="button" aria-label="Stufe 2: Spinnen"><circle class="nc" cx="334.6" cy="105.4" r="42"/><text class="ni" x="334.6" y="101.4">🧵</text><text class="nl" x="334.6" y="128.4">Spinnen</text><circle class="nb" cx="364.6" cy="75.4" r="12"/><text class="nbt" x="364.6" y="79.9">2</text></g>
+<g class="node" data-i="2" tabindex="0" role="button" aria-label="Stufe 3: Weben"><circle class="nc" cx="382.0" cy="220.0" r="42"/><text class="ni" x="382.0" y="216.0">🧶</text><text class="nl" x="382.0" y="243.0">Weben</text><circle class="nb" cx="412.0" cy="190.0" r="12"/><text class="nbt" x="412.0" y="194.5">3</text></g>
+<g class="node" data-i="3" tabindex="0" role="button" aria-label="Stufe 4: Veredeln"><circle class="nc" cx="334.6" cy="334.6" r="42"/><text class="ni" x="334.6" y="330.6">🎨</text><text class="nl" x="334.6" y="357.6">Veredeln</text><circle class="nb" cx="364.6" cy="304.6" r="12"/><text class="nbt" x="364.6" y="309.1">4</text></g>
+<g class="node" data-i="4" tabindex="0" role="button" aria-label="Stufe 5: Nähen"><circle class="nc" cx="220.0" cy="382.0" r="42"/><text class="ni" x="220.0" y="378.0">✂️</text><text class="nl" x="220.0" y="405.0">Nähen</text><circle class="nb" cx="250.0" cy="352.0" r="12"/><text class="nbt" x="250.0" y="356.5">5</text></g>
+<g class="node" data-i="5" tabindex="0" role="button" aria-label="Stufe 6: Handel"><circle class="nc" cx="105.4" cy="334.6" r="42"/><text class="ni" x="105.4" y="330.6">🚢</text><text class="nl" x="105.4" y="357.6">Handel</text><circle class="nb" cx="135.4" cy="304.6" r="12"/><text class="nbt" x="135.4" y="309.1">6</text></g>
+<g class="node" data-i="6" tabindex="0" role="button" aria-label="Stufe 7: Gebrauch"><circle class="nc" cx="58.0" cy="220.0" r="42"/><text class="ni" x="58.0" y="216.0">👕</text><text class="nl" x="58.0" y="243.0">Gebrauch</text><circle class="nb" cx="88.0" cy="190.0" r="12"/><text class="nbt" x="88.0" y="194.5">7</text></g>
+<g class="node" data-i="7" tabindex="0" role="button" aria-label="Stufe 8: Entsorgung"><circle class="nc" cx="105.4" cy="105.4" r="42"/><text class="ni" x="105.4" y="101.4">♻️</text><text class="nl" x="105.4" y="128.4">Entsorgung</text><circle class="nb" cx="135.4" cy="75.4" r="12"/><text class="nbt" x="135.4" y="79.9">8</text></g>
+<text class="rlab" x="138.9" y="28.1">Recycling</text>
+</svg></div>
+  <div class="infobox" id="ring-info" aria-live="polite"><strong>Tippe auf eine Stufe.</strong> Die Pfeile zeigen die Richtung. Der grüne Pfeil steht für Recycling: Aus alten Textilien können wieder Fasern werden.</div>
+
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die textile Kette hat acht Stufen: <strong>Rohstoffgewinnung → Spinnen → Weben/Stricken → Veredlung → Konfektion → Transport und Handel → Gebrauch und Pflege → Entsorgung/Recycling</strong>. Auf jeder Stufe werden Energie, Wasser und Arbeitskraft gebraucht.</div>
+
+  <h3 class="no-print">🎯 Übung: Bring die Stufen in die richtige Reihenfolge</h3>
+  <p class="no-print">Tippe die Stufen nacheinander an – vom Rohstoff bis zur Entsorgung. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <ol class="ord-chain no-print" id="ord-chain"></ol>
+  <div class="termbank no-print" id="ord-pool"></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="ord-reset">Neu mischen</button></div>
+</section>
+
+<!-- ============ 2 WELTREISE ============ -->
+<section id="weltreise">
+  <h2><span class="num">2</span> Die Weltreise eines T-Shirts</h2>
+  <p>Viele T-Shirts reisen um die halbe Welt, bevor du sie trägst. Starte die Animation oder zieh am Schieber: Das T-Shirt besucht nacheinander alle Stufen der textilen Kette.</p>
+  <div class="box"><strong class="label">ℹ Typisches Beispiel</strong>Die Route ist ein <strong>typisches Beispiel</strong>. Jedes T-Shirt hat seine eigene Route – oft stehen auch andere Länder auf der Reiseliste, z. B. die USA oder Usbekistan (Baumwolle), die Türkei oder Vietnam (Nähen). Die Karte ist vereinfacht.</div>
+  <div class="anim">
+    <div class="figwrap fig-map anim-live"><svg class="fig map" id="map" viewBox="18 7 504 252" role="img" aria-label="Vereinfachte Weltkarte mit der Reiseroute eines T-Shirts von Indien über China, Taiwan und Bangladesch nach Deutschland und als Altkleidung nach Kenia">
+<rect class="seabg" x="0" y="0" width="600" height="300"/>
+<path class="land" d="M39 68 L40 84 L40 90 L52 94 L65 91 L72 84 L83 74 L84 67 L94 68 L103 64 L110 68 L116 73 L128 86 L131 81 L139 79 L130 74 L121 66 L116 60 L121 59 L126 63 L140 73 L144 81 L149 90 L153 92 L155 88 L158 86 L154 78 L158 76 L166 76 L167 78 L166 81 L168 85 L170 89 L173 91 L182 93 L189 93 L196 91 L202 91 L201 99 L198 104 L195 111 L191 111 L189 114 L192 121 L195 123 L198 117 L198 122 L203 130 L211 140 L213 146 L220 158 L226 167 L228 177 L234 177 L245 173 L259 167 L270 160 L277 155 L283 149 L287 142 L283 138 L275 129 L266 136 L257 136 L258 130 L252 128 L247 121 L245 115 L252 115 L257 123 L269 128 L277 131 L294 132 L311 132 L315 137 L319 140 L324 142 L333 146 L334 155 L337 166 L341 177 L347 192 L351 194 L354 191 L360 186 L361 176 L361 167 L368 162 L377 154 L385 146 L391 145 L398 142 L402 143 L404 148 L411 156 L411 166 L423 164 L426 176 L427 187 L426 194 L434 209 L444 219 L447 218 L445 209 L443 203 L436 198 L432 191 L432 175 L435 177 L441 180 L450 192 L456 185 L465 181 L465 175 L461 166 L455 159 L453 155 L456 149 L461 145 L467 146 L472 146 L481 143 L491 141 L500 135 L504 127 L511 116 L509 112 L511 108 L506 100 L501 97 L507 92 L513 90 L508 88 L500 89 L497 85 L495 83 L502 80 L508 76 L512 77 L509 83 L515 81 L522 81 L523 87 L527 91 L527 99 L535 97 L538 94 L538 89 L533 85 L531 80 L539 76 L540 71 L545 68 L551 69 L560 65 L569 56 L577 49 L581 36 L579 31 L565 29 L559 26 L568 20 L580 12 L594 9 L594 0 L180 0 L180 4 L176 5 L181 8 L173 9 L157 10 L157 13 L159 15 L148 18 L148 23 L143 27 L131 27 L123 29 L117 27 L112 29 L111 27 L108 26 L110 22 L109 19 L110 15 L102 18 L101 23 L103 26 L104 29 L101 30 L97 31 L89 32 L87 36 L84 38 L78 40 L77 43 L67 45 L65 44 L66 48 L55 49 L57 51 L64 54 L68 58 L67 63 L66 67 L56 67 L43 66Z M149 0 L149 4 L153 7 L164 6 L175 5 L176 5 L180 4 L180 0Z M90 0 L90 10 L92 14 L97 14 L102 14 L110 10 L112 11 L115 16 L118 23 L123 24 L130 21 L132 15 L132 12 L139 9 L134 5 L135 0Z M51 43 L61 41 L72 40 L77 39 L78 34 L73 31 L71 27 L66 23 L65 22 L61 12 L54 12 L50 18 L52 24 L54 26 L61 29 L61 31 L55 33 L53 37 L60 38 L56 39Z M50 35 L50 29 L52 27 L46 24 L41 27 L36 31 L37 37 L43 37Z M51 94 L65 97 L76 92 L83 91 L103 90 L109 89 L112 91 L109 100 L110 102 L119 105 L127 107 L129 110 L139 114 L144 112 L144 107 L155 106 L162 109 L176 112 L184 109 L188 111 L188 116 L193 125 L200 137 L206 148 L211 158 L215 167 L220 173 L228 178 L230 186 L241 183 L256 181 L256 186 L251 196 L245 207 L236 216 L223 227 L217 233 L215 239 L212 247 L215 252 L217 261 L218 277 L116 277 L121 266 L120 256 L116 245 L116 241 L112 237 L106 227 L105 220 L107 209 L103 207 L94 208 L88 201 L79 201 L65 206 L56 204 L45 207 L39 203 L31 198 L24 192 L18 184 L12 179 L9 170 L13 165 L14 155 L11 148 L15 138 L20 130 L25 123 L31 122 L37 117 L37 109 L41 103 L48 100Z M249 266 L253 277 L239 277 L244 272Z M360 188 L367 196 L366 200 L362 202 L360 199 L359 194Z M510 132 L511 134 L508 143 L507 144 L504 140 L507 135Z M539 104 L543 112 L547 102 L559 102 L564 99 L575 97 L579 90 L580 85 L581 77 L579 75 L576 79 L575 86 L571 89 L565 91 L562 95 L551 95 L544 99Z M576 74 L580 73 L588 72 L594 67 L594 64 L582 60 L581 67 L577 68Z M506 157 L512 157 L510 166 L518 174 L513 176 L506 172 L504 165Z M511 198 L524 202 L527 196 L524 189 L517 193Z M467 216 L472 218 L479 212 L488 205 L494 198 L501 204 L497 207 L495 220 L491 232 L490 238 L482 236 L474 234 L468 229 L464 223Z M415 203 L423 204 L433 215 L446 227 L454 235 L453 244 L448 244 L440 238 L433 227 L427 217 L418 208Z M451 248 L454 244 L462 246 L472 246 L478 248 L484 251 L468 252 L455 250Z M544 227 L558 235 L569 229 L580 233 L594 239 L594 252 L587 256 L580 256 L569 253 L568 241 L553 238 L547 233Z M538 277 L540 270 L545 264 L551 265 L564 267 L561 272 L560 277Z M578 277 L582 268 L585 262 L589 268 L592 275 L594 277Z M106 76 L107 68 L106 75 L103 76Z M102 76 L107 76 L107 83 L102 83Z M117 86 L128 86 L126 91Z M157 96 L167 96 L158 97Z M188 97 L197 95 L194 99 L189 98Z"/>
+<path class="inner" d="M173 75 L177 75 L185 75 L193 72 L202 73 L210 76 L221 74 L222 70 L215 67 L209 63 L204 60 L199 61 L193 63 L190 60 L186 56 L182 56 L179 60 L175 64 L172 68Z M241 61 L250 55 L258 54 L264 56 L262 60 L256 63 L261 70 L263 77 L266 86 L266 90 L257 91 L250 88 L249 78 L246 73 L243 68Z"/>
+<text class="sea-t" x="290" y="215">Indischer Ozean</text>
+<text class="sea-t" x="40" y="150">Atlantik</text>
+<g class="legs"></g>
+<g class="stations"></g>
+<g class="mk"><circle r="14"/><text y="6">🌱</text></g>
+</svg></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="an-play">▶ Start</button>
+      <input type="range" id="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="an-cap" aria-live="polite"></p>
+  </div>
+  <ol class="flow" id="trip">
+    <li><b>Rohstoffgewinnung – Indien:</b> Baumwolle wird angebaut und geerntet. Die Fasern werden von den Samen getrennt und zu Ballen gepresst.</li>
+    <li><b>Spinnen – China:</b> In der Spinnerei werden die Fasern gereinigt, geordnet und zu Garn verdreht.</li>
+    <li><b>Stricken – Taiwan:</b> Aus dem Garn entsteht der Stoff. T-Shirt-Stoff wird meist gestrickt (Maschenware, „Jersey“).</li>
+    <li><b>Veredlung – Bangladesch:</b> Der Stoff wird gebleicht, gefärbt und bedruckt.</li>
+    <li><b>Konfektion – Bangladesch:</b> Näherinnen und Näher schneiden den Stoff zu und nähen das T-Shirt. Dazu kommt das Etikett mit Faserangabe und Pflegesymbolen.</li>
+    <li><b>Transport und Handel – nach Deutschland:</b> Im Container geht es per Schiff, zum Beispiel durch den Suezkanal, nach Hamburg. Von dort fährt ein Lkw die Ware ins Lager und in die Geschäfte.</li>
+    <li><b>Gebrauch und Pflege – bei dir zu Hause (Sachsen-Anhalt):</b> Du trägst das T-Shirt, wäschst, trocknest und bügelst es.</li>
+    <li><b>Entsorgung und Recycling – Altkleidercontainer:</b> Gut Erhaltenes wird oft weiterverkauft, zum Beispiel als Second-Hand-Ware nach Ostafrika (Kenia). Der Rest wird zu Putzlappen oder Dämmstoff – oder verbrannt.</li>
+  </ol>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Stufen der textilen Kette liegen oft in <strong>verschiedenen Ländern</strong>. Die Herstellung findet meist dort statt, wo Arbeit billig ist – verkauft wird in reichen Ländern. Das bedeutet lange Transportwege.</div>
+</section>
+
+<!-- ============ 3 TEXTILIEN ============ -->
+<section id="textilien">
+  <h2><span class="num">3</span> Einteilung der Textilien</h2>
+  <p><strong>Textilien</strong> sind alle Erzeugnisse aus textilen Fasern – vom Garn über den Stoff bis zum fertigen Kleidungsstück. Man kann sie auf zwei Arten einteilen.</p>
+
+  <h3>a) Nach dem Verwendungszweck</h3>
+  <div class="grid">
+    <div class="card"><h4>👖 Bekleidungstextilien</h4><p>alles, was man anzieht: T-Shirt, Hose, Jacke, Socken, Unterwäsche</p></div>
+    <div class="card"><h4>🛏️ Heimtextilien (Haustextilien)</h4><p>Textilien für die Wohnung: Bettwäsche, Handtücher, Gardinen, Teppiche, Tischdecken, Polsterstoffe</p></div>
+    <div class="card"><h4>🦺 Technische Textilien</h4><p>Textilien mit einer technischen Aufgabe: Sicherheitsgurt, Airbag, Zeltplane, Verbandsmull, Atemschutzmaske, Filter</p></div>
+  </div>
+
+  <h3>b) Nach der Art der textilen Fläche</h3>
+  <div class="fabgrid fab">
+    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Gewebe: Kettfäden und Schussfäden kreuzen sich rechtwinklig"><rect x="0" y="0" width="180" height="180" fill="none"/>
+<rect class="weft" x="6" y="6.0" width="172" height="16" rx="3"/>
+<rect class="weft" x="6" y="30.0" width="172" height="16" rx="3"/>
+<rect class="weft" x="6" y="54.0" width="172" height="16" rx="3"/>
+<rect class="weft" x="6" y="78.0" width="172" height="16" rx="3"/>
+<rect class="weft" x="6" y="102.0" width="172" height="16" rx="3"/>
+<rect class="weft" x="6" y="126.0" width="172" height="16" rx="3"/>
+<rect class="weft" x="6" y="150.0" width="172" height="16" rx="3"/>
+<rect class="warp" x="6.0" y="2.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="6.0" y="46.0" width="16" height="8"/>
+<rect class="warp" x="6.0" y="50.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="6.0" y="94.0" width="16" height="8"/>
+<rect class="warp" x="6.0" y="98.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="6.0" y="142.0" width="16" height="8"/>
+<rect class="warp" x="6.0" y="146.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="30.0" y="22.0" width="16" height="8"/>
+<rect class="warp" x="30.0" y="26.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="30.0" y="70.0" width="16" height="8"/>
+<rect class="warp" x="30.0" y="74.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="30.0" y="118.0" width="16" height="8"/>
+<rect class="warp" x="30.0" y="122.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="30.0" y="166.0" width="16" height="8"/>
+<rect class="warp" x="54.0" y="2.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="54.0" y="46.0" width="16" height="8"/>
+<rect class="warp" x="54.0" y="50.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="54.0" y="94.0" width="16" height="8"/>
+<rect class="warp" x="54.0" y="98.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="54.0" y="142.0" width="16" height="8"/>
+<rect class="warp" x="54.0" y="146.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="78.0" y="22.0" width="16" height="8"/>
+<rect class="warp" x="78.0" y="26.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="78.0" y="70.0" width="16" height="8"/>
+<rect class="warp" x="78.0" y="74.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="78.0" y="118.0" width="16" height="8"/>
+<rect class="warp" x="78.0" y="122.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="78.0" y="166.0" width="16" height="8"/>
+<rect class="warp" x="102.0" y="2.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="102.0" y="46.0" width="16" height="8"/>
+<rect class="warp" x="102.0" y="50.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="102.0" y="94.0" width="16" height="8"/>
+<rect class="warp" x="102.0" y="98.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="102.0" y="142.0" width="16" height="8"/>
+<rect class="warp" x="102.0" y="146.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="126.0" y="22.0" width="16" height="8"/>
+<rect class="warp" x="126.0" y="26.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="126.0" y="70.0" width="16" height="8"/>
+<rect class="warp" x="126.0" y="74.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="126.0" y="118.0" width="16" height="8"/>
+<rect class="warp" x="126.0" y="122.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="126.0" y="166.0" width="16" height="8"/>
+<rect class="warp" x="150.0" y="2.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="150.0" y="46.0" width="16" height="8"/>
+<rect class="warp" x="150.0" y="50.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="150.0" y="94.0" width="16" height="8"/>
+<rect class="warp" x="150.0" y="98.0" width="16" height="24" rx="2"/>
+<rect class="warp" x="150.0" y="142.0" width="16" height="8"/>
+<rect class="warp" x="150.0" y="146.0" width="16" height="24" rx="2"/>
+</svg><figcaption><b>Gewebe</b>Zwei Fadensysteme kreuzen sich rechtwinklig: <strong>Kettfäden</strong> (längs) und <strong>Schussfäden</strong> (quer). Fest, wenig dehnbar. <em>Jeans, Hemd, Bettlaken</em></figcaption></figure>
+    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Maschenware: ineinander geschlungene Maschen">
+<ellipse class="loop" cx="16" cy="22" rx="6" ry="13" transform="rotate(-28 16 22)"/><ellipse class="loop" cx="28" cy="22" rx="6" ry="13" transform="rotate(28 28 22)"/>
+<ellipse class="loop" cx="44" cy="22" rx="6" ry="13" transform="rotate(-28 44 22)"/><ellipse class="loop" cx="56" cy="22" rx="6" ry="13" transform="rotate(28 56 22)"/>
+<ellipse class="loop" cx="72" cy="22" rx="6" ry="13" transform="rotate(-28 72 22)"/><ellipse class="loop" cx="84" cy="22" rx="6" ry="13" transform="rotate(28 84 22)"/>
+<ellipse class="loop" cx="100" cy="22" rx="6" ry="13" transform="rotate(-28 100 22)"/><ellipse class="loop" cx="112" cy="22" rx="6" ry="13" transform="rotate(28 112 22)"/>
+<ellipse class="loop" cx="128" cy="22" rx="6" ry="13" transform="rotate(-28 128 22)"/><ellipse class="loop" cx="140" cy="22" rx="6" ry="13" transform="rotate(28 140 22)"/>
+<ellipse class="loop" cx="156" cy="22" rx="6" ry="13" transform="rotate(-28 156 22)"/><ellipse class="loop" cx="168" cy="22" rx="6" ry="13" transform="rotate(28 168 22)"/>
+<ellipse class="loop" cx="16" cy="50" rx="6" ry="13" transform="rotate(-28 16 50)"/><ellipse class="loop" cx="28" cy="50" rx="6" ry="13" transform="rotate(28 28 50)"/>
+<ellipse class="loop" cx="44" cy="50" rx="6" ry="13" transform="rotate(-28 44 50)"/><ellipse class="loop" cx="56" cy="50" rx="6" ry="13" transform="rotate(28 56 50)"/>
+<ellipse class="loop" cx="72" cy="50" rx="6" ry="13" transform="rotate(-28 72 50)"/><ellipse class="loop" cx="84" cy="50" rx="6" ry="13" transform="rotate(28 84 50)"/>
+<ellipse class="loop" cx="100" cy="50" rx="6" ry="13" transform="rotate(-28 100 50)"/><ellipse class="loop" cx="112" cy="50" rx="6" ry="13" transform="rotate(28 112 50)"/>
+<ellipse class="loop" cx="128" cy="50" rx="6" ry="13" transform="rotate(-28 128 50)"/><ellipse class="loop" cx="140" cy="50" rx="6" ry="13" transform="rotate(28 140 50)"/>
+<ellipse class="loop" cx="156" cy="50" rx="6" ry="13" transform="rotate(-28 156 50)"/><ellipse class="loop" cx="168" cy="50" rx="6" ry="13" transform="rotate(28 168 50)"/>
+<ellipse class="loop" cx="16" cy="78" rx="6" ry="13" transform="rotate(-28 16 78)"/><ellipse class="loop" cx="28" cy="78" rx="6" ry="13" transform="rotate(28 28 78)"/>
+<ellipse class="loop" cx="44" cy="78" rx="6" ry="13" transform="rotate(-28 44 78)"/><ellipse class="loop" cx="56" cy="78" rx="6" ry="13" transform="rotate(28 56 78)"/>
+<ellipse class="loop" cx="72" cy="78" rx="6" ry="13" transform="rotate(-28 72 78)"/><ellipse class="loop" cx="84" cy="78" rx="6" ry="13" transform="rotate(28 84 78)"/>
+<ellipse class="loop" cx="100" cy="78" rx="6" ry="13" transform="rotate(-28 100 78)"/><ellipse class="loop" cx="112" cy="78" rx="6" ry="13" transform="rotate(28 112 78)"/>
+<ellipse class="loop" cx="128" cy="78" rx="6" ry="13" transform="rotate(-28 128 78)"/><ellipse class="loop" cx="140" cy="78" rx="6" ry="13" transform="rotate(28 140 78)"/>
+<ellipse class="loop" cx="156" cy="78" rx="6" ry="13" transform="rotate(-28 156 78)"/><ellipse class="loop" cx="168" cy="78" rx="6" ry="13" transform="rotate(28 168 78)"/>
+<ellipse class="loop" cx="16" cy="106" rx="6" ry="13" transform="rotate(-28 16 106)"/><ellipse class="loop" cx="28" cy="106" rx="6" ry="13" transform="rotate(28 28 106)"/>
+<ellipse class="loop" cx="44" cy="106" rx="6" ry="13" transform="rotate(-28 44 106)"/><ellipse class="loop" cx="56" cy="106" rx="6" ry="13" transform="rotate(28 56 106)"/>
+<ellipse class="loop" cx="72" cy="106" rx="6" ry="13" transform="rotate(-28 72 106)"/><ellipse class="loop" cx="84" cy="106" rx="6" ry="13" transform="rotate(28 84 106)"/>
+<ellipse class="loop" cx="100" cy="106" rx="6" ry="13" transform="rotate(-28 100 106)"/><ellipse class="loop" cx="112" cy="106" rx="6" ry="13" transform="rotate(28 112 106)"/>
+<ellipse class="loop" cx="128" cy="106" rx="6" ry="13" transform="rotate(-28 128 106)"/><ellipse class="loop" cx="140" cy="106" rx="6" ry="13" transform="rotate(28 140 106)"/>
+<ellipse class="loop" cx="156" cy="106" rx="6" ry="13" transform="rotate(-28 156 106)"/><ellipse class="loop" cx="168" cy="106" rx="6" ry="13" transform="rotate(28 168 106)"/>
+<ellipse class="loop" cx="16" cy="134" rx="6" ry="13" transform="rotate(-28 16 134)"/><ellipse class="loop" cx="28" cy="134" rx="6" ry="13" transform="rotate(28 28 134)"/>
+<ellipse class="loop" cx="44" cy="134" rx="6" ry="13" transform="rotate(-28 44 134)"/><ellipse class="loop" cx="56" cy="134" rx="6" ry="13" transform="rotate(28 56 134)"/>
+<ellipse class="loop" cx="72" cy="134" rx="6" ry="13" transform="rotate(-28 72 134)"/><ellipse class="loop" cx="84" cy="134" rx="6" ry="13" transform="rotate(28 84 134)"/>
+<ellipse class="loop" cx="100" cy="134" rx="6" ry="13" transform="rotate(-28 100 134)"/><ellipse class="loop" cx="112" cy="134" rx="6" ry="13" transform="rotate(28 112 134)"/>
+<ellipse class="loop" cx="128" cy="134" rx="6" ry="13" transform="rotate(-28 128 134)"/><ellipse class="loop" cx="140" cy="134" rx="6" ry="13" transform="rotate(28 140 134)"/>
+<ellipse class="loop" cx="156" cy="134" rx="6" ry="13" transform="rotate(-28 156 134)"/><ellipse class="loop" cx="168" cy="134" rx="6" ry="13" transform="rotate(28 168 134)"/>
+<ellipse class="loop" cx="16" cy="162" rx="6" ry="13" transform="rotate(-28 16 162)"/><ellipse class="loop" cx="28" cy="162" rx="6" ry="13" transform="rotate(28 28 162)"/>
+<ellipse class="loop" cx="44" cy="162" rx="6" ry="13" transform="rotate(-28 44 162)"/><ellipse class="loop" cx="56" cy="162" rx="6" ry="13" transform="rotate(28 56 162)"/>
+<ellipse class="loop" cx="72" cy="162" rx="6" ry="13" transform="rotate(-28 72 162)"/><ellipse class="loop" cx="84" cy="162" rx="6" ry="13" transform="rotate(28 84 162)"/>
+<ellipse class="loop" cx="100" cy="162" rx="6" ry="13" transform="rotate(-28 100 162)"/><ellipse class="loop" cx="112" cy="162" rx="6" ry="13" transform="rotate(28 112 162)"/>
+<ellipse class="loop" cx="128" cy="162" rx="6" ry="13" transform="rotate(-28 128 162)"/><ellipse class="loop" cx="140" cy="162" rx="6" ry="13" transform="rotate(28 140 162)"/>
+<ellipse class="loop" cx="156" cy="162" rx="6" ry="13" transform="rotate(-28 156 162)"/><ellipse class="loop" cx="168" cy="162" rx="6" ry="13" transform="rotate(28 168 162)"/>
+</svg><figcaption><b>Maschenware</b>Ein Faden wird zu <strong>Maschen</strong> verschlungen (stricken, wirken). Elastisch und dehnbar. <em>T-Shirt, Pullover, Socken</em></figcaption></figure>
+    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Vliesstoff: ungeordnete, verfestigte Fasern">
+<path class="fib" d="M68 22 Q63 31 56 46"/>
+<path class="fib" d="M-1 89 Q9 81 39 94"/>
+<path class="fib" d="M63 136 Q81 153 93 149"/>
+<path class="fib" d="M116 72 Q111 68 89 74"/>
+<path class="fib" d="M18 7 Q25 31 48 51"/>
+<path class="fib" d="M114 56 Q102 63 110 83"/>
+<path class="fib" d="M106 59 Q118 74 131 97"/>
+<path class="fib" d="M121 106 Q138 131 153 137"/>
+<path class="fib" d="M141 55 Q125 62 112 57"/>
+<path class="fib" d="M10 85 Q41 90 58 91"/>
+<path class="fib" d="M163 41 Q152 59 137 79"/>
+<path class="fib" d="M142 137 Q134 166 146 185"/>
+<path class="fib" d="M128 160 Q111 173 99 178"/>
+<path class="fib" d="M1 77 Q3 90 26 91"/>
+<path class="fib" d="M21 23 Q21 48 40 76"/>
+<path class="fib" d="M121 136 Q93 149 75 166"/>
+<path class="fib" d="M82 149 Q60 145 52 153"/>
+<path class="fib" d="M52 71 Q35 86 43 104"/>
+<path class="fib" d="M93 97 Q69 103 45 104"/>
+<path class="fib" d="M143 11 Q127 26 93 27"/>
+<path class="fib" d="M50 66 Q62 63 95 81"/>
+<path class="fib" d="M37 24 Q31 28 50 48"/>
+<path class="fib" d="M-1 66 Q29 60 54 70"/>
+<path class="fib" d="M44 52 Q59 77 56 79"/>
+<path class="fib" d="M71 84 Q81 82 98 91"/>
+<path class="fib" d="M114 34 Q143 27 172 38"/>
+<path class="fib" d="M100 -15 Q106 19 94 44"/>
+<path class="fib" d="M29 56 Q53 75 74 82"/>
+<path class="fib" d="M87 29 Q71 53 38 62"/>
+<path class="fib" d="M125 114 Q137 117 157 142"/>
+<path class="fib" d="M-2 37 Q25 53 31 73"/>
+<path class="fib" d="M179 165 Q153 162 141 171"/>
+<path class="fib" d="M52 17 Q50 42 31 69"/>
+<path class="fib" d="M91 132 Q124 145 138 144"/>
+<path class="fib" d="M108 72 Q126 94 152 100"/>
+<path class="fib" d="M157 46 Q171 65 174 101"/>
+<path class="fib" d="M56 26 Q22 42 5 42"/>
+<path class="fib" d="M157 95 Q158 104 177 135"/>
+<path class="fib" d="M168 85 Q164 123 163 143"/>
+<path class="fib" d="M130 31 Q136 46 155 56"/>
+<path class="fib" d="M25 66 Q48 76 78 88"/>
+<path class="fib" d="M96 127 Q103 155 110 182"/>
+<path class="fib" d="M91 -2 Q82 20 97 28"/>
+<path class="fib" d="M52 69 Q33 86 23 103"/>
+<path class="fib" d="M78 128 Q93 130 120 143"/>
+<path class="fib" d="M139 66 Q143 90 129 117"/>
+<path class="fib" d="M109 66 Q107 92 107 115"/>
+<path class="fib" d="M103 138 Q97 155 70 183"/>
+<path class="fib" d="M113 154 Q90 160 86 168"/>
+<path class="fib" d="M-2 43 Q28 58 45 54"/>
+<path class="fib" d="M42 111 Q44 136 27 138"/>
+<path class="fib" d="M39 142 Q57 170 52 182"/>
+<path class="fib" d="M37 61 Q29 75 35 97"/>
+<path class="fib" d="M129 -7 Q114 9 122 33"/>
+<path class="fib" d="M81 86 Q117 103 139 98"/>
+<path class="fib" d="M1 49 Q21 44 53 56"/>
+<path class="fib" d="M92 147 Q69 166 63 165"/>
+<path class="fib" d="M88 118 Q106 120 114 126"/>
+<path class="fib" d="M32 136 Q12 169 11 184"/>
+<path class="fib" d="M18 130 Q22 158 23 166"/>
+<path class="fib" d="M54 14 Q43 23 51 47"/>
+<path class="fib" d="M8 27 Q24 37 28 57"/>
+<path class="fib" d="M84 27 Q84 27 96 50"/>
+<path class="fib" d="M110 87 Q138 89 145 110"/>
+<path class="fib" d="M141 52 Q138 79 141 106"/>
+<path class="fib" d="M107 143 Q125 170 133 191"/>
+<path class="fib" d="M60 63 Q64 71 89 68"/>
+<path class="fib" d="M25 29 Q60 40 77 43"/>
+<path class="fib" d="M43 32 Q47 47 68 65"/>
+<path class="fib" d="M74 162 Q46 175 30 166"/>
+</svg><figcaption><b>Vliesstoff (und Filz)</b>Fasern liegen <strong>ungeordnet</strong> und werden verklebt, verschmolzen oder verfilzt – ganz ohne Garn. <em>Einwegmaske, Putztuch, Einlagen</em></figcaption></figure>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Nach der <strong>Verwendung</strong> unterscheidet man Bekleidungs-, Heim- und technische Textilien. Nach der <strong>Fläche</strong> unterscheidet man Gewebe (Kette und Schuss), Maschenware (Maschen) und Vliesstoffe (ungeordnete Fasern).</div>
+
+  <h3 class="no-print">🎯 Übung: Fülle die Tabelle aus</h3>
+  <p class="no-print">Wähle für jedes Textil die Gruppe und die Art der Fläche. Ein grüner Rahmen bedeutet richtig. <span class="score" id="ftab-score" aria-live="polite"></span></p>
+  <div class="table-wrap no-print">
+  <table class="ftab" id="ftab">
+    <tr><th>Textil</th><th>Verwendung</th><th>Fläche</th></tr>
+    <tr><td>Jeans</td><td><select data-ok="b"></select></td><td><select data-ok="g" data-kind="f"></select></td></tr>
+    <tr><td>T-Shirt</td><td><select data-ok="b"></select></td><td><select data-ok="m" data-kind="f"></select></td></tr>
+    <tr><td>Frottee-Handtuch</td><td><select data-ok="h"></select></td><td><select data-ok="g" data-kind="f"></select></td></tr>
+    <tr><td>Sicherheitsgurt</td><td><select data-ok="t"></select></td><td><select data-ok="g" data-kind="f"></select></td></tr>
+    <tr><td>Wollsocken</td><td><select data-ok="b"></select></td><td><select data-ok="m" data-kind="f"></select></td></tr>
+    <tr><td>Einweg-Atemschutzmaske</td><td><select data-ok="t"></select></td><td><select data-ok="v" data-kind="f"></select></td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 4 FASERN ============ -->
+<section id="fasern">
+  <h2><span class="num">4</span> Einteilung der textilen Fasern</h2>
+  <p>Die <strong>Faser</strong> ist der Grundbaustein jedes Textils. Fasern sind dünn, biegsam und viel länger als dick. Klappe den Baum auf und tippe auf eine Faser.</p>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="tree-open">Alles aufklappen</button><button type="button" class="btn" id="tree-close">Alles zuklappen</button></div>
+  <div class="tree" id="tree">
+    <ul><li><button type="button" class="tn" aria-expanded="true">Textile Fasern</button>
+      <ul>
+        <li><button type="button" class="tn" aria-expanded="false">🌿 Naturfasern <small>kommen in der Natur als Faser vor</small></button>
+          <ul hidden>
+            <li><button type="button" class="tn" aria-expanded="false">pflanzliche Fasern <small>(aus Cellulose)</small></button>
+              <ul class="leaves" hidden><li><button type="button" class="leaf" data-f="baumwolle">Baumwolle</button></li><li><button type="button" class="leaf" data-f="leinen">Leinen (Flachs)</button></li><li><button type="button" class="leaf" data-f="hanf">Hanf</button></li><li><button type="button" class="leaf" data-f="jute">Jute</button></li></ul></li>
+            <li><button type="button" class="tn" aria-expanded="false">tierische Fasern <small>(aus Eiweiß)</small></button>
+              <ul class="leaves" hidden><li><button type="button" class="leaf" data-f="wolle">Schafwolle</button></li><li><button type="button" class="leaf" data-f="seide">Seide</button></li><li><button type="button" class="leaf" data-f="kaschmir">Kaschmir</button></li><li><button type="button" class="leaf" data-f="alpaka">Alpaka</button></li></ul></li>
+          </ul></li>
+        <li><button type="button" class="tn" aria-expanded="false">🏭 Chemiefasern <small>werden in der Fabrik hergestellt</small></button>
+          <ul hidden>
+            <li><button type="button" class="tn" aria-expanded="false">aus natürlichen Polymeren <small>(Cellulose aus Holz)</small></button>
+              <ul class="leaves" hidden><li><button type="button" class="leaf" data-f="viskose">Viskose</button></li><li><button type="button" class="leaf" data-f="modal">Modal</button></li><li><button type="button" class="leaf" data-f="lyocell">Lyocell</button></li><li><button type="button" class="leaf" data-f="acetat">Acetat</button></li></ul></li>
+            <li><button type="button" class="tn" aria-expanded="false">aus synthetischen Polymeren <small>(meist aus Erdöl)</small></button>
+              <ul class="leaves" hidden><li><button type="button" class="leaf" data-f="polyester">Polyester</button></li><li><button type="button" class="leaf" data-f="polyamid">Polyamid</button></li><li><button type="button" class="leaf" data-f="polyacryl">Polyacryl</button></li><li><button type="button" class="leaf" data-f="elasthan">Elasthan</button></li></ul></li>
+          </ul></li>
+      </ul></li></ul>
+  </div>
+  <div class="infobox" id="fib-info" aria-live="polite" style="margin-top:.8rem"><strong>Tippe auf eine Faser</strong>, um mehr über Herkunft und Eigenschaften zu erfahren.</div>
+
+  <h3>Typische Eigenschaften im Vergleich</h3>
+  <div class="table-wrap">
+  <table class="vgl">
+    <tr><th>Faser</th><th>Feuchtig&shy;keit aufnehmen</th><th>Wärme</th><th>Knittern</th><th>Trocknen</th></tr>
+    <tr><td><strong>Baumwolle</strong></td><td>sehr gut</td><td>wenig</td><td>knittert stark</td><td>langsam</td></tr>
+    <tr><td><strong>Schafwolle</strong></td><td>gut</td><td>wärmt sehr gut</td><td>knittert kaum</td><td>langsam</td></tr>
+    <tr><td><strong>Viskose</strong></td><td>sehr gut</td><td>wenig</td><td>knittert</td><td>mittel</td></tr>
+    <tr><td><strong>Polyester</strong></td><td>kaum</td><td>wenig</td><td>knittert kaum</td><td>sehr schnell</td></tr>
+  </table>
+  </div>
+  <p class="gg">Baumwolle ist besonders hautfreundlich. Wolle fühlt sich auch feucht noch trocken an. Bei Polyester bleibt Schweiß eher auf der Haut. Mischgewebe verbinden die Vorteile: Baumwolle mit etwas Polyester knittert weniger, ein wenig Elasthan macht Jeans dehnbar.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Naturfasern</strong> stammen von Pflanzen (Baumwolle, Leinen) oder Tieren (Wolle, Seide). <strong>Chemiefasern</strong> entstehen in der Fabrik – entweder aus natürlichen Polymeren wie Cellulose aus Holz (Viskose) oder aus synthetischen Polymeren, meist aus Erdöl (Polyester).</div>
+
+  <h3 class="no-print">🎯 Übung: Sortiermaschine – in welche Gruppe gehört die Faser?</h3>
+  <p class="no-print">Tippe auf die richtige Kiste. <span class="score" id="sorter-score" aria-live="polite"></span></p>
+  <div class="no-print">
+    <div class="sorter-card" id="sorter-card"></div>
+    <div class="bins" id="bins">
+      <div class="bin"><button type="button" data-g="p">🌿 Natur: pflanzlich</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="t">🐑 Natur: tierisch</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="n">🌲 Chemie: natürliches Polymer</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="s">🛢️ Chemie: synthetisches Polymer</button><ul></ul></div>
+    </div>
+    <div class="flow-ctl" style="margin-top:.6rem"><button type="button" class="btn" id="sorter-reset">Neu starten</button></div>
+  </div>
+</section>
+
+<!-- ============ 5 HERSTELLUNG ============ -->
+<section id="herstellung">
+  <h2><span class="num">5</span> Herstellung: von der Faser zum T-Shirt</h2>
+
+  <h3>Spinnen: aus Fasern wird Garn</h3>
+  <div class="figwrap" style="max-width:620px"><svg class="fig proc" viewBox="0 36 420 112" role="img" aria-label="Spinnen: lose Fasern werden parallel gelegt und zu Garn verdreht">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="arrh" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+    <g class="fb">
+      <path d="M20 60 q10 -20 22 -4 t22 2"/><path d="M18 78 q14 12 26 -2 t24 6"/><path d="M28 48 q8 22 20 30 t26 -10"/>
+      <path d="M22 96 q16 -18 30 -6 t18 -6"/><path d="M34 66 q12 -12 22 10 t22 -2"/><path d="M16 88 q20 4 34 -22"/>
+      <path d="M40 100 q10 -26 34 -40"/><path d="M30 58 q20 6 30 34"/>
+    </g>
+    <path class="arr" d="M92 75 H128" marker-end="url(#ah)"/>
+    <g class="fb"><path d="M148 62 H262"/><path d="M146 68 H264"/><path d="M150 74 H260"/><path d="M146 80 H262"/><path d="M148 86 H264"/></g>
+    <path class="arr" d="M276 75 H308" marker-end="url(#ah)"/>
+    <g class="fb" style="stroke-width:3">
+      <path d="M322 75 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/>
+      <path d="M322 75 q6 8 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/>
+    </g>
+    <text class="lbl" x="50" y="128">lose Fasern</text>
+    <text class="lbl" x="205" y="118">Faserband</text><text class="lbl sm" x="205" y="136">Fasern parallel</text>
+    <text class="lbl" x="368" y="118">Garn</text><text class="lbl sm" x="368" y="136">verdreht = fest</text>
+    <text class="lbl sm" x="110" y="58">kämmen</text>
+    <text class="lbl sm" x="292" y="58">drehen</text>
+  </svg></div>
+
+  <h3>Schritt für Schritt: So entsteht ein Baumwoll-T-Shirt</h3>
+  <ol class="flow" id="flow">
+    <li><b>Ernten und Entkörnen:</b> Die Samenhaare der Baumwolle werden gepflückt und von den Samen getrennt.</li>
+    <li><b>Öffnen und Reinigen:</b> Die gepressten Ballen werden aufgelockert, Staub und Schmutz entfernt.</li>
+    <li><b>Kardieren (Kämmen):</b> Die Fasern werden parallel gelegt. Es entsteht ein loses <strong>Faserband</strong>.</li>
+    <li><b>Strecken und Spinnen:</b> Das Band wird dünner gezogen und <strong>verdreht</strong>. Die Drehung hält die Fasern zusammen – fertig ist das <strong>Garn</strong>.</li>
+    <li><b>Stricken oder Weben:</b> Aus dem Garn entsteht die <strong>textile Fläche</strong>. Für T-Shirts wird gestrickt, für Jeans gewebt.</li>
+    <li><b>Veredeln:</b> Waschen, Bleichen, Färben, Bedrucken. Manche Stoffe werden zusätzlich knitterarm oder wasserabweisend „ausgerüstet“.</li>
+    <li><b>Konfektionieren:</b> Schnittmuster auflegen, zuschneiden, nähen, Etikett einnähen, bügeln, verpacken.</li>
+  </ol>
+  <div class="flow-ctl no-print">
+    <button type="button" class="btn primary" id="flow-next">Nächster Schritt</button>
+    <button type="button" class="btn" id="flow-all">Alle zeigen</button>
+    <span class="score" id="flow-state" aria-live="polite"></span>
+  </div>
+
+  <h3>Chemiefasern: Schmelzspinnen</h3>
+  <p>Polyester und Polyamid werden aus Kunststoff-Körnchen (Granulat) hergestellt. Man schmilzt sie und presst die Schmelze durch eine <strong>Spinndüse</strong> – ähnlich wie Wasser durch einen Brausekopf.</p>
+  <div class="figwrap" style="max-width:560px"><svg class="fig proc" viewBox="0 0 420 260" role="img" aria-label="Schmelzspinnen: Granulat wird geschmolzen, durch die Spinndüse gepresst, abgekühlt und aufgewickelt">
+    <defs><marker id="ah2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="airh" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+    <path class="mach" d="M60 14 H140 L116 50 H84 Z"/>
+    <g class="gran"><circle cx="84" cy="26" r="4"/><circle cx="96" cy="22" r="4"/><circle cx="108" cy="27" r="4"/><circle cx="120" cy="22" r="4"/><circle cx="92" cy="36" r="4"/><circle cx="104" cy="38" r="4"/></g>
+    <rect class="mach" x="70" y="52" width="60" height="50" rx="6"/>
+    <rect class="hot" x="78" y="62" width="44" height="30" rx="4"/>
+    <path class="mach" d="M66 104 H134 L126 116 H74 Z"/>
+    <g class="fil"><path d="M80 116 V212"/><path d="M88 116 V212"/><path d="M96 116 V212"/><path d="M104 116 V212"/><path d="M112 116 V212"/><path d="M120 116 V212"/></g>
+    <g><path class="air" d="M20 140 H62" marker-end="url(#ah2)"/><path class="air" d="M20 160 H62" marker-end="url(#ah2)"/><path class="air" d="M20 180 H62" marker-end="url(#ah2)"/></g>
+    <path class="fil" d="M80 212 Q100 226 150 230 M120 212 Q130 224 150 230" style="fill:none"/>
+    <ellipse class="mach" cx="172" cy="230" rx="22" ry="22"/><circle cx="172" cy="230" r="6" style="fill:var(--accent)"/>
+    <text class="lbl l" x="152" y="34">1 Granulat</text>
+    <text class="lbl l" x="152" y="82">2 Schmelzen (heiß)</text>
+    <text class="lbl l" x="152" y="116">3 Spinndüse</text>
+    <text class="lbl l sm" x="152" y="134">viele feine Löcher</text>
+    <text class="lbl l" x="152" y="168">4 Endlosfasern</text>
+    <text class="lbl l sm" x="152" y="186">kühlen an der Luft ab</text>
+    <text class="lbl l" x="204" y="236">5 Aufwickeln</text>
+    <text class="lbl sm" x="30" y="128">Luft</text>
+  </svg></div>
+  <p>Bei <strong>Viskose</strong> ist es ähnlich: Zellstoff aus Holz wird chemisch gelöst und durch Spinndüsen in ein Fällbad gepresst. Dort wird die Cellulose wieder fest.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Herstellung folgt immer derselben Reihenfolge: <strong>Faser → Garn (Spinnen) → Fläche (Weben, Stricken) → Veredlung → Konfektion</strong>. Chemiefasern entstehen beim Spinnen durch Spinndüsen als Endlosfasern.</div>
+</section>
+
+<!-- ============ 6 PFLEGE UND NACHHALTIGKEIT ============ -->
+<section id="pflege">
+  <h2><span class="num">6</span> Pflegesymbole und Nachhaltigkeit</h2>
+  <h3>Die fünf Grundsymbole</h3>
+  <p>Auf dem Etikett steht, aus welchen Fasern das Textil besteht – das ist in der EU Pflicht. Dazu kommen meist die <strong>Pflegesymbole</strong>. Sie gelten international und stehen immer in derselben Reihenfolge.</p>
+  <div class="ps">
+    <figure><svg class="sym" viewBox="0 0 60 60" aria-hidden="true"><path d="M5 17 Q12 11 19 17 Q26 23 33 17 Q40 11 47 17 Q51 19 55 17 L49 50 H11 Z"/><text x="30" y="42">40</text></svg><figcaption><b>Waschen</b>Zahl = höchste Temperatur in °C</figcaption></figure>
+    <figure><svg class="sym" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 7 L55 52 H5 Z"/></svg><figcaption><b>Bleichen</b>leeres Dreieck = jedes Bleichmittel erlaubt</figcaption></figure>
+    <figure><svg class="sym" viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="6" width="48" height="48"/><circle cx="30" cy="30" r="17"/><circle class="dt" cx="30" cy="30" r="3.5"/></svg><figcaption><b>Trocknen im Trockner</b>Punkte = Temperatur</figcaption></figure>
+    <figure><svg class="sym" viewBox="0 0 60 60" aria-hidden="true"><path d="M6 46 H54 Q54 26 40 24 H20 Q12 25 9 34 Z"/><path d="M20 24 Q22 13 32 13 H46"/><circle class="dt" cx="30" cy="37" r="3.5"/></svg><figcaption><b>Bügeln</b>Punkte = Temperatur</figcaption></figure>
+    <figure><svg class="sym" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="22"/><text x="30" y="36">P</text></svg><figcaption><b>Professionelle Reinigung</b>Buchstabe = Mittel für die Reinigung</figcaption></figure>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>• Punkte = Temperatur</h4><p>Bügeln: <strong>1 Punkt</strong> bis 110 °C, <strong>2 Punkte</strong> bis 150 °C, <strong>3 Punkte</strong> bis 200 °C. Beim Trockner: 1 Punkt = schonend, 2 Punkte = normal.</p></div>
+    <div class="card"><h4>▁ Balken = schonend</h4><p>Ein Balken unter dem Waschbottich heißt Schonwaschgang, zwei Balken Spezialschonwaschgang (z. B. für Wolle).</p></div>
+    <div class="card"><h4>✕ Kreuz = verboten</h4><p>Ein durchgestrichenes Symbol heißt: Das darf man mit diesem Textil nicht machen.</p></div>
+  </div>
+
+  <h3 class="no-print">🎯 Übung: Lies das Etikett</h3>
+  <p class="no-print">Was bedeutet das Symbol? Wähle aus. <span class="score" id="sym-score" aria-live="polite"></span></p>
+  <div id="symq" class="no-print">
+    <div class="symq"><svg class="sym" viewBox="0 0 60 60" aria-label="Waschbottich mit 40"><path d="M5 17 Q12 11 19 17 Q26 23 33 17 Q40 11 47 17 Q51 19 55 17 L49 50 H11 Z"/><text x="30" y="42">40</text></svg><select data-ok="a"></select></div>
+    <div class="symq"><svg class="sym" viewBox="0 0 60 60" aria-label="Waschbottich mit 30 und einem Balken"><path d="M5 13 Q12 7 19 13 Q26 19 33 13 Q40 7 47 13 Q51 15 55 13 L49 44 H11 Z"/><text x="30" y="37">30</text><path d="M10 53 H50"/></svg><select data-ok="b"></select></div>
+    <div class="symq"><svg class="sym" viewBox="0 0 60 60" aria-label="Waschbottich mit Hand"><path d="M5 17 Q12 11 19 17 Q26 23 33 17 Q40 11 47 17 Q51 19 55 17 L49 50 H11 Z"/><path d="M23 45 V33 Q23 30.5 25 30.5 Q27 30.5 27 33 V28.5 Q27 26 29 26 Q31 26 31 28.5 V29.5 Q31 27.5 33 27.5 Q35 27.5 35 30 V36 L38.5 33 Q41 31.5 42 34 L36 45 Z" style="stroke-width:2.2"/></svg><select data-ok="c"></select></div>
+    <div class="symq"><svg class="sym" viewBox="0 0 60 60" aria-label="Durchgestrichenes Dreieck"><path d="M30 7 L55 52 H5 Z"/><path class="x" d="M10 10 L50 54 M50 10 L10 54"/></svg><select data-ok="d"></select></div>
+    <div class="symq"><svg class="sym" viewBox="0 0 60 60" aria-label="Bügeleisen mit drei Punkten"><path d="M6 46 H54 Q54 26 40 24 H20 Q12 25 9 34 Z"/><path d="M20 24 Q22 13 32 13 H46"/><circle class="dt" cx="22" cy="37" r="3.2"/><circle class="dt" cx="31" cy="37" r="3.2"/><circle class="dt" cx="40" cy="37" r="3.2"/></svg><select data-ok="e"></select></div>
+    <div class="symq"><svg class="sym" viewBox="0 0 60 60" aria-label="Durchgestrichener Trockner"><rect x="6" y="6" width="48" height="48"/><circle cx="30" cy="30" r="17"/><path class="x" d="M4 4 L56 56 M56 4 L4 56"/></svg><select data-ok="f"></select></div>
+  </div>
+
+  <h3>Nachhaltigkeit: Was kostet ein T-Shirt die Umwelt?</h3>
+  <div class="grid">
+    <div class="card"><h4>⚠ Probleme entlang der Kette</h4><ul>
+      <li>Baumwolle braucht viel <strong>Wasser</strong> und wird oft mit Pflanzenschutzmitteln gespritzt.</li>
+      <li>Beim <strong>Färben und Veredeln</strong> werden Chemikalien eingesetzt, die ins Abwasser gelangen können.</li>
+      <li>In vielen Nähfabriken sind <strong>Löhne niedrig</strong> und Arbeitszeiten lang. Beim Einsturz der Textilfabrik Rana Plaza in Bangladesch (2013) starben mehr als 1&#8239;100 Menschen.</li>
+      <li>Lange <strong>Transportwege</strong> verbrauchen Energie.</li>
+      <li>Kleidung aus synthetischen Fasern gibt beim Waschen <strong>Mikroplastik</strong> ab.</li>
+      <li><strong>Fast Fashion:</strong> viel kaufen, kurz tragen, schnell wegwerfen.</li></ul></div>
+    <div class="card"><h4>✅ Was du tun kannst</h4><ul>
+      <li>Bewusst kaufen: Brauche ich das wirklich?</li>
+      <li>Kleidung lange tragen, reparieren, tauschen oder Second-Hand kaufen.</li>
+      <li>Waschmaschine voll beladen, niedrige Temperatur wählen, an der Luft trocknen.</li>
+      <li>Auf Siegel achten, z. B. GOTS (Bio-Textilien), Fairtrade oder den Grünen Knopf (staatliches Siegel).</li>
+      <li>Ausgediente Kleidung in den Altkleidercontainer statt in den Restmüll.</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Pflegesymbole verraten, wie du ein Textil <strong>waschen, bleichen, trocknen, bügeln und reinigen</strong> darf. Wer Kleidung lange trägt und richtig pflegt, schont Umwelt und Geldbeutel.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <h3>🎯 Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf deine Antwort. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div id="rf">
+    <div class="sort-item" data-answer="falsch"><p>a) Baumwolle ist eine tierische Naturfaser.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Baumwolle ist eine <em>pflanzliche</em> Naturfaser (Samenhaare der Baumwollpflanze).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Viskose ist eine Chemiefaser, wird aber aus Holz hergestellt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Viskose entsteht in der Fabrik aus Cellulose, einem natürlichen Polymer aus Holz.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Polyester wird meist aus Erdöl hergestellt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Polyester ist eine Chemiefaser aus synthetischen Polymeren.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Beim Spinnen wird aus Garn ein Stoff.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Beim Spinnen werden <em>Fasern</em> zu <em>Garn</em> verdreht. Den Stoff erhält man durch Weben oder Stricken.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Ein T-Shirt besteht meist aus Maschenware.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> T-Shirt-Stoff (Jersey) wird gestrickt und ist deshalb dehnbar.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) Bei einem Gewebe kreuzen sich Kett- und Schussfäden rechtwinklig.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Kettfäden laufen längs, Schussfäden quer.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>g) Die textile Kette endet, sobald das Kleidungsstück verkauft ist.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Zur textilen Kette gehören auch Gebrauch, Pflege und Entsorgung bzw. Recycling.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>h) Seide stammt aus den Kokons der Seidenraupe.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Seide ist eine tierische Naturfaser.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>i) Ein Bügeleisen mit drei Punkten bedeutet „nicht bügeln“.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Drei Punkte bedeuten hohe Temperatur (bis 200 °C). „Nicht bügeln“ ist ein durchgestrichenes Bügeleisen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>j) Bei der Veredlung wird ein Stoff zum Beispiel gefärbt oder bedruckt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Veredlung heißt bleichen, färben, bedrucken oder besondere Eigenschaften verleihen.</div></div>
+  </div>
+
+  <h3>🎯 Lückentext</h3>
+  <p class="no-print">Wähle das passende Wort. <span class="score" id="gap-score" aria-live="polite"></span></p>
+  <div id="gap" class="gap-text">
+    <p>Die textile Kette umfasst alle Stationen eines Textils – von der
+      <select data-ok="Rohstoffgewinnung"><option value="">…</option><option>Entsorgung</option><option>Rohstoffgewinnung</option><option>Konfektion</option></select>
+      über die Herstellung und den Handel bis zum
+      <select data-ok="Gebrauch"><option value="">…</option><option>Spinnen</option><option>Färben</option><option>Gebrauch</option></select>
+      und zur Entsorgung. Beim Spinnen werden Fasern zu
+      <select data-ok="Garn"><option value="">…</option><option>Garn</option><option>Stoff</option><option>Granulat</option></select>
+      verdreht. Durch Weben oder
+      <select data-ok="Stricken"><option value="">…</option><option>Bügeln</option><option>Stricken</option><option>Bleichen</option></select>
+      entsteht daraus eine textile Fläche. Bei der
+      <select data-ok="Veredlung"><option value="">…</option><option>Konfektion</option><option>Veredlung</option><option>Entsorgung</option></select>
+      wird sie gefärbt oder bedruckt, bei der
+      <select data-ok="Konfektion"><option value="">…</option><option>Konfektion</option><option>Rohstoffgewinnung</option><option>Veredlung</option></select>
+      zugeschnitten und genäht.</p>
+  </div>
+
+  <h3>Fragen zum Aufklappen</h3>
+  <details><summary>1. Erkläre den Begriff „textile Kette“.</summary>
+    <div class="loesung">Die textile Kette beschreibt alle Stationen eines Textils: von der Rohstoffgewinnung über Spinnen, Weben/Stricken, Veredlung und Konfektion bis zu Transport und Handel, Gebrauch und Pflege und schließlich Entsorgung oder Recycling.</div></details>
+  <details><summary>2. Nenne die Stufen der textilen Kette in der richtigen Reihenfolge.</summary>
+    <div class="loesung">Rohstoffgewinnung → Spinnen → Weben/Stricken → Veredlung → Konfektion → Transport und Handel → Gebrauch und Pflege → Entsorgung/Recycling.</div></details>
+  <details><summary>3. Teile die Textilien nach ihrem Verwendungszweck ein und nenne je ein Beispiel.</summary>
+    <div class="loesung">Bekleidungstextilien (z. B. Hose), Heimtextilien (z. B. Bettwäsche), technische Textilien (z. B. Sicherheitsgurt).</div></details>
+  <details><summary>4. Worin unterscheiden sich Gewebe und Maschenware?</summary>
+    <div class="loesung">Im Gewebe kreuzen sich zwei Fadensysteme (Kette und Schuss) rechtwinklig – es ist fest und wenig dehnbar. Maschenware besteht aus ineinander verschlungenen Maschen – sie ist elastisch.</div></details>
+  <details><summary>5. Ordne zu: Wolle, Viskose, Leinen, Polyamid.</summary>
+    <div class="loesung">Wolle: Naturfaser, tierisch · Viskose: Chemiefaser aus natürlichen Polymeren (Cellulose) · Leinen: Naturfaser, pflanzlich · Polyamid: Chemiefaser aus synthetischen Polymeren.</div></details>
+  <details><summary>6. Warum ist Viskose eine Chemiefaser, obwohl sie aus Holz stammt?</summary>
+    <div class="loesung">Holz enthält keine fertige Spinnfaser. Die Cellulose wird in der Fabrik chemisch gelöst und durch Spinndüsen erst zu einer Faser geformt.</div></details>
+  <details><summary>7. Beschreibe, wie aus Baumwolle Garn wird.</summary>
+    <div class="loesung">Ernten und entkörnen, Ballen öffnen und reinigen, kardieren (Fasern parallel legen → Faserband), strecken und verdrehen (spinnen) → Garn.</div></details>
+  <details><summary>8. Warum reist ein T-Shirt oft um die halbe Welt?</summary>
+    <div class="loesung">Die Stufen finden dort statt, wo sie am billigsten sind: Baumwolle wächst in warmen Ländern, genäht wird oft in Ländern mit niedrigen Löhnen, verkauft wird in reichen Ländern wie Deutschland.</div></details>
+  <details><summary>9. Nenne drei Dinge, die du für nachhaltigeren Umgang mit Kleidung tun kannst.</summary>
+    <div class="loesung">Z. B. weniger und bewusster kaufen, lange tragen, reparieren, Second-Hand kaufen oder tauschen, voll beladen und kühl waschen, an der Luft trocknen, auf Siegel achten, Altkleider richtig abgeben.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann den Begriff „textile Kette“ erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann die acht Stufen der textilen Kette in der richtigen Reihenfolge nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann am Beispiel eines T-Shirts erklären, warum Textilien weite Wege reisen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Textilien nach ihrer Verwendung einteilen (Bekleidung, Heim, technisch).</label></li>
+    <li><label><input type="checkbox"> Ich kann Gewebe, Maschenware und Vliesstoff unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Fasern in Naturfasern (pflanzlich, tierisch) und Chemiefasern (natürliche, synthetische Polymere) einteilen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne zu jeder Fasergruppe mindestens zwei Beispiele.</label></li>
+    <li><label><input type="checkbox"> Ich kann beschreiben, wie aus Fasern Garn und aus Garn ein Kleidungsstück wird.</label></li>
+    <li><label><input type="checkbox"> Ich kann die fünf Grundsymbole der Pflegekennzeichnung lesen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Probleme der Textilherstellung und Möglichkeiten für nachhaltigen Konsum nennen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ HINWEISE ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Hinweise</h2>
+  <p class="gg">Begriffe und Einteilungen wie in Hauswirtschafts- und Textilschulbüchern üblich. Pflegesymbole nach dem internationalen Pflegekennzeichen-System (GINETEX). Die Weltreise ist ein vereinfachtes, typisches Beispiel ohne Zahlenangaben; die Karte ist schematisch gezeichnet.</p>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Hauswirtschaft</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+
+  var STAGES = [
+    { k: "Rohstoffgewinnung", t: "Fasern werden gewonnen: Baumwolle wird angebaut und geerntet, Schafe werden geschoren, Seidenraupen spinnen Kokons. Chemiefasern entstehen in der Fabrik aus Holz oder Erdöl." },
+    { k: "Spinnen", t: "In der Spinnerei werden die Fasern gereinigt, parallel gelegt und zu einem Garn verdreht. Die Drehung macht das Garn fest." },
+    { k: "Weben und Stricken", t: "Aus dem Garn entsteht eine textile Fläche, der Stoff: Beim Weben kreuzen sich Kett- und Schussfäden, beim Stricken entstehen Maschen." },
+    { k: "Veredlung", t: "Der Stoff wird gebleicht, gefärbt oder bedruckt und bekommt besondere Eigenschaften, z. B. knitterarm oder wasserabweisend." },
+    { k: "Konfektion", t: "Der Stoff wird zugeschnitten und zum fertigen Textil genäht. Ein Etikett nennt die Fasern und die Pflege." },
+    { k: "Transport und Handel", t: "Die Ware reist per Schiff, Lkw oder Flugzeug zu Großhändlern und Geschäften oder zum Online-Versand." },
+    { k: "Gebrauch und Pflege", t: "Du trägst das Textil und pflegst es: waschen, trocknen, bügeln – so, wie es die Pflegesymbole angeben." },
+    { k: "Entsorgung und Recycling", t: "Ausgediente Textilien kommen in den Altkleidercontainer. Gut Erhaltenes wird weitergetragen (Second-Hand), der Rest wird zu Putzlappen oder Dämmstoff verarbeitet oder verbrannt." }
+  ];
+  var ICONS = ["🌱", "🧵", "🧶", "🎨", "✂️", "🚢", "👕", "♻️"];
+
+  // ---------- 1) ring of the textile chain ----------
+  var ringInfo = $("#ring-info");
+  function ringSelect(i) {
+    $$("#ring .node").forEach(function (n) { n.classList.toggle("sel", +n.getAttribute("data-i") === i); });
+    ringInfo.innerHTML = "<strong>" + (i + 1) + " " + STAGES[i].k + "</strong><br>" + STAGES[i].t;
+  }
+  $$("#ring .node").forEach(function (n) {
+    var i = +n.getAttribute("data-i");
+    n.addEventListener("click", function () { ringSelect(i); });
+    n.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ringSelect(i); } });
+  });
+
+  // ---------- 2) order exercise ----------
+  var ORDER = STAGES.map(function (s) { return s.k; });
+  var ordPool = $("#ord-pool"), ordChain = $("#ord-chain"), ordScore = $("#ord-score"), ordPos = 0, ordErr = 0;
+  function ordStart() {
+    ordPos = 0; ordErr = 0; ordChain.innerHTML = ""; ordPool.innerHTML = ""; ordScore.textContent = "";
+    shuffle(ORDER).forEach(function (name) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = name;
+      b.addEventListener("click", function () {
+        if (name === ORDER[ordPos]) {
+          var li = document.createElement("li"); li.textContent = name; ordChain.appendChild(li);
+          b.remove(); ordPos++;
+          ordScore.textContent = ordPos === ORDER.length ? "Geschafft – mit " + ordErr + " Fehler" + (ordErr === 1 ? "" : "n") + "! 🎉" : ordPos + " von " + ORDER.length;
+        } else {
+          ordErr++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600);
+          ordScore.textContent = "Nicht diese Stufe – " + ordPos + " von " + ORDER.length + " richtig";
+        }
+      });
+      ordPool.appendChild(b);
+    });
+  }
+  $("#ord-reset").addEventListener("click", ordStart);
+  ordStart();
+
+  // ---------- 3) world trip of a T-shirt: frame(t) is a pure function of t in [0,1] ----------
+  var M = {"st":{"indien":[343.8,145.8],"china":[483.5,113.0],"taiwan":[507.2,137.2],"dhaka":[397.4,137.5],"chittagong":[402.5,142.7],"hamburg":[108.0,30.4],"magdeburg":[113.9,35.5],"mombasa":[214.8,237.8]},"seaHH":[[402.5,142.7],[397.8,151.2],[381.6,176.4],[367.2,204.5],[345.6,203.4],[295.2,180.0],[257.4,177.5],[234.0,178.6],[227.9,177.5],[221.8,169.2],[208.8,149.4],[198.0,131.4],[193.0,123.8],[189.2,115.4],[188.6,110.2],[172.8,103.3],[144.0,98.6],[114.5,88.6],[90.0,87.5],[64.8,92.9],[51.8,93.8],[35.3,91.4],[35.3,66.2],[52.2,49.7],[66.6,42.5],[77.4,39.6],[86.4,34.2],[97.2,28.8],[102.6,28.8],[108.0,30.4]],"seaMB":[[108.0,30.4],[102.6,28.8],[97.2,28.8],[86.4,34.2],[77.4,39.6],[66.6,42.5],[52.2,49.7],[35.3,66.2],[35.3,91.4],[51.8,93.8],[64.8,92.9],[90.0,87.5],[114.5,88.6],[144.0,98.6],[172.8,103.3],[188.6,110.2],[189.2,115.4],[193.0,123.8],[198.0,131.4],[208.8,149.4],[221.8,169.2],[227.9,177.5],[244.8,178.6],[261.0,181.4],[259.2,190.8],[250.2,207.0],[237.6,221.4],[225.0,232.6],[214.8,237.8]]};
+  var S = M.st;
+  var mapSvg = $("#map"), gLegs = $(".legs", mapSvg), gSt = $(".stations", mapSvg), mk = $(".mk", mapSvg), mkText = $(".mk text", mapSvg);
+  // station: position, badge position, label
+  var STN = [
+    { p: S.indien, b: S.indien, lab: "Indien", lx: 330, ly: 151, a: "end" },
+    { p: S.china, b: S.china, lab: "China", lx: 484, ly: 92, a: "middle" },
+    { p: S.taiwan, b: S.taiwan, lab: "Taiwan", lx: 519, ly: 166, a: "end" },
+    { p: S.dhaka, b: [366, 165], lab: "Bangladesch", lx: 412, ly: 184, a: "start" },
+    { p: S.chittagong, b: [424, 156], lab: "", lx: 0, ly: 0, a: "middle" },
+    { p: S.hamburg, b: [100, 18], lab: "Hamburg", lx: 85, ly: 23, a: "end" },
+    { p: S.magdeburg, b: [132, 50], lab: "Sachsen-Anhalt", lx: 148, ly: 55, a: "start" },
+    { p: S.mombasa, b: S.mombasa, lab: "Kenia", lx: 232, ly: 243, a: "start" }
+  ];
+  function curve(a, b, bend) {
+    var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+    var cx = mx - dy * bend, cy = my + dx * bend, out = [];
+    for (var k = 0; k <= 24; k++) { var u = k / 24; out.push([(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * cx + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * cy + u * u * b[1]]); }
+    return out;
+  }
+  // legs between station i and i+1; mode icon while travelling
+  var LEGS = [
+    { pts: curve(S.indien, S.china, -0.3), ic: "🚚" },
+    { pts: curve(S.china, S.taiwan, 0.3), ic: "🚢" },
+    { pts: curve(S.taiwan, S.dhaka, 0.15), ic: "🚢" },
+    { pts: [S.dhaka, S.chittagong], ic: "🚚" },
+    { pts: M.seaHH, ic: "🚢" },
+    { pts: [S.hamburg, S.magdeburg], ic: "🚚" },
+    { pts: [S.magdeburg, S.hamburg].concat(M.seaMB.slice(1)), ic: "🚢" }
+  ];
+  function dPath(pts) { return "M" + pts.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join(" L"); }
+  LEGS.forEach(function (L, i) {
+    L.el = el("path", { "class": "leg", d: dPath(L.pts) }, gLegs);
+    L.len = L.el.getTotalLength();
+  });
+  STN.forEach(function (s, i) {
+    el("circle", { "class": "dot", cx: s.p[0], cy: s.p[1], r: 3.5 }, gSt);
+    if (s.b !== s.p) el("line", { "class": "lead", x1: s.p[0], y1: s.p[1], x2: s.b[0], y2: s.b[1] }, gSt);
+  });
+  STN.forEach(function (s, i) {
+    var g = el("g", { "class": "badge" }, gSt);
+    el("circle", { cx: s.b[0], cy: s.b[1], r: 11 }, g);
+    var t = el("text", { x: s.b[0], y: s.b[1] + 5 }, g); t.textContent = i + 1;
+    s.badge = g;
+    if (s.lab) { s.text = el("text", { "class": "plab", x: s.lx, y: s.ly, "text-anchor": s.a }, gSt); s.text.textContent = s.lab; }
+  });
+  gSt.parentNode.appendChild(mk); // marker on top
+  // schedule: dwell 1 unit at every station, travel proportional to length (min 0.5)
+  var SCHED = [], TOT = 0;
+  STN.forEach(function (s, i) {
+    SCHED.push({ st: i, a: TOT, d: 1 }); TOT += 1;
+    if (i < LEGS.length) { var d = Math.max(0.5, LEGS[i].len / 110); SCHED.push({ leg: i, a: TOT, d: d }); TOT += d; }
+  });
+  function frame(t) {
+    var u = clamp(t, 0, 1) * TOT, cur = SCHED[SCHED.length - 1];
+    for (var k = 0; k < SCHED.length; k++) if (u >= SCHED[k].a && u <= SCHED[k].a + SCHED[k].d) { cur = SCHED[k]; break; }
+    var stage, pos, ic;
+    if (cur.leg === undefined) { stage = cur.st; pos = STN[stage].p; ic = ICONS[stage]; }
+    else {
+      var L = LEGS[cur.leg], f = (u - cur.a) / cur.d, pt = L.el.getPointAtLength(f * L.len);
+      stage = cur.leg; pos = [pt.x, pt.y]; ic = L.ic;
+    }
+    LEGS.forEach(function (L, i) {
+      var f = cur.leg === undefined ? (i < cur.st ? 1 : 0) : (i < cur.leg ? 1 : i === cur.leg ? (u - cur.a) / cur.d : 0);
+      L.el.style.strokeDasharray = L.len.toFixed(1) + " " + L.len.toFixed(1);
+      L.el.style.strokeDashoffset = (L.len * (1 - f)).toFixed(1);
+    });
+    var reached = cur.leg === undefined ? cur.st : cur.leg;
+    STN.forEach(function (s, i) {
+      s.badge.classList.toggle("done", i <= reached);
+      s.badge.classList.toggle("cur", i === stage && cur.leg === undefined);
+      if (s.text) s.text.classList.toggle("cur", i === stage || (i === 3 && stage === 4));
+    });
+    mk.setAttribute("transform", "translate(" + pos[0].toFixed(1) + " " + pos[1].toFixed(1) + ")");
+    mk.setAttribute("data-stage", stage);
+    mkText.textContent = ic;
+    return { stage: stage, moving: cur.leg !== undefined };
+  }
+  // static end image for printing (does not depend on beforeprint)
+  frame(1);
+  var printCopy = mapSvg.cloneNode(true);
+  printCopy.removeAttribute("id"); printCopy.removeAttribute("aria-label"); printCopy.setAttribute("aria-hidden", "true");
+  var pw = document.createElement("div"); pw.className = "figwrap fig-map print-only"; pw.appendChild(printCopy);
+  $(".anim").insertBefore(pw, $(".anim-ctl"));
+
+  var tripLis = $$("#trip li"), cap = $("#an-cap"), slider = $("#an-t"), btn = $("#an-play");
+  var TRIP_TXT = tripLis.map(function (li) { return li.textContent; });
+  var T = 0, playing = false, last = 0, shownKey = "", DUR = 26000;
+  function show(t) {
+    var r = frame(t), key = r.stage + (r.moving ? "m" : "");
+    if (key !== shownKey) {
+      shownKey = key;
+      tripLis.forEach(function (li, k) { li.classList.toggle("now", k === r.stage); li.classList.toggle("todo", k > r.stage); });
+      cap.textContent = (r.moving ? "Unterwegs nach Station " + (r.stage + 2) + " … " : "Station " + (r.stage + 1) + " von 8: " + TRIP_TXT[r.stage]);
+    }
+    slider.value = Math.round(t * 1000);
+  }
+  function tick(now) {
+    if (!playing) return;
+    T = Math.min(1, T + (now - last) / DUR); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  btn.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) { T = 0; if (reduce) { show(0); btn.textContent = "▶ Nächste Station"; return; } }
+    if (reduce) { // reduced motion: jump from station to station instead of animating
+      var r = frame(T), next = Math.min(7, (r.moving ? r.stage + 1 : r.stage + 1));
+      for (var k = 0; k < SCHED.length; k++) if (SCHED[k].st === next) { T = (SCHED[k].a + 0.5) / TOT; break; }
+      if (r.stage === 7 && !r.moving) T = 1;
+      show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Nächste Station"; return;
+    }
+    playing = true; btn.textContent = "❚❚ Pause"; last = performance.now();
+    requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  show(0);
+  btn.textContent = "▶ Start";
+
+  // ---------- 4) select exercises (table, care symbols, gap text) ----------
+  var OPT_USE = [["", "…"], ["b", "Bekleidung"], ["h", "Heimtextil"], ["t", "technisch"]];
+  var OPT_FL = [["", "…"], ["g", "Gewebe"], ["m", "Maschenware"], ["v", "Vliesstoff"]];
+  var OPT_SYM = [["", "… bitte wählen"], ["c", "Handwäsche"], ["f", "nicht im Trockner trocknen"], ["a", "Normalwaschgang bis 40 °C"],
+                 ["e", "bügeln bis 200 °C"], ["b", "Schonwaschgang bis 30 °C"], ["d", "nicht bleichen"]];
+  function fill(sel, opts) { opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); }); }
+  $$("#ftab select").forEach(function (s) { fill(s, s.getAttribute("data-kind") === "f" ? OPT_FL : OPT_USE); s.setAttribute("aria-label", s.closest("tr").firstElementChild.textContent + (s.getAttribute("data-kind") === "f" ? " – Fläche" : " – Verwendung")); });
+  $$("#symq select").forEach(function (s) { fill(s, OPT_SYM); s.setAttribute("aria-label", "Bedeutung: " + s.previousElementSibling.getAttribute("aria-label")); });
+  $$("#gap select").forEach(function (s, i) { s.setAttribute("aria-label", "Lücke " + (i + 1)); });
+  function selGroup(boxSel, scoreSel) {
+    var sels = $$(boxSel + " select"), score = $(scoreSel);
+    function upd() {
+      var right = 0, done = 0;
+      sels.forEach(function (s) {
+        var val = s.value; s.classList.remove("ok", "bad");
+        if (val === "") return;
+        done++;
+        if (val === s.getAttribute("data-ok")) { right++; s.classList.add("ok"); } else s.classList.add("bad");
+      });
+      score.textContent = done ? right + " von " + sels.length + " richtig" + (right === sels.length ? " – super! 🎉" : "") : "";
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  }
+  selGroup("#ftab", "#ftab-score");
+  selGroup("#symq", "#sym-score");
+  selGroup("#gap", "#gap-score");
+
+  // ---------- 5) fibre tree ----------
+  var FIB = {
+    baumwolle: ["Baumwolle", "pflanzlich", "Samenhaare der Baumwollpflanze, die in warmen Ländern wächst. Saugt viel Feuchtigkeit auf, ist hautfreundlich und kochfest, knittert aber und trocknet langsam."],
+    leinen: ["Leinen (Flachs)", "pflanzlich", "Bastfaser aus den Stängeln der Flachspflanze. Fühlt sich kühl an, ist sehr reißfest, knittert aber stark."],
+    hanf: ["Hanf", "pflanzlich", "Bastfaser aus den Stängeln der Hanfpflanze. Sehr reißfest und robust, z. B. für Seile, Taschen und Kleidung."],
+    jute: ["Jute", "pflanzlich", "Bastfaser aus der Jutepflanze. Grob und fest – für Säcke, Taschen und Teppichrücken."],
+    wolle: ["Schafwolle", "tierisch", "Haare vom Schaf, gewonnen durch Scheren. Wärmt sehr gut, knittert kaum, kann aber beim falschen Waschen verfilzen."],
+    seide: ["Seide", "tierisch", "Faden aus dem Kokon der Seidenraupe. Glänzt, ist glatt, leicht und sehr fein."],
+    kaschmir: ["Kaschmir", "tierisch", "Feines Unterhaar der Kaschmirziege. Sehr weich, leicht und warm – und teuer."],
+    alpaka: ["Alpaka", "tierisch", "Haar des Alpakas aus Südamerika. Weich und warm."],
+    viskose: ["Viskose", "Chemiefaser aus natürlichen Polymeren", "Aus Zellstoff (Cellulose aus Holz), der chemisch gelöst und neu versponnen wird. Weich, fließend und saugfähig wie Baumwolle."],
+    modal: ["Modal", "Chemiefaser aus natürlichen Polymeren", "Weiterentwickelte Viskose aus Cellulose. Besonders weich, oft in Unterwäsche und Shirts."],
+    lyocell: ["Lyocell", "Chemiefaser aus natürlichen Polymeren", "Cellulosefaser aus Holz, bei der das Lösemittel fast vollständig wiederverwendet wird. Weich und saugfähig."],
+    acetat: ["Acetat", "Chemiefaser aus natürlichen Polymeren", "Aus chemisch veränderter Cellulose. Glänzt seidenähnlich, z. B. für Futterstoffe."],
+    polyester: ["Polyester", "Chemiefaser aus synthetischen Polymeren", "Meist aus Erdöl. Die meistverwendete Faser der Welt: reißfest, knittert kaum, trocknet schnell, nimmt aber kaum Feuchtigkeit auf."],
+    polyamid: ["Polyamid", "Chemiefaser aus synthetischen Polymeren", "Meist aus Erdöl (bekannt als Nylon). Sehr reißfest und scheuerfest – für Strumpfhosen, Sport- und Regenkleidung."],
+    polyacryl: ["Polyacryl", "Chemiefaser aus synthetischen Polymeren", "Meist aus Erdöl. Fühlt sich wollähnlich an – für Strickwaren und Decken."],
+    elasthan: ["Elasthan", "Chemiefaser aus synthetischen Polymeren", "Sehr dehnbar und springt in die alte Form zurück. Wird in kleinen Mengen beigemischt, z. B. für Stretch-Jeans und Sportkleidung."]
+  };
+  function tnToggle(b, open) { b.setAttribute("aria-expanded", open ? "true" : "false"); var ul = b.nextElementSibling; if (ul) ul.hidden = !open; }
+  $$("#tree .tn").forEach(function (b) { b.addEventListener("click", function () { tnToggle(b, b.getAttribute("aria-expanded") !== "true"); }); });
+  $("#tree-open").addEventListener("click", function () { $$("#tree .tn").forEach(function (b) { tnToggle(b, true); }); });
+  $("#tree-close").addEventListener("click", function () { $$("#tree .tn").forEach(function (b, i) { tnToggle(b, i === 0); }); });
+  var fibInfo = $("#fib-info");
+  $$("#tree .leaf").forEach(function (b) {
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      $$("#tree .leaf").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      var f = FIB[b.getAttribute("data-f")], nat = f[1] === "pflanzlich" || f[1] === "tierisch";
+      fibInfo.innerHTML = "<strong>" + f[0] + "</strong> – <span class=\"" + (nat ? "tag-n" : "tag-c") + "\">" + (nat ? "Naturfaser, " + f[1] : f[1]) + "</span><br>" + f[2];
+    });
+  });
+
+  // ---------- 6) sorter: fibre -> group ----------
+  var SORT = [["Baumwolle", "p"], ["Schafwolle", "t"], ["Polyester", "s"], ["Viskose", "n"], ["Leinen", "p"], ["Seide", "t"],
+              ["Polyamid", "s"], ["Modal", "n"], ["Kaschmir", "t"], ["Elasthan", "s"], ["Hanf", "p"], ["Lyocell", "n"]];
+  var sCard = $("#sorter-card"), sScore = $("#sorter-score"), sQueue = [], sErr = 0;
+  function sNext() {
+    if (!sQueue.length) { sCard.textContent = "Alle Fasern sortiert! 🎉"; sScore.textContent = "Geschafft – mit " + sErr + " Fehler" + (sErr === 1 ? "" : "n") + "!"; return; }
+    sCard.textContent = sQueue[0][0];
+    sScore.textContent = (SORT.length - sQueue.length) + " von " + SORT.length + " sortiert";
+  }
+  function sStart() { sQueue = shuffle(SORT); sErr = 0; $$("#bins ul").forEach(function (u) { u.innerHTML = ""; }); sNext(); }
+  $$("#bins button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!sQueue.length) return;
+      if (sQueue[0][1] === b.getAttribute("data-g")) {
+        var li = document.createElement("li"); li.textContent = sQueue[0][0]; b.nextElementSibling.appendChild(li);
+        sQueue.shift(); sNext();
+      } else {
+        sErr++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600);
+        sScore.textContent = "Nicht diese Kiste – versuch es nochmal";
+      }
+    });
+  });
+  $("#sorter-reset").addEventListener("click", sStart);
+  sStart();
+
+  // ---------- 7) step flow of the production (print and no-JS show all steps) ----------
+  var flow = $("#flow"), steps = $$("li", flow), shown = 1, fstate = $("#flow-state");
+  flow.classList.add("js");
+  function paint() {
+    steps.forEach(function (s, i) { s.classList.toggle("later", i >= shown); });
+    fstate.textContent = "Schritt " + shown + " von " + steps.length;
+    $("#flow-next").disabled = shown >= steps.length;
+  }
+  $("#flow-next").addEventListener("click", function () { if (shown < steps.length) { shown++; paint(); } });
+  $("#flow-all").addEventListener("click", function () { shown = steps.length; paint(); });
+  paint();
+
+  // ---------- 8) true / false ----------
+  var rfItems = $$("#rf .sort-item"), rfScore = $("#rf-score");
+  function rfUpd() {
+    var done = 0, right = 0;
+    rfItems.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+    rfScore.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === rfItems.length ? " – alle bearbeitet!" : "") : "";
+  }
+  rfItems.forEach(function (it) {
+    var box = $(".sort-btns", it);
+    ["richtig", "falsch"].forEach(function (l) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        var ok = l === it.dataset.answer;
+        $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+        b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+        if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0"; // only the first attempt counts
+        if (ok) it.classList.add("done");
+        rfUpd();
+      });
+      box.appendChild(b);
+    });
+  });
+  rfUpd();
+
+  // ---------- 9) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "hauswirtschaft9-textile-kette-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  update();
+})();
+</script>
+</body>
+</html>
