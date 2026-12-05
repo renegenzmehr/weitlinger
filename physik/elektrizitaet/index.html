@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektrizitätslehre – Widerstand, Leistung, Arbeit, Transformator</title>
+<style>
+  :root {
+    --bg: #f8f6f4; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #c2410c; --accent-soft: #fdece3;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --blue: #2563a8; --blue-soft: #e4eefa;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e4dcd6;
+    --wire: #3b4252; --glow: #facc15; --core: #8a8f99;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #fb9a62; --accent-soft: #3a241a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --blue: #7fb0f0; --blue-soft: #1b2a40;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2e3442;
+      --wire: #c9cfdb; --glow: #fde047; --core: #6b7280;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #7c2d12, #c2410c 60%, #ea580c); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--blue); background: var(--blue-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .f { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 1.08em; }
+  .big { font-size: 1.25rem; font-weight: 700; text-align: center; margin: .6rem 0; }
+
+  /* Topic map in the overview */
+  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; list-style: none; padding: 0; margin: 1rem 0; }
+  .topics a { display: block; height: 100%; text-decoration: none; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: .6rem .8rem; background: var(--bg); }
+  .topics a b { color: var(--accent); display: block; }
+
+  /* Worked examples: given / wanted / formula / calculation / answer */
+  .calc { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 10px; padding: .7rem 1rem; margin: .8rem 0; background: var(--bg); }
+  .calc h4 { margin: 0 0 .4rem; }
+  .calc p { margin: .15rem 0; }
+  .calc p > b:first-child { display: inline-block; min-width: 6.2rem; color: var(--accent); }
+  .calc .r { font-weight: 700; }
+
+  /* Figures and SVG */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg .mut { fill: var(--muted); }
+  svg .acc { fill: var(--accent); }
+  svg [data-part] { cursor: pointer; }
+  .info { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; background: var(--bg); min-height: 3em; margin-top: .4rem; }
+  .info b { color: var(--accent); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 36rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+
+  /* Sliders and readouts */
+  .ctl { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem .7rem; align-items: center; margin: .6rem 0; }
+  .ctl label { font-weight: 600; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctl output { font-weight: 700; min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .readout { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .readout span { background: var(--accent-soft); border-radius: 8px; padding: .3rem .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+  .tbl-small { font-size: .88rem; margin: .4rem 0; }
+  .tbl-small td, .tbl-small th { padding: .25rem .45rem; text-align: right; }
+
+  /* Buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns, .btnrow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #1a0f08; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select, input[type=number], input[type=text] { font: inherit; font-size: .92rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .35rem; max-width: 100%; }
+  input[type=number] { width: 6.5rem; }
+  .ok > select, .ok > input, select.ok, input.ok { border-color: var(--green); background: var(--green-soft); }
+  .bad > select, .bad > input, select.bad, input.bad { border-color: var(--red); background: var(--red-soft); }
+  .ans { display: none; font-weight: 600; font-size: .88rem; }
+  .solved .ans { display: inline; margin-left: .3rem; }
+  .gap { line-height: 2.3; }
+
+  /* Order exercise */
+  .order { list-style: none; padding: 0; margin: .6rem 0; }
+  .order li { display: flex; gap: .5rem; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; margin: .35rem 0; background: var(--bg); }
+  .order li span { flex: 1; }
+  .order li.ok { border-color: var(--green); background: var(--green-soft); }
+  .order li.bad { border-color: var(--red); background: var(--red-soft); }
+  .order button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; width: 2rem; height: 2rem; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  details .calc { background: var(--card); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (max-width: 560px) { table.fill.narrow { table-layout: fixed; font-size: .85rem; } table.fill.narrow select { width: 100%; font-size: .8rem; padding: .15rem .1rem; } table.fill.narrow td, table.fill.narrow th { padding: .35rem .3rem; overflow-wrap: anywhere; } }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .calc { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol, .ans { display: inline !important; }
+    .anim { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Physik</a> › <span>Elektrizitätslehre</span></div>
+  <h1>🔌 Elektrizitätslehre</h1>
+  <p>Widerstand · ohmsches Gesetz · Leistung · Arbeit · Transformator – Physik Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📋 Unterricht</a>
+  <a href="#ueberblick">1 Überblick</a>
+  <a href="#widerstand">2 Widerstand</a>
+  <a href="#iu">3 I-U-Diagramm</a>
+  <a href="#ohm">4 Ohm</a>
+  <a href="#leistung">5 Leistung</a>
+  <a href="#arbeit">6 Arbeit</a>
+  <a href="#trafo">7 Transformator</a>
+  <a href="#uebungen">✎ Test-Training</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📋</span> Was haben wir im Unterricht gemacht?</h2>
+  <ul class="topics">
+    <li><a href="#ueberblick"><b>Ausblick</b>Elektrizitätslehre im Schuljahr</a></li>
+    <li><a href="#widerstand"><b>Experiment</b>Elektrischer Widerstand</a></li>
+    <li><a href="#iu"><b>Experiment</b>Stromstärke und Spannung</a></li>
+    <li><a href="#iu-auswertung"><b>Auswertung</b>I-U-Diagramm</a></li>
+    <li><a href="#ohm"><b>Ohmsches Gesetz</b>R = U / I, Einheit Ohm</a></li>
+    <li><a href="#leistung"><b>Elektrische Leistung</b>P = U · I</a></li>
+    <li><a href="#arbeit"><b>Elektrische Arbeit</b>W = P · t, kWh, Stromkosten</a></li>
+    <li><a href="#uebungen"><b>Test</b>Leistung, Arbeit, Widerstand</a></li>
+    <li><a href="#trafo"><b>Transformator</b>Aufbau, Übersetzung, Anwendungen</a></li>
+    <li><a href="#trafo-exp"><b>Experiment</b>Transformator</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit dieser Seite</strong>Tippe auf Bauteile in den Grafiken, bewege die Schieber und probiere die Übungen aus. Die Rechenbeispiele zeigen immer denselben Weg: <b>gegeben → gesucht → Formel → Rechnung → Antwort</b>.</div>
+</section>
+
+<!-- ============ 1 ÜBERBLICK ============ -->
+<section id="ueberblick">
+  <h2><span class="num">1</span> Überblick: Größen und Einheiten</h2>
+  <p>In der Elektrizitätslehre rechnest du mit wenigen Größen. Jede Größe hat ein <strong>Formelzeichen</strong> und eine <strong>Einheit</strong>.</p>
+  <div class="table-wrap">
+  <table id="groessen">
+    <tr><th>Größe</th><th>Formelzeichen</th><th>Einheit</th><th>Formel</th><th>Messgerät / Hinweis</th></tr>
+    <tr><td>Spannung</td><td class="f">U</td><td>Volt (V)</td><td><span class="f">U</span> = <span class="f">R</span> · <span class="f">I</span></td><td>Spannungsmesser, <strong>parallel</strong> zum Bauteil</td></tr>
+    <tr><td>Stromstärke</td><td class="f">I</td><td>Ampere (A)</td><td><span class="f">I</span> = <span class="f">U</span> / <span class="f">R</span></td><td>Strommesser, <strong>in Reihe</strong> zum Bauteil</td></tr>
+    <tr><td>Widerstand</td><td class="f">R</td><td>Ohm (Ω)</td><td><span class="f">R</span> = <span class="f">U</span> / <span class="f">I</span></td><td>1 Ω = 1 V / 1 A</td></tr>
+    <tr><td>Leistung</td><td class="f">P</td><td>Watt (W)</td><td><span class="f">P</span> = <span class="f">U</span> · <span class="f">I</span></td><td>1 W = 1 V · 1 A; 1 kW = 1000 W</td></tr>
+    <tr><td>Arbeit (Energie)</td><td class="f">W</td><td>Joule (J), Wattsekunde (Ws), Kilowattstunde (kWh)</td><td><span class="f">W</span> = <span class="f">P</span> · <span class="f">t</span></td><td>1 J = 1 Ws; 1 kWh = 3 600 000 J</td></tr>
+    <tr><td>Zeit</td><td class="f">t</td><td>Sekunde (s), Stunde (h)</td><td></td><td>1 h = 60 min = 3600 s</td></tr>
+    <tr><td>Windungszahl</td><td class="f">N</td><td>keine Einheit</td><td><span class="f">U</span>₁ / <span class="f">U</span>₂ = <span class="f">N</span>₁ / <span class="f">N</span>₂</td><td>Transformator (unbelastet)</td></tr>
+  </table>
+  </div>
+  <p class="gg">Umrechnen: 1 kΩ = 1000 Ω · 1 mA = 0,001 A · 1 kW = 1000 W · 1 kWh = 1000 W · 3600 s = 3 600 000 J</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Spannung ist der „Antrieb“, die Stromstärke sagt, wie viel Strom fließt, der Widerstand hemmt den Strom. Leistung und Arbeit sagen, wie viel Energie ein Gerät umwandelt – pro Zeit bzw. insgesamt.</div>
+
+  <h3>🎯 Übung: Formelzeichen und Einheiten</h3>
+  <p class="no-print">Wähle in jeder Zeile Formelzeichen und Einheit. <span class="score" id="fz-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="fz">
+    <tr><th>Größe</th><th>Formelzeichen</th><th>Einheit</th></tr>
+    <tr><td>Widerstand</td><td data-a="R"></td><td data-a="Ohm (Ω)"></td></tr>
+    <tr><td>Leistung</td><td data-a="P"></td><td data-a="Watt (W)"></td></tr>
+    <tr><td>Stromstärke</td><td data-a="I"></td><td data-a="Ampere (A)"></td></tr>
+    <tr><td>elektrische Arbeit</td><td data-a="W"></td><td data-a="Kilowattstunde (kWh)"></td></tr>
+    <tr><td>Spannung</td><td data-a="U"></td><td data-a="Volt (V)"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="fz-check">Prüfen</button><button type="button" class="btn" id="fz-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 2 WIDERSTAND ============ -->
+<section id="widerstand">
+  <h2><span class="num">2</span> Experiment: Elektrischer Widerstand</h2>
+  <p>Jedes Bauteil <strong>hemmt</strong> den elektrischen Strom mehr oder weniger stark. Dieses Hemmen heißt <strong>elektrischer Widerstand <span class="f">R</span></strong>. Großer Widerstand bedeutet: Bei gleicher Spannung fließt ein kleiner Strom.</p>
+
+  <h3>Versuchsaufbau: Widerstand bestimmen</h3>
+  <figure>
+    <svg viewBox="0 0 420 230" id="schaltplan" role="img" aria-label="Schaltplan: Spannungsquelle, Strommesser in Reihe, Widerstand, Spannungsmesser parallel zum Widerstand">
+      <g fill="none" stroke="var(--wire)" stroke-width="2.5">
+        <path d="M60 100 V40 H184 M216 40 H300 V85 M300 145 V190 H60 V128"/>
+        <path d="M300 62 H370 V99 M370 131 V168 H300"/>
+      </g>
+      <g data-part="quelle"><rect x="30" y="92" width="60" height="44" fill="transparent"/><line x1="42" y1="100" x2="78" y2="100" stroke="var(--wire)" stroke-width="3"/><line x1="51" y1="114" x2="69" y2="114" stroke="var(--wire)" stroke-width="7"/><line x1="60" y1="114" x2="60" y2="128" stroke="var(--wire)" stroke-width="2.5"/><text x="22" y="98" font-size="14" font-weight="700">+</text><text x="24" y="124" font-size="16" font-weight="700">−</text><text x="88" y="118" font-size="15" font-weight="700" class="acc">U</text></g>
+      <g data-part="ampere"><circle cx="200" cy="40" r="16" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/><text x="200" y="46" text-anchor="middle" font-size="16" font-weight="700">A</text></g>
+      <g data-part="widerstand"><rect x="288" y="85" width="24" height="60" rx="2" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/><text x="270" y="121" text-anchor="end" font-size="15" font-weight="700" class="acc">R</text></g>
+      <g data-part="volt"><circle cx="370" cy="115" r="16" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/><text x="370" y="121" text-anchor="middle" font-size="16" font-weight="700">V</text></g>
+      <text x="200" y="215" text-anchor="middle" font-size="12" class="mut">Tippe auf ein Bauteil</text>
+    </svg>
+    <figcaption>Schaltplan des Versuchs: Der Strommesser liegt in Reihe, der Spannungsmesser parallel zum Widerstand.</figcaption>
+  </figure>
+  <div class="info" id="sp-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf ein Bauteil.</span></div>
+  <div class="box achtung"><strong class="label">⚠ Achtung</strong>Den Strommesser nie direkt an die Spannungsquelle anschließen. Er hat fast keinen Widerstand – es entsteht ein Kurzschluss.</div>
+  <p>Aus den gemessenen Werten berechnest du den Widerstand: <span class="big" style="display:inline"><span class="f">R</span> = <span class="f">U</span> / <span class="f">I</span></span>.</p>
+
+  <h3>Wovon hängt der Widerstand eines Drahtes ab?</h3>
+  <p>Probiere es aus: Ändere Länge, Querschnitt und Material des Drahtes.</p>
+  <figure class="anim" style="border-style:solid" id="draht">
+    <div class="a-title">Draht-Labor</div>
+    <svg viewBox="0 0 420 90" id="draht-svg" aria-hidden="true"></svg>
+    <div class="ctl no-print">
+      <label for="d-l">Länge <span class="f">l</span></label><input type="range" id="d-l" min="0.5" max="4" step="0.5" value="2"><output id="d-l-o"></output>
+      <label for="d-a">Querschnitt <span class="f">A</span></label><input type="range" id="d-a" min="0" max="3" step="1" value="1"><output id="d-a-o"></output>
+      <label for="d-m">Material</label><select id="d-m"><option value="0.017">Kupfer</option><option value="0.10">Eisen</option><option value="0.50" selected>Konstantan</option></select><span></span>
+    </div>
+    <div class="readout"><span id="d-r"></span></div>
+    <p class="a-cap" id="d-cap"></p>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>📏 Länge</h4><p>Doppelt so lang → <strong>doppelter</strong> Widerstand.</p></div>
+    <div class="card"><h4>⭕ Querschnitt</h4><p>Doppelte Querschnittsfläche → <strong>halber</strong> Widerstand.</p></div>
+    <div class="card"><h4>🧪 Material</h4><p>Kupfer leitet sehr gut, Konstantan schlecht. Deshalb sind Kabel aus Kupfer.</p></div>
+    <div class="card"><h4>🌡️ Temperatur</h4><p>Bei Metallen <strong>steigt</strong> der Widerstand, wenn sie warm werden.</p></div>
+  </div>
+  <p class="gg">Für Interessierte: <span class="f">R</span> = ρ · <span class="f">l</span> / <span class="f">A</span>. ρ (rho) ist der spezifische Widerstand des Materials (gerundete Tabellenwerte in Ω·mm²/m: Kupfer 0,017 · Eisen 0,10 · Konstantan 0,50).</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der Widerstand wird größer, wenn der Draht länger, dünner oder wärmer ist. Er hängt außerdem vom Material ab.</div>
+</section>
+
+<!-- ============ 3 STROMSTÄRKE – SPANNUNG ============ -->
+<section id="iu">
+  <h2><span class="num">3</span> Experiment: Stromstärke und Spannung</h2>
+  <p><strong>Frage:</strong> Wie hängt die Stromstärke <span class="f">I</span> von der Spannung <span class="f">U</span> ab? Stelle mit den Schiebern Spannung und Widerstand ein und tippe auf <strong>„Messen“</strong>. Jeder Messwert landet in der Tabelle und im I-U-Diagramm.</p>
+  <div class="two">
+    <figure style="margin:0">
+      <svg viewBox="0 0 420 230" id="sim-svg" role="img" aria-label="Stromkreis mit Spannungsquelle, Strommesser, Widerstand oder Glühlampe und Spannungsmesser"></svg>
+      <div class="readout" aria-live="polite"><span id="sim-u"></span><span id="sim-i"></span><span id="sim-r"></span><span id="sim-p"></span></div>
+      <div class="ctl no-print">
+        <label for="sim-U">Spannung <span class="f">U</span></label><input type="range" id="sim-U" min="0" max="12" step="1" value="6"><output id="sim-U-o"></output>
+        <label for="sim-R">Widerstand <span class="f">R</span></label><input type="range" id="sim-R" min="10" max="100" step="10" value="30"><output id="sim-R-o"></output>
+      </div>
+      <div class="btnrow no-print" style="margin:.4rem 0">
+        <button type="button" class="btn" id="sim-mode-ohm" aria-pressed="true">Widerstand (Konstantandraht)</button>
+        <button type="button" class="btn" id="sim-mode-lamp" aria-pressed="false">echte Glühlampe</button>
+      </div>
+      <div class="btnrow no-print">
+        <button type="button" class="btn primary" id="sim-measure">📏 Messen</button>
+        <button type="button" class="btn" id="sim-series">Messreihe 0–12 V</button>
+        <button type="button" class="btn" id="sim-clear">Löschen</button>
+      </div>
+      <figcaption>Vereinfachtes Modell. „Widerstand (Konstantandraht)“: Sein Widerstand bleibt gleich, auch wenn er warm wird – die rote Färbung zeigt die umgewandelte Wärme. „Echte Glühlampe“ (12 V / 0,5 A): Der Glühdraht wird heiß, sein Widerstand steigt. Die Lampe leuchtet umso heller, je größer die Leistung ist.</figcaption>
+    </figure>
+    <figure style="margin:0" id="iu-auswertung">
+      <svg viewBox="0 0 400 300" id="iu-svg" role="img" aria-label="I-U-Diagramm mit den Messwerten"></svg>
+      <div class="btnrow no-print"><button type="button" class="btn" id="iu-line" aria-pressed="false">Ausgleichslinie zeigen</button></div>
+      <div class="table-wrap"><table class="tbl-small" id="iu-table"><thead><tr><th>Bauteil</th><th>U in V</th><th>I in A</th><th>U / I in Ω</th></tr></thead><tbody></tbody></table></div>
+      <figcaption>I-U-Diagramm: Spannung <span class="f">U</span> nach rechts, Stromstärke <span class="f">I</span> nach oben.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Auswertung: Was zeigt das I-U-Diagramm?</h3>
+  <div class="grid">
+    <div class="card"><h4>📈 Gerade durch den Nullpunkt</h4><p>Beim Widerstand aus Konstantandraht liegen die Messpunkte auf einer <strong>Geraden durch den Ursprung</strong>. Doppelte Spannung → doppelte Stromstärke: <span class="f">I</span> ~ <span class="f">U</span>.</p></div>
+    <div class="card"><h4>➗ Quotient konstant</h4><p>Der Quotient <span class="f">U</span> / <span class="f">I</span> ist bei allen Messwerten gleich. Dieser feste Wert ist der Widerstand <span class="f">R</span>.</p></div>
+    <div class="card"><h4>📐 Steil oder flach?</h4><p>Je <strong>steiler</strong> die Gerade, desto <strong>kleiner</strong> der Widerstand – es fließt mehr Strom bei gleicher Spannung.</p></div>
+    <div class="card"><h4>💡 Glühlampe</h4><p>Bei der echten Glühlampe wird die Kurve immer flacher. Der Draht wird heiß, der Widerstand steigt. Die Glühlampe ist <strong>kein</strong> ohmscher Widerstand.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Bei konstanter Temperatur ist die Stromstärke proportional zur Spannung. Im I-U-Diagramm entsteht eine Ursprungsgerade.</div>
+
+  <h3>🎯 Übung: Versuchsablauf ordnen</h3>
+  <p class="no-print">Bringe die Schritte mit ↑ und ↓ in die richtige Reihenfolge. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <ol class="order" id="ord">
+    <li data-pos="1"><span>Schaltplan zeichnen und Schaltung aufbauen (Netzgerät aus)</span></li>
+    <li data-pos="2"><span>Strommesser in Reihe, Spannungsmesser parallel zum Bauteil anschließen</span></li>
+    <li data-pos="3"><span>Spannung schrittweise erhöhen und jeweils U und I ablesen</span></li>
+    <li data-pos="4"><span>Messwerte in eine Wertetabelle eintragen</span></li>
+    <li data-pos="5"><span>I-U-Diagramm zeichnen</span></li>
+    <li data-pos="6"><span>Quotienten U / I berechnen und ein Ergebnis formulieren</span></li>
+  </ol>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ord-check">Prüfen</button></div>
+
+  <h3>🎯 Übung: Messreihe auswerten</h3>
+  <p class="no-print">Berechne für jede Zeile <span class="f">U</span> / <span class="f">I</span> und trage das Ergebnis in Ω ein. <span class="score" id="mr-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="mr">
+    <tr><th>U in V</th><th>I in A</th><th>U / I in Ω</th></tr>
+    <tr><td>2</td><td>0,05</td><td data-num="40"><input type="number" step="any" aria-label="U durch I, Zeile 1"></td></tr>
+    <tr><td>4</td><td>0,10</td><td data-num="40"><input type="number" step="any" aria-label="U durch I, Zeile 2"></td></tr>
+    <tr><td>6</td><td>0,15</td><td data-num="40"><input type="number" step="any" aria-label="U durch I, Zeile 3"></td></tr>
+    <tr><td>8</td><td>0,20</td><td data-num="40"><input type="number" step="any" aria-label="U durch I, Zeile 4"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="mr-check">Prüfen</button><button type="button" class="btn" id="mr-solve">Lösung zeigen</button></div>
+  <div class="sort-item" data-answer="ja, R = 40 Ω" data-labels="ja, R = 40 Ω|nein, R ändert sich"><p>Gilt für dieses Bauteil das ohmsche Gesetz?</p>
+    <div class="sort-btns no-print"></div><div class="sol"><strong>Ja:</strong> Der Quotient U / I ist immer 40 Ω, also konstant.</div></div>
+</section>
+
+<!-- ============ 4 OHMSCHES GESETZ ============ -->
+<section id="ohm">
+  <h2><span class="num">4</span> Das ohmsche Gesetz</h2>
+  <div class="two">
+    <div>
+      <p class="big"><span class="f">R</span> = <span class="f">U</span> / <span class="f">I</span></p>
+      <p>Der Widerstand ist der Quotient aus Spannung und Stromstärke. Seine Einheit ist das <strong>Ohm (Ω)</strong>, benannt nach Georg Simon Ohm. <strong>1 Ω = 1 V / 1 A</strong>: Ein Bauteil hat 1 Ω, wenn bei 1 V Spannung genau 1 A fließt.</p>
+      <p><strong>Ohmsches Gesetz:</strong> Bei konstanter Temperatur ist die Stromstärke proportional zur Spannung (<span class="f">I</span> ~ <span class="f">U</span>), der Widerstand bleibt gleich.</p>
+    </div>
+    <figure style="margin:0">
+      <svg viewBox="0 0 240 200" id="tri" role="img" aria-label="Formeldreieck U über R mal I">
+        <path d="M120 12 L228 188 H12 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/>
+        <line x1="66" y1="100" x2="174" y2="100" stroke="var(--accent)" stroke-width="3"/>
+        <line x1="120" y1="100" x2="120" y2="188" stroke="var(--accent)" stroke-width="3"/>
+        <g data-v="U"><circle cx="120" cy="68" r="24" fill="transparent"/><text x="120" y="80" text-anchor="middle" font-size="34" font-weight="700" font-style="italic">U</text></g>
+        <g data-v="R"><circle cx="82" cy="152" r="24" fill="transparent"/><text x="82" y="164" text-anchor="middle" font-size="34" font-weight="700" font-style="italic">R</text></g>
+        <g data-v="I"><circle cx="158" cy="152" r="24" fill="transparent"/><text x="158" y="164" text-anchor="middle" font-size="34" font-weight="700" font-style="italic">I</text></g>
+        <text x="120" y="162" text-anchor="middle" font-size="22">·</text>
+      </svg>
+      <figcaption>Formeldreieck: Tippe auf die gesuchte Größe und decke sie damit ab.</figcaption>
+      <div class="info big" id="tri-out" aria-live="polite">U = R · I</div>
+    </figure>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><span class="f">R</span> = <span class="f">U</span> / <span class="f">I</span> &nbsp;·&nbsp; <span class="f">U</span> = <span class="f">R</span> · <span class="f">I</span> &nbsp;·&nbsp; <span class="f">I</span> = <span class="f">U</span> / <span class="f">R</span>. Rechne Milliampere vorher in Ampere um.</div>
+
+  <h3>Rechenbeispiele</h3>
+  <div class="calc" data-check="R=U/I">
+    <h4>Beispiel 1: Widerstand berechnen</h4>
+    <p><b>Gegeben:</b> <span class="g">U = 12 V</span>; <span class="g">I = 0,5 A</span></p>
+    <p><b>Gesucht:</b> Widerstand <span class="f">R</span></p>
+    <p><b>Formel:</b> <span class="f">R</span> = <span class="f">U</span> / <span class="f">I</span></p>
+    <p><b>Rechnung:</b> <span class="f">R</span> = 12 V / 0,5 A = 24 Ω</p>
+    <p><b>Antwort:</b> Der Widerstand beträgt <span class="r">R = 24 Ω</span>.</p>
+  </div>
+  <div class="calc" data-check="I=U/R">
+    <h4>Beispiel 2: Stromstärke berechnen</h4>
+    <p><b>Gegeben:</b> <span class="g">R = 46 Ω</span>; <span class="g">U = 230 V</span></p>
+    <p><b>Gesucht:</b> Stromstärke <span class="f">I</span></p>
+    <p><b>Formel:</b> <span class="f">I</span> = <span class="f">U</span> / <span class="f">R</span></p>
+    <p><b>Rechnung:</b> <span class="f">I</span> = 230 V / 46 Ω = 5 A</p>
+    <p><b>Antwort:</b> Es fließt ein Strom von <span class="r">I = 5 A</span>.</p>
+  </div>
+  <div class="calc" data-check="U=R*I">
+    <h4>Beispiel 3: Spannung berechnen (mit Umrechnung)</h4>
+    <p><b>Gegeben:</b> <span class="g">R = 150 Ω</span>; <span class="g">I = 40 mA</span> = 0,04 A</p>
+    <p><b>Gesucht:</b> Spannung <span class="f">U</span></p>
+    <p><b>Formel:</b> <span class="f">U</span> = <span class="f">R</span> · <span class="f">I</span></p>
+    <p><b>Rechnung:</b> <span class="f">U</span> = 150 Ω · 0,04 A = 6 V</p>
+    <p><b>Antwort:</b> Am Widerstand liegt eine Spannung von <span class="r">U = 6 V</span>.</p>
+  </div>
+
+  <h3>🎯 Übung: Lückentext</h3>
+  <p class="no-print">Wähle die passenden Wörter. <span class="score" id="gap-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="gap">
+    Das ohmsche Gesetz gilt nur bei konstanter <span data-a="Temperatur" data-opts="Temperatur|Spannung|Stromstärke"></span>.
+    Dann ist die Stromstärke <span data-a="proportional" data-opts="proportional|umgekehrt proportional|unabhängig"></span> zur Spannung.
+    Im I-U-Diagramm entsteht eine <span data-a="Ursprungsgerade" data-opts="Ursprungsgerade|Parabel|waagerechte Linie"></span>.
+    Je steiler die Gerade, desto <span data-a="kleiner" data-opts="kleiner|größer"></span> ist der Widerstand.
+    Verdoppelt man den Widerstand bei gleicher Spannung, <span data-a="halbiert" data-opts="halbiert|verdoppelt|ändert nicht"></span> sich die Stromstärke.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="gap-check">Prüfen</button><button type="button" class="btn" id="gap-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 5 LEISTUNG ============ -->
+<section id="leistung">
+  <h2><span class="num">5</span> Elektrische Leistung</h2>
+  <p>Die <strong>elektrische Leistung <span class="f">P</span></strong> gibt an, wie viel Energie ein Gerät <strong>in jeder Sekunde</strong> umwandelt. Einheit: <strong>Watt (W)</strong>, benannt nach James Watt.</p>
+  <p class="big"><span class="f">P</span> = <span class="f">U</span> · <span class="f">I</span></p>
+  <p>Auf jedem Gerät steht ein <strong>Typenschild</strong>, z. B. „230 V ~ 2000 W“. Das heißt: An 230 V nimmt das Gerät eine Leistung von 2000 W auf.</p>
+  <div class="grid" id="geraete">
+    <button type="button" class="card dev" data-p="2000" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><h4>🫖 Wasserkocher</h4><p>etwa <strong>2000 W</strong></p></button>
+    <button type="button" class="card dev" data-p="100" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><h4>📺 Fernseher</h4><p>etwa <strong>100 W</strong></p></button>
+    <button type="button" class="card dev" data-p="10" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><h4>📱 Handy-Ladegerät</h4><p>etwa <strong>10 W</strong></p></button>
+    <button type="button" class="card dev" data-p="7" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><h4>💡 LED-Lampe</h4><p>etwa <strong>7 W</strong></p></button>
+  </div>
+  <div class="info" id="dev-info" aria-live="polite"><span class="no-print">👆 Tippe auf ein Gerät: Welcher Strom fließt bei 230 V?</span></div>
+  <p class="gg">Typische, gerundete Werte. Die genaue Leistung steht auf dem Typenschild deines Geräts.</p>
+
+  <h3>Rechenbeispiele</h3>
+  <div class="calc" data-check="I=P/U">
+    <h4>Beispiel 4: Wasserkocher</h4>
+    <p><b>Gegeben:</b> <span class="g">P = 2000 W</span>; <span class="g">U = 230 V</span></p>
+    <p><b>Gesucht:</b> Stromstärke <span class="f">I</span></p>
+    <p><b>Formel:</b> <span class="f">P</span> = <span class="f">U</span> · <span class="f">I</span> → <span class="f">I</span> = <span class="f">P</span> / <span class="f">U</span></p>
+    <p><b>Rechnung:</b> <span class="f">I</span> = 2000 W / 230 V ≈ 8,7 A</p>
+    <p><b>Antwort:</b> Durch den Wasserkocher fließen etwa <span class="r">I = 8,7 A</span>.</p>
+  </div>
+  <div class="calc" data-check="I=P/U">
+    <h4>Beispiel 5: Handy-Ladegerät</h4>
+    <p><b>Gegeben:</b> <span class="g">P = 10 W</span>; <span class="g">U = 230 V</span></p>
+    <p><b>Gesucht:</b> Stromstärke <span class="f">I</span></p>
+    <p><b>Formel:</b> <span class="f">I</span> = <span class="f">P</span> / <span class="f">U</span></p>
+    <p><b>Rechnung:</b> <span class="f">I</span> = 10 W / 230 V ≈ 0,043 A = 43 mA</p>
+    <p><b>Antwort:</b> Das Ladegerät nimmt nur etwa <span class="r">I = 0,043 A</span> auf – rund 200-mal weniger als der Wasserkocher.</p>
+  </div>
+  <div class="calc" data-check="P=U*I">
+    <h4>Beispiel 6: LED-Lampe</h4>
+    <p><b>Gegeben:</b> <span class="g">U = 230 V</span>; <span class="g">I = 0,03 A</span></p>
+    <p><b>Gesucht:</b> Leistung <span class="f">P</span></p>
+    <p><b>Formel:</b> <span class="f">P</span> = <span class="f">U</span> · <span class="f">I</span></p>
+    <p><b>Rechnung:</b> <span class="f">P</span> = 230 V · 0,03 A = 6,9 W</p>
+    <p><b>Antwort:</b> Die LED-Lampe hat eine Leistung von <span class="r">P = 6,9 W</span>.</p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Leistung = Spannung mal Stromstärke. Je größer die Leistung, desto mehr Energie wandelt das Gerät pro Sekunde um.</div>
+</section>
+
+<!-- ============ 6 ARBEIT ============ -->
+<section id="arbeit">
+  <h2><span class="num">6</span> Elektrische Arbeit und Stromkosten</h2>
+  <p>Die <strong>elektrische Arbeit <span class="f">W</span></strong> (auch elektrische Energie) gibt an, wie viel Energie ein Gerät <strong>insgesamt</strong> umwandelt. Sie hängt von der Leistung <strong>und</strong> von der Zeit ab.</p>
+  <p class="big"><span class="f">W</span> = <span class="f">P</span> · <span class="f">t</span></p>
+  <p>Einheiten: Joule (J) = Wattsekunde (Ws). Im Haushalt rechnet man mit der <strong>Kilowattstunde (kWh)</strong>: 1 kWh = 1000 W · 1 h = 3 600 000 J. Der <strong>Stromzähler</strong> misst die elektrische Arbeit, der Energieversorger rechnet in kWh ab.</p>
+
+  <figure class="anim" id="anim-zaehler">
+    <div class="a-title">Animation: Drei Stromzähler laufen 10 Minuten</div>
+    <svg viewBox="0 0 420 210" aria-hidden="true"></svg>
+    <p class="a-cap"></p>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><label class="gg" for="rng-zaehler">Zeit</label><input type="range" class="a-rng" id="rng-zaehler" min="0" max="1000" step="1" value="0"></div>
+    <figcaption>Früher hatte jeder Zähler eine Drehscheibe: Je größer die Leistung, desto schneller dreht sie sich. Beispiel: 75 Umdrehungen je kWh.</figcaption>
+  </figure>
+
+  <h3>Rechenbeispiele</h3>
+  <div class="calc" data-check="W=P*t;K=W*k">
+    <h4>Beispiel 7: Wasserkocher für einen Tee</h4>
+    <p><b>Gegeben:</b> <span class="g">P = 2000 W</span> = 2 kW; <span class="g">t = 3 min</span> = 0,05 h; Preis <span class="g">k = 0,35 €/kWh</span> (Beispiel)</p>
+    <p><b>Gesucht:</b> Arbeit <span class="f">W</span> und Kosten <span class="f">K</span></p>
+    <p><b>Formel:</b> <span class="f">W</span> = <span class="f">P</span> · <span class="f">t</span>; <span class="f">K</span> = <span class="f">W</span> · Preis</p>
+    <p><b>Rechnung:</b> <span class="f">W</span> = 2 kW · 0,05 h = 0,1 kWh (= 2000 W · 180 s = 360 000 J); <span class="f">K</span> = 0,1 kWh · 0,35 €/kWh = 0,035 €</p>
+    <p><b>Antwort:</b> Der Wasserkocher wandelt <span class="r">W = 0,1 kWh</span> um. Das kostet <span class="r">K = 0,035 €</span>, also 3,5 Cent.</p>
+  </div>
+  <div class="calc" data-check="W=P*t*n;K=W*k">
+    <h4>Beispiel 8: LED-Lampe ein Jahr lang</h4>
+    <p><b>Gegeben:</b> <span class="g">P = 7 W</span> = 0,007 kW; <span class="g">t = 5 h</span> pro Tag; <span class="g">n = 365</span> Tage; <span class="g">k = 0,35 €/kWh</span></p>
+    <p><b>Gesucht:</b> Arbeit <span class="f">W</span> und Kosten <span class="f">K</span> in einem Jahr</p>
+    <p><b>Formel:</b> <span class="f">W</span> = <span class="f">P</span> · <span class="f">t</span> · Anzahl der Tage; <span class="f">K</span> = <span class="f">W</span> · Preis</p>
+    <p><b>Rechnung:</b> <span class="f">W</span> = 0,007 kW · 5 h · 365 = 12,775 kWh; <span class="f">K</span> = 12,775 kWh · 0,35 €/kWh ≈ 4,47 €</p>
+    <p><b>Antwort:</b> Die Lampe braucht im Jahr <span class="r">W = 12,775 kWh</span>. Das kostet etwa <span class="r">K = 4,47 €</span>.</p>
+  </div>
+  <div class="calc" data-check="W=P*t*n;K=W*k">
+    <h4>Beispiel 9: Handy laden ein Jahr lang</h4>
+    <p><b>Gegeben:</b> <span class="g">P = 10 W</span> = 0,01 kW; <span class="g">t = 3 h</span> pro Tag; <span class="g">n = 365</span> Tage; <span class="g">k = 0,35 €/kWh</span></p>
+    <p><b>Gesucht:</b> Arbeit <span class="f">W</span> und Kosten <span class="f">K</span></p>
+    <p><b>Formel:</b> <span class="f">W</span> = <span class="f">P</span> · <span class="f">t</span> · Anzahl der Tage; <span class="f">K</span> = <span class="f">W</span> · Preis</p>
+    <p><b>Rechnung:</b> <span class="f">W</span> = 0,01 kW · 3 h · 365 = 10,95 kWh; <span class="f">K</span> = 10,95 kWh · 0,35 €/kWh ≈ 3,83 €</p>
+    <p><b>Antwort:</b> Das Laden braucht im Jahr <span class="r">W = 10,95 kWh</span> und kostet etwa <span class="r">K = 3,83 €</span>.</p>
+  </div>
+
+  <h3>🧮 Stromkosten-Rechner</h3>
+  <div class="card" id="kosten">
+    <div class="ctl" style="grid-template-columns:auto 1fr">
+      <label for="k-dev">Gerät</label>
+      <select id="k-dev"><option value="2000">Wasserkocher (2000 W)</option><option value="100">Fernseher (100 W)</option><option value="10">Handy-Ladegerät (10 W)</option><option value="7" selected>LED-Lampe (7 W)</option><option value="own">eigene Angabe</option></select>
+      <label for="k-p">Leistung in W</label><input type="number" id="k-p" min="0" step="any" value="7" disabled>
+      <label for="k-h">Stunden pro Tag</label><input type="number" id="k-h" min="0" max="24" step="any" value="5">
+      <label for="k-n">Anzahl Tage</label><input type="number" id="k-n" min="0" step="1" value="365">
+      <label for="k-k">Preis in €/kWh</label><input type="number" id="k-k" min="0" step="0.01" value="0.35">
+    </div>
+    <p class="gg">0,35 €/kWh ist ein Beispielpreis. Den echten Preis findest du auf eurer Stromrechnung.</p>
+    <div class="info" id="k-out" aria-live="polite"></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Arbeit = Leistung mal Zeit. Auch ein Gerät mit kleiner Leistung kostet viel, wenn es sehr lange läuft – zum Beispiel im Stand-by.</div>
+
+  <h3>🎯 Übung: richtig oder falsch?</h3>
+  <p class="no-print"><span class="score" id="tf-score" aria-live="polite"></span></p>
+  <div id="tf">
+    <div class="sort-item" data-answer="richtig"><p>a) 1 kWh sind 3 600 000 J.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> 1000 W · 3600 s = 3 600 000 Ws = 3 600 000 J.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Ein Gerät mit großer Leistung verbraucht immer mehr Energie als eines mit kleiner Leistung.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Es kommt auch auf die Zeit an. Der Wasserkocher läuft 3 min, die LED-Lampe vielleicht 5 h am Tag.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Der Stromzähler misst die elektrische Arbeit.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Er zählt die umgewandelte Energie in kWh.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Watt ist die Einheit der elektrischen Arbeit.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Watt ist die Einheit der Leistung. Die Arbeit misst man in J oder kWh.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Ein Gerät mit 1000 W braucht in einer Stunde genau 1 kWh.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> 1 kW · 1 h = 1 kWh.</div></div>
+  </div>
+</section>
+
+<!-- ============ 7 TRANSFORMATOR ============ -->
+<section id="trafo">
+  <h2><span class="num">7</span> Der Transformator</h2>
+  <p>Ein <strong>Transformator</strong> (kurz Trafo) <strong>wandelt Wechselspannungen um</strong> – zum Beispiel 230 V aus der Steckdose in eine kleine Spannung für ein Ladegerät.</p>
+
+  <h3>Aufbau und Wirkungsweise</h3>
+  <figure class="anim" id="anim-trafo">
+    <div class="a-title">Animation: Transformator</div>
+    <svg viewBox="0 0 420 380" role="img" aria-label="Transformator mit Primärspule, Eisenkern und Sekundärspule, darunter der zeitliche Verlauf der Spannungen"></svg>
+    <p class="a-cap"></p>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><label class="gg" for="rng-trafo">Zeit</label><input type="range" class="a-rng" id="rng-trafo" min="0" max="1000" step="1" value="0"></div>
+    <div class="ctl no-print">
+      <label for="tr-n1">Windungen <span class="f">N</span>₁</label><input type="range" id="tr-n1" min="0" max="5" step="1" value="3"><output id="tr-n1-o"></output>
+      <label for="tr-n2">Windungen <span class="f">N</span>₂</label><input type="range" id="tr-n2" min="0" max="5" step="1" value="4"><output id="tr-n2-o"></output>
+      <label for="tr-u1">Spannung <span class="f">U</span>₁</label><select id="tr-u1"><option value="6">6 V</option><option value="12" selected>12 V</option><option value="230">230 V</option></select><span></span>
+    </div>
+    <div class="btnrow no-print"><button type="button" class="btn" id="tr-ac" aria-pressed="true">Wechselspannung</button><button type="button" class="btn" id="tr-dc" aria-pressed="false">Gleichspannung</button></div>
+    <div class="readout" aria-live="polite"><span id="tr-out"></span></div>
+    <figcaption>Tippe in der Grafik auf Primärspule, Eisenkern oder Sekundärspule. Die Spannungen im Diagramm sind maßstabsgetreu zueinander.</figcaption>
+  </figure>
+  <div class="info" id="tr-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf ein Bauteil des Transformators.</span></div>
+
+  <div class="grid">
+    <div class="card"><h4>1️⃣ Primärspule</h4><p>An der Primärspule liegt die Wechselspannung <span class="f">U</span>₁. Der Wechselstrom erzeugt ein Magnetfeld, das ständig seine Stärke und Richtung ändert.</p></div>
+    <div class="card"><h4>2️⃣ Eisenkern</h4><p>Der geschlossene Eisenkern leitet das Magnetfeld zur Sekundärspule. Er ist aus dünnen, gegeneinander isolierten Blechen gebaut – das verringert Verluste durch Erwärmung.</p></div>
+    <div class="card"><h4>3️⃣ Sekundärspule</h4><p>Das sich ändernde Magnetfeld durchsetzt die Sekundärspule. Dort entsteht eine Spannung <span class="f">U</span>₂. Diesen Vorgang nennt man <strong>elektromagnetische Induktion</strong>.</p></div>
+  </div>
+  <div class="box achtung"><strong class="label">⚠ Nur mit Wechselspannung</strong>Bei Gleichspannung ist das Magnetfeld konstant. Ein Magnetfeld, das sich nicht ändert, induziert keine Spannung: <span class="f">U</span>₂ = 0 V (nur beim Ein- und Ausschalten zuckt das Messgerät kurz). Probiere es in der Animation mit „Gleichspannung“.</div>
+
+  <h3>Übersetzung der Spannungen</h3>
+  <p class="big"><span class="f">U</span>₁ / <span class="f">U</span>₂ = <span class="f">N</span>₁ / <span class="f">N</span>₂</p>
+  <p>Beim <strong>unbelasteten</strong> Transformator (kein Gerät angeschlossen) verhalten sich die Spannungen wie die Windungszahlen. Hat die Sekundärspule <strong>mehr</strong> Windungen, wird die Spannung <strong>herauf</strong>transformiert, hat sie <strong>weniger</strong>, wird sie <strong>herunter</strong>transformiert.</p>
+  <div class="box tipp"><strong class="label">💡 Keine Energie aus dem Nichts</strong>Ein Trafo erzeugt keine Energie. Wird die Spannung erhöht, kann auf der Sekundärseite nur ein kleinerer Strom fließen. Ein Teil der Energie geht im Trafo als Wärme verloren.</div>
+
+  <div class="calc" data-check="U2=U1*N2/N1">
+    <h4>Beispiel 10: Spannung heraufsetzen</h4>
+    <p><b>Gegeben:</b> <span class="g">N1 = 500</span>; <span class="g">N2 = 1000</span>; <span class="g">U1 = 6 V</span></p>
+    <p><b>Gesucht:</b> Sekundärspannung <span class="f">U</span>₂</p>
+    <p><b>Formel:</b> <span class="f">U</span>₁ / <span class="f">U</span>₂ = <span class="f">N</span>₁ / <span class="f">N</span>₂ → <span class="f">U</span>₂ = <span class="f">U</span>₁ · <span class="f">N</span>₂ / <span class="f">N</span>₁</p>
+    <p><b>Rechnung:</b> <span class="f">U</span>₂ = 6 V · 1000 / 500 = 12 V</p>
+    <p><b>Antwort:</b> An der Sekundärspule liegt <span class="r">U2 = 12 V</span>.</p>
+  </div>
+  <div class="calc" data-check="N2=N1*U2/U1">
+    <h4>Beispiel 11: Windungszahl für ein Netzteil</h4>
+    <p><b>Gegeben:</b> <span class="g">U1 = 230 V</span>; <span class="g">U2 = 11,5 V</span>; <span class="g">N1 = 1000</span></p>
+    <p><b>Gesucht:</b> Windungszahl <span class="f">N</span>₂</p>
+    <p><b>Formel:</b> <span class="f">N</span>₂ = <span class="f">N</span>₁ · <span class="f">U</span>₂ / <span class="f">U</span>₁</p>
+    <p><b>Rechnung:</b> <span class="f">N</span>₂ = 1000 · 11,5 V / 230 V = 50</p>
+    <p><b>Antwort:</b> Die Sekundärspule braucht <span class="r">N2 = 50</span> Windungen.</p>
+  </div>
+  <div class="calc" data-check="U2=U1*N2/N1">
+    <h4>Beispiel 12: Klingeltransformator</h4>
+    <p><b>Gegeben:</b> <span class="g">U1 = 230 V</span>; <span class="g">N1 = 2300</span>; <span class="g">N2 = 80</span></p>
+    <p><b>Gesucht:</b> Sekundärspannung <span class="f">U</span>₂</p>
+    <p><b>Formel:</b> <span class="f">U</span>₂ = <span class="f">U</span>₁ · <span class="f">N</span>₂ / <span class="f">N</span>₁</p>
+    <p><b>Rechnung:</b> <span class="f">U</span>₂ = 230 V · 80 / 2300 = 8 V</p>
+    <p><b>Antwort:</b> Die Klingel bekommt <span class="r">U2 = 8 V</span>.</p>
+  </div>
+
+  <h3 id="trafo-exp">Experiment: Transformator</h3>
+  <p>Aufbau: Zwei Spulen auf einem geschlossenen U-Kern mit Joch. An die Primärspule kommt eine kleine Wechselspannung vom Netzgerät, an der Sekundärspule misst ein Spannungsmesser <span class="f">U</span>₂. Man tauscht die Spulen und vergleicht.</p>
+  <p class="no-print">Ergänze die fehlenden Werte (unbelasteter, idealer Transformator). <span class="score" id="tt-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="tt">
+    <tr><th><span class="f">N</span>₁</th><th><span class="f">N</span>₂</th><th><span class="f">U</span>₁ in V</th><th><span class="f">U</span>₂ in V</th></tr>
+    <tr><td>500</td><td>250</td><td>12</td><td data-num="6"><input type="number" step="any" aria-label="U2 Zeile 1"></td></tr>
+    <tr><td>200</td><td>1000</td><td>6</td><td data-num="30"><input type="number" step="any" aria-label="U2 Zeile 2"></td></tr>
+    <tr><td>1000</td><td data-num="100"><input type="number" step="any" aria-label="N2 Zeile 3"></td><td>230</td><td>23</td></tr>
+    <tr><td data-num="2300"><input type="number" step="any" aria-label="N1 Zeile 4"></td><td>50</td><td>230</td><td>5</td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="tt-check">Prüfen</button><button type="button" class="btn" id="tt-solve">Lösung zeigen</button></div>
+  <div class="box tipp"><strong class="label">💡 Messwerte im Experiment</strong>Im echten Versuch misst man für <span class="f">U</span>₂ meist etwas weniger als berechnet. Ein Teil der Energie wird in den Spulen und im Kern in Wärme umgewandelt, und nicht das ganze Magnetfeld erreicht die Sekundärspule.</div>
+
+  <h3>Anwendungen</h3>
+  <div class="grid">
+    <div class="card"><h4>🔌 Netzteile und Ladegeräte</h4><p>230 V aus der Steckdose werden auf wenige Volt heruntertransformiert.</p></div>
+    <div class="card"><h4>🔔 Klingeltrafo</h4><p>Die Türklingel arbeitet mit einer kleinen, ungefährlichen Spannung.</p></div>
+    <div class="card"><h4>🔥 Schweißen und Schmelzen</h4><p>Wenige Windungen auf der Sekundärseite: kleine Spannung, aber sehr große Stromstärke – der Draht wird glühend heiß.</p></div>
+    <div class="card"><h4>⚡ Fernleitungen</h4><p>Für den Transport über weite Strecken wird die Spannung stark erhöht, in Deutschland bis 380 kV (380 000 V).</p></div>
+  </div>
+
+  <h3>Warum Hochspannung für den Energietransport?</h3>
+  <figure>
+    <svg viewBox="0 0 640 150" role="img" aria-label="Energieübertragung: Kraftwerk, Trafo herauf, Hochspannungsleitung, Trafo herunter, Haushalt">
+      <g font-size="12" text-anchor="middle">
+        <rect x="10" y="45" width="90" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="55" y="68" font-weight="700">Kraftwerk</text><text x="55" y="84" class="mut">Generator</text>
+        <rect x="140" y="45" width="80" height="50" rx="8" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/><text x="180" y="68" font-weight="700">Trafo</text><text x="180" y="84" class="mut">herauf ↑</text>
+        <path d="M230 40 Q330 70 430 40" fill="none" stroke="var(--wire)" stroke-width="2.5"/><path d="M230 52 Q330 82 430 52" fill="none" stroke="var(--wire)" stroke-width="2.5"/>
+        <text x="330" y="105" font-weight="700">Hochspannungsleitung bis 380 kV</text><text x="330" y="122" class="mut">kleine Stromstärke → wenig Wärmeverlust</text>
+        <rect x="440" y="45" width="80" height="50" rx="8" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/><text x="480" y="68" font-weight="700">Trafo</text><text x="480" y="84" class="mut">herunter ↓</text>
+        <rect x="550" y="45" width="80" height="50" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/><text x="590" y="68" font-weight="700">Haushalt</text><text x="590" y="84" class="mut">230 V</text>
+        <path d="M100 70 H134" stroke="var(--accent)" stroke-width="3" marker-end="url(#pfeil)"/><path d="M220 70 H230 M430 70 H440" stroke="var(--wire)" stroke-width="2.5"/><path d="M520 70 H544" stroke="var(--accent)" stroke-width="3" marker-end="url(#pfeil)"/>
+      </g>
+      <defs><marker id="pfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--accent)"/></marker></defs>
+    </svg>
+    <figcaption>Vereinfachte Kette vom Kraftwerk zur Steckdose (in Wirklichkeit gibt es mehrere Spannungsebenen und Umspannwerke).</figcaption>
+  </figure>
+  <p>Die Leistung ist <span class="f">P</span> = <span class="f">U</span> · <span class="f">I</span>. Soll dieselbe Leistung übertragen werden, braucht man bei <strong>hoher Spannung</strong> nur eine <strong>kleine Stromstärke</strong>. Ein kleiner Strom erwärmt die langen Leitungen viel weniger – es geht weniger Energie verloren.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Transformator besteht aus Primärspule, Sekundärspule und geschlossenem Eisenkern. Er funktioniert nur mit Wechselspannung. Unbelastet gilt <span class="f">U</span>₁ / <span class="f">U</span>₂ = <span class="f">N</span>₁ / <span class="f">N</span>₂.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Test-Training: Widerstand, Leistung, Arbeit, Transformator</h2>
+  <p>Rechne erst selbst auf Papier, dann klappe die Lösung auf.</p>
+
+  <details><summary>1. Ein Toaster nimmt an 230 V eine Leistung von 920 W auf. Berechne Stromstärke und Widerstand.</summary>
+    <div class="loesung"><div class="calc" data-check="I=P/U;R=U/I">
+      <p><b>Gegeben:</b> <span class="g">P = 920 W</span>; <span class="g">U = 230 V</span></p>
+      <p><b>Gesucht:</b> <span class="f">I</span> und <span class="f">R</span></p>
+      <p><b>Formel:</b> <span class="f">I</span> = <span class="f">P</span> / <span class="f">U</span>; <span class="f">R</span> = <span class="f">U</span> / <span class="f">I</span></p>
+      <p><b>Rechnung:</b> <span class="f">I</span> = 920 W / 230 V = 4 A; <span class="f">R</span> = 230 V / 4 A = 57,5 Ω</p>
+      <p><b>Antwort:</b> Es fließen <span class="r">I = 4 A</span>, der Toaster hat <span class="r">R = 57,5 Ω</span>.</p></div></div></details>
+
+  <details><summary>2. Ein Föhn (2000 W) läuft 15 Minuten. Wie groß ist die elektrische Arbeit in kWh und in J?</summary>
+    <div class="loesung"><div class="calc" data-check="W=P*t">
+      <p><b>Gegeben:</b> <span class="g">P = 2000 W</span> = 2 kW; <span class="g">t = 15 min</span> = 0,25 h = 900 s</p>
+      <p><b>Gesucht:</b> Arbeit <span class="f">W</span></p>
+      <p><b>Formel:</b> <span class="f">W</span> = <span class="f">P</span> · <span class="f">t</span></p>
+      <p><b>Rechnung:</b> <span class="f">W</span> = 2 kW · 0,25 h = 0,5 kWh; <span class="f">W</span> = 2000 W · 900 s = 1 800 000 J</p>
+      <p><b>Antwort:</b> Der Föhn wandelt <span class="r">W = 0,5 kWh</span> um, das sind <span class="r">W = 1 800 000 J</span>.</p></div></div></details>
+
+  <details><summary>3. Ein Fernseher (100 W) läuft täglich 4 Stunden. Wie viel Energie braucht er in 30 Tagen, und was kostet das bei 0,35 € pro kWh?</summary>
+    <div class="loesung"><div class="calc" data-check="W=P*t*n;K=W*k">
+      <p><b>Gegeben:</b> <span class="g">P = 100 W</span> = 0,1 kW; <span class="g">t = 4 h</span> pro Tag; <span class="g">n = 30</span> Tage; <span class="g">k = 0,35 €/kWh</span></p>
+      <p><b>Gesucht:</b> <span class="f">W</span> und Kosten <span class="f">K</span></p>
+      <p><b>Formel:</b> <span class="f">W</span> = <span class="f">P</span> · <span class="f">t</span> · Anzahl der Tage; <span class="f">K</span> = <span class="f">W</span> · Preis</p>
+      <p><b>Rechnung:</b> <span class="f">W</span> = 0,1 kW · 4 h · 30 = 12 kWh; <span class="f">K</span> = 12 kWh · 0,35 €/kWh = 4,20 €</p>
+      <p><b>Antwort:</b> Der Fernseher braucht <span class="r">W = 12 kWh</span>, das kostet <span class="r">K = 4,20 €</span>.</p></div></div></details>
+
+  <details><summary>4. Zwei Lampen liegen an 230 V: Lampe A hat 40 W, Lampe B 100 W. Welche hat den größeren Widerstand?</summary>
+    <div class="loesung"><div class="calc" data-check="IA=PA/U;RA=U/IA;IB=PB/U;RB=U/IB">
+      <p><b>Gegeben:</b> <span class="g">U = 230 V</span>; <span class="g">PA = 40 W</span>; <span class="g">PB = 100 W</span></p>
+      <p><b>Gesucht:</b> Widerstände <span class="f">R</span><sub>A</sub> und <span class="f">R</span><sub>B</sub></p>
+      <p><b>Formel:</b> <span class="f">I</span> = <span class="f">P</span> / <span class="f">U</span>; <span class="f">R</span> = <span class="f">U</span> / <span class="f">I</span></p>
+      <p><b>Rechnung:</b> <span class="f">I</span><sub>A</sub> = 40 W / 230 V ≈ 0,1739 A; <span class="f">R</span><sub>A</sub> = 230 V / 0,1739 A ≈ 1323 Ω. <span class="f">I</span><sub>B</sub> = 100 W / 230 V ≈ 0,4348 A; <span class="f">R</span><sub>B</sub> = 230 V / 0,4348 A ≈ 529 Ω</p>
+      <p><b>Antwort:</b> Lampe A hat den größeren Widerstand: <span class="r">RA = 1323 Ω</span>, Lampe B nur <span class="r">RB = 529 Ω</span>. Kleinere Leistung bei gleicher Spannung heißt kleinerer Strom, also größerer Widerstand. (Zwischenwerte: <span class="r">IA = 0,174 A</span>, <span class="r">IB = 0,435 A</span>)</p></div></div></details>
+
+  <details><summary>5. Ein Gerät braucht in 2 Stunden 0,6 kWh. Welche Leistung hat es?</summary>
+    <div class="loesung"><div class="calc" data-check="P=W/t">
+      <p><b>Gegeben:</b> <span class="g">W = 0,6 kWh</span>; <span class="g">t = 2 h</span></p>
+      <p><b>Gesucht:</b> Leistung <span class="f">P</span></p>
+      <p><b>Formel:</b> <span class="f">W</span> = <span class="f">P</span> · <span class="f">t</span> → <span class="f">P</span> = <span class="f">W</span> / <span class="f">t</span></p>
+      <p><b>Rechnung:</b> <span class="f">P</span> = 0,6 kWh / 2 h = 0,3 kW = 300 W</p>
+      <p><b>Antwort:</b> Das Gerät hat eine Leistung von <span class="r">P = 300 W</span>.</p></div></div></details>
+
+  <details><summary>6. Ein Gerät im Stand-by braucht 5 W – rund um die Uhr, ein ganzes Jahr (8760 h). Was kostet das bei 0,35 € pro kWh?</summary>
+    <div class="loesung"><div class="calc" data-check="W=P*t;K=W*k">
+      <p><b>Gegeben:</b> <span class="g">P = 5 W</span> = 0,005 kW; <span class="g">t = 8760 h</span>; <span class="g">k = 0,35 €/kWh</span></p>
+      <p><b>Gesucht:</b> <span class="f">W</span> und Kosten <span class="f">K</span></p>
+      <p><b>Formel:</b> <span class="f">W</span> = <span class="f">P</span> · <span class="f">t</span>; <span class="f">K</span> = <span class="f">W</span> · Preis</p>
+      <p><b>Rechnung:</b> <span class="f">W</span> = 0,005 kW · 8760 h = 43,8 kWh; <span class="f">K</span> = 43,8 kWh · 0,35 €/kWh = 15,33 €</p>
+      <p><b>Antwort:</b> Der Stand-by-Betrieb braucht <span class="r">W = 43,8 kWh</span> und kostet <span class="r">K = 15,33 €</span> im Jahr.</p></div></div></details>
+
+  <details><summary>7. Rechne um: 2,5 kWh = ? J</summary>
+    <div class="loesung"><div class="calc" data-check="E=W">
+      <p><b>Gegeben:</b> <span class="g">W = 2,5 kWh</span>; 1 kWh = 3 600 000 J</p>
+      <p><b>Gesucht:</b> Energie in Joule</p>
+      <p><b>Rechnung:</b> 2,5 · 3 600 000 J = 9 000 000 J</p>
+      <p><b>Antwort:</b> <span class="r">E = 9 000 000 J</span></p></div></div></details>
+
+  <details><summary>8. Ein Trafo hat 600 Windungen auf der Primärseite und liegt an 230 V. Er soll 11,5 V liefern. Wie viele Windungen braucht die Sekundärspule?</summary>
+    <div class="loesung"><div class="calc" data-check="N2=N1*U2/U1">
+      <p><b>Gegeben:</b> <span class="g">N1 = 600</span>; <span class="g">U1 = 230 V</span>; <span class="g">U2 = 11,5 V</span></p>
+      <p><b>Gesucht:</b> <span class="f">N</span>₂</p>
+      <p><b>Formel:</b> <span class="f">N</span>₂ = <span class="f">N</span>₁ · <span class="f">U</span>₂ / <span class="f">U</span>₁</p>
+      <p><b>Rechnung:</b> <span class="f">N</span>₂ = 600 · 11,5 V / 230 V = 30</p>
+      <p><b>Antwort:</b> Die Sekundärspule braucht <span class="r">N2 = 30</span> Windungen.</p></div></div></details>
+
+  <details><summary>9. Wie ändert sich der Widerstand eines Drahtes, wenn er doppelt so lang ist? Und bei doppeltem Querschnitt?</summary>
+    <div class="loesung">Doppelte Länge → <strong>doppelter</strong> Widerstand. Doppelter Querschnitt → <strong>halber</strong> Widerstand.</div></details>
+
+  <details><summary>10. Warum funktioniert ein Transformator nicht mit Gleichspannung?</summary>
+    <div class="loesung">Gleichstrom erzeugt in der Primärspule ein <strong>konstantes</strong> Magnetfeld. Nur ein Magnetfeld, das sich <strong>ändert</strong>, induziert in der Sekundärspule eine Spannung. Also ist <span class="f">U</span>₂ = 0 V.</div></details>
+
+  <details><summary>11. Warum transportiert man elektrische Energie mit Hochspannung?</summary>
+    <div class="loesung">Für dieselbe Leistung (<span class="f">P</span> = <span class="f">U</span> · <span class="f">I</span>) braucht man bei hoher Spannung nur eine kleine Stromstärke. Ein kleiner Strom erwärmt die Leitungen weniger, es geht weniger Energie verloren.</div></details>
+
+  <details><summary>12. Wie schließt man Strommesser und Spannungsmesser an?</summary>
+    <div class="loesung">Strommesser <strong>in Reihe</strong> zum Bauteil, Spannungsmesser <strong>parallel</strong> zum Bauteil.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kenne Formelzeichen und Einheiten von U, I, R, P und W.</label></li>
+    <li><label><input type="checkbox"> Ich kann Strom- und Spannungsmesser richtig in einen Stromkreis schalten.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wovon der Widerstand eines Drahtes abhängt.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein I-U-Diagramm zeichnen und auswerten.</label></li>
+    <li><label><input type="checkbox"> Ich kann das ohmsche Gesetz in Worten formulieren und weiß, wann es gilt.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit R = U / I rechnen und nach U oder I umstellen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, warum die Glühlampe kein ohmscher Widerstand ist.</label></li>
+    <li><label><input type="checkbox"> Ich kann die elektrische Leistung mit P = U · I berechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die elektrische Arbeit mit W = P · t in kWh und J berechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Stromkosten berechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Aufbau eines Transformators beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, warum ein Trafo nur mit Wechselspannung funktioniert.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit U₁ / U₂ = N₁ / N₂ rechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann begründen, warum Fernleitungen mit Hochspannung arbeiten.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 05.12.2026. Erklärungen vereinfacht formuliert. Gerätewerte und der Strompreis sind gerundete Beispielwerte.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Physik Sachsen-Anhalt, Stand 01.08.2019 (Kompetenzschwerpunkte „Elektrische Ströme und ihre Wirkungen beeinflussen“ und „Bereitstellung und Übertragung elektrischer Energie untersuchen und vergleichen“): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_physik_01_08_2019.pdf">bildung-lsa.de</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Physik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function de(x, d) { // number -> German string with up to d decimals
+    var s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s.replace(".", ",");
+  }
+  function f1(x) { return (Math.round(x * 10) / 10).toString(); }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- Generic: choice buttons (sort / true-false) ----------
+  function choice(container, scoreEl, defaultLabels) {
+    var items = container.querySelectorAll(".sort-item");
+    function upd() {
+      if (!scoreEl) return;
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      scoreEl.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = it.querySelector(".sort-btns");
+      var labels = it.dataset.labels ? it.dataset.labels.split("|") : defaultLabels;
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+  choice($("tf"), $("tf-score"), ["richtig", "falsch"]);
+  choice($("mr").parentNode.parentNode, null, []);
+
+  // ---------- Generic: select fill-in (table cells or inline gaps) ----------
+  function shuffle(a) { // deterministic-free shuffle for options
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function selectFill(root, cells, optsFor, scoreEl, checkBtn, solveBtn) {
+    cells.forEach(function (c) {
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Auswahl");
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "– wählen –"; sel.appendChild(o0);
+      optsFor(c).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.a;
+      c.appendChild(sel); c.appendChild(ans);
+      sel.addEventListener("change", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) { var ok = c.querySelector("select").value === c.dataset.a; c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++; });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+  // units / symbols table
+  var fzCells = Array.prototype.slice.call(document.querySelectorAll("#fz td[data-a]"));
+  var SYM = ["U", "I", "R", "P", "W"], UNI = ["Volt (V)", "Ampere (A)", "Ohm (Ω)", "Watt (W)", "Kilowattstunde (kWh)"];
+  selectFill($("fz"), fzCells, function (c) { return c.cellIndex === 1 ? SYM.slice() : UNI.slice(); }, $("fz-score"), $("fz-check"), $("fz-solve"));
+  // gap text
+  var gapCells = Array.prototype.slice.call(document.querySelectorAll("#gap span[data-a]"));
+  selectFill($("gap"), gapCells, function (c) { return shuffle(c.dataset.opts.split("|")); }, $("gap-score"), $("gap-check"), $("gap-solve"));
+
+  // ---------- Generic: numeric fill-in ----------
+  function numFill(root, scoreEl, checkBtn, solveBtn) {
+    var cells = root.querySelectorAll("td[data-num]");
+    cells.forEach(function (c) {
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.num.replace(".", ",");
+      c.appendChild(ans);
+      c.querySelector("input").addEventListener("input", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) {
+        var v = parseFloat(String(c.querySelector("input").value).replace(",", "."));
+        var a = parseFloat(c.dataset.num);
+        var ok = isFinite(v) && Math.abs(v - a) <= Math.abs(a) * 0.01;
+        c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++;
+      });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+  numFill($("mr"), $("mr-score"), $("mr-check"), $("mr-solve"));
+  numFill($("tt"), $("tt-score"), $("tt-check"), $("tt-solve"));
+
+  // ---------- Order exercise ----------
+  (function () {
+    var list = $("ord");
+    var lis = Array.prototype.slice.call(list.children);
+    var order = [2, 5, 0, 4, 1, 3]; // fixed scrambled start so print and screen agree
+    order.forEach(function (i) { list.appendChild(lis[i]); });
+    lis.forEach(function (li) {
+      var up = document.createElement("button"); up.type = "button"; up.textContent = "↑"; up.className = "no-print"; up.setAttribute("aria-label", "nach oben");
+      var dn = document.createElement("button"); dn.type = "button"; dn.textContent = "↓"; dn.className = "no-print"; dn.setAttribute("aria-label", "nach unten");
+      up.addEventListener("click", function () { if (li.previousElementSibling) list.insertBefore(li, li.previousElementSibling); clear(); });
+      dn.addEventListener("click", function () { if (li.nextElementSibling) list.insertBefore(li.nextElementSibling, li); clear(); });
+      li.appendChild(up); li.appendChild(dn);
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ Platz " + li.dataset.pos; // shown in print
+      li.appendChild(ans);
+    });
+    function clear() { Array.prototype.forEach.call(list.children, function (li) { li.classList.remove("ok", "bad"); }); }
+    $("ord-check").addEventListener("click", function () {
+      var r = 0;
+      Array.prototype.forEach.call(list.children, function (li, i) { var ok = +li.dataset.pos === i + 1; li.classList.toggle("ok", ok); li.classList.toggle("bad", !ok); if (ok) r++; });
+      $("ord-score").textContent = r + " von 6 an der richtigen Stelle" + (r === 6 ? " 🎉" : "");
+    });
+  })();
+
+  // ---------- Click infos on SVG parts ----------
+  function partInfo(svg, out, texts) {
+    // pointerdown as well: animated SVGs re-render between mousedown and click
+    function h(e) {
+      var g = e.target.closest("[data-part]");
+      if (!g || !texts[g.dataset.part]) return;
+      out.innerHTML = texts[g.dataset.part];
+    }
+    svg.addEventListener("pointerdown", h);
+    svg.addEventListener("click", h);
+  }
+  partInfo($("schaltplan"), $("sp-info"), {
+    quelle: "<b>Spannungsquelle</b> (z. B. Netzgerät): Sie liefert die Spannung <i>U</i> – den „Antrieb“ für den Strom.",
+    ampere: "<b>Strommesser (Amperemeter)</b>: liegt <b>in Reihe</b>, damit der ganze Strom durch ihn fließt. Er misst die Stromstärke <i>I</i>.",
+    widerstand: "<b>Widerstand</b>: das Bauteil, dessen Widerstand <i>R</i> du bestimmen willst. Schaltzeichen: Rechteck.",
+    volt: "<b>Spannungsmesser (Voltmeter)</b>: liegt <b>parallel</b> zum Widerstand und misst die Spannung <i>U</i> an ihm."
+  });
+
+  // ---------- Wire lab: R = rho * l / A ----------
+  (function () {
+    var AS = [0.1, 0.2, 0.5, 1.0];
+    var MAT = { "0.017": "Kupfer", "0.10": "Eisen", "0.50": "Konstantan" };
+    var COL = { "0.017": "#c2702f", "0.10": "#7b8794", "0.50": "#b59b52" };
+    function upd() {
+      var l = +$("d-l").value, A = AS[+$("d-a").value], m = $("d-m").value, rho = parseFloat(m);
+      var R = rho * l / A;
+      $("d-l-o").textContent = de(l, 1) + " m";
+      $("d-a-o").textContent = de(A, 1) + " mm²";
+      var w = 40 + l * 85, th = 3 + A * 16;
+      $("draht-svg").innerHTML =
+        '<line x1="20" y1="45" x2="' + (20 + w) + '" y2="45" stroke="' + COL[m] + '" stroke-width="' + th + '" stroke-linecap="round"/>' +
+        '<text x="20" y="20" font-size="13" class="mut">' + MAT[m] + 'draht, ' + de(l, 1) + ' m lang, ' + de(A, 1) + ' mm² Querschnitt</text>' +
+        '<text x="20" y="82" font-size="12" class="mut">Draht nicht maßstäblich</text>';
+      $("d-r").textContent = "R = " + de(R, 3) + " Ω";
+      $("d-cap").textContent = "R = ρ · l / A = " + de(rho, 3) + " Ω·mm²/m · " + de(l, 1) + " m / " + de(A, 1) + " mm² ≈ " + de(R, 3) + " Ω";
+    }
+    ["d-l", "d-a", "d-m"].forEach(function (id) { $(id).addEventListener("input", upd); $(id).addEventListener("change", upd); });
+    upd();
+  })();
+
+  // ---------- Circuit simulator + I-U diagram ----------
+  (function () {
+    var mode = "ohm", data = [], showLine = false;
+    var COLORS = ["#c2410c", "#2563a8", "#1f8a57", "#9333ea", "#b45309", "#0e7490", "#be185d", "#4d7c0f", "#6d28d9", "#0f766e"];
+    function cur(U, R) { return mode === "ohm" ? U / R : (U <= 0 ? 0 : 0.5 * Math.pow(U / 12, 0.6)); }
+    function key() { return mode === "ohm" ? "R = " + $("sim-R").value + " Ω" : "Glühlampe"; }
+    function colorOf(k) {
+      if (k === "Glühlampe") return "#a16207";
+      var r = parseInt(k.slice(4), 10); return COLORS[(r / 10 - 1) % COLORS.length];
+    }
+    function drawCircuit(U, I) {
+      var P = U * I, g = Math.min(1, Math.sqrt(P / 14.4));
+      $("sim-svg").innerHTML =
+        '<g fill="none" stroke="var(--wire)" stroke-width="2.5"><path d="M60 100 V40 H184 M216 40 H330 V97 M330 133 V190 H60 V128"/><path d="M330 62 H385 V99 M385 131 V168 H330"/></g>' +
+        '<line x1="42" y1="100" x2="78" y2="100" stroke="var(--wire)" stroke-width="3"/><line x1="51" y1="114" x2="69" y2="114" stroke="var(--wire)" stroke-width="7"/><line x1="60" y1="114" x2="60" y2="128" stroke="var(--wire)" stroke-width="2.5"/>' +
+        '<text x="14" y="120" font-size="15" font-weight="700" class="acc">' + de(U, 1) + ' V</text>' +
+        (mode === "ohm"
+          // resistor symbol; red tint = it gets warm (electrical energy -> heat)
+          ? '<rect x="319" y="97" width="22" height="36" rx="2" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/>' +
+            '<rect x="321" y="99" width="18" height="32" fill="#ef4444" fill-opacity="' + (0.85 * g).toFixed(2) + '"/>' +
+            (g > 0.2 ? '<text x="300" y="150" text-anchor="end" font-size="11" class="mut">wird warm</text>' : '')
+          // incandescent lamp symbol with glow
+          : '<circle cx="330" cy="115" r="' + (22 + 26 * g) + '" fill="var(--glow)" opacity="' + (0.15 + 0.6 * g).toFixed(2) + '"' + (g === 0 ? ' style="display:none"' : '') + '/>' +
+            '<circle cx="330" cy="115" r="18" fill="' + (g > 0 ? "var(--glow)" : "var(--card)") + '" fill-opacity="' + (0.25 + 0.75 * g).toFixed(2) + '" stroke="var(--wire)" stroke-width="2.5"/>' +
+            '<path d="M317 102 L343 128 M343 102 L317 128" stroke="var(--wire)" stroke-width="2"/>') +
+        '<circle cx="200" cy="40" r="16" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/><text x="200" y="46" text-anchor="middle" font-size="16" font-weight="700">A</text>' +
+        '<text x="200" y="80" text-anchor="middle" font-size="15" font-weight="700" class="acc">' + de(I, 3) + ' A</text>' +
+        '<circle cx="385" cy="115" r="16" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/><text x="385" y="121" text-anchor="middle" font-size="16" font-weight="700">V</text>' +
+        '<text x="330" y="222" text-anchor="middle" font-size="12" class="mut">' + (mode === "ohm" ? "Widerstand R = " + $("sim-R").value + " Ω" : "Glühlampe 12 V / 0,5 A") + '</text>';
+    }
+    var X0 = 50, X1 = 380, Y0 = 260, Y1 = 20;
+    function xs(U) { return X0 + U / 12 * (X1 - X0); }
+    function ys(I) { return Y0 - I / 1.2 * (Y0 - Y1); }
+    function drawDiagram() {
+      var s = "";
+      for (var u = 0; u <= 12; u++) s += '<line x1="' + xs(u) + '" y1="' + Y1 + '" x2="' + xs(u) + '" y2="' + Y0 + '" stroke="var(--border)"/>';
+      for (var k = 0; k <= 12; k++) s += '<line x1="' + X0 + '" y1="' + ys(k / 10) + '" x2="' + X1 + '" y2="' + ys(k / 10) + '" stroke="var(--border)"/>';
+      s += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + (X1 + 8) + '" y2="' + Y0 + '" stroke="var(--text)" stroke-width="2"/>';
+      s += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + X0 + '" y2="' + (Y1 - 8) + '" stroke="var(--text)" stroke-width="2"/>';
+      for (u = 0; u <= 12; u += 2) s += '<text x="' + xs(u) + '" y="' + (Y0 + 16) + '" text-anchor="middle" font-size="11">' + u + '</text>';
+      for (k = 0; k <= 12; k += 2) s += '<text x="' + (X0 - 6) + '" y="' + (ys(k / 10) + 4) + '" text-anchor="end" font-size="11">' + de(k / 10, 1) + '</text>';
+      s += '<text x="' + (X1 + 4) + '" y="' + (Y0 + 32) + '" text-anchor="end" font-size="12" font-weight="700">U in V</text>';
+      s += '<text x="' + (X0 + 6) + '" y="' + (Y1 - 6) + '" font-size="12" font-weight="700">I in A</text>';
+      var groups = {};
+      data.forEach(function (d) { (groups[d.k] = groups[d.k] || []).push(d); });
+      var legend = 0;
+      Object.keys(groups).forEach(function (k) {
+        var c = colorOf(k), pts = groups[k].slice().sort(function (a, b) { return a.U - b.U; });
+        if (showLine && pts.length >= 2) {
+          if (k === "Glühlampe") {
+            var path = "M" + xs(0) + " " + ys(0);
+            for (var uu = 0.25; uu <= 12.001; uu += 0.25) path += " L" + xs(uu).toFixed(1) + " " + ys(0.5 * Math.pow(uu / 12, 0.6)).toFixed(1);
+            s += '<path d="' + path + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-dasharray="5 4"/>';
+          } else {
+            var R = parseInt(k.slice(4), 10), uEnd = Math.min(12, 1.2 * R);
+            s += '<line x1="' + xs(0) + '" y1="' + ys(0) + '" x2="' + xs(uEnd) + '" y2="' + ys(uEnd / R) + '" stroke="' + c + '" stroke-width="2" stroke-dasharray="5 4"/>';
+          }
+        }
+        pts.forEach(function (d) { s += '<circle cx="' + xs(d.U).toFixed(1) + '" cy="' + ys(d.I).toFixed(1) + '" r="4.5" fill="' + c + '"/>'; });
+        s += '<rect x="' + (X1 - 112) + '" y="' + (Y1 + 6 + legend * 17) + '" width="10" height="10" fill="' + c + '"/><text x="' + (X1 - 98) + '" y="' + (Y1 + 15 + legend * 17) + '" font-size="11">' + k + '</text>';
+        legend++;
+      });
+      if (!data.length) s += '<text x="' + ((X0 + X1) / 2) + '" y="' + ((Y0 + Y1) / 2) + '" text-anchor="middle" font-size="13" class="mut">Noch keine Messwerte – tippe auf „Messen“</text>';
+      $("iu-svg").innerHTML = s;
+      var tb = "";
+      data.forEach(function (d) { tb += "<tr><td style='text-align:left'>" + d.k + "</td><td>" + de(d.U, 1) + "</td><td>" + de(d.I, 3) + "</td><td>" + (d.I > 0 ? de(d.U / d.I, 1) : "–") + "</td></tr>"; });
+      $("iu-table").querySelector("tbody").innerHTML = tb;
+    }
+    function upd() {
+      var U = +$("sim-U").value, R = +$("sim-R").value, I = cur(U, R);
+      $("sim-U-o").textContent = U + " V";
+      $("sim-R-o").textContent = mode === "ohm" ? R + " Ω" : "–";
+      $("sim-R").disabled = mode !== "ohm";
+      $("sim-u").textContent = "U = " + de(U, 1) + " V";
+      $("sim-i").textContent = "I = " + de(I, 3) + " A";
+      $("sim-r").textContent = "U / I = " + (I > 0 ? de(U / I, 1) + " Ω" : "–");
+      $("sim-p").textContent = "P = " + de(U * I, 2) + " W";
+      drawCircuit(U, I);
+    }
+    function measure(U) {
+      var k = key(), R = +$("sim-R").value, I = cur(U, R);
+      data = data.filter(function (d) { return !(d.k === k && d.U === U); });
+      data.push({ k: k, U: U, I: I }); // table shows I rounded, U/I from the exact model value
+    }
+    $("sim-U").addEventListener("input", upd);
+    $("sim-R").addEventListener("input", upd);
+    $("sim-measure").addEventListener("click", function () { measure(+$("sim-U").value); drawDiagram(); });
+    $("sim-series").addEventListener("click", function () { for (var u = 0; u <= 12; u += 2) measure(u); drawDiagram(); });
+    $("sim-clear").addEventListener("click", function () { data = []; drawDiagram(); });
+    $("iu-line").addEventListener("click", function () { showLine = !showLine; this.setAttribute("aria-pressed", showLine); drawDiagram(); });
+    function setMode(m) { mode = m; $("sim-mode-ohm").setAttribute("aria-pressed", m === "ohm"); $("sim-mode-lamp").setAttribute("aria-pressed", m === "lamp"); upd(); }
+    $("sim-mode-ohm").addEventListener("click", function () { setMode("ohm"); });
+    $("sim-mode-lamp").addEventListener("click", function () { setMode("lamp"); });
+    upd(); drawDiagram();
+    // print: an empty diagram would only show the hint, so print a sample series with its line
+    function forPrint() { if (!data.length) { for (var u = 0; u <= 12; u += 2) measure(u); showLine = true; drawDiagram(); } }
+    window.addEventListener("beforeprint", forPrint);
+    if (window.matchMedia) { var pm = window.matchMedia("print"); var h = function (e) { if (e.matches) forPrint(); }; if (pm.addEventListener) pm.addEventListener("change", h); else if (pm.addListener) pm.addListener(h); }
+  })();
+
+  // ---------- Formula triangle ----------
+  (function () {
+    var F = { U: "U = R · I", R: "R = U / I", I: "I = U / R" };
+    var svg = $("tri");
+    svg.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-v]"); if (!g) return;
+      svg.querySelectorAll("[data-v] circle").forEach(function (c) { c.setAttribute("fill", "transparent"); });
+      g.querySelector("circle").setAttribute("fill", "var(--accent)");
+      g.querySelector("circle").setAttribute("fill-opacity", ".35");
+      $("tri-out").textContent = F[g.dataset.v];
+    });
+  })();
+
+  // ---------- Devices: current at 230 V ----------
+  document.querySelectorAll("#geraete .dev").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var P = +b.dataset.p, I = P / 230;
+      $("dev-info").innerHTML = "<b>" + b.querySelector("h4").textContent + "</b>: I = P / U = " + de(P, 0) + " W / 230 V ≈ <b>" + de(I, 3) + " A</b>" + (I < 1 ? " = " + de(I * 1000, 0) + " mA" : "");
+    });
+  });
+
+  // ---------- Cost calculator ----------
+  (function () {
+    function num(id) { return parseFloat(String($(id).value).replace(",", ".")); }
+    function upd() {
+      var dev = $("k-dev").value;
+      if (dev !== "own") $("k-p").value = dev;
+      $("k-p").disabled = dev !== "own";
+      var P = num("k-p"), h = num("k-h"), n = num("k-n"), k = num("k-k");
+      if (![P, h, n, k].every(function (v) { return isFinite(v) && v >= 0; })) { $("k-out").textContent = "Bitte alle Felder mit Zahlen ausfüllen."; return; }
+      var W = P / 1000 * h * n, K = W * k;
+      $("k-out").innerHTML = "<b>W</b> = P · t · Tage = " + de(P / 1000, 4) + " kW · " + de(h, 2) + " h · " + de(n, 0) + " = <b>" + de(W, 2) + " kWh</b><br>" +
+        "<b>Kosten</b> = " + de(W, 2) + " kWh · " + de(k, 2) + " €/kWh ≈ <b>" + (K < 1 ? de(K * 100, 1) + " ct" : (Math.round(K * 100) / 100).toFixed(2).replace(".", ",") + " €") + "</b>";
+    }
+    ["k-dev", "k-p", "k-h", "k-n", "k-k"].forEach(function (id) { $(id).addEventListener("input", upd); $(id).addEventListener("change", upd); });
+    upd();
+  })();
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = $(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    allAnims.push(function () { running = false; started = true; t = 1; show(); setBtn(); }); // no auto-restart after print
+    return { redraw: show };
+  }
+  function toEnd() { allAnims.forEach(function (f) { f(); }); }
+  window.addEventListener("beforeprint", toEnd);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+
+  // ---------- Animation: three electricity meters, 10 minutes ----------
+  var DEV = [{ n: "Wasserkocher", p: 2000 }, { n: "Handy-Ladegerät", p: 10 }, { n: "LED-Lampe", p: 7 }];
+  var TMIN = 10, REV_PER_KWH = 75;
+  anim("anim-zaehler", {
+    dauer: 12000,
+    frame: function (t) {
+      var s = "", min = t * TMIN;
+      DEV.forEach(function (d, i) {
+        var cx = 70 + i * 140, wh = d.p * min / 60, rev = wh / 1000 * REV_PER_KWH, a = rev * 2 * Math.PI;
+        s += '<rect x="' + (cx - 58) + '" y="14" width="116" height="120" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>';
+        s += '<rect x="' + (cx - 40) + '" y="26" width="80" height="22" rx="3" fill="var(--bg)" stroke="var(--border)"/>';
+        s += '<text x="' + cx + '" y="42" text-anchor="middle" font-size="13" font-weight="700" style="font-variant-numeric:tabular-nums">' + de(wh, wh < 10 ? 2 : 0) + ' Wh</text>';
+        s += '<ellipse cx="' + cx + '" cy="92" rx="40" ry="12" fill="var(--core)" opacity=".5"/>';
+        var mx = cx + 40 * Math.sin(a), my = 92 + 12 * Math.cos(a), front = Math.cos(a) > 0;
+        s += '<rect x="' + (mx - 3).toFixed(1) + '" y="' + (my - 4).toFixed(1) + '" width="6" height="8" fill="#dc2626" opacity="' + (front ? 1 : 0.35) + '"/>';
+        s += '<text x="' + cx + '" y="124" text-anchor="middle" font-size="11" class="mut">' + de(rev, 2) + ' Umdrehungen</text>';
+        s += '<text x="' + cx + '" y="156" text-anchor="middle" font-size="13" font-weight="700">' + d.n + '</text>';
+        s += '<text x="' + cx + '" y="174" text-anchor="middle" font-size="12" class="mut">P = ' + d.p + ' W</text>';
+      });
+      s += '<text x="210" y="200" text-anchor="middle" font-size="13" font-weight="700" class="acc">t = ' + de(min, 1) + ' min</text>';
+      return s;
+    },
+    text: function (t) {
+      var min = t * TMIN;
+      if (t < 1) return "Nach " + de(min, 1) + " min: Der Wasserkocher hat schon " + de(2000 * min / 60, 0) + " Wh umgewandelt, die LED-Lampe erst " + de(7 * min / 60, 2) + " Wh.";
+      return "Nach 10 min: Wasserkocher 333 Wh = 0,33 kWh, Ladegerät 1,7 Wh, LED-Lampe 1,2 Wh. Für 1 kWh bräuchte die LED-Lampe etwa 143 Stunden.";
+    }
+  });
+
+  // ---------- Animation: transformer ----------
+  var NS = [50, 100, 250, 500, 1000, 2000];
+  var tr = { ac: true };
+  function trVals() {
+    var N1 = NS[+$("tr-n1").value], N2 = NS[+$("tr-n2").value], U1 = +$("tr-u1").value;
+    return { N1: N1, N2: N2, U1: U1, U2: tr.ac ? U1 * N2 / N1 : 0 };
+  }
+  function loopsFor(N) { return [3, 4, 6, 8, 11, 14][NS.indexOf(N)]; }
+  var trAnim = anim("anim-trafo", {
+    dauer: 8000,
+    frame: function (t) {
+      var v = trVals(), ph = t * 2 * 2 * Math.PI; // two periods
+      var u1 = tr.ac ? Math.sin(ph) : 1, flux = tr.ac ? -Math.cos(ph) : 1, u2 = tr.ac ? Math.sin(ph) : 0;
+      var s = "";
+      var fa = Math.abs(flux);
+      // core
+      s += '<g data-part="kern"><path d="M110 30 H310 V190 H110 Z M140 60 V160 H280 V60 Z" fill-rule="evenodd" fill="var(--core)" fill-opacity="' + (0.45 + 0.4 * fa).toFixed(2) + '" stroke="var(--wire)" stroke-width="1.5"/>';
+      // flux arrows along the core (direction = sign of flux)
+      var dir = flux >= 0 ? 1 : -1;
+      [[180, 45, dir], [240, 45, dir], [180, 175, -dir], [240, 175, -dir]].forEach(function (a) {
+        s += '<path d="M' + (a[0] - 14 * a[2]) + ' ' + a[1] + ' L' + (a[0] + 10 * a[2]) + ' ' + a[1] + ' M' + (a[0] + 10 * a[2]) + ' ' + a[1] + ' l' + (-7 * a[2]) + ' -5 M' + (a[0] + 10 * a[2]) + ' ' + a[1] + ' l' + (-7 * a[2]) + ' 5" stroke="#2563a8" stroke-width="3" fill="none" opacity="' + (0.15 + 0.85 * fa).toFixed(2) + '"/>';
+      });
+      s += '<text x="210" y="112" text-anchor="middle" font-size="12" class="mut">Eisenkern</text>';
+      s += '<text x="210" y="128" text-anchor="middle" font-size="11" class="mut">Magnetfeld ' + (tr.ac ? "ändert sich" : "bleibt gleich") + '</text></g>';
+      // coils
+      function coil(x, n, col, part) {
+        var c = '<g data-part="' + part + '"><rect x="' + (x - 22) + '" y="58" width="44" height="104" fill="transparent"/>';
+        for (var i = 0; i < n; i++) {
+          var y = 64 + i * (92 / Math.max(1, n - 1));
+          c += '<path d="M' + (x - 19) + ' ' + y.toFixed(1) + ' L' + (x + 19) + ' ' + (y + 5).toFixed(1) + '" stroke="' + col + '" stroke-width="3.5" stroke-linecap="round"/>';
+        }
+        return c + "</g>";
+      }
+      s += coil(125, loopsFor(v.N1), "#c2410c", "primaer");
+      s += coil(295, loopsFor(v.N2), "#1f8a57", "sekundaer");
+      // leads
+      s += '<path d="M106 64 H50 V95 M106 160 H50 V125" fill="none" stroke="var(--wire)" stroke-width="2"/>';
+      s += '<path d="M314 64 H370 V95 M314 160 H370 V125" fill="none" stroke="var(--wire)" stroke-width="2"/>';
+      s += '<g data-part="quelle"><circle cx="50" cy="110" r="15" fill="var(--card)" stroke="var(--wire)" stroke-width="2"/><text x="50" y="116" text-anchor="middle" font-size="16" font-weight="700">' + (tr.ac ? "~" : "=") + '</text></g>';
+      s += '<g data-part="volt"><circle cx="370" cy="110" r="15" fill="var(--card)" stroke="var(--wire)" stroke-width="2"/><text x="370" y="116" text-anchor="middle" font-size="15" font-weight="700">V</text></g>';
+      s += '<text x="125" y="22" text-anchor="middle" font-size="12" font-weight="700" style="fill:#c2410c">N₁ = ' + v.N1 + '</text>';
+      s += '<text x="295" y="22" text-anchor="middle" font-size="12" font-weight="700" style="fill:#1f8a57">N₂ = ' + v.N2 + '</text>';
+      s += '<text x="20" y="150" font-size="12" font-weight="700">U₁</text><text x="388" y="150" font-size="12" font-weight="700">U₂</text>';
+      // oscilloscope
+      var oy = 300, oh = 60, ox0 = 40, ox1 = 400, maxU = Math.max(v.U1, v.U2, 0.001);
+      s += '<rect x="30" y="220" width="380" height="155" rx="8" fill="var(--bg)" stroke="var(--border)"/>';
+      s += '<line x1="' + ox0 + '" y1="' + oy + '" x2="' + ox1 + '" y2="' + oy + '" stroke="var(--muted)" stroke-width="1"/>';
+      s += '<text x="' + ox1 + '" y="' + (oy + 14) + '" text-anchor="end" font-size="10" class="mut">Zeit →</text>';
+      function trace(amp, col, upTo, dash, ac) {
+        var p = "";
+        for (var i = 0; i <= 120; i++) {
+          var tt = i / 120; if (tt > upTo + 1e-9) break;
+          var val = ac ? Math.sin(tt * 4 * Math.PI) : 1;
+          var x = ox0 + tt * (ox1 - ox0), y = oy - (amp / maxU) * oh * val;
+          p += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+        }
+        return p ? '<path d="' + p + '" fill="none" stroke="' + col + '" stroke-width="' + (dash ? 1.5 : 2.5) + '"' + (dash ? ' stroke-dasharray="3 3" opacity=".5"' : "") + '/>' : "";
+      }
+      s += trace(v.U1, "#c2410c", 1, true, tr.ac) + trace(v.U2, "#1f8a57", 1, true, tr.ac);
+      s += trace(v.U1, "#c2410c", t, false, tr.ac) + trace(v.U2, "#1f8a57", t, false, tr.ac);
+      var cx = ox0 + t * (ox1 - ox0);
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + (oy - v.U1 / maxU * oh * u1).toFixed(1) + '" r="4" fill="#c2410c"/>';
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + (oy - v.U2 / maxU * oh * (tr.ac ? u2 : 0)).toFixed(1) + '" r="4" fill="#1f8a57"/>';
+      s += '<text x="44" y="236" font-size="11" font-weight="700" style="fill:#c2410c">U₁ (Primärspule)</text>';
+      s += '<text x="400" y="236" text-anchor="end" font-size="11" font-weight="700" style="fill:#1f8a57">U₂ (Sekundärspule)</text>';
+      return s;
+    },
+    text: function (t) {
+      var v = trVals();
+      if (!tr.ac) return "Gleichspannung: Das Magnetfeld im Kern ist konstant. Es ändert sich nichts – deshalb wird keine Spannung induziert, U₂ = 0 V.";
+      var kind = v.N2 > v.N1 ? "heraufgesetzt" : v.N2 < v.N1 ? "heruntergesetzt" : "nicht verändert";
+      return "Wechselspannung: Das Magnetfeld ändert ständig Stärke und Richtung (blaue Pfeile) und induziert in der Sekundärspule U₂. Die Spannung wird " + kind + ".";
+    }
+  });
+  function trUpd() {
+    var v = trVals();
+    $("tr-n1-o").textContent = v.N1; $("tr-n2-o").textContent = v.N2;
+    $("tr-out").textContent = tr.ac ? "U₂ = U₁ · N₂ / N₁ = " + de(v.U1, 1) + " V · " + v.N2 + " / " + v.N1 + " = " + de(v.U2, 2) + " V" : "Gleichspannung: U₂ = 0 V";
+    trAnim.redraw();
+  }
+  ["tr-n1", "tr-n2", "tr-u1"].forEach(function (id) { $(id).addEventListener("input", trUpd); $(id).addEventListener("change", trUpd); });
+  $("tr-ac").addEventListener("click", function () { tr.ac = true; this.setAttribute("aria-pressed", "true"); $("tr-dc").setAttribute("aria-pressed", "false"); trUpd(); });
+  $("tr-dc").addEventListener("click", function () { tr.ac = false; this.setAttribute("aria-pressed", "true"); $("tr-ac").setAttribute("aria-pressed", "false"); trUpd(); });
+  trUpd();
+  partInfo($("anim-trafo").querySelector("svg"), $("tr-info"), {
+    primaer: "<b>Primärspule</b> (Eingangsspule, N₁ Windungen): An ihr liegt die Wechselspannung U₁. Der Wechselstrom erzeugt ein sich änderndes Magnetfeld.",
+    kern: "<b>Eisenkern</b>: geschlossen und aus dünnen Blechen. Er leitet das Magnetfeld von der Primär- zur Sekundärspule.",
+    sekundaer: "<b>Sekundärspule</b> (Ausgangsspule, N₂ Windungen): Das sich ändernde Magnetfeld induziert hier die Spannung U₂.",
+    quelle: "<b>Spannungsquelle</b>: Ein Trafo braucht <b>Wechselspannung</b> (~). Bei Gleichspannung (=) entsteht keine Spannung U₂.",
+    volt: "<b>Spannungsmesser</b> an der Sekundärspule: zeigt U₂. Kein Gerät angeschlossen – der Trafo ist unbelastet."
+  });
+
+  // ---------- Checklist ----------
+  (function () {
+    var boxes = document.querySelectorAll("#checklist input"), KEY = "physik9-elektrizitaet-check", saved = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+    boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+    function upd() {
+      var st = [], done = 0;
+      boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+      $("bar").style.width = (done / boxes.length * 100) + "%";
+      $("ptext").textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    upd();
+  })();
+})();
+</script>
+</body>
+</html>
