@@ -309,9 +309,11 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
   /* keep task intro, instruction and definition lists with the following items */
   ul.defs,.task>p,.part>p{break-inside:avoid}
   ul.defs,.task>p,.part>p{break-after:avoid}
-  /* choice parts and .keep blocks may break between rows - otherwise a long one
-     with its figure leaves page 1 empty; write-in parts (.open) stay whole */
-  .keep,.part:not(.open){break-inside:auto!important}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
   thead{display:table-header-group}
 }
 </style>
@@ -355,9 +357,10 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
         text += t.nodeValue + " ";
       }
       if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
-      // print one shared list per task, not after every field
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list
       var key = opts.join("|");
-      if (shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      if (!sel.closest("#aufgabe-1") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
       shown.push({ box: box, key: key });
       span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
     });
