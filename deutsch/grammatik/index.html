@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammatik und Rechtschreibung</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --text: #1f2430; --muted: #566170;
+    --accent: #2f6fdf; --accent-soft: #e6eefc;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --purple: #7a4bc4; --purple-soft: #efe7fb;
+    --border: #d9dfea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121722; --card: #1b2130; --text: #e6eaf0; --muted: #9fa9b8;
+      --accent: #6b9cff; --accent-soft: #222d45;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --purple: #b99af0; --purple-soft: #2c2342;
+      --border: #2f3747;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #1f4fae, #2f6fdf); color: #fff; padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  .crumbs { font-size: .95rem; margin-bottom: .7rem; opacity: .9; }
+  .crumbs a { color: inherit; text-decoration: underline; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 90px; }
+  h3[id], .info-fig[id] { scroll-margin-top: 90px; }
+  @media (max-width: 500px) { section { padding: 1.1rem .9rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin: 1.4rem 0 .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .grid.small { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .7rem; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+         background: var(--accent-soft); color: var(--accent); margin-right: .3rem; }
+  .unterricht li { margin: .3rem 0; }
+  .unterricht li::marker { color: var(--accent); }
+
+  /* figures */
+  .figwrap { margin: 1rem 0; }
+  .fig { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+  .fig text { font-family: inherit; fill: var(--text); }
+  .fig .muted { fill: var(--muted); }
+  .fig .acc { fill: var(--accent); }
+  .fig .hot { cursor: pointer; }
+  .fig .hot:focus { outline: none; }
+  .fig .hot:focus-visible .hl, .fig .hot:hover .hl { stroke: var(--orange); stroke-width: 3; }
+  .fig .hot.sel .hl { stroke: var(--orange); stroke-width: 3.5; }
+  .hint { font-size: .9rem; color: var(--muted); margin: .2rem 0 .4rem; text-align: center; }
+  .info-panel { border: 1px solid var(--border); border-left: 5px solid var(--orange); border-radius: 10px;
+                background: var(--orange-soft); padding: .7rem 1rem; margin: .6rem 0 1rem; min-height: 3.2em; }
+  .info-panel h4 { margin: 0 0 .25rem; }
+  .info-panel p { margin: .2rem 0; }
+  .info-list { display: none; }
+  .info-list > div { margin: .4rem 0; }
+  .info-list dt { font-weight: 700; }
+  .info-list dd { margin: 0 0 .3rem; }
+  .print-only { display: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: .4rem 0; }
+
+  /* buttons and exercises */
+  .btn, .sort-btns button, .chips button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .btn.primary, .chips button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  .drill .row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; padding: .5rem .3rem;
+                border-top: 1px solid var(--border); }
+  .drill .row > span { min-width: 0; }
+  .drill select, .drill input[type=text] { font: inherit; font-size: .95rem; padding: .2rem .4rem; border-radius: 6px;
+                border: 1px solid var(--border); background: var(--card); color: var(--text); max-width: 100%; }
+  .drill input[type=text] { width: 9.5rem; }
+  .drill input.w-s { width: 6.5rem; }
+  .drill .ok { border-color: var(--green); background: var(--green-soft); }
+  .drill .bad { border-color: var(--red); background: var(--red-soft); }
+  .drill .mark { font-weight: 700; width: 1.2rem; display: inline-block; }
+  .drill .mark.ok { color: var(--green); background: none; } .drill .mark.bad { color: var(--red); background: none; }
+  .print-ans { display: none; }
+  .fill-table { display: grid; gap: .4rem; }
+  .fill-table .row { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: .4rem; border-top: 1px solid var(--border); padding: .4rem 0; align-items: center; }
+  .fill-table .row.head { font-weight: 700; color: var(--accent); border-top: 0; }
+  .fill-table .cell { display: flex; align-items: center; gap: .2rem; min-width: 0; }
+  .fill-table .cell input[type=text] { flex: 1 1 auto; min-width: 0; width: 100%; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .chips button[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1220; }
+  }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* flip cards */
+  .flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .flip { font: inherit; cursor: pointer; min-height: 4.6rem; border-radius: 12px; border: 1px solid var(--border);
+          background: var(--bg); color: var(--text); padding: .5rem; text-align: center; display: flex; align-items: center; justify-content: center; }
+  .flip .back { display: none; color: var(--accent); }
+  .flip .front { font-weight: 700; }
+  .flip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .flip[aria-pressed="true"] .front { display: none; }
+  .flip[aria-pressed="true"] .back { display: block; }
+
+  /* animation */
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  footer a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; border: 0; padding: .5rem 0; }
+    .figwrap, .card, .box { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .print-only { display: block !important; }
+    .anim-live, .info-panel { display: none !important; }
+    .info-list { display: block !important; font-size: .9rem; }
+    .flip .back { display: block !important; }
+    .flip .front { display: block !important; }
+    .flip { flex-direction: column; }
+    .print-ans { display: inline !important; font-weight: 700; color: #1f8a57; }
+  }
+  @media (max-width: 420px) {
+    .grid.small .card { padding: .7rem .65rem; }
+    .grid.small .card h4 { font-size: 1rem; overflow-wrap: anywhere; }
+  }
+
+  /* SVG building blocks (gen.mjs) */
+  .fig .c-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .fig .c-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+  .fig .c-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 1.5; }
+  .fig .c-purple { fill: var(--purple-soft); stroke: var(--purple); stroke-width: 1.5; }
+  .fig .c-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+  .fig .c-plain { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+  .fig .dash { stroke-dasharray: 5 3; }
+  .fig .hi { fill: var(--red); font-weight: 800; }
+  .fig .or { fill: var(--orange); } .fig .gr { fill: var(--green); } .fig .rd { fill: var(--red); }
+  .fig text.w { fill: #fff; }
+  .fig .ln { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+  .fig .ln-soft { stroke: var(--border); stroke-width: 2; }
+  .fig .arr-f { fill: var(--muted); }
+  .fig .axis { stroke: var(--text); stroke-width: 2.5; }
+  .fig .now { stroke: var(--accent); stroke-width: 3; }
+  .fig .brace { fill: none; stroke: var(--orange); stroke-width: 2.5; }
+  .fig .ev1 { fill: var(--orange); } .fig .ev2 { fill: var(--accent); }
+  @media (prefers-color-scheme: dark) { .fig text.w { fill: #0c1220; } }
+  .fig .hot:focus-visible .hl, .fig .hot:hover .hl, .fig .hot.sel .hl { stroke: var(--orange); stroke-width: 3; }
+  .fig .hot.sel .c-orange { stroke: var(--red); }
+  .stamm, .hs-tree, .signal, .slaut, .dass { max-width: 520px; }
+
+  /* tempus animation */
+  .tempus .t-dot circle { fill: var(--orange); stroke: var(--card); stroke-width: 2; }
+  .tempus .t-ref circle { fill: var(--card); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 2; }
+  .tempus .t-ref text { fill: var(--muted); }
+  .tempus .t-arc { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .tempus .t-name { fill: var(--orange); }
+  .tempus .t-all circle { fill: var(--orange); }
+  .tempus .t-all text { fill: var(--text); font-weight: 700; }
+  .tempus .t-blocks .b-hv { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 1.5; }
+  .tempus .t-blocks .b-vf { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .tempus .t-blocks .plus { fill: var(--muted); font-weight: 700; }
+  .tempus .t-blocks .cap { fill: var(--muted); }
+  .umstell .u-cap { fill: var(--accent); }
+  .umstell .u-tile.hot { cursor: pointer; }
+
+  /* tables */
+  .table-wrap { overflow-x: auto; }
+  .tbl { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .95rem; }
+  .tbl th, .tbl td { border: 1px solid var(--border); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  .tbl th { background: var(--accent-soft); }
+
+  /* comma click exercise */
+  .kk-list { padding-left: 1.6rem; }
+  .kk-list li { margin: .55rem 0; line-height: 2.1; }
+  .kk-w { white-space: nowrap; }
+  .kk-gap { font: inherit; font-weight: 800; cursor: pointer; border: 1px dashed var(--border); background: transparent; color: var(--accent);
+            min-width: 1.15rem; height: 1.6rem; padding: 0 .1rem; margin: 0 .12rem; border-radius: 5px; vertical-align: middle; line-height: 1; }
+  .kk-gap[aria-pressed="true"] { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+  .kk-gap.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .kk-gap.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  .kk-gap.miss { border: 2px solid var(--orange); background: var(--orange-soft); color: var(--orange); }
+  .kk-list li .kk-res { font-weight: 700; margin-left: .4rem; }
+  .kk-list li .kk-res.ok { color: var(--green); } .kk-list li .kk-res.bad { color: var(--red); }
+  .kk-ctl { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+  /* quiz */
+  .qz { border: 2px solid var(--accent); border-radius: 14px; padding: 1rem; background: var(--bg); }
+  .qz-opt { display: inline-flex; gap: .5rem; align-items: center; cursor: pointer; }
+  .qz-opt input { transform: scale(1.2); accent-color: var(--accent); }
+  .qz-top { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; font-weight: 700; color: var(--muted); }
+  .qz-streak { color: var(--orange); }
+  .qz-time { height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; margin: .5rem 0; }
+  .qz-time > span { display: block; height: 100%; width: 100%; background: var(--accent); }
+  .qz-time.off { visibility: hidden; }
+  .qz-q { font-size: 1.15rem; font-weight: 700; margin: .6rem 0 .8rem; min-height: 2.6em; }
+  .qz-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; }
+  .qz-a { font: inherit; font-weight: 600; text-align: left; cursor: pointer; display: flex; align-items: center; gap: .6rem;
+          padding: .75rem .8rem; border-radius: 12px; border: 2px solid var(--qa); background: var(--qs); color: var(--text); min-height: 3.4rem; }
+  .qz-a .let { flex-shrink: 0; width: 1.9rem; height: 1.9rem; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+               background: var(--qa); color: #fff; font-weight: 800; }
+  @media (prefers-color-scheme: dark) { .qz-a .let { color: #0c1220; } }
+  .qz-a.a0 { --qa: var(--accent); --qs: var(--accent-soft); }
+  .qz-a.a1 { --qa: var(--green); --qs: var(--green-soft); }
+  .qz-a.a2 { --qa: var(--orange); --qs: var(--orange-soft); }
+  .qz-a.a3 { --qa: var(--purple); --qs: var(--purple-soft); }
+  .qz-a:disabled { cursor: default; opacity: .45; }
+  .qz-a.right { opacity: 1; box-shadow: 0 0 0 3px var(--green); }
+  .qz-a.wrong { opacity: 1; box-shadow: 0 0 0 3px var(--red); }
+  .qz-fb { min-height: 1.6em; font-weight: 600; margin: .7rem 0 .2rem; }
+  .qz-fb.ok { color: var(--green); } .qz-fb.bad { color: var(--red); }
+  .qz-end .big { font-size: 2.4rem; font-weight: 800; color: var(--accent); margin: .2rem 0; }
+  .qz-print li { margin: .3rem 0; }
+
+  /* Probe-LK list, sources */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  .print-sent { display: none; }
+  @media print {
+    .kk-list .kk-live { display: none; }
+    .print-sent { display: inline; }
+    .qz-print { font-size: .92rem; }
+    .tbl { break-inside: avoid; }
+    h2, h3 { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
+    h2 .num { flex-shrink: 0; }
+    .sort-item, .drill .row, .kk-list li, .qz-print li { break-inside: avoid; }
+  }
+
+</style>
+</head>
+<body class="de">
+<header>
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Deutsch</a> › <span>Grammatik und Rechtschreibung</span></div>
+  <h1>✏️ Grammatik und Rechtschreibung</h1>
+  <p>Deutsch · Klasse 9 · Tempus, Rechtschreibung, Grammatik-Grundlagen</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📋 Unterricht</a>
+  <a href="#tests">📝 Probe-LKs</a>
+  <a href="#tempus">1 Zeitformen</a>
+  <a href="#verben">2 Stark &amp; schwach</a>
+  <a href="#hilfsverb">3 haben/sein</a>
+  <a href="#zeitenfolge">4 Zeitenfolge</a>
+  <a href="#dass">5 das/dass</a>
+  <a href="#gross">6 Groß/klein</a>
+  <a href="#slaute">7 s-Laute</a>
+  <a href="#komma">8 Komma</a>
+  <a href="#getrennt">9 Getrennt/zusammen</a>
+  <a href="#grammatik">10 Grammatik</a>
+  <a href="#quiz">🎮 Quiz</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📋</span> Was haben wir im Unterricht gemacht?</h2>
+  <ul class="unterricht">
+    <li><a href="#dass">Rechtschreibung</a> – das oder dass, Groß- und Kleinschreibung, s-Laute, Kommasetzung, Getrennt- und Zusammenschreibung</li>
+    <li><a href="#tempus">Tempus Wiederholung</a> – die sechs Zeitformen, starke und schwache Verben, Perfekt mit haben oder sein, Zeitenfolge</li>
+    <li><a href="#quiz">Grammatik-Quiz</a> – Wortarten, Satzglieder, Haupt- und Nebensatz, Aktiv und Passiv als Quiz</li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 Wiederholungsphase</strong>
+    Hier frischst du die Grundlagen auf, die du in jedem Text brauchst. Der Schwerpunkt liegt auf dem <strong>Tempus</strong>. Teste dich am Ende mit dem <a href="#quiz">Grammatik-Quiz</a> und den drei Probe-LKs.
+  </div>
+</section>
+
+<!-- ============ PROBE-LKS ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrollen (je 20 Minuten)</h2>
+  <p>Alle drei Probe-LKs kannst du direkt auf der Seite ausfüllen und abgeben. Auswahl- und Lückenaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Zeitformen bestimmen, Stammformen, haben oder sein, das/dass, Groß- und Kleinschreibung, s-Laute, Komma, Wortarten und Satzglieder (20 P.)</li>
+    <li><a href="probetest-2.html"><strong>Probe-LK 2</strong></a> <span class="pill">Standard</span> – Zeitformen bilden, Zeitenfolge, Präteritum für Erzählungen, starke und schwache Verben, das/dass, Groß- und Kleinschreibung, Komma, s-Laute, Passiv, Satzreihe oder Satzgefüge, Satzglieder (20 P.)</li>
+    <li><a href="probetest-3.html"><strong>Probe-LK 3</strong></a> <span class="pill fire">🔥 Schwer</span> – knifflige Zeitformen, Vorzeitigkeit mit nachdem, haben oder sein mit Fallen, Erzähltempus beurteilen, Nominalisierung und Superlativ, das/dass, Komma bei Infinitivgruppen, s-Laute begründen, Passiv im Perfekt, Satzglieder (20 P.)</li>
+  </ul>
+  <p class="gg">Ungefähre Verteilung in allen drei Probe-LKs: Tempus 10 P., Rechtschreibung 7 P., Grammatik 3 P.</p>
+</section>
+
+<!-- ============ 1 ZEITFORMEN ============ -->
+<section id="tempus">
+  <h2><span class="num">1</span> Die sechs Zeitformen</h2>
+  <p>Mit dem <strong>Tempus</strong> (Zeitform) zeigst du, wann etwas passiert. Präsens und Präteritum bestehen aus einem Wort. Die anderen vier setzt du aus einem Hilfsverb (<em>haben, sein</em> oder <em>werden</em>) und einer Verbform zusammen.</p>
+  <div class="anim" id="tempus-anim">
+    <div class="figwrap anim-live"><svg class="fig anim-svg tempus" viewBox="0 0 360 248" role="img" aria-label="Animation: Zeitstrahl mit den sechs Zeitformen. Nacheinander wandert ein Punkt zu Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I und Futur II; unten setzt sich jeweils die Form aus ihren Bausteinen zusammen. Am Ende stehen alle sechs Zeitformen auf dem Strahl.">
+  <defs><marker id="tp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arr-f"/></marker></defs>
+  <text class="t-sent" x="180" y="22" text-anchor="middle" font-size="14" font-weight="700"></text>
+  <text class="t-use muted" x="180" y="42" text-anchor="middle" font-size="11"></text>
+  <line class="axis" x1="10" y1="128" x2="346" y2="128" marker-end="url(#tp-a)"/>
+  <line class="now" x1="195" y1="112" x2="195" y2="144"/>
+  <text x="195" y="160" text-anchor="middle" font-size="10.5" font-weight="700" class="acc">jetzt</text>
+  <text x="80" y="160" text-anchor="middle" font-size="10.5" class="muted">Vergangenheit</text>
+  <text x="290" y="160" text-anchor="middle" font-size="10.5" class="muted">Zukunft</text>
+  <path class="t-arc" d=""/>
+  <g class="t-ref"><circle r="6" cx="0" cy="128"/><text y="146" text-anchor="middle" font-size="10" x="0"></text></g>
+  <g class="t-all"></g>
+  <g class="t-dot"><circle r="9" cx="195" cy="128"/></g>
+  <text class="t-name" x="195" y="104" text-anchor="middle" font-size="13" font-weight="800"></text>
+  <g class="t-blocks"></g>
+  <text class="t-step muted" x="352" y="244" text-anchor="end" font-size="9.5"></text>
+</svg></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary an-play">▶ Start</button>
+      <input type="range" class="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="t-cap" aria-live="polite"></p>
+  </div>
+  <div class="grid small">
+    <div class="card"><h4>Präsens</h4><p><strong>Bildung:</strong> Personalform des Verbs</p><p><em>Ich gehe. Sie liest.</em></p><p class="gg">Gegenwart, Allgemeingültiges („Wasser kocht bei 100 °C.“), mit Zeitangabe auch Zukunft („Morgen gehe ich.“)</p></div>
+    <div class="card"><h4>Präteritum</h4><p><strong>Bildung:</strong> einfache Vergangenheitsform</p><p><em>Ich ging. Sie las.</em></p><p class="gg">Vergangenheit, vor allem in geschriebenen Erzählungen und Berichten</p></div>
+    <div class="card"><h4>Perfekt</h4><p><strong>Bildung:</strong> haben/sein im Präsens + Partizip II</p><p><em>Ich bin gegangen. Sie hat gelesen.</em></p><p class="gg">Vergangenheit, vor allem beim mündlichen Erzählen</p></div>
+    <div class="card"><h4>Plusquam&shy;perfekt</h4><p><strong>Bildung:</strong> haben/sein im Präteritum + Partizip II</p><p><em>Ich war gegangen. Sie hatte gelesen.</em></p><p class="gg">Vorvergangenheit: passiert noch vor etwas Vergangenem</p></div>
+    <div class="card"><h4>Futur I</h4><p><strong>Bildung:</strong> werden + Infinitiv</p><p><em>Ich werde gehen. Sie wird lesen.</em></p><p class="gg">Zukunft, auch Vermutung („Er wird wohl krank sein.“)</p></div>
+    <div class="card"><h4>Futur II</h4><p><strong>Bildung:</strong> werden + Partizip II + haben/sein</p><p><em>Ich werde gegangen sein. Sie wird gelesen haben.</em></p><p class="gg">In der Zukunft schon abgeschlossen, auch Vermutung über Vergangenes („Sie wird den Bus verpasst haben.“)</p></div>
+  </div>
+
+  <h3>Die Verbklammer – tippe auf die Teile</h3>
+  <div class="info-fig" data-start="finit" id="klammer">
+    <div class="figwrap"><svg class="fig klammer" viewBox="0 0 360 132" role="img" aria-label="Verbklammer: Im Satz Lea hat gestern eine Nachricht geschrieben steht die Personalform hat an Stelle 2, das Partizip II geschrieben am Ende. Dazwischen liegt das Mittelfeld.">
+  <path class="brace" d="M76 54 V30 H308 V54"/>
+  <text x="192" y="22" font-size="12" text-anchor="middle" font-weight="700" class="or">Verbklammer</text>
+  <g class="hot" data-key="subj" aria-label="Lea – Subjekt"><rect class="hl c-green" x="6" y="58" width="42" height="34" rx="8"/><text x="27" y="80" font-size="13" text-anchor="middle" font-weight="700">Lea</text></g>
+  <g class="hot" data-key="finit" aria-label="hat – Personalform"><rect class="hl c-orange" x="56" y="58" width="40" height="34" rx="8"/><text x="76" y="80" font-size="13" text-anchor="middle" font-weight="700">hat</text></g>
+  <g class="hot" data-key="mittel" aria-label="Mittelfeld"><rect class="hl c-plain" x="104" y="58" width="150" height="34" rx="8"/><text x="179" y="80" font-size="13" text-anchor="middle">gestern eine Nachricht</text></g>
+  <g class="hot" data-key="partizip" aria-label="geschrieben – Partizip II"><rect class="hl c-orange" x="262" y="58" width="92" height="34" rx="8"/><text x="308" y="80" font-size="13" text-anchor="middle" font-weight="700">geschrieben</text></g>
+  <text x="27" y="110" font-size="10" text-anchor="middle" class="muted">Stelle 1</text><text x="76" y="110" font-size="10" text-anchor="middle" class="muted">Stelle 2</text><text x="179" y="110" font-size="10" text-anchor="middle" class="muted">Mittelfeld</text><text x="308" y="110" font-size="10" text-anchor="middle" class="muted">Ende</text>
+  <text x="76" y="124" font-size="10" text-anchor="middle" font-weight="700" class="or">Personalform</text><text x="308" y="124" font-size="10" text-anchor="middle" font-weight="700" class="or">Partizip II</text>
+</svg></div>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="finit"><dt>Personalform (finites Verb)</dt><dd>Bei den zusammengesetzten Zeitformen trägt das <strong>Hilfsverb</strong> die Personalform: <em>hat, hatte, wird</em>. Es richtet sich nach dem Subjekt (ich habe, du hast, sie hat) und steht im Aussagesatz an <strong>Stelle 2</strong>.</dd></div>
+      <div data-key="partizip"><dt>Partizip II am Ende</dt><dd>Das Partizip II (<em>geschrieben, gelacht, gegangen</em>) rückt ans Satzende. Zusammen mit dem Hilfsverb bildet es eine Klammer um den Rest des Satzes. Beim Futur I steht am Ende der Infinitiv: <em>Lea wird morgen eine Nachricht schreiben.</em></dd></div>
+      <div data-key="mittel"><dt>Mittelfeld</dt><dd>Zwischen den beiden Verbteilen stehen die anderen Satzglieder: wann, wem, was … Je mehr dort steht, desto weiter sind Hilfsverb und Partizip voneinander entfernt – trotzdem gehören sie zusammen.</dd></div>
+      <div data-key="subj"><dt>Subjekt</dt><dd>Wer oder was? – <em>Lea</em>. Das Subjekt bestimmt die Personalform: <em>Lea hat</em>, aber <em>wir haben</em>.</dd></div>
+    </dl>
+  </div>
+
+  <h3>🎯 Welche Zeitform ist das?</h3>
+  <div class="drill" id="ex-tempus">
+    <p class="no-print">Wähle die Zeitform. <span class="score" aria-live="polite"></span></p>
+    <div class="row"><span>a) Die Katze schlief auf dem Sofa.</span><select data-answer="Präteritum" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>b) Wir haben den Bus erwischt.</span><select data-answer="Perfekt" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>c) Bis Mitternacht werden alle Gäste gegangen sein.</span><select data-answer="Futur II" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>d) Ben hatte sein Handy zu Hause gelassen.</span><select data-answer="Plusquamperfekt" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>e) Der Zug fährt um acht Uhr ab.</span><select data-answer="Präsens" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>f) Ihr werdet die Prüfung bestehen.</span><select data-answer="Futur I" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>g) Die Schüler waren schon nach Hause gegangen.</span><select data-answer="Plusquamperfekt" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+    <div class="row"><span>h) Mein Opa ist im Sommer 80 geworden.</span><select data-answer="Perfekt" data-opts="Präsens|Präteritum|Perfekt|Plusquamperfekt|Futur I|Futur II"></select></div>
+  </div>
+
+  <h3>🎯 Ausfülltabelle: Plusquamperfekt und Futur II</h3>
+  <div class="drill fill-table" id="ex-formen" style="--cols:3">
+    <p class="no-print">Schreib die Form mit Pronomen. <span class="score" aria-live="polite"></span> <button type="button" class="btn show-sol">Lösung zeigen</button></p>
+    <div class="row head"><span>Präsens</span><span>Plusquamperfekt</span><span>Futur II</span></div>
+    <div class="row"><span>wir laufen</span><input type="text" data-answer="wir waren gelaufen" aria-label="Plusquamperfekt von wir laufen"><input type="text" data-answer="wir werden gelaufen sein" aria-label="Futur II von wir laufen"></div>
+    <div class="row"><span>du malst</span><input type="text" data-answer="du hattest gemalt" aria-label="Plusquamperfekt von du malst"><input type="text" data-answer="du wirst gemalt haben" aria-label="Futur II von du malst"></div>
+    <div class="row"><span>sie bleibt</span><input type="text" data-answer="sie war geblieben" aria-label="Plusquamperfekt von sie bleibt"><input type="text" data-answer="sie wird geblieben sein" aria-label="Futur II von sie bleibt"></div>
+    <div class="row"><span>ich esse</span><input type="text" data-answer="ich hatte gegessen" aria-label="Plusquamperfekt von ich esse"><input type="text" data-answer="ich werde gegessen haben" aria-label="Futur II von ich esse"></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Einfache Zeitformen (ein Wort): Präsens, Präteritum. Zusammengesetzte Zeitformen: Perfekt und Plusquamperfekt (<em>haben/sein</em> + Partizip II), Futur I (<em>werden</em> + Infinitiv), Futur II (<em>werden</em> + Partizip II + <em>haben/sein</em>).</div>
+</section>
+
+<!-- ============ 2 STARKE UND SCHWACHE VERBEN ============ -->
+<section id="verben">
+  <h2><span class="num">2</span> Starke und schwache Verben</h2>
+  <p>Jedes Verb hat drei <strong>Stammformen</strong>: Infinitiv, Präteritum, Partizip II. Daran erkennst du, ob es stark oder schwach ist. Tippe auf eine Zeile.</p>
+  <div class="info-fig" data-start="schwach" id="stamm">
+    <div class="figwrap"><svg class="fig stamm" viewBox="0 0 360 196" role="img" aria-label="Stammformen: schwach lachen, lachte, gelacht; stark singen, sang, gesungen; gemischt denken, dachte, gedacht. Hervorgehoben sind die Teile, die sich ändern.">
+  <text x="130" y="20" font-size="11" text-anchor="middle" font-weight="700" class="acc">Infinitiv</text><text x="220" y="20" font-size="11" text-anchor="middle" font-weight="700" class="acc">Präteritum</text><text x="310" y="20" font-size="11" text-anchor="middle" font-weight="700" class="acc">Partizip II</text>
+  <g class="hot" data-key="schwach" aria-label="schwach"><rect class="hl c-acc" x="4" y="32" width="352" height="44" rx="8"/><text x="12" y="59" font-size="12" font-weight="700">schwach</text><text x="130" y="60" font-size="15" text-anchor="middle">lachen</text><text x="220" y="60" font-size="15" text-anchor="middle">lach<tspan class="hi">te</tspan></text><text x="310" y="60" font-size="15" text-anchor="middle"><tspan class="hi">ge</tspan>lach<tspan class="hi">t</tspan></text></g>
+  <g class="hot" data-key="stark" aria-label="stark"><rect class="hl c-orange" x="4" y="86" width="352" height="44" rx="8"/><text x="12" y="113" font-size="12" font-weight="700">stark</text><text x="130" y="114" font-size="15" text-anchor="middle">singen</text><text x="220" y="114" font-size="15" text-anchor="middle">s<tspan class="hi">a</tspan>ng</text><text x="310" y="114" font-size="15" text-anchor="middle"><tspan class="hi">ge</tspan>s<tspan class="hi">u</tspan>ng<tspan class="hi">en</tspan></text></g>
+  <g class="hot" data-key="gemischt" aria-label="gemischt"><rect class="hl c-purple" x="4" y="140" width="352" height="44" rx="8"/><text x="12" y="167" font-size="12" font-weight="700">gemischt</text><text x="130" y="168" font-size="15" text-anchor="middle">denken</text><text x="220" y="168" font-size="15" text-anchor="middle">d<tspan class="hi">ach</tspan>te</text><text x="310" y="168" font-size="15" text-anchor="middle"><tspan class="hi">ge</tspan>d<tspan class="hi">ach</tspan>t</text></g>
+</svg></div>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="schwach"><dt>Schwache Verben</dt><dd>Der Wortstamm bleibt gleich. Im Präteritum kommt <strong>-te</strong> dazu, das Partizip II endet auf <strong>-t</strong>: <em>lachen – lachte – gelacht, spielen – spielte – gespielt, kaufen – kaufte – gekauft</em>.</dd><dd>Die meisten Verben sind schwach – auch fast alle neuen Verben: <em>chatten – chattete – gechattet</em>.</dd></div>
+      <div data-key="stark"><dt>Starke Verben</dt><dd>Der <strong>Stammvokal ändert sich</strong> (Ablaut), im Präteritum gibt es keine Endung -te, das Partizip II endet meist auf <strong>-en</strong>: <em>singen – sang – gesungen, fahren – fuhr – gefahren, schreiben – schrieb – geschrieben</em>.</dd><dd>Starke Verben musst du lernen. Tipp: Sprich die drei Formen laut als Reihe.</dd></div>
+      <div data-key="gemischt"><dt>Gemischte und unregelmäßige Verben</dt><dd>Manche Verben mischen beides: Der Vokal ändert sich, aber sie haben -te und -t: <em>denken – dachte – gedacht, bringen – brachte – gebracht, kennen – kannte – gekannt</em>.</dd><dd>Ganz unregelmäßig sind <em>sein – war – gewesen</em> und <em>haben – hatte – gehabt</em>.</dd></div>
+    </dl>
+  </div>
+
+  <h3>🎯 Stark oder schwach?</h3>
+  <div class="sort-ex" id="ex-stark" data-options="stark|schwach">
+    <p class="no-print">Tippe auf die richtige Gruppe. <span class="score" aria-live="polite"></span></p>
+    <div class="sort-item" data-answer="stark"><p>a) trinken – trank – getrunken</p><div class="sort-btns no-print"></div><div class="sol">stark: i – a – u, Partizip auf -en.</div></div>
+    <div class="sort-item" data-answer="schwach"><p>b) machen – machte – gemacht</p><div class="sort-btns no-print"></div><div class="sol">schwach: -te und -t, Stamm bleibt.</div></div>
+    <div class="sort-item" data-answer="stark"><p>c) helfen – half – geholfen</p><div class="sort-btns no-print"></div><div class="sol">stark: e – a – o.</div></div>
+    <div class="sort-item" data-answer="schwach"><p>d) arbeiten – arbeitete – gearbeitet</p><div class="sort-btns no-print"></div><div class="sol">schwach: Stamm bleibt, -te und -t (hier mit e dazwischen).</div></div>
+    <div class="sort-item" data-answer="stark"><p>e) fliegen – flog – geflogen</p><div class="sort-btns no-print"></div><div class="sol">stark: ie – o – o.</div></div>
+    <div class="sort-item" data-answer="schwach"><p>f) fragen – fragte – gefragt</p><div class="sort-btns no-print"></div><div class="sol">schwach – nicht „frug“.</div></div>
+  </div>
+
+  <h3>🎯 Ausfülltabelle: Stammformen</h3>
+  <div class="drill fill-table" id="ex-stamm" style="--cols:3">
+    <p class="no-print">Präteritum in der er/sie-Form ohne Pronomen. <span class="score" aria-live="polite"></span> <button type="button" class="btn show-sol">Lösung zeigen</button></p>
+    <div class="row head"><span>Infinitiv</span><span>Präteritum</span><span>Partizip II</span></div>
+    <div class="row"><span>ziehen</span><input type="text" data-answer="zog|er zog|sie zog" aria-label="Präteritum von ziehen"><input type="text" data-answer="gezogen" aria-label="Partizip II von ziehen"></div>
+    <div class="row"><span>sprechen</span><input type="text" data-answer="sprach|er sprach|sie sprach" aria-label="Präteritum von sprechen"><input type="text" data-answer="gesprochen" aria-label="Partizip II von sprechen"></div>
+    <div class="row"><span>lernen</span><input type="text" data-answer="lernte|er lernte|sie lernte" aria-label="Präteritum von lernen"><input type="text" data-answer="gelernt" aria-label="Partizip II von lernen"></div>
+    <div class="row"><span>finden</span><input type="text" data-answer="fand|er fand|sie fand" aria-label="Präteritum von finden"><input type="text" data-answer="gefunden" aria-label="Partizip II von finden"></div>
+    <div class="row"><span>schließen</span><input type="text" data-answer="schloss|er schloss|sie schloss" aria-label="Präteritum von schließen"><input type="text" data-answer="geschlossen" aria-label="Partizip II von schließen"></div>
+    <div class="row"><span>bringen</span><input type="text" data-answer="brachte|er brachte|sie brachte" aria-label="Präteritum von bringen"><input type="text" data-answer="gebracht" aria-label="Partizip II von bringen"></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Schwach: Stamm bleibt, <em>-te</em> und <em>-t</em> (lachte, gelacht). Stark: Vokalwechsel, Partizip auf <em>-en</em> (sang, gesungen).</div>
+</section>
+
+<!-- ============ 3 HABEN ODER SEIN ============ -->
+<section id="hilfsverb">
+  <h2><span class="num">3</span> Perfekt mit haben oder sein?</h2>
+  <p>Die meisten Verben bilden das Perfekt mit <strong>haben</strong>. Mit <strong>sein</strong> stehen nur bestimmte Gruppen. Geh die Fragen von oben nach unten durch und tippe auf ein Kästchen.</p>
+  <div class="info-fig" data-start="bewegung" id="habensein">
+    <div class="figwrap"><svg class="fig hs-tree" viewBox="0 0 360 290" role="img" aria-label="Entscheidungsweg haben oder sein: Drei Fragen. Ist das Verb sein, werden oder bleiben? Ortswechsel ohne Akkusativobjekt? Veränderung des Zustands? Bei ja steht sein, sonst haben.">
+  <defs><marker id="hs-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arr-f"/></marker></defs>
+  <g class="hot" data-key="sbw" aria-label="Ist das Verb sein, werden oder bleiben?"><rect class="hl c-plain" x="6" y="8" width="236" height="52" rx="8"/><text x="124" y="30" font-size="11.5" text-anchor="middle" font-weight="700">Ist das Verb sein, werden</text><text x="124" y="48" font-size="11.5" text-anchor="middle">oder bleiben?</text></g><line class="ln" x1="242" y1="34" x2="266" y2="34" marker-end="url(#hs-a)"/><text x="254" y="28" font-size="10" text-anchor="middle" font-weight="700" class="gr">ja</text><line class="ln" x1="124" y1="60" x2="124" y2="78" marker-end="url(#hs-a)"/><text x="136" y="74" font-size="10" font-weight="700" class="rd">nein</text>
+  <g class="hot" data-key="bewegung" aria-label="Ortswechsel von A nach B – ohne Akkusativobjekt?"><rect class="hl c-plain" x="6" y="80" width="236" height="52" rx="8"/><text x="124" y="102" font-size="11.5" text-anchor="middle" font-weight="700">Ortswechsel von A nach B –</text><text x="124" y="120" font-size="11.5" text-anchor="middle">ohne Akkusativobjekt?</text></g><line class="ln" x1="242" y1="106" x2="266" y2="106" marker-end="url(#hs-a)"/><text x="254" y="100" font-size="10" text-anchor="middle" font-weight="700" class="gr">ja</text><line class="ln" x1="124" y1="132" x2="124" y2="150" marker-end="url(#hs-a)"/><text x="136" y="146" font-size="10" font-weight="700" class="rd">nein</text>
+  <g class="hot" data-key="zustand" aria-label="Veränderung des Zustands? (einschlafen, wachsen, sterben)"><rect class="hl c-plain" x="6" y="152" width="236" height="52" rx="8"/><text x="124" y="174" font-size="11.5" text-anchor="middle" font-weight="700">Veränderung des Zustands?</text><text x="124" y="192" font-size="11.5" text-anchor="middle">(einschlafen, wachsen, sterben)</text></g><line class="ln" x1="242" y1="178" x2="266" y2="178" marker-end="url(#hs-a)"/><text x="254" y="172" font-size="10" text-anchor="middle" font-weight="700" class="gr">ja</text><line class="ln" x1="124" y1="204" x2="124" y2="222" marker-end="url(#hs-a)"/><text x="136" y="218" font-size="10" font-weight="700" class="rd">nein</text>
+  <g class="hot" data-key="sein" aria-label="sein"><rect class="hl c-green" x="270" y="8" width="84" height="196" rx="8"/><text x="312" y="52" font-size="20" text-anchor="middle" font-weight="700">sein</text><text x="312" y="82" font-size="10.5" text-anchor="middle">ist geblieben</text><text x="312" y="101" font-size="10.5" text-anchor="middle">ist geworden</text><text x="312" y="120" font-size="10.5" text-anchor="middle">ist gegangen</text><text x="312" y="139" font-size="10.5" text-anchor="middle">ist gefahren</text><text x="312" y="158" font-size="10.5" text-anchor="middle">ist gewachsen</text><text x="312" y="177" font-size="10.5" text-anchor="middle">ist gestorben</text></g>
+  <g class="hot" data-key="haben" aria-label="haben"><rect class="hl c-acc" x="6" y="224" width="236" height="58" rx="8"/><text x="124" y="248" font-size="18" text-anchor="middle" font-weight="700">haben</text><text x="124" y="270" font-size="10.5" text-anchor="middle">hat gelesen · hat gespielt · hat sich beeilt</text></g>
+</svg></div>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="sbw"><dt>sein, werden, bleiben</dt><dd>Diese drei Verben bilden das Perfekt immer mit sein: <em>Sie ist krank gewesen. Er ist Koch geworden. Wir sind zu Hause geblieben.</em></dd></div>
+      <div data-key="bewegung"><dt>Ortswechsel ohne Akkusativobjekt</dt><dd>Wer sich von einem Ort zu einem anderen bewegt, nimmt sein: <em>Ich bin nach Hause gegangen. Wir sind nach Berlin gefahren. Das Flugzeug ist gelandet.</em></dd><dd><strong>Achtung:</strong> Mit Akkusativobjekt steht haben: <em>Mama hat das Auto in die Garage gefahren.</em> (Wen oder was? – das Auto)</dd></div>
+      <div data-key="zustand"><dt>Veränderung des Zustands</dt><dd>Auch wer in einen neuen Zustand kommt, nimmt sein: <em>Das Baby ist eingeschlafen. Ich bin aufgewacht. Die Pflanze ist gewachsen. Das Eis ist geschmolzen.</em></dd><dd>Dazu kommen einzelne Verben wie <em>passieren, geschehen, gelingen, begegnen</em>: <em>Was ist passiert?</em></dd></div>
+      <div data-key="sein"><dt>Perfekt mit sein</dt><dd>sein im Präsens (bin, bist, ist, sind, seid) + Partizip II. Im Plusquamperfekt: war, warst, waren … + Partizip II.</dd></div>
+      <div data-key="haben"><dt>Perfekt mit haben</dt><dd>Alle anderen: Verben mit Akkusativobjekt (<em>Ich habe das Buch gelesen.</em>), reflexive Verben (<em>Er hat sich beeilt.</em>) und Tätigkeiten ohne Ortswechsel (<em>Sie hat lange geschlafen. Wir haben gespielt.</em>).</dd></div>
+    </dl>
+  </div>
+
+  <h3>🎯 haben oder sein?</h3>
+  <div class="sort-ex" id="ex-hs" data-options="haben|sein">
+    <p class="no-print">Welches Hilfsverb gehört in die Lücke? <span class="score" aria-live="polite"></span></p>
+    <div class="sort-item" data-answer="sein"><p>a) Wir ___ gestern ins Kino gegangen.</p><div class="sort-btns no-print"></div><div class="sol">sind gegangen – Ortswechsel.</div></div>
+    <div class="sort-item" data-answer="haben"><p>b) Ich ___ den neuen Film schon gesehen.</p><div class="sort-btns no-print"></div><div class="sol">habe gesehen – Akkusativobjekt (den Film).</div></div>
+    <div class="sort-item" data-answer="sein"><p>c) Die Blumen ___ über Nacht verwelkt.</p><div class="sort-btns no-print"></div><div class="sol">sind verwelkt – Zustandsänderung.</div></div>
+    <div class="sort-item" data-answer="sein"><p>d) Meine Schwester ___ Ärztin geworden.</p><div class="sort-btns no-print"></div><div class="sol">ist geworden – werden.</div></div>
+    <div class="sort-item" data-answer="haben"><p>e) Sie ___ sich über das Geschenk gefreut.</p><div class="sort-btns no-print"></div><div class="sol">hat sich gefreut – reflexives Verb.</div></div>
+    <div class="sort-item" data-answer="haben"><p>f) Papa ___ das Auto in die Werkstatt gefahren.</p><div class="sort-btns no-print"></div><div class="sol">hat gefahren – mit Akkusativobjekt (das Auto).</div></div>
+    <div class="sort-item" data-answer="sein"><p>g) Ihr ___ im Wald einem Fuchs begegnet.</p><div class="sort-btns no-print"></div><div class="sol">seid begegnet – begegnen bildet das Perfekt mit sein.</div></div>
+    <div class="sort-item" data-answer="haben"><p>h) Die Kinder ___ im Garten gespielt.</p><div class="sort-btns no-print"></div><div class="sol">haben gespielt – kein Ortswechsel.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><em>sein</em> bei sein/werden/bleiben, bei Ortswechsel ohne Akkusativobjekt und bei Zustandsänderung. Sonst <em>haben</em>.</div>
+</section>
+
+<!-- ============ 4 ZEITENFOLGE ============ -->
+<section id="zeitenfolge">
+  <h2><span class="num">4</span> Zeitformen im Text und Zeitenfolge</h2>
+  <div class="grid">
+    <div class="card"><h4>📖 Schriftlich erzählen: Präteritum</h4><p>Erzählungen, Berichte und Märchen stehen meist im Präteritum: <em>Lea öffnete die Tür. Draußen regnete es.</em> Bleib in einem Text bei einer Zeitform.</p></div>
+    <div class="card"><h4>💬 Mündlich erzählen: Perfekt</h4><p>Beim Sprechen nimmst du meist das Perfekt: <em>Gestern bin ich ins Kino gegangen.</em> Bei <em>sein</em>, <em>haben</em> und Modalverben ist auch mündlich das Präteritum üblich: <em>Ich war müde. Ich musste los.</em></p></div>
+    <div class="card"><h4>🔮 Futur I und Futur II</h4><p>Futur I: <em>Ich werde dich anrufen.</em> – Futur II: <em>Bis Freitag werde ich das Referat geschrieben haben.</em> Beide drücken auch Vermutungen aus: <em>Sie wird wohl schlafen. Er wird den Zug verpasst haben.</em></p></div>
+  </div>
+
+  <h3>Vorzeitigkeit: Was war zuerst?</h3>
+  <p>Passieren zwei Dinge nacheinander, zeigt die Zeitform, was zuerst war. Das Wort <strong>nachdem</strong> verlangt immer diesen Zeitwechsel.</p>
+  <div class="figwrap"><svg class="fig folge" viewBox="0 0 360 226" role="img" aria-label="Zeitenfolge. Oben: Erzählung im Präteritum, zuerst gegessen hatte im Plusquamperfekt, dann ging los im Präteritum, beides vor jetzt. Unten: Erzählung im Präsens, zuerst gegessen hat im Perfekt, dann geht los im Präsens, jetzt.">
+  <defs><marker id="zf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arr-f"/></marker></defs>
+  <text x="8" y="12" font-size="12" font-weight="700" class="acc">Erzählung im Präteritum</text><text x="8" y="30" font-size="12">Nachdem Ben gegessen hatte, ging er los.</text><line class="axis" x1="10" y1="64" x2="344" y2="64" marker-end="url(#zf-a)"/><line class="now" x1="316" y1="52" x2="316" y2="76"/><text x="316" y="90" font-size="10" text-anchor="middle" font-weight="700" class="acc">jetzt</text><circle class="ev1" cx="80" cy="64" r="10"/><text x="80" y="68" font-size="11" text-anchor="middle" font-weight="700" class="w">1</text><text x="80" y="48" font-size="11.5" text-anchor="middle" font-weight="700">gegessen hatte</text><text x="80" y="90" font-size="10.5" text-anchor="middle" class="muted">Plusquamperfekt</text><circle class="ev2" cx="200" cy="64" r="10"/><text x="200" y="68" font-size="11" text-anchor="middle" font-weight="700" class="w">2</text><text x="200" y="48" font-size="11.5" text-anchor="middle" font-weight="700">ging los</text><text x="200" y="90" font-size="10.5" text-anchor="middle" class="muted">Präteritum</text>
+  <text x="8" y="130" font-size="12" font-weight="700" class="acc">Erzählung im Präsens</text><text x="8" y="148" font-size="12">Nachdem Ben gegessen hat, geht er los.</text><line class="axis" x1="10" y1="182" x2="344" y2="182" marker-end="url(#zf-a)"/><circle class="ev1" cx="170" cy="182" r="10"/><text x="170" y="186" font-size="11" text-anchor="middle" font-weight="700" class="w">1</text><text x="170" y="166" font-size="11.5" text-anchor="middle" font-weight="700">gegessen hat</text><text x="170" y="208" font-size="10.5" text-anchor="middle" class="muted">Perfekt</text><circle class="ev2" cx="290" cy="182" r="10"/><text x="290" y="186" font-size="11" text-anchor="middle" font-weight="700" class="w">2</text><text x="290" y="166" font-size="11.5" text-anchor="middle" font-weight="700">geht los</text><text x="290" y="208" font-size="10.5" text-anchor="middle" class="muted">Präsens (jetzt)</text>
+</svg></div>
+  <div class="table-wrap"><table class="tbl">
+    <tr><th>Haupthandlung in …</th><th>Was vorher war, steht im …</th><th>Beispiel</th></tr>
+    <tr><td>Präteritum</td><td><strong>Plusquamperfekt</strong></td><td>Nachdem sie aufgeräumt <strong>hatte</strong>, ging sie raus.</td></tr>
+    <tr><td>Präsens</td><td><strong>Perfekt</strong></td><td>Nachdem sie aufgeräumt <strong>hat</strong>, geht sie raus.</td></tr>
+  </table></div>
+
+  <h3>🎯 Lückentext: Die verlorene Jacke</h3>
+  <div class="drill" id="ex-folge">
+    <p class="no-print">Die Geschichte steht im Präteritum. Wähle die passende Form. <span class="score" aria-live="polite"></span></p>
+    <div class="row"><span>a) Als Mia nach Hause kam, <select data-answer="hatte" data-opts="hat|hatte|habe"></select> ihr Bruder schon alles aufgegessen.</span></div>
+    <div class="row"><span>b) Sie <select data-answer="suchte" data-opts="sucht|suchte|hat gesucht"></select> ihre Jacke überall.</span></div>
+    <div class="row"><span>c) Dann fiel ihr ein: Sie <select data-answer="hatte" data-opts="hat|hatte|wird"></select> die Jacke im Bus vergessen.</span></div>
+    <div class="row"><span>d) Nachdem sie beim Busbetrieb <select data-answer="angerufen hatte" data-opts="anrief|angerufen hat|angerufen hatte"></select>, war sie erleichtert.</span></div>
+    <div class="row"><span>e) Der Fahrer <select data-answer="hatte" data-opts="hat|hatte|ist"></select> die Jacke nämlich gefunden.</span></div>
+    <div class="row"><span>f) Am nächsten Tag <select data-answer="holte" data-opts="holt|holte|hatte geholt"></select> sie sie ab.</span></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Was vor einer Handlung im Präteritum geschah, steht im Plusquamperfekt. Was vor einer Handlung im Präsens geschah, steht im Perfekt.</div>
+</section>
+
+<!-- ============ 5 DAS ODER DASS ============ -->
+<section id="dass">
+  <h2><span class="num">5</span> das oder dass?</h2>
+  <p>Mach die <strong>Ersatzprobe</strong>: Kannst du das Wort durch <em>dieses</em>, <em>jenes</em> oder <em>welches</em> ersetzen, schreibst du <strong>das</strong>. Geht das nicht, ist es die Konjunktion <strong>dass</strong>. Tippe auf eine Zeile.</p>
+  <div class="info-fig" data-start="konj" id="dassfig">
+    <div class="figwrap"><svg class="fig dass" viewBox="0 0 360 226" role="img" aria-label="Ersatzprobe für das und dass: Artikel und Relativpronomen lassen sich durch dieses oder welches ersetzen, dann schreibt man das. Die Konjunktion dass lässt sich nicht ersetzen.">
+  <g class="hot" data-key="art" aria-label="Artikel"><rect class="hl c-acc" x="4" y="6" width="352" height="66" rx="8"/><text x="14" y="23" font-size="11" font-weight="700" class="acc">Artikel</text><text x="14" y="44" font-size="14"><tspan class="hi">Das</tspan> Rad ist neu.</text><text x="14" y="63" font-size="11.5" font-weight="700" class="gr">Probe: Dieses Rad ist neu. ✓ → das</text></g>
+  <g class="hot" data-key="rel" aria-label="Relativpronomen"><rect class="hl c-acc" x="4" y="80" width="352" height="66" rx="8"/><text x="14" y="97" font-size="11" font-weight="700" class="acc">Relativpronomen</text><text x="14" y="118" font-size="14">Ich mag das Rad, <tspan class="hi">das</tspan> du fährst.</text><text x="14" y="137" font-size="11.5" font-weight="700" class="gr">Probe: …, welches du fährst. ✓ → das</text></g>
+  <g class="hot" data-key="konj" aria-label="Konjunktion"><rect class="hl c-orange" x="4" y="154" width="352" height="66" rx="8"/><text x="14" y="171" font-size="11" font-weight="700" class="acc">Konjunktion</text><text x="14" y="192" font-size="14">Ich hoffe, <tspan class="hi">dass</tspan> du kommst.</text><text x="14" y="211" font-size="11.5" font-weight="700" class="rd">Probe: …, dieses/welches du kommst? ✗ → dass</text></g>
+</svg></div>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="art"><dt>das als Artikel</dt><dd>Begleiter vor einem Nomen im Neutrum: <em>das Rad, das Buch</em>. Ersatz: <em>dieses Rad</em>.</dd></div>
+      <div data-key="rel"><dt>das als Relativpronomen</dt><dd>Es leitet einen Relativsatz ein und bezieht sich auf ein Nomen davor: <em>das Rad, das du fährst</em>. Ersatz: <em>welches</em>. Auch als Demonstrativpronomen: <em>Das glaube ich nicht.</em> (Dieses glaube ich nicht.)</dd></div>
+      <div data-key="konj"><dt>dass als Konjunktion</dt><dd><em>dass</em> leitet einen Nebensatz ein und lässt sich nicht ersetzen. Typisch nach Verben des Sagens, Denkens und Fühlens: <em>Ich weiß, dass … Sie sagt, dass … Ich hoffe, dass …</em> Den <em>dass</em>-Satz trennst du mit Komma ab. Bei <em>so dass, ohne dass, anstatt dass</em> steht das Komma vor dem ganzen Ausdruck: <em>Er ging, ohne dass ihn jemand bemerkte.</em></dd></div>
+    </dl>
+  </div>
+
+  <h3>🎯 das oder dass?</h3>
+  <div class="sort-ex" id="ex-dass" data-options="das|dass">
+    <p class="no-print">Tippe auf das richtige Wort. <span class="score" aria-live="polite"></span></p>
+    <div class="sort-item" data-answer="dass"><p>a) Ich glaube, ___ es morgen schneit.</p><div class="sort-btns no-print"></div><div class="sol">dass – nicht ersetzbar.</div></div>
+    <div class="sort-item" data-answer="das"><p>b) Das Spiel, ___ wir gestern gespielt haben, war lustig.</p><div class="sort-btns no-print"></div><div class="sol">das – welches wir gespielt haben.</div></div>
+    <div class="sort-item" data-answer="das"><p>c) Hast du ___ Geschenk schon ausgepackt?</p><div class="sort-btns no-print"></div><div class="sol">das – Artikel (dieses Geschenk).</div></div>
+    <div class="sort-item" data-answer="dass"><p>d) Es ist schön, ___ du da bist.</p><div class="sort-btns no-print"></div><div class="sol">dass – Konjunktion.</div></div>
+    <div class="sort-item" data-answer="das"><p>e) ___ habe ich nicht gewusst.</p><div class="sort-btns no-print"></div><div class="sol">Das – Demonstrativpronomen (Dieses habe ich nicht gewusst).</div></div>
+    <div class="sort-item" data-answer="dass"><p>f) Er sprach so leise, ___ niemand ihn verstand.</p><div class="sort-btns no-print"></div><div class="sol">dass – „so …, dass“ ist eine Konjunktion.</div></div>
+    <div class="sort-item" data-answer="das"><p>g) Ich suche ein Handy, ___ nicht so viel kostet.</p><div class="sort-btns no-print"></div><div class="sol">das – welches nicht so viel kostet.</div></div>
+    <div class="sort-item" data-answer="dass"><p>h) ___ du recht hattest, gebe ich zu.</p><div class="sort-btns no-print"></div><div class="sol">Dass – Konjunktion am Satzanfang.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ersetzbar durch <em>dieses/welches</em> → <strong>das</strong>. Nicht ersetzbar → <strong>dass</strong>.</div>
+</section>
+
+<!-- ============ 6 GROSS UND KLEIN ============ -->
+<section id="gross">
+  <h2><span class="num">6</span> Groß- und Kleinschreibung: Nominalisierung</h2>
+  <p>Nomen schreibst du groß. Auch <strong>Verben und Adjektive</strong> werden zu Nomen, wenn ein <strong>Signalwort</strong> davorsteht – das heißt Nominalisierung. Tippe auf die Signalwörter.</p>
+  <div class="info-fig" data-start="praep" id="signal">
+    <div class="figwrap"><svg class="fig signal" viewBox="0 0 360 262" role="img" aria-label="Signalwörter für Großschreibung: Artikel, Präposition mit Artikel, Adjektiv, Pronomen und Mengenwörter machen Verben und Adjektive zu Nomen.">
+  <line class="ln-soft" x1="79" y1="31" x2="180" y2="135"/><line class="ln-soft" x1="281" y1="31" x2="180" y2="135"/><line class="ln-soft" x1="59" y1="135" x2="180" y2="135"/><line class="ln-soft" x1="301" y1="135" x2="180" y2="135"/><line class="ln-soft" x1="180" y1="235" x2="180" y2="135"/>
+  <g class="hot" data-key="regel" aria-label="Regel"><rect class="hl c-orange" x="116" y="108" width="128" height="54" rx="27"/><text x="180" y="130" font-size="11.5" text-anchor="middle" font-weight="700">Signalwort davor</text><text x="180" y="150" font-size="14" text-anchor="middle" font-weight="700" class="or">→ groß!</text></g>
+  <g class="hot" data-key="art" aria-label="Artikel"><rect class="hl c-acc" x="4" y="8" width="150" height="46" rx="8"/><text x="79" y="27" font-size="11" text-anchor="middle" font-weight="700" class="acc">Artikel</text><text x="79" y="45" font-size="12" text-anchor="middle">das Lesen, ein Lachen</text></g>
+  <g class="hot" data-key="praep" aria-label="Präposition + Artikel"><rect class="hl c-acc" x="206" y="8" width="150" height="46" rx="8"/><text x="281" y="27" font-size="11" text-anchor="middle" font-weight="700" class="acc">Präposition + Artikel</text><text x="281" y="45" font-size="12" text-anchor="middle">beim Lesen, zum Lachen</text></g>
+  <g class="hot" data-key="adj" aria-label="Adjektiv"><rect class="hl c-acc" x="4" y="112" width="110" height="46" rx="8"/><text x="59" y="131" font-size="11" text-anchor="middle" font-weight="700" class="acc">Adjektiv</text><text x="59" y="149" font-size="12" text-anchor="middle">lautes Lesen</text></g>
+  <g class="hot" data-key="pron" aria-label="Pronomen"><rect class="hl c-acc" x="246" y="112" width="110" height="46" rx="8"/><text x="301" y="131" font-size="11" text-anchor="middle" font-weight="700" class="acc">Pronomen</text><text x="301" y="149" font-size="12" text-anchor="middle">dein Lachen</text></g>
+  <g class="hot" data-key="menge" aria-label="Mengenwort"><rect class="hl c-acc" x="105" y="212" width="150" height="46" rx="8"/><text x="180" y="231" font-size="11" text-anchor="middle" font-weight="700" class="acc">Mengenwort</text><text x="180" y="249" font-size="12" text-anchor="middle">etwas Neues, viel Gutes</text></g>
+</svg></div>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="regel"><dt>Die Probe</dt><dd>Kannst du einen Artikel davorsetzen oder steht schon ein Signalwort davor, schreibst du groß. Das Signalwort kann auch weiter vorn stehen: <em>das laute, fröhliche Lachen</em>.</dd></div>
+      <div data-key="art"><dt>Artikel</dt><dd><em>das Lesen, ein Lachen, das Gute, die Kleine</em></dd></div>
+      <div data-key="praep"><dt>Präposition mit Artikel</dt><dd>Im Wort versteckt sich ein Artikel: <em>beim</em> (bei dem), <em>zum</em> (zu dem), <em>im</em> (in dem), <em>vom</em> (von dem): <em>beim Lesen, zum Lachen, im Dunkeln</em>.</dd></div>
+      <div data-key="adj"><dt>Adjektiv</dt><dd>Ein Adjektiv mit Endung davor zeigt das Nomen an: <em>lautes Lesen, schnelles Laufen</em>.</dd></div>
+      <div data-key="pron"><dt>Pronomen</dt><dd>Besitzanzeigende oder hinweisende Pronomen: <em>dein Lachen, sein Zögern, dieses Hin und Her</em>.</dd></div>
+      <div data-key="menge"><dt>Mengenwort</dt><dd>Nach <em>etwas, nichts, viel, wenig, alles</em> werden Adjektive großgeschrieben: <em>etwas Neues, nichts Gutes, viel Schönes, alles Gute</em>.</dd></div>
+    </dl>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>🕐 Zeitangaben</h4><ul>
+      <li>Tageszeit nach <em>heute, gestern, morgen</em>: groß – <em>heute Abend, gestern Mittag</em></li>
+      <li>mit Artikel: groß – <em>am Abend, am Montag</em></li>
+      <li>mit <em>-s</em> am Ende: klein – <em>abends, morgens, montags</em></li></ul></div>
+    <div class="card"><h4>⚠ Bleibt klein</h4><ul>
+      <li>Superlativ mit <em>am</em> (Frage „Wie?“): <em>Sie läuft am schnellsten. Das gefällt mir am besten.</em></li>
+      <li>Adjektiv, das sich auf ein Nomen davor bezieht: <em>Von den Äpfeln nehme ich die roten.</em></li></ul></div>
+  </div>
+
+  <h3>🎯 Groß oder klein?</h3>
+  <div class="drill" id="ex-gross">
+    <p class="no-print">Wähle die richtige Schreibung. <span class="score" aria-live="polite"></span></p>
+    <div class="row"><span>a) Beim <select data-answer="Kochen" data-opts="Kochen|kochen"></select> hilft mir Papa.</span></div>
+    <div class="row"><span>b) Wir haben nichts <select data-answer="Passendes" data-opts="Passendes|passendes"></select> gefunden.</span></div>
+    <div class="row"><span>c) Kommst du übermorgen <select data-answer="Mittag" data-opts="Mittag|mittag"></select>?</span></div>
+    <div class="row"><span>d) Die Bibliothek hat <select data-answer="sonntags" data-opts="Sonntags|sonntags"></select> geschlossen.</span></div>
+    <div class="row"><span>e) Dieser Kuchen schmeckt am <select data-answer="süßesten" data-opts="Süßesten|süßesten"></select>.</span></div>
+    <div class="row"><span>f) Das ständige <select data-answer="Meckern" data-opts="Meckern|meckern"></select> nervt.</span></div>
+    <div class="row"><span>g) Hast du heute etwas <select data-answer="Interessantes" data-opts="Interessantes|interessantes"></select> gelernt?</span></div>
+    <div class="row"><span>h) Wir wollen heute <select data-answer="schwimmen" data-opts="Schwimmen|schwimmen"></select>.</span></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Steht ein Signalwort (Artikel, beim/zum, Adjektiv, Pronomen, etwas/nichts/viel) davor, wird aus dem Verb oder Adjektiv ein Nomen – du schreibst groß.</div>
+</section>
+
+<!-- ============ 7 S-LAUTE ============ -->
+<section id="slaute">
+  <h2><span class="num">7</span> s-Laute: s, ss oder ß?</h2>
+  <p>Hör genau hin: Wie klingt das s, und ist der Vokal davor kurz oder lang? Tippe auf die Kästchen.</p>
+  <div class="info-fig" data-start="sz" id="slautfig">
+    <div class="figwrap"><svg class="fig slaut" viewBox="0 0 360 334" role="img" aria-label="Entscheidungsweg für s, ss und ß: Summendes s wird s geschrieben. Folgt im Wortstamm noch ein Konsonant, bleibt es bei s. Sonst wird zischendes s nach kurzem Vokal ss, nach langem Vokal oder Doppellaut ß. Am Wortende verlängern.">
+  <defs><marker id="sl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arr-f"/></marker></defs>
+  <rect class="c-plain" x="105" y="6" width="150" height="34" rx="8"/><text x="180" y="28" font-size="12.5" text-anchor="middle" font-weight="700">Wie klingt das s?</text>
+  <line class="ln" x1="150" y1="40" x2="86" y2="68" marker-end="url(#sl-a)"/><line class="ln" x1="210" y1="40" x2="274" y2="68" marker-end="url(#sl-a)"/>
+  <rect class="c-plain" x="6" y="70" width="150" height="44" rx="8"/><text x="81" y="88" font-size="11.5" text-anchor="middle" font-weight="700">summend (stimmhaft)</text><text x="81" y="105" font-size="11" text-anchor="middle">wie eine Biene: Rose</text>
+  <rect class="c-plain" x="204" y="70" width="150" height="44" rx="8"/><text x="279" y="88" font-size="11.5" text-anchor="middle" font-weight="700">zischend (stimmlos)</text><text x="279" y="105" font-size="11" text-anchor="middle">wie eine Schlange</text>
+  <line class="ln" x1="81" y1="114" x2="81" y2="140" marker-end="url(#sl-a)"/><line class="ln" x1="279" y1="114" x2="279" y2="126" marker-end="url(#sl-a)"/>
+  <g class="hot" data-key="s" aria-label="s"><rect class="hl c-green" x="36" y="142" width="90" height="72" rx="8"/><text x="81" y="166" font-size="22" text-anchor="middle" font-weight="700">s</text><text x="81" y="186" font-size="11" text-anchor="middle">Rose, lesen,</text><text x="81" y="202" font-size="11" text-anchor="middle">Kiste, Meister</text></g>
+  <rect class="c-plain" x="204" y="128" width="150" height="40" rx="8"/><text x="279" y="145" font-size="11.5" text-anchor="middle" font-weight="700">Folgt im Wortstamm</text><text x="279" y="161" font-size="11.5" text-anchor="middle" font-weight="700">ein Konsonant?</text>
+  <line class="ln" x1="204" y1="152" x2="130" y2="172" marker-end="url(#sl-a)"/><text x="170" y="154" font-size="10" text-anchor="middle" font-weight="700" class="gr">ja</text>
+  <line class="ln" x1="279" y1="168" x2="279" y2="184" marker-end="url(#sl-a)"/><text x="286" y="180" font-size="10" font-weight="700" class="rd">nein</text>
+  <rect class="c-plain" x="204" y="186" width="150" height="32" rx="8"/><text x="279" y="207" font-size="12" text-anchor="middle" font-weight="700">Vokal davor?</text>
+  <line class="ln" x1="250" y1="218" x2="222" y2="246" marker-end="url(#sl-a)"/><line class="ln" x1="308" y1="218" x2="312" y2="246" marker-end="url(#sl-a)"/>
+  <text x="224" y="234" font-size="10" text-anchor="end" font-weight="700">kurz</text><text x="318" y="234" font-size="10" font-weight="700">lang</text>
+  <g class="hot" data-key="ss" aria-label="ss"><rect class="hl c-acc" x="176" y="248" width="86" height="76" rx="8"/><text x="219" y="276" font-size="22" text-anchor="middle" font-weight="700">ss</text><text x="219" y="296" font-size="11" text-anchor="middle">Fluss,</text><text x="219" y="312" font-size="11" text-anchor="middle">küssen</text></g>
+  <g class="hot" data-key="sz" aria-label="ß"><rect class="hl c-orange" x="270" y="248" width="86" height="76" rx="8"/><text x="313" y="276" font-size="22" text-anchor="middle" font-weight="700">ß</text><text x="313" y="296" font-size="11" text-anchor="middle">Fuß, groß,</text><text x="313" y="312" font-size="11" text-anchor="middle">heißen</text></g>
+  <g class="hot" data-key="verl" aria-label="Wortende: verlängern"><rect class="hl c-purple" x="6" y="248" width="160" height="60" rx="8"/><text x="86" y="270" font-size="11.5" text-anchor="middle" font-weight="700">s am Wortende?</text><text x="86" y="288" font-size="11" text-anchor="middle">Verlängern: Haus →</text><text x="86" y="302" font-size="11" text-anchor="middle">Häuser (summt) → s</text></g>
+</svg></div>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="s"><dt>s – summend (stimmhaft)</dt><dd>Das s summt wie eine Biene: <em>Rose, lesen, Wiese, Hose</em>.</dd><dd>Auch zischend schreibst du nur <strong>s</strong>, wenn im Wortstamm noch ein Konsonant folgt: <em>Kiste, Wespe, Kasten, Meister, Kleister</em>.</dd></div>
+      <div data-key="ss"><dt>ss – zischend nach kurzem Vokal</dt><dd>Nach einem <strong>kurzen</strong> Vokal schreibst du für das zischende s <strong>ss</strong> – wenn im Wortstamm kein weiterer Konsonant folgt: <em>Fluss, Kuss, müssen, wissen, Schloss, Biss</em>.</dd></div>
+      <div data-key="sz"><dt>ß – zischend nach langem Vokal oder Doppellaut</dt><dd>Nach einem <strong>langen</strong> Vokal oder nach <em>au, ei, eu</em> schreibst du <strong>ß</strong> – wenn im Wortstamm kein weiterer Konsonant folgt: <em>Fuß, Straße, groß, grüßen, heißen, draußen, Strauß</em>.</dd></div>
+      <div data-key="verl"><dt>Am Wortende: verlängern</dt><dd>Am Wortende klingt jedes s zischend. Verlängere das Wort: <em>Haus → Häuser, Gras → Gräser, Preis → Preise</em> – summend, also <strong>s</strong>. <em>Fuß → Füße</em>: zischend, Vokal lang → <strong>ß</strong>. <em>Fluss → Flüsse</em>: zischend, Vokal kurz → <strong>ss</strong>.</dd></div>
+    </dl>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Wechsel in einer Wortfamilie</strong>Ändert sich die Vokallänge, ändert sich die Schreibung: <em>fließen – floss – geflossen – Fluss</em>, <em>wissen – er weiß – er wusste</em>, <em>essen – aß – gegessen</em>.</div>
+
+  <h3>🎯 s, ss oder ß?</h3>
+  <div class="drill" id="ex-slaut">
+    <p class="no-print">Wähle den fehlenden s-Laut. <span class="score" aria-live="polite"></span></p>
+    <div class="row"><span>a) die So<select data-answer="ß" data-opts="s|ss|ß"></select>e</span></div>
+    <div class="row"><span>b) das Fa<select data-answer="ss" data-opts="s|ss|ß"></select> <span class="gg">(Fässer)</span></span></div>
+    <div class="row"><span>c) der Krei<select data-answer="s" data-opts="s|ss|ß"></select> <span class="gg">(Kreise)</span></span></div>
+    <div class="row"><span>d) bei<select data-answer="ß" data-opts="s|ss|ß"></select>en</span></div>
+    <div class="row"><span>e) das Wa<select data-answer="ss" data-opts="s|ss|ß"></select>er</span></div>
+    <div class="row"><span>f) der Spa<select data-answer="ß" data-opts="s|ss|ß"></select></span></div>
+    <div class="row"><span>g) die Glä<select data-answer="s" data-opts="s|ss|ß"></select>er</span></div>
+    <div class="row"><span>h) sie mu<select data-answer="ss" data-opts="s|ss|ß"></select>te</span></div>
+    <div class="row"><span>i) wir sa<select data-answer="ß" data-opts="s|ss|ß"></select>en</span></div>
+    <div class="row"><span>j) die Grö<select data-answer="ß" data-opts="s|ss|ß"></select>e</span></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Summend → s. Folgt im Wortstamm noch ein Konsonant → s (Kiste, Meister). Sonst zischend nach kurzem Vokal → ss, nach langem Vokal oder au/ei/eu → ß. Am Wortende verlängern.</div>
+</section>
+
+<!-- ============ 8 KOMMA ============ -->
+<section id="komma">
+  <h2><span class="num">8</span> Kommasetzung</h2>
+  <div class="figwrap"><svg class="fig komma" viewBox="0 0 360 172" role="img" aria-label="Komma bei Nebensätzen: Der Nebensatz kann hinter, vor oder mitten im Hauptsatz stehen. Er wird immer mit Komma abgetrennt, eingeschoben mit zwei Kommas.">
+  <rect class="c-acc" x="4" y="6" width="166" height="44" rx="8"/><text x="87" y="24" font-size="11" text-anchor="middle" font-weight="700">Hauptsatz</text><text x="87" y="42" font-size="11.5" text-anchor="middle">Wir bleiben drinnen</text><text x="177" y="38" font-size="28" text-anchor="middle" font-weight="700" class="rd">,</text><rect class="c-orange" x="184" y="6" width="172" height="44" rx="8"/><text x="270" y="24" font-size="11" text-anchor="middle" font-weight="700">Nebensatz</text><text x="270" y="42" font-size="11.5" text-anchor="middle">weil es regnet.</text>
+  <rect class="c-orange" x="4" y="62" width="166" height="44" rx="8"/><text x="87" y="80" font-size="11" text-anchor="middle" font-weight="700">Nebensatz</text><text x="87" y="98" font-size="11.5" text-anchor="middle">Weil es regnet</text><text x="177" y="94" font-size="28" text-anchor="middle" font-weight="700" class="rd">,</text><rect class="c-acc" x="184" y="62" width="172" height="44" rx="8"/><text x="270" y="80" font-size="11" text-anchor="middle" font-weight="700">Hauptsatz</text><text x="270" y="98" font-size="11.5" text-anchor="middle">bleiben wir drinnen.</text>
+  <rect class="c-acc" x="4" y="118" width="100" height="44" rx="8"/><text x="54" y="136" font-size="11" text-anchor="middle" font-weight="700">Haupt-</text><text x="54" y="154" font-size="11.5" text-anchor="middle">Der Film</text><text x="111" y="150" font-size="28" text-anchor="middle" font-weight="700" class="rd">,</text><rect class="c-orange" x="118" y="118" width="124" height="44" rx="8"/><text x="180" y="136" font-size="11" text-anchor="middle" font-weight="700">Nebensatz</text><text x="180" y="154" font-size="11.5" text-anchor="middle">den wir sahen</text><text x="249" y="150" font-size="28" text-anchor="middle" font-weight="700" class="rd">,</text><rect class="c-acc" x="256" y="118" width="100" height="44" rx="8"/><text x="306" y="136" font-size="11" text-anchor="middle" font-weight="700">-satz</text><text x="306" y="154" font-size="11.5" text-anchor="middle">war gut.</text>
+</svg></div>
+  <div class="grid">
+    <div class="card"><h4>1 Nebensatz</h4><p>Nebensätze trennst du immer mit Komma ab. Du erkennst sie am Einleitewort (<em>weil, dass, wenn, als, obwohl, nachdem, der/die/das …</em>) und an der Personalform am Ende.</p></div>
+    <div class="card"><h4>2 Aufzählung</h4><p>Zwischen aufgezählten Wörtern oder Wortgruppen steht ein Komma: <em>Äpfel, Birnen, Bananen</em>. <strong>Kein Komma</strong> vor <em>und, oder, sowie</em>: <em>Äpfel, Birnen und Bananen</em>. Vor <em>aber, sondern, doch</em> steht ein Komma.</p></div>
+    <div class="card"><h4>3 Infinitivgruppe</h4><p>Infinitivgruppen mit <em>um, ohne, statt, anstatt, außer, als</em> + <em>zu</em> trennst du immer mit Komma ab: <em>Sie spart, um ein Rad zu kaufen. Er ging, ohne zu grüßen.</em></p><p><strong>Kein Komma</strong>, wenn <em>zu</em> + Infinitiv mit einem anderen Verb das Prädikat bildet: <em>Ich habe viel zu tun. Er scheint zu schlafen. Du brauchst nicht zu kommen.</em></p></div>
+  </div>
+  <p class="gg">Nach dem amtlichen Regelwerk von 2024 gelten erweiterte Infinitivgruppen als Nebensätze und bekommen ein Komma: <em>Ich habe vergessen, dir zu schreiben.</em> Steht nur „zu“ + Verb ohne weitere Wörter, darf das Komma fehlen: <em>Er begann zu lachen.</em> Bildet der Infinitiv mit <em>haben, sein, brauchen, scheinen</em> das Prädikat, steht nie ein Komma.</p>
+
+  <h3>🎯 Komma-Klick</h3>
+  <div class="kk-ex" id="ex-komma">
+    <p class="no-print">Tippe zwischen zwei Wörter, um ein Komma zu setzen oder zu entfernen. Dann „Prüfen“. <span class="score" aria-live="polite"></span></p>
+    <ol class="kk-list">
+      <li data-s="Ich bleibe heute zu Hause, weil ich erkältet bin."></li>
+      <li data-s="Wenn es regnet, fahren wir mit dem Bus."></li>
+      <li data-s="Der Film, den wir gestern gesehen haben, war spannend."></li>
+      <li data-s="Wir brauchen Mehl, Eier, Zucker und Milch."></li>
+      <li data-s="Sie fährt in die Stadt, um neue Schuhe zu kaufen."></li>
+      <li data-s="Er verließ das Zimmer, ohne sich zu verabschieden."></li>
+      <li data-s="Das Handy ist alt, aber es funktioniert noch."></li>
+      <li data-s="Ich weiß, dass du recht hast."></li>
+    </ol>
+    <div class="kk-ctl no-print"><button type="button" class="btn primary kk-check">Prüfen</button> <button type="button" class="btn kk-sol">Lösung zeigen</button> <button type="button" class="btn kk-reset">Neu</button></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Komma vor und nach jedem Nebensatz, zwischen Aufzählungsgliedern (nicht vor <em>und/oder</em>) und vor Infinitivgruppen mit <em>um, ohne, statt</em> – aber nicht, wenn <em>zu</em> + Infinitiv zum Prädikat gehört (<em>Ich habe viel zu tun.</em>).</div>
+</section>
+
+<!-- ============ 9 GETRENNT UND ZUSAMMEN ============ -->
+<section id="getrennt">
+  <h2><span class="num">9</span> Getrennt- und Zusammenschreibung (kurz)</h2>
+  <div class="grid">
+    <div class="card"><h4>Verb + Verb: getrennt</h4><p><em>spazieren gehen, schwimmen lernen, baden gehen</em></p><p class="gg">Ausnahme: <em>kennen lernen</em> oder <em>kennenlernen</em> – beides ist richtig.</p></div>
+    <div class="card"><h4>Nomen + Verb: meist getrennt</h4><p><em>Rad fahren, Auto fahren, Fußball spielen</em></p><p class="gg">Ausnahmen wie <em>eislaufen</em> lernst du am besten auswendig.</p></div>
+    <div class="card"><h4>Als Nomen: zusammen und groß</h4><p><em>das Radfahren, beim Spazierengehen, zum Fußballspielen</em></p></div>
+  </div>
+  <div class="sort-ex" id="ex-getrennt" data-options="getrennt|zusammen">
+    <p class="no-print">Getrennt oder zusammen? <span class="score" aria-live="polite"></span></p>
+    <div class="sort-item" data-answer="getrennt"><p>a) Im Winter wollen wir (Ski fahren).</p><div class="sort-btns no-print"></div><div class="sol">Ski fahren – Nomen + Verb.</div></div>
+    <div class="sort-item" data-answer="zusammen"><p>b) Beim (Ski fahren) brauchst du warme Handschuhe.</p><div class="sort-btns no-print"></div><div class="sol">beim Skifahren – nominalisiert.</div></div>
+    <div class="sort-item" data-answer="getrennt"><p>c) Nach der Schule wollen wir (einkaufen gehen).</p><div class="sort-btns no-print"></div><div class="sol">einkaufen gehen – Verb + Verb.</div></div>
+    <div class="sort-item" data-answer="zusammen"><p>d) Das (lesen lernen) braucht Zeit.</p><div class="sort-btns no-print"></div><div class="sol">das Lesenlernen – nominalisiert.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Verb + Verb und Nomen + Verb meist getrennt. Wird die Fügung zum Nomen, schreibst du zusammen und groß.</div>
+</section>
+
+<!-- ============ 10 GRAMMATIK ============ -->
+<section id="grammatik">
+  <h2><span class="num">10</span> Grammatik-Grundlagen</h2>
+
+  <h3>Wortarten – tippe auf eine Karte</h3>
+  <div class="flips" id="wortarten">
+    <button class="flip"><span class="front">Nomen (Substantiv)</span><span class="back">Haus, Freude – groß, mit Artikel</span></button>
+    <button class="flip"><span class="front">Verb</span><span class="back">laufen, denken – wird konjugiert</span></button>
+    <button class="flip"><span class="front">Adjektiv</span><span class="back">schön, schnell – steigerbar</span></button>
+    <button class="flip"><span class="front">Artikel</span><span class="back">der, die, das, ein, eine</span></button>
+    <button class="flip"><span class="front">Pronomen</span><span class="back">ich, ihm, mein, dieser, der (Relativpronomen)</span></button>
+    <button class="flip"><span class="front">Numerale</span><span class="back">zwei, dritte – Zahlwort</span></button>
+    <button class="flip"><span class="front">Präposition</span><span class="back">auf, mit, wegen – verlangt einen Kasus</span></button>
+    <button class="flip"><span class="front">Konjunktion</span><span class="back">und, aber, weil, dass – verbindet</span></button>
+    <button class="flip"><span class="front">Adverb</span><span class="back">gestern, hier, gern – wann, wo, wie?</span></button>
+    <button class="flip"><span class="front">Interjektion</span><span class="back">au, oh, hallo – Ausruf</span></button>
+  </div>
+  <p class="no-print"><button type="button" class="btn" data-flip-all="wortarten">Alle umdrehen</button></p>
+  <p class="gg">Die ersten sechs Wortarten sind <strong>flektierbar</strong> (sie verändern ihre Form), die letzten vier sind <strong>unflektierbar</strong>.</p>
+
+  <h3>Satzglieder und Umstellprobe</h3>
+  <div class="info-fig" data-start="subj" id="umstell">
+    <div class="anim">
+      <div class="figwrap anim-live"><svg class="fig anim-svg umstell" viewBox="0 0 360 196" role="img" aria-label="Animation Umstellprobe: Der Satz Lea schenkt ihrem Bruder am Montag ein Buch wird zweimal umgestellt. Die Wortgruppen bleiben zusammen, das sind die Satzglieder. Die Personalform schenkt bleibt immer an Stelle 2.">
+  <text x="6" y="49" font-size="11" text-anchor="middle" font-weight="700" class="muted">1</text><g class="u-tile hot" data-row="0" data-key="subj" data-x="16" data-y="28" transform="translate(16 28)" aria-label="Lea"><rect class="hl c-green" x="0" y="0" width="29" height="32" rx="6"/><text x="14.5" y="21" font-size="11.5" text-anchor="middle">Lea</text></g><g class="u-tile hot" data-row="0" data-key="praed" data-x="50" data-y="28" transform="translate(50 28)" aria-label="schenkt"><rect class="hl c-orange" x="0" y="0" width="53" height="32" rx="6"/><text x="26.5" y="21" font-size="11.5" text-anchor="middle" font-weight="700">schenkt</text></g><g class="u-tile hot" data-row="0" data-key="dobj" data-x="108" data-y="28" transform="translate(108 28)" aria-label="ihrem Bruder"><rect class="hl c-acc" x="0" y="0" width="84" height="32" rx="6"/><text x="42" y="21" font-size="11.5" text-anchor="middle">ihrem Bruder</text></g><g class="u-tile hot" data-row="0" data-key="adv" data-x="197" data-y="28" transform="translate(197 28)" aria-label="am Montag"><rect class="hl c-purple" x="0" y="0" width="66" height="32" rx="6"/><text x="33" y="21" font-size="11.5" text-anchor="middle">am Montag</text></g><g class="u-tile hot" data-row="0" data-key="aobj" data-x="268" data-y="28" transform="translate(268 28)" aria-label="ein Buch"><rect class="hl c-red" x="0" y="0" width="66" height="32" rx="6"/><text x="33" y="21" font-size="11.5" text-anchor="middle">ein Buch.</text></g>
+  <text x="6" y="103" font-size="11" text-anchor="middle" font-weight="700" class="muted">2</text><g class="u-tile" data-row="1" data-key="adv" data-x="16" data-y="82" transform="translate(16 82)"><rect class="hl c-purple" x="0" y="0" width="66" height="32" rx="6"/><text x="33" y="21" font-size="11.5" text-anchor="middle">Am Montag</text></g><g class="u-tile" data-row="1" data-key="praed" data-x="87" data-y="82" transform="translate(87 82)"><rect class="hl c-orange" x="0" y="0" width="53" height="32" rx="6"/><text x="26.5" y="21" font-size="11.5" text-anchor="middle" font-weight="700">schenkt</text></g><g class="u-tile" data-row="1" data-key="subj" data-x="145" data-y="82" transform="translate(145 82)"><rect class="hl c-green" x="0" y="0" width="29" height="32" rx="6"/><text x="14.5" y="21" font-size="11.5" text-anchor="middle">Lea</text></g><g class="u-tile" data-row="1" data-key="dobj" data-x="179" data-y="82" transform="translate(179 82)"><rect class="hl c-acc" x="0" y="0" width="84" height="32" rx="6"/><text x="42" y="21" font-size="11.5" text-anchor="middle">ihrem Bruder</text></g><g class="u-tile" data-row="1" data-key="aobj" data-x="268" data-y="82" transform="translate(268 82)"><rect class="hl c-red" x="0" y="0" width="66" height="32" rx="6"/><text x="33" y="21" font-size="11.5" text-anchor="middle">ein Buch.</text></g>
+  <text x="6" y="157" font-size="11" text-anchor="middle" font-weight="700" class="muted">3</text><g class="u-tile" data-row="2" data-key="aobj" data-x="16" data-y="136" transform="translate(16 136)"><rect class="hl c-red" x="0" y="0" width="60" height="32" rx="6"/><text x="30" y="21" font-size="11.5" text-anchor="middle">Ein Buch</text></g><g class="u-tile" data-row="2" data-key="praed" data-x="81" data-y="136" transform="translate(81 136)"><rect class="hl c-orange" x="0" y="0" width="53" height="32" rx="6"/><text x="26.5" y="21" font-size="11.5" text-anchor="middle" font-weight="700">schenkt</text></g><g class="u-tile" data-row="2" data-key="subj" data-x="139" data-y="136" transform="translate(139 136)"><rect class="hl c-green" x="0" y="0" width="29" height="32" rx="6"/><text x="14.5" y="21" font-size="11.5" text-anchor="middle">Lea</text></g><g class="u-tile" data-row="2" data-key="dobj" data-x="173" data-y="136" transform="translate(173 136)"><rect class="hl c-acc" x="0" y="0" width="84" height="32" rx="6"/><text x="42" y="21" font-size="11.5" text-anchor="middle">ihrem Bruder</text></g><g class="u-tile" data-row="2" data-key="adv" data-x="262" data-y="136" transform="translate(262 136)"><rect class="hl c-purple" x="0" y="0" width="72" height="32" rx="6"/><text x="36" y="21" font-size="11.5" text-anchor="middle">am Montag.</text></g>
+  <text x="6" y="14" font-size="10.5" font-weight="700" class="or">Die Personalform (orange) steht immer an Stelle 2.</text>
+  <text class="u-cap" x="180" y="190" text-anchor="middle" font-size="11" font-weight="700"></text>
+</svg></div>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn primary an-play">▶ Start</button>
+        <input type="range" class="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Umstellprobe">
+      </div>
+    </div>
+    <div class="info-panel no-print"></div>
+    <dl class="info-list">
+      <div data-key="subj"><dt>Subjekt – Wer oder was?</dt><dd><em>Wer schenkt?</em> – Lea. Das Subjekt steht im Nominativ und bestimmt die Personalform.</dd></div>
+      <div data-key="praed"><dt>Prädikat – Was tut jemand?</dt><dd><em>schenkt</em>. Die Personalform steht im Aussagesatz immer an Stelle 2 – egal, was vorn steht. Bei zusammengesetzten Zeitformen ist das Prädikat zweiteilig: <em>hat … geschenkt</em>.</dd></div>
+      <div data-key="dobj"><dt>Dativobjekt – Wem?</dt><dd><em>Wem schenkt Lea etwas?</em> – ihrem Bruder.</dd></div>
+      <div data-key="aobj"><dt>Akkusativobjekt – Wen oder was?</dt><dd><em>Was schenkt Lea?</em> – ein Buch.</dd></div>
+      <div data-key="adv"><dt>Adverbialbestimmung – Wann? Wo? Warum? Wie?</dt><dd><em>Wann?</em> – am Montag (der Zeit). Weitere: <em>im Garten</em> (des Ortes, Wo?), <em>wegen des Regens</em> (des Grundes, Warum?), <em>mit Freude</em> (der Art und Weise, Wie?).</dd></div>
+    </dl>
+  </div>
+  <p class="gg">Umstellprobe: Wörter, die beim Umstellen immer zusammenbleiben, bilden ein Satzglied.</p>
+
+  <h3>Haupt- und Nebensatz</h3>
+  <div class="figwrap"><svg class="fig satz" viewBox="0 0 360 166" role="img" aria-label="Hauptsatz: Lea liest heute ein Buch, die Personalform liest steht an Stelle 2. Nebensatz: weil Lea heute ein Buch liest, die Personalform liest steht am Ende.">
+  <text x="6" y="16" font-size="12" font-weight="700" class="acc">Hauptsatz: Personalform an Stelle 2</text>
+  <rect class="c-plain" x="6" y="24" width="46" height="32" rx="6"/><text x="29" y="45" font-size="13" text-anchor="middle">Lea</text><rect class="c-orange" x="58" y="24" width="52" height="32" rx="6"/><text x="84" y="45" font-size="13" text-anchor="middle" font-weight="700">liest</text><rect class="c-plain" x="116" y="24" width="150" height="32" rx="6"/><text x="191" y="45" font-size="13" text-anchor="middle">heute ein Buch.</text>
+  <text x="29" y="72" font-size="10" text-anchor="middle" class="muted">1</text><text x="84" y="72" font-size="10" text-anchor="middle" font-weight="700" class="or">2</text>
+  <text x="6" y="104" font-size="12" font-weight="700" class="acc">Nebensatz: Personalform am Ende</text>
+  <rect class="c-purple" x="6" y="112" width="56" height="32" rx="6"/><text x="34" y="133" font-size="13" text-anchor="middle" font-weight="700">…, weil</text><rect class="c-plain" x="68" y="112" width="46" height="32" rx="6"/><text x="91" y="133" font-size="13" text-anchor="middle">Lea</text><rect class="c-plain" x="120" y="112" width="136" height="32" rx="6"/><text x="188" y="133" font-size="13" text-anchor="middle">heute ein Buch</text><rect class="c-orange" x="262" y="112" width="56" height="32" rx="6"/><text x="290" y="133" font-size="13" text-anchor="middle" font-weight="700">liest.</text>
+  <text x="34" y="160" font-size="10" text-anchor="middle" class="muted">Einleitewort</text><text x="290" y="160" font-size="10" text-anchor="middle" font-weight="700" class="or">Ende</text>
+</svg></div>
+  <div class="grid">
+    <div class="card"><h4>Satzreihe</h4><p>Hauptsatz + Hauptsatz: <em>Es regnet, aber wir gehen raus.</em></p></div>
+    <div class="card"><h4>Satzgefüge</h4><p>Hauptsatz + Nebensatz: <em>Wir gehen raus, obwohl es regnet.</em> Ein Nebensatz kann nicht allein stehen.</p></div>
+  </div>
+
+  <h3>Aktiv und Passiv</h3>
+  <div class="figwrap"><svg class="fig passiv" viewBox="0 0 360 196" role="img" aria-label="Aktiv: Der Hausmeister repariert die Heizung. Passiv: Die Heizung wird vom Hausmeister repariert. Das Akkusativobjekt wird zum Subjekt, der Handelnde kann mit von genannt werden oder fehlen.">
+  <defs><marker id="ap-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arr-f"/></marker></defs>
+  <text x="6" y="14" font-size="12" font-weight="700" class="acc">Aktiv: Wer tut etwas?</text>
+  <rect class="c-green" x="6" y="22" width="122" height="42" rx="6"/><text x="67" y="41" font-size="12.5" text-anchor="middle" font-weight="700">Der Hausmeister</text><text x="67" y="57" font-size="9.5" text-anchor="middle">Subjekt</text><rect class="c-orange" x="134" y="22" width="80" height="42" rx="6"/><text x="174" y="41" font-size="12.5" text-anchor="middle" font-weight="700">repariert</text><text x="174" y="57" font-size="9.5" text-anchor="middle">Prädikat</text><rect class="c-acc" x="220" y="22" width="134" height="42" rx="6"/><text x="287" y="41" font-size="12.5" text-anchor="middle" font-weight="700">die Heizung.</text><text x="287" y="57" font-size="9.5" text-anchor="middle">Akkusativobjekt</text>
+  <path class="ln" d="M287 66 C 287 96, 60 90, 52 124" marker-end="url(#ap-a)"/>
+  <path class="ln dash" d="M67 66 C 67 98, 296 92, 300 124" marker-end="url(#ap-a)"/>
+  <text x="180" y="121" font-size="12" text-anchor="middle" font-weight="700" class="acc">Passiv: Was geschieht?</text>
+  <rect class="c-acc" x="6" y="128" width="92" height="42" rx="6"/><text x="52" y="147" font-size="12.5" text-anchor="middle" font-weight="700">Die Heizung</text><text x="52" y="163" font-size="9.5" text-anchor="middle">Subjekt</text><rect class="c-orange" x="104" y="128" width="124" height="42" rx="6"/><text x="166" y="147" font-size="12.5" text-anchor="middle" font-weight="700">wird … repariert.</text><text x="166" y="163" font-size="9.5" text-anchor="middle">werden + Partizip II</text><rect class="c-green dash" x="234" y="128" width="122" height="42" rx="6"/><text x="295" y="147" font-size="12.5" text-anchor="middle" font-weight="700">(vom Hausmeister)</text><text x="295" y="163" font-size="9.5" text-anchor="middle">kann fehlen</text>
+  <text x="180" y="190" font-size="10.5" text-anchor="middle" class="muted">Im Passiv: wird repariert – wurde repariert – ist repariert worden</text>
+</svg></div>
+  <p>Im <strong>Aktiv</strong> steht im Vordergrund, <em>wer</em> etwas tut. Im <strong>Passiv</strong> steht im Vordergrund, <em>was</em> geschieht. Bildung: <strong>werden + Partizip II</strong>. Der Handelnde kann mit <em>von</em> genannt werden oder ganz fehlen.</p>
+  <div class="table-wrap"><table class="tbl">
+    <tr><th>Zeitform</th><th>Passiv</th></tr>
+    <tr><td>Präsens</td><td>Die Heizung <strong>wird</strong> repariert.</td></tr>
+    <tr><td>Präteritum</td><td>Die Heizung <strong>wurde</strong> repariert.</td></tr>
+    <tr><td>Perfekt</td><td>Die Heizung <strong>ist</strong> repariert <strong>worden</strong>.</td></tr>
+    <tr><td>Futur I</td><td>Die Heizung <strong>wird</strong> repariert <strong>werden</strong>.</td></tr>
+  </table></div>
+  <div class="box achtung"><strong class="label">⚠ Verwechslungsgefahr</strong><em>wird</em> + Infinitiv ist Futur I Aktiv (<em>Sie wird kochen.</em>), <em>wird</em> + Partizip II ist Präsens Passiv (<em>Es wird gekocht.</em>). Im Perfekt Passiv heißt es <em>worden</em>, nicht <em>geworden</em>.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Satzglieder findest du mit der Umstellprobe, die Personalform steht im Hauptsatz an Stelle 2, im Nebensatz am Ende. Passiv = werden + Partizip II.</div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz">
+  <h2><span class="num">🎮</span> Grammatik-Quiz</h2>
+  <p>Wie im Unterricht: Frage lesen, schnell die richtige Antwort tippen. Mit Zeitlimit gibt es für schnelle richtige Antworten mehr Punkte, eine Serie richtiger Antworten zeigt die 🔥-Anzeige.</p>
+  <div class="qz no-print" id="qz">
+    <div class="qz-start">
+      <p><strong>20 Fragen</strong> zu Wortarten, Satzgliedern, Haupt- und Nebensatz, Aktiv und Passiv – und ein paar Zeitformen.</p>
+      <label class="qz-opt"><input type="checkbox" id="qz-timer"> mit Zeitlimit (20 Sekunden je Frage)</label>
+      <p><button type="button" class="btn primary qz-go">▶ Quiz starten</button></p>
+    </div>
+    <div class="qz-play" hidden>
+      <div class="qz-top"><span class="qz-nr"></span><span class="qz-streak"></span><span class="qz-pts"></span></div>
+      <div class="qz-time" aria-hidden="true"><span></span></div>
+      <p class="qz-q" aria-live="polite"></p>
+      <div class="qz-answers"></div>
+      <p class="qz-fb" aria-live="polite"></p>
+      <p><button type="button" class="btn primary qz-next" hidden>Weiter ▶</button></p>
+    </div>
+    <div class="qz-end" hidden aria-live="polite"></div>
+  </div>
+  <ol class="qz-print print-only"></ol>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Wortarten erkennst du an ihrer Aufgabe im Satz, Satzglieder mit der Umstellprobe und den Fragen <em>Wer? Was? Wem? Wen? Wann? Wo? Warum?</em></div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Bilde alle sechs Zeitformen von „Ich fahre nach Hause.“</summary>
+    <div class="loesung">Präsens: Ich fahre nach Hause. · Präteritum: Ich fuhr nach Hause. · Perfekt: Ich bin nach Hause gefahren. · Plusquamperfekt: Ich war nach Hause gefahren. · Futur I: Ich werde nach Hause fahren. · Futur II: Ich werde nach Hause gefahren sein.</div></details>
+  <details><summary>2. Woran erkennst du ein starkes Verb? Nenne zwei Beispiele mit Stammformen.</summary>
+    <div class="loesung">Der Stammvokal ändert sich, das Präteritum hat keine Endung -te, das Partizip II endet meist auf -en. Z. B. <em>schwimmen – schwamm – geschwommen</em>, <em>geben – gab – gegeben</em>.</div></details>
+  <details><summary>3. Warum heißt es „Ich bin nach Hause gefahren“, aber „Ich habe das Auto gefahren“?</summary>
+    <div class="loesung">Im ersten Satz geht es um einen Ortswechsel ohne Akkusativobjekt → sein. Im zweiten Satz gibt es ein Akkusativobjekt (das Auto) → haben.</div></details>
+  <details><summary>4. Verbessere: „Nachdem wir aßen, gingen wir spazieren.“</summary>
+    <div class="loesung">Nachdem wir <strong>gegessen hatten</strong>, gingen wir spazieren. Was vor einer Handlung im Präteritum geschieht, steht im Plusquamperfekt.</div></details>
+  <details><summary>5. Erkläre die Ersatzprobe für das und dass an einem Beispiel.</summary>
+    <div class="loesung">Lässt sich das Wort durch <em>dieses, jenes</em> oder <em>welches</em> ersetzen, schreibt man <em>das</em>: „Das Buch, das (welches) ich lese …“. Geht es nicht, ist es die Konjunktion <em>dass</em>: „Ich hoffe, dass du kommst.“</div></details>
+  <details><summary>6. Schreibe richtig: BEIM SCHWIMMEN HABE ICH ETWAS SCHÖNES ERLEBT, ABER AM BESTEN WAR DAS ESSEN.</summary>
+    <div class="loesung">Beim Schwimmen habe ich etwas Schönes erlebt, aber am besten war das Essen.</div></details>
+  <details><summary>7. Begründe die Schreibung: Fluss – fließen – Grüße – Gräser.</summary>
+    <div class="loesung">Fluss: kurzer Vokal, zischend → ss. fließen: langer Vokal (ie), zischend → ß. Grüße: langer Vokal, zischend → ß. Gräser: summendes s → s (darum auch Gras mit s).</div></details>
+  <details><summary>8. Setze die Kommas: „Obwohl es spät war blieb Tim noch weil er den Film den alle empfohlen hatten sehen wollte.“</summary>
+    <div class="loesung">Obwohl es spät war, blieb Tim noch, weil er den Film, den alle empfohlen hatten, sehen wollte.</div></details>
+  <details><summary>9. Bestimme die Satzglieder: „Gestern hat der Trainer den Spielern einen Plan erklärt.“</summary>
+    <div class="loesung">Gestern: Adverbialbestimmung der Zeit · hat … erklärt: Prädikat · der Trainer: Subjekt · den Spielern: Dativobjekt · einen Plan: Akkusativobjekt.</div></details>
+  <details><summary>10. Setze ins Passiv (Präteritum und Perfekt): „Die Feuerwehr rettet die Katze.“</summary>
+    <div class="loesung">Präteritum: Die Katze wurde (von der Feuerwehr) gerettet. · Perfekt: Die Katze ist (von der Feuerwehr) gerettet worden.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann alle sechs Zeitformen bilden und erkennen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wofür man welche Zeitform verwendet.</label></li>
+    <li><label><input type="checkbox"> Ich kann starke und schwache Verben unterscheiden und kenne wichtige Stammformen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wann das Perfekt mit sein und wann mit haben gebildet wird.</label></li>
+    <li><label><input type="checkbox"> Ich verwende nach „nachdem“ die richtige Zeitform (Plusquamperfekt bzw. Perfekt).</label></li>
+    <li><label><input type="checkbox"> Ich kann das und dass mit der Ersatzprobe unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich erkenne Nominalisierungen an Signalwörtern und schreibe sie groß.</label></li>
+    <li><label><input type="checkbox"> Ich schreibe Zeitangaben richtig (heute Abend, am Montag, montags).</label></li>
+    <li><label><input type="checkbox"> Ich entscheide sicher zwischen s, ss und ß.</label></li>
+    <li><label><input type="checkbox"> Ich setze Kommas bei Nebensätzen, Aufzählungen und Infinitivgruppen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Grundregeln der Getrennt- und Zusammenschreibung.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Wortarten bestimmen.</label></li>
+    <li><label><input type="checkbox"> Ich finde Satzglieder mit der Umstellprobe und kann sie benennen.</label></li>
+    <li><label><input type="checkbox"> Ich unterscheide Haupt- und Nebensatz, Satzreihe und Satzgefüge.</label></li>
+    <li><label><input type="checkbox"> Ich kann Sätze ins Passiv setzen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 07.12.2026. Die Regeln sind für Schülerinnen und Schüler vereinfacht.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Deutsch Sachsen-Anhalt, Stand 01.08.2019 (Kompetenzschwerpunkt „Normrichtig schreiben“, Anhang I Begriffsverzeichnis): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_deutsch_01_08_2019_k2.pdf">bildung-lsa.de</a></li>
+    <li>Rat für deutsche Rechtschreibung: Amtliches Regelwerk, Fassung 2024 (§ 25 ß, § 34 Verb + Verb, § 55 Rad fahren und heute Abend, § 57/58 Groß- und Kleinschreibung, § 70/71 Reihungen, § 73 Nebensätze und Infinitivgruppen): <a href="https://www.rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024.pdf">rechtschreibrat.com</a></li>
+    <li>Rat für deutsche Rechtschreibung: Überblick über die Änderungen 2024: <a href="https://rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024_UeberblickAenderungen.pdf">rechtschreibrat.com</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../">← zurück zu Deutsch</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  // Shared helpers for the learning pages: exercises, click infos, flip cards, animation, checklist.
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function norm(s) { return String(s).trim().toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, " ").replace(/[.!]$/, ""); }
+
+  // ---------- 1) choice buttons: .sort-ex[data-options] > .sort-item[data-answer] ----------
+  $$(".sort-ex").forEach(function (ex) {
+    var labels = ex.getAttribute("data-options").split("|");
+    var items = $$(".sort-item", ex), score = $(".score", ex);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- 2) drills: select[data-answer] / input[data-answer], instant feedback ----------
+  $$(".drill").forEach(function (ex) {
+    var fields = $$("select[data-answer], input[data-answer]", ex), score = $(".score", ex);
+    fields.forEach(function (f) {
+      if (f.tagName === "SELECT" && f.hasAttribute("data-opts")) {
+        ["–"].concat(f.getAttribute("data-opts").split("|")).forEach(function (o, i) {
+          var op = document.createElement("option"); op.value = i ? o : ""; op.textContent = o; f.appendChild(op);
+        });
+      }
+      // in fill tables keep field, mark and print answer together in one grid cell
+      if (f.closest(".fill-table") && f.parentElement.classList.contains("row")) {
+        var cell = document.createElement("span"); cell.className = "cell";
+        f.parentNode.insertBefore(cell, f); cell.appendChild(f);
+      }
+      var mark = document.createElement("span"); mark.className = "mark"; mark.setAttribute("aria-hidden", "true");
+      var pa = document.createElement("span"); pa.className = "print-ans"; pa.textContent = " " + f.getAttribute("data-answer").split("|")[0];
+      f.insertAdjacentElement("afterend", pa); f.insertAdjacentElement("afterend", mark);
+      f.addEventListener("change", function () { check(f, mark); upd(); });
+    });
+    function check(f, mark) {
+      var v = norm(f.value);
+      f.classList.remove("ok", "bad"); mark.classList.remove("ok", "bad"); mark.textContent = "";
+      if (!v) { f.removeAttribute("aria-invalid"); return; }
+      // selects compare exactly (case matters for spelling items), text inputs loosely
+      var ok = f.getAttribute("data-answer").split("|").some(function (a) { return f.tagName === "SELECT" ? a === f.value : norm(a) === v; });
+      f.classList.add(ok ? "ok" : "bad"); mark.classList.add(ok ? "ok" : "bad"); mark.textContent = ok ? "✓" : "✗";
+      f.setAttribute("aria-invalid", ok ? "false" : "true");
+    }
+    function upd() {
+      if (!score) return;
+      var right = fields.filter(function (f) { return f.classList.contains("ok"); }).length;
+      var done = fields.filter(function (f) { return f.value; }).length;
+      score.textContent = done ? right + " von " + fields.length + " richtig" + (right === fields.length ? " – super! 🎉" : "") : "";
+    }
+    var solve = $(".show-sol", ex);
+    if (solve) solve.addEventListener("click", function () {
+      fields.forEach(function (f) { f.value = f.getAttribute("data-answer").split("|")[0]; f.dispatchEvent(new Event("change")); });
+    });
+    upd();
+  });
+
+  // ---------- 3) click infos: .info-fig contains .hot[data-key], .info-panel and dl.info-list ----------
+  $$(".info-fig").forEach(function (fig) {
+    var panel = $(".info-panel", fig), list = $(".info-list", fig), hots = $$(".hot", fig);
+    function show(key) {
+      var d = $('[data-key="' + key + '"]', list);
+      hots.forEach(function (h) { h.classList.toggle("sel", h.getAttribute("data-key") === key); if (h.tagName === "BUTTON") h.setAttribute("aria-pressed", h.getAttribute("data-key") === key ? "true" : "false"); });
+      panel.innerHTML = "<h4>" + $("dt", d).innerHTML + "</h4>" + $$("dd", d).map(function (x) { return "<p>" + x.innerHTML + "</p>"; }).join("");
+      fig.dispatchEvent(new CustomEvent("infoshow", { detail: key }));
+    }
+    hots.forEach(function (h) {
+      if (h.tagName !== "BUTTON") { h.setAttribute("tabindex", "0"); h.setAttribute("role", "button"); }
+      h.addEventListener("click", function () { show(h.getAttribute("data-key")); });
+      h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(h.getAttribute("data-key")); } });
+    });
+    panel.setAttribute("aria-live", "polite");
+    if (fig.hasAttribute("data-start")) show(fig.getAttribute("data-start"));
+  });
+
+  // ---------- 4) flip cards ----------
+  $$(".flip").forEach(function (b) {
+    b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
+  });
+  $$("[data-flip-all]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var cards = $$(".flip", document.getElementById(b.getAttribute("data-flip-all")));
+      var to = cards.some(function (c) { return c.getAttribute("aria-pressed") !== "true"; }) ? "true" : "false";
+      cards.forEach(function (c) { c.setAttribute("aria-pressed", to); });
+    });
+  });
+
+  // ---------- 5) animation: frame(t) is a pure function of t in [0,1]; print shows the end frame ----------
+  function makeAnim(root, frame, dur) {
+    var svg = $(".anim-svg", root), play = $(".an-play", root), slider = $(".an-t", root);
+    var t = 0, run = false, last = 0;
+    function set(v) { t = Math.max(0, Math.min(1, v)); slider.value = Math.round(t * 1000); frame(t); }
+    function tick(now) {
+      if (!run) return;
+      var dt = last ? now - last : 0; last = now;
+      if (t >= 1) { run = false; play.textContent = "▶ Nochmal"; return; }
+      set(t + dt / dur);
+      requestAnimationFrame(tick);
+    }
+    play.addEventListener("click", function () {
+      if (run) { run = false; play.textContent = "▶ Weiter"; return; }
+      if (t >= 1) set(0);
+      run = true; last = 0; play.textContent = "⏸ Pause"; requestAnimationFrame(tick);
+    });
+    slider.addEventListener("input", function () { run = false; play.textContent = "▶ Start"; set(slider.value / 1000); });
+    // static print copy of the end frame
+    frame(1);
+    var copy = svg.cloneNode(true); copy.classList.remove("anim-svg"); copy.removeAttribute("id");
+    var pw = document.createElement("div"); pw.className = "figwrap print-only"; pw.appendChild(copy);
+    svg.closest(".anim-live").insertAdjacentElement("afterend", pw);
+    set(0);
+    return { set: set };
+  }
+
+  // ---------- 6) checklist with progress ----------
+  function checklist(key) {
+    var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+    function update() {
+      var st = [], done = 0;
+      boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+      bar.style.width = (done / boxes.length * 100) + "%";
+      ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+      try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {}
+    }
+    update();
+  }
+
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function ease(p) { p = Math.max(0, Math.min(1, p)); return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+
+  // ---------- 1) tempus timeline: one step per tense, then the overview ----------
+  var TENSES = [
+    { n: "Präsens", x: 195, s: "Lea schreibt eine Nachricht.", u: "Gegenwart: Es passiert jetzt.",
+      b: [["schreibt", "Personalform", "b-vf"]], c: "Präsens: eine einzige Verbform, die Personalform. Gegenwart – mit Zeitangabe auch Zukunft („Morgen schreibt sie.“)." },
+    { n: "Präteritum", x: 125, s: "Lea schrieb eine Nachricht.", u: "Vergangenheit – typisch für geschriebene Erzählungen",
+      b: [["schrieb", "Präteritumform", "b-vf"]], c: "Präteritum: ebenfalls nur ein Wort. Starke Verben ändern den Vokal (schreiben – schrieb), schwache bekommen -te (lachte)." },
+    { n: "Perfekt", x: 125, s: "Lea hat eine Nachricht geschrieben.", u: "Vergangenheit – typisch beim mündlichen Erzählen",
+      b: [["hat", "haben im Präsens", "b-hv"], ["geschrieben", "Partizip II", "b-vf"]], c: "Perfekt: haben oder sein im Präsens + Partizip II. Gleiche Zeitstufe wie das Präteritum." },
+    { n: "Plusquamperfekt", x: 55, ref: 125, rl: "danach: Präteritum", s: "Lea hatte eine Nachricht geschrieben.", u: "Vorvergangenheit: noch vor einem anderen vergangenen Ereignis",
+      b: [["hatte", "haben im Präteritum", "b-hv"], ["geschrieben", "Partizip II", "b-vf"]], c: "Plusquamperfekt: haben oder sein im Präteritum + Partizip II. Es passierte vor etwas, das im Präteritum erzählt wird." },
+    { n: "Futur I", x: 300, s: "Lea wird eine Nachricht schreiben.", u: "Zukunft – auch Vermutung",
+      b: [["wird", "werden", "b-hv"], ["schreiben", "Infinitiv", "b-vf"]], c: "Futur I: werden + Infinitiv. Es passiert später – oder du vermutest etwas („Sie wird wohl schlafen.“)." },
+    { n: "Futur II", x: 255, ref: 315, rl: "heute Abend", s: "Lea wird eine Nachricht geschrieben haben.", u: "in der Zukunft schon abgeschlossen (z. B. bis heute Abend)",
+      b: [["wird", "werden", "b-hv"], ["geschrieben", "Partizip II", "b-vf"], ["haben", "haben/sein", "b-hv"]], c: "Futur II: werden + Partizip II + haben oder sein. Zu einem Zeitpunkt in der Zukunft ist es schon fertig." },
+  ];
+  var tsvg = $(".tempus"), SEG = TENSES.length + 1;
+  var tAll = $(".t-all", tsvg), tDot = $(".t-dot", tsvg), tRef = $(".t-ref", tsvg), tArc = $(".t-arc", tsvg), tBlocks = $(".t-blocks", tsvg);
+  // overview: labels on three heights so they never overlap
+  [[55, "Plusquamperfekt", 108], [125, "Präteritum", 76], [125, "Perfekt", 92], [195, "Präsens", 108], [255, "Futur II", 92], [300, "Futur I", 108]].forEach(function (a) {
+    tAll.appendChild(el("line", { x1: a[0], y1: a[2] + 4, x2: a[0], y2: 120, class: "ln-soft", "stroke-dasharray": "2 2" }));
+    tAll.appendChild(el("circle", { cx: a[0], cy: 128, r: 6 }));
+    tAll.appendChild(el("text", { x: a[0], y: a[2], "text-anchor": "middle", "font-size": "11" }, a[1]));
+  });
+  function blockWidth(b) { return Math.max(b[0].length * 8.2 + 16, b[1].length * 5.4 + 8); }
+  function drawBlocks(list, p) {
+    while (tBlocks.firstChild) tBlocks.removeChild(tBlocks.firstChild);
+    var total = list.reduce(function (a, b) { return a + blockWidth(b); }, 0) + (list.length - 1) * 20;
+    var x = 180 - total / 2;
+    list.forEach(function (b, i) {
+      var w = blockWidth(b), q = ease((p - .35 - i * .14) / .16), g = el("g", { transform: "translate(0 " + (1 - q) * 18 + ")", opacity: q });
+      if (i) g.appendChild(el("text", { x: x - 10, y: 194, "text-anchor": "middle", "font-size": "16", class: "plus" }, "+"));
+      g.appendChild(el("rect", { x: x, y: 176, width: w, height: 28, rx: 6, class: b[2] }));
+      g.appendChild(el("text", { x: x + w / 2, y: 195, "text-anchor": "middle", "font-size": "13.5", "font-weight": "700" }, b[0]));
+      g.appendChild(el("text", { x: x + w / 2, y: 220, "text-anchor": "middle", "font-size": "10", class: "cap" }, b[1]));
+      tBlocks.appendChild(g);
+      x += w + 20;
+    });
+  }
+  function tframe(t) {
+    var idx = Math.min(SEG - 1, Math.floor(t * SEG)), p = t * SEG - idx;
+    if (t >= 1) { idx = SEG - 1; p = 1; }
+    var sent = $(".t-sent", tsvg), use = $(".t-use", tsvg), name = $(".t-name", tsvg), step = $(".t-step", tsvg), cap = $("#t-cap");
+    step.textContent = "Schritt " + (idx + 1) + " von " + SEG;
+    if (idx === SEG - 1) {
+      tAll.style.display = ""; tDot.style.display = "none"; tRef.style.display = "none"; tArc.style.display = "none"; name.textContent = "";
+      sent.textContent = "Alle sechs Zeitformen auf einen Blick"; sent.style.opacity = 1;
+      use.textContent = "Präteritum und Perfekt haben dieselbe Zeitstufe."; use.style.opacity = 1;
+      drawBlocks([["haben/sein/werden", "Hilfsverb", "b-hv"], ["Partizip II", "oder Infinitiv", "b-vf"]], 1);
+      cap.textContent = "Überblick: Vorvergangenheit – Vergangenheit – Gegenwart – Zukunft. Zwei Formen sind einfach, vier zusammengesetzt.";
+      return;
+    }
+    var T = TENSES[idx], prevX = idx ? TENSES[idx - 1].x : 195;
+    var x = prevX + (T.x - prevX) * ease(p / .3), show = idx === 0 || p >= .3 ? 1 : 0;
+    tAll.style.display = "none"; tDot.style.display = "";
+    tDot.firstElementChild.setAttribute("cx", x.toFixed(1));
+    sent.textContent = T.s; sent.style.opacity = show; use.textContent = T.u; use.style.opacity = show;
+    name.textContent = T.n; name.setAttribute("x", Math.max(52, Math.min(306, x)).toFixed(1)); name.setAttribute("y", 96); name.style.opacity = show;
+    if (T.ref && show) {
+      tRef.style.display = ""; tArc.style.display = "";
+      tRef.firstElementChild.setAttribute("cx", T.ref);
+      var rt = tRef.lastElementChild; rt.setAttribute("x", T.ref); rt.textContent = T.rl;
+      tArc.setAttribute("d", "M" + T.x + " 118 Q " + (T.x + T.ref) / 2 + " 104 " + T.ref + " 118");
+    } else { tRef.style.display = "none"; tArc.style.display = "none"; }
+    drawBlocks(T.b, idx === 0 && t === 0 ? 1 : p);
+    cap.textContent = T.c;
+  }
+  makeAnim($("#tempus-anim"), tframe, 28000);
+
+  // ---------- 2) Umstellprobe: rows 2 and 3 slide in from the row above ----------
+  var usvg = $(".umstell"), ucap = $(".u-cap", usvg);
+  var utiles = $$(".u-tile", usvg).map(function (g) {
+    return { g: g, row: +g.getAttribute("data-row"), key: g.getAttribute("data-key"), x: +g.getAttribute("data-x"), y: +g.getAttribute("data-y") };
+  });
+  utiles.forEach(function (u) {
+    if (!u.row) return;
+    var from = utiles.filter(function (v) { return v.row === u.row - 1 && v.key === u.key; })[0];
+    u.fx = from.x; u.fy = from.y;
+  });
+  var UWIN = [[0, 0], [.08, .44], [.52, .88]];
+  function uframe(t) {
+    utiles.forEach(function (u) {
+      if (!u.row) return;
+      var q = ease((t - UWIN[u.row][0]) / (UWIN[u.row][1] - UWIN[u.row][0]));
+      u.g.setAttribute("transform", "translate(" + (u.fx + (u.x - u.fx) * q).toFixed(1) + " " + (u.fy + (u.y - u.fy) * q).toFixed(1) + ")");
+      u.g.setAttribute("opacity", t > UWIN[u.row][0] ? 1 : 0);
+    });
+    ucap.textContent = t < .08 ? "Tippe auf ein Satzglied oder starte die Probe." : t < .5 ? "„am Montag“ nach vorn – Wortgruppen bleiben zusammen." :
+      t < .95 ? "Noch einmal umstellen: „ein Buch“ nach vorn." : "5 Satzglieder: Was zusammenbleibt, ist ein Satzglied.";
+  }
+  makeAnim($("#umstell .anim"), uframe, 9000);
+
+  // ---------- 3) comma click: tap the gaps between words ----------
+  $$(".kk-ex").forEach(function (ex) {
+    var items = $$(".kk-list li", ex), score = $(".score", ex);
+    items.forEach(function (li) {
+      var s = li.getAttribute("data-s"), words = s.split(" "), live = document.createElement("span");
+      live.className = "kk-live";
+      li.gaps = [];
+      words.forEach(function (w, i) {
+        var word = document.createElement("span"); word.className = "kk-w"; word.textContent = w.replace(/,$/, ""); live.appendChild(word);
+        if (i === words.length - 1) return;
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "kk-gap"; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", "Komma nach „" + w.replace(/,$/, "") + "“");
+        b.dataset.sol = /,$/.test(w) ? "1" : "0";
+        b.addEventListener("click", function () { set(b, b.getAttribute("aria-pressed") !== "true"); clear(li); });
+        live.appendChild(b); li.gaps.push(b);
+      });
+      var res = document.createElement("span"); res.className = "kk-res"; live.appendChild(res);
+      var pr = document.createElement("span"); pr.className = "print-sent"; pr.textContent = s;
+      li.appendChild(live); li.appendChild(pr);
+    });
+    function set(b, on) { b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "," : ""; }
+    function clear(li) { li.gaps.forEach(function (b) { b.classList.remove("ok", "bad", "miss"); }); $(".kk-res", li).textContent = ""; $(".kk-res", li).className = "kk-res"; score.textContent = ""; }
+    function check() {
+      var right = 0;
+      items.forEach(function (li) {
+        var good = true;
+        li.gaps.forEach(function (b) {
+          var on = b.getAttribute("aria-pressed") === "true", sol = b.dataset.sol === "1";
+          b.classList.remove("ok", "bad", "miss");
+          if (on && sol) b.classList.add("ok"); else if (on) { b.classList.add("bad"); good = false; } else if (sol) { b.classList.add("miss"); good = false; }
+        });
+        var r = $(".kk-res", li); r.textContent = good ? "✓" : "✗"; r.className = "kk-res " + (good ? "ok" : "bad");
+        if (good) right++;
+      });
+      score.textContent = right + " von " + items.length + " Sätzen richtig" + (right === items.length ? " – super! 🎉" : " – orange = Komma fehlt, rot = zu viel");
+    }
+    $(".kk-check", ex).addEventListener("click", check);
+    $(".kk-sol", ex).addEventListener("click", function () { items.forEach(function (li) { li.gaps.forEach(function (b) { set(b, b.dataset.sol === "1"); }); }); check(); });
+    $(".kk-reset", ex).addEventListener("click", function () { items.forEach(function (li) { li.gaps.forEach(function (b) { set(b, false); }); clear(li); }); });
+  });
+
+  // ---------- 4) grammar quiz with instant feedback (first answer in each list is right) ----------
+  var QUIZ = [
+    ["„Gestern regnete es stark.“ – Welche Wortart ist „gestern“?", ["Adverb", "Adjektiv", "Präposition", "Konjunktion"], "Adverb der Zeit (Wann?) – es verändert seine Form nie."],
+    ["„Wir warten auf den Bus.“ – Welche Wortart ist „auf“?", ["Präposition", "Adverb", "Artikel", "Konjunktion"], "Präposition – sie steht vor „den Bus“ und verlangt hier den Akkusativ."],
+    ["„Ich komme mit, weil ich Zeit habe.“ – Welche Wortart ist „weil“?", ["Konjunktion", "Präposition", "Pronomen", "Adverb"], "Konjunktion – sie leitet den Nebensatz ein."],
+    ["„Das neue Fahrrad glänzt.“ – Welche Wortart ist „neue“?", ["Adjektiv", "Nomen", "Adverb", "Verb"], "Adjektiv – es beschreibt das Fahrrad und ist steigerbar (neuer, am neuesten)."],
+    ["„Sie hilft ihm.“ – Welche Wortart ist „ihm“?", ["Pronomen", "Artikel", "Nomen", "Präposition"], "Personalpronomen im Dativ."],
+    ["„Das Lachen war laut.“ – Welche Wortart ist „Lachen“?", ["Nomen", "Verb", "Adjektiv", "Adverb"], "Nominalisiertes Verb: Der Artikel „das“ macht es zum Nomen – darum groß."],
+    ["Welche Gruppe enthält nur flektierbare Wortarten?", ["Verb, Nomen, Adjektiv", "Präposition, Adverb, Konjunktion", "Verb, Präposition, Nomen", "Adverb, Adjektiv, Artikel"], "Verb, Nomen und Adjektiv verändern ihre Form. Präposition, Adverb und Konjunktion nicht."],
+    ["„Am Abend liest Ben seiner Schwester eine Geschichte vor.“ – Welches Satzglied ist „seiner Schwester“?", ["Dativobjekt", "Akkusativobjekt", "Subjekt", "Adverbialbestimmung"], "Wem liest Ben vor? – seiner Schwester: Dativobjekt."],
+    ["„Am Abend liest Ben seiner Schwester eine Geschichte vor.“ – Welches Satzglied ist „eine Geschichte“?", ["Akkusativobjekt", "Dativobjekt", "Subjekt", "Prädikat"], "Was liest Ben vor? – eine Geschichte: Akkusativobjekt."],
+    ["„Wegen des Sturms fiel das Training aus.“ – „Wegen des Sturms“ ist eine Adverbialbestimmung …", ["des Grundes", "der Zeit", "des Ortes", "der Art und Weise"], "Warum fiel das Training aus? – Grund."],
+    ["„Im Garten spielen die Kinder.“ – Was ist das Subjekt?", ["die Kinder", "Im Garten", "spielen", "Garten"], "Wer spielt? – die Kinder."],
+    ["Welche Probe zeigt dir, welche Wörter zusammen ein Satzglied bilden?", ["Umstellprobe", "Verlängerungsprobe", "Artikelprobe", "Ableitungsprobe"], "Was beim Umstellen zusammenbleibt, ist ein Satzglied."],
+    ["Woran erkennst du einen Nebensatz mit Einleitewort (weil, dass, der …)?", ["Die Personalform steht am Ende.", "Er beginnt mit einem Nomen.", "Er hat kein Verb.", "Er steht immer am Satzanfang."], "Im Nebensatz rückt die Personalform ans Ende: …, weil ich Hunger habe."],
+    ["„Ich esse, weil ich Hunger habe.“ – Was ist das?", ["Satzgefüge", "Satzreihe", "einfacher Satz", "Aufzählung"], "Hauptsatz + Nebensatz = Satzgefüge."],
+    ["„Ich wollte kommen, doch der Bus fiel aus.“ – Was ist das?", ["Satzreihe", "Satzgefüge", "einfacher Satz", "Nebensatz"], "Hauptsatz + Hauptsatz = Satzreihe."],
+    ["„Die Brücke wird gebaut.“ – Aktiv oder Passiv, und welche Zeitform?", ["Passiv, Präsens", "Aktiv, Präsens", "Passiv, Futur I", "Aktiv, Futur I"], "wird + Partizip II = Passiv Präsens. Futur I wäre wird + Infinitiv."],
+    ["„Das Fenster wurde geöffnet.“ – Aktiv oder Passiv, und welche Zeitform?", ["Passiv, Präteritum", "Passiv, Perfekt", "Aktiv, Präteritum", "Passiv, Präsens"], "wurde + Partizip II = Passiv Präteritum."],
+    ["Welcher Satz ist das Passiv (Präsens) zu „Der Koch bereitet das Essen zu.“?", ["Das Essen wird vom Koch zubereitet.", "Das Essen wurde vom Koch zubereitet.", "Das Essen ist vom Koch zubereitet worden.", "Der Koch wird das Essen zubereiten."], "Das Akkusativobjekt wird Subjekt, dazu wird + Partizip II."],
+    ["„Bis zum Sommer wird Mia den Führerschein gemacht haben.“ – Welche Zeitform?", ["Futur II", "Futur I", "Perfekt", "Plusquamperfekt"], "werden + Partizip II + haben: Futur II."],
+    ["„Nachdem wir das Zelt aufgebaut hatten, grillten wir.“ – Zeitform von „aufgebaut hatten“?", ["Plusquamperfekt", "Perfekt", "Präteritum", "Futur II"], "hatten + Partizip II: Plusquamperfekt – es passierte vor dem Grillen."],
+  ];
+  // static print list with answers
+  var qp = $(".qz-print");
+  QUIZ.forEach(function (q) { var li = document.createElement("li"); li.innerHTML = q[0] + " – <strong>" + q[1][0] + "</strong>"; qp.appendChild(li); });
+  (function () {
+    var box = $("#qz"), start = $(".qz-start", box), play = $(".qz-play", box), end = $(".qz-end", box);
+    var timerBox = $("#qz-timer"), bar = $(".qz-time", box), barIn = $(".qz-time > span", box);
+    var qEl = $(".qz-q", box), ans = $(".qz-answers", box), fb = $(".qz-fb", box), next = $(".qz-next", box);
+    var nr = $(".qz-nr", box), streakEl = $(".qz-streak", box), ptsEl = $(".qz-pts", box);
+    var LIMIT = 20000, i = 0, pts = 0, right = 0, streak = 0, best = 0, t0 = 0, timed = false, open = false, raf = 0;
+    timerBox.checked = !reduce;
+    function shuffle(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), x = a[k]; a[k] = a[j]; a[j] = x; } return a; }
+    function head() { nr.textContent = "Frage " + (i + 1) + " von " + QUIZ.length; ptsEl.textContent = pts + " Punkte"; streakEl.textContent = streak >= 2 ? "🔥 " + streak + " in Folge" : ""; }
+    function show() {
+      var q = QUIZ[i]; open = true; head();
+      qEl.textContent = q[0]; fb.textContent = ""; fb.className = "qz-fb"; next.hidden = true;
+      ans.innerHTML = "";
+      shuffle(q[1]).forEach(function (a, k) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "qz-a a" + k; b.innerHTML = '<span class="let">' + "ABCD"[k] + "</span><span></span>";
+        b.lastChild.textContent = a; b.dataset.ok = a === q[1][0] ? "1" : "0";
+        b.addEventListener("click", function () { answer(b); });
+        ans.appendChild(b);
+      });
+      bar.classList.toggle("off", !timed); barIn.style.width = "100%";
+      t0 = performance.now(); cancelAnimationFrame(raf);
+      if (timed) raf = requestAnimationFrame(tick);
+    }
+    function tick(now) {
+      if (!open) return;
+      var left = Math.max(0, 1 - (now - t0) / LIMIT);
+      barIn.style.width = (left * 100).toFixed(1) + "%";
+      if (left <= 0) { answer(null); return; }
+      raf = requestAnimationFrame(tick);
+    }
+    function answer(b) {
+      if (!open) return;
+      open = false; cancelAnimationFrame(raf);
+      var ok = !!b && b.dataset.ok === "1";
+      $$(".qz-a", ans).forEach(function (x) { x.disabled = true; if (x.dataset.ok === "1") x.classList.add("right"); });
+      if (b && !ok) b.classList.add("wrong");
+      if (ok) {
+        var left = timed ? Math.max(0, 1 - (performance.now() - t0) / LIMIT) : 1;
+        pts += timed ? 500 + Math.round(500 * left) : 1000; right++; streak++; best = Math.max(best, streak);
+      } else streak = 0;
+      fb.textContent = (ok ? "✓ Richtig! " : b ? "✗ Leider falsch. " : "⏰ Zeit abgelaufen. ") + QUIZ[i][2];
+      fb.className = "qz-fb " + (ok ? "ok" : "bad");
+      head();
+      next.hidden = false; next.textContent = i + 1 < QUIZ.length ? "Weiter ▶" : "Ergebnis ▶"; next.focus();
+    }
+    next.addEventListener("click", function () {
+      if (++i < QUIZ.length) { show(); return; }
+      play.hidden = true; end.hidden = false;
+      end.innerHTML = '<p class="big">' + right + " von " + QUIZ.length + '</p><p><strong>' + pts + " Punkte</strong> · längste Serie: " + best + "</p><p>" +
+        (right === QUIZ.length ? "Alles richtig – stark! 🎉" : right >= 15 ? "Gut gemacht! Schau dir die Fehler noch einmal an." : "Wiederhole Abschnitt 10 und versuch es noch einmal.") +
+        '</p><p><button type="button" class="btn primary qz-again">↻ Nochmal</button></p>';
+      $(".qz-again", end).addEventListener("click", go);
+    });
+    function go() { timed = timerBox.checked; i = 0; pts = 0; right = 0; streak = 0; best = 0; start.hidden = true; end.hidden = true; play.hidden = false; show(); }
+    $(".qz-go", box).addEventListener("click", go);
+  })();
+
+  checklist("deutsch9-grammatik-check");
+
+})();
+</script>
+</body>
+</html>
