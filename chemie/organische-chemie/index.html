@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organische Chemie – Einführung, Wöhler und die Alkane</title>
+<style>
+  :root {
+    --bg: #f7f6fb; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #7c3aed; --accent-soft: #efe7fd;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --blue: #1d6fb8; --blue-soft: #e3effa;
+    --border: #e0dcea;
+    /* atom colours for the molecule figures (C dark, H light, O red, N blue) */
+    --at-c: #374151; --at-h: #f3f4f6; --at-h-s: #6b7280; --at-o: #dc2626; --at-n: #2563eb;
+    --bond: #8b8fa3; --flame: #f97316; --flame-in: #fde68a; --gasc: #93c5fd; --liqc: #a78bfa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #b394f5; --accent-soft: #2c2342;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --blue: #7cb8f0; --blue-soft: #1b2b3d;
+      --border: #2e3442;
+      --at-c: #9ca3af; --at-h: #e5e7eb; --at-h-s: #e5e7eb; --at-o: #f87171; --at-n: #60a5fa;
+      --bond: #7d8396; --gasc: #3b6ea8; --liqc: #7c5fd0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #4c1d95, #7c3aed); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  h3[id], .card[id], .box[id] { scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } .anim { padding: .5rem .4rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box.vorgriff { border-color: var(--blue); background: var(--blue-soft); border-left-style: dashed; }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .box ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .eq { font-size: 1.15rem; font-weight: 700; text-align: center; margin: .8rem 0; padding: .5rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); overflow-wrap: anywhere; }
+  .eq small { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); }
+  .nw { white-space: nowrap; }
+
+  /* "What did we do in class" list */
+  .done-list { padding-left: 1.2rem; }
+  .done-list li { margin: .35rem 0; }
+  .done-list .gg { display: block; }
+
+  /* Probe-LK list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+
+  /* Figures */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  .fig-small svg { max-width: 30rem; }
+  .fig-mid svg { max-width: 36rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg text.w { fill: #fff; font-weight: 700; }
+  svg .mut { fill: var(--muted); }
+  /* clickable parts of a figure + info box below */
+  .hot { cursor: pointer; }
+  .hot:focus { outline: none; }
+  .hot .hl-ring { fill: none; stroke: transparent; stroke-width: 3; }
+  .hot:focus-visible .hl-ring, .hot.sel .hl-ring { stroke: var(--accent); }
+  .info { min-height: 3.2em; margin: .2rem 0 1rem; padding: .6rem .9rem; border-radius: 8px; background: var(--accent-soft); }
+  .a-lbl { font-size: .85rem; font-weight: 600; color: var(--muted); }
+  /* molecules: atoms and bonds */
+  .m-bond { stroke: var(--bond); stroke-width: 2.4; stroke-linecap: round; }
+  .m-sym { font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+  .at-c { fill: var(--at-c); } .at-h { fill: var(--at-h); stroke: var(--at-h-s); stroke-width: 1.2; }
+  .at-o { fill: var(--at-o); } .at-n { fill: var(--at-n); }
+  @media (prefers-color-scheme: dark) { .at-h { stroke: none; } }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 36rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); min-width: 0; }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+  .print-only { display: none; }
+  .steps { margin: .6rem 0 1rem; padding-left: 1.4rem; }
+  .steps li { margin: .2rem 0; }
+
+  /* Alkane construction kit */
+  .kit { border: 1px solid var(--border); border-radius: 12px; padding: .8rem; background: var(--bg); }
+  .kit svg { max-width: 40rem; }
+  .seg { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .6rem; }
+  .seg .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .kit-data { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .3rem .8rem; margin-top: .5rem; }
+  .kit-data div { font-size: .95rem; }
+  .kit-data b { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .kit-data .big { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+  .kit-data .wrap { overflow-wrap: anywhere; }
+  .kit-print { display: none; }
+
+  /* Exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn, .pool button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad, .pool button.bad, .match button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .pool { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .pool button:disabled { opacity: .35; cursor: default; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .seg .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad,
+    .pool button.bad, .match button.bad, h2 .num { color: #1a1230; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem .8rem; }
+  .mcol { display: flex; flex-direction: column; gap: .4rem; }
+  .match button { font: inherit; font-size: .92rem; text-align: left; cursor: pointer; border-radius: 8px; padding: .4rem .6rem;
+                  border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .match .mcol:first-child button { font-weight: 700; border-color: var(--accent); color: var(--accent); }
+  .match button[aria-pressed="true"] { outline: 3px solid var(--accent); }
+  .match button.ok { background: var(--green-soft); border-color: var(--green); color: var(--text); opacity: .85; cursor: default; }
+  .match button .pairnum { display: inline-block; min-width: 1.4rem; font-weight: 700; color: var(--green); }
+  .ord-chain { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: .5rem 0; min-height: 2rem; }
+  .ord-chain li { background: var(--green-soft); border: 1px solid var(--green); border-radius: 8px; padding: .25rem .6rem; font-weight: 600; }
+  .ord-chain li + li::before { content: "→ "; color: var(--green); }
+  /* gap text with selects */
+  .lt { line-height: 2.2; }
+  .lt select, .fill td select { font: inherit; font-size: .9rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .15rem .3rem; max-width: 100%; }
+  .lt select.ok, .fill td.ok select { border-color: var(--green); background: var(--green-soft); }
+  .lt select.bad, .fill td.bad select { border-color: var(--red); background: var(--red-soft); }
+  .fill .ans { display: none; font-weight: 600; }
+  .fill.solved .ans { display: block; margin-top: .25rem; }
+  .fill.solved td.ok .ans { display: none; }
+  .fill th:first-child { width: 22%; }
+  .fill td select { width: 100%; max-width: 15rem; }
+  .fill-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  @media (max-width: 560px) {
+    .fill { table-layout: fixed; font-size: .82rem; hyphens: manual; overflow-wrap: break-word; }
+    .fill th, .fill td { padding: .35rem .3rem; }
+    .fill td select { min-width: 0; font-size: .8rem; padding: .2rem .1rem; }
+  }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .kit { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .fill .ans, .fill td.ok .ans { display: block !important; }
+    .info:not(.has) { display: none; }
+    .anim { border: none; padding: 0; }
+    .anim-live, .a-cap { display: none !important; }
+    .print-only { display: block !important; }
+    .kit-live { display: none !important; }
+    .kit-print { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Chemie</a> › <span>Organische Chemie</span></div>
+  <h1>🧪 Organische Chemie – die Chemie des Kohlenstoffs</h1>
+  <p>Chemie · Klasse 9 · Einführung, Wöhler und die Alkane</p>
+</header>
+
+<nav>
+  <a href="#unterricht">📒 Unterricht</a>
+  <a href="#tests">📝 Probe-LKs</a>
+  <a href="#organisch">1 Organisch?</a>
+  <a href="#woehler">2 Wöhler</a>
+  <a href="#vielfalt">3 Vielfalt</a>
+  <a href="#kohlenwasserstoffe">4 Kohlenwasserstoffe</a>
+  <a href="#alkane">5 Alkane</a>
+  <a href="#eigenschaften">6 Eigenschaften</a>
+  <a href="#mehrfach">7 Ethen &amp; Ethin</a>
+  <a href="#verbrennung">8 Verbrennung</a>
+  <a href="#erdoel">9 Erdöl &amp; Erdgas</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ UNTERRICHT ============ -->
+<section id="unterricht">
+  <h2><span class="num">📒</span> Was haben wir im Unterricht gemacht?</h2>
+  <p>Das Thema aus dem Klassenbuch – tippe auf einen Teil, um direkt zum passenden Abschnitt zu springen.</p>
+  <ul class="done-list">
+    <li><a href="#organisch"><strong>Einführung in die organische Chemie: Wöhler</strong></a>
+      <span class="gg">einzeln: <a href="#organisch">organisch oder anorganisch?</a> · <a href="#woehler">Wöhlers Harnstoffsynthese und das Ende der Lebenskraft-Lehre</a> · <a href="#vielfalt">warum es so viele Kohlenstoffverbindungen gibt</a></span></li>
+  </ul>
+  <p>Ab Abschnitt 4 geht es mit dem weiter, was laut Lehrplan als Nächstes kommt: Kohlenwasserstoffe, Alkane, Erdöl und Erdgas. Diese Teile sind mit einem blauen Kasten <em>„Vorgriff nach Lehrplan“</em> markiert.</p>
+  <p>Diese Seite baut auf <a href="../kohlenstoff/#atombau">Kohlenstoff</a> und <a href="../silicium/#vergleich">Silicium</a> auf – dort steht, warum ein Kohlenstoff-Atom 4 Außenelektronen hat.</p>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit dieser Seite</strong>
+    Tippe in den Bildern auf Teile – unter dem Bild erscheint eine Erklärung. Die Animation kannst du starten, anhalten und mit dem Schieber Schritt für Schritt ansehen. Im Alkan-Baukasten baust du Moleküle mit 1 bis 10 C-Atomen.
+  </div>
+</section>
+
+<!-- ============ PROBE-LKS ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrollen (je 20 Minuten)</h2>
+  <p>Alle drei Probe-LKs kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien. Schwerpunkt ist der Unterrichtsstoff (Abschnitte 1–3); Vorgriffe kommen nur in kleinen Teilaufgaben vor.</p>
+  <ul class="tests">
+<!-- PROBE-LKS:START (generated by bau/build-tests.mjs) -->
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Stoffe einordnen, richtig oder falsch, Teilchenmodell auswerten, Bindungen des C-Atoms begründen, Vorgriff: Methan und Ethan (15 P.)</li>
+    <li><a href="probetest-2.html"><strong>Probe-LK 2</strong></a> <span class="pill">Standard</span> – Lückentext zur Geschichte der organischen Chemie, Strukturformeln prüfen, Begriff und Ausnahmen, Kohlenstoff-Gerüste, Vorgriff: Formel und Name (15 P.)</li>
+    <li><a href="probetest-3.html"><strong>Probe-LK 3</strong></a> <span class="pill fire">🔥 Schwer</span> – Teilchenmodell vergleichen, Wasserstoff-Atome ergänzen, knifflige Aussagen prüfen, Versuch zum Nachweis planen, Vorgriff: Siedetemperaturen auswerten (16 P.)</li>
+<!-- PROBE-LKS:END -->
+  </ul>
+</section>
+
+<!-- ============ 1 ORGANISCH / ANORGANISCH ============ -->
+<section id="organisch">
+  <h2><span class="num">1</span> Organisch oder anorganisch?</h2>
+  <p>Früher teilte man die Stoffe nach ihrer Herkunft ein: <strong>organische Stoffe</strong> stammten aus Lebewesen (Pflanzen, Tiere, Menschen) – zum Beispiel Zucker, Fett, Eiweiß, Holz oder Harnstoff aus dem Urin. <strong>Anorganische Stoffe</strong> stammten aus der unbelebten Natur – zum Beispiel Gesteine, Salze, Metalle und Wasser.</p>
+  <p>Heute weiß man: Alle organischen Stoffe enthalten <strong>Kohlenstoff</strong>. Deshalb gilt heute:</p>
+  <div class="box"><strong class="label">📖 Organische Chemie</strong>Die organische Chemie ist die <strong>Chemie der Kohlenstoffverbindungen</strong>. Einige einfache Kohlenstoffverbindungen zählt man aber weiter zur anorganischen Chemie: die <strong>Kohlenstoffoxide</strong> (Kohlenstoffmonoxid CO, Kohlenstoffdioxid CO₂), die <strong>Kohlensäure</strong> und ihre Salze, die <strong>Carbonate</strong> (zum Beispiel Kalk) sowie die <strong>Cyanide</strong>, <strong>Cyanate</strong> und <strong>Carbide</strong>. Auch reiner Kohlenstoff (Diamant, Graphit) gehört zur anorganischen Chemie.</div>
+
+  <figure class="fig-mid" id="fig-einteilung">
+    <svg viewBox="0 0 400 256" role="group" aria-label="Einteilung der Stoffe: Innerhalb aller Stoffe ein Kreis Kohlenstoffverbindungen. Fast der ganze Kreis sind organische Stoffe. Ein kleiner Teil des Kreises sind Ausnahmen, die zur anorganischen Chemie zählen. Außerhalb des Kreises: anorganische Stoffe ohne Kohlenstoff.">
+      <rect x="4" y="4" width="392" height="248" rx="14" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <text x="16" y="26" font-size="13" font-weight="700" class="mut">alle Stoffe</text>
+      <g class="hot" tabindex="0" role="button" data-k="ohne" aria-label="Anorganische Stoffe ohne Kohlenstoff">
+        <rect class="hl-ring" x="262" y="34" width="128" height="200" rx="10"/>
+        <rect x="262" y="34" width="128" height="200" rx="10" fill="transparent"/>
+        <text x="326" y="60" text-anchor="middle" font-size="13" font-weight="700">anorganisch,</text>
+        <text x="326" y="76" text-anchor="middle" font-size="13" font-weight="700">ohne Kohlenstoff</text>
+        <text x="326" y="108" text-anchor="middle" font-size="12.5">Wasser</text>
+        <text x="326" y="128" text-anchor="middle" font-size="12.5">Kochsalz</text>
+        <text x="326" y="148" text-anchor="middle" font-size="12.5">Sauerstoff</text>
+        <text x="326" y="168" text-anchor="middle" font-size="12.5">Eisen, Kupfer</text>
+        <text x="326" y="188" text-anchor="middle" font-size="12.5">Sand (SiO₂)</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="org" aria-label="Organische Stoffe">
+        <path class="hl-ring" d="M178,40.3 A100,100 0 1 0 178,215.7 Z"/>
+        <path d="M178,40.3 A100,100 0 1 0 178,215.7 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="104" y="82" text-anchor="middle" font-size="13.5" font-weight="800" style="fill:var(--accent)">organische Stoffe</text>
+        <text x="104" y="110" text-anchor="middle" font-size="12.5">Zucker · Fett · Eiweiß</text>
+        <text x="104" y="130" text-anchor="middle" font-size="12.5">Holz · Alkohol</text>
+        <text x="104" y="150" text-anchor="middle" font-size="12.5">Erdgas · Benzin</text>
+        <text x="104" y="170" text-anchor="middle" font-size="12.5">Kunststoffe</text>
+        <text x="104" y="190" text-anchor="middle" font-size="12.5">Harnstoff</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="aus" aria-label="Ausnahmen: Kohlenstoffverbindungen, die zur anorganischen Chemie zählen">
+        <path class="hl-ring" d="M178,40.3 A100,100 0 0 1 178,215.7 Z"/>
+        <path d="M178,40.3 A100,100 0 0 1 178,215.7 Z" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="2"/>
+        <text x="182" y="104" font-size="10.5" font-weight="700" style="fill:var(--orange)">Aus-</text>
+        <text x="182" y="118" font-size="10.5" font-weight="700" style="fill:var(--orange)">nahmen</text>
+        <text x="182" y="140" font-size="10.5">CO, CO₂</text>
+        <text x="182" y="156" font-size="10.5">Kalk</text>
+        <text x="182" y="172" font-size="10.5">Cyanide</text>
+      </g>
+      <text x="130" y="244" text-anchor="middle" font-size="12" class="mut">Kreis: alle Stoffe mit Kohlenstoff</text>
+    </svg>
+    <figcaption>Einteilung der Stoffe (vereinfacht). <span class="no-print">Tippe auf einen Bereich!</span></figcaption>
+  </figure>
+  <p class="info" id="einteilung-info" aria-live="polite"><span class="no-print">👆 Tippe auf „organische Stoffe“, „Ausnahmen“ oder „anorganisch, ohne Kohlenstoff“.</span></p>
+
+  <h3>Woran erkennt man organische Stoffe?</h3>
+  <div class="grid">
+    <div class="card"><h4>🔥 Verkohlen</h4><p>Erhitzt man Zucker stark, wird er braun und schließlich schwarz. Zurück bleibt <strong>Kohlenstoff</strong>. Kochsalz dagegen verkohlt nicht.</p></div>
+    <div class="card"><h4>💨 Verbrennen</h4><p>Viele organische Stoffe sind <strong>brennbar</strong>. Dabei entstehen <strong>Kohlenstoffdioxid</strong> und <strong>Wasser</strong>. Kohlenstoffdioxid trübt Kalkwasser.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Organische Chemie = Chemie der Kohlenstoffverbindungen. Ausnahmen (anorganisch): Kohlenstoffoxide, Kohlensäure, Carbonate, Cyanide, Cyanate, Carbide und reiner Kohlenstoff.</div>
+
+  <h3>🎯 Übung: Organisch oder anorganisch?</h3>
+  <p class="no-print">Tippe bei jedem Stoff auf „organisch“ oder „anorganisch“. <span class="score" id="oa-score" aria-live="polite"></span></p>
+  <div id="oa" data-opts="organisch|anorganisch">
+    <div class="sort-item" data-answer="organisch"><p>Traubenzucker</p><div class="sort-btns no-print"></div><div class="sol"><strong>organisch:</strong> Kohlenstoffverbindung aus Pflanzen.</div></div>
+    <div class="sort-item" data-answer="anorganisch"><p>Kochsalz (Natriumchlorid)</p><div class="sort-btns no-print"></div><div class="sol"><strong>anorganisch:</strong> enthält keinen Kohlenstoff.</div></div>
+    <div class="sort-item" data-answer="organisch"><p>Methan (Hauptbestandteil von Erdgas)</p><div class="sort-btns no-print"></div><div class="sol"><strong>organisch:</strong> Verbindung aus Kohlenstoff und Wasserstoff.</div></div>
+    <div class="sort-item" data-answer="anorganisch"><p>Kohlenstoffdioxid</p><div class="sort-btns no-print"></div><div class="sol"><strong>anorganisch:</strong> enthält Kohlenstoff, ist aber eine der Ausnahmen (Kohlenstoffoxid).</div></div>
+    <div class="sort-item" data-answer="organisch"><p>Ethanol (Trinkalkohol)</p><div class="sort-btns no-print"></div><div class="sol"><strong>organisch:</strong> Kohlenstoffverbindung, entsteht bei der Gärung von Zucker.</div></div>
+    <div class="sort-item" data-answer="anorganisch"><p>Kalk (Calciumcarbonat)</p><div class="sort-btns no-print"></div><div class="sol"><strong>anorganisch:</strong> ein Carbonat – eine der Ausnahmen.</div></div>
+    <div class="sort-item" data-answer="anorganisch"><p>Wasser</p><div class="sort-btns no-print"></div><div class="sol"><strong>anorganisch:</strong> enthält keinen Kohlenstoff.</div></div>
+    <div class="sort-item" data-answer="organisch"><p>Harnstoff</p><div class="sort-btns no-print"></div><div class="sol"><strong>organisch:</strong> Kohlenstoffverbindung, kommt im Urin vor (siehe Abschnitt 2).</div></div>
+    <div class="sort-item" data-answer="anorganisch"><p>Diamant</p><div class="sort-btns no-print"></div><div class="sol"><strong>anorganisch:</strong> reiner Kohlenstoff, keine Verbindung.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 WÖHLER ============ -->
+<section id="woehler">
+  <h2><span class="num">2</span> Wöhler und die Harnstoffsynthese</h2>
+  <p>Um 1800 waren sich viele Chemiker sicher: Organische Stoffe können <strong>nur in Lebewesen</strong> entstehen. Dazu sei eine besondere <strong>Lebenskraft</strong> (lateinisch <em>vis vitalis</em>) nötig – im Labor könne man sie deshalb nicht herstellen. Diese Lehre vertrat auch der berühmte schwedische Chemiker <strong>Jöns Jakob Berzelius</strong>.</p>
+
+  <figure class="fig-mid" id="fig-zeit">
+    <svg viewBox="0 0 400 150" role="group" aria-label="Zeitleiste: um 1800 Lebenskraft-Lehre, 1828 Wöhler stellt Harnstoff her, danach werden immer mehr organische Stoffe im Labor hergestellt, heute kennt man viele Millionen Kohlenstoffverbindungen.">
+      <line x1="24" y1="70" x2="384" y2="70" stroke="var(--border)" stroke-width="4"/>
+      <polygon points="392,70 380,63 380,77" fill="var(--border)"/>
+      <g class="hot" tabindex="0" role="button" data-k="1800" aria-label="um 1800: Lebenskraft-Lehre">
+        <rect class="hl-ring" x="8" y="20" width="96" height="112" rx="8"/><rect x="8" y="20" width="96" height="112" fill="transparent"/>
+        <circle cx="56" cy="70" r="10" fill="var(--orange)"/>
+        <text x="56" y="44" text-anchor="middle" font-size="14" font-weight="800">um 1800</text>
+        <text x="56" y="100" text-anchor="middle" font-size="12">Lebenskraft-</text><text x="56" y="115" text-anchor="middle" font-size="12">Lehre</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="1828" aria-label="1828: Wöhler stellt Harnstoff her">
+        <rect class="hl-ring" x="108" y="20" width="96" height="112" rx="8"/><rect x="108" y="20" width="96" height="112" fill="transparent"/>
+        <circle cx="156" cy="70" r="12" fill="var(--accent)"/>
+        <text x="156" y="44" text-anchor="middle" font-size="14" font-weight="800">1828</text>
+        <text x="156" y="100" text-anchor="middle" font-size="12">Wöhler:</text><text x="156" y="115" text-anchor="middle" font-size="12">Harnstoff</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="danach" aria-label="danach: immer mehr organische Stoffe im Labor">
+        <rect class="hl-ring" x="208" y="20" width="96" height="112" rx="8"/><rect x="208" y="20" width="96" height="112" fill="transparent"/>
+        <circle cx="256" cy="70" r="10" fill="var(--green)"/>
+        <text x="256" y="44" text-anchor="middle" font-size="14" font-weight="800">danach</text>
+        <text x="256" y="100" text-anchor="middle" font-size="12">immer mehr</text><text x="256" y="115" text-anchor="middle" font-size="12">Synthesen</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="heute" aria-label="heute: viele Millionen Kohlenstoffverbindungen">
+        <rect class="hl-ring" x="308" y="20" width="84" height="112" rx="8"/><rect x="308" y="20" width="84" height="112" fill="transparent"/>
+        <circle cx="350" cy="70" r="10" fill="var(--blue)"/>
+        <text x="350" y="44" text-anchor="middle" font-size="14" font-weight="800">heute</text>
+        <text x="350" y="100" text-anchor="middle" font-size="12">Millionen</text><text x="350" y="115" text-anchor="middle" font-size="12">Stoffe</text>
+      </g>
+    </svg>
+    <figcaption>Zeitleiste. <span class="no-print">Tippe auf einen Zeitpunkt!</span></figcaption>
+  </figure>
+  <p class="info" id="zeit-info" aria-live="polite"><span class="no-print">👆 Tippe auf einen Punkt der Zeitleiste.</span></p>
+
+  <h3>Der Versuch von 1828</h3>
+  <p><strong>Friedrich Wöhler</strong> (1800–1882) war ein deutscher Chemiker und hatte bei Berzelius in Stockholm gearbeitet. 1828 wollte er den Stoff <strong>Ammoniumcyanat</strong> herstellen – einen Stoff, den man aus <strong>anorganischen</strong> Ausgangsstoffen gewinnt. Ammoniumcyanat ist ein <strong>Cyanat</strong> und zählt wie die Carbonate zu den Ausnahmen – also zur anorganischen Chemie. Als er die Lösung erhitzte und eindampfte, erhielt er weiße Kristalle. Es war <strong>Harnstoff</strong> – ein organischer Stoff, den Menschen und Säugetiere mit dem Urin (Harn) ausscheiden.</p>
+
+  <figure class="anim" id="anim-woehler">
+    <div class="a-title">Animation: Aus Ammoniumcyanat wird Harnstoff (vereinfachtes Teilchenmodell)</div>
+    <svg class="anim-live" viewBox="0 30 400 272" role="img" aria-label="Animation: Ein Ammonium-Teilchen und ein Cyanat-Teilchen liegen nebeneinander. Beim Erhitzen wandert ein Wasserstoff-Atom vom Ammonium zum Cyanat. Dann verbindet sich das Stickstoff-Atom mit dem Kohlenstoff-Atom, ein weiteres Wasserstoff-Atom wandert. Am Ende ist ein Harnstoff-Molekül entstanden. Die Zahl der Atome bleibt immer gleich: 1 Kohlenstoff, 1 Sauerstoff, 2 Stickstoff, 4 Wasserstoff."></svg>
+    <div class="print-only" aria-hidden="true"><svg viewBox="0 30 400 272"></svg><p class="gg">Endbild: ein Harnstoff-Molekül – dieselben 8 Atome wie vorher, nur anders verknüpft.</p></div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><label class="a-lbl" for="rng-woehler">Zeit</label><input type="range" class="a-rng" id="rng-woehler" min="0" max="1000" step="1" value="0"></div>
+    <figcaption class="a-cap" aria-live="polite"></figcaption>
+  </figure>
+  <div class="eq">NH₄OCN → CO(NH₂)₂<small>Ammoniumcyanat → Harnstoff (beim Erhitzen) · beide Stoffe: 1 C, 1 O, 2 N, 4 H</small></div>
+  <p>Ammoniumcyanat und Harnstoff bestehen aus <strong>denselben Atomen in derselben Anzahl</strong>. Die Atome sind aber <strong>anders verknüpft</strong> – deshalb sind es zwei verschiedene Stoffe mit verschiedenen Eigenschaften.</p>
+
+  <h3>Warum war das so wichtig?</h3>
+  <ul class="steps">
+    <li>Wöhler hatte einen <strong>organischen Stoff</strong> aus einem <strong>anorganischen Stoff</strong> hergestellt – im Labor, ohne Lebewesen.</li>
+    <li>Damit war die <strong>Lebenskraft-Lehre erschüttert</strong>. Sinngemäß schrieb Wöhler an Berzelius, er könne Harnstoff machen, ohne dafür Nieren oder überhaupt ein Tier zu brauchen.</li>
+    <li>Ganz aufgegeben wurde die Lebenskraft-Lehre erst nach und nach: In den folgenden Jahrzehnten stellten Chemiker immer mehr organische Stoffe im Labor her.</li>
+    <li>Wöhler gilt deshalb als einer der <strong>Begründer der modernen organischen Chemie</strong>.</li>
+  </ul>
+  <div class="box achtung"><strong class="label">⚠ Genauer hingeschaut</strong>Das Zitat ist hier sinngemäß wiedergegeben, nicht wörtlich. Und: Ein einzelner Versuch hat die alte Lehre nicht auf einen Schlag beendet – er war aber der berühmteste Anstoß.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>1828 stellte Friedrich Wöhler aus dem anorganischen Ammoniumcyanat den organischen Harnstoff her. Organische Stoffe brauchen also keine „Lebenskraft“ – man kann sie im Labor herstellen.</div>
+
+  <h3>🎯 Übung: Lückentext Wöhler</h3>
+  <p class="no-print">Wähle in jeder Lücke das passende Wort – grün = richtig, rot = nochmal überlegen. <span class="score" id="lt-score" aria-live="polite"></span></p>
+  <p class="lt" id="lt">
+    Um 1800 glaubte man, organische Stoffe könnten nur in <span data-a="Lebewesen" data-o="Gesteinen|Lebewesen|Fabriken"></span> entstehen. Dazu sei eine besondere <span data-a="Lebenskraft" data-o="Wärme|Lebenskraft|Säure"></span> nötig.
+    1828 erhitzte Friedrich <span data-a="Wöhler" data-o="Berzelius|Wöhler|Mendelejew"></span> eine Lösung des anorganischen Stoffes <span data-a="Ammoniumcyanat" data-o="Harnstoff|Ammoniumcyanat|Kochsalz"></span>.
+    Dabei entstand <span data-a="Harnstoff" data-o="Harnstoff|Zucker|Methan"></span>, ein <span data-a="organischer" data-o="anorganischer|organischer"></span> Stoff.
+    Die Atome blieben dieselben, sie wurden nur <span data-a="anders verknüpft" data-o="vernichtet|anders verknüpft|mehr"></span>.
+  </p>
+  <div class="fill-ctl no-print"><button type="button" class="btn primary" id="lt-check">Prüfen</button><button type="button" class="btn" id="lt-reset">Zurücksetzen</button></div>
+  <details><summary>Lösung</summary><div class="loesung">Lebewesen · Lebenskraft · Wöhler · Ammoniumcyanat · Harnstoff · organischer · anders verknüpft</div></details>
+</section>
+
+<!-- ============ 3 VIELFALT ============ -->
+<section id="vielfalt">
+  <h2><span class="num">3</span> Warum gibt es so viele Kohlenstoffverbindungen?</h2>
+  <p>Man kennt heute <strong>viele Millionen</strong> Kohlenstoffverbindungen – weit mehr als Verbindungen aller anderen Elemente zusammen. Der Grund steckt im Bau des Kohlenstoff-Atoms.</p>
+
+  <figure class="fig-mid" id="fig-vier">
+    <svg viewBox="0 0 400 214" role="group" aria-label="Links: Schalenmodell des Kohlenstoff-Atoms mit 4 Außenelektronen. Pfeil. Rechts: C-Atom mit 4 Bindungsstrichen, an jedem Strich kann ein anderes Atom hängen.">
+      <g class="hot" tabindex="0" role="button" data-k="schale" aria-label="Schalenmodell mit 4 Außenelektronen">
+        <rect class="hl-ring" x="6" y="6" width="176" height="202" rx="10"/><rect x="6" y="6" width="176" height="202" fill="transparent"/>
+        <circle cx="94" cy="96" r="70" fill="none" stroke="var(--bond)" stroke-width="2"/>
+        <circle cx="94" cy="96" r="40" fill="none" stroke="var(--bond)" stroke-width="2"/>
+        <circle cx="94" cy="96" r="20" fill="var(--at-c)"/>
+        <text class="w" x="94" y="101" text-anchor="middle" font-size="13">6 p⁺</text>
+        <circle cx="94" cy="56" r="5.5" fill="var(--blue)"/><circle cx="94" cy="136" r="5.5" fill="var(--blue)"/>
+        <circle cx="94" cy="26" r="7.5" fill="var(--red)"/><circle cx="164" cy="96" r="7.5" fill="var(--red)"/>
+        <circle cx="94" cy="166" r="7.5" fill="var(--red)"/><circle cx="24" cy="96" r="7.5" fill="var(--red)"/>
+        <text x="94" y="202" text-anchor="middle" font-size="12.5" font-weight="700">4 Außenelektronen</text>
+      </g>
+      <path d="M190,96 L222,96" stroke="var(--accent)" stroke-width="3"/><polygon points="230,96 220,90 220,102" fill="var(--accent)"/>
+      <g class="hot" tabindex="0" role="button" data-k="striche" aria-label="C-Atom mit 4 Bindungen">
+        <rect class="hl-ring" x="238" y="6" width="156" height="202" rx="10"/><rect x="238" y="6" width="156" height="202" fill="transparent"/>
+        <line x1="316" y1="96" x2="316" y2="36" class="m-bond" stroke-width="3"/><line x1="316" y1="96" x2="316" y2="156" class="m-bond" stroke-width="3"/>
+        <line x1="316" y1="96" x2="256" y2="96" class="m-bond" stroke-width="3"/><line x1="316" y1="96" x2="376" y2="96" class="m-bond" stroke-width="3"/>
+        <circle cx="316" cy="96" r="18" class="at-c"/><text class="w m-sym" x="316" y="97" font-size="16">C</text>
+        <text x="316" y="30" text-anchor="middle" font-size="14" font-weight="700">?</text><text x="316" y="174" text-anchor="middle" font-size="14" font-weight="700">?</text>
+        <text x="248" y="88" text-anchor="middle" font-size="14" font-weight="700">?</text><text x="384" y="88" text-anchor="middle" font-size="14" font-weight="700">?</text>
+        <text x="316" y="202" text-anchor="middle" font-size="12.5" font-weight="700">4 Bindungen</text>
+      </g>
+    </svg>
+    <figcaption>Vom Atombau zur Vierbindigkeit. <span class="no-print">Tippe auf eine Seite!</span></figcaption>
+  </figure>
+  <p class="info" id="vier-info" aria-live="polite"><span class="no-print">👆 Tippe links auf das Atom oder rechts auf die Bindungen.</span></p>
+
+  <p>Das Besondere: Kohlenstoff-Atome können sich <strong>auch untereinander</strong> fest verbinden – zu langen <strong>Ketten</strong>, zu <strong>verzweigten Ketten</strong> und zu <strong>Ringen</strong>. Daran hängen andere Atome, vor allem Wasserstoff, oft auch Sauerstoff und Stickstoff.</p>
+  <figure id="fig-geruest">
+    <svg viewBox="0 0 400 170" role="group" aria-label="Drei Kohlenstoff-Gerüste: eine unverzweigte Kette aus 5 C-Atomen, eine verzweigte Kette und ein Ring aus 6 C-Atomen. Wasserstoff-Atome sind weggelassen."></svg>
+    <figcaption>Kohlenstoff-Gerüste (nur die C-Atome, Wasserstoff weggelassen). <span class="no-print">Tippe auf ein Gerüst!</span></figcaption>
+  </figure>
+  <p class="info" id="geruest-info" aria-live="polite"><span class="no-print">👆 Tippe auf Kette, verzweigte Kette oder Ring.</span></p>
+
+  <div class="box"><strong class="label">📖 Strichregel für Formeln</strong>In einer Strukturformel steht jeder Strich für eine Bindung. Ein <strong>C-Atom hat immer 4 Striche</strong>, ein <strong>H-Atom immer genau 1 Strich</strong>. So kannst du jede Formel mit C und H selbst prüfen.</div>
+  <p>Silicium steht direkt unter Kohlenstoff und hat auch 4 Außenelektronen. Silicium-Atome bilden aber keine so stabilen langen Ketten – eine so riesige Vielfalt wie beim Kohlenstoff gibt es beim Silicium nicht (<a href="../silicium/#vergleich">Vergleich C – Si</a>).</p>
+
+  <div class="box vorgriff" id="isomerie"><strong class="label">🔭 Vorgriff nach Lehrplan – noch nicht im Unterricht</strong>
+    <strong>Gleiche Atome, andere Anordnung:</strong> Schon bei 4 C-Atomen und 10 H-Atomen (C₄H₁₀) gibt es zwei verschiedene Stoffe: eine unverzweigte Kette (<span class="nw">CH₃–CH₂–CH₂–CH₃</span>, Butan) und eine verzweigte Kette (Isobutan). Bei 10 C-Atomen und 22 H-Atomen sind es schon 75 verschiedene Anordnungen. Auch das sorgt für die riesige Vielfalt – und es ist genau das, was bei Wöhler passiert ist: gleiche Atome, andere Verknüpfung, anderer Stoff.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Das C-Atom hat 4 Außenelektronen und geht 4 Bindungen ein (<strong>Vierbindigkeit</strong>). C-Atome verbinden sich zu Ketten, verzweigten Ketten und Ringen – daher die riesige Vielfalt der organischen Stoffe.</div>
+</section>
+
+<!-- ============ 4 KOHLENWASSERSTOFFE ============ -->
+<section id="kohlenwasserstoffe">
+  <h2><span class="num">4</span> Kohlenwasserstoffe – Methan und die Formelarten</h2>
+  <div class="box vorgriff"><strong class="label">🔭 Vorgriff nach Lehrplan – noch nicht im Unterricht</strong>Dieser Abschnitt zeigt, was laut Lehrplan als Nächstes kommt. Im Unterricht kann die Reihenfolge abweichen.</div>
+  <p><strong>Kohlenwasserstoffe</strong> sind organische Stoffe, die <strong>nur aus Kohlenstoff und Wasserstoff</strong> bestehen. Der einfachste ist <strong>Methan</strong> (CH₄), der Hauptbestandteil von Erdgas.</p>
+
+  <figure class="fig-small" id="fig-methan">
+    <svg viewBox="0 0 330 230" role="group" aria-label="Kugel-Stab-Modell des Methan-Moleküls: ein C-Atom in der Mitte, vier H-Atome an den Ecken eines Tetraeders. Gestrichelt: die Kanten des Tetraeders.">
+      <g class="hot" tabindex="0" role="button" data-k="tet" aria-label="Tetraeder">
+        <g fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4">
+          <path d="M120,30 L52,168 L150,196 Z"/><path d="M120,30 L206,150 L150,196"/><path d="M52,168 L206,150" opacity=".5"/>
+        </g>
+        <path class="hl-ring" d="M120,30 L52,168 L150,196 L206,150 Z"/>
+        <path d="M120,30 L52,168 L150,196 L206,150 Z" fill="transparent" stroke="transparent" stroke-width="12"/>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="h" aria-label="Wasserstoff-Atome">
+        <line x1="128" y1="122" x2="120" y2="30" stroke="var(--bond)" stroke-width="6"/>
+        <line x1="128" y1="122" x2="52" y2="168" stroke="var(--bond)" stroke-width="6"/>
+        <line x1="128" y1="122" x2="150" y2="196" stroke="var(--bond)" stroke-width="6"/>
+        <line x1="128" y1="122" x2="206" y2="150" stroke="var(--bond)" stroke-width="6" opacity=".6"/>
+        <circle cx="206" cy="150" r="13" class="at-h" opacity=".8"/>
+        <circle cx="120" cy="30" r="15" class="at-h"/><circle cx="52" cy="168" r="15" class="at-h"/><circle cx="150" cy="196" r="15" class="at-h"/>
+        <text x="120" y="31" class="m-sym" font-size="13" style="fill:#1f2430">H</text><text x="52" y="169" class="m-sym" font-size="13" style="fill:#1f2430">H</text>
+        <text x="150" y="197" class="m-sym" font-size="13" style="fill:#1f2430">H</text><text x="206" y="151" class="m-sym" font-size="12" style="fill:#1f2430">H</text>
+      </g>
+      <g class="hot" tabindex="0" role="button" data-k="c" aria-label="Kohlenstoff-Atom">
+        <circle class="hl-ring" cx="128" cy="122" r="25"/>
+        <circle cx="128" cy="122" r="22" class="at-c"/><text class="w m-sym" x="128" y="123" font-size="16">C</text>
+      </g>
+      <text x="236" y="60" font-size="13" font-weight="700">Methan</text>
+      <text x="236" y="80" font-size="15" font-weight="800">CH₄</text>
+      <text x="236" y="112" font-size="12" class="mut">Winkel zwischen</text>
+      <text x="236" y="127" font-size="12" class="mut">den Bindungen:</text>
+      <text x="236" y="142" font-size="12" class="mut">etwa 109°</text>
+    </svg>
+    <figcaption>Kugel-Stab-Modell von Methan. <span class="no-print">Tippe auf C, H oder den Tetraeder!</span></figcaption>
+  </figure>
+  <p class="info" id="methan-info" aria-live="polite"><span class="no-print">👆 Tippe auf das C-Atom, ein H-Atom oder die gestrichelten Kanten.</span></p>
+
+  <h3>Vier Arten, ein Molekül aufzuschreiben</h3>
+  <figure id="fig-formeln">
+    <svg viewBox="0 0 400 240" role="group" aria-label="Propan in vier Darstellungen: Summenformel C3H8, Strukturformel mit allen Bindungsstrichen, Halbstrukturformel CH3–CH2–CH3 und Kugel-Stab-Modell."></svg>
+    <figcaption>Propan auf vier Arten. <span class="no-print">Tippe auf eine Darstellung!</span></figcaption>
+  </figure>
+  <p class="info" id="formeln-info" aria-live="polite"><span class="no-print">👆 Tippe auf Summenformel, Strukturformel, Halbstrukturformel oder Modell.</span></p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Kohlenwasserstoffe bestehen nur aus C und H – der einfachste ist Methan CH₄ mit 4 H-Atomen an den Ecken eines Tetraeders. Man schreibt sie als Summenformel, Strukturformel oder Halbstrukturformel.</div>
+</section>
+
+<!-- ============ 5 ALKANE ============ -->
+<section id="alkane">
+  <h2><span class="num">5</span> Die homologe Reihe der Alkane</h2>
+  <div class="box vorgriff"><strong class="label">🔭 Vorgriff nach Lehrplan – noch nicht im Unterricht</strong>Der Lehrplan nennt Methan, Ethan und die homologe Reihe. Die Alkane bis Decan sind hier als Beispiele zum Durchklicken dabei.</div>
+  <p><strong>Alkane</strong> sind Kohlenwasserstoffe, in denen alle Atome nur durch <strong>Einfachbindungen</strong> verbunden sind. Ordnet man sie nach der Zahl der C-Atome, unterscheidet sich jedes Glied vom nächsten um genau <strong>eine CH₂-Gruppe</strong>. So eine Reihe heißt <strong>homologe Reihe</strong>.</p>
+
+  <div class="kit" id="kit">
+    <div class="kit-live">
+      <div class="seg no-print" role="group" aria-label="Darstellung wählen">
+        <button type="button" class="btn kit-m" data-m="kugel" aria-pressed="true">⚪ Kugel-Stab-Modell</button>
+        <button type="button" class="btn kit-m" data-m="formel" aria-pressed="false">✏️ Strukturformel</button>
+      </div>
+      <figure id="fig-kit" style="margin:.3rem 0">
+        <svg viewBox="0 0 540 180" role="img" aria-label="Alkan-Molekül aus dem Baukasten"></svg>
+      </figure>
+      <div class="a-ctl no-print"><button type="button" class="btn" id="kit-minus" aria-label="ein C-Atom weniger">−</button><label class="a-lbl" for="kit-rng">C-Atome</label><input type="range" id="kit-rng" min="1" max="10" step="1" value="1"><button type="button" class="btn" id="kit-plus" aria-label="ein C-Atom mehr">+</button></div>
+      <div class="kit-data" aria-live="polite">
+        <div><b>Name</b><span class="big" id="kit-name"></span></div>
+        <div><b>Summenformel</b><span class="big" id="kit-sum"></span></div>
+        <div><b>Atome</b><span id="kit-count"></span></div>
+        <div class="wrap"><b>Halbstrukturformel</b><span id="kit-halb"></span></div>
+        <div><b>Siedetemperatur</b><span id="kit-sied"></span></div>
+        <div><b>bei 20 °C</b><span id="kit-zust"></span></div>
+      </div>
+    </div>
+    <div class="kit-print"><p class="gg">Alkan-Baukasten: Am Bildschirm kannst du hier Alkane mit 1 bis 10 C-Atomen bauen. Die Werte stehen in der Tabelle in Abschnitt 6.</p></div>
+  </div>
+  <p class="gg">Hinweis zum Modell: In Wirklichkeit liegen die Atome nicht in einer Ebene. Jedes C-Atom ist wie im Methan von einem Tetraeder umgeben – die Kette ist deshalb zickzackförmig.</p>
+
+  <h3>So heißen die Alkane</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>C-Atome</th><th>Name</th><th>Summenformel</th></tr>
+    <tr><td>1</td><td><strong>Meth</strong>an</td><td>CH₄</td></tr>
+    <tr><td>2</td><td><strong>Eth</strong>an</td><td>C₂H₆</td></tr>
+    <tr><td>3</td><td><strong>Prop</strong>an</td><td>C₃H₈</td></tr>
+    <tr><td>4</td><td><strong>But</strong>an</td><td>C₄H₁₀</td></tr>
+    <tr><td>5</td><td><strong>Pent</strong>an</td><td>C₅H₁₂</td></tr>
+    <tr><td>6</td><td><strong>Hex</strong>an</td><td>C₆H₁₄</td></tr>
+    <tr><td>7</td><td><strong>Hept</strong>an</td><td>C₇H₁₆</td></tr>
+    <tr><td>8</td><td><strong>Oct</strong>an</td><td>C₈H₁₈</td></tr>
+    <tr><td>9</td><td><strong>Non</strong>an</td><td>C₉H₂₀</td></tr>
+    <tr><td>10</td><td><strong>Dec</strong>an</td><td>C₁₀H₂₂</td></tr>
+  </table>
+  </div>
+  <ul>
+    <li>Alle Namen enden auf <strong>-an</strong>.</li>
+    <li>Die ersten vier Namen (Meth-, Eth-, Prop-, But-) musst du auswendig lernen.</li>
+    <li>Ab 5 C-Atomen steckt ein Zahlwort im Namen: <em>penta</em> = 5, <em>hexa</em> = 6, <em>hepta</em> = 7, <em>octa</em> = 8, <em>nona</em> = 9, <em>deca</em> = 10 – wie beim Fünfeck (Pentagon) oder Sechseck (Hexagon).</li>
+  </ul>
+  <div class="eq">Cₙ H₂ₙ₊₂<small>allgemeine Formel der Alkane: zu n C-Atomen gehören 2 · n + 2 H-Atome (Beispiel: n = 3 → C₃H₈)</small></div>
+
+  <h3>🎯 Übung: Formel und Name zuordnen</h3>
+  <p class="no-print">Tippe links eine Formel an und dann rechts den passenden Namen. <span class="score" id="match-score" aria-live="polite"></span></p>
+  <div class="match no-print" id="match">
+    <div class="mcol" id="match-l"></div>
+    <div class="mcol" id="match-r"></div>
+  </div>
+  <details><summary>Lösung</summary><div class="loesung" id="match-sol"></div></details>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Alkane: nur Einfachbindungen, allgemeine Formel CₙH₂ₙ₊₂, Namen auf -an. In der homologen Reihe unterscheiden sich benachbarte Glieder um eine CH₂-Gruppe.</div>
+</section>
+
+<!-- ============ 6 EIGENSCHAFTEN ============ -->
+<section id="eigenschaften">
+  <h2><span class="num">6</span> Eigenschaften der Alkane</h2>
+  <div class="box vorgriff"><strong class="label">🔭 Vorgriff nach Lehrplan – noch nicht im Unterricht</strong>Der Lehrplan verlangt, die Veränderung der Eigenschaften in der homologen Reihe zu zeigen – hier am Beispiel der Siedetemperatur.</div>
+  <p>Je länger die Kette, desto <strong>höher die Siedetemperatur</strong>. Bei Zimmertemperatur (20 °C) sind die kurzen Alkane <strong>gasförmig</strong>, die längeren <strong>flüssig</strong>, sehr lange Alkane (zum Beispiel in Kerzenwachs) sind <strong>fest</strong>.</p>
+  <figure class="fig-mid" id="fig-sied">
+    <svg viewBox="0 0 400 270" role="group" aria-label="Säulendiagramm der Siedetemperaturen von Methan bis Decan: Methan etwa minus 162 Grad, Decan etwa 174 Grad. Eine gestrichelte Linie markiert 20 Grad Zimmertemperatur. Methan bis Butan sieden unter 20 Grad und sind gasförmig, Pentan bis Decan sind flüssig."></svg>
+    <figcaption>Siedetemperaturen (gerundet) der Alkane mit 1 bis 10 C-Atomen. Blau: gasförmig bei 20 °C, lila: flüssig bei 20 °C. <span class="no-print">Tippe auf eine Säule!</span></figcaption>
+  </figure>
+  <p class="info" id="sied-info" aria-live="polite"><span class="no-print">👆 Tippe auf eine Säule.</span></p>
+  <div class="grid">
+    <div class="card"><h4>🧲 Warum steigt die Siedetemperatur?</h4><p>Zwischen den Molekülen wirken schwache <strong>Anziehungskräfte</strong>. Lange Moleküle berühren sich auf größerer Länge und haften deshalb stärker aneinander. Um sie zu trennen (zu verdampfen), braucht man mehr Energie – also eine höhere Temperatur.</p></div>
+    <div class="card"><h4>💧 Weitere Eigenschaften</h4><ul><li>farblos</li><li>lösen sich <strong>nicht in Wasser</strong>, flüssige Alkane schwimmen oben (geringere Dichte)</li><li>lösen Fette und Öle</li><li><strong>brennbar</strong> – kurze Alkane sind besonders leicht entzündlich</li><li>längere Ketten: dickflüssiger</li></ul></div>
+  </div>
+  <p class="gg">Quelle der Siedetemperaturen: Wikipedia, Artikel „Alkane“, Tabelle der unverzweigten Alkane (Werte in Kelvin, hier in °C umgerechnet und gerundet), abgerufen 2026-12-08.</p>
+
+  <h3>🎯 Übung: Ausfülltabelle</h3>
+  <p class="no-print">Wähle in jeder Zelle die passende Angabe. <span class="score" id="fill-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="fill">
+    <tr><th>Name</th><th>Summen&shy;formel</th><th>bei 20 °C</th></tr>
+    <tr><td><strong>Methan</strong></td><td data-a="CH₄" data-opts="CH₄|C₂H₆|CH₂"></td><td data-a="gasförmig" data-opts="gasförmig|flüssig|fest"></td></tr>
+    <tr><td><strong>Ethan</strong></td><td data-a="C₂H₆" data-opts="C₂H₄|C₂H₆|C₂H₈"></td><td data-a="gasförmig" data-opts="gasförmig|flüssig|fest"></td></tr>
+    <tr><td><strong>Propan</strong></td><td data-a="C₃H₈" data-opts="C₃H₆|C₃H₈|C₃H₁₀"></td><td data-a="gasförmig" data-opts="gasförmig|flüssig|fest"></td></tr>
+    <tr><td><strong>Hexan</strong></td><td data-a="C₆H₁₄" data-opts="C₆H₁₂|C₆H₁₄|C₆H₁₆"></td><td data-a="flüssig" data-opts="gasförmig|flüssig|fest"></td></tr>
+    <tr><td><strong>Octan</strong></td><td data-a="C₈H₁₈" data-opts="C₈H₁₆|C₈H₁₈|C₈H₂₀"></td><td data-a="flüssig" data-opts="gasförmig|flüssig|fest"></td></tr>
+  </table>
+  </div>
+  <div class="fill-ctl no-print">
+    <button type="button" class="btn primary" id="fill-check">Prüfen</button>
+    <button type="button" class="btn" id="fill-solve">Lösung zeigen</button>
+    <button type="button" class="btn" id="fill-reset">Zurücksetzen</button>
+  </div>
+
+  <h3>🎯 Übung: Sortiere nach der Siedetemperatur</h3>
+  <p class="no-print">Tippe die Alkane in der richtigen Reihenfolge an – von der <strong>niedrigsten</strong> zur <strong>höchsten</strong> Siedetemperatur. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <div class="pool no-print" id="ord-pool"></div>
+  <ol class="ord-chain no-print" id="ord-chain"></ol>
+  <p class="no-print"><button type="button" class="btn" id="ord-reset">Neu mischen</button></p>
+  <details><summary>Lösung</summary><div class="loesung">Methan → Propan → Pentan → Octan → Decan. Je mehr C-Atome, desto höher die Siedetemperatur.</div></details>
+  <div class="box merke"><strong class="label">✔ Merke</strong>In der homologen Reihe steigt mit der Kettenlänge die Siedetemperatur: Methan bis Butan sind bei 20 °C gasförmig, Pentan bis Decan flüssig. Alkane lösen sich nicht in Wasser und sind brennbar.</div>
+</section>
+
+<!-- ============ 7 MEHRFACHBINDUNGEN ============ -->
+<section id="mehrfach">
+  <h2><span class="num">7</span> Ethan, Ethen, Ethin – Einfach-, Doppel- und Dreifachbindung</h2>
+  <div class="box vorgriff"><strong class="label">🔭 Vorgriff nach Lehrplan – noch nicht im Unterricht</strong>Ethen und Ethin stehen ausdrücklich im Lehrplan (Erdöl und Erdgas als Stoffgemische).</div>
+  <p>Zwei C-Atome können sich auch mit <strong>zwei</strong> oder <strong>drei</strong> Bindungen verbinden. Die Strichregel gilt weiter: Jedes C-Atom hat 4 Striche. Je mehr Striche zwischen den C-Atomen, desto weniger H-Atome passen daran.</p>
+  <figure id="fig-mehrfach">
+    <svg viewBox="0 0 400 170" role="group" aria-label="Strukturformeln: Ethan mit Einfachbindung und 6 H-Atomen, Ethen mit Doppelbindung und 4 H-Atomen, Ethin mit Dreifachbindung und 2 H-Atomen."></svg>
+    <figcaption>Drei Moleküle mit je 2 C-Atomen. <span class="no-print">Tippe auf ein Molekül!</span></figcaption>
+  </figure>
+  <p class="info" id="mehrfach-info" aria-live="polite"><span class="no-print">👆 Tippe auf Ethan, Ethen oder Ethin.</span></p>
+  <div class="grid">
+    <div class="card"><h4>gesättigt</h4><p>Nur Einfachbindungen zwischen den C-Atomen – wie bei allen <strong>Alkanen</strong> (Ethan).</p></div>
+    <div class="card"><h4>ungesättigt</h4><p>Mindestens eine <strong>Doppel-</strong> oder <strong>Dreifachbindung</strong> zwischen C-Atomen (Ethen, Ethin). Ungesättigte Kohlenwasserstoffe reagieren leichter.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ethan C₂H₆ (Einfachbindung), Ethen C₂H₄ (Doppelbindung), Ethin C₂H₂ (Dreifachbindung). In jedem Molekül hat jedes C-Atom genau 4 Bindungen.</div>
+</section>
+
+<!-- ============ 8 VERBRENNUNG ============ -->
+<section id="verbrennung">
+  <h2><span class="num">8</span> Verbrennung von Kohlenwasserstoffen</h2>
+  <div class="box vorgriff"><strong class="label">🔭 Vorgriff nach Lehrplan – noch nicht im Unterricht</strong>Kohlenwasserstoffe als Energieträger nennt der Lehrplan bei Erdöl und Erdgas.</div>
+  <p>Erdgas im Herd, Propan in der Gasflasche, Benzin im Motor: Kohlenwasserstoffe sind wichtige <strong>Energieträger</strong>. Bei ihrer vollständigen Verbrennung entstehen <strong>Kohlenstoffdioxid</strong> und <strong>Wasser</strong>, dabei wird Wärme frei.</p>
+  <figure id="fig-verbr">
+    <svg viewBox="0 0 400 150" role="img" aria-label="Teilchenbild der Verbrennung von Methan: 1 Methan-Molekül und 2 Sauerstoff-Moleküle reagieren zu 1 Kohlenstoffdioxid-Molekül und 2 Wasser-Molekülen. Links und rechts je 1 C-Atom, 4 H-Atome und 4 O-Atome."></svg>
+    <figcaption>Vollständige Verbrennung von Methan im Teilchenmodell. Links und rechts stehen gleich viele Atome: 1 C, 4 H, 4 O.</figcaption>
+  </figure>
+  <div class="eq">CH₄ + 2 O₂ → CO₂ + 2 H₂O<small>Methan + Sauerstoff → Kohlenstoffdioxid + Wasser</small></div>
+  <div class="eq">C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O<small>Propan + Sauerstoff → Kohlenstoffdioxid + Wasser</small></div>
+  <div class="grid">
+    <div class="card"><h4>🔍 Nachweis der Produkte</h4><ul><li>Kohlenstoffdioxid: <strong>Kalkwasser wird trüb</strong>.</li><li>Wasser: Ein kaltes Glas über der Flamme <strong>beschlägt</strong>.</li></ul></div>
+    <div class="card"><h4>⚠️ Zu wenig Sauerstoff</h4><p>Bei <strong>unvollständiger Verbrennung</strong> entstehen auch <strong>Ruß</strong> (<a href="../kohlenstoff/#russ">siehe Kohlenstoff</a>) und das giftige <strong>Kohlenstoffmonoxid</strong> CO. Deshalb: Gasgeräte nie in geschlossenen Räumen ohne Lüftung betreiben.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Kohlenwasserstoff + Sauerstoff → Kohlenstoffdioxid + Wasser (vollständige Verbrennung). Das CO₂ verstärkt den Treibhauseffekt – ein Grund, Erdöl und Erdgas sparsam zu nutzen.</div>
+</section>
+
+<!-- ============ 9 ERDÖL UND ERDGAS ============ -->
+<section id="erdoel">
+  <h2><span class="num">9</span> Erdöl und Erdgas – Stoffgemische aus Kohlenwasserstoffen</h2>
+  <div class="box vorgriff"><strong class="label">🔭 Vorgriff nach Lehrplan – noch nicht im Unterricht</strong>Erdöl und Erdgas sind der Kompetenzschwerpunkt, zu dem diese Einführung gehört. Hier nur ein erster Überblick.</div>
+  <div class="grid">
+    <div class="card"><h4>🌊 Entstehung</h4><p>Vor vielen Millionen Jahren sanken abgestorbenes <strong>Plankton</strong> und andere Kleinstlebewesen auf den Meeresgrund. Unter <strong>Luftabschluss</strong> entstand Faulschlamm. Darüber lagerten sich Schichten ab, <strong>Druck</strong> und <strong>Temperatur</strong> stiegen – daraus wurden Erdöl und Erdgas. Ähnlich wie bei der <a href="../kohlenstoff/#kohle">Entstehung der Kohle</a>.</p></div>
+    <div class="card"><h4>🧪 Stoffgemische</h4><p><strong>Erdgas</strong> besteht vor allem aus <strong>Methan</strong>. <strong>Erdöl</strong> ist ein Gemisch aus sehr vielen verschiedenen Kohlenwasserstoffen mit kurzen und langen Ketten. Es wird in der Raffinerie getrennt.</p></div>
+  </div>
+
+  <h3>Trennen nach Siedetemperaturen: die fraktionierte Destillation</h3>
+  <p>Das Erdöl wird stark erhitzt, bis es fast vollständig verdampft. Die Dämpfe steigen im <strong>Destillationsturm</strong> nach oben und kühlen sich dabei ab. Jeder Stoff kondensiert in der Höhe, in der die Temperatur unter seine Siedetemperatur fällt. So erhält man <strong>Fraktionen</strong> – Gemische mit ähnlichen Siedetemperaturen.</p>
+  <figure class="fig-mid" id="fig-turm">
+    <svg viewBox="0 0 400 330" role="group" aria-label="Destillationsturm: unten der Ofen mit Erdöl, oben ist es kühler, unten heißer. Von oben nach unten werden entnommen: Gas, Benzin, Petroleum (Kerosin), Dieselöl und Heizöl, unten der Rückstand."></svg>
+    <figcaption>Destillationsturm (stark vereinfacht). Unter den Namen: ungefähre Siedebereiche der Fraktionen. <span class="no-print">Tippe auf eine Fraktion!</span></figcaption>
+  </figure>
+  <p class="info" id="turm-info" aria-live="polite"><span class="no-print">👆 Tippe auf eine Fraktion rechts am Turm.</span></p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Erdgas ist vor allem Methan, Erdöl ein Gemisch vieler Kohlenwasserstoffe. Durch fraktionierte Destillation trennt man Erdöl nach Siedetemperaturen: oben kurze Moleküle (Gas, Benzin), unten lange (Heizöl, Rückstand).</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <p>Die Aussagen a) bis f) und die Aufgaben 1 bis 5 gehören zum Unterrichtsstoff, der Rest ist Vorgriff.</p>
+
+  <h3>🎯 Richtig oder falsch?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf „richtig“ oder „falsch“. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div id="rf" data-opts="richtig|falsch">
+    <div class="sort-item" data-answer="falsch"><p>a) Alle Stoffe, die Kohlenstoff enthalten, zählt man zur organischen Chemie.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> Kohlenstoffoxide, Kohlensäure, Carbonate und reiner Kohlenstoff gehören zur anorganischen Chemie.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Vor Wöhler glaubte man, organische Stoffe könnten nur in Lebewesen entstehen.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> Man nahm eine besondere „Lebenskraft“ an.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Wöhler stellte Harnstoff aus Urin her.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> Er stellte ihn aus dem anorganischen Ammoniumcyanat her – ohne Lebewesen. Im Urin kommt Harnstoff nur vor.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Ammoniumcyanat und Harnstoff bestehen aus denselben Atomen in derselben Anzahl.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> je 1 C, 1 O, 2 N und 4 H – nur anders verknüpft.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) Ein C-Atom geht 2 Bindungen ein, weil es 2 Schalen hat.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> Es geht 4 Bindungen ein, weil es 4 Außenelektronen hat.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) C-Atome können Ketten und Ringe bilden.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> Das ist ein Grund für die riesige Vielfalt.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>g) Kohlenwasserstoffe bestehen nur aus Kohlenstoff und Wasserstoff.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig.</strong> (Vorgriff)</div></div>
+    <div class="sort-item" data-answer="falsch"><p>h) Decan hat eine niedrigere Siedetemperatur als Methan.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> Je länger die Kette, desto höher die Siedetemperatur. (Vorgriff)</div></div>
+    <div class="sort-item" data-answer="richtig"><p>i) Bei der vollständigen Verbrennung von Methan entstehen Kohlenstoffdioxid und Wasser.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> CH₄ + 2 O₂ → CO₂ + 2 H₂O. (Vorgriff)</div></div>
+  </div>
+
+  <h3>✍️ Aufgaben</h3>
+  <details><summary>1. Erkläre, was man heute unter organischer Chemie versteht.</summary>
+    <div class="loesung">Die organische Chemie ist die Chemie der Kohlenstoffverbindungen. Ausnahmen, die man zur anorganischen Chemie zählt: Kohlenstoffoxide (CO, CO₂), Kohlensäure und Carbonate (z. B. Kalk), Cyanide, Cyanate und Carbide sowie reiner Kohlenstoff.</div></details>
+  <details><summary>2. Beschreibe Wöhlers Versuch von 1828.</summary>
+    <div class="loesung">Wöhler wollte Ammoniumcyanat herstellen, einen Stoff aus anorganischen Ausgangsstoffen. Beim Erhitzen bzw. Eindampfen der Lösung entstand Harnstoff, ein organischer Stoff, der im Urin vorkommt.</div></details>
+  <details><summary>3. Erkläre, warum Wöhlers Versuch die Lebenskraft-Lehre erschütterte.</summary>
+    <div class="loesung">Nach der Lebenskraft-Lehre konnten organische Stoffe nur in Lebewesen entstehen. Wöhler stellte einen organischen Stoff im Labor aus einem anorganischen Stoff her – ohne Lebewesen. Also braucht man keine „Lebenskraft“.</div></details>
+  <details><summary>4. Erkläre mit dem Atombau, warum ein C-Atom 4 Bindungen eingeht.</summary>
+    <div class="loesung">Kohlenstoff steht in der IV. Hauptgruppe und hat 4 Außenelektronen (Schalen 2 | 4). Jedes Außenelektron kann eine Bindung zu einem anderen Atom bilden – also 4 Bindungen.</div></details>
+  <details><summary>5. Nenne zwei Gründe für die große Vielfalt der Kohlenstoffverbindungen.</summary>
+    <div class="loesung">C-Atome gehen 4 Bindungen ein (Vierbindigkeit). C-Atome verbinden sich untereinander zu Ketten, verzweigten Ketten und Ringen. (Außerdem: gleiche Atome können verschieden verknüpft sein.)</div></details>
+  <details><summary>6. (Vorgriff) Gib die Summenformel und die Halbstrukturformel von Butan an.</summary>
+    <div class="loesung">C₄H₁₀ · CH₃–CH₂–CH₂–CH₃</div></details>
+  <details><summary>7. (Vorgriff) Erkläre, warum Pentan bei 20 °C flüssig ist, Propan aber gasförmig.</summary>
+    <div class="loesung">Pentan hat längere Moleküle als Propan. Zwischen langen Molekülen wirken stärkere Anziehungskräfte, deshalb ist die Siedetemperatur höher: Pentan siedet erst bei etwa 36 °C, Propan schon bei etwa −42 °C.</div></details>
+  <details><summary>8. (Vorgriff) Beschreibe, wie Erdöl in der Raffinerie getrennt wird.</summary>
+    <div class="loesung">Durch fraktionierte Destillation: Das Erdöl wird verdampft, die Dämpfe steigen im Turm auf und kühlen ab. Stoffe mit hoher Siedetemperatur kondensieren unten, Stoffe mit niedriger Siedetemperatur weiter oben. So erhält man Fraktionen wie Gas, Benzin, Petroleum, Dieselöl und Heizöl.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, was man früher und heute unter organischen Stoffen versteht.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Ausnahmen nennen (Kohlenstoffoxide, Kohlensäure, Carbonate, Cyanide, Cyanate, Carbide, reiner Kohlenstoff).</label></li>
+    <li><label><input type="checkbox"> Ich kann Stoffe als organisch oder anorganisch einordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Lebenskraft-Lehre erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Wöhlers Harnstoffsynthese (1828) beschreiben und ihre Bedeutung erklären.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, dass Ammoniumcyanat und Harnstoff dieselben Atome haben, nur anders verknüpft.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Vierbindigkeit des C-Atoms mit dem Atombau begründen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Gründe für die Vielfalt der Kohlenstoffverbindungen nennen (Ketten, Ringe).</label></li>
+    <li><label><input type="checkbox"> Vorgriff: Ich kann Methan bis Decan benennen und ihre Summenformeln aufstellen (CₙH₂ₙ₊₂).</label></li>
+    <li><label><input type="checkbox"> Vorgriff: Ich kenne Summen-, Struktur- und Halbstrukturformel.</label></li>
+    <li><label><input type="checkbox"> Vorgriff: Ich kann erklären, wie sich die Siedetemperatur in der homologen Reihe ändert.</label></li>
+    <li><label><input type="checkbox"> Vorgriff: Ich kann Ethan, Ethen und Ethin unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Vorgriff: Ich kann die Verbrennung von Methan als Gleichung angeben.</label></li>
+    <li><label><input type="checkbox"> Vorgriff: Ich kann die fraktionierte Destillation von Erdöl beschreiben.</label></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Chemie</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var SUB = "₀₁₂₃₄₅₆₇₈₉";
+  function sub(n) { return String(n).split("").map(function (d) { return SUB[+d]; }).join(""); }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Click-info helper: tap a .hot part -> text in the info box ----------
+  function clickInfo(fig, info, TEXT) {
+    $$(".hot", fig).forEach(function (g) {
+      function pick() {
+        $$(".hot.sel", fig).forEach(function (o) { o.classList.remove("sel"); });
+        g.classList.add("sel");
+        info.classList.add("has");
+        info.innerHTML = TEXT[g.getAttribute("data-k")];
+      }
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+  function hot(key, label, box, inner) {
+    // clickable group with an invisible hit area and a highlight ring
+    return '<g class="hot" tabindex="0" role="button" data-k="' + key + '" aria-label="' + label + '">' +
+      '<rect class="hl-ring" x="' + box[0] + '" y="' + box[1] + '" width="' + box[2] + '" height="' + box[3] + '" rx="8"/>' +
+      '<rect x="' + box[0] + '" y="' + box[1] + '" width="' + box[2] + '" height="' + box[3] + '" fill="transparent"/>' + inner + "</g>";
+  }
+
+  // ---------- Molecule drawing: atoms {e, x, y}, bonds [i, j, order] ----------
+  var RAD = { C: 15, H: 9.5, O: 14, N: 14 };
+  function bondLines(p, q, order, gap, cut1, cut2, attrs) {
+    var dx = q.x - p.x, dy = q.y - p.y, L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux, s = "";
+    for (var k = 0; k < order; k++) {
+      var o = (k - (order - 1) / 2) * gap;
+      s += '<line class="m-bond" x1="' + f1(p.x + ux * cut1 + nx * o) + '" y1="' + f1(p.y + uy * cut1 + ny * o) + '" x2="' + f1(q.x - ux * cut2 + nx * o) + '" y2="' + f1(q.y - uy * cut2 + ny * o) + '"' + (attrs || "") + "/>";
+    }
+    return s;
+  }
+  // mode "ball": ball-and-stick, "letter": structural formula with element symbols
+  function drawMol(atoms, bonds, mode, sc) {
+    sc = sc || 1;
+    var s = "";
+    bonds.forEach(function (b) {
+      var p = atoms[b[0]], q = atoms[b[1]];
+      if (mode === "letter") s += bondLines(p, q, b[2], 5 * sc, 10 * sc, 10 * sc, ' data-k="b"');
+      else s += bondLines(p, q, b[2], 6 * sc, 0, 0, ' data-k="b" stroke-width="' + f1(4 * sc) + '"');
+    });
+    atoms.forEach(function (a) {
+      if (mode === "letter") s += '<text class="m-sym" data-e="' + a.e + '" x="' + f1(a.x) + '" y="' + f1(a.y + 1) + '" font-size="' + f1(18 * sc) + '">' + a.e + "</text>";
+      else {
+        var r = RAD[a.e] * sc;
+        s += '<circle class="at-' + a.e.toLowerCase() + '" data-e="' + a.e + '" cx="' + f1(a.x) + '" cy="' + f1(a.y) + '" r="' + f1(r) + '"/>';
+        s += '<text class="m-sym" x="' + f1(a.x) + '" y="' + f1(a.y + 1) + '" font-size="' + f1((a.e === "H" ? 11 : 13) * sc) + '" style="fill:' + (a.e === "H" ? "#1f2430" : "#fff") + '">' + a.e + "</text>";
+      }
+    });
+    return s;
+  }
+  // unbranched alkane laid out flat: C in a row, H above/below and at both ends
+  function alkane(n, cx, cy, d) {
+    var atoms = [], bonds = [], i, x0 = cx - (n - 1) * d / 2;
+    for (i = 0; i < n; i++) atoms.push({ e: "C", x: x0 + i * d, y: cy });
+    for (i = 1; i < n; i++) bonds.push([i - 1, i, 1]);
+    function addH(x, y, c) { atoms.push({ e: "H", x: x, y: y }); bonds.push([c, atoms.length - 1, 1]); }
+    addH(x0 - d, cy, 0);
+    for (i = 0; i < n; i++) { addH(x0 + i * d, cy - d, i); addH(x0 + i * d, cy + d, i); }
+    addH(x0 + (n - 1) * d + d, cy, n - 1);
+    return { atoms: atoms, bonds: bonds };
+  }
+
+  // ---------- Static click figures ----------
+  clickInfo($("#fig-einteilung"), $("#einteilung-info"), {
+    org: "<strong>Organische Stoffe:</strong> Kohlenstoffverbindungen – fast immer mit Wasserstoff, oft auch mit Sauerstoff und Stickstoff. Viele sind brennbar und verkohlen beim Erhitzen.",
+    aus: "<strong>Ausnahmen:</strong> Kohlenstoffmonoxid (CO), Kohlenstoffdioxid (CO₂), Kohlensäure und Carbonate wie Kalk, außerdem Cyanide, Cyanate (zum Beispiel Ammoniumcyanat) und Carbide enthalten Kohlenstoff, zählen aber zur <strong>anorganischen</strong> Chemie. Reiner Kohlenstoff (Diamant, Graphit) ist ein Element, keine Verbindung – auch er gehört zur anorganischen Chemie.",
+    ohne: "<strong>Anorganische Stoffe ohne Kohlenstoff:</strong> zum Beispiel Wasser (H₂O), Kochsalz (NaCl), Sauerstoff (O₂), Metalle und Sand (Siliciumdioxid)."
+  });
+  clickInfo($("#fig-zeit"), $("#zeit-info"), {
+    "1800": "<strong>Um 1800:</strong> Lehre von der Lebenskraft (<em>vis vitalis</em>). Organische Stoffe sollen nur in Lebewesen entstehen können. Auch Berzelius vertrat diese Ansicht.",
+    "1828": "<strong>1828:</strong> Friedrich Wöhler stellt Harnstoff aus dem anorganischen Ammoniumcyanat her – ohne Lebewesen.",
+    danach: "<strong>Danach:</strong> In den folgenden Jahrzehnten stellen Chemiker immer mehr organische Stoffe im Labor her. Die Lebenskraft-Lehre wird nach und nach aufgegeben.",
+    heute: "<strong>Heute:</strong> Man kennt viele Millionen Kohlenstoffverbindungen. Kunststoffe, Medikamente und Farbstoffe werden in großen Mengen künstlich hergestellt."
+  });
+  clickInfo($("#fig-vier"), $("#vier-info"), {
+    schale: "<strong>Atombau:</strong> Kohlenstoff hat 6 Elektronen auf 2 Schalen (2 | 4). Die 4 Elektronen auf der Außenschale (rot) können Bindungen eingehen (<a href=\"../kohlenstoff/#atombau\">mehr auf der Seite Kohlenstoff</a>).",
+    striche: "<strong>Vierbindigkeit:</strong> Ein C-Atom geht 4 Bindungen ein. An jedem Strich kann ein anderes Atom hängen – ein H-Atom, ein O-Atom oder ein weiteres C-Atom. Das gibt sehr viele Kombinationen."
+  });
+  clickInfo($("#fig-methan"), $("#methan-info"), {
+    c: "<strong>Kohlenstoff-Atom:</strong> sitzt in der Mitte und ist mit 4 H-Atomen verbunden – es nutzt alle 4 Außenelektronen.",
+    h: "<strong>Wasserstoff-Atome:</strong> Jedes H-Atom hat nur 1 Elektron und geht deshalb genau 1 Bindung ein.",
+    tet: "<strong>Tetraeder:</strong> Die 4 H-Atome sitzen an den Ecken eines Tetraeders – so weit voneinander entfernt wie möglich. Dieselbe Form kennst du vom <a href=\"../kohlenstoff/#gitter\">Diamanten</a>."
+  });
+
+  // ---------- Carbon skeletons: chain, branched chain, ring ----------
+  (function () {
+    function skel(pts, bonds) {
+      var s = "";
+      bonds.forEach(function (b) { s += bondLines({ x: pts[b[0]][0], y: pts[b[0]][1] }, { x: pts[b[1]][0], y: pts[b[1]][1] }, 1, 0, 0, 0, ' stroke-width="4"'); });
+      pts.forEach(function (p) { s += '<circle class="at-c" cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="11"/><text class="w m-sym" x="' + f1(p[0]) + '" y="' + f1(p[1] + 1) + '" font-size="11">C</text>'; });
+      return s;
+    }
+    var kette = [], i;
+    for (i = 0; i < 5; i++) kette.push([22 + i * 22, i % 2 ? 66 : 94]);
+    var kb = [[0, 1], [1, 2], [2, 3], [3, 4]];
+    var verz = [[150, 94], [172, 66], [194, 94], [216, 66], [194, 124]];
+    var vb = [[0, 1], [1, 2], [2, 3], [2, 4]];
+    var ring = [];
+    for (i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3; ring.push([330 + 32 * Math.cos(a), 84 + 32 * Math.sin(a)]); }
+    var rb = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]];
+    var s = hot("kette", "unverzweigte Kette", [4, 30, 126, 132], skel(kette, kb) + '<text x="66" y="156" text-anchor="middle" font-size="13" font-weight="700">Kette</text>') +
+      hot("verz", "verzweigte Kette", [138, 30, 126, 132], skel(verz, vb) + '<text x="200" y="156" text-anchor="middle" font-size="13" font-weight="700">verzweigt</text>') +
+      hot("ring", "Ring", [272, 30, 124, 132], skel(ring, rb) + '<text x="334" y="156" text-anchor="middle" font-size="13" font-weight="700">Ring</text>');
+    $("#fig-geruest svg").innerHTML = s;
+    clickInfo($("#fig-geruest"), $("#geruest-info"), {
+      kette: "<strong>Unverzweigte Kette:</strong> C-Atome hintereinander, oft viele Tausend wie in Kunststoffen. Die Kette ist zickzackförmig, weil jedes C-Atom seine Bindungen wie ein Tetraeder ausrichtet.",
+      verz: "<strong>Verzweigte Kette:</strong> An einem C-Atom zweigt eine Seitenkette ab. Gleiche Zahl an Atomen – aber ein anderer Stoff mit anderen Eigenschaften.",
+      ring: "<strong>Ring:</strong> Die Kette schließt sich zu einem Ring, oft aus 5 oder 6 C-Atomen. Solche Ringe kommen zum Beispiel in vielen Duftstoffen vor."
+    });
+  })();
+
+  // ---------- Propane in four notations ----------
+  (function () {
+    var s = '<line x1="200" y1="8" x2="200" y2="232" stroke="var(--border)"/><line x1="8" y1="112" x2="392" y2="112" stroke="var(--border)"/>';
+    s += hot("sum", "Summenformel", [6, 6, 188, 102], '<text x="16" y="28" font-size="12" font-weight="700" class="mut">Summenformel</text><text x="100" y="78" text-anchor="middle" font-size="26" font-weight="800">C₃H₈</text>');
+    s += hot("halb", "Halbstrukturformel", [206, 6, 188, 102], '<text x="216" y="28" font-size="12" font-weight="700" class="mut">Halbstrukturformel</text><text x="300" y="76" text-anchor="middle" font-size="19" font-weight="800">CH₃–CH₂–CH₃</text>');
+    var m1 = alkane(3, 100, 182, 32), m2 = alkane(3, 300, 182, 32);
+    s += hot("struk", "Strukturformel", [6, 116, 188, 118], '<text x="16" y="134" font-size="12" font-weight="700" class="mut">Strukturformel</text>' + drawMol(m1.atoms, m1.bonds, "letter", 0.85));
+    s += hot("modell", "Kugel-Stab-Modell", [206, 116, 188, 118], '<text x="216" y="134" font-size="12" font-weight="700" class="mut">Kugel-Stab-Modell</text>' + drawMol(m2.atoms, m2.bonds, "ball", 0.8));
+    $("#fig-formeln svg").innerHTML = s;
+    clickInfo($("#fig-formeln"), $("#formeln-info"), {
+      sum: "<strong>Summenformel C₃H₈:</strong> sagt nur, welche Atome wie oft im Molekül vorkommen – 3 C-Atome und 8 H-Atome. Wie sie verbunden sind, sieht man nicht.",
+      halb: "<strong>Halbstrukturformel CH₃–CH₂–CH₃:</strong> zeigt die Kette der C-Atome. Die H-Atome stehen jeweils direkt hinter ihrem C-Atom. Kurz und trotzdem eindeutig.",
+      struk: "<strong>Strukturformel:</strong> zeigt jede Bindung als Strich. Prüfe: Jedes C hat 4 Striche, jedes H genau 1.",
+      modell: "<strong>Kugel-Stab-Modell:</strong> Kugeln für Atome (schwarz: C, weiß: H), Stäbe für Bindungen. Im echten Molekül ist die Kette räumlich zickzackförmig."
+    });
+  })();
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  function anim(id, cfg) {
+    var host = document.getElementById(id);
+    var svg = host.querySelector(".anim-live"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    // static end frame for printing, independent of beforeprint
+    host.querySelector(".print-only svg").innerHTML = cfg.frame(1);
+    function show() {
+      svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t);
+      if (cfg.expose) cfg.expose(host, t);
+    }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+  }
+
+  // ---------- Animation: ammonium cyanate -> urea (simplified particle model) ----------
+  // atoms: 0 N1, 1 Ha, 2 Hb, 3 Hc, 4 Hd, 5 O, 6 C, 7 N2
+  var W_EL = ["N", "H", "H", "H", "H", "O", "C", "N"];
+  var W_KEY = [
+    // paths chosen so that no atom passes through another one
+    [0, [[300, 120], [262, 120], [300, 82], [338, 120], [300, 158], [130, 120], [170, 120], [210, 120]]],    // ions
+    [0.12, null],
+    [0.32, [[300, 120], [210, 82], [300, 82], [338, 120], [300, 158], [130, 120], [170, 120], [210, 120]]],   // H moved to N2
+    [0.45, null],
+    [0.68, [[232, 172], [196, 52], [262, 150], [270, 180], [222, 208], [143, 125], [185, 125], [206, 89]]],  // NH3 next to C
+    [0.85, [[206, 161], [196, 52], [244, 92], [244, 178], [196, 198], [143, 125], [185, 125], [206, 89]]]    // urea
+  ];
+  // fill hold frames (null = same as previous)
+  W_KEY.forEach(function (k, i) { if (!k[1]) k[1] = W_KEY[i - 1][1]; });
+  function wPos(t) {
+    for (var i = 1; i < W_KEY.length; i++) if (t <= W_KEY[i][0]) {
+      var a = W_KEY[i - 1], b = W_KEY[i], p = ease((t - a[0]) / (b[0] - a[0]));
+      return a[1].map(function (q, n) { return [q[0] + (b[1][n][0] - q[0]) * p, q[1] + (b[1][n][1] - q[1]) * p]; });
+    }
+    return W_KEY[W_KEY.length - 1][1];
+  }
+  // bonds with visibility interval [from, to]; order changes are separate entries.
+  // First step: N≡C becomes N=C before the H atom binds to N (0.24 / 0.26).
+  // Order of the final step: C=N becomes single (0.70), then N(ammonia)-C forms (0.73, N briefly +, other N -),
+  // then one H moves from N+ to N- (0.80). No atom exceeds its valence at any time.
+  var W_BONDS = [
+    [0, 1, 1, 0, 0.2], [0, 2, 1, 0, 0.8], [0, 3, 1, 0, 1], [0, 4, 1, 0, 1],
+    [7, 6, 3, 0, 0.24], [7, 6, 2, 0.24, 0.7], [7, 6, 1, 0.7, 1],
+    [6, 5, 1, 0, 0.24], [6, 5, 2, 0.24, 1],
+    [1, 7, 1, 0.26, 1], [0, 6, 1, 0.73, 1], [2, 7, 1, 0.8, 1]
+  ];
+  // charges: [atom index, sign, from, to] (ions at the start, zwitterion during the final step)
+  // badge offset dx, dy relative to the atom, chosen to keep clear of neighbouring atoms
+  var W_CHG = [[0, "+", 0, 0.24, 22, -22], [5, "−", 0, 0.24, -22, -22], [0, "+", 0.73, 0.8, -28, 4], [7, "−", 0.73, 0.8, -28, -4]];
+  function wOp(b, t) {
+    var F = 0.04;
+    return (b[3] <= 0 ? 1 : clamp01((t - b[3]) / F)) * (b[4] >= 1 ? 1 : clamp01((b[4] - t) / F));
+  }
+  function wStage(t) { return t < 0.24 ? 0 : t < 0.85 ? 1 : 2; }
+  function flame(x, y, k) {
+    if (k <= 0.02) return "";
+    var h = 18 + 14 * k;
+    return '<path d="M' + x + "," + f1(y - h) + " C" + (x + 12) + "," + f1(y - h * 0.45) + " " + (x + 10) + "," + y + " " + x + "," + y + " C" + (x - 10) + "," + y + " " + (x - 12) + "," + f1(y - h * 0.45) + " " + x + "," + f1(y - h) + ' Z" style="fill:var(--flame)" opacity="' + f1(0.5 + 0.5 * k) + '"/>' +
+      '<path d="M' + x + "," + f1(y - h * 0.55) + " C" + (x + 6) + "," + f1(y - h * 0.25) + " " + (x + 5) + "," + y + " " + x + "," + y + " C" + (x - 5) + "," + y + " " + (x - 6) + "," + f1(y - h * 0.25) + " " + x + "," + f1(y - h * 0.55) + ' Z" style="fill:var(--flame-in)"/>';
+  }
+  anim("anim-woehler", {
+    dauer: 18000,
+    frame: function (t) {
+      var P = wPos(t), atoms = P.map(function (q, n) { return { e: W_EL[n], x: q[0], y: q[1] }; }), s = "", st = wStage(t);
+      W_BONDS.forEach(function (b) {
+        var op = wOp(b, t);
+        if (op > 0.01) s += '<g class="wb" data-a="' + b[0] + '" data-b="' + b[1] + '" data-o="' + b[2] + '" data-op="' + f1(op) + '" opacity="' + f1(op) + '">' + bondLines(atoms[b[0]], atoms[b[1]], b[2], 6, 0, 0, ' stroke-width="4"') + "</g>";
+      });
+      atoms.forEach(function (a, n) {
+        s += '<circle class="wa at-' + a.e.toLowerCase() + '" data-e="' + a.e + '" data-i="' + n + '" cx="' + f1(a.x) + '" cy="' + f1(a.y) + '" r="' + RAD[a.e] + '"/>' +
+          '<text class="m-sym" x="' + f1(a.x) + '" y="' + f1(a.y + 1) + '" font-size="' + (a.e === "H" ? 11 : 13) + '" style="fill:' + (a.e === "H" ? "#1f2430" : "#fff") + '">' + a.e + "</text>";
+      });
+      // charges follow their atom and fade in/out with the bond changes
+      W_CHG.forEach(function (c) {
+        var op = wOp([0, 0, 0, c[2], c[3]], t);
+        if (op <= 0.01) return;
+        var a = atoms[c[0]], pos = c[1] === "+", cx = a.x + c[4], cy = a.y + c[5], col = pos ? "var(--red)" : "var(--blue)";
+        s += '<g class="wchg" data-i="' + c[0] + '" data-s="' + c[1] + '" data-op="' + f1(op) + '" opacity="' + f1(op) + '"><circle cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="10" fill="var(--card)" stroke="' + col + '" stroke-width="2"/>' +
+          '<text x="' + f1(cx) + '" y="' + f1(cy + (pos ? 1 : 0)) + '" class="m-sym" font-size="' + (pos ? 15 : 17) + '" style="fill:' + col + '">' + c[1] + "</text></g>";
+      });
+      // particle labels
+      var L = st === 0 ? [[300, 196, "Ammonium-Teilchen"], [160, 156, "Cyanat-Teilchen"]] :
+              st === 1 ? (t < 0.45 ? [[300, 196, "Ammoniak"], [160, 156, "Isocyansäure"]] : []) :
+              [[200, 232, "Harnstoff-Molekül"]];
+      L.forEach(function (l) { s += '<text x="' + l[0] + '" y="' + l[1] + '" text-anchor="middle" font-size="12.5" font-weight="700" class="mut">' + l[2] + "</text>"; });
+      // bottom panel: heating, constant atom count, substance
+      s += '<line x1="10" y1="240" x2="390" y2="240" stroke="var(--border)"/>';
+      var heat = clamp01((t - 0.04) / 0.08) * (1 - clamp01((t - 0.86) / 0.08));
+      s += flame(30, 290, heat) + (heat > 0.05 ? '<text x="48" y="286" font-size="12" font-weight="700" style="fill:var(--orange)">Erhitzen</text>' : "");
+      var cnt = { C: 0, O: 0, N: 0, H: 0 };
+      atoms.forEach(function (a) { cnt[a.e]++; });
+      ["C", "O", "N", "H"].forEach(function (e, i) {
+        var x = 122 + i * 40;
+        s += '<circle class="at-' + e.toLowerCase() + '" cx="' + x + '" cy="258" r="' + (e === "H" ? 9 : 11) + '"/><text class="m-sym" x="' + x + '" y="259" font-size="11" style="fill:' + (e === "H" ? "#1f2430" : "#fff") + '">' + e + "</text>" +
+          '<text x="' + x + '" y="293" text-anchor="middle" font-size="14" font-weight="800">' + cnt[e] + "</text>";
+      });
+      var nm = st === 0 ? ["Ammoniumcyanat", "anorganisch"] : st === 1 ? ["Zwischenschritt", "zwei neue Teilchen"] : ["Harnstoff", "organisch"];
+      s += '<text x="266" y="262" font-size="14" font-weight="800"' + (st === 2 ? ' style="fill:var(--accent)"' : "") + ">" + nm[0] + "</text>" +
+           '<text x="266" y="280" font-size="12" class="mut">' + nm[1] + "</text>";
+      s += '<text x="106" y="262" text-anchor="end" font-size="11" class="mut">Atome:</text>';
+      return s;
+    },
+    text: function (t) {
+      if (t < 0.12) return "1) Ammoniumcyanat ist ein Salz aus Ammonium-Teilchen (+) und Cyanat-Teilchen (−). Wöhler erhitzt die Lösung.";
+      if (t < 0.32) return "2) Beim Erhitzen wandert ein Wasserstoff-Atom vom Ammonium-Teilchen zum Cyanat-Teilchen.";
+      if (t < 0.68) return "3) Es entstehen zwei ungeladene Teilchen: Ammoniak und Isocyansäure. Sie stoßen zusammen.";
+      if (t < 0.85) return "4) Die Doppelbindung C=N wird zur Einfachbindung. Dann bindet sich das N-Atom des Ammoniaks an das C-Atom (kurz geladen: + und −). Zum Schluss wandert ein H-Atom hinüber.";
+      return "5) Fertig: ein Harnstoff-Molekül. Dieselben 8 Atome wie am Anfang (1 C, 1 O, 2 N, 4 H) – nur anders verknüpft.";
+    },
+    expose: function (host, t) {
+      var val = W_EL.map(function () { return 0; });
+      W_BONDS.forEach(function (b) { if (wOp(b, t) >= 0.5) { val[b[0]] += b[2]; val[b[1]] += b[2]; } });
+      host.setAttribute("data-t", t.toFixed(3));
+      host.setAttribute("data-stage", ["Ammoniumcyanat", "Zwischenschritt", "Harnstoff"][wStage(t)]);
+      host.setAttribute("data-val", W_EL.map(function (e, i) { return e + val[i]; }).join(" "));
+      host.setAttribute("data-chg", W_CHG.filter(function (c) { return wOp([0, 0, 0, c[2], c[3]], t) >= 0.5; }).map(function (c) { return W_EL[c[0]] + c[0] + c[1]; }).join(" "));
+    }
+  });
+
+  // ---------- Alkane construction kit ----------
+  var ALK = [
+    ["Methan", -162], ["Ethan", -88], ["Propan", -42], ["Butan", -1], ["Pentan", 36],
+    ["Hexan", 69], ["Heptan", 98], ["Octan", 126], ["Nonan", 151], ["Decan", 174]
+  ];
+  function summe(n) { return "C" + (n > 1 ? sub(n) : "") + "H" + sub(2 * n + 2); }
+  function halb(n) {
+    if (n === 1) return "CH₄";
+    var p = ["CH₃"];
+    for (var i = 0; i < n - 2; i++) p.push("CH₂");
+    p.push("CH₃");
+    return p.join("–<wbr>");
+  }
+  function grad(v) { return (v < 0 ? "−" : "") + Math.abs(v) + " °C"; }
+  var kitN = 1, kitMode = "kugel", kitRng = $("#kit-rng");
+  function kitRender() {
+    var m = alkane(kitN, 270, 90, 46), fig = $("#fig-kit");
+    $("svg", fig).innerHTML = drawMol(m.atoms, m.bonds, kitMode === "kugel" ? "ball" : "letter");
+    $("svg", fig).setAttribute("aria-label", ALK[kitN - 1][0] + ", " + summe(kitN) + ", " + (kitMode === "kugel" ? "Kugel-Stab-Modell" : "Strukturformel"));
+    var nb = m.bonds.length;
+    fig.setAttribute("data-n", kitN);
+    $("#kit-name").textContent = ALK[kitN - 1][0];
+    $("#kit-sum").textContent = summe(kitN);
+    $("#kit-count").textContent = kitN + " C‑Atom" + (kitN > 1 ? "e" : "") + ", " + (2 * kitN + 2) + " H‑Atome, " + nb + " Bindungen";
+    $("#kit-halb").innerHTML = halb(kitN) + (kitN >= 5 ? '<br><span class="gg">kurz: CH₃–(CH₂)' + sub(kitN - 2) + "–CH₃</span>" : "");
+    $("#kit-sied").textContent = "etwa " + grad(ALK[kitN - 1][1]);
+    $("#kit-zust").textContent = ALK[kitN - 1][1] < 20 ? "gasförmig" : "flüssig";
+    kitRng.value = kitN;
+    $("#kit-minus").disabled = kitN === 1; $("#kit-plus").disabled = kitN === 10;
+  }
+  kitRng.addEventListener("input", function () { kitN = +kitRng.value; kitRender(); });
+  $("#kit-minus").addEventListener("click", function () { if (kitN > 1) { kitN--; kitRender(); } });
+  $("#kit-plus").addEventListener("click", function () { if (kitN < 10) { kitN++; kitRender(); } });
+  $$(".kit-m").forEach(function (b) {
+    b.addEventListener("click", function () {
+      kitMode = b.getAttribute("data-m");
+      $$(".kit-m").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      kitRender();
+    });
+  });
+  kitRender();
+
+  // ---------- Boiling points chart ----------
+  (function () {
+    function yT(T) { return 140 - T * 0.55; } // -200..200 °C -> y 250..30
+    var s = "";
+    [-200, -100, 0, 100, 200].forEach(function (T) {
+      s += '<line x1="46" y1="' + f1(yT(T)) + '" x2="392" y2="' + f1(yT(T)) + '" stroke="var(--border)"' + (T === 0 ? ' stroke-width="2"' : "") + "/>" +
+        '<text x="40" y="' + f1(yT(T) + 4) + '" text-anchor="end" font-size="11" class="mut">' + (T < 0 ? "−" + Math.abs(T) : T) + "</text>";
+    });
+    s += '<text x="6" y="16" font-size="11.5" class="mut">Siedetemperatur in °C</text>';
+    var T = {};
+    ALK.forEach(function (a, i) {
+      var n = i + 1, x = 56 + i * 33.5, y0 = yT(0), y1 = yT(a[1]), gas = a[1] < 20;
+      var top = Math.min(y0, y1), h = Math.max(2, Math.abs(y1 - y0));
+      var inner = '<rect x="' + f1(x) + '" y="' + f1(top) + '" width="24" height="' + f1(h) + '" rx="3" style="fill:' + (gas ? "var(--gasc)" : "var(--liqc)") + '"/>' +
+        '<text x="' + f1(x + 12) + '" y="' + f1(a[1] < 0 ? y1 + 13 : y1 - 5) + '" text-anchor="middle" font-size="10">' + (a[1] < 0 ? "−" + Math.abs(a[1]) : a[1]) + "</text>" +
+        '<text x="' + f1(x + 12) + '" y="262" text-anchor="middle" font-size="11.5" font-weight="700">' + a[0].slice(0, 3) + "</text>";
+      s += '<g class="hot" tabindex="0" role="button" data-k="' + n + '" aria-label="' + a[0] + ", etwa " + grad(a[1]) + '"><rect class="hl-ring" x="' + f1(x - 4) + '" y="26" width="32" height="244" rx="5"/><rect x="' + f1(x - 4) + '" y="26" width="32" height="244" fill="transparent"/>' + inner + "</g>";
+      T[n] = "<strong>" + a[0] + " (" + summe(n) + "):</strong> siedet bei etwa " + grad(a[1]) + ". Bei 20 °C ist es " + (gas ? "<strong>gasförmig</strong>." : "<strong>flüssig</strong>.") +
+        (n === 1 ? " Hauptbestandteil von Erdgas." : n === 3 ? " In Gasflaschen zum Grillen und Campen – unter Druck flüssig." : n === 4 ? " In Feuerzeugen – unter Druck flüssig." : n === 8 ? " Ein Bestandteil von Benzin." : "");
+    });
+    s += '<line x1="46" y1="' + f1(yT(20)) + '" x2="392" y2="' + f1(yT(20)) + '" stroke="var(--orange)" stroke-width="2" stroke-dasharray="6 4"/>' +
+      '<text x="390" y="' + f1(yT(20) - 5) + '" text-anchor="end" font-size="11.5" font-weight="700" style="fill:var(--orange)">20 °C</text>';
+    $("#fig-sied svg").innerHTML = s;
+    clickInfo($("#fig-sied"), $("#sied-info"), T);
+  })();
+
+  // ---------- Ethane, ethene, ethyne ----------
+  (function () {
+    function m(cx, order) {
+      var a = [{ e: "C", x: cx - 19, y: 76 }, { e: "C", x: cx + 19, y: 76 }], b = [[0, 1, order]];
+      function h(x, y, c) { a.push({ e: "H", x: x, y: y }); b.push([c, a.length - 1, 1]); }
+      if (order === 1) { h(cx - 19, 38, 0); h(cx - 19, 114, 0); h(cx - 57, 76, 0); h(cx + 19, 38, 1); h(cx + 19, 114, 1); h(cx + 57, 76, 1); }
+      if (order === 2) { h(cx - 40, 44, 0); h(cx - 40, 108, 0); h(cx + 40, 44, 1); h(cx + 40, 108, 1); }
+      if (order === 3) { h(cx - 57, 76, 0); h(cx + 57, 76, 1); }
+      return drawMol(a, b, "letter");
+    }
+    var D = [["ethan", "Ethan", "C₂H₆", 66, 1], ["ethen", "Ethen", "C₂H₄", 200, 2], ["ethin", "Ethin", "C₂H₂", 334, 3]], s = "";
+    D.forEach(function (d) {
+      s += hot(d[0], d[1], [d[3] - 64, 20, 128, 148], m(d[3], d[4]) + '<text x="' + d[3] + '" y="146" text-anchor="middle" font-size="14" font-weight="800">' + d[1] + "</text>" +
+        '<text x="' + d[3] + '" y="163" text-anchor="middle" font-size="13">' + d[2] + "</text>");
+    });
+    $("#fig-mehrfach svg").innerHTML = s;
+    clickInfo($("#fig-mehrfach"), $("#mehrfach-info"), {
+      ethan: "<strong>Ethan C₂H₆:</strong> Einfachbindung zwischen den C-Atomen. Jedes C-Atom: 1 Strich zum anderen C + 3 Striche zu H = 4. Ein Alkan, Bestandteil von Erdgas.",
+      ethen: "<strong>Ethen C₂H₄:</strong> Doppelbindung (2 Striche) zwischen den C-Atomen, deshalb nur noch 2 H-Atome an jedem C. Ethen lässt Obst reifen und ist der Ausgangsstoff für den Kunststoff Polyethylen.",
+      ethin: "<strong>Ethin C₂H₂:</strong> Dreifachbindung (3 Striche) zwischen den C-Atomen, deshalb nur 1 H-Atom an jedem C. Ethin (Acetylen) verbrennt mit sehr heißer Flamme – zum Schweißen."
+    });
+  })();
+
+  // ---------- Combustion of methane (particle picture) ----------
+  (function () {
+    var s = "", left = { C: 0, H: 0, O: 0 }, right = { C: 0, H: 0, O: 0 };
+    function mol(atoms, bonds, side) { atoms.forEach(function (a) { side[a.e]++; }); return drawMol(atoms, bonds, "ball", 0.9); }
+    s += mol([{ e: "C", x: 44, y: 72 }, { e: "H", x: 44, y: 42 }, { e: "H", x: 44, y: 102 }, { e: "H", x: 14, y: 72 }, { e: "H", x: 74, y: 72 }], [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]], left);
+    s += '<text x="93" y="78" text-anchor="middle" font-size="20" font-weight="700">+</text>';
+    s += mol([{ e: "O", x: 113, y: 46 }, { e: "O", x: 147, y: 46 }], [[0, 1, 2]], left);
+    s += mol([{ e: "O", x: 113, y: 98 }, { e: "O", x: 147, y: 98 }], [[0, 1, 2]], left);
+    s += '<line x1="166" y1="72" x2="192" y2="72" stroke="var(--accent)" stroke-width="3"/><polygon points="200,72 190,66 190,78" fill="var(--accent)"/>';
+    s += mol([{ e: "O", x: 218, y: 72 }, { e: "C", x: 253, y: 72 }, { e: "O", x: 288, y: 72 }], [[0, 1, 2], [1, 2, 2]], right);
+    s += '<text x="313" y="78" text-anchor="middle" font-size="20" font-weight="700">+</text>';
+    s += mol([{ e: "O", x: 357, y: 44 }, { e: "H", x: 335, y: 60 }, { e: "H", x: 379, y: 60 }], [[0, 1, 1], [0, 2, 1]], right);
+    s += mol([{ e: "O", x: 357, y: 96 }, { e: "H", x: 335, y: 112 }, { e: "H", x: 379, y: 112 }], [[0, 1, 1], [0, 2, 1]], right);
+    [[44, "1 CH₄"], [130, "2 O₂"], [253, "1 CO₂"], [357, "2 H₂O"]].forEach(function (l) { s += '<text x="' + l[0] + '" y="142" text-anchor="middle" font-size="13" font-weight="700">' + l[1] + "</text>"; });
+    var svg = $("#fig-verbr svg");
+    svg.innerHTML = s;
+    svg.setAttribute("data-left", "C" + left.C + " H" + left.H + " O" + left.O);
+    svg.setAttribute("data-right", "C" + right.C + " H" + right.H + " O" + right.O);
+  })();
+
+  // ---------- Distillation tower ----------
+  (function () {
+    var FR = [
+      ["gas", "Gas", "unter etwa 30 °C", 52],
+      ["benzin", "Benzin", "etwa 30–180 °C", 104],
+      ["kerosin", "Petroleum (Kerosin)", "etwa 180–250 °C", 156],
+      ["diesel", "Dieselöl, Heizöl", "etwa 250–350 °C", 208],
+      ["rest", "Rückstand", "über etwa 350 °C", 278]
+    ], s = "";
+    // temperature bar: cool on top, hot at the bottom
+    s += '<defs><linearGradient id="tgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs>';
+    s += '<rect x="76" y="34" width="10" height="250" rx="5" fill="url(#tgrad)"/>';
+    s += '<text x="70" y="46" text-anchor="end" font-size="12" font-weight="700" style="fill:#3b82f6">kühler</text><text x="70" y="282" text-anchor="end" font-size="12" font-weight="700" style="fill:#ef4444">heißer</text>';
+    // column with trays
+    s += '<rect x="116" y="26" width="80" height="268" rx="14" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>';
+    [78, 130, 182, 234].forEach(function (y) { s += '<line x1="122" y1="' + y + '" x2="190" y2="' + y + '" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 5"/>'; });
+    // rising vapour arrows
+    [140, 172].forEach(function (x) { s += '<path d="M' + x + ',262 L' + x + ',60" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/><polygon points="' + (x - 4) + ",66 " + (x + 4) + ",66 " + x + ',56" fill="var(--muted)"/>'; });
+    // furnace with crude oil
+    s += '<rect x="14" y="300" width="70" height="26" rx="5" fill="var(--orange-soft)" stroke="var(--orange)"/><text x="49" y="317" text-anchor="middle" font-size="11.5" font-weight="700">Ofen</text>';
+    s += '<path d="M84,312 L106,312 L106,272 L116,272" fill="none" stroke="var(--text)" stroke-width="3"/>';
+    s += '<text x="12" y="294" font-size="11" class="mut">Erdöl, etwa 400 °C</text>';
+    FR.forEach(function (f) {
+      var y = f[3];
+      var inner = '<path d="M196,' + y + " L222," + y + '" stroke="var(--text)" stroke-width="3"/><polygon points="230,' + y + " 220," + (y - 5) + " 220," + (y + 5) + '" fill="var(--text)"/>' +
+        '<text x="236" y="' + (y - 2) + '" font-size="13" font-weight="800">' + f[1] + "</text>" +
+        '<text x="236" y="' + (y + 14) + '" font-size="11.5" class="mut">' + f[2] + "</text>";
+      s += hot(f[0], f[1], [194, y - 20, 202, 42], inner);
+    });
+    $("#fig-turm svg").innerHTML = s;
+    clickInfo($("#fig-turm"), $("#turm-info"), {
+      gas: "<strong>Gas:</strong> kurze Moleküle mit 1 bis 4 C-Atomen (Methan bis Butan). Sie bleiben ganz oben gasförmig. Verwendung: Heizgas, Flüssiggas für Gasflaschen.",
+      benzin: "<strong>Benzin:</strong> Kohlenwasserstoffe mit etwa 5 bis 10 C-Atomen. Treibstoff für Ottomotoren und Ausgangsstoff für Kunststoffe.",
+      kerosin: "<strong>Petroleum (Kerosin):</strong> etwas längere Moleküle. Treibstoff für Flugzeuge.",
+      diesel: "<strong>Dieselöl und leichtes Heizöl:</strong> noch längere Moleküle. Treibstoff für Dieselmotoren, Brennstoff für Heizungen.",
+      rest: "<strong>Rückstand:</strong> sehr lange Moleküle, die bei etwa 400 °C nicht verdampfen. Daraus gewinnt man Schmieröl, schweres Heizöl und Bitumen für den Straßenbau."
+    });
+  })();
+
+  // ---------- Two-choice exercises (organic/inorganic, true/false) ----------
+  function twoChoice(box, score) {
+    var items = $$(".sort-item", box), opts = box.getAttribute("data-opts").split("|");
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var bb = $(".sort-btns", it);
+      opts.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", bb).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        bb.appendChild(b);
+      });
+    });
+  }
+  twoChoice($("#oa"), $("#oa-score"));
+  twoChoice($("#rf"), $("#rf-score"));
+
+  // ---------- Gap text with selects ----------
+  var gaps = $$("#lt span[data-a]"), ltScore = $("#lt-score");
+  gaps.forEach(function (sp, i) {
+    var sel = document.createElement("select");
+    sel.setAttribute("aria-label", "Lücke " + (i + 1));
+    sel.innerHTML = '<option value="">…</option>' + sp.getAttribute("data-o").split("|").map(function (o) { return "<option>" + o + "</option>"; }).join("");
+    sel.addEventListener("change", function () {
+      var ok = sel.value === sp.getAttribute("data-a");
+      sel.classList.toggle("ok", !!sel.value && ok); sel.classList.toggle("bad", !!sel.value && !ok);
+    });
+    sp.appendChild(sel);
+  });
+  $("#lt-check").addEventListener("click", function () {
+    var right = 0;
+    gaps.forEach(function (sp) { var sel = $("select", sp), ok = sel.value === sp.getAttribute("data-a"); if (ok) right++; sel.classList.toggle("ok", ok); sel.classList.toggle("bad", !ok); });
+    ltScore.textContent = right + " von " + gaps.length + " Lücken richtig" + (right === gaps.length ? " – perfekt! 🎉" : "");
+  });
+  $("#lt-reset").addEventListener("click", function () {
+    ltScore.textContent = "";
+    gaps.forEach(function (sp) { var sel = $("select", sp); sel.value = ""; sel.classList.remove("ok", "bad"); });
+  });
+
+  // ---------- Matching: formula <-> name ----------
+  var PAIRS = [["CH₄", "Methan"], ["C₂H₆", "Ethan"], ["C₃H₈", "Propan"], ["C₄H₁₀", "Butan"], ["C₅H₁₂", "Pentan"], ["C₈H₁₈", "Octan"]];
+  var mL = $("#match-l"), mR = $("#match-r"), mScore = $("#match-score"), pickL = null, pickR = null, mDone = 0;
+  $("#match-sol").innerHTML = PAIRS.map(function (p) { return "<strong>" + p[0] + "</strong> = " + p[1]; }).join(" · ");
+  function mUpdate() { mScore.textContent = mDone + " von " + PAIRS.length + " Paaren" + (mDone === PAIRS.length ? " – perfekt! 🎉" : ""); }
+  function tryMatch() {
+    if (!pickL || !pickR) return;
+    var L = pickL, R = pickR;
+    pickL = pickR = null;
+    if (L.dataset.i === R.dataset.i) {
+      mDone++;
+      [L, R].forEach(function (b) { b.classList.add("ok"); b.disabled = true; b.setAttribute("aria-pressed", "false"); });
+      R.insertAdjacentHTML("afterbegin", "<span class=\"pairnum\">✓</span>");
+      R.insertAdjacentText("beforeend", " (" + L.textContent + ")");
+      mUpdate();
+    } else {
+      [L, R].forEach(function (b) { b.classList.add("bad"); b.setAttribute("aria-pressed", "false"); });
+      setTimeout(function () { L.classList.remove("bad"); R.classList.remove("bad"); }, 600);
+    }
+  }
+  function mk(col, text, i, side) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = text; b.dataset.i = i; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      $$("button", col).forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      if (side === "l") pickL = b; else pickR = b;
+      tryMatch();
+    });
+    col.appendChild(b);
+  }
+  shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mL, PAIRS[i][0], i, "l"); });
+  shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mR, PAIRS[i][1], i, "r"); });
+  mUpdate();
+
+  // ---------- Fill-in table ----------
+  var fill = $("#fill"), fillCells = $$("td[data-a]", fill), fillScore = $("#fill-score");
+  fillCells.forEach(function (td) {
+    var opts = td.getAttribute("data-opts").split("|");
+    var sel = document.createElement("select");
+    sel.className = "no-print";
+    sel.setAttribute("aria-label", td.parentNode.cells[0].textContent + " – " + fill.rows[0].cells[td.cellIndex].textContent);
+    sel.innerHTML = '<option value="">– wählen –</option>' + opts.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+    sel.addEventListener("change", function () {
+      var ok = sel.value === td.getAttribute("data-a");
+      td.classList.toggle("ok", !!sel.value && ok); td.classList.toggle("bad", !!sel.value && !ok);
+    });
+    var ans = document.createElement("span");
+    ans.className = "ans"; ans.textContent = td.getAttribute("data-a");
+    td.appendChild(sel); td.appendChild(ans);
+  });
+  $("#fill-check").addEventListener("click", function () {
+    var right = 0;
+    fillCells.forEach(function (td) {
+      var ok = $("select", td).value === td.getAttribute("data-a");
+      if (ok) right++;
+      td.classList.toggle("ok", ok); td.classList.toggle("bad", !ok);
+    });
+    fillScore.textContent = right + " von " + fillCells.length + " Zellen richtig" + (right === fillCells.length ? " – perfekt! 🎉" : "");
+  });
+  $("#fill-solve").addEventListener("click", function () { fill.classList.add("solved"); });
+  $("#fill-reset").addEventListener("click", function () {
+    fill.classList.remove("solved"); fillScore.textContent = "";
+    fillCells.forEach(function (td) { td.classList.remove("ok", "bad"); $("select", td).value = ""; });
+  });
+
+  // ---------- Sorting by boiling point ----------
+  var ORDER = ["Methan", "Propan", "Pentan", "Octan", "Decan"];
+  var pool = $("#ord-pool"), chain = $("#ord-chain"), oScore = $("#ord-score"), next = 0, errors = 0;
+  function oUpdate() { oScore.textContent = next === ORDER.length ? "Geschafft – mit " + errors + " Fehlversuch" + (errors === 1 ? "" : "en") + "! 🎉" : next + " von " + ORDER.length + " richtig eingereiht"; }
+  function ordStart() {
+    next = 0; errors = 0; pool.innerHTML = ""; chain.innerHTML = "";
+    shuffle(ORDER).forEach(function (w) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = w;
+      b.addEventListener("click", function () {
+        if (w === ORDER[next]) {
+          next++; b.disabled = true;
+          var li = document.createElement("li"); li.textContent = w; chain.appendChild(li);
+        } else {
+          errors++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600);
+        }
+        oUpdate();
+      });
+      pool.appendChild(b);
+    });
+    oUpdate();
+  }
+  $("#ord-reset").addEventListener("click", ordStart);
+  ordStart();
+
+  // ---------- Checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "chemie9-organische-chemie-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+})();
+</script>
+</body>
+</html>

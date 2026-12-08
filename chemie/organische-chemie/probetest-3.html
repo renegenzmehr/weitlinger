@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 3 · Chemie 9 · Organische Chemie</title>
+<style>
+:root{
+  --bg:#f7f6fb; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#e0dcea;
+  --accent:#7c3aed; --accent-soft:#efe7fd; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+    --accent:#b394f5; --accent-soft:#2c2342; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+  --accent:#b394f5; --accent-soft:#2c2342; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1a1230}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1a1230}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1a1230}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1a1230}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+}
+
+.figwrap{margin:8px 0 12px}
+.figwrap > svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.figwrap.narrow > svg{max-width:420px}
+.figcap{font-size:.9rem;color:var(--muted);text-align:center;margin:4px 0 0}
+.lbl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:22px}
+.lbl-grid .row .q{flex:0 0 auto;font-weight:700}
+.wortliste{margin:6px 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:8px;font-size:.95rem}
+.gaptext{line-height:2;margin:6px 0 10px}
+.gap{display:inline-block;min-width:2.2em;padding:0 6px;border-bottom:2px solid var(--accent);font-weight:700;text-align:center}
+@media print{
+  .lbl-grid .ctl:has(.lines) select,.sel-print-line select{display:none}
+  .lbl-grid .lines,.sel-print-line .lines{display:inline-block;width:11em;vertical-align:bottom}
+  .lbl-grid .lines span,.sel-print-line .lines span{height:1.4em}
+  .figwrap > svg{max-width:15cm}
+}
+:root{--f-line:#3a4150; --f-fill:#ffffff; --f-core:#fde68a; --f-core-s:#b45309; --f-el:#0284c7; --f-out:#dc2626; --f-c:#4b5563; --f-c-hi:#7c3aed; --f-bond:#8b8fa3; --f-weak:#d97706; --f-text:#1f2430; --f-tag:#ffffff; --f-tag-s:#7c3aed; --f-cell:#f3f0fa; --f-bar:#a78bfa; --f-grid:#d8d3e6;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--f-line:#c9ced8; --f-fill:#1d212b; --f-core:#7c5a10; --f-core-s:#fbbf24; --f-el:#38bdf8; --f-out:#f87171; --f-c:#8b95a7; --f-c-hi:#b394f5; --f-bond:#7d8396; --f-weak:#f0a557; --f-text:#e6e8ee; --f-tag:#1d212b; --f-tag-s:#b394f5; --f-cell:#262b38; --f-bar:#7c5fd0; --f-grid:#3a4152;}}
+:root[data-theme="dark"]{--f-line:#c9ced8; --f-fill:#1d212b; --f-core:#7c5a10; --f-core-s:#fbbf24; --f-el:#38bdf8; --f-out:#f87171; --f-c:#8b95a7; --f-c-hi:#b394f5; --f-bond:#7d8396; --f-weak:#f0a557; --f-text:#e6e8ee; --f-tag:#1d212b; --f-tag-s:#b394f5; --f-cell:#262b38; --f-bar:#7c5fd0; --f-grid:#3a4152;}
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--f-line:#3a4150; --f-fill:#ffffff; --f-core:#fde68a; --f-core-s:#b45309; --f-el:#0284c7; --f-out:#dc2626; --f-c:#4b5563; --f-c-hi:#7c3aed; --f-bond:#8b8fa3; --f-weak:#d97706; --f-text:#1f2430; --f-tag:#ffffff; --f-tag-s:#7c3aed; --f-cell:#f3f0fa; --f-bar:#a78bfa; --f-grid:#d8d3e6;}}
+.figrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.figrow svg{width:31%;min-width:150px;max-width:210px;height:auto}
+.cf text{fill:var(--f-text);font:600 14px system-ui,sans-serif}
+.cf .tag circle{fill:var(--f-tag);stroke:var(--f-tag-s);stroke-width:2}
+.cf .tag text{font:700 15px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cf .lead{stroke:var(--f-line);stroke-width:1.3}
+.cf .shell{fill:none;stroke:var(--f-line);stroke-width:1.2;stroke-dasharray:4 4;opacity:.75}
+.cf .core{fill:var(--f-core);stroke:var(--f-core-s);stroke-width:1.5}
+.cf .el{fill:var(--f-el)}
+.cf .el.out{fill:var(--f-out)}
+.cf .atom{fill:var(--f-c);stroke:var(--f-fill);stroke-width:1.2}
+.cf .atom.hi{fill:var(--f-c-hi)}
+.cf .bond{stroke:var(--f-bond);stroke-width:3;stroke-linecap:round}
+.cf .bond.hi{stroke:var(--f-c-hi)}
+.cf .weak{stroke:var(--f-weak);stroke-width:2;stroke-dasharray:4 4}
+.cf .free{fill:var(--f-el);stroke:var(--f-fill);stroke-width:1}
+.cf .cell{fill:var(--f-cell);stroke:var(--f-line);stroke-width:1}
+.cf .cell.mark{stroke:var(--f-tag-s);stroke-width:2.5}
+.cf .hd{font:700 13px system-ui,sans-serif;text-anchor:middle}
+.cf .small{font:500 12px system-ui,sans-serif}
+.cf .axis{stroke:var(--f-line);stroke-width:1.2}
+.cf .grid{stroke:var(--f-grid);stroke-width:1}
+.cf .bar{fill:var(--f-bar);stroke:var(--f-tag-s);stroke-width:1.2}
+.cf .frame{fill:none;stroke:var(--f-line);stroke-width:1.2;stroke-dasharray:3 4;opacity:.6}
+
+:root{--m-c:#374151; --m-h:#f3f4f6; --m-h-s:#6b7280; --m-o:#dc2626; --m-n:#2563eb; --m-bond:#6b7280; --m-plus:#b91c1c; --m-minus:#1d4ed8;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--m-c:#9ca3af; --m-h:#e5e7eb; --m-h-s:#e5e7eb; --m-o:#f87171; --m-n:#60a5fa; --m-bond:#9aa1b2; --m-plus:#f87171; --m-minus:#7cb8f0;}}
+:root[data-theme="dark"]{--m-c:#9ca3af; --m-h:#e5e7eb; --m-h-s:#e5e7eb; --m-o:#f87171; --m-n:#60a5fa; --m-bond:#9aa1b2; --m-plus:#f87171; --m-minus:#7cb8f0;}
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--m-c:#374151; --m-h:#f3f4f6; --m-h-s:#6b7280; --m-o:#dc2626; --m-n:#2563eb; --m-bond:#6b7280; --m-plus:#b91c1c; --m-minus:#1d4ed8;}}
+.om .bd{stroke:var(--m-bond);stroke-width:2.4;stroke-linecap:round}
+.om .bd.ball{stroke-width:4}
+.om .sym{font:700 18px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--f-text)}
+.om .ac{fill:var(--m-c)} .om .ah{fill:var(--m-h);stroke:var(--m-h-s);stroke-width:1.2} .om .ao{fill:var(--m-o)} .om .an{fill:var(--m-n)}
+.om .bsym{font:700 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.om .bsym.h{font-size:11px;fill:#1f2430}
+.om .chg{font:800 18px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.om .lbl{font:800 16px system-ui,sans-serif}
+.om .arrow{stroke:var(--f-line);stroke-width:2.5}
+
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#f7f6fb; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#e0dcea; --accent:#7c3aed; --accent-soft:#efe7fd; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea; --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;}}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Chemie</a> › <a href="./">Organische Chemie</a> › <span>Probe-LK 3</span></div>
+  <h1>Probe-LK 3 · Chemie Klasse 9 <span class="fire">🔥 Schwer</span></h1>
+  <p>Leistungskontrolle Organische Chemie: Teilchen vergleichen, Wasserstoff ergänzen, knifflige Aussagen, Tabelle auswerten, Versuch planen</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 16 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="16" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="4">
+    <h3>Aufgabe 1 – Zwei Stoffe im Vergleich <span class="pkt">(4 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> Wöhler erhitzte Stoff X, es entstand Stoff Y. <strong>Zähle</strong> die Atome in einem Teilchen von Y. <em>(2 P.)</em></p><div class="figwrap narrow"><svg class="cf om" id="lk3-xy" viewBox="0 0 360 322" role="img" aria-labelledby="lk3-xy-t"><title id="lk3-xy-t">Teilchenmodell: Stoff X wird erhitzt, es entsteht Stoff Y</title><text class="lbl" x="12" y="24">X</text><line class="bd" x1="96" y1="70" x2="108" y2="70"/><line class="bd" x1="85" y1="81" x2="85" y2="93"/><line class="bd" x1="74" y1="70" x2="62" y2="70"/><line class="bd" x1="85" y1="59" x2="85" y2="47"/><line class="bd" x1="241" y1="65" x2="253" y2="65"/><line class="bd" x1="241" y1="70" x2="253" y2="70"/><line class="bd" x1="241" y1="75" x2="253" y2="75"/><line class="bd" x1="275" y1="70" x2="287" y2="70"/><text class="sym" data-e="N" x="85" y="71">N</text><text class="sym" data-e="H" x="119" y="71">H</text><text class="sym" data-e="H" x="85" y="105">H</text><text class="sym" data-e="H" x="51" y="71">H</text><text class="sym" data-e="H" x="85" y="37">H</text><text class="sym" data-e="N" x="230" y="71">N</text><text class="sym" data-e="C" x="264" y="71">C</text><text class="sym" data-e="O" x="298" y="71">O</text><text class="chg" x="119" y="40" style="fill:var(--m-plus)">+</text><text class="chg" x="320" y="56" style="fill:var(--m-minus)">−</text><line class="arrow" x1="180" y1="128" x2="180" y2="162"/><polygon points="173,160 187,160 180,172" style="fill:var(--f-line)"/><text x="194" y="152" class="small">Erhitzen</text><line class="grid" x1="10" y1="178" x2="350" y2="178"/><text class="lbl" x="12" y="202">Y</text><line class="bd" x1="177.5" y1="229" x2="177.5" y2="209"/><line class="bd" x1="182.5" y1="229" x2="182.5" y2="209"/><line class="bd" x1="170.6" y1="245.7" x2="153.4" y2="256.3"/><line class="bd" x1="189.4" y1="245.7" x2="206.6" y2="256.3"/><line class="bd" x1="134" y1="257.3" x2="120" y2="250.7"/><line class="bd" x1="142.8" y1="272.9" x2="141.2" y2="289.1"/><line class="bd" x1="226" y1="257.3" x2="240" y2="250.7"/><line class="bd" x1="217.2" y1="272.9" x2="218.8" y2="289.1"/><text class="sym" data-e="C" x="180" y="241">C</text><text class="sym" data-e="O" x="180" y="199">O</text><text class="sym" data-e="N" x="144" y="263">N</text><text class="sym" data-e="N" x="216" y="263">N</text><text class="sym" data-e="H" x="110" y="247">H</text><text class="sym" data-e="H" x="140" y="301">H</text><text class="sym" data-e="H" x="250" y="247">H</text><text class="sym" data-e="H" x="220" y="301">H</text></svg></div><p class="figcap">+ und −: geladene Teilchen.</p><div class="lbl-grid"><div class="row auto-item" data-correct="1" data-solution="1"><label class="q" for="a1-0">C-Atome</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="1" data-solution="1"><label class="q" for="a1-1">O-Atome</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="2" data-solution="2"><label class="q" for="a1-2">N-Atome</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="4" data-solution="4"><label class="q" for="a1-3">H-Atome</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span class="fb"></span></span></div></div></div>
+    <div class="part open" data-max="2" data-id="a1b"><label for="a1b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> X und Y enthalten dieselben Atome. <strong>Erkläre</strong>, warum Y trotzdem ein anderer Stoff ist. <em>(2 P.)</em></label><textarea id="a1b" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> 1 C · 1 O · 2 N · 4 H (Harnstoff) <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (2 P.)</strong> Die Atome sind in Y anders miteinander verknüpft als in X (1 P.). In X liegen zwei geladene Teilchen vor, in Y ein ungeladenes Molekül – anderer Bau, deshalb andere Eigenschaften, also ein anderer Stoff (1 P.).</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – Wasserstoff ergänzen <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB II</span> Die Gerüste zeigen nur die C-Atome und die Bindungen zwischen ihnen. <strong>Gib an</strong>, wie viele H-Atome insgesamt ergänzt werden müssen. (c und d: Vorgriff) <em>(2 P.)</em></p><div class="figwrap narrow"><svg class="cf om" id="lk3-h" viewBox="0 0 300 205" role="img" aria-labelledby="lk3-h-t"><title id="lk3-h-t">Vier Kohlenstoff-Gerüste a bis d ohne Wasserstoff-Atome</title><text class="lbl" x="14" y="36">a)</text><line class="bd" x1="131" y1="30" x2="149" y2="30"/><text class="sym" data-e="C" x="120" y="31">C</text><text class="sym" data-e="C" x="160" y="31">C</text><text class="lbl" x="14" y="86">b)</text><line class="bd" x1="131" y1="80" x2="149" y2="80"/><line class="bd" x1="171" y1="80" x2="189" y2="80"/><text class="sym" data-e="C" x="120" y="81">C</text><text class="sym" data-e="C" x="160" y="81">C</text><text class="sym" data-e="C" x="200" y="81">C</text><text class="lbl" x="14" y="136">c)</text><line class="bd" x1="131" y1="127.5" x2="149" y2="127.5"/><line class="bd" x1="131" y1="132.5" x2="149" y2="132.5"/><text class="sym" data-e="C" x="120" y="131">C</text><text class="sym" data-e="C" x="160" y="131">C</text><text class="lbl" x="14" y="186">d)</text><line class="bd" x1="131" y1="175" x2="149" y2="175"/><line class="bd" x1="131" y1="180" x2="149" y2="180"/><line class="bd" x1="131" y1="185" x2="149" y2="185"/><text class="sym" data-e="C" x="120" y="181">C</text><text class="sym" data-e="C" x="160" y="181">C</text></svg></div><div class="lbl-grid"><div class="row auto-item" data-correct="6" data-solution="6"><label class="q" for="a2-0">a)</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="8" data-solution="8"><label class="q" for="a2-1">b)</label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="4" data-solution="4"><label class="q" for="a2-2">c)</label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="2" data-solution="2"><label class="q" for="a2-3">d)</label><span class="ctl"><select id="a2-3"><option value="">–</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option></select><span class="fb"></span></span></div></div></div>
+    <div class="part open" data-max="1" data-id="a2b"><label for="a2b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Begründe</strong> deine Anzahl für Gerüst b). <em>(1 P.)</em></label><textarea id="a2b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> a) 6 (Ethan) · b) 8 (Propan) · c) 4 (Ethen) · d) 2 (Ethin) <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Jedes C-Atom braucht 4 Bindungen. Die beiden äußeren C-Atome haben je 1 Bindung zu C, also je 3 H; das mittlere hat 2 Bindungen zu C, also 2 H: 3 + 2 + 3 = 8.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="4">
+    <h3>Aufgabe 3 – Genau hingeschaut <span class="pkt">(4 P.)</span></h3>
+    <div class="part"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(4 P.)</em></p><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">a) Alle Stoffe, die Kohlenstoff enthalten, sind organische Stoffe.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a3-0" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">b) Ein Stoff, der im Körper von Lebewesen vorkommt, kann auch im Labor hergestellt werden.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a3-1" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">c) Kalk ist ein organischer Stoff, weil er Kohlenstoff enthält.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-2" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a3-2" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">d) Weil C-Atome sich auch untereinander verbinden, gibt es Ketten und Ringe aus C-Atomen.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-3" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a3-3" value="falsch"> falsch</label><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><ul><li>a) <strong>falsch</strong> – Ausnahmen wie Kohlenstoffoxide, Kohlensäure, Carbonate, Cyanide, Cyanate, Carbide und reiner Kohlenstoff zählen zur anorganischen Chemie.</li><li>b) <strong>richtig</strong> – das hat Wöhler 1828 mit Harnstoff gezeigt.</li><li>c) <strong>falsch</strong> – Kalk ist ein Carbonat und gehört zu den Ausnahmen.</li><li>d) <strong>richtig</strong> – das ist ein Grund für die große Vielfalt.</li></ul><p class="hint">Je richtiger Antwort 1 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Vorgriff: Eine Tabelle auswerten <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB II</span> Die Tabelle zeigt Siedetemperaturen einiger Alkane (gerundet). <strong>Wähle</strong> die passende Angabe. <em>(2 P.)</em></p><div class="tablewrap"><table><tr><th>Alkan</th><th>Methan</th><th>Ethan</th><th>Propan</th><th>Pentan</th><th>Hexan</th></tr><tr><th>C-Atome</th><td>1</td><td>2</td><td>3</td><td>5</td><td>6</td></tr><tr><th>Siede&shy;temperatur</th><td>−162 °C</td><td>−88 °C</td><td>−42 °C</td><td>36 °C</td><td>69 °C</td></tr></table></div><div class="row auto-item" data-correct="flüssig" data-solution="flüssig"><label class="q" for="a4-0">Hexan bei 20 °C</label><span class="ctl"><select id="a4-0"><option value="">–</option><option value="gasförmig">gasförmig</option><option value="flüssig">flüssig</option><option value="fest">fest</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="gasförmig" data-solution="gasförmig"><label class="q" for="a4-1">Propan bei 20 °C</label><span class="ctl"><select id="a4-1"><option value="">–</option><option value="gasförmig">gasförmig</option><option value="flüssig">flüssig</option><option value="fest">fest</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="C₆H₁₄" data-solution="C₆H₁₄"><label class="q" for="a4-2">Summenformel von Hexan</label><span class="ctl"><select id="a4-2"><option value="">–</option><option value="C₆H₆">C₆H₆</option><option value="C₆H₁₂">C₆H₁₂</option><option value="C₆H₁₄">C₆H₁₄</option></select><span class="fb"></span></span></div><div class="row auto-item stack" data-correct="CH₂" data-solution="CH₂"><label class="q" for="a4-3">zwei benachbarte Glieder der Reihe unterscheiden sich um</label><span class="ctl"><select id="a4-3"><option value="">–</option><option value="CH₂">CH₂</option><option value="CH₄">CH₄</option><option value="C₂H₄">C₂H₄</option></select><span class="fb"></span></span></div></div>
+    <div class="part open" data-max="1" data-id="a4b"><label for="a4b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Beschreibe</strong> den Zusammenhang zwischen der Zahl der C-Atome und der Siedetemperatur. <em>(1 P.)</em></label><textarea id="a4b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> Hexan flüssig (siedet erst bei 69 °C) · Propan gasförmig (siedet schon bei −42 °C) · C₆H₁₄ (CₙH₂ₙ₊₂) · CH₂ <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Je mehr C-Atome (je länger die Kette), desto höher die Siedetemperatur.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="2">
+    <h3>Aufgabe 5 – Einen Versuch planen <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a5"><label for="a5"><span class="afb" title="Anforderungsbereich">AFB III</span> Du hast zwei weiße Pulver: Zucker und Kochsalz. Sie sind nicht beschriftet. <strong>Plane</strong> einen einfachen Versuch, mit dem du herausfindest, welches Pulver der organische Stoff ist. Gib die erwartete Beobachtung an. <em>(2 P.)</em></label><textarea id="a5" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p>Man erhitzt von beiden Pulvern eine kleine Probe stark (z. B. im Reagenzglas über der Brennerflamme) (1 P.). Der organische Stoff (Zucker) wird braun und dann schwarz – er verkohlt, Kohlenstoff bleibt zurück. Kochsalz verkohlt nicht (1 P.).</p><p class="hint">Auch richtig: Verbrennen und Nachweis von Kohlenstoffdioxid mit Kalkwasser (trüb) – nur beim Zucker.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>16–15</td><td>14–12</td><td>11–10</td><td>9–7</td><td>6–4</td><td>3–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Chemie</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
