@@ -61,7 +61,34 @@ ul.check{list-style:none;padding-left:0} ul.check li{margin:6px 0}
 ul.check label{cursor:pointer}
 .task{counter-increment:task}
 footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);font-size:.85rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btns button{font:inherit;font-size:.9rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.btns button:hover{background:var(--accent-soft)}
+.labor .ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.labor fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0}
+.labor legend{font-weight:700;padding:0 6px}
+.labor label{display:flex;align-items:center;gap:8px;font-size:.95rem;margin:4px 0}
+.labor input[type=range]{flex:1;min-width:0}
+.labor .val{min-width:4.2em;text-align:right;font-variant-numeric:tabular-nums}
+.out{font-weight:600;padding:10px 14px;border-radius:8px;background:var(--accent-soft);margin:10px 0}
+.anim ol{list-style:none;padding:0;margin:10px 0}
+.anim li{padding:6px 12px;margin:4px 0;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.anim li.off{display:none}
+.anim li.now{border-color:var(--stat);background:var(--stat-soft);animation:fadein .5s ease}
+.anim .scrub{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.anim .scrub input{flex:1;min-width:0}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.anim li.now{animation:none}}
+svg .hit{cursor:pointer}
+#psSvg{max-width:600px}
+.fill input{width:3.6em;font:inherit;font-size:.95rem;padding:2px 4px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--text);text-align:center}
+.fill input.ok{border-color:var(--stat);background:var(--stat-soft)}
+.fill input.bad{border-color:var(--wk);background:var(--wk-soft)}
+.fill .mark{font-weight:700;margin-left:3px} .fill .mark.ok{color:var(--stat)} .fill .mark.bad{color:var(--wk)}
+.fill td,.fill th{padding:6px 4px}
 @media print{
+  .anim li.off{display:block!important} .anim li.now{background:none;border-color:var(--line)}
+  .btns,.anim .scrub,.labor .ctrl,#psInfo{display:none}
   nav{display:none} details{border:none;padding:0} details>*{display:block}
   .card{break-inside:avoid}
   body{background:#fff;color:#000}
@@ -80,6 +107,7 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
   <a href="#probearbeit"><strong>Probearbeiten</strong></a>
   <a href="#ueberblick">Überblick</a>
   <a href="#prozent">Umrechnen</a>
+  <a href="#prozentrechnung">Prozentrechnung</a>
   <a href="#haeufigkeit">Häufigkeiten</a>
   <a href="#kennwerte">Kennwerte</a>
   <a href="#klassen">Klasseneinteilung</a>
@@ -122,8 +150,10 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
       <span class="tag stat">Teil A</span><strong>Daten und Statistik</strong>
       <ul>
         <li>Begriffe, Umrechnung in Prozent</li>
+        <li>Prozentrechnung (Wiederholung)</li>
         <li>absolute &amp; relative Häufigkeit</li>
         <li>arithmetisches Mittel, Median (Zentralwert)</li>
+        <li>Spannweite, absolute Abweichung</li>
         <li>Klasseneinteilung</li>
         <li>Diagramme lesen und zeichnen</li>
         <li>Anwendungsaufgaben (inner- &amp; außermathematisch)</li>
@@ -158,9 +188,166 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
   <p>Diese Werte sollte man auswendig können — sie kommen sowohl in der Statistik als auch bei Wahrscheinlichkeiten ständig vor.</p>
 </section>
 
+<!-- PROZENTRECHNUNG -->
+<section id="prozentrechnung">
+  <h2 class="stat">2 · Prozentrechnung (Wiederholung)</h2>
+  <p>Prozent heißt „von Hundert“: 1 % ist ein Hundertstel vom Ganzen. Bei jeder Prozentaufgabe gibt es drei Größen. Zwei davon kennst du, die dritte rechnest du aus.</p>
+  <div class="grid2">
+    <div class="card"><strong>Grundwert G</strong><br>das Ganze, entspricht immer <strong>100 %</strong><br><span style="color:var(--muted)">z. B. der alte Preis, alle Schüler der Klasse</span></div>
+    <div class="card"><strong>Prozentsatz p %</strong><br>der Anteil in Prozent<br><span style="color:var(--muted)">z. B. 25 % Rabatt, 35 % der Noten</span></div>
+    <div class="card"><strong>Prozentwert W</strong><br>der Anteil als Zahl mit Einheit<br><span style="color:var(--muted)">z. B. 20 € Ersparnis, 7 Schüler</span></div>
+  </div>
+  <div class="card rule stat">
+    <div class="formula">Grundgleichung: &nbsp;<span class="frac"><span>W</span><span>p</span></span> = <span class="frac"><span>G</span><span>100</span></span></div>
+    <div class="grid2" style="gap:4px">
+      <div class="formula">W = <span class="frac"><span>p · G</span><span>100</span></span></div>
+      <div class="formula">p = <span class="frac"><span>W · 100</span><span>G</span></span></div>
+      <div class="formula">G = <span class="frac"><span>W · 100</span><span>p</span></span></div>
+    </div>
+  </div>
+
+  <h3>Prozentstreifen zum Ausprobieren</h3>
+  <div class="card labor anim" id="psCard">
+    <div class="ctrl">
+      <fieldset><legend>Werte einstellen</legend>
+        <label>G <input type="range" id="psG" min="20" max="600" step="20" value="240" aria-label="Grundwert G in Euro"><span class="val" id="psGv">240 €</span></label>
+        <label>p <input type="range" id="psP" min="0" max="100" step="1" value="15" aria-label="Prozentsatz p"><span class="val" id="psPv">15 %</span></label>
+      </fieldset>
+    </div>
+    <div class="btns">
+      <button type="button" id="psPlay">▶ Start</button>
+      <span style="align-self:center;font-size:.9rem;color:var(--muted)">Dreisatz als Animation: erst 100 %, dann 1 %, dann p %</span>
+    </div>
+    <div class="scrub"><span>Ablauf</span><input type="range" id="psT" min="0" max="100" step="1" value="100" aria-label="Fortschritt der Animation"><span id="psTv">100 %</span></div>
+    <svg id="psSvg" viewBox="0 0 440 175" role="img" aria-label="Prozentstreifen: Grundwert G entspricht 100 Prozent, der gefärbte Teil ist der Prozentwert W"></svg>
+    <ol id="psSteps">
+      <li data-k="0">100 % ≙ <span data-v="g">240 €</span> &nbsp;(Grundwert G)</li>
+      <li data-k="1">1 % ≙ <span data-v="g1">240 € : 100 = 2,40 €</span></li>
+      <li data-k="2"><span data-v="p">15</span> % ≙ <span data-v="w">15 · 2,40 € = 36 €</span> &nbsp;(Prozentwert W)</li>
+    </ol>
+    <div class="out" id="psInfo" aria-live="polite">Tippe auf einen Teil des Streifens.</div>
+    <noscript><p>Für den Prozentstreifen muss JavaScript aktiviert sein.</p></noscript>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <strong>Dreisatz – W gesucht</strong>
+      <p style="margin:6px 0 0">15 % von 240 €:</p>
+      <div class="formula" style="text-align:left">100 % ≙ 240 €<br>1 % ≙ 2,40 € &nbsp;&nbsp;<span style="font-size:.9rem;color:var(--muted)">(: 100)</span><br>15 % ≙ <strong>36 €</strong> &nbsp;&nbsp;<span style="font-size:.9rem;color:var(--muted)">(· 15)</span></div>
+    </div>
+    <div class="card">
+      <strong>Dreisatz – G gesucht</strong>
+      <p style="margin:6px 0 0">18 Schüler sind 72 % der Klasse. Wie viele sind es insgesamt?</p>
+      <div class="formula" style="text-align:left">72 % ≙ 18<br>1 % ≙ 0,25 &nbsp;&nbsp;<span style="font-size:.9rem;color:var(--muted)">(: 72)</span><br>100 % ≙ <strong>25</strong> &nbsp;&nbsp;<span style="font-size:.9rem;color:var(--muted)">(· 100)</span></div>
+    </div>
+    <div class="card">
+      <strong>p gesucht</strong>
+      <p style="margin:6px 0 0">9 von 36 Losen gewinnen. Wie viel Prozent sind das?</p>
+      <div class="formula">p = <span class="frac"><span>9 · 100</span><span>36</span></span> = <strong>25</strong> &nbsp;→ 25 %</div>
+    </div>
+  </div>
+
+  <h3>Verminderter und vermehrter Grundwert</h3>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag wk">Rabatt</span><strong>Jacke: 80 €, 25 % billiger</strong>
+      <svg viewBox="0 0 300 118" role="img" aria-label="Prozentstreifen Rabatt: 75 Prozent von 80 Euro sind 60 Euro" style="max-width:420px">
+        <rect x="10" y="14" width="210" height="36" style="fill:var(--stat)"/>
+        <rect x="220" y="14" width="70" height="36" style="fill:var(--wk-soft);stroke:var(--wk);stroke-dasharray:5 4"/>
+        <text x="115" y="38" text-anchor="middle" font-size="16" style="fill:var(--card)" font-weight="700">75 %</text>
+        <text x="255" y="38" text-anchor="middle" font-size="16" style="fill:var(--wk)" font-weight="700">− 25 %</text>
+        <text x="115" y="76" text-anchor="middle" font-size="15">neu: 60 €</text>
+        <text x="255" y="76" text-anchor="middle" font-size="15" style="fill:var(--wk)">− 20 €</text>
+        <text x="150" y="106" text-anchor="middle" font-size="14" style="fill:var(--muted)">alt: G = 80 € (100 %)</text>
+      </svg>
+      <div class="formula">80 € · 0,75 = <strong>60 €</strong></div>
+      <p style="margin:0">Senkung <em>um</em> 25 % = Senkung <em>auf</em> 75 % → Faktor <strong>q = 0,75</strong></p>
+      <p style="margin:6px 0 0">Die 60 € heißen <strong>verminderter Grundwert</strong>: G − W = 80 € − 20 € = 60 €.</p>
+    </div>
+    <div class="card">
+      <span class="tag stat">Erhöhung</span><strong>Ticket: 120 €, 5 % teurer</strong>
+      <svg viewBox="0 0 300 118" role="img" aria-label="Prozentstreifen Erhöhung: 105 Prozent von 120 Euro sind 126 Euro" style="max-width:420px">
+        <rect x="10" y="14" width="260" height="36" style="fill:var(--stat)"/>
+        <rect x="270" y="14" width="13" height="36" style="fill:var(--warn)"/>
+        <text x="140" y="38" text-anchor="middle" font-size="16" style="fill:var(--card)" font-weight="700">100 %</text>
+        <text x="140" y="76" text-anchor="middle" font-size="15">alt: G = 120 €</text>
+        <text x="290" y="76" text-anchor="end" font-size="15" style="fill:var(--warn)" font-weight="700">+ 5 %</text>
+        <text x="150" y="106" text-anchor="middle" font-size="14" style="fill:var(--muted)">neu: 105 % = 126 €</text>
+      </svg>
+      <div class="formula">120 € · 1,05 = <strong>126 €</strong></div>
+      <p style="margin:0">Steigerung <em>um</em> 5 % = Steigerung <em>auf</em> 105 % → Faktor <strong>q = 1,05</strong></p>
+      <p style="margin:6px 0 0">Die 126 € heißen <strong>vermehrter Grundwert</strong>: G + W = 120 € + 6 € = 126 €.</p>
+    </div>
+  </div>
+  <div class="card rule stat">
+    <div class="formula">verminderter Grundwert = G − W = G · (1 − <span class="frac"><span>p</span><span>100</span></span>) &nbsp;&nbsp;|&nbsp;&nbsp; vermehrter Grundwert = G + W = G · (1 + <span class="frac"><span>p</span><span>100</span></span>)</div>
+    <p style="margin:0 0 6px">Den Faktor q nennt man bei Wachstum auch <strong>Wachstumsfaktor</strong>.</p>
+    <div class="formula">neuer Wert = G · q &nbsp;&nbsp; mit &nbsp; q = 1 + <span class="frac"><span>p</span><span>100</span></span> (Zunahme) &nbsp; bzw. &nbsp; q = 1 − <span class="frac"><span>p</span><span>100</span></span> (Abnahme)</div>
+    <p style="margin:0 0 6px">Rückwärts: Nach 20 % Rabatt kostet ein Spiel 48 €. Vorher: 48 € : 0,8 = <strong>60 €</strong>.</p>
+    <p style="margin:0">Wachstum über mehrere Jahre: Jedes Jahr wieder mit q malnehmen. 200 € wachsen 2 Jahre lang um je 5 %: 200 € · 1,05 · 1,05 = 200 € · 1,05² = <strong>220,50 €</strong>.</p>
+  </div>
+  <div class="card warn">
+    <strong>Achtung:</strong> Erst + 10 %, dann − 10 % ergibt <em>nicht</em> den alten Wert: 200 € · 1,1 = 220 €, dann 220 € · 0,9 = <strong>198 €</strong>. Beim zweiten Schritt ist der Grundwert schon 220 €.
+  </div>
+
+  <h3>Prozentrechnung und relative Häufigkeit</h3>
+  <div class="card">
+    <p style="margin-top:0">Die relative Häufigkeit ist eine Prozentrechnung: Die Gesamtanzahl n ist der Grundwert, die absolute Häufigkeit ist der Prozentwert.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Prozentrechnung</th><td>Grundwert G</td><td>Prozentwert W</td><td>Prozentsatz p %</td></tr>
+      <tr><th>Statistik</th><td>Gesamtanzahl n</td><td>absolute Häufigkeit H</td><td>relative Häufigkeit h in %</td></tr>
+      <tr><th>Notenbeispiel</th><td>20 Arbeiten</td><td>7-mal Note 3</td><td><span class="frac"><span>7</span><span>20</span></span> = 0,35 = 35 %</td></tr>
+    </table></div>
+  </div>
+
+  <h3>Übung: Ausfülltabelle G – W – p</h3>
+  <div class="card fill" id="exGWP">
+    <p style="margin-top:0">Berechne die fehlende Größe (G = Grundwert, W = Prozentwert, p % = Prozentsatz). Kommazahlen mit Komma oder Punkt.</p>
+    <div class="tablewrap"><table>
+      <tr><th></th><th>G</th><th>W</th><th>p %</th></tr>
+      <tr><th>a)</th><td>200 €</td><td><input data-soll="30" aria-label="a) Prozentwert W"> €</td><td>15 %</td></tr>
+      <tr><th>b)</th><td>80 m</td><td>12 m</td><td><input data-soll="15" aria-label="b) Prozentsatz p"> %</td></tr>
+      <tr><th>c)</th><td><input data-soll="500" aria-label="c) Grundwert G"> €</td><td>45 €</td><td>9 %</td></tr>
+      <tr><th>d)</th><td>350 kg</td><td><input data-soll="14" aria-label="d) Prozentwert W"> kg</td><td>4 %</td></tr>
+      <tr><th>e)</th><td>25 Schüler</td><td>7 Schüler</td><td><input data-soll="28" aria-label="e) Prozentsatz p"> %</td></tr>
+      <tr><th>f)</th><td><input data-soll="25" aria-label="f) Grundwert G"> Schüler</td><td>21 Schüler</td><td>84 %</td></tr>
+      <tr><th>g)</th><td>60 €</td><td><input data-soll="7.5" aria-label="g) Prozentwert W"> €</td><td>12,5 %</td></tr>
+      <tr><th>h)</th><td>480 Lose</td><td>96 Lose</td><td><input data-soll="20" aria-label="h) Prozentsatz p"> %</td></tr>
+    </table></div>
+    <div class="btns">
+      <button type="button" data-act="check">Prüfen</button>
+      <button type="button" data-act="show">Lösungen zeigen</button>
+      <button type="button" data-act="reset">Zurücksetzen</button>
+    </div>
+    <div class="out" data-out aria-live="polite">Fülle die Felder aus und tippe auf „Prüfen“.</div>
+  </div>
+
+  <h3>Übung: Rabatt und Erhöhung</h3>
+  <div class="card fill" id="exQ">
+    <p style="margin-top:0">Ergänze den Faktor q und den fehlenden Preis.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Änderung</th><th>alter Preis</th><th>Faktor q</th><th>neuer Preis</th></tr>
+      <tr><th>a) −&nbsp;30 %</th><td>90 €</td><td><input data-soll="0.7" aria-label="a) Faktor q"></td><td><input data-soll="63" aria-label="a) neuer Preis"> €</td></tr>
+      <tr><th>b) +&nbsp;4 %</th><td>150 €</td><td><input data-soll="1.04" aria-label="b) Faktor q"></td><td><input data-soll="156" aria-label="b) neuer Preis"> €</td></tr>
+      <tr><th>c) −&nbsp;12 %</th><td>250 €</td><td><input data-soll="0.88" aria-label="c) Faktor q"></td><td><input data-soll="220" aria-label="c) neuer Preis"> €</td></tr>
+      <tr><th>d) −&nbsp;15 %</th><td><input data-soll="80" aria-label="d) alter Preis"> €</td><td><input data-soll="0.85" aria-label="d) Faktor q"></td><td>68 €</td></tr>
+    </table></div>
+    <div class="btns">
+      <button type="button" data-act="check">Prüfen</button>
+      <button type="button" data-act="show">Lösungen zeigen</button>
+      <button type="button" data-act="reset">Zurücksetzen</button>
+    </div>
+    <div class="out" data-out aria-live="polite">Fülle die Felder aus und tippe auf „Prüfen“.</div>
+  </div>
+
+  <div class="card rule stat">
+    <strong>Merke:</strong> Der Grundwert G ist immer das Ganze, also 100 %. Mit W = <span class="frac"><span>p · G</span><span>100</span></span> oder dem Dreisatz über 1 % findest du jede fehlende Größe.
+  </div>
+</section>
+
 <!-- HÄUFIGKEITEN -->
 <section id="haeufigkeit">
-  <h2 class="stat">2 · Begriffe und Häufigkeiten</h2>
+  <h2 class="stat">3 · Begriffe und Häufigkeiten</h2>
   <div class="card">
     <ul>
       <li><strong>Urliste:</strong> die Daten ungeordnet, so wie sie erhoben wurden.</li>
@@ -187,7 +374,7 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
 
 <!-- KENNWERTE -->
 <section id="kennwerte">
-  <h2 class="stat">3 · Kennwerte: Mittelwert, Median &amp; Co.</h2>
+  <h2 class="stat">4 · Kennwerte: Mittelwert, Median &amp; Co.</h2>
   <div class="grid2">
     <div class="card rule stat">
       <strong>Arithmetisches Mittel (Durchschnitt)</strong>
@@ -218,11 +405,85 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
     <p><strong>Ausreißer</strong> (extrem große oder kleine Werte) verändern den Mittelwert stark, den Median kaum.</p>
     <p>Beispiel Taschengeld: 10 €, 12 €, 15 €, 15 €, 100 € → Mittelwert = 152 : 5 = 30,40 €, Median = 15 €. Hier beschreibt der Median die „typische“ Person besser.</p>
   </div>
+
+  <h3>Absolute Abweichung: Wie stark streuen die Daten?</h3>
+  <p>Zwei Datenreihen können den gleichen Mittelwert haben und trotzdem ganz verschieden aussehen. Die <strong>absolute Abweichung</strong> (genauer: mittlere absolute Abweichung) gibt an, wie weit die Werte <em>im Durchschnitt</em> vom Mittelwert x̄ entfernt liegen.</p>
+  <div class="card rule stat">
+    <div class="formula">mittlere absolute Abweichung = <span class="frac"><span>|x<sub>1</sub> − x̄| + |x<sub>2</sub> − x̄| + … + |x<sub>n</sub> − x̄|</span><span>n</span></span></div>
+    <p style="margin:0">|…| ist der <strong>Betrag</strong>: Das Minuszeichen fällt weg, es zählt nur der Abstand. Ohne Betrag ergeben die Abweichungen zusammen immer 0.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <strong>Beispiel: Tore in 5 Spielen</strong><br>4 · 7 · 8 · 9 · 12 &nbsp;→&nbsp; x̄ = 40 : 5 = 8
+      <svg viewBox="0 0 440 150" role="img" aria-label="Zahlenstrahl mit den Werten 4, 7, 8, 9, 12 und ihren Abständen zum Mittelwert 8">
+        <line class="ln" x1="20" y1="118" x2="420" y2="118"/>
+        <g font-size="17" text-anchor="middle">
+          <text x="40" y="142">3</text><text x="76" y="142">4</text><text x="112" y="142">5</text><text x="148" y="142">6</text><text x="184" y="142">7</text>
+          <text x="220" y="142">8</text><text x="256" y="142">9</text><text x="292" y="142">10</text><text x="328" y="142">11</text><text x="364" y="142">12</text><text x="400" y="142">13</text>
+        </g>
+        <g class="ln"><line x1="40" y1="114" x2="40" y2="122"/><line x1="112" y1="114" x2="112" y2="122"/><line x1="148" y1="114" x2="148" y2="122"/><line x1="292" y1="114" x2="292" y2="122"/><line x1="328" y1="114" x2="328" y2="122"/><line x1="400" y1="114" x2="400" y2="122"/></g>
+        <line x1="220" y1="20" x2="220" y2="118" style="stroke:var(--stat);stroke-width:2;stroke-dasharray:5 4"/>
+        <text x="228" y="22" font-size="19" font-weight="700" style="fill:var(--stat)">x̄ = 8</text>
+        <g style="stroke:var(--warn);stroke-width:3">
+          <line x1="76" y1="48" x2="220" y2="48"/><line x1="364" y1="48" x2="220" y2="48"/>
+          <line x1="184" y1="84" x2="220" y2="84"/><line x1="256" y1="84" x2="220" y2="84"/>
+        </g>
+        <g style="stroke:var(--warn);stroke-width:1;stroke-dasharray:2 3">
+          <line x1="76" y1="48" x2="76" y2="118"/><line x1="364" y1="48" x2="364" y2="118"/><line x1="184" y1="84" x2="184" y2="118"/><line x1="256" y1="84" x2="256" y2="118"/>
+        </g>
+        <g font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--warn)">
+          <text x="148" y="42">4</text><text x="292" y="42">4</text><text x="202" y="78">1</text><text x="238" y="78">1</text>
+        </g>
+        <g style="fill:var(--accent)"><circle cx="76" cy="118" r="6"/><circle cx="184" cy="118" r="6"/><circle cx="220" cy="118" r="6"/><circle cx="256" cy="118" r="6"/><circle cx="364" cy="118" r="6"/></g>
+      </svg>
+    </div>
+    <div class="card">
+      <strong>Rechenschema</strong>
+      <div class="tablewrap"><table>
+        <tr><th>x</th><th>x − x̄</th><th>|x − x̄|</th></tr>
+        <tr><td>4</td><td>−4</td><td>4</td></tr>
+        <tr><td>7</td><td>−1</td><td>1</td></tr>
+        <tr><td>8</td><td>0</td><td>0</td></tr>
+        <tr><td>9</td><td>1</td><td>1</td></tr>
+        <tr><td>12</td><td>4</td><td>4</td></tr>
+        <tr><th>Summe</th><th>0</th><th>10</th></tr>
+      </table></div>
+      <p style="margin:0">mittlere absolute Abweichung = 10 : 5 = <strong>2</strong> Tore</p>
+    </div>
+  </div>
+  <div class="card">
+    <strong>Vergleich:</strong> Die Reihe 6 · 7 · 8 · 9 · 10 hat auch x̄ = 8. Ihre Abweichungen sind 2, 1, 0, 1, 2 → 6 : 5 = <strong>1,2</strong>. Diese Werte liegen enger beieinander. Die Spannweite (4 statt 8) zeigt das auch, sie achtet aber nur auf die beiden äußersten Werte.
+  </div>
+
+  <h3>Übung: Absolute Abweichung</h3>
+  <div class="card fill" id="exAbw">
+    <p style="margin-top:0">Punkte bei einem Quiz: <strong>3 · 5 · 6 · 8 · 13</strong>. Fülle das Rechenschema aus.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Mittelwert x̄</th><td colspan="2"><input data-soll="7" aria-label="Mittelwert"></td></tr>
+      <tr><th>x</th><th colspan="2">|x − x̄|</th></tr>
+      <tr><td>3</td><td colspan="2"><input data-soll="4" aria-label="Abstand von 3"></td></tr>
+      <tr><td>5</td><td colspan="2"><input data-soll="2" aria-label="Abstand von 5"></td></tr>
+      <tr><td>6</td><td colspan="2"><input data-soll="1" aria-label="Abstand von 6"></td></tr>
+      <tr><td>8</td><td colspan="2"><input data-soll="1" aria-label="Abstand von 8"></td></tr>
+      <tr><td>13</td><td colspan="2"><input data-soll="6" aria-label="Abstand von 13"></td></tr>
+      <tr><th>Summe</th><td colspan="2"><input data-soll="14" aria-label="Summe der Abstände"></td></tr>
+      <tr><th>mittlere absolute Abweichung</th><td colspan="2"><input data-soll="2.8" aria-label="mittlere absolute Abweichung"></td></tr>
+    </table></div>
+    <div class="btns">
+      <button type="button" data-act="check">Prüfen</button>
+      <button type="button" data-act="show">Lösungen zeigen</button>
+      <button type="button" data-act="reset">Zurücksetzen</button>
+    </div>
+    <div class="out" data-out aria-live="polite">Fülle die Felder aus und tippe auf „Prüfen“.</div>
+  </div>
+  <div class="card rule stat">
+    <strong>Merke:</strong> Die mittlere absolute Abweichung ist der Durchschnitt der Abstände zum Mittelwert. Je größer sie ist, desto stärker streuen die Daten.
+  </div>
 </section>
 
 <!-- KLASSEN -->
 <section id="klassen">
-  <h2 class="stat">4 · Klasseneinteilung</h2>
+  <h2 class="stat">5 · Klasseneinteilung</h2>
   <div class="card rule stat">
     <p>Wenn es sehr viele verschiedene Werte gibt (z. B. Körpergrößen, Zeiten, Weiten), fasst man sie in <strong>Klassen</strong> (Intervalle) zusammen.</p>
     <ul>
@@ -249,7 +510,7 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
 
 <!-- DIAGRAMME -->
 <section id="diagramme">
-  <h2 class="stat">5 · Diagramme</h2>
+  <h2 class="stat">6 · Diagramme</h2>
   <div class="tablewrap"><table>
     <tr><th>Diagramm</th><th>Gut geeignet für …</th></tr>
     <tr><td>Säulen- / Balkendiagramm</td><td>Häufigkeiten vergleichen</td></tr>
@@ -311,7 +572,7 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
 
 <!-- WAHRSCHEINLICHKEIT GRUNDLAGEN -->
 <section id="wk-grund">
-  <h2 class="wk">6 · Grundbegriffe der Wahrscheinlichkeit</h2>
+  <h2 class="wk">7 · Grundbegriffe der Wahrscheinlichkeit</h2>
   <div class="card">
     <ul>
       <li><strong>Zufallsexperiment:</strong> Vorgang mit mehreren möglichen Ergebnissen, das Ergebnis ist nicht vorhersagbar (Würfeln, Münzwurf, Glücksrad, Ziehen aus einer Urne).</li>
@@ -345,7 +606,7 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
 
 <!-- BAUMDIAGRAMM -->
 <section id="baum">
-  <h2 class="wk">7 · Baumdiagramm, Pfadregel, Summenregel</h2>
+  <h2 class="wk">8 · Baumdiagramm, Pfadregel, Summenregel</h2>
   <p>Ein Experiment mit mehreren Stufen (z. B. zweimal ziehen, zweimal drehen) stellt man im <strong>Baumdiagramm</strong> dar. An jeden Ast schreibt man die Wahrscheinlichkeit.</p>
   <div class="grid2">
     <div class="card rule wk">
@@ -368,7 +629,7 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
 
 <!-- URNE -->
 <section id="urne">
-  <h2 class="wk">8 · Zweistufig mit und ohne Zurücklegen</h2>
+  <h2 class="wk">9 · Zweistufig mit und ohne Zurücklegen</h2>
   <p>Beispiel für beide Fälle: In einer Urne liegen <strong>3 rote (r)</strong> und <strong>2 blaue (b)</strong> Kugeln. Es wird zweimal gezogen.</p>
 
   <div class="grid2">
@@ -440,12 +701,13 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
 
 <!-- FEHLER -->
 <section id="fehler">
-  <h2>9 · Typische Fehler vermeiden</h2>
+  <h2>10 · Typische Fehler vermeiden</h2>
   <div class="card warn">
     <ul>
       <li>Median berechnet, ohne die Daten vorher zu <strong>ordnen</strong>.</li>
       <li>Bei gerader Anzahl nur einen mittleren Wert genommen statt den Mittelwert der beiden mittleren.</li>
       <li>Beim Mittelwert aus einer Tabelle die Häufigkeiten vergessen (nur 1+2+3+4+5 gerechnet).</li>
+      <li>Bei der mittleren absoluten Abweichung die Beträge vergessen – dann ergibt die Summe der Abweichungen 0.</li>
       <li>Relative Häufigkeiten ergeben nicht 1 → Rechenfehler, nachprüfen!</li>
       <li>Kreisdiagramm: Winkel ergeben nicht 360°.</li>
       <li>Ohne Zurücklegen: Nenner auf der 2. Stufe nicht verkleinert.</li>
@@ -458,7 +720,7 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
 
 <!-- ÜBUNGEN -->
 <section id="uebungen">
-  <h2>10 · Übungsaufgaben mit Lösungen</h2>
+  <h2>11 · Übungsaufgaben mit Lösungen</h2>
 
   <h3><span class="tag stat">Statistik</span>Aufgabe 1 – Geschwister</h3>
   <div class="card">
@@ -565,15 +827,18 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
 
 <!-- CHECKLISTE -->
 <section id="check">
-  <h2>11 · Checkliste: Kann ich das?</h2>
+  <h2>12 · Checkliste: Kann ich das?</h2>
   <div class="card">
     <ul class="check">
       <li><label><input type="checkbox"> Brüche, Dezimalzahlen und Prozent sicher umrechnen</label></li>
+      <li><label><input type="checkbox"> Grundwert, Prozentwert und Prozentsatz erkennen und die fehlende Größe berechnen (Formel oder Dreisatz)</label></li>
+      <li><label><input type="checkbox"> Verminderten und vermehrten Grundwert mit dem Faktor q berechnen (Rabatt, Erhöhung)</label></li>
       <li><label><input type="checkbox"> Eine Häufigkeitstabelle aus einer Urliste erstellen</label></li>
       <li><label><input type="checkbox"> Absolute und relative Häufigkeit berechnen und unterscheiden</label></li>
       <li><label><input type="checkbox"> Arithmetisches Mittel berechnen (auch aus einer Tabelle)</label></li>
       <li><label><input type="checkbox"> Median bei gerader und ungerader Anzahl bestimmen</label></li>
       <li><label><input type="checkbox"> Modalwert und Spannweite angeben</label></li>
+      <li><label><input type="checkbox"> Die mittlere absolute Abweichung vom Mittelwert mit dem Rechenschema berechnen und als Maß für die Streuung deuten</label></li>
       <li><label><input type="checkbox"> Daten in Klassen einteilen</label></li>
       <li><label><input type="checkbox"> Säulen- und Kreisdiagramm zeichnen (Winkel berechnen)</label></li>
       <li><label><input type="checkbox"> Irreführende Diagramme erkennen und begründen</label></li>
@@ -588,6 +853,168 @@ footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);f
 </section>
 
 </main>
+<script>
+(function () {
+  "use strict";
+  // German number format, at most two decimals, no float residue (2.4 -> "2,40", 36 -> "36")
+  function fmt(x) {
+    var r = Math.round(x * 100) / 100;
+    return (Number.isInteger(r) ? String(r) : r.toFixed(2)).replace(".", ",");
+  }
+
+  // ---------- Percent strip with three-step rule-of-three animation ----------
+  var gIn = document.getElementById("psG"), pIn = document.getElementById("psP"), tIn = document.getElementById("psT");
+  var svg = document.getElementById("psSvg"), info = document.getElementById("psInfo"), play = document.getElementById("psPlay");
+  var steps = document.querySelectorAll("#psSteps li");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var t = 1, raf = null, last = 0, DURATION = 6000, X0 = 20, BW = 400;
+  var STEP_AT = [0, 0.3, 0.65];
+
+  // shown percentage as a pure function of t: hold 100 %, shrink to 1 %, hold, grow to p %
+  function shown(t, p) {
+    if (t < 0.25) return 100;
+    if (t < 0.5) return 100 - (t - 0.25) / 0.25 * 99;
+    if (t < 0.6) return 1;
+    return 1 + (t - 0.6) / 0.4 * (p - 1);
+  }
+  function anchorAt(x) { return x < 90 ? "start" : x > 350 ? "end" : "middle"; }
+
+  function render() {
+    var G = +gIn.value, p = +pIn.value;
+    var s = t >= 1 ? p : shown(t, p), pct = Math.round(s), xm = X0 + BW * s / 100;
+    document.getElementById("psGv").textContent = G + " €";
+    document.getElementById("psPv").textContent = p + " %";
+    tIn.value = Math.round(t * 100);
+    document.getElementById("psTv").textContent = Math.round(t * 100) + " %";
+    var o = "";
+    o += '<rect class="hit" data-part="rest" x="' + X0 + '" y="50" width="' + BW + '" height="36" style="fill:var(--accent-soft);stroke:var(--accent)"/>';
+    o += '<rect class="hit" data-part="w" x="' + X0 + '" y="50" width="' + (BW * s / 100).toFixed(2) + '" height="36" style="fill:var(--stat)"/>';
+    for (var k = 1; k < 10; k++) {
+      o += '<line x1="' + (X0 + 40 * k) + '" y1="50" x2="' + (X0 + 40 * k) + '" y2="86" style="stroke:var(--card);stroke-width:1;opacity:.7;pointer-events:none"/>';
+    }
+    var rest = 100 - pct;
+    if (t >= 1 && BW * (100 - s) / 100 > 200) {
+      o += '<text class="hit" data-part="rest" x="' + ((xm + X0 + BW) / 2).toFixed(1) + '" y="74" text-anchor="middle" font-size="17" style="fill:var(--accent)">Rest: ' + rest + " % = " + fmt(G * rest / 100) + " €</text>";
+    }
+    o += '<line x1="' + xm.toFixed(2) + '" y1="30" x2="' + xm.toFixed(2) + '" y2="96" style="stroke:var(--text);stroke-dasharray:4 3"/>';
+    o += '<text x="' + xm.toFixed(1) + '" y="22" text-anchor="' + anchorAt(xm) + '" font-size="20" font-weight="700" style="fill:var(--stat)">' + pct + " %</text>";
+    if (s > 0) {
+      o += '<path d="M' + X0 + ' 96 V102 H' + xm.toFixed(2) + ' V96" style="fill:none;stroke:var(--stat);stroke-width:1.5"/>';
+    }
+    var wx = Math.min(Math.max((X0 + xm) / 2, 80), 360);
+    o += '<text class="hit" data-part="w" x="' + wx.toFixed(1) + '" y="124" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--stat)">' +
+      (t >= 1 ? "W = " : pct + " % ≙ ") + fmt(G * pct / 100) + " €</text>";
+    o += '<path d="M' + X0 + ' 132 V138 H' + (X0 + BW) + ' V132" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>';
+    o += '<text class="hit" data-part="g" x="220" y="164" text-anchor="middle" font-size="19">G = ' + G + " € (100 %)</text>";
+    svg.innerHTML = o;
+
+    // step list
+    var vis = -1;
+    for (var i = 0; i < steps.length; i++) {
+      var on = t >= STEP_AT[i];
+      steps[i].classList.toggle("off", !on);
+      if (on) vis = i;
+    }
+    for (var j = 0; j < steps.length; j++) steps[j].classList.toggle("now", j === vis);
+    var q = function (k) { return document.querySelector('#psSteps [data-v="' + k + '"]'); };
+    q("g").textContent = G + " €";
+    q("g1").textContent = G + " € : 100 = " + fmt(G / 100) + " €";
+    q("p").textContent = p;
+    q("w").textContent = p + " · " + fmt(G / 100) + " € = " + fmt(G * p / 100) + " €";
+  }
+
+  function explain(part) {
+    var G = +gIn.value, p = +pIn.value;
+    if (part === "w") {
+      info.textContent = "Prozentwert W: " + p + " % von " + G + " € = " + G + " € · " + p + " : 100 = " + fmt(G * p / 100) + " €. Das ist der gefärbte Teil.";
+    } else if (part === "rest") {
+      info.textContent = "Rest: 100 % − " + p + " % = " + (100 - p) + " %, also " + G + " € · " + fmt(1 - p / 100) + " = " + fmt(G * (100 - p) / 100) +
+        " €. Das ist der verminderte Grundwert, z. B. der Preis nach " + p + " % Rabatt.";
+    } else if (part === "g") {
+      info.textContent = "Grundwert G = " + G + " €: der ganze Streifen, also 100 %. 1 % ist der hundertste Teil: " + G + " € : 100 = " + fmt(G / 100) + " €.";
+    }
+  }
+
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    play.textContent = "▶ Start";
+  }
+  function tick(now) {
+    t = Math.min(1, t + (now - last) / DURATION);
+    last = now;
+    render();
+    if (t >= 1) stop(); else raf = requestAnimationFrame(tick);
+  }
+  play.addEventListener("click", function () {
+    if (raf) { stop(); return; }
+    if (t >= 1) t = 0;
+    if (reduce) { t = 1; render(); return; }
+    play.textContent = "⏸ Pause";
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  });
+  tIn.addEventListener("input", function () { stop(); t = +tIn.value / 100; render(); });
+  [gIn, pIn].forEach(function (el) {
+    el.addEventListener("input", function () { stop(); t = 1; render(); info.textContent = "Tippe auf einen Teil des Streifens."; });
+  });
+  svg.addEventListener("click", function (e) {
+    var hit = e.target.closest("[data-part]");
+    if (hit) explain(hit.getAttribute("data-part"));
+  });
+  window.addEventListener("beforeprint", function () { stop(); t = 1; render(); });
+  render();
+
+  // ---------- Fill-in tables with instant feedback ----------
+  function parse(v) {
+    v = v.replace(/[\s€%]/g, "").replace(",", ".");
+    if (v === "") return null;
+    return /^-?\d*\.?\d+$/.test(v) ? parseFloat(v) : NaN;
+  }
+  function setMark(inp, state) {
+    var m = inp.nextElementSibling && inp.nextElementSibling.classList.contains("mark") ? inp.nextElementSibling : null;
+    inp.classList.remove("ok", "bad");
+    if (!state) { if (m) m.remove(); return; }
+    inp.classList.add(state);
+    if (!m) { m = document.createElement("span"); inp.insertAdjacentElement("afterend", m); }
+    m.className = "mark " + state;
+    m.textContent = state === "ok" ? "✓" : "✗";
+  }
+  document.querySelectorAll(".fill").forEach(function (box) {
+    var inputs = box.querySelectorAll("input[data-soll]"), out = box.querySelector("[data-out]");
+    inputs.forEach(function (inp) {
+      inp.setAttribute("inputmode", "decimal");
+      inp.setAttribute("autocomplete", "off");
+      inp.addEventListener("input", function () { setMark(inp, null); });
+    });
+    function check() {
+      var right = 0, filled = 0;
+      inputs.forEach(function (inp) {
+        var x = parse(inp.value), soll = parseFloat(inp.getAttribute("data-soll"));
+        if (x === null) { setMark(inp, null); return; }
+        filled++;
+        var ok = !isNaN(x) && Math.abs(x - soll) < 0.005;
+        if (ok) right++;
+        setMark(inp, ok ? "ok" : "bad");
+      });
+      out.textContent = filled === 0 ? "Noch nichts eingetragen." :
+        right + " von " + inputs.length + " richtig" + (right === inputs.length ? " – alles richtig!" : filled < inputs.length ? " (" + (inputs.length - filled) + (inputs.length - filled === 1 ? " Feld" : " Felder") + " noch leer)." : ".");
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-act]");
+      if (!b) return;
+      var act = b.getAttribute("data-act");
+      if (act === "show") inputs.forEach(function (inp) { inp.value = String(parseFloat(inp.getAttribute("data-soll"))).replace(".", ","); });
+      if (act === "reset") {
+        inputs.forEach(function (inp) { inp.value = ""; setMark(inp, null); });
+        out.textContent = "Fülle die Felder aus und tippe auf „Prüfen“.";
+        return;
+      }
+      check();
+    });
+  });
+})();
+</script>
 <footer><a href="../" style="color:var(--accent)">← zurück zu Mathematik</a> &nbsp;·&nbsp; <a href="../../" style="color:var(--accent)">Alle Fächer</a></footer>
 </body>
 </html>
