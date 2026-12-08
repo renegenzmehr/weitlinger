@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ernährungsverhalten</title>
+<style>
+  :root {
+    --bg: #faf6ee; --card: #ffffff; --text: #1f2430; --muted: #5e5a50;
+    --accent: #a16207; --accent-soft: #fbf3dc;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #c2410c; --orange-soft: #fdeee4;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --blue: #2563a8; --blue-soft: #e4eef9;
+    --border: #e5dccb;
+    --k-og: #4f9a3a; --k-hn: #9a6b3a; --k-gk: #d9a521; --k-of: #c9b13a; --k-mi: #7fb3dd; --k-ff: #c8553d; --k-gt: #3b82c4; --k-x: #9a8f80;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f; --card: #211d16; --text: #ece7dc; --muted: #a89f8c;
+      --accent: #e8c25a; --accent-soft: #372e15;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a066; --orange-soft: #3a2619;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --blue: #7fb0ea; --blue-soft: #182638;
+      --border: #3a3325;
+      --k-og: #5aa844; --k-hn: #a87a48; --k-gk: #c99a1f; --k-of: #b8a334; --k-mi: #5f97c4; --k-ff: #c0604a; --k-gt: #3d7fbd; --k-x: #7d7466;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #713f12, #a16207 60%, #ca8a04); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box.hilfe { border-color: var(--blue); background: var(--blue-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .box ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px;
+              padding: 1rem 1.2rem; margin: 0 0 1.6rem; font-size: 1.1rem; display: flex; gap: .8rem; align-items: flex-start; }
+  .vorgriff .ico { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.2rem; color: var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .topics li { margin: .35rem 0; }
+  .lp-tag { font-size: .75rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+
+  /* test list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+
+  /* buttons and simple exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num,
+    .bin button.bad, .meal-tabs button[aria-pressed="true"] { color: #1a1408; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .seg:focus-visible, .bub:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select { font: inherit; font-size: .92rem; padding: .2rem .3rem; border-radius: 6px; border: 2px solid var(--border);
+           background: var(--card); color: var(--text); max-width: 100%; }
+  select.ok { border-color: var(--green); background: var(--green-soft); }
+  select.bad { border-color: var(--red); background: var(--red-soft); }
+  .gap-text { line-height: 2.3; }
+  .flow-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+
+  /* figures */
+  .figwrap { margin: 1rem auto; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .print-only { display: none; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .fig text { font-family: system-ui, "Segoe UI", sans-serif; }
+
+  /* influence wheel */
+  .fig-rad > svg { max-width: 520px; }
+  .rad .spoke { stroke: var(--border); stroke-width: 2.5; }
+  .rad .hub { fill: var(--accent); }
+  .rad .hubt { fill: #fff; font-size: 15px; font-weight: 800; text-anchor: middle; }
+  .rad .bub { cursor: pointer; }
+  .rad .bub circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .rad .bub.sel circle { fill: var(--accent-soft); stroke-width: 4.5; }
+  .rad .bi { font-size: 22px; text-anchor: middle; }
+  .rad .bl { font-size: 11.5px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+  @media (prefers-color-scheme: dark) { .rad .hubt { fill: #1a1408; } }
+
+  /* DGE food circle */
+  .fig-kreis > svg { max-width: 400px; }
+  .kreis .seg { cursor: pointer; }
+  .kreis .seg path, .kreis .seg circle { stroke: var(--card); stroke-width: 3; transition: opacity .2s; }
+  .kreis .s-og path { fill: var(--k-og); } .kreis .s-hn path { fill: var(--k-hn); } .kreis .s-gk path { fill: var(--k-gk); }
+  .kreis .s-of path { fill: var(--k-of); } .kreis .s-mi path { fill: var(--k-mi); } .kreis .s-ff path { fill: var(--k-ff); }
+  .kreis .s-gt circle { fill: var(--k-gt); }
+  .kreis.has-sel .seg:not(.sel) path, .kreis.has-sel .seg:not(.sel) circle { opacity: .35; }
+  .kreis .seg.sel path, .kreis .seg.sel circle { stroke: var(--text); stroke-width: 4; }
+  .kreis .si { font-size: 28px; text-anchor: middle; }
+  .kreis .sl { font-size: 13px; font-weight: 800; fill: #fff; text-anchor: middle; }
+  .legend { display: flex; flex-wrap: wrap; gap: .35rem .9rem; list-style: none; padding: 0; margin: .5rem 0; font-size: .9rem; }
+  .legend li { display: flex; align-items: center; gap: .35rem; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
+  .rules { counter-reset: r; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .5rem; }
+  .rules li { counter-increment: r; position: relative; padding: .45rem .7rem .45rem 2.6rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-size: .95rem; }
+  .rules li::before { content: counter(r); position: absolute; left: .6rem; top: .45rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+                      background: var(--green); color: #fff; font-size: .8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  @media (prefers-color-scheme: dark) { .rules li::before { color: #10261c; } }
+
+  /* day-plan builder */
+  .meal-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .meal-tabs button { font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; border-radius: 999px; padding: .3rem .9rem;
+                      border: 2px solid var(--accent); background: var(--card); color: var(--accent); }
+  .meal-tabs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .food-pool { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 1rem; }
+  .food-pool button, .meal ul button { font: inherit; font-size: .9rem; cursor: pointer; border-radius: 8px; padding: .25rem .6rem;
+                      border: 2px solid var(--fc, var(--border)); background: var(--card); color: var(--text); }
+  .meals { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; }
+  .meal { border: 1px solid var(--border); border-radius: 12px; padding: .5rem .7rem; background: var(--bg); }
+  .meal.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .meal h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .meal ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem; min-height: 1.8rem; }
+  .plan-fb { margin-top: .8rem; }
+  .plan-fb ul { list-style: none; padding: 0; margin: .3rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .2rem .8rem; }
+  .plan-fb li::before { content: "○ "; color: var(--muted); }
+  .plan-fb li.yes::before { content: "✔ "; color: var(--green); font-weight: 800; }
+
+  /* food label */
+  .etikett { border: 2px solid var(--text); border-radius: 10px; background: #fffdf7; color: #1f2430; padding: .8rem 1rem; max-width: 560px; margin: 1rem auto; font-size: .92rem; line-height: 1.45; }
+  .etikett .hot { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 2px dashed transparent;
+                  border-radius: 8px; padding: .35rem 1.9rem .35rem .45rem; margin: .15rem 0; cursor: pointer; position: relative; }
+  .etikett .hot:hover, .etikett .hot.sel { border-color: #a16207; background: #fbf3dc; }
+  .etikett .hot::after { content: "?"; position: absolute; right: .3rem; top: .3rem; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+                         background: #a16207; color: #fff; font-size: .8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .etikett .fan { font-size: 1.35rem; font-weight: 800; color: #713f12; }
+  .etikett table { margin: .2rem 0; font-size: .88rem; }
+  .etikett th, .etikett td { border-color: #bbb; padding: .15rem .4rem; background: none; }
+  .etikett td:last-child { text-align: right; white-space: nowrap; }
+  .etikett .ns { display: inline-flex; gap: 2px; vertical-align: middle; }
+  .etikett .ns span { width: 1.5rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; border-radius: 4px; opacity: .45; }
+  .etikett .ns span.on { opacity: 1; transform: scale(1.18); }
+  .ns-a { background: #038141; } .ns-b { background: #85bb2f; } .ns-c { background: #fecb02; color: #1f2430 !important; } .ns-d { background: #ee8100; } .ns-e { background: #e63e11; }
+  .fr { font-size: .78rem; font-weight: 700; color: #a16207; }
+  .dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .datecard { border-radius: 12px; padding: .9rem 1rem; border: 2px solid var(--border); background: var(--bg); }
+  .datecard.mhd { border-color: var(--green); }
+  .datecard.vd { border-color: var(--red); }
+  .datecard .stamp { font-family: ui-monospace, Consolas, monospace; font-weight: 700; border: 1px solid var(--border); border-radius: 6px; padding: .2rem .5rem; display: inline-block; background: var(--card); }
+
+  /* sorter */
+  .sorter-card { font-size: 1.1rem; font-weight: 700; text-align: center; padding: .6rem; border: 2px dashed var(--accent);
+                 border-radius: 12px; margin: .6rem 0; background: var(--accent-soft); min-height: 3.2rem; }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .6rem; }
+  .bin { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: .5rem; }
+  .bin button { width: 100%; font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; border-radius: 8px; padding: .4rem;
+                border: 2px solid var(--accent); background: var(--card); color: var(--accent); }
+  .bin button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .bin ul { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-direction: column; gap: .3rem; min-height: 1.6rem; }
+  .bin li { background: var(--green-soft); border: 1px solid var(--green); border-radius: 6px; padding: .1rem .45rem; font-size: .85rem; }
+
+  /* fill-in table */
+  .ftab { table-layout: fixed; }
+  .ftab td:first-child { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+  .ftab th:last-child { width: 40%; }
+  .ftab select { width: 100%; }
+  .wtab td, .wtab th { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+  @media (max-width: 520px) { .wtab { font-size: .82rem; } .wtab td, .wtab th { padding: .35rem .3rem; } }
+  @media (max-width: 520px) { .ftab td, .ftab th { padding: .4rem .3rem; } .ftab select { font-size: .85rem; } }
+
+  /* photo editing animation */
+  .fig-foto > svg { max-width: 640px; border-radius: 10px; }
+  .foto .plab { font-size: 15px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+  .foto .arrow { fill: var(--accent); font-size: 26px; font-weight: 800; text-anchor: middle; }
+  .foto .frame { fill: none; stroke: var(--border); stroke-width: 2; }
+  .foto .stamp rect { fill: #c53030; }
+  .foto .stamp text { fill: #fff; font-size: 15px; font-weight: 800; text-anchor: middle; letter-spacing: 1px; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  .steps { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: .3rem 0; font-size: .85rem; }
+  .steps li { border: 1px solid var(--border); border-radius: 999px; padding: .1rem .6rem; color: var(--muted); }
+  .steps li.done { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+  /* Nutri-Score scale */
+  .nsfig { max-width: 360px; }
+  .nsfig .l { font-size: 30px; font-weight: 800; fill: #fff; text-anchor: middle; }
+  .nsfig .c { fill: #1f2430; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div, .kreis .seg path, .kreis .seg circle { transition: none; }
+  }
+  @media print {
+    /* always light colours on paper, also when printed from dark mode */
+    :root:root { --bg: #faf6ee; --card: #ffffff; --text: #1f2430; --muted: #5e5a50; --accent: #a16207; --accent-soft: #fbf3dc;
+      --green: #1f8a57; --green-soft: #e3f4ea; --orange: #c2410c; --orange-soft: #fdeee4; --red: #b33a3a; --red-soft: #f9e6e6;
+      --blue: #2563a8; --blue-soft: #e4eef9; --border: #e5dccb;
+      --k-og: #4f9a3a; --k-hn: #9a6b3a; --k-gk: #d9a521; --k-of: #c9b13a; --k-mi: #7fb3dd; --k-ff: #c8553d; --k-gt: #3b82c4; --k-x: #9a8f80; }
+    h2 .num, .rules li::before { color: #fff !important; }
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .achtung, .hilfe, .etikett, .card { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .print-only { display: block !important; }
+    .anim-live { display: none !important; }
+    .kreis.has-sel .seg:not(.sel) path, .kreis.has-sel .seg:not(.sel) circle { opacity: 1; }
+    .figwrap > svg { max-width: 15cm; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Hauswirtschaft</a> › <span>Ernährungsverhalten</span></div>
+  <h1>🥗 Ernährungsverhalten</h1>
+  <p>Hauswirtschaft · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📋 Lehrplan</a>
+  <a href="#tests">📝 Probe-LKs</a>
+  <a href="#gesundheit">1 Essen &amp; Gesundheit</a>
+  <a href="#ausgewogen">2 Ausgewogen essen</a>
+  <a href="#etikett">3 Etikett</a>
+  <a href="#formen">4 Ernährungsformen</a>
+  <a href="#koerperbild">5 Körperbild</a>
+  <a href="#sinne">6 Zubereitung &amp; Sinne</a>
+  <a href="#sucht">7 Sucht</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<div class="vorgriff" role="note">
+  <span class="ico" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong>Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ LEHRPLAN ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📋</span> Was sagt der Lehrplan?</h2>
+  <p>Das Thema heißt im Lehrplan <strong>„Ernährungsverhalten untersuchen und beurteilen“</strong>. In Klasse 9 ist es Pflicht. Das sollst du am Ende können:</p>
+  <ul class="topics">
+    <li>erklären, wie dein <strong>Essverhalten</strong> deine <strong>körperliche und seelische Gesundheit</strong> beeinflusst → <a href="#gesundheit">Abschnitt 1</a></li>
+    <li>Zusammenhänge erkennen zwischen <strong>Aussehen, Selbstbewusstsein, Selbstvertrauen, Wohlbefinden</strong> und <strong>Essgewohnheiten</strong> → <a href="#gesundheit">1</a> und <a href="#koerperbild">5</a></li>
+    <li>dich mit <strong>Schönheitsidealen in sozialen Netzwerken</strong> und deinem eigenen Körperbild auseinandersetzen → <a href="#koerperbild">Abschnitt 5</a></li>
+    <li>einen <strong>Ernährungsplan</strong> zusammenstellen, der gesund hält und dir guttut → <a href="#ausgewogen">Abschnitt 2</a></li>
+    <li>das <strong>Etikett</strong> von Lebensmitteln lesen und beim Einkauf nutzen → <a href="#etikett">Abschnitt 3</a></li>
+    <li><strong>Mahlzeiten bewerten</strong> – nach Inhaltsstoffen, Gesundheit und Kultur → <a href="#ausgewogen">2</a> und <a href="#formen">4</a></li>
+    <li><strong>Ernährungsformen und Diäten</strong> beurteilen: Kosten, Umwelt, Gesundheit, soziale und ethische Fragen – und mit deinem eigenen Verhalten vergleichen → <a href="#formen">Abschnitt 4</a></li>
+    <li>Speisen <strong>zubereiten</strong>, den Ablauf planen und auswerten, <strong>Sinneseindrücke beschreiben</strong> → <a href="#sinne">Abschnitt 6</a></li>
+    <li>über <strong>gesundheitliche Risiken von Sucht und Drogen</strong> diskutieren → <a href="#sucht">Abschnitt 7</a></li>
+    <li>Ergebnisse <strong>präsentieren</strong> und dich in einer <strong>digitalen Lerngruppe</strong> austauschen – dabei Urheber- und Nutzungsrechte beachten (das übt ihr im Unterricht)</li>
+  </ul>
+  <p>Grundwissen laut Lehrplan: <span class="lp-tag">Einflussfaktoren auf das Ernährungsverhalten</span> <span class="lp-tag">Ernährungsformen und Diäten</span> <span class="lp-tag">Ernährungstrends</span></p>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Die Beispiele zu Etikett, DGE-Empfehlungen und Altersgrenzen hat die Seite ergänzt, damit du den Lehrplan an echten Dingen üben kannst.
+  </div>
+</section>
+
+<!-- ============ PROBE-LKS ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrollen (je 20 Minuten)</h2>
+  <p>Alle drei Probe-LKs kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Lebensmittel den Gruppen des Ernährungskreises zuordnen, Angaben auf dem Etikett, Haltbarkeitsdaten, Einflüsse auf das Essverhalten, Sucht und Jugendschutz, Bilder in sozialen Netzwerken (14 P.)</li>
+    <li><a href="probetest-2.html"><strong>Probe-LK 2</strong></a> <span class="pill">Standard</span> – Etikett beschriften, Zutatenliste lesen, Ernährungsformen, Tagesplan prüfen, Nutri-Score, Geschmack und Sinne, Gemüse schonend zubereiten (15 P.)</li>
+    <li><a href="probetest-3.html"><strong>Probe-LK 3</strong></a> <span class="pill fire">🔥 Schwer</span> – Produkte vergleichen, Werbung für eine Diät beurteilen, Bildbearbeitung, Ernährungsformen bewerten, Energydrinks (16 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 ESSEN UND GESUNDHEIT ============ -->
+<section id="gesundheit">
+  <h2><span class="num">1</span> Essen und Gesundheit – was beeinflusst, was wir essen?</h2>
+  <p>Wir essen nicht nur, weil wir Hunger haben. Viele Dinge entscheiden mit, <strong>was, wann, wie viel und mit wem</strong> wir essen. Das nennt man <strong>Ernährungsverhalten</strong> oder Essverhalten. Tippe auf eine Blase.</p>
+  <div class="figwrap fig-rad"><svg class="fig rad" id="rad" viewBox="0 0 440 420" role="group" aria-label="Rad der Einflüsse auf das Essverhalten mit zehn Blasen"></svg></div>
+  <div class="infobox" id="rad-info" aria-live="polite"><strong>Tippe auf eine Blase.</strong> Jede steht für einen Einfluss auf dein Essverhalten.</div>
+
+  <h3>Essen wirkt auf Körper und Seele</h3>
+  <div class="grid">
+    <div class="card"><h4>💪 Körperliche Gesundheit</h4><ul>
+      <li>Energie für Schule, Sport und Freizeit</li>
+      <li>Baustoffe für Wachstum, Knochen, Zähne und Muskeln</li>
+      <li>Abwehrkräfte gegen Infekte</li>
+      <li>auf Dauer weniger Risiko für Karies, Diabetes Typ 2 und Herz-Kreislauf-Krankheiten</li></ul></div>
+    <div class="card"><h4>😊 Seelische Gesundheit</h4><ul>
+      <li>Regelmäßige Mahlzeiten helfen bei der <strong>Konzentration</strong>.</li>
+      <li>Hunger macht oft gereizt und müde.</li>
+      <li>Gemeinsames Essen verbindet und tut gut.</li>
+      <li>Genuss gehört dazu: Es gibt keine „verbotenen“ Lebensmittel – die Menge und die Mischung machen es.</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Das Ernährungsverhalten hängt von <strong>körperlichen</strong> (Hunger, Geschmack), <strong>seelischen</strong> (Gefühle, Stress), <strong>sozialen und kulturellen</strong> (Familie, Freunde, Religion) und <strong>wirtschaftlichen</strong> Einflüssen (Geld, Angebot, Werbung) ab. Es wirkt auf Körper <em>und</em> Seele.</div>
+
+  <h3 class="no-print">🎯 Übung: Welcher Einfluss steckt dahinter?</h3>
+  <p class="no-print">Lies die Situation und tippe auf die passende Kiste. <span class="score" id="ein-score" aria-live="polite"></span></p>
+  <div class="no-print">
+    <div class="sorter-card" id="ein-card"></div>
+    <div class="bins" id="ein-bins">
+      <div class="bin"><button type="button" data-g="k">🫀 Körper</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="g">💭 Gefühle</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="s">👥 Familie, Freunde, Kultur</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="w">💶 Geld und Angebot</button><ul></ul></div>
+    </div>
+    <div class="flow-ctl" style="margin-top:.6rem"><button type="button" class="btn" id="ein-reset">Neu starten</button></div>
+  </div>
+</section>
+
+<!-- ============ 2 AUSGEWOGEN ESSEN ============ -->
+<section id="ausgewogen">
+  <h2><span class="num">2</span> Ausgewogen essen: der DGE-Ernährungskreis</h2>
+  <p>Die <strong>Deutsche Gesellschaft für Ernährung (DGE)</strong> zeigt mit dem <strong>Ernährungskreis</strong>, wie man ausgewogen isst. Er teilt die Lebensmittel in <strong>sieben Gruppen</strong>. In der Mitte stehen die <strong>Getränke</strong> – sie sind die größte Gruppe. Im Ring folgen die pflanzlichen Lebensmittel mit dem größten Anteil, tierische Lebensmittel ergänzen in kleineren Mengen. Tippe auf ein Feld.</p>
+  <div class="figwrap fig-kreis"><svg class="fig kreis" id="kreis" viewBox="0 0 400 400" role="group" aria-label="DGE-Ernährungskreis, vereinfacht, mit sieben Lebensmittelgruppen">
+<g class="seg s-og" data-k="og" tabindex="0" role="button" aria-label="Obst und Gemüse"><path d="M206.6 24.1 A176 176 0 0 1 369.3 248.0 L263.5 218.0 A66 66 0 0 0 202.5 134.0 Z"/><text class="si" x="297.9" y="138.9">🥦</text></g>
+<g class="seg s-hn" data-k="hn" tabindex="0" role="button" aria-label="Hülsenfrüchte und Nüsse"><path d="M365.2 260.7 A176 176 0 0 1 308.7 338.4 L240.8 251.9 A66 66 0 0 0 262.0 222.7 Z"/><text class="si" x="297.9" y="281.1">🫘</text></g>
+<g class="seg s-gk" data-k="gk" tabindex="0" role="button" aria-label="Getreide und Kartoffeln"><path d="M298.0 346.2 A176 176 0 0 1 49.1 290.5 L143.4 234.0 A66 66 0 0 0 236.8 254.8 Z"/><text class="si" x="173.6" y="328.1">🌾</text></g>
+<g class="seg s-of" data-k="of" tabindex="0" role="button" aria-label="Öle und Fette"><path d="M42.7 278.9 A176 176 0 0 1 28.5 239.5 L135.7 214.8 A66 66 0 0 0 141.0 229.6 Z"/><text class="si" x="86.2" y="251.0">🫒</text></g>
+<g class="seg s-mi" data-k="mi" tabindex="0" role="button" aria-label="Milch und Milchprodukte"><path d="M26.0 226.4 A176 176 0 0 1 74.8 76.3 L153.0 153.6 A66 66 0 0 0 134.7 209.9 Z"/><text class="si" x="84.9" y="172.6">🥛</text></g>
+<g class="seg s-ff" data-k="ff" tabindex="0" role="button" aria-label="Fisch, Fleisch, Wurst und Eier"><path d="M84.4 67.3 A176 176 0 0 1 193.4 24.1 L197.5 134.0 A66 66 0 0 0 156.7 150.2 Z"/><text class="si" x="155.5" y="97.5">🐟</text></g>
+<g class="seg s-gt" data-k="gt" tabindex="0" role="button" aria-label="Getränke"><circle cx="200" cy="200" r="58"/><text class="si" x="200" y="204">💧</text><text class="sl" x="200" y="230">Getränke</text></g>
+</svg></div>
+  <ul class="legend" aria-hidden="true">
+    <li><i style="background:var(--k-gt)"></i>Getränke (Mitte)</li><li><i style="background:var(--k-og)"></i>Obst und Gemüse</li>
+    <li><i style="background:var(--k-hn)"></i>Hülsenfrüchte und Nüsse</li><li><i style="background:var(--k-gk)"></i>Getreide und Kartoffeln</li>
+    <li><i style="background:var(--k-of)"></i>Öle und Fette</li><li><i style="background:var(--k-mi)"></i>Milch und Milchprodukte</li>
+    <li><i style="background:var(--k-ff)"></i>Fisch, Fleisch, Wurst und Eier</li>
+  </ul>
+  <div class="infobox" id="kreis-info" aria-live="polite"><strong>Tippe auf ein Feld.</strong> Die Getränke stehen in der Mitte – sie sind die größte Gruppe.</div>
+  <p class="gg">Vereinfachte Zeichnung: Die Feldgrößen im Ring sind nur grob geschätzt, nicht die genauen Anteile der DGE.</p>
+
+  <h3>Die DGE-Empfehlungen „Gut essen und trinken“</h3>
+  <ol class="rules">
+    <li><strong>Am besten Wasser trinken</strong> – rund 1,5 Liter am Tag, auch ungesüßter Tee.</li>
+    <li><strong>Obst und Gemüse – viel und bunt:</strong> mindestens 5 Portionen am Tag, gern nach Saison.</li>
+    <li><strong>Hülsenfrüchte und Nüsse regelmäßig:</strong> Hülsenfrüchte mindestens einmal pro Woche, Nüsse täglich eine kleine Handvoll.</li>
+    <li><strong>Vollkorn ist die beste Wahl</strong> bei Brot, Nudeln, Reis und Mehl.</li>
+    <li><strong>Pflanzliche Öle bevorzugen,</strong> z. B. Rapsöl.</li>
+    <li><strong>Milch und Milchprodukte jeden Tag.</strong></li>
+    <li><strong>Fisch jede Woche,</strong> ein- bis zweimal.</li>
+    <li><strong>Fleisch und Wurst:</strong> weniger ist mehr.</li>
+    <li><strong>Süßes, Salziges und Fettiges</strong> besser stehen lassen – es steckt oft versteckt in Fertigprodukten.</li>
+    <li><strong>Mahlzeiten genießen:</strong> Zeit nehmen, Pause machen.</li>
+    <li><strong>In Bewegung bleiben.</strong></li>
+  </ol>
+  <div class="box"><strong class="label">ℹ Für wen gelten die Empfehlungen?</strong>Die DGE hat Kreis und Empfehlungen <strong>2024</strong> neu herausgegeben. Sie gelten ausdrücklich für <strong>gesunde Erwachsene</strong>. Die Mengen passen deshalb nicht genau für Jugendliche – die Grundregeln, welche Lebensmittel gut sind, helfen aber auch dir. Deshalb findest du hier bewusst keine Gramm-Angaben.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ausgewogen heißt: <strong>abwechslungsreich aus allen sieben Gruppen</strong>, viel Pflanzliches, Tierisches in kleineren Mengen und vor allem Wasser trinken.</div>
+
+  <h3 class="no-print">🎯 Baukasten: Stell einen Tagesplan zusammen</h3>
+  <div class="no-print">
+    <p>Wähle eine Mahlzeit und tippe dann auf Lebensmittel. Tippst du im Plan auf ein Lebensmittel, fliegt es wieder raus. Unten siehst du, welche Gruppen dein Plan schon enthält.</p>
+    <div class="meal-tabs" id="meal-tabs" role="group" aria-label="Mahlzeit wählen"></div>
+    <div class="food-pool" id="food-pool"></div>
+    <div class="meals" id="meals"></div>
+    <div class="infobox plan-fb" id="plan-fb" aria-live="polite"></div>
+    <div class="flow-ctl" style="margin-top:.6rem"><button type="button" class="btn" id="plan-reset">Plan leeren</button></div>
+  </div>
+</section>
+
+<!-- ============ 3 ETIKETT ============ -->
+<section id="etikett">
+  <h2><span class="num">3</span> Lebensmittel&shy;kennzeichnung: das Etikett lesen</h2>
+  <p>Was auf der Verpackung stehen <strong>muss</strong>, regelt in der ganzen EU die <strong>Lebensmittelinformationsverordnung (LMIV)</strong>. Tippe auf die Teile des Etiketts. <span class="fr">freiwillig</span> heißt: Das darf der Hersteller weglassen.</p>
+  <div class="etikett" id="etk">
+    <button type="button" class="hot" data-h="fan"><span class="fan">KNUSPER-RIEGEL</span></button>
+    <button type="button" class="hot" data-h="bez"><strong>Müsliriegel mit Haselnüssen</strong></button>
+    <button type="button" class="hot" data-h="zut"><strong>Zutaten:</strong> <strong>HAFER</strong>flocken (38 %), Zucker, Glukosesirup, <strong>HASELNÜSSE</strong> (12 %), Palmfett, <strong>WEIZEN</strong>mehl, <strong>MAGERMILCH</strong>pulver, Honig, Salz, Emulgator: Lecithine (<strong>SOJA</strong>).</button>
+    <button type="button" class="hot" data-h="naehr">
+      <strong>Nährwerte je 100 g</strong>
+      <table><tr><td>Energie</td><td>1 850 kJ / 442 kcal</td></tr><tr><td>Fett</td><td>18 g</td></tr><tr><td>– davon gesättigte Fettsäuren</td><td>5,1 g</td></tr>
+        <tr><td>Kohlenhydrate</td><td>58 g</td></tr><tr><td>– davon Zucker</td><td>24 g</td></tr><tr><td>Eiweiß</td><td>8,5 g</td></tr><tr><td>Salz</td><td>0,3 g</td></tr></table>
+    </button>
+    <button type="button" class="hot" data-h="mhd">mindestens haltbar bis Ende: 06.2027</button>
+    <button type="button" class="hot" data-h="lager">Trocken lagern und vor Wärme schützen.</button>
+    <button type="button" class="hot" data-h="menge"><strong>150 g</strong> (6 Riegel)</button>
+    <button type="button" class="hot" data-h="firma">Knusperwerk GmbH, Musterstraße 1, 12345 Musterstadt</button>
+    <button type="button" class="hot" data-h="ns">Nutri-Score <span class="ns" aria-label="Nutri-Score D"><span class="ns-a">A</span><span class="ns-b">B</span><span class="ns-c">C</span><span class="ns-d on">D</span><span class="ns-e">E</span></span> <span class="fr">freiwillig</span></button>
+  </div>
+  <p class="gg" style="text-align:center">Ausgedachtes Produkt, Werte als Beispiel.</p>
+  <div class="infobox" id="etk-info" aria-live="polite"><strong>Tippe auf einen Teil des Etiketts.</strong></div>
+
+  <div class="grid">
+    <div class="card"><h4>📋 Pflichtangaben (Auswahl)</h4><ul>
+      <li>Bezeichnung des Lebensmittels</li><li>Zutatenverzeichnis</li><li>Allergene, hervorgehoben</li><li>Nährwerttabelle</li>
+      <li>Mindesthaltbarkeits- oder Verbrauchsdatum</li><li>Nettofüllmenge</li><li>Name und Anschrift des Herstellers bzw. Verkäufers</li>
+      <li>wenn nötig: Aufbewahrungshinweise, Alkoholgehalt (über 1,2 % vol)</li></ul></div>
+    <div class="card"><h4>🥜 Die 14 Hauptallergene</h4><p>Glutenhaltiges Getreide, Krebstiere, Eier, Fisch, Erdnüsse, Soja, Milch, Schalenfrüchte (Nüsse), Sellerie, Senf, Sesam, Schwefeldioxid/Sulfite, Lupinen, Weichtiere. Sie müssen in der Zutatenliste <strong>hervorgehoben</strong> sein, z. B. fett oder in GROSSBUCHSTABEN.</p></div>
+  </div>
+
+  <h3>Mindesthaltbarkeitsdatum oder Verbrauchsdatum?</h3>
+  <div class="dates">
+    <div class="datecard mhd"><h4>🟢 Mindesthaltbarkeitsdatum (MHD)</h4><p><span class="stamp">mindestens haltbar bis …</span></p>
+      <p>Bis zu diesem Tag <strong>garantiert der Hersteller</strong> Geschmack, Farbe und Konsistenz – wenn richtig gelagert. <strong>Danach ist das Lebensmittel nicht automatisch verdorben.</strong> Prüfe mit deinen Sinnen: ansehen, riechen, vorsichtig probieren.</p>
+      <p class="gg">z. B. Nudeln, Reis, Konserven, Joghurt, Milch, Eier, Müsliriegel</p></div>
+    <div class="datecard vd"><h4>🔴 Verbrauchsdatum</h4><p><span class="stamp">zu verbrauchen bis …</span></p>
+      <p>Für <strong>leicht verderbliche</strong> Lebensmittel, die schnell gesundheitsschädlich werden können. <strong>Nach Ablauf nicht mehr essen</strong> – auch nicht, wenn es noch gut riecht. Verkaufen ist dann verboten.</p>
+      <p class="gg">z. B. Hackfleisch, frisches Geflügel, frischer Fisch</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Weniger wegwerfen</strong>Viele Lebensmittel mit abgelaufenem MHD landen unnötig im Müll. Erst prüfen, dann entscheiden – das spart Geld und schont die Umwelt.</div>
+
+  <h3 class="no-print">🎯 Übung: Welches Datum steht drauf?</h3>
+  <p class="no-print">Tippe auf die richtige Kiste. <span class="score" id="dat-score" aria-live="polite"></span></p>
+  <div class="no-print">
+    <div class="sorter-card" id="dat-card"></div>
+    <div class="bins" id="dat-bins">
+      <div class="bin"><button type="button" data-g="m">🟢 mindestens haltbar bis</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="v">🔴 zu verbrauchen bis</button><ul></ul></div>
+    </div>
+    <div class="flow-ctl" style="margin-top:.6rem"><button type="button" class="btn" id="dat-reset">Neu starten</button></div>
+  </div>
+
+  <h3 class="no-print">🎯 Übung: Abgelaufen – was tust du?</h3>
+  <p class="no-print">Tippe auf deine Antwort. <span class="score" id="abl-score" aria-live="polite"></span></p>
+  <div id="abl" class="no-print">
+    <div class="sort-item" data-answer="prüfen" data-opts="prüfen|wegwerfen"><p>a) Der Naturjoghurt ist seit zwei Tagen über dem MHD. Der Becher ist nicht aufgebläht.</p><div class="sort-btns"></div><div class="sol"><strong>Prüfen:</strong> Ansehen, riechen, probieren. Riecht und schmeckt er normal, kannst du ihn essen.</div></div>
+    <div class="sort-item" data-answer="wegwerfen" data-opts="prüfen|wegwerfen"><p>b) Beim Hackfleisch ist das Verbrauchsdatum gestern abgelaufen. Es riecht noch normal.</p><div class="sort-btns"></div><div class="sol"><strong>Wegwerfen:</strong> Nach dem Verbrauchsdatum nicht mehr essen – Keime riecht man nicht immer.</div></div>
+    <div class="sort-item" data-answer="prüfen" data-opts="prüfen|wegwerfen"><p>c) Die Packung Nudeln ist seit einem Monat über dem MHD.</p><div class="sort-btns"></div><div class="sol"><strong>Prüfen:</strong> Trockene Nudeln halten meist viel länger. Achte auf Schädlinge oder Geruch.</div></div>
+    <div class="sort-item" data-answer="wegwerfen" data-opts="prüfen|wegwerfen"><p>d) Auf dem Brot wächst ein grüner Schimmelfleck.</p><div class="sort-btns"></div><div class="sol"><strong>Wegwerfen:</strong> Schimmel durchzieht Brot unsichtbar. Abschneiden reicht nicht.</div></div>
+  </div>
+
+  <h3>Nutri-Score: die freiwillige Farbskala</h3>
+  <div class="figwrap" style="max-width:360px"><svg class="nsfig" viewBox="0 0 300 70" role="img" aria-label="Nutri-Score-Skala von A dunkelgrün bis E rot">
+    <rect x="0" y="5" width="60" height="60" rx="8" fill="#038141"/><text class="l" x="30" y="46">A</text>
+    <rect x="60" y="5" width="60" height="60" fill="#85bb2f"/><text class="l" x="90" y="46">B</text>
+    <rect x="120" y="5" width="60" height="60" fill="#fecb02"/><text class="l c" x="150" y="46">C</text>
+    <rect x="180" y="5" width="60" height="60" fill="#ee8100"/><text class="l" x="210" y="46">D</text>
+    <rect x="240" y="5" width="60" height="60" rx="8" fill="#e63e11"/><text class="l" x="270" y="46">E</text>
+  </svg></div>
+  <div class="grid">
+    <div class="card"><h4>So funktioniert er</h4><ul>
+      <li>5 Stufen: <strong>A</strong> (dunkelgrün, günstig) bis <strong>E</strong> (rot, ungünstig)</li>
+      <li>berechnet je <strong>100 g bzw. 100 ml</strong></li>
+      <li>Minuspunkte: viel Energie, gesättigte Fettsäuren, Zucker, Salz</li>
+      <li>Pluspunkte: Eiweiß, Ballaststoffe, Obst, Gemüse, Hülsenfrüchte</li>
+      <li><strong>freiwillig</strong> – in Deutschland seit 2020</li></ul></div>
+    <div class="card"><h4>Darauf achten</h4><ul>
+      <li>Nur Produkte <strong>derselben Gruppe</strong> vergleichen: Müsli mit Müsli, Pizza mit Pizza – nicht Müsli mit Limo.</li>
+      <li>Er ersetzt nicht Zutatenliste und Nährwerttabelle.</li>
+      <li>Frisches Obst und Gemüse haben meist gar keinen Nutri-Score – und sind trotzdem die Basis.</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>Zutatenliste</strong> nennt alle Zutaten in absteigender Menge – was vorne steht, ist am meisten drin. <strong>Allergene</strong> sind hervorgehoben. Die <strong>Nährwerttabelle</strong> gilt je 100 g. <strong>MHD</strong>: danach prüfen. <strong>Verbrauchsdatum</strong>: danach wegwerfen.</div>
+</section>
+
+<!-- ============ 4 ERNÄHRUNGSFORMEN ============ -->
+<section id="formen">
+  <h2><span class="num">4</span> Ernährungsformen und Trends</h2>
+  <div class="grid">
+    <div class="card"><h4>🍽️ Mischkost</h4><p>isst pflanzliche und tierische Lebensmittel – die häufigste Form.</p></div>
+    <div class="card"><h4>🔄 Flexitarisch</h4><p>isst meist pflanzlich, Fleisch nur <strong>selten und bewusst</strong>.</p></div>
+    <div class="card"><h4>🐟 Pescetarisch</h4><p>kein Fleisch, aber <strong>Fisch</strong> (und meist Milch und Eier).</p></div>
+    <div class="card"><h4>🥚 Vegetarisch</h4><p>kein Fleisch und kein Fisch, aber <strong>Milch, Eier und Honig</strong>.</p></div>
+    <div class="card"><h4>🌱 Vegan</h4><p>gar keine tierischen Lebensmittel – auch keine Milch, keine Eier, keinen Honig.</p></div>
+  </div>
+
+  <h3>Ernährungsformen beurteilen – von allen Seiten</h3>
+  <div class="grid">
+    <div class="card"><h4>🩺 Gesundheitlich</h4><p class="gg">Bekomme ich alle Nährstoffe?</p><p>Viel Pflanzliches ist gesund. Wer <strong>vegan</strong> isst, muss <strong>Vitamin B12</strong> als Präparat einnehmen. Für Kinder und Jugendliche sollte eine vegane Ernährung besonders gut geplant und mit Ärztin oder Arzt besprochen werden.</p></div>
+    <div class="card"><h4>🌍 Ökologisch</h4><p class="gg">Was bedeutet das für Klima und Umwelt?</p><p>Für Fleisch, Milch und Eier braucht man viel mehr Ackerfläche und Energie als für pflanzliche Lebensmittel, weil die Tiere Futter brauchen. Weniger Fleisch schont das Klima.</p></div>
+    <div class="card"><h4>💶 Ökonomisch</h4><p class="gg">Was kostet das?</p><p>Hülsenfrüchte, Getreide und Gemüse der Saison sind oft günstig. Ersatzprodukte und „Superfoods“ sind oft teuer.</p></div>
+    <div class="card"><h4>👥 Sozial</h4><p class="gg">Kann ich mit anderen zusammen essen?</p><p>Bei Familie, Freunden, in der Kantine – Rücksicht und Absprache helfen.</p></div>
+    <div class="card"><h4>🐄 Ethisch</h4><p class="gg">Wie gehen wir mit Tieren um?</p><p>Viele verzichten auf Fleisch wegen der Tierhaltung.</p></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h4>✨ „Superfoods“</h4><p>Kein Fachbegriff, sondern ein <strong>Werbewort</strong> für Lebensmittel wie Chiasamen, Goji- oder Açaí-Beeren. Sie kommen oft von weit her und sind teuer. Heimische Lebensmittel können vieles genauso:</p>
+      <ul><li>Chiasamen → <strong>Leinsamen</strong></li><li>Goji, Açaí → <strong>Heidelbeeren, schwarze Johannisbeeren</strong></li><li>Quinoa → <strong>Hirse, Haferflocken</strong></li></ul></div>
+    <div class="card"><h4>⚠ Trend-Diäten kritisch sehen</h4><ul>
+      <li>versprechen schnelle Erfolge, oft mit Vorher-nachher-Bildern</li>
+      <li>sind oft <strong>einseitig</strong> → Nährstoffe fehlen</li>
+      <li>machen schlapp, unkonzentriert und schlecht gelaunt</li>
+      <li><strong>Jo-Jo-Effekt:</strong> Nach der Diät kehrt der Körper schnell zum alten Zustand zurück.</li>
+      <li>Für Jugendliche im Wachstum ungeeignet. Häufiges Diäthalten gilt als Risiko für Essstörungen.</li></ul></div>
+    <div class="card"><h4>🌍 Essen und Kultur</h4><ul>
+      <li>Viele Musliminnen, Muslime und Juden essen kein Schweinefleisch (<strong>halal</strong> bzw. <strong>koscher</strong>).</li>
+      <li>Viele Hindus essen kein Rindfleisch, manche gar kein Fleisch.</li>
+      <li>Fastenzeiten: z. B. Ramadan im Islam oder die christliche Fastenzeit vor Ostern.</li>
+      <li>Feste haben eigene Speisen – Essen verbindet und zeigt, woher man kommt.</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ernährungsformen und Diäten beurteilt man von mehreren Seiten: <strong>gesundheitlich, ökologisch, ökonomisch, sozial und ethisch</strong>. Diäten mit schnellen Versprechen sind meist einseitig und führen oft zum Jo-Jo-Effekt.</div>
+
+  <h3 class="no-print">🎯 Übung: Welche Ernährungsform ist das?</h3>
+  <p class="no-print">Wähle aus. Ein grüner Rahmen bedeutet richtig. <span class="score" id="form-score" aria-live="polite"></span></p>
+  <div class="table-wrap no-print">
+  <table class="ftab" id="form-tab">
+    <tr><th>Wer isst was?</th><th>Ernährungsform</th></tr>
+    <tr><td>Jonas isst Käse und Eier, aber weder Fleisch noch Fisch.</td><td><select data-ok="veg"></select></td></tr>
+    <tr><td>Selin isst nur Pflanzliches, auch keinen Honig.</td><td><select data-ok="van"></select></td></tr>
+    <tr><td>Paul isst meist vegetarisch, ab und zu ein Stück Fleisch vom Biohof.</td><td><select data-ok="flex"></select></td></tr>
+    <tr><td>Mara isst kein Fleisch, aber freitags gern Fisch.</td><td><select data-ok="pes"></select></td></tr>
+    <tr><td>Tim isst alles: Gemüse, Brot, Milch, Fleisch und Fisch.</td><td><select data-ok="misch"></select></td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 5 KÖRPERBILD ============ -->
+<section id="koerperbild">
+  <h2><span class="num">5</span> Körperbild, Schönheitsideale und soziale Netzwerke</h2>
+  <p>Dein <strong>Körperbild</strong> ist, wie du deinen Körper siehst und wie du dich darin fühlst. Schönheitsideale ändern sich ständig – zwischen Ländern und im Lauf der Zeit. In sozialen Netzwerken sehen wir viele Bilder, die <strong>bearbeitet</strong> sind. Wer sich ständig damit vergleicht, wird leicht unzufrieden – obwohl das Vorbild gar nicht echt ist.</p>
+
+  <h3>Animation: Wie ein Foto für Social Media bearbeitet wird</h3>
+  <p>Starte die Animation oder zieh am Schieber. Links bleibt das Original, rechts wird Schritt für Schritt verändert.</p>
+  <div class="anim">
+    <div class="figwrap fig-foto anim-live"><svg class="fig foto" id="foto" viewBox="0 0 520 320" role="img" aria-label="Zwei gezeichnete Porträts: links das Original, rechts dasselbe Bild nach und nach bearbeitet"></svg></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="an-play">▶ Start</button>
+      <input type="range" id="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <ol class="steps no-print" id="an-steps"><li>Filter</li><li>Haut glätten</li><li>Gesicht schmaler</li><li>Augen größer</li><li>Nase und Lippen</li><li>Hintergrund</li></ol>
+    <p class="anim-cap no-print" id="an-cap" aria-live="polite"></p>
+  </div>
+  <p class="print-only gg">Endbild: links das Original, rechts nach sechs Bearbeitungsschritten (Filter, Haut glätten, Gesicht schmaler, Augen größer, Nase schmaler und Lippen voller, Hintergrund weichgezeichnet).</p>
+
+  <div class="grid">
+    <div class="card"><h4>📸 So entstehen „perfekte“ Bilder</h4><ul>
+      <li>Filter und Apps verändern Haut, Gesichtsform und Körper mit einem Wisch.</li>
+      <li>Licht, Pose und Kamerawinkel werden genau geplant.</li>
+      <li>Von vielen Fotos wird nur das eine gezeigt.</li>
+      <li>Manche Accounts verdienen Geld mit Produkten, die zum Ideal passen sollen.</li></ul></div>
+    <div class="card"><h4>💚 Was dir guttut</h4><ul>
+      <li>Denk dran: Du siehst eine <strong>Auswahl</strong>, nicht die Wirklichkeit.</li>
+      <li>Miste deinen Feed aus: Folge Accounts, die dir guttun und echte, verschiedene Körper zeigen.</li>
+      <li>Achte darauf, was dein Körper <strong>kann</strong> – laufen, tanzen, lachen, Freunde umarmen.</li>
+      <li>Mach Pausen vom Bildschirm.</li>
+      <li>Sprich mit Menschen, denen du vertraust, wenn dich etwas belastet.</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Bilder in sozialen Netzwerken sind oft <strong>bearbeitet</strong> und zeigen ein Ideal, das es so nicht gibt. Ein gutes Körperbild hängt nicht vom Aussehen ab, sondern davon, wie du mit dir umgehst. <strong>Selbstbewusstsein</strong> und <strong>Wohlbefinden</strong> wachsen, wenn du deinen Körper gut behandelst – mit Essen, Bewegung und Schlaf, die dir guttun.</div>
+  <div class="box hilfe"><strong class="label">📞 Du bist nicht allein – hier gibt es Hilfe</strong>
+    <ul>
+      <li><strong>Nummer gegen Kummer – Kinder- und Jugendtelefon:</strong> <a href="tel:116111">116 111</a>, kostenlos und anonym, montags bis samstags 14–20 Uhr. Online-Beratung: nummergegenkummer.de</li>
+      <li><strong>Beratungstelefon zu Essstörungen</strong> des Bundesinstituts für Öffentliche Gesundheit (BIÖG, früher BZgA): <a href="tel:0221892031">0221 892031</a> – Infos auch unter essstoerungen.bioeg.de</li>
+      <li>In der Schule: Vertrauenslehrkraft oder Schulsozialarbeit. Außerdem: Eltern, Hausärztin oder Hausarzt.</li>
+    </ul>
+    Wenn du dir Sorgen um dich oder eine Freundin oder einen Freund machst: Reden hilft. Du musst das nicht allein lösen.</div>
+
+  <h3 class="no-print">🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf deine Antwort. <span class="score" id="kb-score" aria-live="polite"></span></p>
+  <div id="kb" class="no-print">
+    <div class="sort-item" data-answer="falsch"><p>a) Fotos von Influencern zeigen, wie die Person im Alltag wirklich aussieht.</p><div class="sort-btns"></div><div class="sol"><strong>Falsch:</strong> Oft sind Licht, Pose und Bildausschnitt geplant und das Bild ist bearbeitet.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Schönheitsideale haben sich im Lauf der Zeit immer wieder verändert.</p><div class="sort-btns"></div><div class="sol"><strong>Richtig:</strong> Was als schön gilt, hängt von Zeit und Kultur ab.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Wer sich ständig mit bearbeiteten Bildern vergleicht, kann unzufriedener mit sich werden.</p><div class="sort-btns"></div><div class="sol"><strong>Richtig:</strong> Der Vergleich mit einem unechten Ideal kann das Selbstwertgefühl drücken.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Wer sich wegen seines Körpers schlecht fühlt, sollte das besser für sich behalten.</p><div class="sort-btns"></div><div class="sol"><strong>Falsch:</strong> Reden hilft – mit Vertrauenspersonen oder anonym bei der Nummer gegen Kummer (116 111, montags bis samstags 14–20 Uhr).</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 ZUBEREITUNG UND SINNE ============ -->
+<section id="sinne">
+  <h2><span class="num">6</span> Nahrungszubereitung und Sinne</h2>
+  <p>Beim Essen arbeiten <strong>alle fünf Sinne</strong> zusammen. In der Lebensmittelkunde nennt man das <strong>sensorische Wahrnehmung</strong>.</p>
+  <div class="grid">
+    <div class="card"><h4>👀 Sehen</h4><p>Farbe, Form, Frische. Das Auge isst mit.</p></div>
+    <div class="card"><h4>👃 Riechen</h4><p>Duft und Aroma. Ein großer Teil von dem, was wir „Geschmack“ nennen, kommt aus der <strong>Nase</strong> – bei Schnupfen schmeckt Essen deshalb fade.</p></div>
+    <div class="card"><h4>👅 Schmecken</h4><p>Die Zunge erkennt fünf <strong>Grundgeschmacksarten</strong>: süß, sauer, salzig, bitter und umami (herzhaft, z. B. Parmesan, Brühe).</p></div>
+    <div class="card"><h4>✋ Tasten</h4><p>Das Mundgefühl: knusprig, cremig, zäh, saftig, warm oder kalt.</p></div>
+    <div class="card"><h4>👂 Hören</h4><p>Knackende Möhren, krachende Chips – das Geräusch verrät Frische.</p></div>
+  </div>
+  <div class="box"><strong class="label">ℹ Falsch gelernt?</strong>Früher hieß es, jede Geschmacksrichtung werde nur an einer Stelle der Zunge geschmeckt („Zungenkarte“). Das stimmt nicht: Alle Grundgeschmacksarten schmeckt man auf der ganzen Zunge.</div>
+
+  <h3>Speisen beschreiben – Wörter für die Verkostung</h3>
+  <div class="table-wrap">
+  <table class="wtab">
+    <tr><th>Aussehen</th><th>Geruch</th><th>Geschmack</th><th>Mundgefühl</th></tr>
+    <tr><td>goldbraun, knackig grün, glänzend, matschig</td><td>würzig, fruchtig, frisch, angebrannt</td><td>süß, sauer, salzig, bitter, umami, scharf, mild</td><td>knusprig, cremig, saftig, zäh, mehlig</td></tr>
+  </table>
+  </div>
+
+  <h3>Nährstoffschonend zubereiten</h3>
+  <ul>
+    <li>Gemüse erst kurz vor dem Kochen waschen und schneiden – und <strong>erst waschen, dann schneiden</strong>.</li>
+    <li>Lieber <strong>dünsten oder dämpfen</strong> mit wenig Wasser als lange kochen: Viele Vitamine sind hitzeempfindlich und lösen sich im Kochwasser.</li>
+    <li>Nicht lange warmhalten – lieber kurz und frisch zubereiten.</li>
+    <li>Hygiene: Hände waschen, rohes Fleisch getrennt von anderen Lebensmitteln schneiden.</li>
+  </ul>
+  <h3>Einen Arbeitsplan schreiben</h3>
+  <p>Bevor ihr in der Schulküche kocht, plant ihr den Ablauf schriftlich. Ein <strong>Arbeitsplan</strong> legt fest, was in welcher <strong>Reihenfolge</strong> passiert, wie viel <strong>Zeit</strong> es braucht, welche <strong>Geräte</strong> ihr braucht und wer was macht. Beispiel: Gemüsepfanne für vier Personen.</p>
+  <div class="table-wrap">
+  <table class="wtab" id="ap-plan">
+    <tr><th>Nr.</th><th>Arbeitsschritt</th><th>Zeit</th><th>Geräte</th></tr>
+    <tr><td>1</td><td><strong>Hygiene und Vorbereitung:</strong> Hände waschen, Haare zusammenbinden, Schürze an, Zutaten und Geräte bereitstellen</td><td>5 min</td><td>Schürze, Schüsseln</td></tr>
+    <tr><td>2</td><td>Gemüse <strong>waschen</strong></td><td>5 min</td><td>Sieb, Spüle</td></tr>
+    <tr><td>3</td><td>Gemüse <strong>schneiden</strong></td><td>10 min</td><td>Schneidebrett, Messer</td></tr>
+    <tr><td>4</td><td>Gemüse mit wenig Wasser <strong>dünsten</strong> und abschmecken</td><td>10 min</td><td>Pfanne mit Deckel, Kochlöffel</td></tr>
+    <tr><td>5</td><td>Anrichten und gemeinsam essen</td><td>15 min</td><td>Teller, Besteck</td></tr>
+    <tr><td>6</td><td>Abwaschen, Arbeitsplatz säubern, aufräumen</td><td>15 min</td><td>Spüle, Geschirrtuch</td></tr>
+    <tr><td>7</td><td><strong>Auswerten:</strong> Sind Geschmack und Aussehen gelungen? Haben wir die Zeit eingehalten? Hat die Teamarbeit geklappt? Was machen wir nächstes Mal anders?</td><td>5 min</td><td>–</td></tr>
+  </table>
+  </div>
+  <p class="gg">Tipp: Was am längsten gart, kommt zuerst auf den Herd. Die Zeiten sind Beispielwerte.</p>
+
+  <h3 class="no-print">🎯 Übung: Arbeitsplan in die richtige Reihenfolge bringen</h3>
+  <p class="no-print">Gib jedem Schritt seine Nummer (1 = zuerst). <span class="score" id="ap-score" aria-live="polite"></span></p>
+  <div class="table-wrap no-print">
+  <table class="ftab" id="ap-tab">
+    <tr><th>Arbeitsschritt</th><th>Nr.</th></tr>
+    <tr><td>Gemüse dünsten und abschmecken</td><td><select data-ok="4"></select></td></tr>
+    <tr><td>Abwaschen und aufräumen</td><td><select data-ok="6"></select></td></tr>
+    <tr><td>Hände waschen, Zutaten und Geräte bereitstellen</td><td><select data-ok="1"></select></td></tr>
+    <tr><td>Auswerten: Geschmack, Aussehen, Zeit, Teamarbeit</td><td><select data-ok="7"></select></td></tr>
+    <tr><td>Gemüse schneiden</td><td><select data-ok="3"></select></td></tr>
+    <tr><td>Anrichten und essen</td><td><select data-ok="5"></select></td></tr>
+    <tr><td>Gemüse waschen</td><td><select data-ok="2"></select></td></tr>
+  </table>
+  </div>
+
+  <div class="box merke"><strong class="label">✔ Merke</strong>Geschmack ist Teamarbeit der Sinne – besonders von <strong>Zunge und Nase</strong>. Die Zunge erkennt <strong>süß, sauer, salzig, bitter und umami</strong>. Schonend garen (dünsten, dämpfen) erhält Vitamine. Ein <strong>Arbeitsplan</strong> ordnet Schritte, Zeit und Geräte – Hygiene zuerst, Auswertung zum Schluss.</div>
+
+  <h3 class="no-print">🎯 Übung: Welcher Grundgeschmack?</h3>
+  <p class="no-print">Wähle aus. <span class="score" id="gs-score" aria-live="polite"></span></p>
+  <div class="table-wrap no-print">
+  <table class="ftab" id="gs-tab">
+    <tr><th>Lebensmittel</th><th>Grundgeschmack</th></tr>
+    <tr><td>Zitronensaft</td><td><select data-ok="sauer"></select></td></tr>
+    <tr><td>Honig</td><td><select data-ok="süß"></select></td></tr>
+    <tr><td>Salzstange</td><td><select data-ok="salzig"></select></td></tr>
+    <tr><td>Kaffee ohne Zucker</td><td><select data-ok="bitter"></select></td></tr>
+    <tr><td>Parmesankäse</td><td><select data-ok="umami"></select></td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 7 SUCHT UND DROGEN ============ -->
+<section id="sucht">
+  <h2><span class="num">7</span> Gesundheitliche Risiken: Sucht und Drogen</h2>
+  <p><strong>Sucht</strong> (Abhängigkeit) heißt: Man kann nicht mehr aufhören, obwohl man merkt, dass es schadet. Der Körper und das Gehirn von Jugendlichen sind noch in der Entwicklung – deshalb wirken Suchtstoffe bei euch besonders stark.</p>
+  <div class="grid">
+    <div class="card"><h4>🍺 Alkohol</h4><ul>
+      <li>Das Gehirn entwickelt sich bis Anfang 20 und reagiert deshalb besonders empfindlich auf Alkohol. Vor allem Rauschtrinken kann dauerhaft schaden.</li>
+      <li>Gefahr einer Alkoholvergiftung und von Unfällen</li>
+      <li>kann abhängig machen</li></ul>
+      <p><strong>Jugendschutzgesetz:</strong> Bier, Wein und Sekt dürfen erst an Jugendliche ab 16 abgegeben werden. Ausnahme: Ab 14 ist es erlaubt, wenn Mutter, Vater oder eine andere sorgeberechtigte Person dabei ist (§ 9 Abs. 2). Die Bundesregierung plant, diese Ausnahme abzuschaffen. Schnaps und Mischgetränke mit Schnaps (z. B. Alkopops) gibt es erst ab 18.</p></div>
+    <div class="card"><h4>🚬 Nikotin, E-Zigaretten und Vapes</h4><ul>
+      <li>Nikotin macht <strong>sehr schnell abhängig</strong> – körperlich und seelisch.</li>
+      <li>Viele Inhaltsstoffe von Vapes und ihre Langzeitfolgen sind noch weitgehend unbekannt.</li>
+      <li>Jugendliche, die dampfen, fangen später deutlich häufiger mit Zigaretten an.</li></ul>
+      <p><strong>Jugendschutzgesetz:</strong> Zigaretten, E-Zigaretten und Vapes – auch ohne Nikotin – dürfen erst an Erwachsene ab 18 abgegeben werden.</p></div>
+    <div class="card"><h4>⚡ Energydrinks</h4><ul>
+      <li>enthalten viel <strong>Koffein</strong> – erlaubt sind bis zu 32 mg pro 100 ml. Eine 500-ml-Dose hat damit etwa doppelt so viel Koffein wie eine Tasse Kaffee.</li>
+      <li>oft sehr viel Zucker</li>
+      <li>mögliche Folgen: Herzrasen, Nervosität, Schlafprobleme, Kopfschmerzen</li>
+      <li>besonders riskant zusammen mit Alkohol: Das Koffein überdeckt, wie betrunken man ist.</li></ul>
+      <p>Auf der Dose steht: „Erhöhter Koffeingehalt. Für Kinder und schwangere oder stillende Frauen nicht empfohlen.“</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">💬 Zum Diskutieren</strong><ul>
+    <li>Warum fangen Jugendliche mit Vapes oder Alkohol an – und was macht es leicht, „Nein“ zu sagen?</li>
+    <li>Warum gibt es für Energydrinks einen Warnhinweis, aber kein Verkaufsverbot?</li>
+    <li>Welche Rolle spielen Freunde, Werbung und soziale Netzwerke?</li></ul></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Alkohol, Nikotin und viel Koffein schaden dem Körper von Jugendlichen besonders. Das <strong>Jugendschutzgesetz</strong> verbietet, Bier, Wein und Sekt an unter 16-Jährige abzugeben (Ausnahme: ab 14 in Begleitung der Eltern), Schnaps sowie Tabak, E-Zigaretten und Vapes an unter 18-Jährige.</div>
+  <div class="box hilfe"><strong class="label">📞 Hilfe</strong>Wenn du dir Sorgen um dich oder jemanden machst: <strong>Nummer gegen Kummer</strong> <a href="tel:116111">116 111</a> (montags bis samstags 14–20 Uhr, kostenlos und anonym), Vertrauenslehrkraft, Schulsozialarbeit oder Hausarztpraxis.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <h3>🎯 Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf deine Antwort. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div id="rf">
+    <div class="sort-item" data-answer="richtig"><p>a) Im DGE-Ernährungskreis stehen die Getränke in der Mitte.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Getränke sind die größte Gruppe – am besten Wasser.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) In der Zutatenliste steht die Zutat mit der kleinsten Menge vorne.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Die Zutaten stehen in <em>absteigender</em> Menge – die größte vorne.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Nach dem Mindesthaltbarkeitsdatum ist ein Lebensmittel immer verdorben.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Nach dem MHD ist es oft noch gut. Mit den Sinnen prüfen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Der Nutri-Score ist eine freiwillige Angabe.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Hersteller entscheiden selbst, ob sie ihn drucken.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) Pescetarier essen Fleisch, aber keinen Fisch.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Umgekehrt: Pescetarier essen Fisch, aber kein Fleisch.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) Wer vegan isst, braucht ein Vitamin-B12-Präparat.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Vitamin B12 steckt fast nur in tierischen Lebensmitteln.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>g) „Superfood“ ist ein geschützter Fachbegriff für besonders gesunde Lebensmittel.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Es ist ein Werbewort. Heimische Lebensmittel wie Leinsamen oder Heidelbeeren können vieles genauso.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>h) Bei Schnupfen schmeckt Essen fade, weil die Nase mitschmeckt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Aromen nehmen wir vor allem über die Nase wahr.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>i) E-Zigaretten ohne Nikotin dürfen schon an 16-Jährige verkauft werden.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Laut Jugendschutzgesetz gilt für alle E-Zigaretten und Vapes – auch ohne Nikotin – die Grenze 18.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>j) Der Jo-Jo-Effekt ist ein typisches Problem von Crash-Diäten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Nach der Diät kehrt der Körper schnell zum alten Zustand zurück.</div></div>
+  </div>
+
+  <h3>🎯 Lückentext</h3>
+  <p class="no-print">Wähle das passende Wort. <span class="score" id="gap-score" aria-live="polite"></span></p>
+  <div id="gap" class="gap-text">
+    <p>Der DGE-Ernährungskreis teilt die Lebensmittel in
+      <select data-ok="sieben"><option value="">…</option><option>fünf</option><option>sieben</option><option>zehn</option></select>
+      Gruppen. Ganz in der Mitte stehen die
+      <select data-ok="Getränke"><option value="">…</option><option>Getränke</option><option>Süßigkeiten</option><option>Fette</option></select>.
+      Auf dem Etikett nennt die
+      <select data-ok="Zutatenliste"><option value="">…</option><option>Nährwerttabelle</option><option>Zutatenliste</option><option>Nettofüllmenge</option></select>
+      alle Zutaten. Die 14 Hauptallergene müssen dort
+      <select data-ok="hervorgehoben"><option value="">…</option><option>weggelassen</option><option>hervorgehoben</option><option>durchgestrichen</option></select>
+      sein. Bei Hackfleisch steht ein
+      <select data-ok="Verbrauchsdatum"><option value="">…</option><option>Verbrauchsdatum</option><option>Nutri-Score</option><option>Mindesthaltbarkeitsdatum</option></select>.
+      Bilder in sozialen Netzwerken sind oft
+      <select data-ok="bearbeitet"><option value="">…</option><option>bearbeitet</option><option>verboten</option><option>unscharf</option></select>.</p>
+  </div>
+
+  <h3>Fragen zum Aufklappen</h3>
+  <details><summary>1. Nenne vier Einflüsse auf das Essverhalten.</summary>
+    <div class="loesung">Z. B. Hunger und Appetit, Geschmack, Familie, Freunde, Kultur und Religion, Werbung und soziale Netzwerke, Geld und Angebot, Zeit und Stress, Gefühle, Wissen.</div></details>
+  <details><summary>2. Nenne die sieben Gruppen des DGE-Ernährungskreises.</summary>
+    <div class="loesung">Getränke (Mitte), Obst und Gemüse, Hülsenfrüchte und Nüsse, Getreide und Kartoffeln, Öle und Fette, Milch und Milchprodukte, Fisch, Fleisch, Wurst und Eier.</div></details>
+  <details><summary>3. Nenne fünf Pflichtangaben auf einer Lebensmittelverpackung.</summary>
+    <div class="loesung">Bezeichnung, Zutatenverzeichnis, Allergene, Nährwerttabelle, MHD oder Verbrauchsdatum, Nettofüllmenge, Name und Anschrift des Herstellers.</div></details>
+  <details><summary>4. Erkläre den Unterschied zwischen MHD und Verbrauchsdatum.</summary>
+    <div class="loesung">Das MHD gibt an, bis wann der Hersteller die Qualität garantiert – danach prüfen, oft noch gut. Das Verbrauchsdatum steht auf leicht verderblichen Lebensmitteln wie Hackfleisch – danach nicht mehr essen.</div></details>
+  <details><summary>5. Warum soll man beim Nutri-Score nur Produkte derselben Gruppe vergleichen?</summary>
+    <div class="loesung">Er bewertet ein Produkt im Vergleich zu ähnlichen Produkten. Ein Müsli mit B ist nicht „gesünder“ als ein Apfel ohne Score – sinnvoll ist nur Müsli gegen Müsli.</div></details>
+  <details><summary>6. Beurteile eine flexitarische Ernährung.</summary>
+    <div class="loesung">Gesundheitlich: viel Pflanzliches, trotzdem alle Nährstoffe. Ökologisch: weniger Fleisch spart Ackerfläche, Energie und Treibhausgase. Ökonomisch: oft günstiger. Sozial: lässt sich gut mit anderen vereinbaren. Insgesamt eine gut umsetzbare, ausgewogene Form.</div></details>
+  <details><summary>7. Warum sind Trend-Diäten für Jugendliche ungeeignet?</summary>
+    <div class="loesung">Sie sind oft einseitig, sodass Nährstoffe für das Wachstum fehlen. Sie machen müde und unkonzentriert, führen oft zum Jo-Jo-Effekt und gelten als Risiko für Essstörungen.</div></details>
+  <details><summary>8. Wie können bearbeitete Bilder das Körperbild beeinflussen?</summary>
+    <div class="loesung">Man vergleicht sich mit einem Ideal, das nicht echt ist (Filter, Bearbeitung, Auswahl). Das kann unzufrieden machen und das Selbstbewusstsein schwächen. Hilfreich: Feed ausmisten, Bildschirmpausen, darauf achten, was der Körper kann, mit Vertrauenspersonen reden.</div></details>
+  <details><summary>9. Nenne zwei Risiken von Energydrinks für Jugendliche.</summary>
+    <div class="loesung">Viel Koffein: Herzrasen, Nervosität, Schlafprobleme, Kopfschmerzen. Viel Zucker schadet den Zähnen. Mit Alkohol besonders riskant, weil man den Rausch kaum merkt.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Einflüsse auf das Essverhalten nennen und ordnen (Körper, Gefühle, Familie/Freunde/Kultur, Geld/Angebot).</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wie Essen auf Körper und Seele wirkt.</label></li>
+    <li><label><input type="checkbox"> Ich kann die sieben Gruppen des DGE-Ernährungskreises nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die wichtigsten DGE-Empfehlungen und kann einen abwechslungsreichen Tagesplan zusammenstellen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Pflichtangaben auf einem Etikett finden und erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann eine Zutatenliste lesen und Allergene erkennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann MHD und Verbrauchsdatum unterscheiden und weiß, was nach Ablauf zu tun ist.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, was der Nutri-Score zeigt und wo seine Grenzen sind.</label></li>
+    <li><label><input type="checkbox"> Ich kann Ernährungsformen unterscheiden und aus mehreren Blickwinkeln beurteilen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Trend-Diäten und „Superfoods“ kritisch einordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wie Bilder in sozialen Netzwerken bearbeitet werden und was das mit dem Körperbild macht.</label></li>
+    <li><label><input type="checkbox"> Ich kann die fünf Sinne beim Essen und die fünf Grundgeschmacksarten nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Risiken von Alkohol, Nikotin/Vapes und Energydrinks nennen und kenne die Altersgrenzen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ HINWEISE ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Hinweise und Quellen</h2>
+  <p class="gg">Leitquelle: Fachlehrplan Sekundarschule Hauswirtschaft Sachsen-Anhalt (2019), Kompetenzschwerpunkt „Ernährungsverhalten untersuchen und beurteilen“ (Schuljahrgänge 9/10, verbindlich in Klasse 9). Ernährungskreis und Empfehlungen nach der Deutschen Gesellschaft für Ernährung (DGE), „Gut essen und trinken“ (2024); der Kreis ist vereinfacht gezeichnet. Kennzeichnung nach der Lebensmittelinformationsverordnung (EU) Nr. 1169/2011 und Informationen der Verbraucherzentrale; das Etikett zeigt ein ausgedachtes Produkt. Altersgrenzen nach Jugendschutzgesetz §§ 9 und 10; die Ausnahme in § 9 Abs. 2 gilt weiterhin, ihre Abschaffung hat das Bundeskabinett im August 2026 auf den Weg gebracht. Koffein-Angaben nach Verbraucherzentrale. Hilfsangebote: Nummer gegen Kummer e. V., Bundesinstitut für Öffentliche Gesundheit (BIÖG). Stand der Angaben: Dezember 2026.</p>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Hauswirtschaft</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function onActivate(node, fn) {
+    node.addEventListener("click", fn);
+    node.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+
+  // ---------- 1) influence wheel ----------
+  var RAD = [
+    ["🍽️", "Hunger", "Hunger und Appetit", "Hunger ist das Signal des Körpers: Ich brauche Energie. Appetit ist Lust auf etwas Bestimmtes – oft auch ohne Hunger, z. B. beim Duft von Pommes."],
+    ["👅", "Geschmack", "Geschmack", "Was uns schmeckt, ist zum Teil angeboren – Süßes mögen schon Babys. Vieles lernen wir aber erst: Wer etwas öfter probiert, mag es oft mit der Zeit."],
+    ["👨‍👩‍👧", "Familie", "Familie", "Zu Hause lernst du, was, wann und wie gegessen wird. Gewohnheiten aus der Kindheit bleiben oft ein Leben lang."],
+    ["👫", "Freunde", "Freunde", "Mit Freunden isst man oft anders: Snacks nach der Schule, Fast Food am Wochenende. Man möchte dazugehören."],
+    ["🌍", "Kultur", "Kultur und Religion", "Herkunft und Glaube prägen das Essen: Manche essen kein Schweinefleisch, andere fasten zu bestimmten Zeiten. Feste haben eigene Speisen."],
+    ["📱", "Werbung", "Werbung und soziale Netzwerke", "Werbung, Influencer und Food-Videos machen Appetit und setzen Trends – oft für Süßes, Snacks und Getränke."],
+    ["💶", "Geld", "Geld und Angebot", "Was kann ich mir leisten? Was gibt es im Schulkiosk, im Supermarkt, am Bahnhof? Was in der Nähe angeboten wird, wird öfter gegessen."],
+    ["⏱️", "Zeit", "Zeit und Stress", "Wer wenig Zeit hat, isst schnell, nebenbei oder lässt Mahlzeiten aus."],
+    ["💭", "Gefühle", "Gefühle", "Manche essen bei Frust oder Langeweile mehr, andere bekommen vor Aufregung keinen Bissen herunter. Essen ist auch Trost und Belohnung."],
+    ["💡", "Wissen", "Wissen", "Wer weiß, was in Lebensmitteln steckt, kann bewusster auswählen – zum Beispiel mit dem Ernährungskreis und dem Etikett."]
+  ];
+  var rad = $("#rad"), radInfo = $("#rad-info"), RCX = 220, RCY = 210, RR = 160;
+  RAD.forEach(function (r, i) {
+    var a = -Math.PI / 2 + i * 2 * Math.PI / RAD.length;
+    el("line", { "class": "spoke", x1: RCX, y1: RCY, x2: (RCX + RR * Math.cos(a)).toFixed(1), y2: (RCY + RR * Math.sin(a)).toFixed(1) }, rad);
+  });
+  el("circle", { "class": "hub", cx: RCX, cy: RCY, r: 62 }, rad);
+  [["Was ich", -4], ["esse", 16]].forEach(function (t) { var x = el("text", { "class": "hubt", x: RCX, y: RCY + t[1] }, rad); x.textContent = t[0]; });
+  RAD.forEach(function (r, i) {
+    var a = -Math.PI / 2 + i * 2 * Math.PI / RAD.length, x = RCX + RR * Math.cos(a), y = RCY + RR * Math.sin(a);
+    var g = el("g", { "class": "bub", tabindex: "0", role: "button", "aria-label": r[2], "data-i": i }, rad);
+    el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 40 }, g);
+    var ic = el("text", { "class": "bi", x: x.toFixed(1), y: (y + 2).toFixed(1) }, g); ic.textContent = r[0];
+    var lb = el("text", { "class": "bl", x: x.toFixed(1), y: (y + 22).toFixed(1) }, g); lb.textContent = r[1];
+    onActivate(g, function () {
+      $$(".bub", rad).forEach(function (o) { o.classList.toggle("sel", o === g); });
+      radInfo.innerHTML = "<strong>" + r[2] + "</strong><br>" + r[3];
+    });
+  });
+
+  // ---------- generic sorter (influences, date types) ----------
+  function sorter(cardSel, binsSel, scoreSel, resetSel, items, doneText) {
+    var card = $(cardSel), score = $(scoreSel), queue = [], err = 0;
+    function next() {
+      if (!queue.length) { card.textContent = doneText; score.textContent = "Geschafft – mit " + err + " Fehler" + (err === 1 ? "" : "n") + "!"; return; }
+      card.textContent = queue[0][0];
+      score.textContent = (items.length - queue.length) + " von " + items.length + " sortiert";
+    }
+    function start() { queue = shuffle(items); err = 0; $$(binsSel + " ul").forEach(function (u) { u.innerHTML = ""; }); next(); }
+    $$(binsSel + " button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!queue.length) return;
+        if (queue[0][1] === b.getAttribute("data-g")) {
+          var li = document.createElement("li"); li.textContent = queue[0][2] || queue[0][0]; b.nextElementSibling.appendChild(li);
+          queue.shift(); next();
+        } else {
+          err++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600);
+          score.textContent = "Nicht diese Kiste – versuch es nochmal";
+        }
+      });
+    });
+    $(resetSel).addEventListener("click", start);
+    start();
+  }
+  sorter("#ein-card", "#ein-bins", "#ein-score", "#ein-reset", [
+    ["Der Magen knurrt in der vierten Stunde.", "k", "Magen knurrt"],
+    ["Nach dem Fußballtraining hat Tim großen Durst.", "k", "Durst nach dem Sport"],
+    ["Ben isst Schokolade, weil er sich über eine Note ärgert.", "g", "Ärger über eine Note"],
+    ["Vor dem Vortrag bekommt Jana vor Aufregung nichts herunter.", "g", "Aufregung vor dem Vortrag"],
+    ["In Mias Familie gibt es sonntags immer ein gemeinsames Frühstück.", "s", "Sonntagsfrühstück der Familie"],
+    ["Ali isst im Ramadan erst nach Sonnenuntergang.", "s", "Fasten im Ramadan"],
+    ["Alle in der Clique holen sich nach der Schule Pommes – Lea auch.", "s", "Pommes mit der Clique"],
+    ["Am Monatsende ist das Taschengeld knapp – es gibt nur ein Brötchen.", "w", "Taschengeld knapp"],
+    ["Im Schulkiosk gibt es nur belegte Brötchen und Süßes.", "w", "Angebot im Schulkiosk"]
+  ], "Alle Situationen sortiert! 🎉");
+  sorter("#dat-card", "#dat-bins", "#dat-score", "#dat-reset", [
+    ["Hackfleisch", "v"], ["Nudeln", "m"], ["frisches Hähnchenfleisch", "v"], ["Joghurt", "m"], ["frischer Lachs", "v"],
+    ["Dosentomaten", "m"], ["Eier", "m"], ["Haferflocken", "m"]
+  ], "Alle Lebensmittel sortiert! 🎉");
+
+  // ---------- 2) DGE food circle ----------
+  var KREIS = {
+    gt: ["Getränke", "Die größte Gruppe – deshalb in der Mitte. Rund 1,5 Liter am Tag, am besten Wasser oder ungesüßter Tee. Limo, Eistee und Energydrinks gehören nicht dazu: Sie enthalten viel Zucker."],
+    og: ["Obst und Gemüse", "Mindestens 5 Portionen am Tag, bunt gemischt und am besten passend zur Erntesaison. Obst und Gemüse liefern Vitamine, Mineralstoffe und Ballaststoffe."],
+    hn: ["Hülsenfrüchte und Nüsse", "Linsen, Bohnen, Erbsen oder Kichererbsen mindestens einmal pro Woche, Nüsse täglich eine kleine Handvoll. Sie liefern pflanzliches Eiweiß und Ballaststoffe."],
+    gk: ["Getreide, Getreideprodukte und Kartoffeln", "Brot, Nudeln, Reis, Haferflocken und Kartoffeln machen satt. Vollkorn ist die beste Wahl: Es enthält mehr Ballaststoffe."],
+    of: ["Öle und Fette", "Eine kleine Gruppe. Pflanzliche Öle wie Rapsöl sind die beste Wahl – sparsam verwenden."],
+    mi: ["Milch und Milchprodukte", "Milch, Joghurt und Käse jeden Tag. Sie liefern Eiweiß und Calcium für Knochen und Zähne."],
+    ff: ["Fisch, Fleisch, Wurst und Eier", "Fisch ein- bis zweimal pro Woche. Bei Fleisch und Wurst gilt: weniger ist mehr. Auch Eier gehören in diese Gruppe."]
+  };
+  var kreis = $("#kreis"), kInfo = $("#kreis-info");
+  $$(".seg", kreis).forEach(function (g) {
+    onActivate(g, function () {
+      var k = g.getAttribute("data-k");
+      $$(".seg", kreis).forEach(function (o) { o.classList.toggle("sel", o === g); });
+      kreis.classList.add("has-sel");
+      kInfo.innerHTML = "<strong>" + KREIS[k][0] + "</strong><br>" + KREIS[k][1];
+    });
+  });
+
+  // ---------- 3) day-plan builder (feedback on variety only, no amounts) ----------
+  var GROUP_NAMES = { gt: "Getränke", og: "Obst und Gemüse", hn: "Hülsenfrüchte und Nüsse", gk: "Getreide und Kartoffeln", of: "Öle und Fette", mi: "Milch und Milchprodukte", ff: "Fisch, Fleisch, Wurst und Eier" };
+  var FOODS = [
+    ["💧 Wasser", "gt"], ["🍵 Tee ohne Zucker", "gt"], ["🍞 Vollkornbrot", "gk"], ["🥣 Haferflocken", "gk"], ["🥔 Kartoffeln", "gk"], ["🍝 Nudeln", "gk"],
+    ["🍎 Apfel", "og"], ["🍌 Banane", "og"], ["🥕 Möhre", "og"], ["🥗 Salat", "og"], ["🍅 Tomate", "og"], ["🫑 Paprika", "og"],
+    ["🫘 Linsen", "hn"], ["🌰 Nüsse", "hn"], ["🫒 Rapsöl", "of"], ["🧈 Butter", "of"], ["🥛 Milch", "mi"], ["🥄 Joghurt", "mi"], ["🧀 Käse", "mi"],
+    ["🥚 Ei", "ff"], ["🐟 Fisch", "ff"], ["🍗 Hähnchen", "ff"], ["🍫 Schokolade", "x"], ["🍟 Chips", "x"], ["🥤 Limo", "x"]
+  ];
+  var MEALS = ["Frühstück", "Pause", "Mittag", "Abendbrot"], plan = [[], [], [], []], curMeal = 0;
+  var tabs = $("#meal-tabs"), pool = $("#food-pool"), mealsBox = $("#meals"), fb = $("#plan-fb");
+  function color(g) { return g === "x" ? "var(--k-x)" : "var(--k-" + g + ")"; }
+  MEALS.forEach(function (m, i) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = m;
+    b.addEventListener("click", function () { curMeal = i; paintPlan(); });
+    tabs.appendChild(b);
+    var box = document.createElement("div"); box.className = "meal"; box.innerHTML = "<h4>" + m + "</h4><ul></ul>";
+    box.addEventListener("click", function (e) { if (e.target === box || e.target.tagName === "H4") { curMeal = i; paintPlan(); } });
+    mealsBox.appendChild(box);
+  });
+  FOODS.forEach(function (f, i) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = f[0]; b.style.setProperty("--fc", color(f[1]));
+    b.setAttribute("aria-label", f[0].replace(/^\S+\s/, "") + " zu " + "Mahlzeit hinzufügen");
+    b.addEventListener("click", function () { if (plan[curMeal].indexOf(i) < 0) plan[curMeal].push(i); paintPlan(); });
+    pool.appendChild(b);
+  });
+  function paintPlan() {
+    $$("button", tabs).forEach(function (b, i) { b.setAttribute("aria-pressed", i === curMeal ? "true" : "false"); });
+    $$(".meal", mealsBox).forEach(function (box, i) {
+      box.classList.toggle("cur", i === curMeal);
+      var ul = $("ul", box); ul.innerHTML = "";
+      plan[i].forEach(function (fi, k) {
+        var li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button"; b.textContent = FOODS[fi][0]; b.style.setProperty("--fc", color(FOODS[fi][1]));
+        b.setAttribute("aria-label", FOODS[fi][0].replace(/^\S+\s/, "") + " entfernen");
+        b.addEventListener("click", function (e) { e.stopPropagation(); plan[i].splice(k, 1); paintPlan(); });
+        li.appendChild(b); ul.appendChild(li);
+      });
+    });
+    var all = [].concat.apply([], plan), groups = {}, og = 0, drinks = 0, extra = 0;
+    all.forEach(function (fi) { var g = FOODS[fi][1]; groups[g] = true; if (g === "og") og++; if (g === "gt") drinks++; if (g === "x") extra++; });
+    var mealsWithDrink = plan.filter(function (m) { return m.some(function (fi) { return FOODS[fi][1] === "gt"; }); }).length;
+    if (!all.length) { fb.innerHTML = "<strong>Dein Plan ist noch leer.</strong> Wähle oben eine Mahlzeit und tippe auf Lebensmittel."; return; }
+    var n = 0, list = Object.keys(GROUP_NAMES).map(function (g) { if (groups[g]) n++; return "<li" + (groups[g] ? " class=\"yes\"" : "") + ">" + GROUP_NAMES[g] + "</li>"; }).join("");
+    var tips = [];
+    if (n === 7) tips.push("Alle sieben Gruppen sind dabei – sehr abwechslungsreich! 🎉");
+    else tips.push(n + " von 7 Gruppen sind dabei. Welche fehlt noch?");
+    tips.push("Obst und Gemüse: " + og + " von mindestens 5 Portionen" + (og >= 5 ? " ✔" : " – noch " + (5 - og) + " mehr?"));
+    tips.push(mealsWithDrink >= 3 ? "Getränke bei " + mealsWithDrink + " Mahlzeiten ✔" : "Trinken nicht vergessen: Wasser oder Tee am besten zu jeder Mahlzeit.");
+    if (extra) tips.push("Schokolade, Chips und Limo gehören nicht in den Kreis. Ab und zu sind sie in Ordnung – genieße sie bewusst.");
+    fb.innerHTML = "<strong>Gruppen in deinem Plan:</strong><ul>" + list + "</ul>" + tips.map(function (t) { return "<div>" + t + "</div>"; }).join("");
+  }
+  $("#plan-reset").addEventListener("click", function () { plan = [[], [], [], []]; curMeal = 0; paintPlan(); });
+  paintPlan();
+
+  // ---------- 4) interactive food label ----------
+  var ETK = {
+    fan: ["Fantasiename", "freiwillig", "„Knusper-Riegel“ ist ein Werbename. Er allein reicht nicht – was wirklich drin ist, verrät erst die Bezeichnung."],
+    bez: ["Bezeichnung des Lebensmittels", "Pflicht", "Sie sagt genau, was das Produkt ist: ein Müsliriegel mit Haselnüssen."],
+    zut: ["Zutatenverzeichnis und Allergene", "Pflicht", "Alle Zutaten stehen in <strong>absteigender Menge</strong>: Haferflocken vorne = am meisten, Salz hinten = sehr wenig. Zucker steht an zweiter Stelle! Wird eine Zutat im Namen genannt (Haselnüsse), muss ihr Anteil in % dabeistehen. Die <strong>Allergene</strong> sind hervorgehoben: Hafer, Haselnüsse, Weizen, Milch, Soja. Hafer zählt wie Weizen zu den glutenhaltigen Getreiden."],
+    naehr: ["Nährwerttabelle", "Pflicht", "Sie gilt immer <strong>je 100 g</strong> (bei Getränken je 100 ml). So kannst du Produkte vergleichen. Pflicht sind Energie, Fett, gesättigte Fettsäuren, Kohlenhydrate, Zucker, Eiweiß und Salz. Hier: 24 g Zucker in 100 g – fast ein Viertel des Riegels ist Zucker."],
+    mhd: ["Mindesthaltbarkeitsdatum (MHD)", "Pflicht", "Bis Ende Juni 2027 garantiert der Hersteller die Qualität. Danach ist der Riegel nicht automatisch schlecht – prüfen statt wegwerfen. Bei langer Haltbarkeit reichen Monat und Jahr."],
+    lager: ["Aufbewahrungshinweis", "Pflicht, wenn nötig", "Er steht da, wenn das Lebensmittel besonders gelagert werden muss. Das MHD gilt nur bei richtiger Lagerung."],
+    menge: ["Nettofüllmenge", "Pflicht", "So viel Lebensmittel ist in der Packung – ohne Verpackung."],
+    firma: ["Name und Anschrift", "Pflicht", "Das Unternehmen, das für das Lebensmittel verantwortlich ist. Hier kannst du dich bei Fragen oder Beschwerden melden."],
+    ns: ["Nutri-Score", "freiwillig", "Die Farbskala von A bis E bewertet das Produkt je 100 g. D bedeutet: eher ungünstig, vor allem wegen Zucker und Fett. Vergleiche nur mit anderen Müsliriegeln."]
+  };
+  var etkInfo = $("#etk-info");
+  $$("#etk .hot").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var e = ETK[b.getAttribute("data-h")];
+      $$("#etk .hot").forEach(function (o) { o.classList.toggle("sel", o === b); });
+      etkInfo.innerHTML = "<strong>" + e[0] + "</strong> – <span class=\"" + (e[1] === "freiwillig" ? "fr" : "score") + "\">" + e[1] + "</span><br>" + e[2];
+    });
+  });
+
+  // ---------- 5) select exercises ----------
+  function fill(sel, opts) { opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); }); }
+  var OPT_FORM = [["", "…"], ["misch", "Mischkost"], ["flex", "flexitarisch"], ["pes", "pescetarisch"], ["veg", "vegetarisch"], ["van", "vegan"]];
+  var OPT_GS = [["", "…"], ["süß", "süß"], ["sauer", "sauer"], ["salzig", "salzig"], ["bitter", "bitter"], ["umami", "umami"]];
+  $$("#form-tab select").forEach(function (s, i) { fill(s, OPT_FORM); s.setAttribute("aria-label", "Ernährungsform Zeile " + (i + 1)); });
+  $$("#gs-tab select").forEach(function (s) { fill(s, OPT_GS); s.setAttribute("aria-label", "Grundgeschmack: " + s.closest("tr").firstElementChild.textContent); });
+  $$("#gap select").forEach(function (s, i) { s.setAttribute("aria-label", "Lücke " + (i + 1)); });
+  var OPT_AP = [["", "…"]].concat([1, 2, 3, 4, 5, 6, 7].map(function (n) { return [String(n), String(n)]; }));
+  $$("#ap-tab select").forEach(function (s) { fill(s, OPT_AP); s.setAttribute("aria-label", "Nummer für: " + s.closest("tr").firstElementChild.textContent); });
+  function selGroup(boxSel, scoreSel) {
+    var sels = $$(boxSel + " select"), score = $(scoreSel);
+    function upd() {
+      var right = 0, done = 0;
+      sels.forEach(function (s) {
+        var val = s.value; s.classList.remove("ok", "bad");
+        if (val === "") return;
+        done++;
+        if (val === s.getAttribute("data-ok")) { right++; s.classList.add("ok"); } else s.classList.add("bad");
+      });
+      score.textContent = done ? right + " von " + sels.length + " richtig" + (right === sels.length ? " – super! 🎉" : "") : "";
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  }
+  selGroup("#form-tab", "#form-score");
+  selGroup("#gs-tab", "#gs-score");
+  selGroup("#ap-tab", "#ap-score");
+  selGroup("#gap", "#gap-score");
+
+  // ---------- 6) photo editing animation: frame(t) is a pure function of t in [0,1] ----------
+  var STEP_CAP = [
+    "Das Original: ein ganz normales Foto – mit Sommersprossen, leichten Schatten unter den Augen und einem Pickel am Kinn.",
+    "Schritt 1 – Filter: Licht und Farben werden wärmer und heller.",
+    "Schritt 2 – Haut glätten: Sommersprossen, Pickel und Schatten verschwinden. Echte Haut hat Poren und Flecken – das ist normal.",
+    "Schritt 3 – Gesicht schmaler: Wangen und Kinn werden schmaler gezogen.",
+    "Schritt 4 – Augen größer: Die Augen werden vergrößert.",
+    "Schritt 5 – Nase schmaler, Lippen voller.",
+    "Schritt 6 – Hintergrund weichzeichnen. Fertig: Rechts ist ein Gesicht entstanden, das es so nicht gibt. Gezeigt wird oft nur dieses Bild."
+  ];
+  function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function params(t) {
+    var u = clamp(t, 0, 1) * 6;
+    return { warm: ease(u), smooth: ease(u - 1), w: 58 - 9 * ease(u - 2), jaw: 1 - 0.3 * ease(u - 2), eye: 1 + 0.42 * ease(u - 3),
+             nose: 1 - 0.35 * ease(u - 4), lips: ease(u - 4), blur: 3.5 * ease(u - 5), stamp: u >= 5.999 ? 1 : 0, step: Math.min(6, Math.ceil(u - 1e-9)) };
+  }
+  function portrait(p, fid) {
+    var cx = 120, w = p.w, j = p.jaw, e = p.eye, n = p.nose, L = p.lips, s = [];
+    var SK = "#e9b893", HAIR = "#5b3a24";
+    s.push('<defs><filter id="' + fid + '" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="' + p.blur.toFixed(2) + '"/></filter>' +
+           '<clipPath id="' + fid + 'c"><rect x="0" y="0" width="240" height="280" rx="10"/></clipPath></defs><g clip-path="url(#' + fid + 'c)">');
+    // background: wall, window, plant (blurred in the last step)
+    s.push('<g filter="url(#' + fid + ')"><rect x="-10" y="-10" width="260" height="300" fill="#cfe0ea"/><rect x="150" y="26" width="64" height="78" fill="#eef6fb" stroke="#9fb6c4" stroke-width="3"/>' +
+           '<path d="M182 26 V104 M150 65 H214" stroke="#9fb6c4" stroke-width="3"/><rect x="18" y="150" width="34" height="40" fill="#b5651d"/>' +
+           '<ellipse cx="27" cy="138" rx="9" ry="20" fill="#3f8f4a"/><ellipse cx="44" cy="134" rx="9" ry="22" fill="#4fa35a"/><ellipse cx="35" cy="124" rx="8" ry="22" fill="#3f8f4a"/>' +
+           '<rect x="-10" y="190" width="260" height="6" fill="#a7bccb"/></g>');
+    // hair back, shirt, neck
+    s.push('<ellipse cx="' + cx + '" cy="122" rx="' + (w + 17).toFixed(1) + '" ry="88" fill="' + HAIR + '"/>');
+    s.push('<path d="M14 290 Q24 216 ' + cx + ' 212 Q216 216 226 290 Z" fill="#3d7fb8"/><rect x="' + (cx - 17) + '" y="178" width="34" height="42" fill="' + SK + '"/>');
+    // face
+    var top = 120;
+    s.push('<path d="M' + (cx - w).toFixed(1) + ' ' + top + ' C' + (cx - w).toFixed(1) + ' 172 ' + (cx - 30 * j).toFixed(1) + ' 198 ' + cx + ' 200 C' + (cx + 30 * j).toFixed(1) + ' 198 ' +
+           (cx + w).toFixed(1) + ' 172 ' + (cx + w).toFixed(1) + ' ' + top + ' A' + w.toFixed(1) + ' 70 0 0 0 ' + (cx - w).toFixed(1) + ' ' + top + ' Z" fill="' + SK + '"/>');
+    // fringe
+    s.push('<path d="M' + (cx - w - 4).toFixed(1) + ' 112 Q' + cx + ' 30 ' + (cx + w + 4).toFixed(1) + ' 112 Q' + (cx + w - 14).toFixed(1) + ' 76 ' + (cx + 6) + ' 74 Q' + (cx - w + 8).toFixed(1) + ' 80 ' + (cx - w - 4).toFixed(1) + ' 112 Z" fill="' + HAIR + '"/>');
+    // freckles, eye shadows, pimple (vanish when smoothed)
+    var o = (1 - p.smooth);
+    var fr = [[92, 146], [98, 152], [86, 152], [104, 148], [146, 146], [140, 152], [152, 152], [134, 148], [94, 140], [146, 140]];
+    fr.forEach(function (f) { var dx = (f[0] - cx) * (w / 58); s.push('<circle cx="' + (cx + dx).toFixed(1) + '" cy="' + f[1] + '" r="1.8" fill="#b5724f" opacity="' + (0.85 * o).toFixed(2) + '"/>'); });
+    s.push('<ellipse cx="' + (cx - 22) + '" cy="' + (130 + 3 * (e - 1)).toFixed(1) + '" rx="11" ry="3.2" fill="#b98a6b" opacity="' + (0.55 * o).toFixed(2) + '"/>' +
+           '<ellipse cx="' + (cx + 22) + '" cy="' + (130 + 3 * (e - 1)).toFixed(1) + '" rx="11" ry="3.2" fill="#b98a6b" opacity="' + (0.55 * o).toFixed(2) + '"/>' +
+           '<circle cx="' + (cx + 9) + '" cy="186" r="2.8" fill="#d0574f" opacity="' + o.toFixed(2) + '"/>');
+    // brows and eyes
+    s.push('<path d="M' + (cx - 33) + ' ' + (104 - 4 * (e - 1)).toFixed(1) + ' Q' + (cx - 22) + ' ' + (98 - 4 * (e - 1)).toFixed(1) + ' ' + (cx - 11) + ' ' + (104 - 4 * (e - 1)).toFixed(1) + ' M' + (cx + 11) + ' ' + (104 - 4 * (e - 1)).toFixed(1) + ' Q' + (cx + 22) + ' ' + (98 - 4 * (e - 1)).toFixed(1) + ' ' + (cx + 33) + ' ' + (104 - 4 * (e - 1)).toFixed(1) + '" stroke="' + HAIR + '" stroke-width="3.5" fill="none" stroke-linecap="round"/>');
+    [-22, 22].forEach(function (dx) {
+      s.push('<ellipse cx="' + (cx + dx) + '" cy="118" rx="' + (9 * e).toFixed(1) + '" ry="' + (5.6 * e).toFixed(1) + '" fill="#fff" stroke="#6b4a35" stroke-width="1.5"/>' +
+             '<circle cx="' + (cx + dx) + '" cy="118" r="' + (4.2 * e).toFixed(1) + '" fill="#5a3b22"/><circle cx="' + (cx + dx + 1.5 * e).toFixed(1) + '" cy="' + (116.5).toFixed(1) + '" r="' + (1.2 * e).toFixed(1) + '" fill="#fff"/>');
+    });
+    // nose and mouth
+    s.push('<path d="M' + (cx - 2) + ' 124 Q' + (cx - 9 * n).toFixed(1) + ' 146 ' + (cx - 7 * n).toFixed(1) + ' 150 Q' + cx + ' 155 ' + (cx + 7 * n).toFixed(1) + ' 150" stroke="#b07a58" stroke-width="2.2" fill="none" stroke-linecap="round"/>');
+    var ul = 164 - 3 * L, ll = 173 + 4 * L;
+    s.push('<path d="M' + (cx - 16) + ' 168 Q' + (cx - 8) + ' ' + ul.toFixed(1) + ' ' + cx + ' 166 Q' + (cx + 8) + ' ' + ul.toFixed(1) + ' ' + (cx + 16) + ' 168 Q' + cx + ' 170 ' + (cx - 16) + ' 168 Z" fill="#c46a6a"/>' +
+           '<path d="M' + (cx - 16) + ' 168 Q' + cx + ' ' + ll.toFixed(1) + ' ' + (cx + 16) + ' 168 Z" fill="#d27c7c"/>');
+    // filter: warm, brighter overlay
+    s.push('<rect x="0" y="0" width="240" height="280" fill="#ffb347" opacity="' + (0.2 * p.warm).toFixed(3) + '"/><rect x="0" y="0" width="240" height="280" fill="#fff" opacity="' + (0.12 * p.warm).toFixed(3) + '"/>');
+    if (p.stamp) s.push('<g class="stamp" transform="rotate(-8 180 248)"><rect x="118" y="234" width="118" height="28" rx="5"/><text x="177" y="254">BEARBEITET</text></g>');
+    s.push('</g>');
+    return s.join("");
+  }
+  function drawFoto(svg, t, fid) {
+    var p = params(t), orig = params(0);
+    svg.innerHTML = '<rect class="frame" x="9" y="9" width="242" height="282" rx="11"/><rect class="frame" x="269" y="9" width="242" height="282" rx="11"/>' +
+      '<g transform="translate(10 10)">' + portrait(orig, fid + "a") + '</g>' +
+      '<g transform="translate(270 10)">' + portrait(p, fid + "b") + '</g>' +
+      '<text class="arrow" x="260" y="160">→</text>' +
+      '<text class="plab" x="130" y="312">Original</text><text class="plab" x="390" y="312">' + (p.step === 0 ? "noch unverändert" : "verändert: Schritt " + p.step + " von 6") + '</text>';
+    return p;
+  }
+  var foto = $("#foto"), fcap = $("#an-cap"), fslider = $("#an-t"), fbtn = $("#an-play"), stepLis = $$("#an-steps li");
+  // static end image for printing (before/after, labelled as edited)
+  var printSvg = document.createElementNS(NS, "svg");
+  printSvg.setAttribute("viewBox", "0 0 520 320"); printSvg.setAttribute("class", "fig foto"); printSvg.setAttribute("aria-hidden", "true");
+  drawFoto(printSvg, 1, "fp");
+  var pw = document.createElement("div"); pw.className = "figwrap fig-foto print-only"; pw.appendChild(printSvg);
+  $(".anim").insertBefore(pw, $(".anim-ctl"));
+  var FT = 0, fplaying = false, flast = 0, FDUR = 21000, shownStep = -1;
+  function fshow(t) {
+    var p = drawFoto(foto, t, "fl");
+    if (p.step !== shownStep) { shownStep = p.step; fcap.textContent = STEP_CAP[p.step]; stepLis.forEach(function (li, i) { li.classList.toggle("done", i < p.step); }); }
+    fslider.value = Math.round(t * 1000);
+  }
+  function ftick(now) {
+    if (!fplaying) return;
+    FT = Math.min(1, FT + (now - flast) / FDUR); flast = now;
+    fshow(FT);
+    if (FT >= 1) { fstop(); return; }
+    requestAnimationFrame(ftick);
+  }
+  function fstop() { fplaying = false; fbtn.textContent = FT >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  fbtn.addEventListener("click", function () {
+    if (fplaying) { fstop(); return; }
+    if (FT >= 1) FT = 0;
+    if (reduce) { // reduced motion: jump step by step
+      FT = Math.min(1, (Math.floor(FT * 6 + 1e-9) + 1) / 6); fshow(FT); fbtn.textContent = FT >= 1 ? "↺ Nochmal" : "▶ Nächster Schritt"; return;
+    }
+    fplaying = true; fbtn.textContent = "❚❚ Pause"; flast = performance.now();
+    requestAnimationFrame(ftick);
+  });
+  fslider.addEventListener("input", function () { if (fplaying) fstop(); FT = fslider.value / 1000; fshow(FT); fbtn.textContent = FT >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  fshow(0);
+  fbtn.textContent = "▶ Start";
+
+  // ---------- 7) choice items (true/false and custom options) ----------
+  function choiceGroup(boxSel, scoreSel) {
+    var items = $$(boxSel + " .sort-item"), score = $(scoreSel);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      (it.dataset.opts || "richtig|falsch").split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0"; // only the first attempt counts
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  }
+  choiceGroup("#abl", "#abl-score");
+  choiceGroup("#kb", "#kb-score");
+  choiceGroup("#rf", "#rf-score");
+
+  // ---------- 8) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "hauswirtschaft9-ernaehrung-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  update();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>

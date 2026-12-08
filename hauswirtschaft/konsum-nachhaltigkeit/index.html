@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konsum, Werbung und Nachhaltigkeit</title>
+<style>
+  :root {
+    --bg: #faf6ee; --card: #ffffff; --text: #1f2430; --muted: #5e5a50;
+    --accent: #a16207; --accent-soft: #fbf3dc;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #c2410c; --orange-soft: #fdeee4;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --blue: #1d5fa8; --blue-soft: #e4eefa;
+    --border: #e5dccb;
+    --land: #e3d3ad; --coast: #b49f72; --sea: #dcebf5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f; --card: #211d16; --text: #ece7dc; --muted: #a89f8c;
+      --accent: #e8c25a; --accent-soft: #372e15;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a066; --orange-soft: #3a2619;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --blue: #8ab8f0; --blue-soft: #1a2738;
+      --border: #3a3325;
+      --land: #4a4131; --coast: #776a4e; --sea: #15232e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #713f12, #a16207 60%, #ca8a04); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  /* notice: topic not yet taught */
+  .vorgriff { border: 3px solid var(--red); background: var(--red-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; display: flex; gap: .9rem; align-items: flex-start; font-size: 1.05rem; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--red); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .topics li { margin: .35rem 0; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+
+  /* buttons and simple exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num,
+    .bin button.bad { color: #1a1408; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .hot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select { font: inherit; font-size: .92rem; padding: .2rem .3rem; border-radius: 6px; border: 2px solid var(--border);
+           background: var(--card); color: var(--text); max-width: 100%; }
+  select.ok { border-color: var(--green); background: var(--green-soft); }
+  select.bad { border-color: var(--red); background: var(--red-soft); }
+  .gap-text { line-height: 2.3; }
+  .flow { list-style: none; padding: 0; margin: 1rem 0; counter-reset: st; }
+  .flow li { counter-increment: st; position: relative; padding: .6rem 1rem .6rem 3.2rem; margin-bottom: .5rem;
+             border: 1px solid var(--border); border-radius: 10px; background: var(--bg); transition: opacity .35s; }
+  .flow li::before { content: counter(st); position: absolute; left: .8rem; top: .6rem; width: 1.8rem; height: 1.8rem;
+             border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { .flow li::before { color: #1a1408; } }
+  .flow li b { color: var(--accent); }
+  .flow li.now { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .flow li.todo { opacity: .45; }
+  .flow-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+
+  /* figures */
+  .figwrap { margin: 1rem auto; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .print-only { display: none; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .fig text { font-family: system-ui, "Segoe UI", sans-serif; }
+  .hot { cursor: pointer; }
+
+  /* influence factors (radial) */
+  .fig-rad > svg { max-width: 520px; }
+  .rad .spoke { stroke: var(--border); stroke-width: 3; }
+  .rad .nc { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .rad .ni { font-size: 24px; text-anchor: middle; }
+  .rad .nl { font-size: 11px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+  .rad .ctr { fill: var(--accent); }
+  .rad .ctrt { fill: #fff; font-size: 14px; font-weight: 800; text-anchor: middle; }
+  .rad .hot.sel .nc { fill: var(--accent-soft); stroke-width: 5; }
+  @media (prefers-color-scheme: dark) { .rad .ctrt { fill: #1a1408; } }
+
+  /* need -> demand steps */
+  .steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .steps3 div { border: 2px solid var(--accent); border-radius: 12px; padding: .6rem .7rem; background: var(--accent-soft); position: relative; }
+  .steps3 b { display: block; color: var(--accent); font-size: 1.05rem; }
+  .steps3 div + div::before { content: "→"; position: absolute; left: -.62rem; top: 40%; font-weight: 800; color: var(--accent); }
+  @media (max-width: 620px) { .steps3 { grid-template-columns: minmax(0, 1fr); } .steps3 div + div::before { content: "↓"; left: 45%; top: -1.15rem; } }
+
+  /* trends */
+  .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .trend { border: 1px solid var(--border); border-radius: 12px; padding: .8rem 1rem; background: var(--bg); }
+  .trend h4 { margin: 0 0 .4rem; font-size: 1.1rem; }
+  .pm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: .6rem; }
+  .pm > div { border-radius: 10px; padding: .5rem .8rem; }
+  .pm .plus { background: var(--green-soft); border: 1px solid var(--green); }
+  .pm .minus { background: var(--red-soft); border: 1px solid var(--red); }
+  .pm ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+  @media (max-width: 620px) { .pm { grid-template-columns: minmax(0, 1fr); } }
+
+  /* world map */
+  .fig-map > svg { max-width: 840px; border-radius: 10px; border: 1px solid var(--border); }
+  .map .seabg { fill: var(--sea); }
+  .map .land { fill: var(--land); stroke: var(--coast); stroke-width: .8; stroke-linejoin: round; }
+  .map .inner { fill: var(--sea); stroke: var(--coast); stroke-width: .8; }
+  .map .leg { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .map .leg.bad { stroke: var(--red); stroke-dasharray: 2 0; }
+  .map .dot { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+  .map .lead { stroke: var(--muted); stroke-width: 1.2; }
+  .map .badge circle { fill: var(--card); stroke: var(--muted); stroke-width: 2; }
+  .map .badge text { fill: var(--muted); font-size: 14px; font-weight: 800; text-anchor: middle; }
+  .map .badge.done circle { fill: var(--accent); stroke: var(--accent); }
+  .map .badge.done text { fill: #fff; }
+  .map .badge.cur circle { stroke: var(--text); stroke-width: 3; }
+  .map .plab { font-size: 14px; font-weight: 700; fill: var(--text); paint-order: stroke; stroke: var(--sea); stroke-width: 4px; stroke-linejoin: round; }
+  .map .plab.cur { fill: var(--accent); }
+  .map .mk circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .map .mk text { font-size: 17px; text-anchor: middle; }
+  .map .sea-t { fill: var(--muted); font-size: 12px; font-style: italic; text-anchor: middle; }
+  @media (prefers-color-scheme: dark) { .map .badge.done text { fill: #1a1408; } }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+
+  /* advertisement */
+  .fig-ad > svg { max-width: 560px; }
+  .ad .bgc { fill: #10233f; }
+  .ad .shoe { fill: #f4f4f4; stroke: #0b1526; stroke-width: 2; }
+  .ad .sole { fill: #e85d2a; }
+  .ad .stripe { fill: none; stroke: #e85d2a; stroke-width: 5; stroke-linecap: round; }
+  .ad .t1 { fill: #ffffff; font-weight: 800; }
+  .ad .t2 { fill: #d9e3f2; font-weight: 500; }
+  .ad .tag { fill: #ffd23f; }
+  .ad .tagt { fill: #10233f; font-weight: 800; }
+  .ad .strike { stroke: #ff8a8a; stroke-width: 2; }
+  .ad .mrk circle { fill: #a16207; stroke: #fff; stroke-width: 2; }
+  .ad .mrk text { fill: #fff; font-size: 14px; font-weight: 800; text-anchor: middle; }
+  .ad .mrk.inf circle { fill: #1f8a57; }
+  .ad .mrk.man circle { fill: #b33a3a; }
+  .ad .mrk.sel circle { stroke: #ffd23f; stroke-width: 4; }
+  .adq .nr { display: inline-flex; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: #fff;
+             align-items: center; justify-content: center; font-weight: 800; font-size: .9rem; margin-right: .3rem; }
+  @media (prefers-color-scheme: dark) { .adq .nr { color: #1a1408; } }
+  .adq .sort-item.cur { background: var(--accent-soft); border-radius: 8px; padding-left: .5rem; }
+
+  /* AIDA */
+  .aida { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: 1rem 0; }
+  .aida div { border-radius: 12px; padding: .6rem; text-align: center; background: var(--accent-soft); border: 2px solid var(--accent); }
+  .aida b { display: block; font-size: 1.5rem; color: var(--accent); line-height: 1.1; }
+  .aida small { display: block; font-size: .85rem; }
+  @media (max-width: 620px) { .aida { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* decision helper */
+  .dec td, .dec th { text-align: center; vertical-align: middle; }
+  .dec td:first-child, .dec th:first-child { text-align: left; }
+  @media (max-width: 520px) { #wt { font-size: .76rem; table-layout: fixed; } #wt th:first-child { width: 30%; } #wt input[type=range] { min-width: 0; } #wt small { font-size: .9em; } }
+  .dec tr.sum th, .dec tr.rank th { background: var(--green-soft); text-align: center; }
+  .dec tr.sum th:first-child, .dec tr.rank th:first-child { text-align: left; }
+  .dec input[type=range] { width: 100%; min-width: 50px; accent-color: var(--accent); }
+  @media (max-width: 520px) { .dec { font-size: .82rem; } .dec th, .dec td { padding: .35rem .25rem; } .dec td:first-child { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; } }
+  .bars { display: grid; gap: .5rem; margin: .8rem 0; }
+  .barrow { display: grid; grid-template-columns: 7.5rem 1fr 3.2rem; gap: .5rem; align-items: center; }
+  .barrow .tr { height: 22px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .barrow .tr div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .barrow.win .tr div { background: var(--green); }
+  .barrow b { text-align: right; }
+
+  /* grades of Stiftung Warentest */
+  .gscale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin: .8rem 0; font-size: .85rem; text-align: center; }
+  .gscale div { padding: .4rem .2rem; border-radius: 6px; color: #10141c; font-weight: 600; }
+  .gscale b { display: block; }
+  @media (max-width: 520px) { .gscale { grid-template-columns: minmax(0, 1fr); } .gscale div { display: flex; justify-content: space-between; padding: .3rem .6rem; } .gscale b { display: inline; } }
+
+  /* seals */
+  .seals { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .seals button { font: inherit; cursor: pointer; border: 2px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text);
+                  padding: .5rem .4rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; font-weight: 700; font-size: .9rem; }
+  .seals button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .seals svg { width: 70px; height: 70px; }
+  .seal text { font-family: system-ui, sans-serif; font-weight: 800; text-anchor: middle; }
+  .stab td:first-child { font-weight: 600; width: 40%; }
+  .stab.wide td:first-child { width: 58%; font-weight: 500; }
+  .stab select { width: 100%; }
+
+  /* energy label */
+  .elwrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 1rem; align-items: start; margin: 1rem 0; }
+  @media (max-width: 680px) { .elwrap { grid-template-columns: minmax(0, 1fr); } .elwrap > svg { max-width: 300px; margin: 0 auto; } }
+  .elwrap > svg { width: 100%; height: auto; display: block; }
+  .el .frame { fill: #fff; stroke: #0b1526; stroke-width: 2; }
+  .el .euband { fill: #0e4c96; }
+  .el .txt { fill: #0b1526; font-family: system-ui, sans-serif; }
+  .el .wt { fill: #fff; font-family: system-ui, sans-serif; font-weight: 800; }
+  .el .ln { stroke: #0b1526; stroke-width: 1.5; }
+  .el .hot rect.hl { fill: transparent; stroke: transparent; stroke-width: 3; rx: 6; }
+  .el .hot:hover rect.hl, .el .hot.sel rect.hl { stroke: #d97706; fill: rgba(217, 119, 6, .08); }
+  .calc { display: grid; gap: .5rem; }
+  .calc label { display: grid; grid-template-columns: 9.5rem 1fr 4.5rem; gap: .5rem; align-items: center; font-size: .92rem; }
+  .calc input[type=range] { accent-color: var(--accent); width: 100%; }
+  .calc output { font-weight: 700; text-align: right; }
+  .calc-res { font-weight: 700; padding: .6rem .8rem; border-radius: 8px; background: var(--green-soft); border: 1px solid var(--green); }
+
+  /* MHD */
+  .dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0; }
+  .dates figure { margin: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: .7rem; }
+  .dates svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto .4rem; }
+  .dates figcaption { font-size: .92rem; }
+  @media (max-width: 620px) { .dates { grid-template-columns: minmax(0, 1fr); } }
+  .pack .box1 { fill: var(--card); stroke: var(--muted); stroke-width: 2; }
+  .pack .stamp { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; }
+  .pack .t { fill: var(--text); font-family: system-ui, sans-serif; font-weight: 700; text-anchor: middle; }
+  .pack .s { fill: var(--muted); font-family: system-ui, sans-serif; text-anchor: middle; }
+
+  /* sorter */
+  .sorter-card { font-size: 1.1rem; font-weight: 800; text-align: center; padding: .6rem; border: 2px dashed var(--accent);
+                 border-radius: 12px; margin: .6rem 0; background: var(--accent-soft); min-height: 3.4rem; }
+  .bins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .bin { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: .5rem; }
+  .bin button { width: 100%; font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; border-radius: 8px; padding: .4rem;
+                border: 2px solid var(--accent); background: var(--card); color: var(--accent); }
+  .bin button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .bin ul { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-direction: column; gap: .3rem; min-height: 1.6rem; }
+  .bin li { background: var(--green-soft); border: 1px solid var(--green); border-radius: 6px; padding: .1rem .45rem; font-size: .88rem; }
+
+  /* staples */
+  .staple { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .staple div { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: .6rem; text-align: center; font-size: .9rem; }
+  .staple .e { font-size: 1.8rem; display: block; }
+  .staple b { display: block; color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow li, .progress > div, .barrow .tr div { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .achtung, .trend, .vorgriff { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .flow li.todo { opacity: 1; }
+    .flow li.now { box-shadow: none; border-color: var(--border); }
+    .print-only { display: block !important; }
+    .anim-live { display: none; }
+    .trend[hidden] { display: block !important; }
+    .figwrap > svg { max-width: 16cm; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Hauswirtschaft</a> › <span>Konsum, Werbung und Nachhaltigkeit</span></div>
+  <h1>🛒 Konsum, Werbung und Nachhaltigkeit</h1>
+  <p>Hauswirtschaft · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">🎯 Lehrplan</a>
+  <a href="#tests">📝 Probe-LKs</a>
+  <a href="#konsum">1 Kaufen</a>
+  <a href="#trends">2 Trends</a>
+  <a href="#weltreise">3 Smartphone</a>
+  <a href="#werbung">4 Werbung</a>
+  <a href="#entscheiden">5 Entscheiden</a>
+  <a href="#verbraucher">6 Verbraucherschutz</a>
+  <a href="#haushalt">7 Haushalt</a>
+  <a href="#einewelt">8 Eine Welt</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ NOTICE: NOT YET TAUGHT ============ -->
+<div class="vorgriff" id="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">⚠️</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong>Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ LEHRPLAN ============ -->
+<section id="lehrplan">
+  <h2><span class="num">🎯</span> Was sagt der Lehrplan?</h2>
+  <p>Im Lehrplan für Hauswirtschaft (Klasse 9/10) heißt das Thema: <em>„Haushaltsführung und Ressourcennutzung im Zeitalter moderner Technologien und der Globalisierung bewerten“</em>. Übersetzt heißt das: Du sollst …</p>
+  <ul class="topics">
+    <li>… <strong>Trends</strong> bei Lebensmitteln, Kleidung und Haushaltstechnik erkennen und ihre <strong>gewollten und ungewollten Folgen</strong> für die Welt beschreiben → <a href="#trends">Abschnitt 2</a> und <a href="#weltreise">3</a></li>
+    <li>… erklären, <strong>was dein Kaufverhalten beeinflusst</strong> → <a href="#konsum">Abschnitt 1</a></li>
+    <li>… <strong>Werbestrategien</strong> durchschauen und <strong>informierende</strong> von <strong>manipulierender</strong> Werbung unterscheiden → <a href="#werbung">Abschnitt 4</a></li>
+    <li>… <strong>Kaufentscheidungen vergleichen und beurteilen</strong> und aus Produktangaben begründet entscheiden → <a href="#entscheiden">Abschnitt 5</a></li>
+    <li>… <strong>Rechte als Verbraucher</strong> nennen und <strong>Warentests</strong> beim Kaufen nutzen → <a href="#verbraucher">Abschnitt 6</a></li>
+    <li>… selbst einen <strong>einfachen Warentest</strong> planen, durchführen, auswerten und die Ergebnisse dokumentieren → <a href="#selbsttest">Abschnitt 6</a></li>
+    <li>… Produkte und Technik nach <strong>Nachhaltigkeit</strong> bewerten – Energie, Wasser, Müll, Lebensmittel → <a href="#haushalt">Abschnitt 7</a></li>
+    <li>… über <strong>Lebensstil und Konsumgewohnheiten</strong> und die Ernährung in anderen Ländern nachdenken: „Arme Welt – reiche Welt – Eine Welt“ → <a href="#einewelt">Abschnitt 8</a></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Die Kleidung behandelt eine eigene Seite: <a href="../textile-kette/">Die textile Kette</a>. Hier geht es um das große Ganze: Wie und warum kaufen wir – und was folgt daraus?
+  </div>
+</section>
+
+<!-- ============ PROBE-LKS ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrollen (je 20 Minuten)</h2>
+  <p>Alle drei Probe-LKs kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Werbeaussagen einordnen, Energielabel lesen, Siegel, Haltbarkeitsangaben, Einflüsse auf den Kauf, Smart Home (14 P.)</li>
+    <li><a href="probetest-2.html"><strong>Probe-LK 2</strong></a> <span class="pill">Standard</span> – Werbeanzeige untersuchen, Werbung nach AIDA, Rechte als Verbraucher, Weg eines Smartphones, Lebensmittel retten, Lockangebot (15 P.)</li>
+    <li><a href="probetest-3.html"><strong>Probe-LK 3</strong></a> <span class="pill fire">🔥 Schwer</span> – Entscheidungstabelle auswerten, ein Siegel prüfen, Folgen von Trends, Arme Welt – reiche Welt, Influencer-Werbung beurteilen (16 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 KONSUM ============ -->
+<section id="konsum">
+  <h2><span class="num">1</span> Warum kaufen wir, was wir kaufen?</h2>
+  <p><strong>Konsum</strong> heißt: Waren und Dienstleistungen kaufen und nutzen – vom Brötchen bis zum Handyvertrag. Am Anfang steht immer ein Wunsch.</p>
+  <div class="steps3">
+    <div><b>Bedürfnis</b>Ein Wunsch, weil dir etwas fehlt. <em>„Ich hätte gern neue Kopfhörer.“</em></div>
+    <div><b>Bedarf</b>Das Bedürfnis, für das du auch <strong>Geld</strong> hast. <em>„Ich habe 40 € gespart.“</em></div>
+    <div><b>Nachfrage</b>Du gehst los und <strong>kaufst</strong> wirklich. <em>„Ich bestelle die Kopfhörer.“</em></div>
+  </div>
+  <h3>Was beeinflusst deine Kaufentscheidung?</h3>
+  <p>Kaum jemand entscheidet ganz allein. Tippe auf einen Einflussfaktor.</p>
+  <div class="figwrap fig-rad"><svg class="fig rad" id="rad" viewBox="0 0 460 400" role="group" aria-label="Acht Einflussfaktoren rund um die Kaufentscheidung"></svg></div>
+  <div class="infobox" id="rad-info" aria-live="polite"><strong>Tippe auf einen Einflussfaktor.</strong> Meist wirken mehrere zusammen.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ob du etwas kaufst, hängt nicht nur vom <strong>Geld</strong> und deinen <strong>Bedürfnissen</strong> ab, sondern auch von <strong>Familie, Freunden, Werbung, Trends, deinen Werten</strong> und vom <strong>Ort des Einkaufs</strong>.</div>
+
+  <h3 class="no-print">🎯 Übung: Welcher Faktor wirkt hier?</h3>
+  <p class="no-print">Wähle den Einflussfaktor, der am stärksten wirkt. <span class="score" id="fak-score" aria-live="polite"></span></p>
+  <div class="table-wrap no-print">
+  <table class="stab wide" id="fak">
+    <tr><th>Situation</th><th>Einflussfaktor</th></tr>
+    <tr><td>Deine beste Freundin sagt: „Ohne diese Jacke gehörst du nicht dazu.“</td><td><select data-ok="freunde"></select></td></tr>
+    <tr><td>Eine bekannte Gamerin hält im Video eine Energy-Drink-Dose in die Kamera.</td><td><select data-ok="werbung"></select></td></tr>
+    <tr><td>Deine Eltern kaufen seit Jahren dieselbe Zahnpasta – du auch.</td><td><select data-ok="familie"></select></td></tr>
+    <tr><td>An der Kasse liegen Kaugummis genau in Griffhöhe.</td><td><select data-ok="ort"></select></td></tr>
+    <tr><td>Du kaufst Bananen mit Fairtrade-Siegel, weil dir faire Löhne wichtig sind.</td><td><select data-ok="werte"></select></td></tr>
+    <tr><td>Du willst eine Spielkonsole, sie kostet aber mehr als dein Erspartes.</td><td><select data-ok="geld"></select></td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 2 TRENDS ============ -->
+<section id="trends">
+  <h2><span class="num">2</span> Trends und ihre Folgen</h2>
+  <p>Ein <strong>Trend</strong> ist eine Entwicklung, die viele Menschen mitmachen. Jeder Trend hat <strong>gewollte Folgen</strong> (darum machen ihn Leute mit) und <strong>ungewollte Folgen</strong> – oft weit weg, in anderen Ländern. Wähle einen Bereich.</p>
+  <div class="tabs no-print" id="tabs">
+    <button type="button" class="btn" data-t="t-food" aria-pressed="true">🍓 Lebensmittel</button>
+    <button type="button" class="btn" data-t="t-fashion" aria-pressed="false">👕 Kleidung</button>
+    <button type="button" class="btn" data-t="t-tech" aria-pressed="false">🏠 Haushaltstechnik</button>
+  </div>
+  <div class="trend" id="t-food">
+    <h4>🍓 Lebensmittel: alles, immer, sofort</h4>
+    <p>Erdbeeren im Winter, Avocados aus Übersee, Fertiggerichte, Lieferdienste, Fleischersatz aus Erbsen oder Soja.</p>
+    <div class="pm">
+      <div class="plus"><strong>👍 gewollt</strong><ul><li>große Auswahl das ganze Jahr</li><li>spart Zeit beim Kochen</li><li>Arbeit und Einkommen in den Anbauländern</li></ul></div>
+      <div class="minus"><strong>👎 ungewollt</strong><ul><li>lange Transportwege, oft per Flugzeug oder Kühlschiff → viel Energie</li><li>Anbau braucht viel Wasser – manchmal in trockenen Ländern</li><li>viel Verpackungsmüll, viele Lebensmittel landen im Abfall</li></ul></div>
+    </div>
+  </div>
+  <div class="trend" id="t-fashion" hidden>
+    <h4>👕 Kleidung: Fast Fashion</h4>
+    <p><strong>Fast Fashion</strong> heißt: Modeketten bringen sehr oft neue, billige Kollektionen heraus. Kleidung wird viel gekauft, kurz getragen und schnell weggeworfen. Wie ein T-Shirt entsteht und um die Welt reist, zeigt dir die Seite <a href="../textile-kette/">Die textile Kette</a>.</p>
+    <div class="pm">
+      <div class="plus"><strong>👍 gewollt</strong><ul><li>günstige, modische Kleidung für alle</li><li>Arbeitsplätze in Nähfabriken, z. B. in Asien</li></ul></div>
+      <div class="minus"><strong>👎 ungewollt</strong><ul><li>niedrige Löhne, lange Arbeitszeiten, teils unsichere Fabriken</li><li>Wasser- und Chemikalienverbrauch beim Anbau und Färben</li><li>Berge von Altkleidern</li></ul></div>
+    </div>
+  </div>
+  <div class="trend" id="t-tech" hidden>
+    <h4>🏠 Haushaltstechnik: Smart Home</h4>
+    <p>Im <strong>Smart Home</strong> sind Geräte mit dem Internet verbunden: Heizung, Licht, Staubsaugerroboter, Sprachassistent. Du steuerst sie per App oder Stimme.</p>
+    <div class="pm">
+      <div class="plus"><strong>👍 gewollt</strong><ul><li>bequem: Licht und Heizung per App</li><li>Energie sparen, z. B. Heizung nur heizen, wenn jemand zu Hause ist</li><li>Hilfe für ältere Menschen oder Menschen mit Behinderung</li></ul></div>
+      <div class="minus"><strong>👎 ungewollt</strong><ul><li>Daten über deinen Alltag landen bei Firmen</li><li>Hacker können unsichere Geräte angreifen</li><li>mehr Geräte = mehr Rohstoffe, Strom im Standby und Elektroschrott</li></ul></div>
+    </div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Trends bringen <strong>Vorteile</strong> für uns – die <strong>Nachteile</strong> tragen oft Menschen und Natur in anderen Ländern. Das meint der Lehrplan mit „Auswirkungen im globalen Zusammenhang“.</div>
+
+  <h3 class="no-print">🎯 Übung: gewollt oder ungewollt?</h3>
+  <p class="no-print">Ist die Folge eher gewollt oder ungewollt? <span class="score" id="gu-score" aria-live="polite"></span></p>
+  <div id="gu" class="no-print">
+    <div class="sort-item" data-answer="ungewollt"><p>a) Für Avocados werden in trockenen Regionen große Mengen Wasser verbraucht.</p><div class="sort-btns"></div><div class="sol"><strong>Ungewollt:</strong> Niemand kauft Avocados, damit anderswo das Wasser knapp wird.</div></div>
+    <div class="sort-item" data-answer="gewollt"><p>b) Eine smarte Heizung heizt nur, wenn jemand zu Hause ist.</p><div class="sort-btns"></div><div class="sol"><strong>Gewollt:</strong> Das spart Energie und Geld – genau dafür wird sie gekauft.</div></div>
+    <div class="sort-item" data-answer="ungewollt"><p>c) Ein Sprachassistent speichert Gespräche auf Servern einer Firma.</p><div class="sort-btns"></div><div class="sol"><strong>Ungewollt:</strong> Der Datenschutz leidet – das wollen die Nutzer meist nicht.</div></div>
+    <div class="sort-item" data-answer="gewollt"><p>d) Modische Kleidung ist sehr billig zu haben.</p><div class="sort-btns"></div><div class="sol"><strong>Gewollt:</strong> Das ist der Vorteil von Fast Fashion für die Käufer.</div></div>
+    <div class="sort-item" data-answer="ungewollt"><p>e) Alte Elektrogeräte landen auf Müllhalden in anderen Ländern.</p><div class="sort-btns"></div><div class="sol"><strong>Ungewollt:</strong> Elektroschrott schadet dort Menschen und Umwelt.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 WELTREISE SMARTPHONE ============ -->
+<section id="weltreise">
+  <h2><span class="num">3</span> Der Weg eines Smartphones um die Welt</h2>
+  <p>Ein Smartphone besteht aus vielen Metallen, z. B. Kupfer, Gold, Kobalt und Lithium. Bevor es in deiner Hand liegt, hat es eine Weltreise hinter sich. Starte die Animation oder zieh am Schieber.</p>
+  <div class="box"><strong class="label">ℹ Typisches Beispiel</strong>Die Route ist ein <strong>vereinfachtes, typisches Beispiel</strong>. Jedes Gerät hat seine eigene Route – Rohstoffe kommen aus vielen Ländern. Die Karte ist schematisch gezeichnet.</div>
+  <div class="anim">
+    <div class="figwrap fig-map anim-live"><svg class="fig map" id="map" viewBox="0 7 522 272" role="img" aria-label="Vereinfachte Weltkarte mit dem Weg eines Smartphones vom Kongo über China und Taiwan nach Deutschland und als Elektroschrott nach Ghana">
+<rect class="seabg" x="0" y="0" width="600" height="300"/>
+<path class="land" d="M39 68 L40 84 L40 90 L52 94 L65 91 L72 84 L83 74 L84 67 L94 68 L103 64 L110 68 L116 73 L128 86 L131 81 L139 79 L130 74 L121 66 L116 60 L121 59 L126 63 L140 73 L144 81 L149 90 L153 92 L155 88 L158 86 L154 78 L158 76 L166 76 L167 78 L166 81 L168 85 L170 89 L173 91 L182 93 L189 93 L196 91 L202 91 L201 99 L198 104 L195 111 L191 111 L189 114 L192 121 L195 123 L198 117 L198 122 L203 130 L211 140 L213 146 L220 158 L226 167 L228 177 L234 177 L245 173 L259 167 L270 160 L277 155 L283 149 L287 142 L283 138 L275 129 L266 136 L257 136 L258 130 L252 128 L247 121 L245 115 L252 115 L257 123 L269 128 L277 131 L294 132 L311 132 L315 137 L319 140 L324 142 L333 146 L334 155 L337 166 L341 177 L347 192 L351 194 L354 191 L360 186 L361 176 L361 167 L368 162 L377 154 L385 146 L391 145 L398 142 L402 143 L404 148 L411 156 L411 166 L423 164 L426 176 L427 187 L426 194 L434 209 L444 219 L447 218 L445 209 L443 203 L436 198 L432 191 L432 175 L435 177 L441 180 L450 192 L456 185 L465 181 L465 175 L461 166 L455 159 L453 155 L456 149 L461 145 L467 146 L472 146 L481 143 L491 141 L500 135 L504 127 L511 116 L509 112 L511 108 L506 100 L501 97 L507 92 L513 90 L508 88 L500 89 L497 85 L495 83 L502 80 L508 76 L512 77 L509 83 L515 81 L522 81 L523 87 L527 91 L527 99 L535 97 L538 94 L538 89 L533 85 L531 80 L539 76 L540 71 L545 68 L551 69 L560 65 L569 56 L577 49 L581 36 L579 31 L565 29 L559 26 L568 20 L580 12 L594 9 L594 0 L180 0 L180 4 L176 5 L181 8 L173 9 L157 10 L157 13 L159 15 L148 18 L148 23 L143 27 L131 27 L123 29 L117 27 L112 29 L111 27 L108 26 L110 22 L109 19 L110 15 L102 18 L101 23 L103 26 L104 29 L101 30 L97 31 L89 32 L87 36 L84 38 L78 40 L77 43 L67 45 L65 44 L66 48 L55 49 L57 51 L64 54 L68 58 L67 63 L66 67 L56 67 L43 66Z M149 0 L149 4 L153 7 L164 6 L175 5 L176 5 L180 4 L180 0Z M90 0 L90 10 L92 14 L97 14 L102 14 L110 10 L112 11 L115 16 L118 23 L123 24 L130 21 L132 15 L132 12 L139 9 L134 5 L135 0Z M51 43 L61 41 L72 40 L77 39 L78 34 L73 31 L71 27 L66 23 L65 22 L61 12 L54 12 L50 18 L52 24 L54 26 L61 29 L61 31 L55 33 L53 37 L60 38 L56 39Z M50 35 L50 29 L52 27 L46 24 L41 27 L36 31 L37 37 L43 37Z M51 94 L65 97 L76 92 L83 91 L103 90 L109 89 L112 91 L109 100 L110 102 L119 105 L127 107 L129 110 L139 114 L144 112 L144 107 L155 106 L162 109 L176 112 L184 109 L188 111 L188 116 L193 125 L200 137 L206 148 L211 158 L215 167 L220 173 L228 178 L230 186 L241 183 L256 181 L256 186 L251 196 L245 207 L236 216 L223 227 L217 233 L215 239 L212 247 L215 252 L217 261 L218 277 L116 277 L121 266 L120 256 L116 245 L116 241 L112 237 L106 227 L105 220 L107 209 L103 207 L94 208 L88 201 L79 201 L65 206 L56 204 L45 207 L39 203 L31 198 L24 192 L18 184 L12 179 L9 170 L13 165 L14 155 L11 148 L15 138 L20 130 L25 123 L31 122 L37 117 L37 109 L41 103 L48 100Z M249 266 L253 277 L239 277 L244 272Z M360 188 L367 196 L366 200 L362 202 L360 199 L359 194Z M510 132 L511 134 L508 143 L507 144 L504 140 L507 135Z M539 104 L543 112 L547 102 L559 102 L564 99 L575 97 L579 90 L580 85 L581 77 L579 75 L576 79 L575 86 L571 89 L565 91 L562 95 L551 95 L544 99Z M576 74 L580 73 L588 72 L594 67 L594 64 L582 60 L581 67 L577 68Z M506 157 L512 157 L510 166 L518 174 L513 176 L506 172 L504 165Z M511 198 L524 202 L527 196 L524 189 L517 193Z M467 216 L472 218 L479 212 L488 205 L494 198 L501 204 L497 207 L495 220 L491 232 L490 238 L482 236 L474 234 L468 229 L464 223Z M415 203 L423 204 L433 215 L446 227 L454 235 L453 244 L448 244 L440 238 L433 227 L427 217 L418 208Z M451 248 L454 244 L462 246 L472 246 L478 248 L484 251 L468 252 L455 250Z M544 227 L558 235 L569 229 L580 233 L594 239 L594 252 L587 256 L580 256 L569 253 L568 241 L553 238 L547 233Z M538 277 L540 270 L545 264 L551 265 L564 267 L561 272 L560 277Z M578 277 L582 268 L585 262 L589 268 L592 275 L594 277Z M106 76 L107 68 L106 75 L103 76Z M102 76 L107 76 L107 83 L102 83Z M117 86 L128 86 L126 91Z M157 96 L167 96 L158 97Z M188 97 L197 95 L194 99 L189 98Z"/>
+<path class="inner" d="M173 75 L177 75 L185 75 L193 72 L202 73 L210 76 L221 74 L222 70 L215 67 L209 63 L204 60 L199 61 L193 63 L190 60 L186 56 L182 56 L179 60 L175 64 L172 68Z M241 61 L250 55 L258 54 L264 56 L262 60 L256 63 L261 70 L263 77 L266 86 L266 90 L257 91 L250 88 L249 78 L246 73 L243 68Z"/>
+<text class="sea-t" x="300" y="245">Indischer Ozean</text>
+<text class="sea-t" x="32" y="235">Atlantik</text>
+<g class="legs"></g>
+<g class="stations"></g>
+<g class="mk"><circle r="14"/><text y="6">⛏️</text></g>
+</svg></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="an-play">▶ Start</button>
+      <input type="range" id="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="an-cap" aria-live="polite"></p>
+  </div>
+  <ol class="flow" id="trip">
+    <li><b>Rohstoffe – DR Kongo:</b> In Minen wird Kobalt für den Akku abgebaut. In kleinen Minen graben Menschen oft von Hand, ohne Schutz – teils auch Kinder.</li>
+    <li><b>Aufbereitung – China:</b> Aus dem Erz werden reine Metalle gewonnen. Daraus entstehen zum Beispiel Akkus.</li>
+    <li><b>Chips – Taiwan:</b> In Hightech-Fabriken entstehen die Prozessoren, das „Gehirn“ des Smartphones.</li>
+    <li><b>Montage – China:</b> In riesigen Fabriken bauen Arbeiterinnen und Arbeiter die Teile zusammen – oft mit langen Arbeitszeiten.</li>
+    <li><b>Transport und Handel – Deutschland:</b> Per Flugzeug geht es zum Beispiel nach Frankfurt, dann in Lager, Läden und zum Online-Versand.</li>
+    <li><b>Nutzung – bei dir zu Hause (Sachsen-Anhalt):</b> Du nutzt das Smartphone. Viele Geräte werden ersetzt, obwohl sie noch funktionieren.</li>
+    <li><b>Entsorgung – Wertstoffhof oder Ghana:</b> Altgeräte gehören auf den Wertstoffhof oder zurück in den Handel – dort werden Metalle zurückgewonnen. Ein Teil wird aber illegal exportiert, z. B. nach Ghana. Dort verbrennen Menschen Kabel, um an das Kupfer zu kommen – dabei entstehen giftige Dämpfe.</li>
+  </ol>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Am Smartphone sieht man, wie <strong>Globalisierung</strong> wirkt: Rohstoffe, Herstellung, Kauf und Entsorgung liegen in <strong>verschiedenen Ländern</strong>. Wer sein Gerät <strong>länger nutzt, repariert</strong> und <strong>richtig entsorgt</strong>, verringert die Folgen.</div>
+</section>
+
+<!-- ============ 4 WERBUNG ============ -->
+<section id="werbung">
+  <h2><span class="num">4</span> Werbung durchschauen</h2>
+  <p>Werbung soll dich zum Kaufen bringen. Viele Werbungen folgen dem <strong>AIDA-Prinzip</strong>:</p>
+  <div class="aida">
+    <div><b>A</b><strong>Attention</strong><small>Aufmerksamkeit wecken: grelle Farben, Stars, laute Musik</small></div>
+    <div><b>I</b><strong>Interest</strong><small>Interesse wecken: Was kann das Produkt?</small></div>
+    <div><b>D</b><strong>Desire</strong><small>Wunsch wecken: „Das will ich haben!“</small></div>
+    <div><b>A</b><strong>Action</strong><small>zum Handeln bringen: „Jetzt kaufen!“</small></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>ℹ️ Informierende Werbung</h4><p>nennt <strong>Tatsachen</strong>, die du überprüfen kannst: Preis, Größe, Material, Inhaltsstoffe, Energieverbrauch, Rückgaberecht.</p></div>
+    <div class="card"><h4>🎭 Manipulierende Werbung</h4><p>spricht <strong>Gefühle</strong> an und setzt dich unter <strong>Druck</strong>: Vorbilder, Zeitdruck, Knappheit, Versprechen wie „Mit uns bist du cool“.</p></div>
+  </div>
+  <h3>Typische Tricks</h3>
+  <div class="grid">
+    <div class="card"><h4>🤳 Influencer</h4><p>Sie zeigen Produkte wie eine Empfehlung unter Freunden. Werden sie dafür bezahlt oder bekommen sie das Produkt geschenkt, müssen sie den Beitrag als <strong>„Werbung“</strong> oder <strong>„Anzeige“</strong> kennzeichnen.</p></div>
+    <div class="card"><h4>⏱️ Rabatt-Countdown</h4><p>„Nur noch 10 Minuten!“ – Zeitdruck soll verhindern, dass du in Ruhe vergleichst.</p></div>
+    <div class="card"><h4>🎣 Lockangebot</h4><p>Ein Produkt ist extrem billig und lockt dich in den Laden oder Shop. Oft ist es schnell weg – und du kaufst etwas anderes, Teureres.</p></div>
+    <div class="card"><h4>✂️ Streichpreis</h4><p>„<s>149 €</s> jetzt 59 €“: Der hohe alte Preis lässt das Angebot günstig wirken. Ob es den alten Preis je gab, weißt du nicht.</p></div>
+    <div class="card"><h4>📉 Knappheit</h4><p>„Nur noch 3 auf Lager!“ – Angst, etwas zu verpassen.</p></div>
+    <div class="card"><h4>🎁 Gratis-Zugabe</h4><p>„Mit Gratis-Hülle!“ – die Zugabe lenkt vom eigentlichen Preis ab.</p></div>
+  </div>
+
+  <h3>🎯 Übung: Untersuche die Werbeanzeige</h3>
+  <p>Die Anzeige ist ausgedacht. Tippe auf eine Nummer in der Anzeige oder entscheide direkt in der Liste: informierend oder manipulierend? <span class="score no-print" id="ad-score" aria-live="polite"></span></p>
+  <div class="figwrap fig-ad"><svg class="fig ad" id="ad" viewBox="0 0 520 380" role="group" aria-label="Ausgedachte Werbeanzeige für Turnschuhe mit acht nummerierten Stellen">
+    <rect class="bgc" x="0" y="0" width="520" height="380" rx="14"/>
+    <rect class="tag" x="18" y="16" width="318" height="40" rx="8"/>
+    <text class="tagt" x="30" y="42" font-size="16">🔥 NUR HEUTE! Endet in 00:59:12</text>
+    <text class="t1" x="20" y="92" font-size="30">TURBO KICKS X</text>
+    <text class="t2" x="20" y="118" font-size="15">Sei wie die Stars. Sei unaufhaltsam.</text>
+    <g transform="translate(26 -4)">
+      <path class="shoe" d="M300 200 Q312 150 352 148 Q372 170 408 176 Q462 184 482 206 Q490 224 476 234 L304 234 Q292 222 300 200 Z"/>
+      <path class="sole" d="M300 226 L480 226 Q484 240 470 246 L310 246 Q296 242 300 226 Z"/>
+      <path class="stripe" d="M362 168 L410 212 M380 172 L428 214"/>
+    </g>
+    <rect x="18" y="134" width="292" height="62" rx="8" fill="#1d3a63"/>
+    <text class="t2" x="30" y="157" font-size="13">@mia.moves · #Werbung</text>
+    <text class="t1" x="30" y="182" font-size="14">„Ohne die geh ich nicht mehr raus!“</text>
+    <text class="t1" x="20" y="246" font-size="30">59,99 €</text>
+    <text class="t2" x="20" y="270" font-size="13">Größen 36–46 · Farbe Weiß/Orange</text>
+    <text class="t2" x="168" y="236" font-size="15">statt 149,99 €</text>
+    <path class="strike" d="M206 231 L270 231"/>
+    <text class="t1" x="168" y="256" font-size="15">Du sparst 60 %!</text>
+    <rect x="336" y="258" width="162" height="34" rx="8" fill="#e85d2a"/>
+    <text class="t1" x="417" y="281" font-size="15" text-anchor="middle">Nur noch 3 Paar da!</text>
+    <text class="t2" x="20" y="318" font-size="13">Obermaterial: 70 % recyceltes Polyester · Sohle: Gummi</text>
+    <text class="t2" x="20" y="350" font-size="13">Versand kostenlos · 30 Tage Rückgabe</text>
+    <g class="marks"></g>
+  </svg></div>
+  <div class="infobox no-print" id="ad-info" aria-live="polite"><strong>Tippe auf eine Nummer.</strong></div>
+  <div id="adq" class="adq"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Informierende</strong> Werbung nennt überprüfbare Tatsachen. <strong>Manipulierende</strong> Werbung arbeitet mit Gefühlen, Vorbildern und Druck. Gegenmittel: Pause machen, Preise vergleichen, Testergebnisse lesen.</div>
+</section>
+
+<!-- ============ 5 ENTSCHEIDEN ============ -->
+<section id="entscheiden">
+  <h2><span class="num">5</span> Kaufentscheidungen vergleichen und beurteilen</h2>
+  <p>Gute Entscheidungen fallen mit <strong>Kriterien</strong>. Bevor du kaufst, stell dir diese Fragen:</p>
+  <ol class="flow">
+    <li><b>Brauche ich das wirklich?</b> Oder will ich es nur, weil die Werbung es sagt?</li>
+    <li><b>Geht es auch anders?</b> Leihen, tauschen, reparieren, gebraucht kaufen.</li>
+    <li><b>Was ist mir wichtig?</b> Preis, Qualität, Haltbarkeit, Umwelt, faire Herstellung.</li>
+    <li><b>Vergleichen:</b> Produktangaben lesen, Testergebnisse ansehen, Preise vergleichen.</li>
+    <li><b>Entscheiden</b> – und später prüfen: War es ein guter Kauf?</li>
+  </ol>
+  <h3>Der Entscheidungshelfer</h3>
+  <p>Zwei ausgedachte Kopfhörer. Jedes Kriterium bekommt Punkte von 1 (schlecht) bis 5 (sehr gut). Mit dem Schieber legst du fest, <strong>wie wichtig</strong> dir das Kriterium ist (0 = egal, 3 = sehr wichtig). Gesamtpunkte = Punkte × Gewicht, zusammengezählt.</p>
+  <div class="table-wrap">
+  <table class="dec" id="dec">
+    <tr><th>Kriterium</th><th>Wie wichtig?</th><th>BassBoom<br><small>19 €</small></th><th>ClearSound<br><small>69 €</small></th></tr>
+    <tr><td>Preis</td><td><input type="range" min="0" max="3" value="1" aria-label="Gewicht Preis"> <output>1</output></td><td>5</td><td>2</td></tr>
+    <tr><td>Klang (Testurteil)</td><td><input type="range" min="0" max="3" value="1" aria-label="Gewicht Klang"> <output>1</output></td><td>2</td><td>4</td></tr>
+    <tr><td>Haltbarkeit, Akku tauschbar</td><td><input type="range" min="0" max="3" value="1" aria-label="Gewicht Haltbarkeit"> <output>1</output></td><td>1</td><td>4</td></tr>
+    <tr><td>Umwelt und faire Herstellung</td><td><input type="range" min="0" max="3" value="1" aria-label="Gewicht Umwelt"> <output>1</output></td><td>1</td><td>3</td></tr>
+  </table>
+  </div>
+  <div class="bars" id="dec-bars" aria-live="polite">
+    <div class="barrow"><span>BassBoom</span><div class="tr"><div></div></div><b>9</b></div>
+    <div class="barrow"><span>ClearSound</span><div class="tr"><div></div></div><b>13</b></div>
+  </div>
+  <p class="gg" id="dec-txt">Bei gleichem Gewicht (alles 1): BassBoom 9 Punkte, ClearSound 13 Punkte.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Mit einer <strong>Entscheidungstabelle</strong> vergleichst du Produkte nach festen Kriterien. Wer anders gewichtet, kommt zu einem anderen Ergebnis – deshalb musst du deine Entscheidung <strong>begründen</strong>.</div>
+</section>
+
+<!-- ============ 6 VERBRAUCHERSCHUTZ ============ -->
+<section id="verbraucher">
+  <h2><span class="num">6</span> Verbraucherschutz, Warentests und Siegel</h2>
+  <div class="grid">
+    <div class="card"><h4>🔬 Stiftung Warentest</h4><p>Unabhängige Stiftung, 1964 von der Bundesrepublik Deutschland gegründet. Sie kauft Produkte anonym im Handel, lässt sie in Laboren testen und veröffentlicht die Ergebnisse in ihrer Zeitschrift „Stiftung Warentest“ (früher „test“) und auf test.de. Ihre Hefte enthalten keine Werbung.</p></div>
+    <div class="card"><h4>🤝 Verbraucherzentralen</h4><p>Gibt es in jedem Bundesland, auch in Sachsen-Anhalt. Sie beraten bei Ärger mit Verträgen, Handyrechnungen, Online-Käufen oder Lebensmitteln und warnen vor Abzocke.</p></div>
+  </div>
+  <h3>Die Noten der Stiftung Warentest</h3>
+  <div class="gscale" aria-label="Notenskala der Stiftung Warentest">
+    <div style="background:#5cb85c"><b>sehr gut</b>0,5–1,5</div>
+    <div style="background:#a3d36b"><b>gut</b>1,6–2,5</div>
+    <div style="background:#f2d24b"><b>befriedigend</b>2,6–3,5</div>
+    <div style="background:#f2a64b"><b>ausreichend</b>3,6–4,5</div>
+    <div style="background:#e8776b"><b>mangelhaft</b>4,6–5,5</div>
+  </div>
+  <h3 id="selbsttest">Selbst testen: ein einfacher Warentest</h3>
+  <p>Einen Warentest könnt ihr auch selbst machen – zum Beispiel mit drei Spülmitteln oder drei Taschentuchmarken. So geht ihr vor:</p>
+  <ol class="flow">
+    <li><b>Frage festlegen:</b> Welches Spülmittel ist für unseren Haushalt am besten?</li>
+    <li><b>Kriterien festlegen und gewichten:</b> Was wird geprüft (Reinigungskraft, Ergiebigkeit, Preis, Umwelt) – und was ist besonders wichtig?</li>
+    <li><b>Gleiche Bedingungen schaffen:</b> gleiche Menge Mittel und Wasser, gleiche Temperatur, gleich schmutzige Teller, gleiche Zeit. Die Marken verdecken („Blindtest“), damit der Name nicht mitentscheidet.</li>
+    <li><b>Testen und notieren:</b> Jede Probe wird im <strong>Bewertungsbogen</strong> mit Punkten von 1 (schlecht) bis 5 (sehr gut) bewertet. Mehrere Tester bewerten, dann wird der Mittelwert genommen.</li>
+    <li><b>Auswerten:</b> In der <strong>Ergebnistabelle</strong> Punkte × Gewicht rechnen und zusammenzählen – genau wie beim <a href="#entscheiden">Entscheidungshelfer</a>.</li>
+    <li><b>Dokumentieren:</b> Vorgehen, Bedingungen, Ergebnisse und Fotos festhalten und der Klasse vorstellen.</li>
+  </ol>
+  <h4>Ergebnistabelle (ausgedachte Testergebnisse)</h4>
+  <p class="no-print">Stell mit den Schiebern ein, wie wichtig euch jedes Kriterium ist. Die Tabelle rechnet die Gesamtpunkte und die Rangfolge.</p>
+  <div class="table-wrap">
+  <table class="dec" id="wt">
+    <tr><th>Kriterium</th><th>Gewicht</th><th>A<br><small>Blitzblank<br>1,49 € / 500 ml</small></th><th>B<br><small>Ökoklar<br>2,29 € / 450 ml</small></th><th>C<br><small>Fettweg<br>0,79 € / 750 ml</small></th></tr>
+    <tr><td>Reinigungs&shy;kraft (fettige Teller)</td><td><input type="range" min="0" max="3" value="1" aria-label="Gewicht Reinigungskraft"> <output>1</output></td><td>4</td><td>4</td><td>2</td></tr>
+    <tr><td>Ergiebig&shy;keit (wie lange es reicht)</td><td><input type="range" min="0" max="3" value="1" aria-label="Gewicht Ergiebigkeit"> <output>1</output></td><td>3</td><td>4</td><td>2</td></tr>
+    <tr><td>Preis pro 100 ml</td><td><input type="range" min="0" max="3" value="1" aria-label="Gewicht Preis"> <output>1</output></td><td>3</td><td>2</td><td>5</td></tr>
+    <tr><td>Umwelt (Inhaltsstoffe, Verpackung)</td><td><input type="range" min="0" max="3" value="1" aria-label="Gewicht Umwelt"> <output>1</output></td><td>2</td><td>5</td><td>1</td></tr>
+    <tr class="sum"><th>Gesamtpunkte</th><th></th><th>12</th><th>15</th><th>10</th></tr>
+    <tr class="rank"><th>Platz</th><th></th><th>2</th><th>1</th><th>3</th></tr>
+  </table>
+  </div>
+  <p class="gg" id="wt-txt">Bei gleichem Gewicht: B „Ökoklar“ liegt vorn.</p>
+
+  <h4 class="no-print">🎯 Übung: Fair getestet?</h4>
+  <p class="no-print">Ist der Test so fair, oder verfälscht er das Ergebnis? <span class="score" id="ft-score" aria-live="polite"></span></p>
+  <div id="ft" class="no-print">
+    <div class="sort-item" data-answer="unfair"><p>a) Spülmittel A wird mit warmem, Spülmittel B mit kaltem Wasser getestet.</p><div class="sort-btns"></div><div class="sol"><strong>Unfair:</strong> Warmes Wasser löst Fett besser – die Bedingungen müssen gleich sein.</div></div>
+    <div class="sort-item" data-answer="fair"><p>b) Die Flaschen werden umgefüllt und nur mit A, B und C beschriftet.</p><div class="sort-btns"></div><div class="sol"><strong>Fair:</strong> Ein Blindtest verhindert, dass die Marke das Urteil beeinflusst.</div></div>
+    <div class="sort-item" data-answer="fair"><p>c) Für jeden Teller kommt genau 1 ml Spülmittel in 2 Liter Wasser.</p><div class="sort-btns"></div><div class="sol"><strong>Fair:</strong> Gleiche Mengen sind eine Grundregel jedes Tests.</div></div>
+    <div class="sort-item" data-answer="unfair"><p>d) Nur eine Person testet, und es ist ihre Lieblingsmarke.</p><div class="sort-btns"></div><div class="sol"><strong>Unfair:</strong> Mehrere Tester und verdeckte Marken machen das Ergebnis zuverlässiger.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein guter Warentest hat <strong>festgelegte, gewichtete Kriterien</strong>, <strong>gleiche Bedingungen</strong> für alle Proben, einen <strong>Bewertungsbogen</strong> und eine <strong>Ergebnistabelle</strong>. Alles wird dokumentiert, damit andere den Test nachvollziehen können.</div>
+
+  <h3>Deine Rechte beim Einkaufen</h3>
+  <div class="grid">
+    <div class="card"><h4>📦 Widerrufsrecht</h4><p>Online oder am Telefon gekauft? Dann kannst du den Kauf meist <strong>14 Tage</strong> lang ohne Grund widerrufen und die Ware zurückschicken.</p></div>
+    <div class="card"><h4>🛠️ Gewährleistung</h4><p>Ist neue Ware kaputt, muss der <strong>Händler</strong> sie reparieren oder ersetzen. Das gilt per Gesetz <strong>2 Jahre</strong> lang.</p></div>
+    <div class="card"><h4>📜 Garantie</h4><p>Eine <strong>freiwillige</strong> Zusage meist des <strong>Herstellers</strong>. Was sie umfasst, legt er selbst fest.</p></div>
+    <div class="card"><h4>🏷️ Kennzeichnung</h4><p>Verpackte Lebensmittel müssen u. a. Zutaten, Allergene und Haltbarkeit angeben. Textilien müssen die Fasern nennen.</p></div>
+  </div>
+
+  <h3>Siegel: Was steckt dahinter?</h3>
+  <p>Siegel sollen dir beim Einkaufen helfen. Tippe auf ein Siegel. <span class="gg">(Die Zeichen sind vereinfacht gezeichnet – die echten sehen anders aus.)</span></p>
+  <div class="seals" id="seals"></div>
+  <div class="infobox" id="seal-info" aria-live="polite"><strong>Tippe auf ein Siegel.</strong></div>
+  <div class="box achtung"><strong class="label">🔍 Prüfe jedes Siegel</strong>
+    <strong>Wer vergibt es?</strong> Eine unabhängige Stelle oder der Hersteller selbst? · <strong>Wer kontrolliert?</strong> · <strong>Sind die Regeln öffentlich?</strong> Erfindet ein Hersteller sein eigenes Zeichen („Premium-Qualität“), ist es ein <strong>Fantasie-Siegel</strong> ohne unabhängige Kontrolle.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Stiftung Warentest</strong> testet Produkte, <strong>Verbraucherzentralen</strong> beraten. Online-Käufe kannst du 14 Tage widerrufen, die Gewährleistung gilt 2 Jahre. Ein Siegel ist nur so gut wie die <strong>unabhängige Kontrolle</strong> dahinter.</div>
+
+  <h3 class="no-print">🎯 Übung: Ordne die Bedeutung zu</h3>
+  <p class="no-print"><span class="score" id="sz-score" aria-live="polite"></span></p>
+  <div class="table-wrap no-print">
+  <table class="stab" id="sz">
+    <tr><th>Siegel / Zeichen</th><th>Was bedeutet es?</th></tr>
+    <tr><td>Fairtrade</td><td><select data-ok="fair"></select></td></tr>
+    <tr><td>Blauer Engel</td><td><select data-ok="umwelt"></select></td></tr>
+    <tr><td>EU-Bio-Logo</td><td><select data-ok="bio"></select></td></tr>
+    <tr><td>EU-Energielabel</td><td><select data-ok="energie"></select></td></tr>
+    <tr><td>CE-Zeichen</td><td><select data-ok="ce"></select></td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 7 HAUSHALT ============ -->
+<section id="haushalt">
+  <h2><span class="num">7</span> Nachhaltig im eigenen Haushalt</h2>
+  <p><strong>Nachhaltig</strong> heißt: so leben, dass auch Menschen in anderen Ländern und künftige Generationen noch gut leben können. Im Haushalt geht es um <strong>Energie, Wasser, Müll</strong> und <strong>Lebensmittel</strong>.</p>
+
+  <h3>Das EU-Energielabel</h3>
+  <p>Das Label zeigt, wie viel Strom ein Gerät braucht – zum Beispiel bei Kühlschrank, Waschmaschine, Geschirrspüler, Fernseher und Lampen. Seit 2021 gilt wieder die Skala <strong>A bis G</strong>, seit 2025 gibt es das Label auch für neue Smartphones und Tablets. Tippe auf einen Teil des Labels.</p>
+  <div class="elwrap">
+    <svg class="el" id="el" viewBox="0 0 300 450" role="group" aria-label="EU-Energielabel eines Kühlschranks, vereinfacht">
+      <rect class="frame" x="2" y="2" width="296" height="446" rx="6"/>
+      <rect class="euband" x="2" y="2" width="296" height="52" rx="6"/>
+      <text class="wt" x="20" y="36" font-size="22">ENERG</text>
+      <text class="wt" x="108" y="36" font-size="14">· vereinfacht</text>
+      <g class="hot" data-k="qr" tabindex="0" role="button" aria-label="QR-Code"><rect class="hl" x="226" y="58" width="68" height="70"/>
+        <rect x="234" y="64" width="54" height="54" fill="#fff" stroke="#0b1526" stroke-width="2"/>
+        <path d="M238 68h14v14h-14z M270 68h14v14h-14z M238 100h14v14h-14z M258 72h6v6h-6z M262 86h8v8h-8z M274 92h6v6h-6z M256 102h6v10h-6z M270 104h12v6h-12z" fill="#0b1526"/></g>
+      <g class="hot" data-k="name" tabindex="0" role="button" aria-label="Hersteller und Modell"><rect class="hl" x="8" y="58" width="212" height="70"/>
+        <text class="txt" x="18" y="86" font-size="15" font-weight="700">Hersteller: Kühlmax</text>
+        <text class="txt" x="18" y="110" font-size="14">Modell: KM 360</text></g>
+      <g class="hot" data-k="skala" tabindex="0" role="button" aria-label="Skala A bis G"><rect class="hl" x="8" y="134" width="190" height="186"/></g>
+      <g id="el-scale"></g>
+      <g class="hot" data-k="klasse" tabindex="0" role="button" aria-label="Energieeffizienzklasse des Geräts"><rect class="hl" x="200" y="134" width="94" height="186"/>
+        <path d="M222 227 L240 209 H290 V245 H240 Z" fill="#0b1526"/><text class="wt" x="264" y="237" font-size="26" text-anchor="middle">D</text></g>
+      <path class="ln" d="M8 326 H292"/>
+      <g class="hot" data-k="kwh" tabindex="0" role="button" aria-label="Energieverbrauch pro Jahr"><rect class="hl" x="8" y="330" width="284" height="44"/>
+        <text class="txt" x="150" y="361" font-size="26" font-weight="800" text-anchor="middle">178 kWh/annum</text></g>
+      <path class="ln" d="M8 378 H292"/>
+      <g class="hot" data-k="vol" tabindex="0" role="button" aria-label="Fassungsvermögen"><rect class="hl" x="8" y="382" width="186" height="60"/>
+        <text class="txt" x="20" y="404" font-size="13">❄ Gefrierteil</text><text class="txt" x="20" y="426" font-size="17" font-weight="800">86 L</text>
+        <text class="txt" x="106" y="404" font-size="13">Kühlteil</text><text class="txt" x="106" y="426" font-size="17" font-weight="800">232 L</text></g>
+      <g class="hot" data-k="db" tabindex="0" role="button" aria-label="Geräusch"><rect class="hl" x="198" y="382" width="94" height="60"/>
+        <text class="txt" x="244" y="404" font-size="13" text-anchor="middle">🔊 Geräusch</text><text class="txt" x="244" y="426" font-size="17" font-weight="800" text-anchor="middle">35 dB</text></g>
+    </svg>
+    <div>
+      <div class="infobox" id="el-info" aria-live="polite"><strong>Tippe auf einen Teil des Labels.</strong> Alle Werte sind Beispielwerte.</div>
+      <h4>💶 Rechner: Was kostet der Strom?</h4>
+      <p class="gg">Vergleich mit einem sparsameren Gerät der Klasse B (Beispiel: 120 kWh pro Jahr). Strompreis und Nutzungsdauer stellst du selbst ein.</p>
+      <div class="calc">
+        <label>Strompreis (Cent/kWh)<input type="range" id="c-preis" min="20" max="50" step="1" value="35"><output id="o-preis">35</output></label>
+        <label>Nutzungsdauer (Jahre)<input type="range" id="c-jahre" min="5" max="15" step="1" value="10"><output id="o-jahre">10</output></label>
+      </div>
+      <p class="calc-res" id="c-res" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Das EU-Energielabel ordnet Geräte von <strong>A (sehr sparsam)</strong> bis <strong>G (verbraucht viel)</strong>. Wichtig ist der <strong>Verbrauch in kWh</strong>: Ein sparsames Gerät kann teurer sein und trotzdem über die Jahre Geld sparen.</div>
+
+  <h3>Energie, Wasser, Müll – was du tun kannst</h3>
+  <div class="grid">
+    <div class="card"><h4>⚡ Energie</h4><ul><li>Geräte ganz ausschalten statt Standby</li><li>Waschmaschine voll beladen, niedrige Temperatur</li><li>Stoßlüften statt Fenster kippen</li></ul></div>
+    <div class="card"><h4>💧 Wasser</h4><ul><li>duschen statt baden</li><li>Wasser beim Zähneputzen abdrehen</li><li>Geschirrspüler erst voll laufen lassen</li></ul></div>
+    <div class="card"><h4>🗑️ Müll</h4><ul><li>vermeiden: Mehrweg, Brotdose, Einkaufstasche</li><li>wiederverwenden und reparieren</li><li>trennen, damit recycelt werden kann</li></ul></div>
+  </div>
+
+  <h3>Lebensmittel retten</h3>
+  <p>In Deutschland fielen im Jahr 2022 rund 11 Millionen Tonnen Lebensmittelabfälle an. Mehr als die Hälfte davon (58 %) stammte aus <strong>privaten Haushalten</strong> – rund 75 kg pro Person und Jahr. <span class="gg">(Quelle: Umweltbundesamt, Daten für 2022)</span></p>
+  <div class="dates">
+    <figure><svg class="pack" viewBox="0 0 240 130" aria-hidden="true"><rect class="box1" x="20" y="10" width="200" height="110" rx="12"/><text class="t" x="120" y="44" font-size="18">🥛 Joghurt</text><rect class="stamp" x="28" y="62" width="184" height="42" rx="6"/><text class="s" x="120" y="80" font-size="12">mindestens haltbar bis</text><text class="t" x="120" y="98" font-size="14">Datum auf dem Deckel</text></svg>
+      <figcaption><b>Mindesthaltbarkeitsdatum (MHD)</b> – „mindestens haltbar bis“: Bis dahin garantiert der Hersteller Geschmack und Qualität. Danach ist das Lebensmittel oft noch gut: <strong>anschauen, riechen, probieren</strong>.</figcaption></figure>
+    <figure><svg class="pack" viewBox="0 0 240 130" aria-hidden="true"><rect class="box1" x="20" y="10" width="200" height="110" rx="12"/><text class="t" x="120" y="44" font-size="18">🥩 Hackfleisch</text><rect class="stamp" x="28" y="62" width="184" height="42" rx="6"/><text class="s" x="120" y="80" font-size="12">zu verbrauchen bis</text><text class="t" x="120" y="98" font-size="14">Datum auf der Packung</text></svg>
+      <figcaption><b>Verbrauchsdatum</b> – „zu verbrauchen bis“: steht auf leicht verderblichen Lebensmitteln wie Hackfleisch oder frischem Fisch. Nach dem Datum <strong>nicht mehr essen</strong>.</figcaption></figure>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>🛒 Planen</h4><p>Einkaufszettel schreiben, Vorräte prüfen, nicht hungrig einkaufen.</p></div>
+    <div class="card"><h4>❄️ Lagern</h4><p>Richtig kühlen, Älteres nach vorn stellen, Reste einfrieren.</p></div>
+    <div class="card"><h4>🍳 Verwerten</h4><p>Reste-Essen kochen, Portionen passend wählen, Übriges teilen.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Nach dem <strong>MHD</strong> erst prüfen, dann entscheiden. Nach dem <strong>Verbrauchsdatum</strong> wegwerfen. Gut planen und richtig lagern spart Geld und schont die Umwelt.</div>
+
+  <h3 class="no-print">🎯 Übung: Sortiermaschine – nachhaltig oder nicht?</h3>
+  <p class="no-print">Tippe auf die richtige Kiste. <span class="score" id="sorter-score" aria-live="polite"></span></p>
+  <div class="no-print">
+    <div class="sorter-card" id="sorter-card"></div>
+    <div class="bins" id="bins">
+      <div class="bin"><button type="button" data-g="j">🌱 nachhaltig</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="n">⚠️ nicht nachhaltig</button><ul></ul></div>
+    </div>
+    <div class="flow-ctl" style="margin-top:.6rem"><button type="button" class="btn" id="sorter-reset">Neu starten</button></div>
+  </div>
+</section>
+
+<!-- ============ 8 EINE WELT ============ -->
+<section id="einewelt">
+  <h2><span class="num">8</span> Arme Welt – reiche Welt – Eine Welt</h2>
+  <div class="grid">
+    <div class="card"><h4>🍚 Arme Welt</h4><p>Im Jahr 2025 hungerten weltweit rund <strong>645 Millionen Menschen</strong> – etwa jeder 13. Mensch. Besonders betroffen sind Länder in Afrika und Asien. <span class="gg">(Quelle: Welternährungsbericht der Vereinten Nationen 2026)</span></p>
+      <p><strong>Ursachen:</strong> Armut, Kriege und Konflikte, Dürren und Überschwemmungen durch den Klimawandel, hohe Lebensmittelpreise.</p></div>
+    <div class="card"><h4>🍔 Reiche Welt</h4><p>Hier gibt es mehr als genug. Viele Menschen essen zu viel, zu süß und zu fett. Gleichzeitig landen viele Lebensmittel im Müll. Für Futtermittel wie Soja, für Kaffee, Kakao und Bananen werden Flächen in ärmeren Ländern genutzt.</p></div>
+    <div class="card"><h4>🌍 Eine Welt</h4><p>Alle Länder hängen zusammen: Was wir kaufen, wirkt sich anderswo aus – auf Löhne, Wasser, Böden und Klima. Fairer Handel, weniger Verschwendung und ein bewusster Lebensstil helfen.</p></div>
+  </div>
+  <h3>Grundnahrungsmittel in anderen Ländern</h3>
+  <p>Ein <strong>Grundnahrungsmittel</strong> liefert den größten Teil der Nahrungsenergie. Was das ist, hängt davon ab, was im Land gut wächst.</p>
+  <div class="staple">
+    <div><span class="e">🍚</span><b>Reis</b>Süd- und Ostasien, z. B. Indien, China, Japan</div>
+    <div><span class="e">🌽</span><b>Mais</b>Mexiko (Tortillas), Ost- und Südafrika (Maisbrei, z. B. Ugali in Kenia)</div>
+    <div><span class="e">🌾</span><b>Hirse</b>Sahelzone in Afrika: wächst auch bei wenig Regen</div>
+    <div><span class="e">🥔</span><b>Maniok</b>Afrika und Südamerika: Knolle, wird gekocht oder zu Mehl</div>
+    <div><span class="e">🍞</span><b>Weizen und Kartoffeln</b>Europa, also auch bei uns</div>
+  </div>
+  <h3>Lebensstil und Konsumgewohnheiten</h3>
+  <p>Dein <strong>Lebensstil</strong> zeigt sich darin, was, wie viel und wie oft du kaufst. Der <strong>ökologische Fußabdruck</strong> rechnet aus, wie viel Fläche der Erde nötig ist, um alles herzustellen, was ein Mensch verbraucht. Menschen in reichen Ländern hinterlassen einen viel größeren Fußabdruck als Menschen in armen Ländern. Mit Online-Rechnern kannst du deinen eigenen Fußabdruck schätzen.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Hunger hat Ursachen wie <strong>Armut, Kriege und Klimawandel</strong> – nicht fehlende Lebensmittel auf der Welt. Unser Konsum hängt mit dem Leben in anderen Ländern zusammen: <strong>Eine Welt</strong>.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <h3>🎯 Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf deine Antwort. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div id="rf">
+    <div class="sort-item" data-answer="falsch"><p>a) Ein Bedürfnis wird zum Bedarf, sobald man es in der Werbung sieht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Zum Bedarf wird ein Bedürfnis, wenn man auch das <em>Geld</em> dafür hat.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Influencer müssen bezahlte Beiträge als Werbung kennzeichnen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Sonst täuschen sie ihre Follower.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Die Angabe „Größen 36–46“ ist manipulierende Werbung.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Das ist eine überprüfbare Tatsache – informierende Werbung.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Nach dem Mindesthaltbarkeitsdatum ist ein Lebensmittel oft noch genießbar.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Anschauen, riechen, probieren. Anders beim Verbrauchsdatum.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) Das CE-Zeichen ist ein Gütesiegel für besonders gute Qualität.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Mit dem CE-Zeichen erklärt der Hersteller nur, dass das Produkt die EU-Vorschriften einhält.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) Online gekaufte Ware kann man meist 14 Tage lang ohne Grund zurückschicken.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Das ist das Widerrufsrecht.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>g) Auf dem Energielabel bedeutet G „sehr sparsam“.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> A ist sehr sparsam, G verbraucht viel.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>h) Die Stiftung Warentest nimmt keine Werbung an.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> So bleibt sie unabhängig.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>i) Weltweit hungern Menschen vor allem, weil es auf der Erde zu wenig Lebensmittel gibt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Ursachen sind vor allem Armut, Kriege und Klimafolgen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>j) Mehr als die Hälfte der Lebensmittelabfälle in Deutschland entsteht in privaten Haushalten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> 2022 waren es 58 % (Umweltbundesamt).</div></div>
+  </div>
+
+  <h3>🎯 Lückentext</h3>
+  <p class="no-print">Wähle das passende Wort. <span class="score" id="gap-score" aria-live="polite"></span></p>
+  <div id="gap" class="gap-text">
+    <p>Werbung nach dem
+      <select data-ok="AIDA"><option value="">…</option><option>AIDA</option><option>MHD</option><option>CE</option></select>-Prinzip weckt zuerst Aufmerksamkeit. Werbung, die überprüfbare Tatsachen nennt, heißt
+      <select data-ok="informierend"><option value="">…</option><option>manipulierend</option><option>informierend</option><option>nachhaltig</option></select>.
+      Ein sehr billiges Produkt, das Kunden in den Laden locken soll, ist ein
+      <select data-ok="Lockangebot"><option value="">…</option><option>Streichpreis</option><option>Lockangebot</option><option>Garantie</option></select>.
+      Produkte testet unabhängig die
+      <select data-ok="Stiftung Warentest"><option value="">…</option><option>Verbraucherzentrale</option><option>Stiftung Warentest</option><option>Werbeagentur</option></select>.
+      Das Energielabel reicht von A bis
+      <select data-ok="G"><option value="">…</option><option>E</option><option>G</option><option>K</option></select>.
+      Wenn eine Ware kaputt ist, gilt beim Händler 2 Jahre lang die
+      <select data-ok="Gewährleistung"><option value="">…</option><option>Gewährleistung</option><option>Garantie</option><option>Kennzeichnung</option></select>.</p>
+  </div>
+
+  <h3>Fragen zum Aufklappen</h3>
+  <details><summary>1. Erkläre den Unterschied zwischen Bedürfnis, Bedarf und Nachfrage.</summary>
+    <div class="loesung">Ein Bedürfnis ist ein Wunsch, weil etwas fehlt. Hat man das Geld, um es zu erfüllen, wird es zum Bedarf. Kauft man wirklich, entsteht Nachfrage am Markt.</div></details>
+  <details><summary>2. Nenne vier Einflussfaktoren auf das Kaufverhalten.</summary>
+    <div class="loesung">Z. B. Geld, Bedürfnisse, Familie, Freunde, Werbung und Influencer, Trends und Mode, eigene Werte, Ort des Einkaufs.</div></details>
+  <details><summary>3. Beschreibe eine gewollte und eine ungewollte Folge von Fast Fashion.</summary>
+    <div class="loesung">Gewollt: billige, modische Kleidung für alle; Arbeitsplätze in Nähfabriken. Ungewollt: niedrige Löhne und schlechte Arbeitsbedingungen, viel Wasser und Chemikalien, Berge von Altkleidern.</div></details>
+  <details><summary>4. Erkläre den Unterschied zwischen informierender und manipulierender Werbung an je einem Beispiel.</summary>
+    <div class="loesung">Informierend: nennt überprüfbare Tatsachen, z. B. Preis, Material, Energieverbrauch. Manipulierend: spricht Gefühle an oder macht Druck, z. B. „Nur noch heute!“ oder ein Star, der sagt „Ohne das geht nichts“.</div></details>
+  <details><summary>5. Warum ist ein Rabatt-Countdown ein Trick?</summary>
+    <div class="loesung">Er erzeugt Zeitdruck. Du sollst schnell kaufen, ohne Preise zu vergleichen oder zu überlegen, ob du das Produkt brauchst.</div></details>
+  <details><summary>6. Worin unterscheiden sich Gewährleistung und Garantie?</summary>
+    <div class="loesung">Die Gewährleistung ist gesetzlich vorgeschrieben: Der Händler haftet 2 Jahre für Mängel. Die Garantie ist eine freiwillige Zusage, meist vom Hersteller, mit eigenen Bedingungen.</div></details>
+  <details><summary>7. Welche drei Fragen helfen, ein Siegel zu prüfen?</summary>
+    <div class="loesung">Wer vergibt das Siegel (unabhängig oder Hersteller)? Wer kontrolliert die Einhaltung? Sind die Regeln öffentlich und nachvollziehbar?</div></details>
+  <details><summary>8. Warum kann ein teurer Kühlschrank der Klasse B günstiger sein als ein billiger der Klasse D?</summary>
+    <div class="loesung">Er braucht weniger Strom. Über viele Jahre spart man so mehr Stromkosten, als das Gerät beim Kauf mehr gekostet hat.</div></details>
+  <details><summary>9. Erkläre am Smartphone, was „Eine Welt“ bedeutet.</summary>
+    <div class="loesung">Rohstoffe kommen z. B. aus dem Kongo, gebaut wird in Asien, gekauft in Deutschland, Elektroschrott landet teils in Ghana. Unser Kauf hat Folgen für Menschen und Umwelt in anderen Ländern.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Bedürfnis, Bedarf und Nachfrage unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann mindestens vier Einflussfaktoren auf mein Kaufverhalten nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann für Lebensmittel, Kleidung und Smart Home je eine gewollte und eine ungewollte Folge nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann am Weg eines Smartphones globale Auswirkungen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann das AIDA-Prinzip erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann informierende und manipulierende Werbung unterscheiden und Tricks wie Countdown, Lockangebot und Influencer-Werbung erkennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit einer Entscheidungstabelle Produkte vergleichen und meine Entscheidung begründen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Stiftung Warentest, Verbraucherzentralen, Widerrufsrecht und Gewährleistung.</label></li>
+    <li><label><input type="checkbox"> Ich kann einen einfachen Warentest planen (Kriterien, gleiche Bedingungen, Bewertungsbogen), auswerten und dokumentieren.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Bedeutung von Fairtrade, Blauem Engel, EU-Bio-Logo, Energielabel und CE-Zeichen erklären und Siegel prüfen.</label></li>
+    <li><label><input type="checkbox"> Ich kann das EU-Energielabel lesen.</label></li>
+    <li><label><input type="checkbox"> Ich kann MHD und Verbrauchsdatum unterscheiden und Tipps gegen Lebensmittelverschwendung nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Ursachen von Hunger nennen und erklären, was „Eine Welt“ bedeutet.</label></li>
+  </ul>
+</section>
+
+<!-- ============ HINWEISE ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Hinweise und Quellen</h2>
+  <p class="gg">Inhalte nach dem Fachlehrplan Sekundarschule Hauswirtschaft Sachsen-Anhalt (2019), Kompetenzschwerpunkt „Haushaltsführung und Ressourcennutzung im Zeitalter moderner Technologien und der Globalisierung bewerten“ (Schuljahrgänge 9/10). Lebensmittelabfälle: Umweltbundesamt, Daten für 2022. Hunger: Welternährungsbericht der Vereinten Nationen (FAO u. a.), Ausgabe 2026, Zahlen für 2025. Werbeanzeige, Kopfhörer, Kühlschrank und Etiketten sind ausgedacht; Energielabel und Siegel sind vereinfacht gezeichnet. Die Smartphone-Route ist ein vereinfachtes, typisches Beispiel.</p>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Hauswirtschaft</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function clickable(g, fn) {
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+
+  // ---------- 1) influence factors (radial figure) ----------
+  var FAK = [
+    { k: "geld", ic: "💶", n: "Geld", t: "Taschengeld, Ferienjob oder Einkommen der Familie: Was du dir leisten kannst, begrenzt jeden Kauf." },
+    { k: "beduerfnis", ic: "💭", n: "Bedürfnisse", t: "Hunger, Durst, Wärme – aber auch Wünsche nach Spaß, Anerkennung oder Sicherheit." },
+    { k: "familie", ic: "👨‍👩‍👧", n: "Familie", t: "Was zu Hause gekauft wird, prägt dich. Viele bleiben bei den Marken ihrer Eltern." },
+    { k: "freunde", ic: "👫", n: "Freunde", t: "Man will dazugehören. Gruppendruck kann dazu führen, dass du etwas kaufst, nur weil es alle haben." },
+    { k: "werbung", ic: "📣", n: "Werbung", t: "Plakate, Spots, Influencer und Werbung in Apps wecken Wünsche, die du vorher nicht hattest." },
+    { k: "trends", ic: "📈", n: "Trends", t: "Mode und Trends ändern sich schnell. Was gestern angesagt war, wirkt heute alt." },
+    { k: "werte", ic: "🌱", n: "Werte", t: "Dir ist Umwelt, Tierwohl oder Fairness wichtig? Dann kaufst du anders, z. B. Bio, Fairtrade oder gebraucht." },
+    { k: "ort", ic: "🏬", n: "Einkaufsort", t: "Läden sind geplant: Musik, Duft, teure Ware in Augenhöhe, Süßes an der Kasse. Online locken Empfehlungen und Ein-Klick-Kauf." }
+  ];
+  var rad = $("#rad"), cx = 230, cy = 200, R = 150;
+  FAK.forEach(function (f, i) {
+    var a = -Math.PI / 2 + i * 2 * Math.PI / FAK.length;
+    f.x = cx + R * Math.cos(a) * 1.18; f.y = cy + R * Math.sin(a);
+    el("line", { "class": "spoke", x1: cx, y1: cy, x2: f.x, y2: f.y }, rad);
+  });
+  el("circle", { "class": "ctr", cx: cx, cy: cy, r: 54 }, rad);
+  var c1 = el("text", { "class": "ctrt", x: cx, y: cy - 4 }, rad); c1.textContent = "🛒 Kauf-";
+  var c2 = el("text", { "class": "ctrt", x: cx, y: cy + 16 }, rad); c2.textContent = "entscheidung";
+  var radInfo = $("#rad-info");
+  FAK.forEach(function (f) {
+    var g = el("g", { "class": "hot", tabindex: "0", role: "button", "aria-label": f.n }, rad);
+    el("circle", { "class": "nc", cx: f.x, cy: f.y, r: 42 }, g);
+    var t1 = el("text", { "class": "ni", x: f.x, y: f.y + 2 }, g); t1.textContent = f.ic;
+    var t2 = el("text", { "class": "nl", x: f.x, y: f.y + 24 }, g); t2.textContent = f.n;
+    clickable(g, function () {
+      $$("#rad .hot").forEach(function (o) { o.classList.toggle("sel", o === g); });
+      radInfo.innerHTML = "<strong>" + f.ic + " " + f.n + "</strong><br>" + f.t;
+    });
+  });
+
+  // ---------- select exercises ----------
+  function fill(sel, opts) { opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); }); }
+  function selGroup(boxSel, scoreSel) {
+    var sels = $$(boxSel + " select"), score = $(scoreSel);
+    function upd() {
+      var right = 0, done = 0;
+      sels.forEach(function (s) {
+        var val = s.value; s.classList.remove("ok", "bad");
+        if (val === "") return;
+        done++;
+        if (val === s.getAttribute("data-ok")) { right++; s.classList.add("ok"); } else s.classList.add("bad");
+      });
+      score.textContent = done ? right + " von " + sels.length + " richtig" + (right === sels.length ? " – super! 🎉" : "") : "";
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  }
+  var OPT_FAK = [["", "… bitte wählen"]].concat(FAK.map(function (f) { return [f.k, f.n]; }));
+  $$("#fak select").forEach(function (s, i) { fill(s, OPT_FAK); s.setAttribute("aria-label", "Situation " + (i + 1)); });
+  selGroup("#fak", "#fak-score");
+
+  // ---------- binary choice items (gewollt/ungewollt, richtig/falsch, ad) ----------
+  function binary(items, labels, scoreEl, onPick) {
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      scoreEl.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it, idx) {
+      var box = $(".sort-btns", it);
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0"; // only the first attempt counts
+          if (ok) it.classList.add("done");
+          if (onPick) onPick(idx, ok);
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  }
+  binary($$("#gu .sort-item"), ["gewollt", "ungewollt"], $("#gu-score"));
+  binary($$("#rf .sort-item"), ["richtig", "falsch"], $("#rf-score"));
+
+  // ---------- 2) trend tabs (print shows all panels) ----------
+  var tabs = $$("#tabs button");
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      tabs.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); $("#" + o.dataset.t).hidden = o !== b; });
+    });
+  });
+
+  // ---------- 3) smartphone trip: frame(t) is a pure function of t in [0,1] ----------
+  // equirectangular projection of the base map: x = (lon + 20) * 3.6, y = (62 - lat) * 3.6
+  function P(lon, lat) { return [(lon + 20) * 3.6, (62 - lat) * 3.6]; }
+  var S = {
+    kongo: P(25.5, -10.7), china1: P(114, 27), taiwan: P(121, 24.8), china2: P(113.6, 34.7),
+    frankfurt: P(8.6, 50.0), magdeburg: P(11.6, 52.1), accra: P(-0.2, 5.55)
+  };
+  var mapSvg = $("#map"), gLegs = $(".legs", mapSvg), gSt = $(".stations", mapSvg), mk = $(".mk", mapSvg), mkText = $(".mk text", mapSvg);
+  var STN = [
+    { p: S.kongo, b: S.kongo, lab: "DR Kongo", lx: 150, ly: 250, a: "end" },
+    { p: S.china1, b: [452, 150], lab: "", lx: 0, ly: 0, a: "middle" },
+    { p: S.taiwan, b: [498, 166], lab: "Taiwan", lx: 516, ly: 192, a: "end" },
+    { p: S.china2, b: [452, 82], lab: "China", lx: 470, ly: 66, a: "middle" },
+    { p: S.frankfurt, b: [84, 58], lab: "Frankfurt", lx: 68, ly: 63, a: "end" },
+    { p: S.magdeburg, b: [140, 28], lab: "Sachsen-Anhalt", lx: 156, ly: 33, a: "start" },
+    { p: S.accra, b: S.accra, lab: "Ghana", lx: 86, ly: 214, a: "start" }
+  ];
+  function curve(a, b, bend) {
+    var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+    var qx = mx - dy * bend, qy = my + dx * bend, out = [];
+    for (var k = 0; k <= 24; k++) { var u = k / 24; out.push([(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * qx + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * qy + u * u * b[1]]); }
+    return out;
+  }
+  function geo(list) { return list.map(function (q) { return P(q[0], q[1]); }); }
+  // sea route Kongo -> Dar es Salaam -> Indian Ocean -> Strait of Malacca -> South China Sea -> China
+  var SEA1 = [S.kongo].concat(geo([[39.3, -6.8], [45.3, -4.7], [63.3, 2.3], [80.6, 4], [94, 6.2], [99, 5.5], [101.5, 2.8], [104.5, 1.0], [107, 5], [110, 10], [113, 17], [114, 21.5]])).concat([S.china1]);
+  // ship from Hamburg around Western Europe and West Africa to Ghana
+  var SEA2 = [S.magdeburg].concat(geo([[10, 53.55], [7, 54], [3, 52.5], [-2, 50.2], [-6, 48.8], [-10, 44], [-10.5, 38], [-11, 32], [-15, 27], [-19, 21], [-19, 13], [-15, 8], [-9, 4.1], [-3, 4.2]])).concat([S.accra]);
+  var LEGS = [
+    { pts: SEA1, ic: "🚢", land: 1 }, // first segment (mine -> port) by truck
+    { pts: curve(S.china1, S.taiwan, 0.3), ic: "🚢" },
+    { pts: curve(S.taiwan, S.china2, -0.3), ic: "✈️" },
+    { pts: curve(S.china2, S.frankfurt, 0.12), ic: "✈️" },
+    { pts: [S.frankfurt, S.magdeburg], ic: "🚚" },
+    { pts: SEA2, ic: "🚢", bad: true }
+  ];
+  var ICONS = ["⛏️", "🏭", "🔬", "🔧", "📦", "📱", "🗑️"];
+  function dPath(pts) { return "M" + pts.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join(" L"); }
+  LEGS.forEach(function (L) {
+    L.el = el("path", { "class": "leg" + (L.bad ? " bad" : ""), d: dPath(L.pts) }, gLegs);
+    L.len = L.el.getTotalLength();
+    if (L.land) { var a = L.pts[0], b = L.pts[L.land]; L.landLen = Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1])); }
+  });
+  STN.forEach(function (s) {
+    el("circle", { "class": "dot", cx: s.p[0], cy: s.p[1], r: 3.5 }, gSt);
+    if (s.b !== s.p) el("line", { "class": "lead", x1: s.p[0], y1: s.p[1], x2: s.b[0], y2: s.b[1] }, gSt);
+  });
+  STN.forEach(function (s, i) {
+    var g = el("g", { "class": "badge" }, gSt);
+    el("circle", { cx: s.b[0], cy: s.b[1], r: 11 }, g);
+    var t = el("text", { x: s.b[0], y: s.b[1] + 5 }, g); t.textContent = i + 1;
+    s.badge = g;
+    if (s.lab) { s.text = el("text", { "class": "plab", x: s.lx, y: s.ly, "text-anchor": s.a }, gSt); s.text.textContent = s.lab; }
+  });
+  gSt.parentNode.appendChild(mk); // marker on top
+  // schedule: dwell 1 unit at every station, travel proportional to length (min 0.5)
+  var SCHED = [], TOT = 0;
+  STN.forEach(function (s, i) {
+    SCHED.push({ st: i, a: TOT, d: 1 }); TOT += 1;
+    if (i < LEGS.length) { var d = Math.max(0.5, LEGS[i].len / 120); SCHED.push({ leg: i, a: TOT, d: d }); TOT += d; }
+  });
+  var CHINA = [1, 3]; // both stations in China share the label
+  function frame(t) {
+    var u = clamp(t, 0, 1) * TOT, cur = SCHED[SCHED.length - 1];
+    for (var k = 0; k < SCHED.length; k++) if (u >= SCHED[k].a && u <= SCHED[k].a + SCHED[k].d) { cur = SCHED[k]; break; }
+    var stage, pos, ic;
+    if (cur.leg === undefined) { stage = cur.st; pos = STN[stage].p; ic = ICONS[stage]; }
+    else {
+      var L = LEGS[cur.leg], f = (u - cur.a) / cur.d, pt = L.el.getPointAtLength(f * L.len);
+      stage = cur.leg; pos = [pt.x, pt.y]; ic = L.landLen && f * L.len < L.landLen ? "🚚" : L.ic;
+    }
+    LEGS.forEach(function (L, i) {
+      var f = cur.leg === undefined ? (i < cur.st ? 1 : 0) : (i < cur.leg ? 1 : i === cur.leg ? (u - cur.a) / cur.d : 0);
+      L.el.style.strokeDasharray = L.len.toFixed(1) + " " + L.len.toFixed(1);
+      L.el.style.strokeDashoffset = (L.len * (1 - f)).toFixed(1);
+    });
+    var reached = cur.leg === undefined ? cur.st : cur.leg;
+    STN.forEach(function (s, i) {
+      s.badge.classList.toggle("done", i <= reached);
+      s.badge.classList.toggle("cur", i === stage && cur.leg === undefined);
+      if (s.text) s.text.classList.toggle("cur", i === stage || (i === 3 && CHINA.indexOf(stage) >= 0));
+    });
+    mk.setAttribute("transform", "translate(" + pos[0].toFixed(1) + " " + pos[1].toFixed(1) + ")");
+    mk.setAttribute("data-stage", stage);
+    mkText.textContent = ic;
+    return { stage: stage, moving: cur.leg !== undefined };
+  }
+  // static end image for printing (does not depend on beforeprint)
+  frame(1);
+  var printCopy = mapSvg.cloneNode(true);
+  printCopy.removeAttribute("id"); printCopy.removeAttribute("aria-label"); printCopy.setAttribute("aria-hidden", "true");
+  var pw = document.createElement("div"); pw.className = "figwrap fig-map print-only"; pw.appendChild(printCopy);
+  $(".anim").insertBefore(pw, $(".anim-ctl"));
+
+  var tripLis = $$("#trip li"), cap = $("#an-cap"), slider = $("#an-t"), btn = $("#an-play");
+  var TRIP_TXT = tripLis.map(function (li) { return li.textContent; });
+  var T = 0, playing = false, last = 0, shownKey = "", DUR = 26000, NST = STN.length;
+  function show(t) {
+    var r = frame(t), key = r.stage + (r.moving ? "m" : "");
+    if (key !== shownKey) {
+      shownKey = key;
+      tripLis.forEach(function (li, k) { li.classList.toggle("now", k === r.stage); li.classList.toggle("todo", k > r.stage); });
+      cap.textContent = (r.moving ? "Unterwegs nach Station " + (r.stage + 2) + " … " : "Station " + (r.stage + 1) + " von " + NST + ": " + TRIP_TXT[r.stage]);
+    }
+    slider.value = Math.round(t * 1000);
+  }
+  function tick(now) {
+    if (!playing) return;
+    T = Math.min(1, T + (now - last) / DUR); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  btn.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) { T = 0; if (reduce) { show(0); btn.textContent = "▶ Nächste Station"; return; } }
+    if (reduce) { // reduced motion: jump from station to station instead of animating
+      var r = frame(T), next = Math.min(NST - 1, r.stage + 1);
+      for (var k = 0; k < SCHED.length; k++) if (SCHED[k].st === next) { T = (SCHED[k].a + 0.5) / TOT; break; }
+      if (r.stage === NST - 1 && !r.moving) T = 1;
+      show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Nächste Station"; return;
+    }
+    playing = true; btn.textContent = "❚❚ Pause"; last = performance.now();
+    requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  show(0);
+  btn.textContent = "▶ Start";
+
+  // ---------- 4) advertisement analysis ----------
+  var AD = [
+    { x: 350, y: 22, a: "manipulierend", q: "„NUR HEUTE! Endet in 00:59:12“", s: "Zeitdruck (Rabatt-Countdown): Du sollst schnell kaufen, ohne zu vergleichen." },
+    { x: 322, y: 112, a: "manipulierend", q: "„Sei wie die Stars. Sei unaufhaltsam.“", s: "Spricht Gefühle und Wünsche an (Image), sagt nichts Überprüfbares über den Schuh." },
+    { x: 326, y: 165, a: "manipulierend", q: "Influencerin @mia.moves: „Ohne die geh ich nicht mehr raus!“", s: "Ein Vorbild macht Lust auf das Produkt. Korrekt: Der Beitrag ist als #Werbung gekennzeichnet – die Aussage bleibt trotzdem Gefühl, keine Information." },
+    { x: 146, y: 224, a: "informierend", q: "„59,99 € · Größen 36–46 · Farbe Weiß/Orange“", s: "Preis, Größen und Farbe sind überprüfbare Tatsachen." },
+    { x: 300, y: 240, a: "manipulierend", q: "„statt 149,99 € – Du sparst 60 %!“", s: "Streichpreis: Der hohe alte Preis lässt das Angebot günstig wirken. Ob es ihn je gab, ist unklar." },
+    { x: 498, y: 262, a: "manipulierend", q: "„Nur noch 3 Paar da!“", s: "Knappheit erzeugt Angst, etwas zu verpassen." },
+    { x: 420, y: 312, a: "informierend", q: "„Obermaterial: 70 % recyceltes Polyester · Sohle: Gummi“", s: "Materialangaben sind überprüfbare Tatsachen." },
+    { x: 280, y: 345, a: "informierend", q: "„Versand kostenlos · 30 Tage Rückgabe“", s: "Lieferbedingungen und Rückgabe sind überprüfbare Tatsachen." }
+  ];
+  var adq = $("#adq"), gm = $("#ad .marks"), adInfo = $("#ad-info"), marks = [];
+  AD.forEach(function (d, i) {
+    var it = document.createElement("div"); it.className = "sort-item"; it.dataset.answer = d.a;
+    it.innerHTML = "<p><span class=\"nr\">" + (i + 1) + "</span>" + d.q + "</p><div class=\"sort-btns no-print\"></div><div class=\"sol\"><strong>" + d.a.charAt(0).toUpperCase() + d.a.slice(1) + ":</strong> " + d.s + "</div>";
+    adq.appendChild(it);
+    var g = el("g", { "class": "mrk hot", tabindex: "0", role: "button", "aria-label": "Stelle " + (i + 1) }, gm);
+    el("circle", { cx: d.x, cy: d.y, r: 13 }, g);
+    var t = el("text", { x: d.x, y: d.y + 5 }, g); t.textContent = i + 1;
+    marks.push(g);
+    clickable(g, function () {
+      marks.forEach(function (m) { m.classList.toggle("sel", m === g); });
+      $$("#adq .sort-item").forEach(function (o, k) { o.classList.toggle("cur", k === i); });
+      adInfo.innerHTML = "<strong>Stelle " + (i + 1) + ":</strong> " + d.q + "<br>Informierend oder manipulierend? Entscheide in der Liste unten.";
+    });
+  });
+  binary($$("#adq .sort-item"), ["informierend", "manipulierend"], $("#ad-score"), function (i, ok) {
+    if (ok) { marks[i].classList.add(AD[i].a === "informierend" ? "inf" : "man"); adInfo.innerHTML = "<strong>Stelle " + (i + 1) + ": " + AD[i].a + ".</strong> " + AD[i].s; }
+  });
+
+  // ---------- 5) decision helper ----------
+  var decRows = $$("#dec tr").slice(1), bars = $$("#dec-bars .barrow"), decTxt = $("#dec-txt");
+  function dec() {
+    var sum = [0, 0], max = 0;
+    decRows.forEach(function (r) {
+      var w = +$("input", r).value, c = $$("td", r);
+      $("output", r).textContent = w;
+      sum[0] += w * +c[2].textContent; sum[1] += w * +c[3].textContent; max += w * 5;
+    });
+    bars.forEach(function (b, i) {
+      $(".tr div", b).style.width = (max ? sum[i] / max * 100 : 0) + "%";
+      $("b", b).textContent = sum[i];
+      b.classList.toggle("win", sum[i] > sum[1 - i]);
+    });
+    decTxt.textContent = "Ergebnis: BassBoom " + sum[0] + " Punkte, ClearSound " + sum[1] + " Punkte – " +
+      (sum[0] === sum[1] ? "Gleichstand." : (sum[0] > sum[1] ? "BassBoom" : "ClearSound") + " passt besser zu deinen Gewichten.");
+  }
+  decRows.forEach(function (r) { $("input", r).addEventListener("input", dec); });
+  dec();
+
+  // ---------- 6a) own product test: weighted result table ----------
+  var wtRows = $$("#wt tr").slice(1, 5), wtSum = $$("#wt tr.sum th").slice(2), wtRank = $$("#wt tr.rank th").slice(2), wtTxt = $("#wt-txt");
+  var WT_NAMES = ["A „Blitzblank“", "B „Ökoklar“", "C „Fettweg“"];
+  function wt() {
+    var sum = [0, 0, 0];
+    wtRows.forEach(function (r) {
+      var w = +$("input", r).value, c = $$("td", r);
+      $("output", r).textContent = w;
+      for (var k = 0; k < 3; k++) sum[k] += w * +c[2 + k].textContent;
+    });
+    sum.forEach(function (v, k) {
+      wtSum[k].textContent = v;
+      wtRank[k].textContent = 1 + sum.filter(function (o) { return o > v; }).length; // ties share a place
+    });
+    var best = Math.max.apply(null, sum), win = WT_NAMES.filter(function (n, k) { return sum[k] === best; });
+    wtTxt.textContent = "Mit deinen Gewichten liegt vorn: " + win.join(" und ") + " (" + best + " Punkte).";
+  }
+  wtRows.forEach(function (r) { $("input", r).addEventListener("input", wt); });
+  wt();
+  binary($$("#ft .sort-item"), ["fair", "unfair"], $("#ft-score"));
+
+  // ---------- 6) seals ----------
+  var SEALS = [
+    { k: "fair", n: "Fairtrade", svg: '<circle cx="40" cy="40" r="34" fill="#1a1a1a"/><path d="M22 46 Q40 14 58 34" fill="none" stroke="#00b9e4" stroke-width="7" stroke-linecap="round"/><path d="M24 50 Q42 58 58 40" fill="none" stroke="#8cc63f" stroke-width="7" stroke-linecap="round"/>',
+      t: "Fairer Handel: Bäuerinnen und Bauern sowie Beschäftigte in ärmeren Ländern bekommen einen Mindestpreis und zusätzlich eine Prämie für Gemeinschaftsprojekte. Ausbeuterische Kinderarbeit ist verboten. Vergeben von einer unabhängigen Organisation, z. B. bei Kaffee, Kakao, Bananen, Baumwolle." },
+    { k: "umwelt", n: "Blauer Engel", svg: '<circle cx="40" cy="40" r="34" fill="#1f5fa8"/><circle cx="40" cy="40" r="25" fill="none" stroke="#fff" stroke-width="3"/><path d="M40 26 q7 6 0 14 q-7 -8 0 -14 M28 48 q12 -8 24 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+      t: "Das Umweltzeichen der Bundesregierung, seit 1978. Das Produkt ist umweltfreundlicher als vergleichbare Produkte, z. B. Recyclingpapier, sparsame Geräte oder schadstoffarme Farben. Die Regeln sind öffentlich." },
+    { k: "bio", n: "EU-Bio-Logo", svg: '<rect x="8" y="16" width="64" height="48" rx="4" fill="#5fae3a"/><path d="M28 54 Q22 30 46 24 Q58 22 56 34 Q52 52 28 54 Z M30 52 L50 30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+      t: "Pflicht auf verpackten Bio-Lebensmitteln in der EU. Mindestens 95 % der Zutaten stammen aus ökologischer Landwirtschaft: ohne chemisch-synthetische Pflanzenschutzmittel, ohne Gentechnik, mehr Platz für Tiere. Die Betriebe werden regelmäßig kontrolliert – der Code der Kontrollstelle steht dabei (z. B. DE-ÖKO-…)." },
+    { k: "energie", n: "EU-Energielabel", svg: '<rect x="14" y="8" width="52" height="64" rx="4" fill="#fff" stroke="#0b1526" stroke-width="2"/><rect x="20" y="16" width="18" height="6" fill="#00a651"/><rect x="20" y="25" width="22" height="6" fill="#8cc63f"/><rect x="20" y="34" width="26" height="6" fill="#fff200"/><rect x="20" y="43" width="30" height="6" fill="#f7941d"/><rect x="20" y="52" width="34" height="6" fill="#ed1c24"/>',
+      t: "Kein Gütesiegel, sondern eine Pflichtangabe: Es zeigt den Energieverbrauch eines Geräts, von A (sehr sparsam) bis G (verbraucht viel)." },
+    { k: "ce", n: "CE-Zeichen", svg: '<rect x="6" y="18" width="68" height="44" rx="6" fill="#eee" stroke="#555" stroke-width="2"/><text x="40" y="52" font-size="28" fill="#222">CE</text>',
+      t: "Kein Qualitäts- oder Umweltsiegel! Der Hersteller erklärt damit selbst, dass sein Produkt die Vorschriften der EU einhält, z. B. zur Sicherheit von Spielzeug oder Elektrogeräten." },
+    { k: "fantasie", n: "„Premium-Qualität“", svg: '<path d="M40 6 L48 18 L62 14 L62 28 L74 36 L64 46 L68 60 L54 60 L46 72 L40 62 L34 72 L26 60 L12 60 L16 46 L6 36 L18 28 L18 14 L32 18 Z" fill="#d4a017"/><text x="40" y="44" font-size="11" fill="#3a2a00">PREMIUM</text>',
+      t: "Ein Fantasie-Siegel: Der Hersteller hat es selbst erfunden. Niemand Unabhängiges kontrolliert, was „Premium“ bedeutet. Es soll nur Vertrauen wecken." }
+  ];
+  var sealBox = $("#seals"), sealInfo = $("#seal-info");
+  SEALS.forEach(function (s) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<svg class="seal" viewBox="0 0 80 80" aria-hidden="true">' + s.svg + "</svg>" + s.n;
+    b.addEventListener("click", function () {
+      $$("#seals button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      sealInfo.innerHTML = "<strong>" + s.n + "</strong><br>" + s.t;
+    });
+    sealBox.appendChild(b);
+  });
+  var OPT_SZ = [["", "… bitte wählen"], ["energie", "zeigt den Stromverbrauch eines Geräts"], ["bio", "mind. 95 % Zutaten aus ökologischer Landwirtschaft"],
+                ["ce", "Hersteller erklärt: hält EU-Vorschriften ein"], ["fair", "Mindestpreis und Prämie für Bauern in ärmeren Ländern"], ["umwelt", "Umweltzeichen der Bundesregierung"]];
+  $$("#sz select").forEach(function (s) { fill(s, OPT_SZ); s.setAttribute("aria-label", "Bedeutung: " + s.closest("tr").firstElementChild.textContent); });
+  selGroup("#sz", "#sz-score");
+
+  // ---------- 7) energy label ----------
+  var CLS = ["A", "B", "C", "D", "E", "F", "G"], COL = ["#00a651", "#50b848", "#bfd730", "#fff200", "#fdb913", "#f37021", "#ed1c24"];
+  var scale = $("#el-scale");
+  CLS.forEach(function (c, i) {
+    var y = 142 + i * 25, w = 70 + i * 16;
+    el("path", { d: "M14 " + y + " H" + (14 + w) + " L" + (26 + w) + " " + (y + 10) + " L" + (14 + w) + " " + (y + 20) + " H14 Z", fill: COL[i] }, scale);
+    var t = el("text", { x: 22, y: y + 16, "font-size": "16", "font-weight": "800", fill: i > 3 ? "#fff" : "#0b1526", "font-family": "system-ui, sans-serif" }, scale);
+    t.textContent = c;
+  });
+  scale.parentNode.insertBefore(scale, $('#el .hot[data-k="skala"]').nextSibling);
+  var EL = {
+    qr: "<strong>QR-Code</strong> – führt zur EU-Produktdatenbank. Dort stehen weitere Angaben zum Gerät.",
+    name: "<strong>Hersteller und Modell</strong> – damit kannst du das Gerät eindeutig vergleichen, z. B. in Testberichten.",
+    skala: "<strong>Skala A bis G</strong> – A (dunkelgrün) ist sehr sparsam, G (rot) verbraucht viel. Seit 2021 gilt die neue, strengere Skala – viele Geräte erreichen A noch nicht.",
+    klasse: "<strong>Energieeffizienzklasse</strong> – der schwarze Pfeil zeigt die Klasse dieses Geräts: <strong>D</strong>.",
+    kwh: "<strong>Energieverbrauch</strong> – 178 kWh pro Jahr („annum“). Diese Zahl brauchst du, um Stromkosten zu berechnen.",
+    vol: "<strong>Fassungsvermögen</strong> – 86 Liter Gefrierteil, 232 Liter Kühlteil. Ein großes Gerät braucht mehr Strom – kauf so groß wie nötig.",
+    db: "<strong>Geräusch</strong> – 35 Dezibel. Je kleiner die Zahl, desto leiser."
+  };
+  var elInfo = $("#el-info");
+  $$("#el .hot").forEach(function (g) {
+    clickable(g, function () {
+      $$("#el .hot").forEach(function (o) { o.classList.toggle("sel", o === g); });
+      elInfo.innerHTML = EL[g.dataset.k];
+    });
+  });
+  var cP = $("#c-preis"), cJ = $("#c-jahre"), cRes = $("#c-res");
+  function calc() {
+    var p = +cP.value, j = +cJ.value;
+    $("#o-preis").textContent = p; $("#o-jahre").textContent = j;
+    var d = 178 * p / 100, b = 120 * p / 100;
+    cRes.textContent = "Klasse D (178 kWh): " + Math.round(d) + " € pro Jahr · Klasse B (120 kWh): " + Math.round(b) + " € pro Jahr → Ersparnis in " + j + " Jahren: rund " + Math.round((d - b) * j) + " €";
+  }
+  cP.addEventListener("input", calc); cJ.addEventListener("input", calc);
+  calc();
+
+  // ---------- 7b) sorter: sustainable or not ----------
+  var SORT = [["Leitungswasser in der Trinkflasche", "j"], ["Wasser in Einwegflaschen kaufen", "n"], ["Fernseher im Standby über Nacht", "n"],
+              ["Smartphone reparieren lassen statt neu kaufen", "j"], ["Erdbeeren im Januar aus Übersee", "n"], ["Reste vom Abendessen einfrieren", "j"],
+              ["Waschmaschine halb voll bei 60 °C", "n"], ["Kleidung tauschen oder gebraucht kaufen", "j"], ["Jedes Jahr das neueste Handy", "n"], ["Brotdose statt Alufolie", "j"]];
+  var sCard = $("#sorter-card"), sScore = $("#sorter-score"), sQueue = [], sErr = 0;
+  function sNext() {
+    if (!sQueue.length) { sCard.textContent = "Alles sortiert! 🎉"; sScore.textContent = "Geschafft – mit " + sErr + " Fehler" + (sErr === 1 ? "" : "n") + "!"; return; }
+    sCard.textContent = sQueue[0][0];
+    sScore.textContent = (SORT.length - sQueue.length) + " von " + SORT.length + " sortiert";
+  }
+  function sStart() { sQueue = shuffle(SORT); sErr = 0; $$("#bins ul").forEach(function (u) { u.innerHTML = ""; }); sNext(); }
+  $$("#bins button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!sQueue.length) return;
+      if (sQueue[0][1] === b.getAttribute("data-g")) {
+        var li = document.createElement("li"); li.textContent = sQueue[0][0]; b.nextElementSibling.appendChild(li);
+        sQueue.shift(); sNext();
+      } else {
+        sErr++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600);
+        sScore.textContent = "Nicht diese Kiste – versuch es nochmal";
+      }
+    });
+  });
+  $("#sorter-reset").addEventListener("click", sStart);
+  sStart();
+
+  // ---------- gap text ----------
+  $$("#gap select").forEach(function (s, i) { s.setAttribute("aria-label", "Lücke " + (i + 1)); });
+  selGroup("#gap", "#gap-score");
+
+  // ---------- checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "hauswirtschaft9-konsum-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  update();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>

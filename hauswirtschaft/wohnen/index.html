@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zusammenleben und Wohnen</title>
+<style>
+  :root {
+    --bg: #faf6ee; --card: #ffffff; --text: #1f2430; --muted: #5e5a50;
+    --accent: #a16207; --accent-soft: #fbf3dc;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #c2410c; --orange-soft: #fdeee4;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --blue: #2563a8; --blue-soft: #e4eef9;
+    --border: #e5dccb;
+    --wall: #4a4336; --floor: #fffdf7; --furn: #f6e7bf;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f; --card: #211d16; --text: #ece7dc; --muted: #a89f8c;
+      --accent: #e8c25a; --accent-soft: #372e15;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a066; --orange-soft: #3a2619;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --blue: #7fb2ea; --blue-soft: #1a2838;
+      --border: #3a3325;
+      --wall: #cfc4ad; --floor: #1d1a14; --furn: #4a3d1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #713f12, #a16207 60%, #ca8a04); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .goals li { margin: .35rem 0; }
+
+  /* test list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+
+  /* buttons and simple exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num,
+    .bin button.bad, .phase button[aria-pressed="true"] { color: #1a1408; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .hot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select { font: inherit; font-size: .92rem; padding: .2rem .3rem; border-radius: 6px; border: 2px solid var(--border);
+           background: var(--card); color: var(--text); max-width: 100%; }
+  select.ok { border-color: var(--green); background: var(--green-soft); }
+  select.bad { border-color: var(--red); background: var(--red-soft); }
+  .gap-text { line-height: 2.3; }
+  .ftab { table-layout: fixed; }
+  .ftab td:first-child { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+  .ftab th:last-child { width: 38%; }
+  .ftab select { width: 100%; }
+  @media (max-width: 520px) { .ftab td, .ftab th { padding: .4rem .3rem; font-size: .88rem; } .ftab select { font-size: .85rem; } }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+
+  /* figures */
+  .figwrap { margin: 1rem auto; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .fig-pyr > svg { max-width: 520px; }
+  .fig-plan > svg { max-width: 640px; }
+  .fig-age > svg { max-width: 560px; }
+  .fig-shop > svg { max-width: 640px; }
+  .fig-scale > svg { max-width: 640px; }
+  .fig text { font-family: system-ui, "Segoe UI", sans-serif; }
+  .print-only { display: none; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .hot { cursor: pointer; }
+
+  /* needs pyramid */
+  .pyr .lv path { stroke: var(--card); stroke-width: 3; }
+  .pyr .lv text { fill: #fff; font-size: 16px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+  .pyr .lv.sel path { stroke: var(--text); stroke-width: 3; }
+  .pyr .l0 path { fill: #713f12; } .pyr .l1 path { fill: #8a4f0d; } .pyr .l2 path { fill: #a16207; }
+  .pyr .l3 path { fill: #b7791f; } .pyr .l4 path { fill: #c98a1a; }
+
+  /* life stages */
+  .phase { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0; }
+  .phase button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 10px; padding: .4rem .7rem;
+                  border: 2px solid var(--accent); background: var(--card); color: var(--text); }
+  .phase button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .phase .arr { align-self: center; color: var(--accent); font-weight: 800; }
+
+  /* sorter */
+  .sorter-card { font-size: 1.1rem; font-weight: 700; text-align: center; padding: .6rem; border: 2px dashed var(--accent);
+                 border-radius: 12px; margin: .6rem 0; background: var(--accent-soft); min-height: 3.2rem; }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; }
+  .bin { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: .5rem; }
+  .bin button { width: 100%; font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; border-radius: 8px; padding: .4rem;
+                border: 2px solid var(--accent); background: var(--card); color: var(--accent); }
+  .bin button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .bin ul { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-direction: column; gap: .3rem; min-height: 1.6rem; }
+  .bin li { background: var(--green-soft); border: 1px solid var(--green); border-radius: 6px; padding: .1rem .45rem; font-size: .85rem; line-height: 1.35; }
+
+  /* age bar */
+  .age .seg { stroke: var(--card); stroke-width: 2; }
+  .age .s0 { fill: var(--red); } .age .s1 { fill: #f0a030; } .age .s2 { fill: var(--green); }
+  .age [data-i="1"] .st { fill: #1a1408; }
+  .age .sel .seg { stroke: var(--text); stroke-width: 3; }
+  .age .st { fill: #fff; font-size: 16px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+  .age .ax { stroke: var(--text); stroke-width: 2; }
+  .age .tk { fill: var(--text); font-size: 15px; font-weight: 700; text-anchor: middle; }
+  @media (prefers-color-scheme: dark) { .age .st { fill: #1a1408; } }
+
+  /* contract flow */
+  .vflow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .5rem; align-items: center; margin: 1rem 0; }
+  .vflow .card { text-align: center; }
+  .vflow .op { font-size: 1.6rem; font-weight: 800; color: var(--accent); text-align: center; }
+  @media (max-width: 620px) { .vflow { grid-template-columns: 1fr; } .vflow .op { transform: rotate(90deg); } }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 620px) { .two { grid-template-columns: 1fr; } }
+
+  /* online shopping animation */
+  .shop .lane { stroke: var(--border); stroke-width: 3; stroke-dasharray: 8 6; }
+  .shop .house { font-size: 30px; text-anchor: middle; }
+  .shop .hl { fill: var(--text); font-size: 15px; font-weight: 700; text-anchor: middle; }
+  .shop .ax { stroke: var(--muted); stroke-width: 2; }
+  .shop .tick { stroke: var(--muted); stroke-width: 1.5; }
+  .shop .tl { fill: var(--muted); font-size: 13px; text-anchor: middle; }
+  .shop .fr-bg { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 5 4; }
+  .shop .fr-fill { fill: var(--blue-soft); }
+  .shop .fr-t { fill: var(--blue); font-size: 14px; font-weight: 700; text-anchor: middle; }
+  .shop .ev circle { fill: var(--card); stroke: var(--muted); stroke-width: 2; }
+  .shop .ev text { font-size: 13px; text-anchor: middle; }
+  .shop .ev .el { fill: var(--muted); font-size: 15px; font-weight: 700; }
+  .shop .ev.on circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+  .shop .ev.on .el { fill: var(--text); }
+  .shop .now { stroke: var(--accent); stroke-width: 2.5; }
+  .shop .tok text { font-size: 24px; text-anchor: middle; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+
+  /* floor plan */
+  .plan .wall { fill: var(--wall); }
+  .plan .floor { fill: var(--floor); }
+  .plan .gap { fill: var(--floor); }
+  .plan .wl { stroke: var(--wall); stroke-width: 1.2; fill: none; }
+  .plan .glass { stroke: var(--blue); stroke-width: 1.6; fill: none; }
+  .plan .leaf { stroke: var(--text); stroke-width: 2; fill: none; }
+  .plan .swing { stroke: var(--text); stroke-width: 1; fill: none; stroke-dasharray: 4 3; }
+  .plan .fu { fill: var(--furn); stroke: var(--text); stroke-width: 1.3; }
+  .plan .fl { stroke: var(--text); stroke-width: 1.1; fill: none; }
+  .plan .san { fill: var(--card); stroke: var(--blue); stroke-width: 1.5; }
+  .plan .sl { stroke: var(--blue); stroke-width: 1.1; fill: none; }
+  .plan .rl { fill: var(--muted); font-size: 12px; font-weight: 700; text-anchor: middle; }
+  .plan .dim { stroke: var(--muted); stroke-width: 1; }
+  .plan .dt { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+  .plan .hot.sel > * { filter: drop-shadow(0 0 3px var(--accent)); }
+  .plan .hl-box { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 5 3; opacity: 0; }
+  .plan .hot.sel .hl-box, .plan .hot:hover .hl-box { opacity: 1; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .4rem; margin: .6rem 0; }
+  .legend button { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; border-radius: 8px; padding: .3rem .5rem;
+                   border: 1px solid var(--border); background: var(--bg); color: var(--text); text-align: left; }
+  .legend button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+
+  /* scale slider */
+  .scl .ruler { stroke: var(--muted); stroke-width: 1; }
+  .scl .rt { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+  .scl .b50 { fill: var(--accent); } .scl .b100 { fill: var(--green); }
+  .scl .bl { fill: var(--text); font-size: 13px; font-weight: 700; }
+  .scale-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; margin: .6rem 0; }
+  .scale-out div { border: 1px solid var(--border); border-radius: 10px; padding: .5rem .7rem; background: var(--bg); }
+  .scale-out b { font-size: 1.25rem; color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .achtung, .vorgriff { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .print-only { display: block !important; }
+    .infobox { display: none; }
+    .anim-live { display: none; }
+    .figwrap > svg { max-width: 16cm; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Hauswirtschaft</a> › <span>Zusammenleben und Wohnen</span></div>
+  <h1>🏠 Zusammenleben und Wohnen</h1>
+  <p>Hauswirtschaft · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📘 Lehrplan</a>
+  <a href="#tests">📝 Probe-LKs</a>
+  <a href="#beduerfnisse">1 Wohnbedürfnisse</a>
+  <a href="#wohnformen">2 Wohnformen</a>
+  <a href="#zusammenleben">3 Zusammenleben</a>
+  <a href="#familie">4 Familie &amp; Beruf</a>
+  <a href="#vertraege">5 Verträge</a>
+  <a href="#online">6 Online-Kauf</a>
+  <a href="#grundriss">7 Grundriss</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ LEHRPLAN ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📘</span> Was sagt der Lehrplan?</h2>
+  <p>Der Lehrplan Hauswirtschaft für Sachsen-Anhalt hat für Klasse 9 den Schwerpunkt <strong>„Zusammenleben und Wohnen gestalten“</strong>. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🏠 <strong>Wohnbedürfnisse</strong> benennen → <a href="#beduerfnisse">Abschnitt 1</a></li>
+    <li>👨‍👩‍👧 <strong>Lebens- und Wohnformen</strong> beschreiben – und wie sich Lebenssituationen im Lauf des Lebens wandeln → <a href="#wohnformen">Abschnitt 2</a></li>
+    <li>🧹 Situationen des Zusammenlebens untersuchen und vergleichen: Was kostet es? Was bedeutet es für Umwelt, Gesundheit und das Miteinander? Formen des Zusammenlebens diskutieren, z. B. <strong>Rollenverhalten und Arbeitsteilung</strong> → <a href="#zusammenleben">Abschnitt 3</a></li>
+    <li>💼 erklären, wie man <strong>Familie und Beruf</strong> vereinbaren kann, und <strong>staatliche Unterstützung</strong> für Haushalte beschreiben → <a href="#familie">Abschnitt 4</a></li>
+    <li>📄 <strong>Rechte und Pflichten</strong> in Lebensgemeinschaften beschreiben und allgemeine Regeln für <strong>Verträge</strong> nennen, <strong>Vertragsformulare</strong> nutzen → <a href="#zusammenleben">Abschnitt 3</a> und <a href="#vertraege">5</a>, Formular in <a href="#formular">Abschnitt 6</a></li>
+    <li>🛒 Vorteile und Risiken von <strong>Online-Käufen, AGB, Widerrufsrecht und Käuferschutz</strong> beurteilen → <a href="#online">Abschnitt 6</a></li>
+    <li>📐 Grundregeln des <strong>Skizzierens und Bauzeichnens</strong> nennen, <strong>Sinnbilder</strong> erklären und nutzen – auch mit digitalen Werkzeugen wie Wohnraumplanern → <a href="#grundriss">Abschnitt 7</a></li>
+    <li>🛋️ eigene Vorschläge entwickeln, wie man eine <strong>Wohnung findet und einrichtet</strong>, und sie präsentieren → <a href="#wohnung-finden">Eine Wohnung finden</a> (Abschnitt 5) und <a href="#grundriss">Abschnitt 7</a></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Ganz unten prüfst du mit der Checkliste, was du schon kannst.
+  </div>
+</section>
+
+<!-- ============ PROBE-LKS ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrollen (je 20 Minuten)</h2>
+  <p>Alle drei Probe-LKs kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Wohnbedürfnisse, Lebensformen, Geschäftsfähigkeit, Online-Kauf, Sinnbilder im Grundriss (14 P.)</li>
+    <li><a href="probetest-2.html"><strong>Probe-LK 2</strong></a> <span class="pill">Standard</span> – Lebenssituationen im Wandel, Arbeitsteilung, Familie und Beruf, Kaufvertrag, Maßstab, Mietvertrag (15 P.)</li>
+    <li><a href="probetest-3.html"><strong>Probe-LK 3</strong></a> <span class="pill fire">🔥 Schwer</span> – Verträge Minderjähriger, Frist berechnen, Zimmerplan beurteilen, AGB und Ausnahmen, Wohnform beurteilen (16 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 WOHNBEDÜRFNISSE ============ -->
+<section id="beduerfnisse">
+  <h2><span class="num">1</span> Wohnbedürfnisse</h2>
+  <p>Eine Wohnung ist mehr als ein Dach über dem Kopf. Was Menschen vom Wohnen erwarten, kann man als <strong>Stufen</strong> ordnen – unten das, was jeder zum Leben braucht, oben das, was das Leben reicher macht. Das Modell geht auf den Psychologen <strong>Abraham Maslow</strong> zurück. Tippe auf eine Stufe.</p>
+  <div class="figwrap fig-pyr"><svg class="fig pyr" id="pyr" viewBox="0 0 440 290" role="group" aria-label="Stufenmodell der Wohnbedürfnisse mit fünf Stufen">
+    <g class="lv l0 hot" data-i="0" tabindex="0" role="button" aria-label="Stufe 1: Grundbedürfnisse"><path d="M10 285 L430 285 L402 235 L38 235 Z"/><text x="220" y="266">1 Grundbedürfnisse</text></g>
+    <g class="lv l1 hot" data-i="1" tabindex="0" role="button" aria-label="Stufe 2: Sicherheit"><path d="M40.2 231 L399.8 231 L371.8 181 L68.2 181 Z"/><text x="220" y="212">2 Sicherheit</text></g>
+    <g class="lv l2 hot" data-i="2" tabindex="0" role="button" aria-label="Stufe 3: Gemeinschaft"><path d="M70.5 177 L369.5 177 L341.5 127 L98.5 127 Z"/><text x="220" y="158">3 Gemeinschaft</text></g>
+    <g class="lv l3 hot" data-i="3" tabindex="0" role="button" aria-label="Stufe 4: Anerkennung"><path d="M100.7 123 L339.3 123 L311.3 73 L128.7 73 Z"/><text x="220" y="104">4 Anerkennung</text></g>
+    <g class="lv l4 hot" data-i="4" tabindex="0" role="button" aria-label="Stufe 5: Selbstverwirklichung"><path d="M131 69 L309 69 L281 19 L159 19 Z"/><text x="220" y="41" style="font-size:14px">5 Selbst-</text><text x="220" y="58" style="font-size:14px">verwirklichung</text></g>
+  </svg></div>
+  <div class="infobox" id="pyr-info" aria-live="polite"><strong>Tippe auf eine Stufe.</strong> Unten stehen die Bedürfnisse, ohne die niemand auskommt.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Wohnbedürfnisse reichen von <strong>Grundbedürfnissen</strong> (Schutz, Schlafen, Essen, Hygiene) über <strong>Sicherheit</strong>, <strong>Gemeinschaft</strong> und <strong>Anerkennung</strong> bis zur <strong>Selbstverwirklichung</strong>. Erst wenn die unteren Stufen erfüllt sind, werden die oberen wichtig.</div>
+
+  <h3 class="no-print">🎯 Übung: Welches Bedürfnis steckt dahinter?</h3>
+  <p class="no-print">Ordne jedem Wunsch die Stufe zu. <span class="score" id="need-score" aria-live="polite"></span></p>
+  <div class="table-wrap no-print"><table class="ftab" id="need">
+    <tr><th>Wunsch an die Wohnung</th><th>Stufe</th></tr>
+    <tr><td>eine Heizung, damit es im Winter warm ist</td><td><select data-ok="1"></select></td></tr>
+    <tr><td>eine Wohnungstür mit gutem Schloss</td><td><select data-ok="2"></select></td></tr>
+    <tr><td>ein großer Esstisch, an dem die ganze Familie Platz hat</td><td><select data-ok="3"></select></td></tr>
+    <tr><td>eine Wohnung in einer angesehenen Gegend, die zeigt, was man erreicht hat</td><td><select data-ok="4"></select></td></tr>
+    <tr><td>ein eigener Raum zum Malen und Musikmachen</td><td><select data-ok="5"></select></td></tr>
+    <tr><td>ein Bad mit Dusche und WC</td><td><select data-ok="1"></select></td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 2 WOHNFORMEN ============ -->
+<section id="wohnformen">
+  <h2><span class="num">2</span> Lebens- und Wohnformen</h2>
+  <p>Menschen leben ganz unterschiedlich zusammen. Die <strong>Lebensform</strong> sagt, <em>mit wem</em> jemand lebt. Die <strong>Wohnform</strong> sagt, <em>wie</em> und <em>wo</em> er wohnt.</p>
+  <div class="grid">
+    <div class="card"><h4>🧍 Single-Haushalt</h4><p>Eine Person lebt allein in ihrer Wohnung. 2025 gab es in Deutschland gut 17 Millionen Einpersonenhaushalte.</p></div>
+    <div class="card"><h4>👫 Paar ohne Kinder</h4><p>Zwei Menschen leben zusammen – verheiratet oder unverheiratet (nichteheliche Lebensgemeinschaft).</p></div>
+    <div class="card"><h4>👨‍👩‍👧 Kernfamilie</h4><p>Eltern leben mit ihren Kindern zusammen.</p></div>
+    <div class="card"><h4>👩‍👦 Alleinerziehende</h4><p>Eine Mutter oder ein Vater lebt allein mit den Kindern.</p></div>
+    <div class="card"><h4>🧩 Patchworkfamilie</h4><p>Ein Paar lebt mit Kindern aus früheren Beziehungen zusammen – manchmal kommen gemeinsame Kinder dazu.</p></div>
+    <div class="card"><h4>👵👨‍👩‍👦 Mehrgenerationenhaushalt</h4><p>Großeltern, Eltern und Kinder wohnen unter einem Dach und helfen einander.</p></div>
+    <div class="card"><h4>🛋️ Wohngemeinschaft (WG)</h4><p>Mehrere Menschen, die nicht verwandt sein müssen, teilen sich eine Wohnung. Jeder hat ein eigenes Zimmer, Küche und Bad werden gemeinsam genutzt.</p></div>
+    <div class="card"><h4>🏥 Betreutes Wohnen und Wohnheime</h4><p>Ältere Menschen oder Menschen mit Unterstützungsbedarf wohnen selbstständig und bekommen bei Bedarf Hilfe. Für Auszubildende und Studierende gibt es Wohnheime.</p></div>
+  </div>
+
+  <h3>Lebenssituationen im Wandel</h3>
+  <p>Wie jemand wohnt, ändert sich im Lauf des Lebens. Tippe auf eine Lebensphase.</p>
+  <div class="phase no-print" id="phase" role="group" aria-label="Lebensphasen">
+    <button type="button" data-i="0">👶 Kindheit</button><span class="arr">→</span>
+    <button type="button" data-i="1">🎓 Ausbildung</button><span class="arr">→</span>
+    <button type="button" data-i="2">💑 Paar</button><span class="arr">→</span>
+    <button type="button" data-i="3">👨‍👩‍👧 Familie</button><span class="arr">→</span>
+    <button type="button" data-i="4">🏡 Kinder ziehen aus</button><span class="arr">→</span>
+    <button type="button" data-i="5">👴 Alter</button>
+  </div>
+  <div class="infobox" id="phase-info" aria-live="polite"><strong>Tippe auf eine Lebensphase.</strong> Mit jeder Phase ändern sich Platzbedarf, Geld und Wünsche an die Wohnung.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Es gibt viele <strong>Lebensformen</strong> (Single, Paar, Familie, Alleinerziehende, Patchwork, Mehrgenerationen) und <strong>Wohnformen</strong> (eigene Wohnung, WG, Wohnheim, betreutes Wohnen). Mit der Lebenssituation ändern sich auch die Wünsche ans Wohnen.</div>
+
+  <h3 class="no-print">🎯 Übung: Wohnform erkennen</h3>
+  <p class="no-print">Wähle zu jeder Beschreibung die passende Lebens- oder Wohnform. <span class="score" id="wf-score" aria-live="polite"></span></p>
+  <div class="table-wrap no-print"><table class="ftab" id="wf">
+    <tr><th>Beschreibung</th><th>Lebens- oder Wohnform</th></tr>
+    <tr><td>Mia (20) teilt sich mit zwei Studentinnen Küche und Bad. Jede hat ihr eigenes Zimmer.</td><td><select data-ok="wg"></select></td></tr>
+    <tr><td>Herr Kahn lebt mit seiner Tochter. Die Mutter wohnt in einer anderen Stadt.</td><td><select data-ok="ae"></select></td></tr>
+    <tr><td>Oma, Eltern und drei Kinder wohnen zusammen in einem großen Haus.</td><td><select data-ok="mg"></select></td></tr>
+    <tr><td>Jonas und Lea ziehen zusammen. Beide bringen ein Kind aus einer früheren Beziehung mit.</td><td><select data-ok="pw"></select></td></tr>
+    <tr><td>Frau Berger (82) hat eine kleine eigene Wohnung. Im Haus gibt es einen Pflegedienst, den sie rufen kann.</td><td><select data-ok="bw"></select></td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 3 ZUSAMMENLEBEN ============ -->
+<section id="zusammenleben">
+  <h2><span class="num">3</span> Zusammenleben: Rollen und Arbeitsteilung</h2>
+  <p>In jedem Haushalt fällt Arbeit an: einkaufen, kochen, putzen, Wäsche, Rechnungen bezahlen, Kinder betreuen, Angehörige pflegen. Wer macht was?</p>
+  <div class="two">
+    <div class="card"><h4>📜 Früher: feste Rollen</h4><p>Lange galt: Der Mann verdient das Geld, die Frau führt den Haushalt und betreut die Kinder. Man spricht von der <strong>traditionellen Rollenverteilung</strong>.</p></div>
+    <div class="card"><h4>🤝 Heute: partnerschaftlich</h4><p>Heute arbeiten meist beide Partner. Die Hausarbeit wird <strong>gemeinsam abgesprochen</strong> und aufgeteilt. Für Ehepaare sagt das Gesetz: Sie regeln die Haushaltsführung „im gegenseitigen Einvernehmen“ (§ 1356 BGB).</p></div>
+  </div>
+  <div class="box"><strong class="label">ℹ Rechte und Pflichten als Haushaltsmitglied</strong>Auch Kinder gehören zum Haushalt. Das Gesetz sagt: Ein Kind, das bei den Eltern wohnt und von ihnen versorgt wird, soll im Haushalt <strong>mithelfen</strong> – so, wie es seinem Alter und seinen Kräften entspricht (§ 1619 BGB). Umgekehrt haben alle im Haushalt ein Recht auf Rücksicht, Ruhe und Privatsphäre.</div>
+  <h3>So klappt faire Arbeitsteilung</h3>
+  <ul>
+    <li><strong>Alle Aufgaben sichtbar machen</strong> – auch die „unsichtbaren“ wie Termine planen oder Geschenke besorgen.</li>
+    <li><strong>Gemeinsam absprechen</strong>, nicht stillschweigend erwarten.</li>
+    <li>Nach <strong>Zeit, Können und Vorlieben</strong> verteilen – unbeliebte Aufgaben <strong>abwechselnd</strong> erledigen.</li>
+    <li>Einen <strong>Haushaltsplan</strong> aufhängen und ihn nach einiger Zeit überprüfen.</li>
+  </ul>
+
+  <h3>Situationen von vier Seiten betrachten</h3>
+  <p>Ob eine Lösung im Haushalt gut ist, prüft man unter vier <strong>Gesichtspunkten</strong>:</p>
+  <div class="grid">
+    <div class="card"><h4>💶 ökonomisch</h4><p>Was kostet es? Wie viel Geld oder Zeit spart man?</p></div>
+    <div class="card"><h4>🌱 ökologisch</h4><p>Was bedeutet es für die Umwelt – Energie, Wasser, Müll?</p></div>
+    <div class="card"><h4>❤️ gesundheitlich</h4><p>Was bedeutet es für Körper und Wohlbefinden?</p></div>
+    <div class="card"><h4>👥 sozial</h4><p>Was bedeutet es für das Miteinander – Gerechtigkeit, Rücksicht, Gemeinschaft?</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Arbeit im Haushalt sollte <strong>partnerschaftlich</strong> verteilt werden – abgesprochen, gerecht und nach Zeit und Können. Situationen im Haushalt beurteilt man unter <strong>ökonomischen, ökologischen, gesundheitlichen und sozialen</strong> Gesichtspunkten.</div>
+
+  <h3 class="no-print">🎯 Übung: Welcher Gesichtspunkt?</h3>
+  <p class="no-print">Eine WG überlegt, ob sie zusammen kocht. Tippe für jedes Argument auf den passenden Gesichtspunkt. <span class="score" id="sorter-score" aria-live="polite"></span></p>
+  <div class="no-print">
+    <div class="sorter-card" id="sorter-card" aria-live="polite"></div>
+    <div class="bins" id="bins">
+      <div class="bin"><button type="button" data-g="oek">💶 ökonomisch</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="oeko">🌱 ökologisch</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="ges">❤️ gesundheitlich</button><ul></ul></div>
+      <div class="bin"><button type="button" data-g="soz">👥 sozial</button><ul></ul></div>
+    </div>
+    <p><button type="button" class="btn" id="sorter-reset">Neu mischen</button></p>
+  </div>
+</section>
+
+<!-- ============ 4 FAMILIE UND BERUF ============ -->
+<section id="familie">
+  <h2><span class="num">4</span> Familie und Beruf vereinbaren</h2>
+  <p>Kinder brauchen Zeit und Betreuung – und die Familie braucht Geld. Damit beides klappt, gibt es viele Möglichkeiten:</p>
+  <div class="grid">
+    <div class="card"><h4>⏰ Arbeitszeit anpassen</h4><p>Teilzeit, Gleitzeit oder Arbeiten von zu Hause (Homeoffice).</p></div>
+    <div class="card"><h4>🧸 Kinderbetreuung</h4><p>Krippe, Kindergarten, Hort und Ganztagsschule betreuen die Kinder, während die Eltern arbeiten.</p></div>
+    <div class="card"><h4>🤝 Aufgaben teilen</h4><p>Beide Eltern übernehmen Haushalt und Betreuung. Großeltern oder Freunde springen ein.</p></div>
+    <div class="card"><h4>👶 Elternzeit</h4><p>Eltern können sich nach der Geburt eine Zeit lang <strong>unbezahlt</strong> von der Arbeit freistellen lassen – höchstens bis zum 3. Geburtstag des Kindes (einen Teil auch später). Der Arbeitsplatz bleibt erhalten.</p></div>
+  </div>
+
+  <h3>Staatliche Unterstützung für Haushalte</h3>
+  <p>Der Staat unterstützt Familien und Haushalte mit wenig Geld. Tippe auf eine Karte.</p>
+  <div class="grid" id="hilfe">
+    <button type="button" class="card hot" data-k="kg" style="font:inherit;color:inherit;text-align:left;cursor:pointer"><h4>👧 Kindergeld</h4><p>Geld für Eltern, weil Kinder Geld kosten.</p></button>
+    <button type="button" class="card hot" data-k="eg" style="font:inherit;color:inherit;text-align:left;cursor:pointer"><h4>🍼 Elterngeld</h4><p>Geld nach der Geburt, wenn ein Elternteil weniger oder gar nicht arbeitet.</p></button>
+    <button type="button" class="card hot" data-k="wg" style="font:inherit;color:inherit;text-align:left;cursor:pointer"><h4>🏠 Wohngeld</h4><p>Zuschuss zur Miete für Haushalte mit geringem Einkommen.</p></button>
+  </div>
+  <div class="infobox" id="hilfe-info" aria-live="polite"><strong>Tippe auf eine Karte.</strong> Die genauen Beträge ändern sich regelmäßig – deshalb stehen hier keine Zahlen.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Familie und Beruf lassen sich vereinbaren durch <strong>flexible Arbeitszeiten, Kinderbetreuung, geteilte Aufgaben und Elternzeit</strong>. Der Staat hilft mit <strong>Kindergeld, Elterngeld und Wohngeld</strong>.</div>
+</section>
+
+<!-- ============ 5 VERTRÄGE ============ -->
+<section id="vertraege">
+  <h2><span class="num">5</span> Rechte und Pflichten als Vertragspartner</h2>
+  <p>Ob Brötchen beim Bäcker, Handy oder Wohnung: Ständig schließen wir <strong>Verträge</strong>. Ein Vertrag entsteht, wenn zwei Personen <strong>übereinstimmend</strong> erklären, was sie wollen.</p>
+  <div class="vflow">
+    <div class="card"><strong>Angebot</strong><br>„Ich verkaufe dir das Rad für 80 €.“</div>
+    <div class="op" aria-hidden="true">+</div>
+    <div class="card"><strong>Annahme</strong><br>„Einverstanden, ich kaufe es.“</div>
+    <div class="op" aria-hidden="true">=</div>
+    <div class="card" style="border-color:var(--accent);border-width:2px"><strong>Vertrag</strong><br>Beide sind jetzt an ihr Wort gebunden.</div>
+  </div>
+  <p>Angebot und Annahme heißen <strong>Willenserklärungen</strong>. Sie können mündlich, schriftlich, per Klick oder sogar durch Handeln abgegeben werden – zum Beispiel, wenn du an der Kasse wortlos bezahlst.</p>
+
+  <h3>Kaufvertrag (§ 433 BGB)</h3>
+  <div class="two">
+    <div class="card"><h4>Der Verkäufer muss …</h4><ul><li>die Sache <strong>übergeben</strong>,</li><li>dem Käufer das <strong>Eigentum</strong> verschaffen,</li><li>die Sache <strong>ohne Mängel</strong> liefern.</li></ul></div>
+    <div class="card"><h4>Der Käufer muss …</h4><ul><li>den <strong>Kaufpreis zahlen</strong>,</li><li>die Sache <strong>abnehmen</strong>.</li></ul></div>
+  </div>
+
+  <h3 id="wohnung-finden" style="scroll-margin-top:110px">Eine Wohnung finden</h3>
+  <div class="grid">
+    <div class="card"><h4>🔎 Suchen</h4><ul><li>Wohnungsportale im Internet</li><li>Anzeigen in der Zeitung, Aushänge</li><li>Wohnungsgesellschaften und Genossenschaften</li><li>Freunde, Familie, Bekannte</li></ul></div>
+    <div class="card"><h4>👀 Besichtigen</h4><ul><li>Zustand: Fenster, Heizung, Bad, Schimmel?</li><li>Lage: Weg zu Schule oder Arbeit, Bus und Bahn, Einkaufen</li><li>Lärm, Helligkeit, Nachbarn</li><li>Fragen aufschreiben und stellen</li></ul></div>
+    <div class="card"><h4>📁 Unterlagen</h4><p>Vermieter wollen oft sehen, dass du die Miete zahlen kannst: Ausweis, Einkommensnachweis (z. B. Ausbildungsvergütung) und eine Bestätigung des alten Vermieters, dass du keine Mietschulden hast.</p></div>
+  </div>
+  <div class="box"><strong class="label">🧮 Was kostet die Wohnung?</strong><strong>Kaltmiete</strong> (Miete für die Räume) + <strong>Nebenkosten</strong> (Betriebskosten wie Heizung, Wasser, Müllabfuhr, Hausreinigung) = <strong>Warmmiete</strong>. Strom und Internet zahlst du meist extra an eigene Anbieter. Dazu kommt einmal die <strong>Kaution</strong> (siehe unten). Plane so, dass nach der Miete noch genug Geld für Essen, Strom, Handy und Versicherungen übrig bleibt. Reicht das Einkommen nicht, kann <a href="#familie">Wohngeld</a> helfen.</div>
+
+  <h3 class="no-print">🎯 Übung: Eine Wohnungsanzeige auswerten</h3>
+  <div class="card" style="max-width:520px;margin:.6rem 0;border-style:dashed"><p><strong>🏠 2-Zimmer-Wohnung, 52 m², 3. Obergeschoss</strong> <span class="gg">(erfundene Anzeige)</span></p><p>Kaltmiete 390 € · Nebenkosten 140 € (mit Heizung) · Kaution 3 Kaltmieten · Bad mit Dusche · Einbauküche · Bus 5 Minuten</p></div>
+  <p class="no-print">Wähle die richtige Antwort. <span class="score" id="anz-score" aria-live="polite"></span></p>
+  <div class="table-wrap no-print"><table class="ftab" id="anz">
+    <tr><th>Frage</th><th>Antwort</th></tr>
+    <tr><td>Wie hoch ist die Warmmiete im Monat?</td><td><select data-ok="530"><option value="">…</option><option value="250">250 €</option><option value="390">390 €</option><option value="530">530 €</option><option value="1170">1170 €</option></select></td></tr>
+    <tr><td>Wie hoch ist die Kaution?</td><td><select data-ok="1170"><option value="">…</option><option value="390">390 €</option><option value="530">530 €</option><option value="1170">1170 €</option><option value="1590">1590 €</option></select></td></tr>
+    <tr><td>Wie viel kostet 1 m² kalt?</td><td><select data-ok="7.5"><option value="">…</option><option value="5">5,00 €</option><option value="7.5">7,50 €</option><option value="10.2">10,20 €</option></select></td></tr>
+    <tr><td>Was zahlst du außer der Warmmiete meist noch extra?</td><td><select data-ok="strom"><option value="">…</option><option value="heiz">Heizung</option><option value="strom">Strom</option><option value="muell">Müllabfuhr</option></select></td></tr>
+  </table></div>
+  <div class="no-print" style="margin:.8rem 0"><strong>Warmmiete-Rechner:</strong>
+    <label style="margin-left:.4rem">Kaltmiete <input type="number" id="mr-kalt" value="390" min="0" step="10" style="width:5.5em;font:inherit"> €</label>
+    <label style="margin-left:.4rem">Nebenkosten <input type="number" id="mr-nk" value="140" min="0" step="10" style="width:5.5em;font:inherit"> €</label>
+    <p class="anim-cap" id="mr-out" aria-live="polite" style="min-height:0"></p></div>
+
+  <h3>Mietvertrag (§ 535 BGB)</h3>
+  <div class="two">
+    <div class="card"><h4>Der Vermieter muss …</h4><ul><li>die Wohnung zum Wohnen <strong>überlassen</strong>,</li><li>sie in einem <strong>brauchbaren Zustand</strong> halten (z. B. kaputte Heizung reparieren lassen).</li></ul></div>
+    <div class="card"><h4>Der Mieter muss …</h4><ul><li>die vereinbarte <strong>Miete zahlen</strong>,</li><li>die Wohnung <strong>pfleglich</strong> behandeln und die <strong>Hausordnung</strong> einhalten,</li><li>Schäden melden.</li></ul></div>
+  </div>
+  <p>Oft verlangt der Vermieter eine <strong>Kaution</strong> als Sicherheit. Sie darf höchstens <strong>drei Monatsmieten ohne Nebenkosten</strong> betragen (§ 551 BGB).</p>
+
+  <h3>Allgemeine Geschäftsbedingungen (AGB)</h3>
+  <p><strong>AGB</strong> sind vorformulierte Vertragsbedingungen, die ein Unternehmen für viele Verträge benutzt (§ 305 BGB) – das „Kleingedruckte“. Sie regeln z. B. Lieferung, Zahlung und Rücksendung. Lies sie vor dem Kauf! Aber: AGB dürfen dich <strong>nicht unangemessen benachteiligen</strong> – solche Klauseln sind unwirksam (§ 307 BGB). Und das gesetzliche Widerrufsrecht darf ein Shop nicht zu deinem Nachteil verkürzen (§ 361 BGB).</p>
+
+  <h3>Geschäftsfähigkeit: Ab wann darf ich Verträge schließen?</h3>
+  <p>Ob dein Vertrag gilt, hängt von deinem <strong>Alter</strong> ab (§§ 104–110 BGB). Tippe auf einen Abschnitt.</p>
+  <div class="figwrap fig-age"><svg class="fig age" id="age" viewBox="0 0 400 124" role="group" aria-label="Altersstrahl der Geschäftsfähigkeit: bis 7 Jahre geschäftsunfähig, 7 bis 17 beschränkt geschäftsfähig, ab 18 voll geschäftsfähig">
+    <g class="hot" data-i="0" tabindex="0" role="button" aria-label="0 bis 6 Jahre: geschäftsunfähig"><rect class="seg s0" x="12" y="12" width="104" height="64" rx="6"/><text class="st" x="64" y="40">geschäfts-</text><text class="st" x="64" y="58">unfähig</text></g>
+    <g class="hot" data-i="1" tabindex="0" role="button" aria-label="7 bis 17 Jahre: beschränkt geschäftsfähig"><rect class="seg s1" x="116" y="12" width="180" height="64" rx="6"/><text class="st" x="206" y="40">beschränkt</text><text class="st" x="206" y="58">geschäftsfähig</text></g>
+    <g class="hot" data-i="2" tabindex="0" role="button" aria-label="ab 18 Jahren: voll geschäftsfähig"><rect class="seg s2" x="296" y="12" width="92" height="64" rx="6"/><text class="st" x="342" y="32" style="font-size:14px">voll</text><text class="st" x="342" y="49" style="font-size:14px">geschäfts-</text><text class="st" x="342" y="66" style="font-size:14px">fähig</text></g>
+    <line class="ax" x1="12" y1="88" x2="388" y2="88"/>
+    <line class="ax" x1="12" y1="82" x2="12" y2="94"/><text class="tk" x="18" y="112">0</text>
+    <line class="ax" x1="116" y1="82" x2="116" y2="94"/><text class="tk" x="116" y="112">7 Jahre</text>
+    <line class="ax" x1="296" y1="82" x2="296" y2="94"/><text class="tk" x="296" y="112">18 Jahre</text>
+  </svg></div>
+  <div class="infobox" id="age-info" aria-live="polite"><strong>Tippe auf einen Abschnitt.</strong> Du bist jetzt etwa 14 – also mitten im orangen Bereich.</div>
+  <div class="box"><strong class="label">💰 Der Taschengeldparagraf (§ 110 BGB)</strong>Kaufst du als Minderjähriger etwas ohne Zustimmung deiner Eltern, ist der Vertrag trotzdem gültig, wenn du ihn <strong>sofort und vollständig</strong> mit Geld bezahlst, das dir die Eltern <strong>dafür oder zur freien Verfügung</strong> gegeben haben – zum Beispiel mit deinem Taschengeld. <strong>Ratenkäufe, Abos und Handyverträge</strong> fallen nicht darunter: Dort zahlst du ja erst später.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Vertrag entsteht durch zwei übereinstimmende <strong>Willenserklärungen</strong> (Angebot und Annahme). Unter 7 Jahren ist man <strong>geschäftsunfähig</strong>, von 7 bis 17 <strong>beschränkt geschäftsfähig</strong>, ab 18 <strong>voll geschäftsfähig</strong>. Mit 14 brauchst du für die meisten Verträge die Zustimmung deiner Eltern – außer du bezahlst sofort mit deinem Taschengeld.</div>
+</section>
+
+<!-- ============ 6 ONLINE-KAUF ============ -->
+<section id="online">
+  <h2><span class="num">6</span> Online-Kauf und Widerrufsrecht</h2>
+  <p>Wer im Internet bestellt, kann die Ware vorher nicht anfassen. Deshalb gibt das Gesetz Verbrauchern beim Kauf <strong>von einem Unternehmen</strong> im Internet, am Telefon oder per Katalog ein <strong>Widerrufsrecht</strong> (§ 312g BGB). Starte die Animation oder zieh am Schieber.</p>
+  <div class="anim">
+    <div class="figwrap fig-shop anim-live"><svg class="fig shop" id="shop" viewBox="0 0 460 232" role="img" aria-label="Zeitstrahl eines Online-Kaufs: Bestellung, Lieferung, 14 Tage Widerrufsfrist, Widerruf, Rücksendung, Geld zurück">
+      <line class="lane" x1="70" y1="52" x2="390" y2="52"/>
+      <text class="house" x="34" y="60">🏬</text><text class="hl" x="34" y="84">Shop</text>
+      <text class="house" x="426" y="60">🏠</text><text class="hl" x="426" y="84">du</text>
+      <g class="tok" id="tk-pk"><text y="9">📦</text></g>
+      <g class="tok" id="tk-wd"><text y="9">✉️</text></g>
+      <g class="tok" id="tk-mo"><text y="9">💶</text></g>
+      <rect class="fr-fill" id="fr-fill" x="74" y="158" width="0" height="20"/>
+      <rect class="fr-bg" x="74" y="158" width="308" height="20"/>
+      <text class="fr-t" x="228" y="173">14 Tage Widerrufsfrist</text>
+      <line class="ax" x1="30" y1="140" x2="426" y2="140"/>
+      <g id="ticks"></g>
+      <g id="evs"></g>
+      <line class="now" id="now" x1="30" y1="100" x2="30" y2="182"/>
+    </svg></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="an-play">▶ Start</button>
+      <input type="range" id="an-t" min="0" max="1800" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="an-cap" aria-live="polite"></p>
+  </div>
+  <ol>
+    <li><strong>Bestellung:</strong> Mit dem Klick auf „zahlungspflichtig bestellen“ gibst du ein verbindliches Angebot ab (§ 145 BGB). Der Button muss genau so oder ebenso eindeutig beschriftet sein (§ 312j BGB). Steht dort nur „Bestellen“, kommt kein kostenpflichtiger Vertrag zustande. Der Kaufvertrag kommt zustande, wenn der Shop dein Angebot annimmt – z. B. mit einer Auftragsbestätigung oder indem er die Ware schickt.</li>
+    <li><strong>Lieferung:</strong> Die Widerrufsfrist beträgt <strong>14 Tage</strong> (§ 355 BGB). Bei Waren beginnt sie, wenn du die Ware <strong>erhalten</strong> hast (§ 356 BGB) – vorausgesetzt, der Shop hat dich richtig über dein Widerrufsrecht informiert. Kommt das Paket an einem Montag, ist der letzte Tag der Montag zwei Wochen später.</li>
+    <li><strong>Widerruf erklären:</strong> Du musst dem Shop <strong>eindeutig</strong> sagen, dass du den Vertrag widerrufst – z. B. über die Schaltfläche „Vertrag widerrufen“ im Shop, per E-Mail oder mit dem Muster-Formular. Eine <strong>Begründung</strong> brauchst du nicht. Es reicht, wenn du den Widerruf vor Fristende <strong>abschickst</strong>.</li>
+    <li><strong>Rücksendung:</strong> Die Ware musst du spätestens 14 Tage nach dem Widerruf zurückschicken. Die Kosten der Rücksendung trägst du, wenn der Shop dich vorher darüber informiert hat – viele Shops übernehmen sie freiwillig.</li>
+    <li><strong>Geld zurück:</strong> Der Shop muss dir den Kaufpreis spätestens 14 Tage nach deinem Widerruf zurückzahlen. Er darf warten, bis die Ware zurück ist oder du die Absendung nachweist (§ 357 BGB).</li>
+  </ol>
+  <h3 id="formular" style="scroll-margin-top:110px">🎯 Übung: Das Muster-Widerrufsformular ausfüllen</h3>
+  <p>Für den Widerruf gibt es ein gesetzliches <strong>Muster-Widerrufsformular</strong> (Anlage 2 zum EGBGB). Du musst es nicht benutzen, aber es hilft. Fall: Du hast im Online-Shop „Sportwelt GmbH“ Turnschuhe bestellt. Bestellt hast du am 3. März, angekommen sind sie am 6. März. Du schickst das Formular per E-Mail. Wähle bei jedem Feld das Richtige. <span class="score no-print" id="frm-score" aria-live="polite"></span></p>
+  <div class="card" id="frm" style="max-width:640px;border-width:2px">
+    <p style="margin-top:0"><strong>Muster-Widerrufsformular</strong><br><span class="gg">(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</span></p>
+    <p>– An <select data-ok="shop" aria-label="Empfänger"><option value="">…</option><option value="paket">den Paketdienst, der geliefert hat</option><option value="shop">Sportwelt GmbH (Name, Anschrift, E-Mail des Shops)</option><option value="herst">den Hersteller der Schuhe</option></select>:</p>
+    <p>– Hiermit widerrufe(n) <select data-ok="ich" aria-label="ich oder wir"><option value="">…</option><option value="ich">ich</option><option value="wir">wir</option></select> den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden <select data-ok="waren" aria-label="Waren oder Dienstleistung"><option value="">…</option><option value="waren">Waren</option><option value="dl">Dienstleistung</option></select>: Turnschuhe</p>
+    <p>– Bestellt am <select data-ok="3" aria-label="bestellt am"><option value="">…</option><option value="3">3. März</option><option value="6">6. März</option></select> / erhalten am <select data-ok="6" aria-label="erhalten am"><option value="">…</option><option value="3">3. März</option><option value="6">6. März</option></select></p>
+    <p>– Name und Anschrift des Verbrauchers: <em>dein Name, deine Adresse</em></p>
+    <p>– Unterschrift (nur bei Mitteilung auf Papier): <select data-ok="nein" aria-label="Unterschrift nötig"><option value="">…</option><option value="ja">nötig</option><option value="nein">nicht nötig, weil per E-Mail</option></select></p>
+    <p>– Datum: <em>Tag, an dem du das Formular abschickst</em></p>
+    <p class="gg" style="margin-bottom:0">(*) Unzutreffendes streichen.</p>
+  </div>
+  <p class="gg">Wortlaut des Formulars nach Anlage 2 zu Art. 246a EGBGB, für die Übung leicht gekürzt (Name und Anschrift in einer Zeile).</p>
+  <div class="two">
+    <div class="card"><h4>🚫 Kein Widerrufsrecht gibt es z. B. bei …</h4><ul><li>Waren, die <strong>extra für dich angefertigt</strong> wurden (T-Shirt mit deinem Namen),</li><li>Waren, die <strong>schnell verderben</strong> (frische Lebensmittel, Blumen),</li><li><strong>versiegelten Hygieneartikeln</strong>, wenn du das Siegel geöffnet hast,</li><li>Käufen von <strong>Privatleuten</strong> (z. B. über eine Kleinanzeige),</li><li>Käufen <strong>im Laden</strong>: Umtausch ist dort nur freiwillig (Kulanz).</li></ul></div>
+    <div class="card"><h4>⚠️ Risiken beim Online-Kauf</h4><ul><li><strong>Fake-Shops:</strong> nur Vorkasse, kein Impressum, Preise viel zu billig.</li><li><strong>Daten:</strong> Shops sammeln Daten über dein Kaufverhalten.</li><li><strong>Spontankäufe</strong> und versteckte Kosten (Versand, Abo).</li></ul><p>✅ <strong>Käuferschutz:</strong> Manche Zahlungsdienste und Plattformen erstatten dein Geld, wenn die Ware nicht kommt – nach ihren eigenen Regeln.</p></div>
+  </div>
+  <div class="box achtung"><strong class="label">⚖️ Wichtig</strong>Diese Seite erklärt die Grundregeln für den Unterricht. Sie ist <strong>keine Rechtsberatung</strong>. Bei einem echten Streit helfen z. B. die Verbraucherzentrale oder deine Eltern.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Bei Online-Käufen von einem Unternehmen hast du ein <strong>Widerrufsrecht von 14 Tagen</strong>. Bei Waren beginnt die Frist mit dem <strong>Erhalt der Ware</strong>. Du musst den Widerruf <strong>erklären</strong>, aber nicht begründen. Im Laden gibt es kein gesetzliches Widerrufsrecht.</div>
+</section>
+
+<!-- ============ 7 GRUNDRISS ============ -->
+<section id="grundriss">
+  <h2><span class="num">7</span> Skizzieren und Bauzeichnen</h2>
+  <p>Wer eine Wohnung sucht oder ein Zimmer einrichtet, arbeitet mit einem <strong>Grundriss</strong>. Das ist eine Zeichnung von oben – so, als würde man das Haus in Hüfthöhe waagerecht durchschneiden und hineinschauen. Türen, Fenster, Möbel und Sanitärgegenstände werden mit vereinfachten <strong>Sinnbildern</strong> gezeichnet. Tippe auf ein Sinnbild.</p>
+  <div class="figwrap fig-plan"><svg class="fig plan" id="plan" viewBox="0 0 380 250" role="group" aria-label="Grundriss einer kleinen Wohnung mit Zimmer, Bad und Flur im Maßstab, mit Sinnbildern für Türen, Fenster, Möbel und Sanitärgegenstände">
+    <!-- 1 m = 50 units; interior 6.00 m x 3.50 m starts at (40|40) -->
+    <rect class="wall" x="28" y="28" width="324" height="199"/>
+    <rect class="floor" x="40" y="40" width="200" height="175"/>
+    <rect class="floor" x="245.75" y="40" width="94.25" height="87.5"/>
+    <rect class="floor" x="245.75" y="133.25" width="94.25" height="81.75"/>
+    <!-- windows -->
+    <g class="hot" data-k="fenster" tabindex="0" role="button" aria-label="Fenster">
+      <rect class="gap" x="100" y="28" width="80" height="12"/><path class="wl" d="M100 28 H180 M100 40 H180 M100 28 V40 M180 28 V40"/><path class="glass" d="M100 33 H180 M100 35 H180"/>
+      <rect class="hl-box" x="96" y="24" width="88" height="20"/>
+    </g>
+    <g class="hot" data-k="fenster" tabindex="0" role="button" aria-label="Fenster im Bad">
+      <rect class="gap" x="260" y="28" width="25" height="12"/><path class="wl" d="M260 28 H285 M260 40 H285 M260 28 V40 M285 28 V40"/><path class="glass" d="M260 33 H285 M260 35 H285"/>
+      <rect class="hl-box" x="256" y="24" width="33" height="20"/>
+    </g>
+    <!-- doors: leaf + dashed swing arc -->
+    <g class="hot" data-k="tuer" tabindex="0" role="button" aria-label="Zimmertür">
+      <rect class="gap" x="239.5" y="165" width="7" height="45"/><path class="leaf" d="M240 210 H195"/><path class="swing" d="M240 165 A45 45 0 0 0 195 210"/>
+      <rect class="hl-box" x="191" y="161" width="58" height="53"/>
+    </g>
+    <g class="hot" data-k="tuer" tabindex="0" role="button" aria-label="Badtür">
+      <rect class="gap" x="255" y="127" width="40" height="7"/><path class="leaf" d="M255 127.5 V87.5"/><path class="swing" d="M295 127.5 A40 40 0 0 0 255 87.5"/>
+      <rect class="hl-box" x="251" y="83" width="48" height="54"/>
+    </g>
+    <g class="hot" data-k="tuer" tabindex="0" role="button" aria-label="Wohnungstür">
+      <rect class="gap" x="290" y="214.5" width="45" height="13"/><path class="leaf" d="M335 215 V170"/><path class="swing" d="M290 215 A45 45 0 0 1 335 170"/>
+      <path class="wl" d="M290 227 H335"/>
+      <rect class="hl-box" x="286" y="166" width="53" height="65"/>
+    </g>
+    <!-- furniture -->
+    <g class="hot" data-k="bett" tabindex="0" role="button" aria-label="Bett">
+      <rect class="fu" x="41" y="115" width="44" height="99"/><rect class="fu" x="46" y="198" width="34" height="12" rx="3"/><path class="fl" d="M41 178 H85"/>
+      <rect class="hl-box" x="37" y="111" width="52" height="107"/>
+    </g>
+    <g class="hot" data-k="tisch" tabindex="0" role="button" aria-label="Schreibtisch mit Stuhl">
+      <rect class="fu" x="110" y="41" width="60" height="30"/>
+      <rect class="fu" x="128" y="76" width="22" height="22" rx="3"/><path class="fl" d="M128 94 H150"/>
+      <rect class="hl-box" x="106" y="37" width="68" height="65"/>
+    </g>
+    <g class="hot" data-k="schrank" tabindex="0" role="button" aria-label="Schrank">
+      <rect class="fu" x="185" y="41" width="50" height="30"/><path class="fl" d="M185 71 L235 41"/>
+      <rect class="hl-box" x="181" y="37" width="58" height="38"/>
+    </g>
+    <!-- sanitary -->
+    <g class="hot" data-k="wc" tabindex="0" role="button" aria-label="WC">
+      <rect class="san" x="246.5" y="47.5" width="9" height="20" rx="2"/><ellipse class="san" cx="267" cy="57.5" rx="12" ry="9"/>
+      <rect class="hl-box" x="243" y="44" width="40" height="27"/>
+    </g>
+    <g class="hot" data-k="wb" tabindex="0" role="button" aria-label="Waschbecken">
+      <rect class="san" x="316" y="90" width="23" height="30" rx="3"/><ellipse class="sl" cx="326" cy="105" rx="7" ry="10"/>
+      <rect class="hl-box" x="312" y="86" width="31" height="38"/>
+    </g>
+    <g class="hot" data-k="dusche" tabindex="0" role="button" aria-label="Dusche">
+      <rect class="san" x="295" y="41" width="44" height="44"/><path class="sl" d="M295 41 L339 85 M339 41 L295 85"/><circle class="sl" cx="317" cy="63" r="3"/>
+      <rect class="hl-box" x="291" y="37" width="52" height="52"/>
+    </g>
+    <!-- room labels -->
+    <text class="rl" x="150" y="140">Zimmer</text><text class="rl" x="150" y="155" style="font-weight:500">14,0 m²</text>
+    <text class="rl" x="272" y="82">Bad</text>
+    <text class="rl" x="268" y="162">Flur</text>
+    <!-- dimension lines -->
+    <path class="dim" d="M40 18 H240 M40 13 V23 M240 13 V23"/><text class="dt" x="140" y="14">4,00 m</text>
+    <path class="dim" d="M14 40 V215 M9 40 H19 M9 215 H19"/><text class="dt" x="11" y="128" transform="rotate(-90 11 128)">3,50 m</text>
+    <text class="dt" x="190" y="244">Innenmaße · alle Teile maßstäblich gezeichnet</text>
+  </svg></div>
+  <div class="infobox" id="plan-info" aria-live="polite"><strong>Tippe auf ein Sinnbild</strong> oder wähle unten einen Begriff.</div>
+  <div class="legend no-print" id="legend">
+    <button type="button" data-k="tuer">🚪 Tür</button><button type="button" data-k="fenster">🪟 Fenster</button>
+    <button type="button" data-k="bett">🛏️ Bett</button><button type="button" data-k="tisch">🪑 Tisch und Stuhl</button>
+    <button type="button" data-k="schrank">🗄️ Schrank</button><button type="button" data-k="wc">🚽 WC</button>
+    <button type="button" data-k="wb">🚰 Waschbecken</button><button type="button" data-k="dusche">🚿 Dusche</button>
+  </div>
+
+  <h3>Der Maßstab</h3>
+  <p>Ein Grundriss ist verkleinert. Der <strong>Maßstab</strong> sagt, wie stark: Bei <strong>1 : 50</strong> ist alles 50-mal kleiner – <strong>1 cm</strong> auf dem Papier sind <strong>50 cm</strong> in Wirklichkeit. Bei <strong>1 : 100</strong> ist <strong>1 cm</strong> auf dem Papier <strong>1 m</strong> in Wirklichkeit. Zieh am Schieber.</p>
+  <label for="scl-in" style="font-weight:600">Länge in Wirklichkeit: <span id="scl-l">4,00 m</span></label>
+  <input type="range" id="scl-in" min="1" max="8" step="0.25" value="4" style="width:100%;accent-color:var(--accent)">
+  <div class="scale-out" aria-live="polite">
+    <div>Maßstab 1 : 50<br><b id="scl-50">8,0 cm</b> auf dem Papier</div>
+    <div>Maßstab 1 : 100<br><b id="scl-100">4,0 cm</b> auf dem Papier</div>
+  </div>
+  <div class="figwrap fig-scale"><svg class="fig scl" id="scl" viewBox="0 0 520 100" role="img" aria-label="Balken: Zeichnungslänge in Zentimetern bei 1 zu 50 und 1 zu 100">
+    <g id="scl-ruler"></g>
+    <rect class="b50" id="b50" x="20" y="40" width="240" height="16" rx="3"/><text class="bl" id="b50t" x="266" y="53">1 : 50</text>
+    <rect class="b100" id="b100" x="20" y="70" width="120" height="16" rx="3"/><text class="bl" id="b100t" x="146" y="83">1 : 100</text>
+  </svg></div>
+  <p class="gg">Die Zentimeter auf dem Bildschirm sind nicht echt – miss am Bildschirm nicht nach, sondern rechne.</p>
+  <div class="box"><strong class="label">🧮 So rechnest du</strong>Wirklichkeit → Papier: <strong>teilen</strong>. 4 m = 400 cm; 400 cm : 50 = 8 cm (1 : 50) bzw. 400 cm : 100 = 4 cm (1 : 100).<br>Papier → Wirklichkeit: <strong>malnehmen</strong>. 6 cm im Plan 1 : 50 → 6 cm · 50 = 300 cm = 3 m.</div>
+
+  <h3>Regeln fürs Skizzieren und Planen</h3>
+  <ul>
+    <li><strong>Skizze</strong> zuerst: Raum ausmessen, freihand zeichnen, alle Maße eintragen. Danach sauber im Maßstab mit Lineal (z. B. auf Karopapier) oder mit einem digitalen <strong>Wohnraumplaner</strong>.</li>
+    <li>Maße in <strong>m</strong> oder <strong>cm</strong> angeben, Maßstab immer dazuschreiben.</li>
+    <li>Türen mit <strong>Öffnungsbogen</strong> zeichnen – so sieht man, welche Fläche frei bleiben muss.</li>
+  </ul>
+  <h3>Gute Wohnraumplanung</h3>
+  <div class="grid">
+    <div class="card"><h4>🔧 funktional</h4><p>Türen und Fenster gehen ganz auf, Wege bleiben frei, der Schreibtisch steht nah am Fenster (Tageslicht). Tipp: Für Rechtshänder fällt das Licht am besten von links ein.</p></div>
+    <div class="card"><h4>🎨 ästhetisch</h4><p>Farben, Licht und Möbel passen zusammen, der Raum wirkt nicht überladen.</p></div>
+    <div class="card"><h4>👥 sozial</h4><p>Es gibt Platz für Gemeinschaft (Esstisch, Sofa) und Rückzugsorte für jeden.</p></div>
+    <div class="card"><h4>💶 ökonomisch und ökologisch</h4><p>Was kostet die Einrichtung? Gebrauchte Möbel und sparsames Licht schonen Geld und Umwelt.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein <strong>Grundriss</strong> zeigt einen Raum von oben, verkleinert im <strong>Maßstab</strong>: 1 : 50 heißt 1 cm = 50 cm, 1 : 100 heißt 1 cm = 1 m. <strong>Sinnbilder</strong> stehen für Türen (mit Öffnungsbogen), Fenster, Möbel und Sanitärgegenstände.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <h3>🎯 Richtig oder falsch? Verträge von Jugendlichen</h3>
+  <p class="no-print">Tippe auf deine Antwort. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div id="rf">
+    <div class="sort-item" data-answer="falsch"><p>a) Ein sechsjähriges Kind kauft am Kiosk ein Comicheft. Der Kaufvertrag ist gültig.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Unter 7 Jahren ist man geschäftsunfähig. Seine Willenserklärung ist nichtig (§§ 104, 105 BGB).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Tom (14) kauft von seinem Taschengeld ein Buch für 12 € und bezahlt sofort bar. Der Vertrag ist gültig.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Er bezahlt sofort und vollständig mit Geld, das ihm zur freien Verfügung gegeben wurde (Taschengeldparagraf, § 110 BGB).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Lea (15) schließt ohne Wissen ihrer Eltern einen Handyvertrag mit monatlichen Zahlungen ab. Der Vertrag ist sofort gültig.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Sie zahlt erst später – der Taschengeldparagraf greift nicht. Der Vertrag ist „schwebend unwirksam“: Er gilt erst, wenn die Eltern ihn genehmigen (§ 108 BGB).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Mit dem 18. Geburtstag ist man voll geschäftsfähig.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Mit 18 wird man volljährig (§ 2 BGB) und kann alle Verträge selbst schließen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Ben (13) bekommt von seiner Tante ein Buch geschenkt. Dafür braucht er keine Zustimmung seiner Eltern.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Ein Geschenk ohne Verpflichtungen bringt ihm nur einen rechtlichen Vorteil (§ 107 BGB).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) Leas Eltern (Aufgabe c) verweigern die Genehmigung. Dann ist Leas Handyvertrag unwirksam.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Ohne Genehmigung wird der schwebend unwirksame Vertrag endgültig unwirksam (§ 108 BGB).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>g) Was man im Laden gekauft hat, darf man laut Gesetz immer 14 Tage lang zurückgeben.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Das Widerrufsrecht gilt z. B. für Online-Käufe. Im Laden ist Umtausch nur freiwillig (Kulanz) – außer die Ware ist kaputt.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>h) Wer online gekaufte Ware widerruft, muss einen Grund angeben.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Der Widerruf muss keine Begründung enthalten (§ 355 BGB).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>i) Kaufst du über eine Kleinanzeige von einer Privatperson, hast du ein gesetzliches Widerrufsrecht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Das Widerrufsrecht gilt nur, wenn ein Verbraucher von einem Unternehmen kauft.</div></div>
+  </div>
+
+  <h3>🎯 Lückentext: Online bestellt</h3>
+  <p class="no-print">Wähle das passende Wort. <span class="score" id="gap-score" aria-live="polite"></span></p>
+  <div id="gap" class="gap-text">
+    <p>Kauft ein Verbraucher im Internet bei einem
+      <select data-ok="Unternehmen"><option value="">…</option><option>Unternehmen</option><option>Nachbarn</option><option>Freund</option></select>,
+      hat er ein Widerrufsrecht. Die Frist beträgt
+      <select data-ok="14 Tage"><option value="">…</option><option>3 Tage</option><option>14 Tage</option><option>6 Monate</option></select>.
+      Bei Waren beginnt sie mit dem
+      <select data-ok="Erhalt der Ware"><option value="">…</option><option>Erhalt der Ware</option><option>Bestellen</option><option>Bezahlen</option></select>.
+      Der Widerruf muss
+      <select data-ok="eindeutig erklärt"><option value="">…</option><option>begründet</option><option>eindeutig erklärt</option><option>vom Anwalt geschrieben</option></select>
+      werden. Der Shop zahlt das Geld spätestens 14 Tage nach dem
+      <select data-ok="Widerruf"><option value="">…</option><option>Widerruf</option><option>Kauf</option><option>Fristende</option></select>
+      zurück.</p>
+  </div>
+
+  <h3>Fragen zum Aufklappen</h3>
+  <details><summary>1. Nenne die fünf Stufen der Wohnbedürfnisse mit je einem Beispiel.</summary>
+    <div class="loesung">Grundbedürfnisse (Schlafplatz, Heizung) · Sicherheit (Schloss an der Tür) · Gemeinschaft (Platz für Familie und Freunde) · Anerkennung (schöne Wohnung in guter Lage) · Selbstverwirklichung (Raum für Hobbys).</div></details>
+  <details><summary>2. Unterscheide Lebensform und Wohnform.</summary>
+    <div class="loesung">Die Lebensform sagt, mit wem jemand lebt (z. B. Single, Familie, Alleinerziehende). Die Wohnform sagt, wie und wo jemand wohnt (z. B. eigene Wohnung, WG, betreutes Wohnen).</div></details>
+  <details><summary>3. Wie ändert sich das Wohnen im Lauf des Lebens? Nenne zwei Beispiele.</summary>
+    <div class="loesung">Z. B.: In der Ausbildung reicht ein WG-Zimmer, weil wenig Geld da ist. Eine Familie braucht mehr Zimmer. Im Alter wird eine Wohnung ohne Treppen (barrierefrei) wichtig.</div></details>
+  <details><summary>4. Nenne drei Regeln für eine faire Arbeitsteilung im Haushalt.</summary>
+    <div class="loesung">Alle Aufgaben sichtbar machen, gemeinsam absprechen, nach Zeit und Können verteilen, unbeliebte Aufgaben abwechselnd erledigen, Haushaltsplan aufhängen.</div></details>
+  <details><summary>5. Erkläre den Unterschied zwischen Kindergeld, Elterngeld und Wohngeld.</summary>
+    <div class="loesung">Kindergeld bekommen Eltern für ihre Kinder. Elterngeld ersetzt nach der Geburt einen Teil des Einkommens, wenn ein Elternteil weniger arbeitet. Wohngeld ist ein Zuschuss zur Miete für Haushalte mit geringem Einkommen.</div></details>
+  <details><summary>6. Welche Pflichten haben Verkäufer und Käufer beim Kaufvertrag?</summary>
+    <div class="loesung">Verkäufer: Sache ohne Mängel übergeben und Eigentum verschaffen. Käufer: Kaufpreis zahlen und Sache abnehmen.</div></details>
+  <details><summary>7. Was sind AGB, und warum solltest du sie lesen?</summary>
+    <div class="loesung">Vorformulierte Vertragsbedingungen eines Unternehmens für viele Verträge („Kleingedrucktes“). Sie regeln z. B. Lieferung, Zahlung und Rücksendung – wer sie kennt, erlebt keine Überraschung.</div></details>
+  <details><summary>8. Ein Zimmer ist 5 m lang. Wie lang ist es im Plan 1 : 50 und 1 : 100?</summary>
+    <div class="loesung">500 cm : 50 = 10 cm (1 : 50) · 500 cm : 100 = 5 cm (1 : 100).</div></details>
+  <details><summary>9. Woran erkennst du im Grundriss eine Tür und ein Fenster?</summary>
+    <div class="loesung">Tür: Lücke in der Wand mit Türblatt und Öffnungsbogen. Fenster: Lücke in der Wand, in die dünne Linien (Glas) gezeichnet sind – ohne Bogen.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann die fünf Stufen der Wohnbedürfnisse nennen und Beispiele zuordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann verschiedene Lebens- und Wohnformen beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wie sich das Wohnen im Lauf des Lebens ändert.</label></li>
+    <li><label><input type="checkbox"> Ich kann Regeln für eine faire Arbeitsteilung im Haushalt nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann eine Situation unter ökonomischen, ökologischen, gesundheitlichen und sozialen Gesichtspunkten beurteilen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Möglichkeiten nennen, Familie und Beruf zu vereinbaren.</label></li>
+    <li><label><input type="checkbox"> Ich kann Kindergeld, Elterngeld und Wohngeld unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wie ein Vertrag zustande kommt, und die Pflichten beim Kauf- und Mietvertrag nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die drei Stufen der Geschäftsfähigkeit und den Taschengeldparagrafen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Widerrufsrecht bei Online-Käufen erklären und weiß, wann es nicht gilt.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wie man eine Wohnung sucht, und kann die Warmmiete berechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Muster-Widerrufsformular ausfüllen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Sinnbilder in einem Grundriss erkennen und mit dem Maßstab rechnen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ HINWEISE ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Hinweise und Quellen</h2>
+  <p class="gg">Ziele nach dem Fachlehrplan Sekundarschule Hauswirtschaft Sachsen-Anhalt (2019), Kompetenzschwerpunkt „Zusammenleben und Wohnen gestalten“ (Schuljahrgänge 9/10, verbindlich in Klasse 9). Rechtsstand: Gesetzestexte auf gesetze-im-internet.de (BGB §§ 2, 104–110, 145, 187, 188, 305, 307, 312c, 312g, 312j, 355–357, 356a, 361, 433, 535, 551, 1356, 1619; BEEG §§ 4, 15; WoGG § 1; EStG § 66; BetrKV § 2; EGBGB Anlage 2 zu Art. 246a), abgerufen am 2026-12-08. Zahl der Einpersonenhaushalte: Statistisches Bundesamt, Mikrozensus 2025, abgerufen am 2026-12-08. Das Stufenmodell der Bedürfnisse ist vereinfacht nach Maslow dargestellt. Grundriss und Sinnbilder sind vereinfacht, wie in Schulbüchern üblich. Diese Seite ist keine Rechtsberatung.</p>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Hauswirtschaft</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function de(x, d) { return x.toFixed(d).replace(".", ","); }
+  // click + keyboard activation for SVG groups
+  function activate(node, fn) {
+    node.addEventListener("click", fn);
+    node.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+
+  // ---------- 1) needs pyramid ----------
+  var NEEDS = [
+    ["1 Grundbedürfnisse", "Schutz vor Kälte, Hitze und Regen, ein Platz zum Schlafen, Essen und Kochen, Wasser, Toilette und Waschgelegenheit, Heizung und Licht."],
+    ["2 Sicherheit", "Eine abschließbare Tür, sichere Elektrik, ein fester Mietvertrag – man muss keine Angst haben, die Wohnung zu verlieren. Dazu gehört auch Privatsphäre: ein Ort, an dem man ungestört ist."],
+    ["3 Gemeinschaft", "Zusammenleben mit Familie oder Mitbewohnern, Platz für Gäste, gute Nachbarschaft – Räume wie Küche oder Wohnzimmer, in denen man sich trifft."],
+    ["4 Anerkennung", "Die Wohnung zeigt, wer man ist und was man erreicht hat: schöne Einrichtung, gute Lage, Lob von Besuchern."],
+    ["5 Selbstverwirklichung", "Die Wohnung nach eigenen Ideen gestalten und Raum für Hobbys und Talente haben – z. B. eine Werkstatt, ein Musik- oder Malzimmer."]
+  ];
+  var pyrInfo = $("#pyr-info");
+  $$("#pyr .lv").forEach(function (g) {
+    var i = +g.getAttribute("data-i");
+    activate(g, function () {
+      $$("#pyr .lv").forEach(function (o) { o.classList.toggle("sel", o === g); });
+      pyrInfo.innerHTML = "<strong>" + NEEDS[i][0] + "</strong><br>" + NEEDS[i][1];
+    });
+  });
+
+  // ---------- 2) life stages ----------
+  var PHASES = [
+    ["👶 Kindheit", "Du wohnst bei deinen Eltern oder einem Elternteil. Wichtig: ein eigenes Zimmer oder eine eigene Ecke, Platz zum Spielen und Lernen."],
+    ["🎓 Ausbildung oder Studium", "Wenig Geld, oft eine neue Stadt: Viele wohnen in einer WG, im Wohnheim oder in einer kleinen ersten Wohnung."],
+    ["💑 Paar", "Zwei Menschen ziehen zusammen und teilen Miete und Hausarbeit. Die Wohnung soll Platz für beide bieten."],
+    ["👨‍👩‍👧 Familie", "Mit Kindern braucht man mehr Zimmer, eine kindgerechte Umgebung, Kita und Schule in der Nähe."],
+    ["🏡 Die Kinder ziehen aus", "Plötzlich ist die Wohnung zu groß. Manche ziehen in eine kleinere Wohnung, andere nutzen die Zimmer für Hobbys oder Gäste."],
+    ["👴 Alter", "Treppen werden mühsam. Gefragt sind barrierefreie Wohnungen, Hilfe im Alltag, betreutes Wohnen oder das Zusammenleben mit der Familie."]
+  ];
+  var phInfo = $("#phase-info");
+  $$("#phase button").forEach(function (b) {
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      $$("#phase button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      var p = PHASES[+b.getAttribute("data-i")];
+      phInfo.innerHTML = "<strong>" + p[0] + "</strong><br>" + p[1];
+    });
+  });
+
+  // ---------- 3) select exercises (needs table, housing forms, gap text) ----------
+  var OPT_NEED = [["", "…"], ["1", "1 Grundbedürfnisse"], ["2", "2 Sicherheit"], ["3", "3 Gemeinschaft"], ["4", "4 Anerkennung"], ["5", "5 Selbstverwirklichung"]];
+  var OPT_WF = [["", "…"], ["ae", "Alleinerziehende"], ["bw", "Betreutes Wohnen"], ["mg", "Mehrgenerationenhaushalt"], ["pw", "Patchworkfamilie"], ["wg", "Wohngemeinschaft"]];
+  function fill(sel, opts) { opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); }); }
+  $$("#need select").forEach(function (s) { fill(s, OPT_NEED); s.setAttribute("aria-label", "Stufe für: " + s.closest("tr").firstElementChild.textContent); });
+  $$("#wf select").forEach(function (s) { fill(s, OPT_WF); s.setAttribute("aria-label", "Lebens- oder Wohnform für: " + s.closest("tr").firstElementChild.textContent); });
+  $$("#gap select").forEach(function (s, i) { s.setAttribute("aria-label", "Lücke " + (i + 1)); });
+  function selGroup(boxSel, scoreSel) {
+    var sels = $$(boxSel + " select"), score = $(scoreSel);
+    function upd() {
+      var right = 0, done = 0;
+      sels.forEach(function (s) {
+        var val = s.value; s.classList.remove("ok", "bad");
+        if (val === "") return;
+        done++;
+        if (val === s.getAttribute("data-ok")) { right++; s.classList.add("ok"); } else s.classList.add("bad");
+      });
+      score.textContent = done ? right + " von " + sels.length + " richtig" + (right === sels.length ? " – super! 🎉" : "") : "";
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  }
+  selGroup("#need", "#need-score");
+  selGroup("#wf", "#wf-score");
+  selGroup("#gap", "#gap-score");
+  selGroup("#anz", "#anz-score");
+  selGroup("#frm", "#frm-score");
+  // rent calculator
+  function mr() {
+    var k = Math.max(0, +$("#mr-kalt").value || 0), n = Math.max(0, +$("#mr-nk").value || 0);
+    $("#mr-out").textContent = "Warmmiete: " + k + " € + " + n + " € = " + (k + n) + " € im Monat · " + ((k + n) * 12) + " € im Jahr";
+  }
+  $("#mr-kalt").addEventListener("input", mr); $("#mr-nk").addEventListener("input", mr); mr();
+
+  // ---------- 4) sorter: argument -> point of view ----------
+  var SORT = [
+    ["Zusammen einkaufen ist billiger als allein, z. B. Großpackungen.", "oek"],
+    ["Der Herd läuft nur einmal statt dreimal – das schont die Umwelt.", "oeko"],
+    ["Es gibt öfter frisches Essen statt Fertigpizza.", "ges"],
+    ["Beim gemeinsamen Essen erzählt man sich, wie der Tag war.", "soz"],
+    ["Weniger Verpackungsmüll durch große Packungen.", "oeko"],
+    ["Jeder ist mal mit Kochen dran – das ist gerecht.", "soz"],
+    ["Regelmäßige Mahlzeiten tun dem Körper gut.", "ges"],
+    ["Die Haushaltskasse wird durch alle geteilt.", "oek"]
+  ];
+  var sCard = $("#sorter-card"), sScore = $("#sorter-score"), sQueue = [], sErr = 0;
+  function sNext() {
+    if (!sQueue.length) { sCard.textContent = "Alle Argumente sortiert! 🎉"; sScore.textContent = "Geschafft – mit " + sErr + " Fehler" + (sErr === 1 ? "" : "n") + "!"; return; }
+    sCard.textContent = sQueue[0][0];
+    sScore.textContent = (SORT.length - sQueue.length) + " von " + SORT.length + " sortiert";
+  }
+  function sStart() { sQueue = shuffle(SORT); sErr = 0; $$("#bins ul").forEach(function (u) { u.innerHTML = ""; }); sNext(); }
+  $$("#bins button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!sQueue.length) return;
+      if (sQueue[0][1] === b.getAttribute("data-g")) {
+        var li = document.createElement("li"); li.textContent = sQueue[0][0]; b.nextElementSibling.appendChild(li);
+        sQueue.shift(); sNext();
+      } else {
+        sErr++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600);
+        sScore.textContent = "Nicht dieser Gesichtspunkt – versuch es nochmal";
+      }
+    });
+  });
+  $("#sorter-reset").addEventListener("click", sStart);
+  sStart();
+
+  // ---------- 5) state support cards ----------
+  var HILFE = {
+    kg: ["👧 Kindergeld", "Eltern bekommen für ihre Kinder monatlich Kindergeld. Es hilft, die Kosten für Essen, Kleidung und Schule zu tragen."],
+    eg: ["🍼 Elterngeld", "Nach der Geburt bleiben viele Eltern eine Zeit lang zu Hause. Das Elterngeld ersetzt einen Teil des Einkommens, das dann fehlt. Wenn sich beide Eltern beteiligen, gibt es zusätzliche Partnermonate – ein Anreiz, die Betreuung zu teilen."],
+    wg: ["🏠 Wohngeld", "Wohngeld ist ein Zuschuss zur Miete (oder zu den Kosten im eigenen Haus) für Haushalte mit geringem Einkommen. Es soll angemessenes und familiengerechtes Wohnen sichern. Man beantragt es bei der Wohngeldstelle der Stadt oder Gemeinde."]
+  };
+  var hInfo = $("#hilfe-info");
+  $$("#hilfe button").forEach(function (b) {
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      $$("#hilfe button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); o.style.boxShadow = o === b ? "0 0 0 2px var(--accent)" : ""; });
+      var h = HILFE[b.getAttribute("data-k")];
+      hInfo.innerHTML = "<strong>" + h[0] + "</strong><br>" + h[1];
+    });
+  });
+
+  // ---------- 6) age bar ----------
+  var AGE = [
+    ["0 bis 6 Jahre: geschäftsunfähig", "Kinder unter 7 Jahren können keine gültigen Verträge schließen. Was sie erklären, ist nichtig (§§ 104, 105 BGB). Für sie handeln die Eltern."],
+    ["7 bis 17 Jahre: beschränkt geschäftsfähig", "Für Verträge brauchst du die Zustimmung deiner Eltern (§§ 106, 107 BGB). Ohne Zustimmung ist der Vertrag „schwebend unwirksam“: Er gilt erst, wenn die Eltern ihn genehmigen (§ 108 BGB). Ausnahmen: Geschenke ohne Verpflichtungen und Käufe, die du sofort mit deinem Taschengeld bezahlst (§ 110 BGB)."],
+    ["ab 18 Jahren: voll geschäftsfähig", "Mit 18 bist du volljährig (§ 2 BGB). Du kannst alle Verträge allein schließen – und musst sie dann auch erfüllen."]
+  ];
+  var ageInfo = $("#age-info");
+  $$("#age .hot").forEach(function (g) {
+    var i = +g.getAttribute("data-i");
+    activate(g, function () {
+      $$("#age .hot").forEach(function (o) { o.classList.toggle("sel", o === g); });
+      ageInfo.innerHTML = "<strong>" + AGE[i][0] + "</strong><br>" + AGE[i][1];
+    });
+  });
+
+  // ---------- 7) online purchase: frame(t) is a pure function of t in [0,1] ----------
+  var DAYS = 18, X0 = 30, DX = 22, AXY = 140;
+  function xd(d) { return X0 + d * DX; }
+  var gT = $("#ticks"), gE = $("#evs");
+  for (var d = 0; d <= DAYS; d++) {
+    el("line", { "class": "tick", x1: xd(d), y1: AXY - 4, x2: xd(d), y2: AXY + 4 }, gT);
+    if (d % 2 === 0) { var tt = el("text", { "class": "tl", x: xd(d), y: AXY + 54 }, gT); tt.textContent = d === 0 ? "Tag 0" : d; }
+  }
+  // events: day, icon, label, label above (true) or below
+  var EV = [
+    [0, "🛒", "Bestellung", false], [2, "📦", "Lieferung", true], [9, "✉️", "Widerruf", true],
+    [11, "🚚", "Rücksendung", false], [14, "💶", "Geld zurück", true], [16, "⏰", "Fristende", false]
+  ];
+  EV.forEach(function (e) {
+    var g = el("g", { "class": "ev" }, gE);
+    el("circle", { cx: xd(e[0]), cy: AXY, r: 12 }, g);
+    var ic = el("text", { x: xd(e[0]), y: AXY + 5 }, g); ic.textContent = e[1];
+    var lb = el("text", { "class": "el", x: e[0] === 0 ? xd(e[0]) - 12 : xd(e[0]), y: e[3] ? AXY - 20 : AXY + 76, style: "text-anchor:" + (e[0] === 0 ? "start" : "middle") }, g); lb.textContent = e[2];
+    e.g = g;
+  });
+  var LX0 = 70, LX1 = 390, LY = 52;
+  var tkPk = $("#tk-pk"), tkWd = $("#tk-wd"), tkMo = $("#tk-mo"), frFill = $("#fr-fill"), nowL = $("#now");
+  function put(g, x, show) { g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + LY + ")"); g.style.opacity = show ? 1 : 0; }
+  function lerp(a, b, f) { return a + (b - a) * clamp(f, 0, 1); }
+  function frame(t) {
+    var day = clamp(t, 0, 1) * DAYS;
+    // package: shop -> you (day 0-2), stays, back to shop (day 11-13)
+    var px = day < 2 ? lerp(LX0, LX1, day / 2) : day < 11 ? LX1 : lerp(LX1, LX0, (day - 11) / 2);
+    put(tkPk, px, true);
+    // withdrawal letter: you -> shop (day 9-10), visible from day 9 to 10.5
+    put(tkWd, lerp(LX1, LX0, day - 9), day >= 9 && day < 10.5);
+    // money: shop -> you (day 14-15)
+    put(tkMo, lerp(LX0, LX1, day - 14), day >= 14);
+    frFill.setAttribute("width", (clamp(day, 2, 16) - 2) * DX);
+    nowL.setAttribute("x1", xd(day)); nowL.setAttribute("x2", xd(day));
+    EV.forEach(function (e) { e.g.classList.toggle("on", day >= e[0]); });
+    return day;
+  }
+  function caption(day) {
+    if (day < 2) return "Tag " + Math.floor(day) + ": Du klickst auf „zahlungspflichtig bestellen“ – ein verbindliches Angebot. Der Shop nimmt an und schickt das Paket: Der Kaufvertrag ist geschlossen.";
+    var f = Math.floor(day) - 2;
+    if (day < 9) return f === 0 ? "Tag 2: Das Paket ist da. Ab jetzt läuft die Widerrufsfrist – 14 Tage." : "Tag " + Math.floor(day) + ": Du probierst die Ware aus. Tag " + f + " von 14 der Widerrufsfrist.";
+    if (day < 11) return "Tag 9: Du erklärst den Widerruf – z. B. über die Schaltfläche „Vertrag widerrufen“, per E-Mail oder mit dem Muster-Formular. Eine Begründung brauchst du nicht.";
+    if (day < 14) return "Tag " + Math.floor(day) + ": Du schickst die Ware zurück. Dafür hast du 14 Tage ab dem Widerruf Zeit. Der Shop darf mit der Rückzahlung warten, bis die Ware zurück ist.";
+    if (day < 16) return "Tag " + Math.floor(day) + ": Die Ware ist zurück beim Shop, du bekommst dein Geld. Der Shop muss dir das Geld spätestens 14 Tage nach dem Widerruf zurückzahlen.";
+    return "Tag 16: Fristende – 14 Tage nach der Lieferung. Bis zum Ende dieses Tages muss ein Widerruf abgeschickt sein. Wer bis dahin nicht widerrufen hat, ist an den Kauf gebunden. Du hast rechtzeitig widerrufen – alles erledigt.";
+  }
+  // static end image for printing
+  frame(1);
+  var shopSvg = $("#shop"), printCopy = shopSvg.cloneNode(true);
+  printCopy.removeAttribute("id"); printCopy.removeAttribute("aria-label"); printCopy.setAttribute("aria-hidden", "true");
+  $$("[id]", printCopy).forEach(function (n) { n.removeAttribute("id"); });
+  var pw = document.createElement("div"); pw.className = "figwrap fig-shop print-only"; pw.appendChild(printCopy);
+  $(".anim").insertBefore(pw, $(".anim-ctl"));
+
+  var cap = $("#an-cap"), slider = $("#an-t"), btn = $("#an-play");
+  var T = 0, playing = false, last = 0, DUR = 24000;
+  function show(t) { var day = frame(t); cap.textContent = caption(day); slider.value = Math.round(t * 1800); }
+  function tick(now) {
+    if (!playing) return;
+    T = Math.min(1, T + (now - last) / DUR); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  var STOPS = [0, 2, 9, 11, 14, 16].map(function (d) { return d / DAYS; });
+  btn.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) T = 0;
+    if (reduce) { // reduced motion: jump from event to event
+      var nx = 1; for (var k = 0; k < STOPS.length; k++) if (STOPS[k] > T + 1e-6) { nx = STOPS[k]; break; }
+      T = nx; show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Nächster Schritt"; return;
+    }
+    playing = true; btn.textContent = "❚❚ Pause"; last = performance.now();
+    requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1800; show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  show(0);
+  btn.textContent = "▶ Start";
+
+  // ---------- 8) floor plan symbols ----------
+  var SYM = {
+    tuer: ["🚪 Tür", "Lücke in der Wand, dazu das Türblatt als Strich und der <strong>Öffnungsbogen</strong> als Viertelkreis. Der Bogen zeigt, in welche Richtung die Tür aufgeht und welche Fläche frei bleiben muss."],
+    fenster: ["🪟 Fenster", "Lücke in der Wand, in die dünne Linien für das Glas gezeichnet sind. Anders als bei der Tür gibt es keinen Öffnungsbogen."],
+    bett: ["🛏️ Bett", "Rechteck in Bettgröße (hier 0,90 m × 2,00 m), das Kopfkissen als kleines Rechteck am Kopfende."],
+    tisch: ["🪑 Schreibtisch und Stuhl", "Der Tisch als Rechteck (1,20 m × 0,60 m), der Stuhl als kleines Quadrat mit Lehne. Der Schreibtisch steht hier direkt am Fenster – gutes Tageslicht."],
+    schrank: ["🗄️ Schrank", "Rechteck in Schranktiefe (hier 0,60 m) mit einer Schräglinie. Vor dem Schrank muss Platz bleiben, damit die Türen aufgehen."],
+    wc: ["🚽 WC", "Spülkasten als schmales Rechteck an der Wand, davor die ovale Schüssel."],
+    wb: ["🚰 Waschbecken", "Rechteck an der Wand mit ovalem Becken darin."],
+    dusche: ["🚿 Dusche", "Quadrat mit zwei Diagonalen und dem Abfluss in der Mitte (hier 0,90 m × 0,90 m)."]
+  };
+  var planInfo = $("#plan-info");
+  function symSel(k) {
+    $$("#plan .hot").forEach(function (g) { g.classList.toggle("sel", g.getAttribute("data-k") === k); });
+    $$("#legend button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === k ? "true" : "false"); });
+    planInfo.innerHTML = "<strong>" + SYM[k][0] + "</strong><br>" + SYM[k][1];
+  }
+  $$("#plan .hot").forEach(function (g) { activate(g, function () { symSel(g.getAttribute("data-k")); }); });
+  $$("#legend button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { symSel(b.getAttribute("data-k")); }); });
+
+  // ---------- 9) scale slider: 1 drawn cm = 28 units ----------
+  var CM = 28, sIn = $("#scl-in"), gR = $("#scl-ruler");
+  for (var c = 0; c <= 16; c++) {
+    el("line", { "class": "ruler", x1: 20 + c * CM, y1: 22, x2: 20 + c * CM, y2: c % 5 === 0 ? 34 : 30 }, gR);
+    if (c % 2 === 0) { var rt = el("text", { "class": "rt", x: 20 + c * CM, y: 16 }, gR); rt.textContent = c + (c === 0 ? " cm" : ""); }
+  }
+  el("line", { "class": "ruler", x1: 20, y1: 22, x2: 20 + 16 * CM, y2: 22 }, gR);
+  function scl() {
+    var L = +sIn.value, c50 = L * 100 / 50, c100 = L * 100 / 100;
+    $("#scl-l").textContent = de(L, 2) + " m";
+    $("#scl-50").textContent = de(c50, 1) + " cm";
+    $("#scl-100").textContent = de(c100, 1) + " cm";
+    $("#b50").setAttribute("width", c50 * CM); $("#b50t").setAttribute("x", 26 + c50 * CM);
+    $("#b100").setAttribute("width", c100 * CM); $("#b100t").setAttribute("x", 26 + c100 * CM);
+  }
+  sIn.addEventListener("input", scl);
+  scl();
+
+  // ---------- 10) true / false ----------
+  var rfItems = $$("#rf .sort-item"), rfScore = $("#rf-score");
+  function rfUpd() {
+    var done = 0, right = 0;
+    rfItems.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+    rfScore.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === rfItems.length ? " – alle bearbeitet!" : "") : "";
+  }
+  rfItems.forEach(function (it) {
+    var box = $(".sort-btns", it);
+    ["richtig", "falsch"].forEach(function (l) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        var ok = l === it.dataset.answer;
+        $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+        b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+        if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0"; // only the first attempt counts
+        if (ok) it.classList.add("done");
+        rfUpd();
+      });
+      box.appendChild(b);
+    });
+  });
+  rfUpd();
+
+  // ---------- print: all click infos as a list after each info box (the box itself is hidden on paper) ----------
+  function printList(boxSel, items) {
+    var ul = document.createElement("ul"); ul.className = "print-only";
+    items.forEach(function (it) { var li = document.createElement("li"); li.innerHTML = "<strong>" + it[0] + ":</strong> " + it[1]; ul.appendChild(li); });
+    var box = $(boxSel); box.parentNode.insertBefore(ul, box.nextSibling);
+  }
+  printList("#pyr-info", NEEDS);
+  printList("#phase-info", PHASES);
+  printList("#hilfe-info", Object.keys(HILFE).map(function (k) { return HILFE[k]; }));
+  printList("#age-info", AGE);
+  printList("#plan-info", Object.keys(SYM).map(function (k) { return SYM[k]; }));
+
+  // ---------- 11) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "hauswirtschaft9-wohnen-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  update();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>
