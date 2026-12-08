@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programmablaufplan und Python</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #4338ca; --accent-soft: #e8e8fb;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #dde1ea;
+    --s-fill: #ffffff; --s-line: #1f2430; --s-hl: #fde68a;
+    --code-bg: #f1f2f8;
+    --tk-kw: #4338ca; --tk-fn: #0f766e; --tk-str: #a14f05; --tk-num: #be123c; --tk-com: #6b7280;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #a5a8f5; --accent-soft: #25264a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2e3442;
+      --s-fill: #1d212b; --s-line: #c9cedb; --s-hl: #6b5512;
+      --code-bg: #171a22;
+      --tk-kw: #a5a8f5; --tk-fn: #5eead4; --tk-str: #fbbf24; --tk-num: #fb7185; --tk-com: #9aa3b5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #312e81, #4338ca 60%, #6366f1); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .box ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem; margin: 0 0 1.6rem; }
+  .vorgriff h2 { font-size: 1.3rem; margin: 0 0 .4rem; color: var(--orange); }
+  .vorgriff p { margin: .4rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  code { font-family: Consolas, "Courier New", monospace; background: var(--code-bg); padding: 0 .25rem; border-radius: 4px; }
+  .lp li { margin: .3rem 0; }
+
+  /* sorting exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1a1c; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .flow-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  .print-only { display: none; }
+
+  /* ---------- code ---------- */
+  pre.py, pre.out { font-family: Consolas, "Courier New", monospace; font-size: .92rem; line-height: 1.5;
+    border-radius: 10px; padding: .55rem .7rem; margin: .5rem 0; overflow-x: auto; }
+  pre.py { background: var(--code-bg); border: 1px solid var(--border); counter-reset: ln; }
+  pre.py .ln { display: block; padding-left: 2.1em; position: relative; min-height: 1.5em; border-radius: 4px; }
+  pre.py .ln::before { content: attr(data-n); position: absolute; left: 0; width: 1.5em; text-align: right; color: var(--muted); opacity: .7; }
+  pre.py .ln.cur { background: var(--s-hl); }
+  pre.out { background: #111827; color: #e5e7eb; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre.out::before { content: "Ausgabe"; display: block; font: 600 .72rem system-ui, sans-serif; color: #9ca3af; letter-spacing: .04em; text-transform: uppercase; }
+  pre.out.err { color: #fecaca; }
+  pre.out.err::before { content: "Fehlermeldung"; }
+  .tk-kw { color: var(--tk-kw); font-weight: 700; } .tk-fn { color: var(--tk-fn); } .tk-str { color: var(--tk-str); }
+  .tk-num { color: var(--tk-num); } .tk-com { color: var(--tk-com); font-style: italic; }
+  .codeout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .8rem; align-items: start; margin: .6rem 0; }
+  @media (max-width: 680px) { .codeout { grid-template-columns: minmax(0, 1fr); gap: 0; } pre.py, pre.out { font-size: .86rem; } }
+
+  /* ---------- figures ---------- */
+  .figwrap { margin: .8rem 0; }
+  .figwrap svg, .pap { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  .pap { color: var(--text); }
+  .pap .pn path { fill: var(--s-fill); stroke: currentColor; stroke-width: 1.6; transition: fill .25s; }
+  .pap .pn.hl path:first-child { fill: var(--s-hl); stroke-width: 3; }
+  .pap .pe { fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .pap .pa { fill: currentColor; }
+  .pap .pt { fill: currentColor; font: 500 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .pap .pl { fill: var(--muted); font: 600 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .pap .ps { fill: none; }
+  /* structogram drawing (as on the Struktogramm page) */
+  .sg .blk { fill: var(--s-fill); stroke: var(--s-line); stroke-width: 1.5; transition: fill .25s; }
+  .sg .blk.hl { fill: var(--s-hl); stroke-width: 3; }
+  .sg .sl { stroke: var(--s-line); stroke-width: 1.5; fill: none; }
+  .sg .st { fill: var(--text); font: 500 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .sg .sm { fill: var(--muted); font: 600 11px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  /* scratch-like blocks (own drawing) */
+  .sb .sbt { fill: #fff; font: 600 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .sb .sbit { fill: #575e75; font: 600 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .sb .sbin { fill: #fff; stroke: #c6c9d2; }
+  .sb [data-id].hl { stroke: var(--text); stroke-width: 3.5; }
+  /* symbol gallery */
+  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .gal button { font: inherit; cursor: pointer; border: 2px solid var(--border); border-radius: 12px; background: var(--bg);
+                color: var(--text); padding: .5rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+  .gal button svg { width: 100%; max-width: 150px; height: auto; }
+  .gal button b { font-size: .9rem; line-height: 1.25; text-align: center; }
+  .gal button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  @media (hover: hover) { .gal button:hover { border-color: var(--accent); } }
+  .infobox { border: 2px solid var(--accent); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .infobox h4 { margin: 0 0 .3rem; color: var(--accent); }
+  .infobox p { margin: .25rem 0; }
+  .gal-print { display: none; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 680px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  .pair figure, .quad figure { margin: 0; border: 1px solid var(--border); border-radius: 10px; padding: .5rem; background: var(--bg); min-width: 0; }
+  .pair figcaption, .quad figcaption { font-weight: 700; font-size: .9rem; color: var(--muted); margin-bottom: .3rem; }
+  .quad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; align-items: start; margin: .8rem 0; }
+  @media (max-width: 680px) { .quad { grid-template-columns: minmax(0, 1fr); } }
+  .quad svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  .quad pre.py { margin: 0; }
+  .parts { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+  .partinfo { min-height: 3.2em; }
+  /* tracer */
+  .trsel { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
+  .tr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 760px) { .tr-grid { grid-template-columns: minmax(0, 1fr); } }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 160px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3.2em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  .vars { display: flex; flex-wrap: wrap; gap: .5rem; margin: .3rem 0 .6rem; min-height: 2.2rem; }
+  .vars div { border: 2px solid var(--accent); border-radius: 10px; padding: .15rem .6rem; background: var(--bg); font-family: Consolas, "Courier New", monospace; font-weight: 700; }
+  .vars div.chg { background: var(--s-hl); }
+  .trace { font-size: .88rem; margin: .4rem 0; }
+  .trace td, .trace th { padding: .3rem .45rem; }
+  .trace td.c, .trace th.c { text-align: center; font-family: Consolas, "Courier New", monospace; }
+  .trace tr.later { display: none; }
+  .trace tr.now td { background: var(--s-hl); font-weight: 700; }
+  .trace .chg { color: var(--accent); font-weight: 800; }
+  .tracewrap { max-height: 20rem; overflow-y: auto; }
+  pre.out.live { min-height: 4.5em; }
+  /* exercises */
+  .lese { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .lese .card pre.py { margin: .3rem 0; }
+  .lese.bugs { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  @media (max-width: 520px) { .lese.bugs { grid-template-columns: minmax(0, 1fr); } }
+  .ans { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .ans input { font: inherit; width: 7rem; padding: .25rem .4rem; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+  .fb { font-weight: 700; min-height: 1.4em; }
+  .fb.ok { color: var(--green); } .fb.bad { color: var(--red); }
+  .gaps { display: grid; gap: .5rem; margin: .6rem 0; }
+  .gaps label { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .gaps select { font: inherit; font-family: Consolas, "Courier New", monospace; padding: .25rem .4rem; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); max-width: 100%; }
+  .gaps select.ok { border-color: var(--green); box-shadow: 0 0 0 2px var(--green); }
+  .gaps select.bad { border-color: var(--red); box-shadow: 0 0 0 2px var(--red); }
+  /* parsons */
+  .pool { display: flex; flex-direction: column; gap: .35rem; margin: .6rem 0; }
+  .pool button { font: .9rem Consolas, "Courier New", monospace; text-align: left; white-space: pre; cursor: pointer; border-radius: 8px;
+                 padding: .35rem .6rem; border: 2px solid var(--border); background: var(--code-bg); color: var(--text); max-width: 100%; overflow-x: auto; }
+  .pool button:disabled { opacity: .3; cursor: default; }
+  .pool button.bad { border-color: var(--red); }
+  /* bug hunt */
+  pre.bug .ln { cursor: pointer; }
+  @media (hover: hover) { pre.bug .ln:hover { background: var(--accent-soft); } }
+  pre.bug .ln.ok { background: var(--green-soft); outline: 2px solid var(--green); }
+  pre.bug .ln.bad { background: var(--red-soft); }
+  .buginfo { display: none; }
+  .bugcard.done .buginfo { display: block; }
+  /* matching scratch <-> python */
+  .match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem .8rem; }
+  .mcol { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+  .match button { font: inherit; font-size: .92rem; text-align: left; cursor: pointer; border-radius: 10px; padding: .4rem;
+                  border: 2px solid var(--border); background: var(--bg); color: var(--text); min-width: 0; }
+  .match button svg { display: block; max-width: 100%; height: auto; }
+  .match button pre.py { margin: 0; font-size: .85rem; }
+  @media (max-width: 620px) { .match { grid-template-columns: minmax(0, 1fr); } }
+  .match .mcol:first-child button { border-color: var(--accent); }
+  .match button[aria-pressed="true"] { outline: 3px solid var(--accent); }
+  .match button.ok { background: var(--green-soft); border-color: var(--green); cursor: default; }
+  .match button.bad { background: var(--red-soft); border-color: var(--red); }
+  .match .pairnum { display: inline-block; font-weight: 800; color: var(--green); min-height: 1.2em; }
+  .mhead { font-weight: 700; color: var(--muted); font-size: .9rem; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+  @media (max-width: 520px) {
+    table { font-size: .85rem; } th, td { padding: .35rem .4rem; overflow-wrap: break-word; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div, .sg .blk, .pap .pn path { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    .card, figure, .figwrap, details, pre, .box, .gal-item { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol, .buginfo { display: block !important; }
+    .print-only { display: block !important; }
+    .trace tr.later { display: table-row; }
+    .tracewrap { max-height: none; overflow: visible; }
+    .gal-print { display: block; }
+    .gal, #gal-info { display: none; }
+    pre.out { background: #f3f4f6; color: #000; border: 1px solid #999; }
+    pre.out.err { color: #7f1d1d; }
+    pre.out::before { color: #555; }
+    .tr-prog[hidden] { display: none !important; }
+  }
+</style>
+</head>
+<body class="in">
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Informatik</a> › <span>Programmablaufplan und Python</span></div>
+  <h1>💻 Programmablaufplan und Python</h1>
+  <p>Informatik · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📋 Lehrplan</a>
+  <a href="#tests">📝 Probe-LKs</a>
+  <a href="#pap">1 PAP</a>
+  <a href="#vergleich">2 Vier Darstellungen</a>
+  <a href="#python">3 Python-Start</a>
+  <a href="#verzweigung">4 if / else</a>
+  <a href="#schleifen">5 Schleifen</a>
+  <a href="#tracer">6 Schritt für Schritt</a>
+  <a href="#funktionen">7 Funktionen</a>
+  <a href="#aendern">8 Programme ändern</a>
+  <a href="#debugging">9 Debugging</a>
+  <a href="#blocktext">10 Block und Text</a>
+  <a href="#vibe">11 Vibe-Coding</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" id="vorgriff" role="note">
+  <h2>⚠️ Vorgriff nach Lehrplan – noch nicht im Unterricht</h2>
+  <p><strong>Die Seite wird angepasst, sobald ihr das Thema behandelt.</strong> Bisher hattet ihr Algorithmen, Struktogramme und Scratch. Diese Seite schaut nach vorn: Sie zeigt, was laut Lehrplan in Klasse 9 als Nächstes kommt, damit du dich schon selbstständig einarbeiten kannst.</p>
+  <p><strong>Vorbehalt:</strong> Der Lehrplan ist eine Erprobungsfassung. Welche Textsprache eure Lehrkraft nimmt, steht noch nicht fest. Hier dient <strong>Python</strong> als Beispiel – die Ideen (Variablen, Verzweigung, Schleife, Fehlersuche) gelten in jeder Sprache.</p>
+  <p>Grundlage ist die Seite <a href="../struktogramme-scratch/">Algorithmen, Struktogramme und Scratch</a>. Schau dort nach, wenn dir Struktogramm oder Scratch-Block nicht mehr klar sind.</p>
+</div>
+
+<!-- ============ LEHRPLAN ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📋</span> Was sagt der Lehrplan?</h2>
+  <p>Im Lehrplan für Klasse 9 heißt der Schwerpunkt <strong>„Vertiefung Programmierung“</strong>. Übersetzt in deine Sprache heißt das: Am Ende kannst du …</p>
+  <ul class="lp">
+    <li>eine Aufgabe mit einem <strong>Programmablaufplan (PAP)</strong> in Schritte zerlegen (→ 1),</li>
+    <li>einen PAP nutzen, um dich mit anderen abzusprechen, und ihn zusammen mit deinem Programm <strong>vorstellen</strong> (→ 1, 2),</li>
+    <li>Teile eines Programms in einer <strong>Textsprache</strong> selbst schreiben (→ 3 bis 7),</li>
+    <li>ein fertiges Programm nach Vorgaben <strong>ändern</strong> (→ 8),</li>
+    <li><strong>Fehler</strong> im Code finden und beheben (→ 9),</li>
+    <li>erklären, was <strong>block- und textbasierte Sprachen</strong> gemeinsam haben und was sie unterscheidet (→ 10).</li>
+  </ul>
+  <p>Als Fachbegriffe nennt der Lehrplan: <strong>Programmablaufplan (PAP)</strong>, <strong>textbasierte Programmierung</strong>, <strong>Debugging</strong> und <strong>Vibe-Coding</strong> (→ 11). Geübt wird an größeren Beispielen mit bekannten Datentypen, Programmstrukturen und Strategien zur Fehlersuche. Im Schwerpunkt „Digitaler Wandel“ kommt dazu: Abläufe aus dem Alltag mit einem PAP darstellen.</p>
+  <div class="box tipp"><strong class="label">💡 Was diese Seite ergänzt</strong>Der Lehrplan nennt keine Programmiersprache und keine Einzelheiten. Die PAP-Symbole nach DIN 66001, Python, die Datentypen <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, die drei Fehlerarten und die Trace-Tabelle sind übliche Schulbuch-Inhalte, mit denen diese Seite die Lehrplan-Punkte füllt.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>In Klasse 9 planst du Programme mit dem PAP, schreibst sie in einer Textsprache, änderst sie und findest Fehler darin.</div>
+</section>
+
+<!-- ============ PROBE-LKS ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrollen (je 20 Minuten)</h2>
+  <p>Alle drei Probe-LKs kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien und Zeichenfeldern.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – PAP-Symbole, Datentypen, for-Schleife verfolgen, Fehlerarten, PAP und Programm zu einer Aufgabe (14 P.)</li>
+    <li><a href="probetest-2.html"><strong>Probe-LK 2</strong></a> <span class="pill">Standard</span> – PAP mit Schleife lesen, Struktogramm in Python übersetzen, Trace-Tabelle zu while, Scratch und Python, Fehler finden (15 P.)</li>
+    <li><a href="probetest-3.html"><strong>Probe-LK 3</strong></a> <span class="pill fire">🔥 Schwer</span> – if/elif in einer Schleife, Funktion mit return, Fehlersuche, KI-Code prüfen, PAP mit Schleife zeichnen (16 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 PAP ============ -->
+<section id="pap">
+  <h2><span class="num">1</span> Der Programmablaufplan (PAP)</h2>
+  <p>Ein <strong>Programmablaufplan</strong> zeigt einen Algorithmus als Bild aus <strong>Symbolen und Pfeilen</strong>. Man nennt ihn auch <strong>Flussdiagramm</strong>. Die Symbole sind in der Norm <strong>DIN 66001</strong> festgelegt. Du liest einen PAP, indem du vom Start aus den Pfeilen folgst.</p>
+  <p class="no-print"><strong>Tippe ein Symbol an</strong> – darunter erscheinen Bedeutung, Beispiel und das Gegenstück im Struktogramm.</p>
+  <div class="gal no-print" id="gal"></div>
+  <div class="infobox no-print" id="gal-info" aria-live="polite"><p>Noch nichts ausgewählt.</p></div>
+  <div class="gal-print" id="gal-print"></div>
+  <div class="box tipp"><strong class="label">💡 Schleifen im PAP</strong>Für Wiederholungen zeichnet man in der Schule meist eine <strong>Verzweigung</strong> und eine <strong>Ablauflinie, die zurück nach oben führt</strong>. Ein eigenes Schleifensymbol brauchst du dafür nicht.</div>
+
+  <h3>Beispiel aus dem Alltag: Handy entsperren</h3>
+  <p>Viele digitale Abläufe im Alltag lassen sich als PAP zeichnen. Hier: Du gibst eine PIN ein. Ist sie falsch, kommt eine Meldung und du versuchst es noch einmal.</p>
+  <div class="figwrap" id="pin-fig"></div>
+  <p class="gg">Folge dem Pfeil „nein“: Er führt zurück zur Eingabe. So entsteht eine Wiederholung.</p>
+  <p>Mehr Alltagsprozesse als PAP – Pfandautomat, Online-Bestellung und andere – findest du auf der Seite <a href="../digitaler-wandel/#pap">Digitaler Wandel: Alltagsprozesse als PAP</a>.</p>
+
+  <h3>Mit dem PAP ein Problem strukturieren</h3>
+  <ol>
+    <li><strong>Eingabe klären:</strong> Was gibt der Mensch ein? (Parallelogramm)</li>
+    <li><strong>Ausgabe klären:</strong> Was soll am Ende herauskommen? (Parallelogramm)</li>
+    <li><strong>Verarbeitung zerlegen:</strong> Welche Rechnungen oder Zuweisungen braucht man? (Rechteck)</li>
+    <li><strong>Entscheidungen finden:</strong> Wo heißt es „falls“ oder „solange“? (Raute mit ja/nein)</li>
+    <li><strong>Testen:</strong> Mit dem Finger und Beispielwerten den Pfeilen folgen.</li>
+  </ol>
+  <h3>Der PAP als Kommunikationsmittel</h3>
+  <p>Ein PAP ist <strong>unabhängig von der Programmiersprache</strong>. Ihr könnt im Team erst den PAP besprechen – dann programmiert eine Person in Scratch, eine andere in Python, und beide Programme machen dasselbe. Auch Menschen, die nicht programmieren, verstehen einen PAP. Deshalb stellt man in einer Präsentation oft zuerst den PAP und dann das Programm vor.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Start/Ende = abgerundetes Rechteck, Operation = Rechteck, Verzweigung = Raute, Ein-/Ausgabe = Parallelogramm, Ablauflinie = Pfeil. Ein PAP gilt für jede Programmiersprache.</div>
+
+  <h3>🎯 Übung: Welches Symbol ist das?</h3>
+  <p class="no-print">Tippe zu jedem Symbol die passende Bedeutung an. <span class="score" id="sym-score" aria-live="polite"></span></p>
+  <div id="sym" data-labels="Start/Ende|Operation|Verzweigung|Ein-/Ausgabe|Unterprogramm"></div>
+</section>
+
+<!-- ============ 2 VERGLEICH ============ -->
+<section id="vergleich">
+  <h2><span class="num">2</span> Ein Problem – vier Darstellungen</h2>
+  <p>Die Kinokasse kennst du von der <a href="../struktogramme-scratch/#zeichnen">Struktogramm-Seite</a>: Das Programm fragt nach dem Alter. Wer jünger als 14 ist, zahlt 5 €, alle anderen 8 €. Hier siehst du dasselbe Programm viermal.</p>
+  <p class="no-print"><strong>Tippe einen Teil an</strong> – er leuchtet in allen vier Darstellungen auf.</p>
+  <div class="parts no-print" id="parts">
+    <button type="button" class="btn" data-part="in" aria-pressed="false">Eingabe</button>
+    <button type="button" class="btn" data-part="d" aria-pressed="false">Bedingung</button>
+    <button type="button" class="btn" data-part="ja" aria-pressed="false">ja-Zweig</button>
+    <button type="button" class="btn" data-part="nein" aria-pressed="false">nein-Zweig</button>
+    <button type="button" class="btn" data-part="out" aria-pressed="false">Ausgabe</button>
+  </div>
+  <p class="anim-cap no-print partinfo" id="partinfo" aria-live="polite">Noch kein Teil gewählt.</p>
+  <div class="quad" id="quad">
+    <figure><figcaption>Struktogramm</figcaption><svg class="sg" id="q-sg" role="img" aria-label="Struktogramm Kinokasse"></svg></figure>
+    <figure><figcaption>Programmablaufplan</figcaption><div id="q-pap"></div></figure>
+    <figure><figcaption>Scratch</figcaption><svg class="sb" id="q-sb" role="img" aria-label="Scratch-Skript Kinokasse"></svg></figure>
+    <figure><figcaption>Python</figcaption><pre class="py" id="q-py" data-py="kino" data-input="12">alter = int(input("Alter: "))
+if alter &lt; 14:
+    preis = 5
+else:
+    preis = 8
+print("Preis:", preis, "€")</pre><pre class="out" data-expect="kino">Alter: 12
+Preis: 5 €</pre></figure>
+  </div>
+  <p class="gg">Im PAP und im Struktogramm schreibt man <code>preis ← 5</code> („preis bekommt 5“). In Python heißt dieselbe Zuweisung <code>preis = 5</code>.</p>
+
+  <h3>PAP und Struktogramm im Vergleich</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>PAP</th><th>Struktogramm</th></tr>
+    <tr><td><strong>Bausteine</strong></td><td>Symbole, verbunden mit Pfeilen</td><td>Rechteckige Blöcke, ineinander und untereinander</td></tr>
+    <tr><td><strong>Wiederholung</strong></td><td>Raute + Pfeil zurück nach oben</td><td>eigener Block (Vor-, Nachprüfung, Zählschleife)</td></tr>
+    <tr><td><strong>Stärke</strong></td><td>Ablauf auf einen Blick, auch für Laien leicht lesbar</td><td>erzwingt eine saubere Struktur, passt direkt zum Code</td></tr>
+    <tr><td><strong>Schwäche</strong></td><td>Pfeile dürfen kreuz und quer springen – große PAPs werden unübersichtlich</td><td>Änderungen sind mühsam, weil man oft neu zeichnen muss</td></tr>
+    <tr><td><strong>gemeinsam</strong></td><td colspan="2">beide zeigen Folge, Verzweigung und Wiederholung – unabhängig von der Programmiersprache</td></tr>
+  </table></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Struktogramm, PAP, Scratch und Python können denselben Algorithmus zeigen. Nur ein Programm (Scratch oder Python) kann der Computer ausführen.</div>
+</section>
+
+<!-- ============ 3 PYTHON ============ -->
+<section id="python">
+  <h2><span class="num">3</span> Python: Ausgabe, Eingabe, Variablen</h2>
+  <p>In Python schreibst du das Programm als <strong>Text</strong>. Der Computer führt die Zeilen <strong>von oben nach unten</strong> aus. Mit <code>#</code> beginnt ein Kommentar – den liest nur der Mensch.</p>
+  <h3>print und input</h3>
+  <div class="codeout"><pre class="py" data-py="hallo" data-input="Mia">name = input("Wie heißt du? ")
+print("Hallo", name)</pre><pre class="out" data-expect="hallo">Wie heißt du? Mia
+Hallo Mia</pre></div>
+  <ul>
+    <li><code>print(…)</code> gibt etwas aus – wie <span style="white-space:nowrap">„sage …“</span> in Scratch. Mehrere Werte trennst du mit Komma, Python setzt dann ein Leerzeichen dazwischen.</li>
+    <li><code>input("…")</code> zeigt eine Frage und wartet auf die Eingabe – wie „frage … und warte“. In der Ausgabe siehst du hier auch, was getippt wurde (Mia).</li>
+    <li><code>name = …</code> speichert einen Wert in der <strong>Variablen</strong> <code>name</code>. Das <code>=</code> heißt „bekommt den Wert“, nicht „ist gleich“.</li>
+  </ul>
+  <h3>Datentypen</h3>
+  <div class="codeout"><pre class="py" data-py="typen">alter = 14
+groesse = 1.68
+name = "Mia"
+hat_ticket = True
+print(type(alter))
+print(type(groesse))
+print(type(name))
+print(type(hat_ticket))</pre><pre class="out" data-expect="typen">&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;</pre></div>
+  <div class="table-wrap"><table>
+    <tr><th>Typ</th><th>Bedeutung</th><th>Beispiele</th></tr>
+    <tr><td><code>int</code></td><td>ganze Zahl (integer)</td><td><code>14</code>, <code>-3</code>, <code>0</code></td></tr>
+    <tr><td><code>float</code></td><td>Kommazahl – mit <strong>Punkt</strong> geschrieben</td><td><code>1.68</code>, <code>3.5</code></td></tr>
+    <tr><td><code>str</code></td><td>Text (string), steht in Anführungszeichen</td><td><code>"Mia"</code>, <code>"14"</code></td></tr>
+    <tr><td><code>bool</code></td><td>Wahrheitswert</td><td><code>True</code>, <code>False</code></td></tr>
+  </table></div>
+  <h3>Rechnen</h3>
+  <div class="codeout"><pre class="py" data-py="rechnen">a = 7
+b = 2
+print(a + b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print("7" + "2")</pre><pre class="out" data-expect="rechnen">9
+14
+3.5
+3
+1
+72</pre></div>
+  <p><code>/</code> teilt und liefert immer eine Kommazahl (float). <code>//</code> teilt ganzzahlig, <code>%</code> liefert den <strong>Rest</strong> (wie „mod“ in Scratch). <code>*</code> ist mal. Bei Texten hängt <code>+</code> zusammen: <code>"7" + "2"</code> ergibt <code>72</code>. Text mal Zahl wiederholt den Text: <code>"Ha" * 2</code> ergibt <code>HaHa</code>.</p>
+  <div class="box achtung"><strong class="label">⚠ input liefert immer Text</strong>
+    <div class="codeout"><pre class="py" data-py="eingabe_text" data-input="5">zahl = input("Zahl: ")
+print(zahl + zahl)</pre><pre class="out" data-expect="eingabe_text">Zahl: 5
+55</pre></div>
+    Aus „5“ + „5“ wird „55“. Mit <code>int(…)</code> machst du aus dem Text eine ganze Zahl:
+    <div class="codeout"><pre class="py" data-py="eingabe_zahl" data-input="5">zahl = int(input("Zahl: "))
+print(zahl + zahl)</pre><pre class="out" data-expect="eingabe_zahl">Zahl: 5
+10</pre></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Variablen speichern Werte mit <code>=</code>. Die wichtigsten Datentypen sind int, float, str und bool. Was <code>input</code> liefert, ist Text – für Rechnungen brauchst du <code>int(input(…))</code>.</div>
+
+  <h3>🎯 Übung: Welcher Datentyp?</h3>
+  <p class="no-print">Tippe den Datentyp an. <span class="score" id="typ-score" aria-live="polite"></span></p>
+  <div id="typ" data-labels="int|float|str|bool">
+    <div class="sort-item" data-answer="int"><p>a) <code data-expr="42" data-kind="type">42</code></p><div class="sort-btns no-print"></div><div class="sol"><strong>int</strong> – ganze Zahl.</div></div>
+    <div class="sort-item" data-answer="str"><p>b) <code data-expr="&quot;42&quot;" data-kind="type">"42"</code></p><div class="sort-btns no-print"></div><div class="sol"><strong>str</strong> – wegen der Anführungszeichen ist das Text.</div></div>
+    <div class="sort-item" data-answer="float"><p>c) <code data-expr="3.14" data-kind="type">3.14</code></p><div class="sort-btns no-print"></div><div class="sol"><strong>float</strong> – Kommazahl mit Punkt.</div></div>
+    <div class="sort-item" data-answer="bool"><p>d) <code data-expr="False" data-kind="type">False</code></p><div class="sort-btns no-print"></div><div class="sol"><strong>bool</strong> – Wahrheitswert.</div></div>
+    <div class="sort-item" data-answer="float"><p>e) das Ergebnis von <code data-expr="8 / 2" data-kind="type">8 / 2</code></p><div class="sort-btns no-print"></div><div class="sol"><strong>float</strong> – <code>/</code> liefert immer eine Kommazahl, hier <code data-expr="8 / 2" data-kind="value">4.0</code>.</div></div>
+    <div class="sort-item" data-answer="bool"><p>f) das Ergebnis von <code data-expr="7 &gt; 3" data-kind="type">7 &gt; 3</code></p><div class="sort-btns no-print"></div><div class="sol"><strong>bool</strong> – ein Vergleich ergibt <code data-expr="7 &gt; 3" data-kind="value">True</code> oder False.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 VERZWEIGUNG ============ -->
+<section id="verzweigung">
+  <h2><span class="num">4</span> Verzweigung: if, elif, else</h2>
+  <div class="pair">
+    <figure><figcaption>Python</figcaption><pre class="py" data-py="note">punkte = 17
+if punkte &gt;= 18:
+    print("sehr gut")
+elif punkte &gt;= 14:
+    print("gut")
+else:
+    print("weiter üben")</pre><pre class="out" data-expect="note">gut</pre></figure>
+    <figure><figcaption>So liest du das</figcaption>
+      <p style="margin:.2rem 0"><code>if</code> = falls, <code>elif</code> = sonst falls, <code>else</code> = sonst. Python prüft von oben nach unten und führt <strong>nur den ersten Zweig</strong> aus, dessen Bedingung stimmt. 17 ≥ 18 ist falsch, 17 ≥ 14 ist wahr → „gut“.</p>
+      <p style="margin:.2rem 0">Im Struktogramm wäre das eine Fallunterscheidung oder verschachtelte Verzweigungen.</p></figure>
+  </div>
+  <h3>Die Einrückung zählt</h3>
+  <p>Hinter <code>if …</code>, <code>elif …</code> und <code>else</code> steht ein <strong>Doppelpunkt</strong>. Alles, was zu diesem Zweig gehört, wird <strong>eingerückt</strong> (meist 4 Leerzeichen). In Scratch steckt ein Block <em>in</em> der „falls“-Klammer – in Python zeigt die Einrückung, was „drin“ ist.</p>
+  <h3>Vergleiche</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Python</th><th>Bedeutung</th><th>Beispiel</th><th>Ergebnis</th></tr>
+    <tr><td><code>==</code></td><td>gleich</td><td><code>7 == 7</code></td><td><code data-expr="7 == 7" data-kind="value">True</code></td></tr>
+    <tr><td><code>!=</code></td><td>ungleich</td><td><code>7 != 7</code></td><td><code data-expr="7 != 7" data-kind="value">False</code></td></tr>
+    <tr><td><code>&lt;</code> / <code>&gt;</code></td><td>kleiner / größer</td><td><code>3 &lt; 5</code></td><td><code data-expr="3 &lt; 5" data-kind="value">True</code></td></tr>
+    <tr><td><code>&lt;=</code> / <code>&gt;=</code></td><td>kleiner gleich / größer gleich</td><td><code>5 &gt;= 5</code></td><td><code data-expr="5 &gt;= 5" data-kind="value">True</code></td></tr>
+  </table></div>
+  <div class="box achtung"><strong class="label">⚠ = oder ==?</strong><code>=</code> speichert einen Wert (<code>preis = 5</code>). <code>==</code> vergleicht (<code>if preis == 5:</code>). Schreibst du <code>=</code> in eine Bedingung (<code>if preis = 5:</code>), meldet Python einen Syntaxfehler (→ 9). Schreibst du <code>==</code> statt <code>=</code> (<code>preis == 5</code>), wird nichts gespeichert: Python meldet nichts, das Ergebnis ist aber falsch – ein logischer Fehler.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><code>if</code>/<code>elif</code>/<code>else</code> mit Doppelpunkt und Einrückung. Es läuft nur der erste Zweig, dessen Bedingung wahr ist.</div>
+</section>
+
+<!-- ============ 5 SCHLEIFEN ============ -->
+<section id="schleifen">
+  <h2><span class="num">5</span> Schleifen: while und for</h2>
+  <h3>while – solange …</h3>
+  <p><code>while Bedingung:</code> wiederholt den eingerückten Teil, <strong>solange</strong> die Bedingung wahr ist. Das ist die <strong>Wiederholung mit Vorprüfung</strong> aus dem Struktogramm. Anders als bei Scratchs „wiederhole bis“ musst du die Bedingung <strong>nicht umdrehen</strong>.</p>
+  <div class="codeout"><pre class="py" data-py="sparen">geld = 100
+jahre = 0
+while geld &lt; 150:
+    geld = geld * 1.1
+    jahre = jahre + 1
+print(jahre)</pre><pre class="out" data-expect="sparen">5</pre></div>
+  <p class="gg">Jedes Jahr gibt es 10 % dazu (mal 1.1). Wie viele Jahre dauert es, bis aus 100 € mindestens 150 € werden?</p>
+  <h3>for – für jeden Wert …</h3>
+  <p><code>for i in range(1, 6):</code> ist eine <strong>Zählschleife</strong>. <code>i</code> bekommt nacheinander die Werte aus <code>range</code>. Achtung: Der <strong>Endwert gehört nicht dazu</strong>.</p>
+  <div class="codeout"><pre class="py" data-py="for_bis5">for i in range(1, 6):
+    print(i)</pre><pre class="out" data-expect="for_bis5">1
+2
+3
+4
+5</pre></div>
+  <div class="table-wrap"><table>
+    <tr><th>range</th><th>liefert</th><th>Anzahl Durchläufe</th></tr>
+    <tr><td><code>range(5)</code></td><td><code data-expr="range(5)" data-kind="seq">0, 1, 2, 3, 4</code></td><td><span data-expr="len(range(5))" data-kind="value">5</span></td></tr>
+    <tr><td><code>range(1, 6)</code></td><td><code data-expr="range(1, 6)" data-kind="seq">1, 2, 3, 4, 5</code></td><td><span data-expr="len(range(1, 6))" data-kind="value">5</span></td></tr>
+    <tr><td><code>range(1, n + 1)</code> mit n = 3</td><td><code data-expr="range(1, 3 + 1)" data-kind="seq">1, 2, 3</code></td><td>n</td></tr>
+  </table></div>
+  <div class="box tipp"><strong class="label">💡 Scratch und Python</strong><span class="gg" style="font-size:inherit;color:inherit">„wiederhole 10 mal“ entspricht <code>for i in range(10):</code>. „wiederhole bis zahl &gt; 5“ entspricht <code>while zahl &lt;= 5:</code> – mit umgedrehter Bedingung, weil Python „solange“ denkt.</span></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><code>while</code> wiederholt, solange die Bedingung wahr ist. <code>for i in range(a, b)</code> zählt von a bis b − 1.</div>
+
+  <h3>🎯 Übung: Was wird ausgegeben?</h3>
+  <p class="no-print">Führe die Programme im Kopf aus und tippe die Ausgabe ein.</p>
+  <div class="lese">
+    <div class="card" data-predict="1" data-ref="vorher_a" data-answer="13"><h4>a) Rechnen</h4><pre class="py" data-py="vorher_a">x = 5
+x = x * 3
+print(x - 2)</pre>
+      <div class="ans no-print"><label for="pr-vorher_a">Ausgabe:</label><input id="pr-vorher_a" autocomplete="off"><button type="button" class="btn">Prüfen</button></div>
+      <div class="fb no-print" aria-live="polite"></div><div class="sol print-only"><strong>Lösung:</strong> 13</div></div>
+    <div class="card" data-predict="1" data-ref="vorher_b" data-answer="10"><h4>b) for-Schleife</h4><pre class="py" data-py="vorher_b">s = 0
+for i in range(1, 5):
+    s = s + i
+print(s)</pre>
+      <div class="ans no-print"><label for="pr-vorher_b">Ausgabe:</label><input id="pr-vorher_b" autocomplete="off"><button type="button" class="btn">Prüfen</button></div>
+      <div class="fb no-print" aria-live="polite"></div><div class="sol print-only"><strong>Lösung:</strong> 10</div></div>
+    <div class="card" data-predict="1" data-ref="vorher_c" data-answer="HaHaHa"><h4>c) Text mal Zahl</h4><pre class="py" data-py="vorher_c">wort = "Ha"
+print(wort * 3)</pre>
+      <div class="ans no-print"><label for="pr-vorher_c">Ausgabe:</label><input id="pr-vorher_c" autocomplete="off"><button type="button" class="btn">Prüfen</button></div>
+      <div class="fb no-print" aria-live="polite"></div><div class="sol print-only"><strong>Lösung:</strong> HaHaHa</div></div>
+    <div class="card" data-predict="1" data-ref="vorher_d" data-answer="2"><h4>d) while-Schleife</h4><pre class="py" data-py="vorher_d">n = 20
+while n &gt; 3:
+    n = n // 2
+print(n)</pre>
+      <div class="ans no-print"><label for="pr-vorher_d">Ausgabe:</label><input id="pr-vorher_d" autocomplete="off"><button type="button" class="btn">Prüfen</button></div>
+      <div class="fb no-print" aria-live="polite"></div><div class="sol print-only"><strong>Lösung:</strong> 2</div></div>
+  </div>
+
+  <h3>🎯 Lückentext: Passwort-Abfrage</h3>
+  <p>Das Programm soll so lange nach dem Passwort fragen, bis „1234“ eingegeben wird. Es ist der PIN-PAP aus Abschnitt 1 als Programm – und die Passwort-Übung von der Struktogramm-Seite. Wähle die richtigen Lücken.</p>
+  <pre class="py" data-gaps="passwort" data-input="0000|9999|1234" data-soll="passwort">passwort = input("Passwort: ")
+Ⓐ passwort Ⓑ "1234":
+    print("Falsch!")
+    passwort = Ⓒ("Passwort: ")
+print("Willkommen!")</pre>
+  <div class="gaps no-print" id="gaps">
+    <label>Ⓐ <select data-gap="passwort:Ⓐ" data-ok="while"><option value="">– wählen –</option><option>if</option><option>while</option><option>for</option></select></label>
+    <label>Ⓑ <select data-gap="passwort:Ⓑ" data-ok="!="><option value="">– wählen –</option><option>==</option><option>=</option><option>!=</option></select></label>
+    <label>Ⓒ <select data-gap="passwort:Ⓒ" data-ok="input"><option value="">– wählen –</option><option>print</option><option>input</option><option>int</option></select></label>
+  </div>
+  <div class="flow-ctl no-print"><button type="button" class="btn primary" id="gaps-check">Prüfen</button><span class="fb" id="gaps-fb" aria-live="polite"></span></div>
+  <div class="sol print-only"><strong>Lösung:</strong> Ⓐ while · Ⓑ != · Ⓒ input. <pre class="py" data-py="passwort" data-input="0000|9999|1234">passwort = input("Passwort: ")
+while passwort != "1234":
+    print("Falsch!")
+    passwort = input("Passwort: ")
+print("Willkommen!")</pre>Mit den Eingaben 0000, 9999 und 1234 sieht der Ablauf so aus:<pre class="out" data-expect="passwort">Passwort: 0000
+Falsch!
+Passwort: 9999
+Falsch!
+Passwort: 1234
+Willkommen!</pre></div>
+
+  <h3>🧩 Code-Puzzle: Zeilen in die richtige Reihenfolge</h3>
+  <p><em>Ziel:</em> Das Programm zählt von 3 rückwärts bis 1 und gibt danach „Los!“ aus. Die Einrückung ist schon richtig.</p>
+  <p class="no-print">Tippe die Zeilen in der richtigen Reihenfolge an. <span class="score" id="pz-score" aria-live="polite"></span></p>
+  <pre class="py out-of-order" id="pz-built" aria-live="polite"></pre>
+  <div class="pool no-print" id="pz-pool" data-soll="parsons"><button type="button" data-i="0" data-line="zahl = 3">zahl = 3</button><button type="button" data-i="1" data-line="while zahl &gt; 0:">while zahl &gt; 0:</button><button type="button" data-i="2" data-line="    print(zahl)">    print(zahl)</button><button type="button" data-i="3" data-line="    zahl = zahl - 1">    zahl = zahl - 1</button><button type="button" data-i="4" data-line="print(&quot;Los!&quot;)">print("Los!")</button></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="pz-reset">Neu mischen</button></div>
+  <div class="sol print-only"><strong>Lösung:</strong><pre class="py" data-py="parsons">zahl = 3
+while zahl &gt; 0:
+    print(zahl)
+    zahl = zahl - 1
+print("Los!")</pre><pre class="out" data-expect="parsons">3
+2
+1
+Los!</pre></div>
+</section>
+
+<!-- ============ 6 TRACER ============ -->
+<section id="tracer">
+  <h2><span class="num">6</span> Schritt für Schritt: Programme verfolgen</h2>
+  <p>So arbeitet der Computer: Zeile für Zeile. Wähle ein Programm und lass es laufen. Die <strong>gelbe Zeile</strong> wurde gerade ausgeführt, im PAP leuchtet das passende Symbol. Die Werte der Variablen stehen darunter – und in der <strong>Trace-Tabelle</strong>. Das ist dein Schreibtischtest von der Struktogramm-Seite, nur mit Python.</p>
+  <div class="trsel no-print" id="trsel"></div>
+  <div class="tr-grid">
+    <div>
+      <pre class="py tr-prog" data-py="gerade">zahl = 1
+summe = 0
+while zahl &lt;= 5:
+    if zahl % 2 == 0:
+        summe = summe + zahl
+    zahl = zahl + 1
+print(summe)</pre>
+      <pre hidden class="py tr-prog" data-py="kino" data-input="12">alter = int(input("Alter: "))
+if alter &lt; 14:
+    preis = 5
+else:
+    preis = 8
+print("Preis:", preis, "€")</pre>
+      <pre hidden class="py tr-prog" data-py="summe_for">summe = 0
+for i in range(1, 5):
+    summe = summe + i
+print(summe)</pre>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn" id="tr-back" aria-label="Schritt zurück">◀</button>
+        <button type="button" class="btn primary" id="tr-step">Schritt ▶</button>
+        <button type="button" class="btn" id="tr-play">▶ Start</button>
+        <button type="button" class="btn" id="tr-reset" aria-label="Zurück zum Anfang">↺</button>
+      </div>
+      <div class="anim-ctl no-print"><input type="range" id="tr-t" min="0" max="1000" value="0" aria-label="Zeitpunkt im Programmablauf"></div>
+      <p class="anim-cap" id="tr-cap" aria-live="polite"></p>
+      <div class="vars" id="tr-vars"></div>
+      <pre class="out live" id="tr-out"></pre>
+    </div>
+    <div class="figwrap" id="tr-pap"></div>
+  </div>
+  <div class="table-wrap tracewrap"><table class="trace" id="tr-table"><thead></thead><tbody></tbody></table></div>
+  <p class="gg">Python merkt sich die Werte als <code>12</code> (Zahl) oder <code>'Mia'</code> (Text, mit Anführungszeichen). Eine <code>else</code>-Zeile selbst wird nicht „ausgeführt“ – Python springt direkt in den passenden Zweig.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Eine Trace-Tabelle (Schreibtischtest) hält nach jeder Zeile fest, welche Werte die Variablen haben. So findest du heraus, was ein Programm wirklich tut.</div>
+</section>
+
+<!-- ============ 7 FUNKTIONEN ============ -->
+<section id="funktionen">
+  <h2><span class="num">7</span> Einfache Funktionen</h2>
+  <p>Eine <strong>Funktion</strong> ist ein Programmteil mit Namen, den du immer wieder aufrufen kannst – wie ein eigener Block in Scratch („Meine Blöcke“). Im PAP ist das ein <strong>Unterprogramm</strong> (Rechteck mit doppelten Seitenlinien).</p>
+  <div class="codeout"><pre class="py" data-py="fn_gruss">def begruesse(name):
+    print("Hallo", name + "!")
+
+begruesse("Mia")
+begruesse("Tom")</pre><pre class="out" data-expect="fn_gruss">Hallo Mia!
+Hallo Tom!</pre></div>
+  <ul>
+    <li><code>def name(parameter):</code> legt die Funktion an. Der Inhalt ist eingerückt.</li>
+    <li>Ein <strong>Parameter</strong> (hier <code>name</code>) ist ein Platzhalter. Beim <strong>Aufruf</strong> <code>begruesse("Mia")</code> bekommt er einen Wert.</li>
+  </ul>
+  <h3>Funktionen mit Ergebnis: return</h3>
+  <div class="codeout"><pre class="py" data-py="fn_flaeche">def flaeche(laenge, breite):
+    return laenge * breite
+
+print(flaeche(4, 3))
+print(flaeche(2, 5))</pre><pre class="out" data-expect="fn_flaeche">12
+10</pre></div>
+  <p><code>return</code> gibt ein <strong>Ergebnis zurück</strong> an die Stelle, wo die Funktion aufgerufen wurde. <code>flaeche(4, 3)</code> wird dort zu 12 – und <code>print</code> gibt die 12 aus.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Mit <code>def</code> legst du eine Funktion an, mit ihrem Namen und Klammern rufst du sie auf. <code>return</code> liefert ein Ergebnis zurück.</div>
+</section>
+
+<!-- ============ 8 ÄNDERN ============ -->
+<section id="aendern">
+  <h2><span class="num">8</span> Programme nach Vorgaben ändern</h2>
+  <p>Oft schreibst du kein Programm neu, sondern <strong>passt ein vorhandenes an</strong>. Dazu musst du erst verstehen, welche Zeile was bewirkt. Dieses Programm gibt die ersten fünf Zahlen der 3er-Reihe aus:</p>
+  <div class="codeout"><pre class="py" data-py="reihe">zahl = 3
+for i in range(1, 6):
+    print(i * zahl)</pre><pre class="out" data-expect="reihe">3
+6
+9
+12
+15</pre></div>
+  <p><strong>Vorgehen:</strong> 1. Vorgabe genau lesen. 2. Die Zeile finden, die dafür zuständig ist. 3. Nur diese Zeile ändern. 4. Testen – stimmt die Ausgabe?</p>
+  <details><summary>a) Ändere das Programm so, dass es die 7er-Reihe ausgibt.</summary>
+    <div class="loesung">Nur Zeile 1 ändern: <code>zahl = 7</code><pre class="py" data-py="reihe_a">zahl = 7
+for i in range(1, 6):
+    print(i * zahl)</pre><pre class="out" data-expect="reihe_a">7
+14
+21
+28
+35</pre></div></details>
+  <details><summary>b) Ändere das Programm so, dass es bis zur zehnten Zahl der Reihe geht.</summary>
+    <div class="loesung">Nur Zeile 2 ändern: Der Endwert von <code>range</code> gehört nicht dazu, also <code>range(1, 11)</code>.<pre class="py" data-py="reihe_b">zahl = 3
+for i in range(1, 11):
+    print(i * zahl)</pre><pre class="out" data-expect="reihe_b">3
+6
+9
+12
+15
+18
+21
+24
+27
+30</pre></div></details>
+  <details><summary>c) Ändere das Programm so, dass man die Reihe selbst eingeben kann.</summary>
+    <div class="loesung">Zeile 1 mit <code>int(input(…))</code>, damit eine Zahl entsteht. Beispiel mit der Eingabe 4:<pre class="py" data-py="reihe_c" data-input="4">zahl = int(input("Reihe: "))
+for i in range(1, 6):
+    print(i * zahl)</pre><pre class="out" data-expect="reihe_c">Reihe: 4
+4
+8
+12
+16
+20</pre></div></details>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Erst verstehen, dann gezielt eine Stelle ändern, dann testen. Startwert, Endwert und Eingabe sitzen meist in einer einzigen Zeile.</div>
+</section>
+
+<!-- ============ 9 DEBUGGING ============ -->
+<section id="debugging">
+  <h2><span class="num">9</span> Debugging: Fehler finden und beheben</h2>
+  <p>Ein Fehler im Programm heißt <strong>Bug</strong> (englisch: Käfer). Fehler suchen und beheben heißt <strong>Debugging</strong>. Es gibt drei Arten von Fehlern:</p>
+  <div class="grid">
+    <div class="card"><h4>1 Syntaxfehler</h4><p>Der Text verstößt gegen die Regeln der Sprache: Doppelpunkt, Klammer oder Einrückung fehlen. Python meldet ihn <strong>schon vor dem Start</strong> – das Programm läuft gar nicht erst los.</p><pre class="py" data-py="err_syntax">alter = 15
+if alter &gt;= 14
+    print("Ticket: 8 €")</pre><pre class="out err" data-expect-error="err_syntax">  File "programm.py", line 2
+    if alter &gt;= 14
+                  ^
+SyntaxError: expected ':'</pre></div>
+    <div class="card"><h4>2 Laufzeitfehler</h4><p>Das Programm startet, bricht aber <strong>während des Laufs</strong> ab – zum Beispiel, weil Text und Zahl addiert werden oder durch 0 geteilt wird.</p><pre class="py" data-py="err_laufzeit" data-input="5">zahl = input("Zahl: ")
+print(zahl + 1)</pre><pre class="out err" data-expect-error="err_laufzeit">Zahl: 5
+Traceback (most recent call last):
+  File "programm.py", line 2, in &lt;module&gt;
+    print(zahl + 1)
+          ~~~~~^~~
+TypeError: can only concatenate str (not "int") to str</pre></div>
+    <div class="card"><h4>3 Logischer Fehler</h4><p>Das Programm läuft ohne Meldung, aber das <strong>Ergebnis ist falsch</strong>. Diese Fehler sind am schwersten zu finden. Hier: Punkt- vor Strichrechnung vergessen, der Mittelwert ist 3.</p><pre class="py" data-py="err_logisch"># Mittelwert von 2 und 4
+a = 2
+b = 4
+print(a + b / 2)</pre><pre class="out" data-expect="err_logisch">4.0</pre></div>
+  </div>
+  <h3>Strategien</h3>
+  <ol>
+    <li><strong>Fehlermeldung lesen:</strong> Die letzte Zeile nennt die Art (<code>SyntaxError</code>, <code>TypeError</code>, <code>NameError</code> …), darüber steht die <strong>Zeilennummer</strong>. Schau auch eine Zeile davor nach.</li>
+    <li><strong>print einbauen:</strong> Gib Zwischenwerte aus. Dann siehst du, ab wo etwas nicht stimmt.<pre class="py" data-py="err_logisch_fix"># Mittelwert von 2 und 4
+a = 2
+b = 4
+summe = a + b
+print("summe:", summe)
+print(summe / 2)</pre><pre class="out" data-expect="err_logisch_fix">summe: 6
+3.0</pre></li>
+    <li><strong>Schreibtischtest / Trace-Tabelle:</strong> Gehe das Programm Zeile für Zeile durch und notiere die Werte (→ 6).</li>
+    <li><strong>Mit Grenzwerten testen:</strong> Probiere genau die Werte an der Grenze, zum Beispiel 14 bei <code>alter &lt; 14</code>.</li>
+    <li><strong>Eine Änderung nach der anderen</strong> – und nach jeder Änderung neu testen.</li>
+  </ol>
+  <p class="gg">Die Fehlermeldungen auf dieser Seite stammen von Python 3.12. Andere Versionen formulieren sie manchmal etwas anders.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Syntaxfehler: Regeln verletzt, Programm startet nicht. Laufzeitfehler: Abbruch beim Ausführen. Logischer Fehler: läuft, rechnet aber falsch.</div>
+
+  <h3>🐞 Übung: Finde die fehlerhafte Zeile</h3>
+  <p class="no-print">Tippe in jedem Programm die Zeile an, die du ändern musst.</p>
+  <div class="lese bugs">
+    <div class="card bugcard"><h4>a) Punkte zählen</h4><pre class="py bug" data-py="bug1" data-fehler="laufzeit" data-zeile="4">punkte = 0
+for i in range(3):
+    punkte = punkte + 2
+print(punkt)</pre><div class="fb no-print" aria-live="polite"></div><div class="buginfo sol"><strong>Zeile 4 – Laufzeitfehler.</strong> Die Variable heißt <code>punkte</code>, nicht <code>punkt</code>. Python meldet: <code>NameError: name 'punkt' is not defined. Did you mean: 'punkte'?</code></div></div>
+    <div class="card bugcard"><h4>b) Große Zahl</h4><pre class="py bug" data-py="bug2" data-fehler="syntax" data-zeile="3">zahl = 7
+if zahl &gt; 5:
+print("groß")</pre><div class="fb no-print" aria-live="polite"></div><div class="buginfo sol"><strong>Zeile 3 – Syntaxfehler.</strong> Die Zeile muss eingerückt werden, sonst gehört sie nicht zum <code>if</code>. Python meldet: <code>IndentationError: expected an indented block after 'if' statement on line 2</code></div></div>
+    <div class="card bugcard"><h4>c) Summe von 1 bis 10</h4><pre class="py bug" data-py="bug3" data-fehler="logisch" data-zeile="3" data-fix="bug3_fix"># Summe von 1 bis 10
+summe = 0
+for i in range(1, 10):
+    summe = summe + i
+print(summe)</pre><div class="fb no-print" aria-live="polite"></div><div class="buginfo sol"><strong>Zeile 3 – logischer Fehler.</strong> Das Programm gibt <code data-ref="bug3">45</code> aus statt <code data-ref="bug3_fix">55</code>: Der Endwert von <code>range</code> gehört nicht dazu. Richtig ist <code>range(1, 11)</code>.<pre class="py" data-py="bug3_fix"># Summe von 1 bis 10
+summe = 0
+for i in range(1, 11):
+    summe = summe + i
+print(summe)</pre></div></div>
+    <div class="card bugcard"><h4>d) Quiz</h4><pre class="py bug" data-py="bug4" data-input="4" data-fehler="syntax" data-zeile="2">antwort = input("2 + 2 = ")
+if antwort = "4":
+    print("Richtig!")</pre><div class="fb no-print" aria-live="polite"></div><div class="buginfo sol"><strong>Zeile 2 – Syntaxfehler.</strong> Zum Vergleichen braucht man <code>==</code>. Python meldet: <code>SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?</code></div></div>
+  </div>
+
+  <h3>🎯 Übung: Welche Fehlerart ist das?</h3>
+  <p class="no-print"><span class="score" id="fa-score" aria-live="polite"></span></p>
+  <div id="fa" data-labels="Syntaxfehler|Laufzeitfehler|logischer Fehler">
+    <div class="sort-item" data-answer="Syntaxfehler"><p>a) Python meldet vor dem Start: <code>SyntaxError: '(' was never closed</code></p><div class="sort-btns no-print"></div><div class="sol"><strong>Syntaxfehler:</strong> Eine Klammer wurde nicht geschlossen.</div></div>
+    <div class="sort-item" data-answer="Laufzeitfehler"><p>b) Bei der Eingabe „zwölf“ bricht dieses Programm ab: <code>ValueError: invalid literal for int() with base 10: 'zwölf'</code></p><pre class="py" data-py="err_wert" data-input="zwölf">zahl = int(input("Zahl: "))
+print(zahl * 2)</pre><div class="sort-btns no-print"></div><div class="sol"><strong>Laufzeitfehler:</strong> <code>int(…)</code> kann „zwölf“ nicht in eine Zahl umwandeln. Das merkt Python erst beim Ausführen.</div></div>
+    <div class="sort-item" data-answer="logischer Fehler"><p>c) Der Countdown soll bei 1 aufhören, gibt aber auch 0 aus.</p><div class="sort-btns no-print"></div><div class="sol"><strong>logischer Fehler:</strong> Das Programm läuft, macht aber nicht, was es soll – vermutlich stimmt die Bedingung nicht.</div></div>
+    <div class="sort-item" data-answer="Laufzeitfehler"><p>d) <code>ZeroDivisionError: division by zero</code></p><div class="sort-btns no-print"></div><div class="sol"><strong>Laufzeitfehler:</strong> Teilen durch 0 geht nicht – das Programm bricht ab.</div></div>
+    <div class="sort-item" data-answer="logischer Fehler"><p>e) Ein Programm soll die Fläche eines Rechtecks berechnen, gibt aber den halben Umfang aus.</p><div class="sort-btns no-print"></div><div class="sol"><strong>logischer Fehler:</strong> Wahrscheinlich steht <code>+</code> statt <code>*</code> im Code.</div></div>
+  </div>
+</section>
+
+<!-- ============ 10 BLOCK UND TEXT ============ -->
+<section id="blocktext">
+  <h2><span class="num">10</span> Blockbasiert und textbasiert</h2>
+  <p><strong>Scratch</strong> ist eine blockbasierte Sprache: Du steckst fertige Blöcke zusammen. <strong>Python</strong> ist textbasiert: Du tippst jeden Befehl selbst. Die Ideen dahinter sind dieselben.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>blockbasiert (Scratch)</th><th>textbasiert (Python)</th></tr>
+    <tr><td><strong>Eingabe</strong></td><td>Blöcke ziehen und einrasten</td><td>Befehle tippen</td></tr>
+    <tr><td><strong>Syntaxfehler</strong></td><td>kaum möglich – falsche Blöcke passen nicht</td><td>schnell passiert: Doppelpunkt, Klammer, Einrückung</td></tr>
+    <tr><td><strong>Was gehört in die Schleife?</strong></td><td>der Block steckt in der Klammer</td><td>die Zeile ist eingerückt</td></tr>
+    <tr><td><strong>Überblick</strong></td><td>bei großen Programmen unübersichtlich</td><td>kompakt, auch lange Programme passen auf den Bildschirm</td></tr>
+    <tr><td><strong>Einsatz</strong></td><td>Lernen, Spiele, Animationen</td><td>Ausbildung, Beruf, Wissenschaft, Webseiten, KI</td></tr>
+    <tr><td><strong>gemeinsam</strong></td><td colspan="2">Variablen, Ein- und Ausgabe, Verzweigung, Schleife – und jedes Programm folgt einem Algorithmus</td></tr>
+  </table></div>
+
+  <h3>🎯 Übung: Scratch ↔ Python zuordnen</h3>
+  <p class="no-print">Tippe links einen Scratch-Block an, dann rechts die passende Python-Zeile. <span class="score" id="match-score" aria-live="polite"></span></p>
+  <div class="match no-print" id="match"><div class="mcol" id="match-l"><div class="mhead">Scratch</div></div><div class="mcol" id="match-r"><div class="mhead">Python</div></div></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="match-reset">Neu mischen</button></div>
+  <div class="print-only" id="match-print"></div>
+  <div id="match-src" hidden>
+    <div data-sb='[{"k":"st","c":"lk","p":["sage",{"n":"Hallo!"}]}]'><pre class="py" data-snippet="1">print("Hallo!")</pre></div>
+    <div data-sb='[{"k":"st","c":"se","p":["frage",{"n":"Name?"},"und warte"]}]'><pre class="py" data-snippet="1" data-input="Mia">name = input("Name? ")</pre></div>
+    <div data-sb='[{"k":"st","c":"vr","p":["setze",{"dd":"punkte"},"auf",{"n":"0"}]}]'><pre class="py" data-snippet="1">punkte = 0</pre></div>
+    <div data-sb='[{"k":"st","c":"vr","p":["ändere",{"dd":"punkte"},"um",{"n":"1"}]}]'><pre class="py" data-snippet="1" data-setup="punkte = 0">punkte = punkte + 1</pre></div>
+    <div data-sb='[{"k":"c","c":"ctl","p":["wiederhole",{"n":"4"},"mal"],"body":[{"k":"st","c":"lk","p":["sage",{"n":"Hallo!"}]}]}]'><pre class="py" data-snippet="1">for i in range(4):
+    print("Hallo!")</pre></div>
+    <div data-sb='[{"k":"c","c":"ctl","p":["falls",{"b":[{"r":"punkte","c":"vr"},"&gt;",{"n":"10"}],"c":"op"},", dann"],"body":[{"k":"st","c":"lk","p":["sage",{"n":"Super!"}]}]}]'><pre class="py" data-snippet="1" data-setup="punkte = 12">if punkte &gt; 10:
+    print("Super!")</pre></div>
+    <div data-sb='[{"k":"c","c":"ctl","p":["wiederhole bis",{"b":[{"r":"punkte","c":"vr"},"&gt;",{"n":"10"}],"c":"op"}],"body":[{"k":"st","c":"vr","p":["ändere",{"dd":"punkte"},"um",{"n":"1"}]}]}]'><pre class="py" data-snippet="1" data-setup="punkte = 0">while punkte &lt;= 10:
+    punkte = punkte + 1</pre></div>
+  </div>
+
+  <h3>🎯 Übung: Scratch, Python oder beide?</h3>
+  <p class="no-print"><span class="score" id="bt-score" aria-live="polite"></span></p>
+  <div id="bt" data-labels="Scratch|Python|beide">
+    <div class="sort-item" data-answer="Python"><p>a) Die Einrückung legt fest, was zur Schleife gehört.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Python</strong> – in Scratch steckt der Block in der Klammer.</div></div>
+    <div class="sort-item" data-answer="Scratch"><p>b) Tippfehler im Befehl sind fast unmöglich.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Scratch</strong> – die Blöcke sind fertig beschriftet.</div></div>
+    <div class="sort-item" data-answer="beide"><p>c) Es gibt Variablen, Verzweigungen und Schleifen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>beide</strong> – das sind die Grundstrukturen jeder Sprache.</div></div>
+    <div class="sort-item" data-answer="Python"><p>d) Wird in Ausbildung und Beruf häufig eingesetzt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Python</strong> – Scratch ist vor allem zum Lernen gedacht.</div></div>
+    <div class="sort-item" data-answer="beide"><p>e) Ein Algorithmus lässt sich vorher als PAP oder Struktogramm planen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>beide</strong> – die Planung ist unabhängig von der Sprache.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Block- und Textsprachen haben dieselben Grundstrukturen. Blöcke verhindern Syntaxfehler, Text ist kompakter und wird im Beruf genutzt.</div>
+</section>
+
+<!-- ============ 11 VIBE-CODING ============ -->
+<section id="vibe">
+  <h2><span class="num">11</span> Vibe-Coding: Programmieren mit KI-Hilfe</h2>
+  <p>Beim <strong>Vibe-Coding</strong> beschreibst du einer KI (zum Beispiel einem Chatbot) in normaler Sprache, was dein Programm tun soll. Die KI schreibt den Code, du probierst ihn aus und beschreibst, was du noch ändern willst. Der Begriff stammt vom KI-Forscher Andrej Karpathy (Februar 2025).</p>
+  <div class="grid">
+    <div class="card"><h4>👍 Chancen</h4><ul style="margin:.2rem 0;padding-left:1.1rem"><li>schnell eine erste Lösung</li><li>die KI erklärt Befehle und Fehlermeldungen</li><li>auch Anfänger bauen kleine Programme</li></ul></div>
+    <div class="card"><h4>👎 Risiken</h4><ul style="margin:.2rem 0;padding-left:1.1rem"><li>KI-Code kann Fehler enthalten – oft logische, die man nicht sofort sieht</li><li>wer den Code nicht versteht, kann ihn nicht prüfen oder ändern</li><li>Daten im Prompt landen beim Anbieter</li></ul></div>
+  </div>
+  <h3>Beispiel: KI-Code prüfen</h3>
+  <p><em>Prompt:</em> „Schreibe ein Python-Programm: Man gibt das Alter ein. Ab 18 soll ‚volljährig‘ erscheinen, sonst ‚minderjährig‘.“ Die KI liefert:</p>
+  <div class="codeout"><pre class="py" data-py="ki_alter" data-input="18">alter = int(input("Alter: "))
+if alter &gt; 18:
+    print("volljährig")
+else:
+    print("minderjährig")</pre><pre class="out" data-expect="ki_alter">Alter: 18
+minderjährig</pre></div>
+  <p>Mit 20 oder 15 klappt alles. Erst der <strong>Grenzwert 18</strong> zeigt den Fehler: Mit 18 ist man volljährig, das Programm sagt „minderjährig“. Richtig ist <code>alter &gt;= 18</code>:</p>
+  <div class="codeout"><pre class="py" data-py="ki_alter_fix" data-input="18">alter = int(input("Alter: "))
+if alter &gt;= 18:
+    print("volljährig")
+else:
+    print("minderjährig")</pre><pre class="out" data-expect="ki_alter_fix">Alter: 18
+volljährig</pre></div>
+  <div class="box achtung"><strong class="label">⚠ Regeln für Code von der KI</strong><ul>
+    <li><strong>Verstehen:</strong> Du musst jede Zeile erklären können – sonst nicht übernehmen.</li>
+    <li><strong>Testen:</strong> mit normalen Werten, Grenzwerten und falschen Eingaben.</li>
+    <li><strong>Genau fragen:</strong> Eingabe, Ausgabe und Sonderfälle in den Prompt schreiben.</li>
+    <li><strong>Keine persönlichen Daten</strong> in den Prompt.</li>
+    <li><strong>Ehrlich sein:</strong> Angeben, dass eine KI geholfen hat – bei Hausaufgaben und Tests gelten die Regeln eurer Lehrkraft.</li>
+  </ul></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Vibe-Coding heißt: Die KI schreibt Code nach deiner Beschreibung. Verantwortlich bleibst du – verstehe und teste jeden KI-Code.</div>
+  <h3>🎯 Übung: Stimmt das?</h3>
+  <p class="no-print"><span class="score" id="vc-score" aria-live="polite"></span></p>
+  <div id="vc" data-labels="stimmt|stimmt nicht">
+    <div class="sort-item" data-answer="stimmt nicht"><p>a) KI-Code ist immer fehlerfrei, weil die KI sehr viel Code kennt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>stimmt nicht</strong> – siehe das Beispiel mit der 18.</div></div>
+    <div class="sort-item" data-answer="stimmt"><p>b) Bevor ich KI-Code abgebe, sollte ich jede Zeile erklären können.</p><div class="sort-btns no-print"></div><div class="sol"><strong>stimmt</strong> – nur dann kannst du ihn prüfen und ändern.</div></div>
+    <div class="sort-item" data-answer="stimmt"><p>c) Mit Grenzwerten finde ich Fehler bei Vergleichen wie <code>&gt;</code> und <code>&gt;=</code>.</p><div class="sort-btns no-print"></div><div class="sol"><strong>stimmt</strong> – genau an der Grenze unterscheiden sie sich.</div></div>
+    <div class="sort-item" data-answer="stimmt nicht"><p>d) Meinen Namen und meine Adresse schreibe ich in den Prompt, damit die KI besser hilft.</p><div class="sort-btns no-print"></div><div class="sol"><strong>stimmt nicht</strong> – persönliche Daten gehören nicht in einen Prompt.</div></div>
+    <div class="sort-item" data-answer="stimmt nicht"><p>e) Wenn das Programm einmal funktioniert hat, muss ich es nicht weiter testen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>stimmt nicht</strong> – ein Testwert beweist wenig. Teste mehrere, vor allem Grenzwerte.</div></div>
+  </div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen wie im Test – mit Lösungen</h2>
+  <details><summary>1. Zeichne einen PAP und schreibe das Python-Programm: Eine Zahl wird eingegeben. Ist sie gerade, wird „gerade“ ausgegeben, sonst „ungerade“.</summary>
+    <div class="loesung"><div class="figwrap" id="ue1-pap"></div>Tipp: Eine Zahl ist gerade, wenn der Rest beim Teilen durch 2 null ist.<pre class="py" data-py="ue1" data-input="7">zahl = int(input("Zahl: "))
+if zahl % 2 == 0:
+    print("gerade")
+else:
+    print("ungerade")</pre><pre class="out" data-expect="ue1">Zahl: 7
+ungerade</pre></div></details>
+  <details><summary>2. Übersetze den PIN-PAP aus Abschnitt 1 in Python. Die richtige PIN ist 4711.</summary>
+    <div class="loesung"><pre class="py" data-py="ue2" data-input="1111|4711">pin = input("PIN: ")
+while pin != "4711":
+    print("Falsche PIN")
+    pin = input("PIN: ")
+print("Startbildschirm")</pre><pre class="out" data-expect="ue2">PIN: 1111
+Falsche PIN
+PIN: 4711
+Startbildschirm</pre></div></details>
+  <details><summary>3. Schreibtischtest: Welche Werte nimmt x an, was wird ausgegeben?<pre class="py" data-py="ue4">x = 1
+while x &lt; 50:
+    x = x * 3
+print(x)</pre></summary>
+    <div class="loesung">x: 1 → 3 → 9 → 27 → 81. Bei 81 ist <code>81 &lt; 50</code> falsch, die Schleife endet. Ausgabe:<pre class="out" data-expect="ue4">81</pre></div></details>
+  <details><summary>4. Erkläre den Unterschied zwischen einem Syntaxfehler und einem logischen Fehler.</summary>
+    <div class="loesung">Ein <strong>Syntaxfehler</strong> verletzt die Regeln der Sprache (z. B. fehlender Doppelpunkt). Python meldet ihn, das Programm startet nicht. Ein <strong>logischer Fehler</strong> erzeugt keine Meldung: Das Programm läuft, liefert aber ein falsches Ergebnis.</div></details>
+  <details><summary>5. Nenne zwei Unterschiede zwischen PAP und Struktogramm.</summary>
+    <div class="loesung">PAP: Symbole mit Pfeilen, Schleifen als Pfeil zurück. Struktogramm: Blöcke ohne Pfeile, Schleifen als eigener Block. PAPs können unübersichtlich werden, Struktogramme erzwingen eine saubere Struktur.</div></details>
+  <details><summary>6. Schreibe eine Funktion <code>doppelt(zahl)</code>, die das Doppelte zurückgibt, und gib <code>doppelt(21)</code> aus.</summary>
+    <div class="loesung"><pre class="py" data-py="ue7">def doppelt(zahl):
+    return zahl * 2
+
+print(doppelt(21))</pre><pre class="out" data-expect="ue7">42</pre></div></details>
+  <details><summary>7. Nenne einen Vorteil und ein Risiko von Vibe-Coding.</summary>
+    <div class="loesung">Vorteil: schnell eine erste Lösung, die KI erklärt Befehle. Risiko: Der Code kann Fehler enthalten, die man ohne eigenes Verständnis nicht findet.</div></details>
+  <details><summary>8. Warum gibt dieses Programm bei den Eingaben 2 und 3 nicht 5 aus?<pre class="py" data-py="ue8" data-input="2|3">a = input("Zahl: ")
+b = input("Zahl: ")
+print(a + b)</pre></summary>
+    <div class="loesung"><pre class="out" data-expect="ue8">Zahl: 2
+Zahl: 3
+23</pre><code>input</code> liefert Text (str). <code>"2" + "3"</code> hängt die Texte zusammen: <code data-expr="&quot;2&quot; + &quot;3&quot;" data-kind="value">23</code>. Mit <code>int(input(…))</code> wird gerechnet.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kenne die PAP-Symbole nach DIN 66001 und kann sie zeichnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann einen Ablauf aus dem Alltag als PAP darstellen.</label></li>
+    <li><label><input type="checkbox"> Ich kann PAP und Struktogramm vergleichen.</label></li>
+    <li><label><input type="checkbox"> Ich kann <code>print</code>, <code>input</code> und Variablen benutzen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Datentypen int, float, str und bool.</label></li>
+    <li><label><input type="checkbox"> Ich kann <code>if</code>/<code>elif</code>/<code>else</code> mit Einrückung schreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann <code>while</code> und <code>for … in range</code> unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann eine Trace-Tabelle zu einem Programm ausfüllen.</label></li>
+    <li><label><input type="checkbox"> Ich kann eine einfache Funktion mit <code>def</code> und <code>return</code> schreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein Programm nach Vorgaben ändern.</label></li>
+    <li><label><input type="checkbox"> Ich unterscheide Syntax-, Laufzeit- und logische Fehler und kenne Strategien zur Fehlersuche.</label></li>
+    <li><label><input type="checkbox"> Ich kann Gemeinsamkeiten und Unterschiede von Scratch und Python nennen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, was Vibe-Coding ist, und prüfe KI-Code selbst.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Informatik, Fassung zur schulpraktischen Erprobung, Stand 01.08.2026 (Landesinstitut für Schulqualität und Lehrerbildung Sachsen-Anhalt), Schuljahrgang 9: <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/LP_SKS_Informatik_SpE_01082026n.pdf">bildung-lsa.de (PDF)</a></li>
+    <li>Wikipedia: Programmablaufplan (Symbole nach DIN 66001): <a href="https://de.wikipedia.org/wiki/Programmablaufplan">de.wikipedia.org/wiki/Programmablaufplan</a></li>
+    <li>Wikipedia: Vibe Coding: <a href="https://de.wikipedia.org/wiki/Vibe_Coding">de.wikipedia.org/wiki/Vibe_Coding</a></li>
+    <li>Python-Tutorial (offizielle Dokumentation): <a href="https://docs.python.org/3/tutorial/">docs.python.org/3/tutorial</a></li>
+  </ul>
+  <p class="gg">Alle Python-Beispiele und Ausgaben auf dieser Seite wurden mit Python 3.12 ausgeführt. Die Scratch-Blöcke sind nachgezeichnet.</p>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Informatik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script type="application/json" id="trace-data">[{"id":"gerade","title":"Gerade Zahlen addieren","code":"zahl = 1\nsumme = 0\nwhile zahl \u003c= 5:\n    if zahl % 2 == 0:\n        summe = summe + zahl\n    zahl = zahl + 1\nprint(summe)\n","steps":[{"line":1,"vars":{"zahl":"1"},"out":"","cap":"zahl bekommt den Wert 1.","pap":["n1"]},{"line":2,"vars":{"zahl":"1","summe":"0"},"out":"","cap":"summe bekommt den Wert 0.","pap":["n2"]},{"line":3,"vars":{"zahl":"1","summe":"0"},"out":"","cap":"Prüfen: 1 \u003c= 5? Ja → Schleife läuft (weiter).","pap":["d1"]},{"line":4,"vars":{"zahl":"1","summe":"0"},"out":"","cap":"Prüfen: 1 % 2 == 0? Nein → der eingerückte Teil wird übersprungen.","pap":["d2"]},{"line":6,"vars":{"zahl":"2","summe":"0"},"out":"","cap":"zahl + 1 = 1 + 1 = 2 → zahl ist jetzt 2.","pap":["n4"]},{"line":3,"vars":{"zahl":"2","summe":"0"},"out":"","cap":"Prüfen: 2 \u003c= 5? Ja → Schleife läuft (weiter).","pap":["d1"]},{"line":4,"vars":{"zahl":"2","summe":"0"},"out":"","cap":"Prüfen: 2 % 2 == 0? Ja → ja-Zweig.","pap":["d2"]},{"line":5,"vars":{"zahl":"2","summe":"2"},"out":"","cap":"summe + zahl = 0 + 2 = 2 → summe ist jetzt 2.","pap":["n3"]},{"line":6,"vars":{"zahl":"3","summe":"2"},"out":"","cap":"zahl + 1 = 2 + 1 = 3 → zahl ist jetzt 3.","pap":["n4"]},{"line":3,"vars":{"zahl":"3","summe":"2"},"out":"","cap":"Prüfen: 3 \u003c= 5? Ja → Schleife läuft (weiter).","pap":["d1"]},{"line":4,"vars":{"zahl":"3","summe":"2"},"out":"","cap":"Prüfen: 3 % 2 == 0? Nein → der eingerückte Teil wird übersprungen.","pap":["d2"]},{"line":6,"vars":{"zahl":"4","summe":"2"},"out":"","cap":"zahl + 1 = 3 + 1 = 4 → zahl ist jetzt 4.","pap":["n4"]},{"line":3,"vars":{"zahl":"4","summe":"2"},"out":"","cap":"Prüfen: 4 \u003c= 5? Ja → Schleife läuft (weiter).","pap":["d1"]},{"line":4,"vars":{"zahl":"4","summe":"2"},"out":"","cap":"Prüfen: 4 % 2 == 0? Ja → ja-Zweig.","pap":["d2"]},{"line":5,"vars":{"zahl":"4","summe":"6"},"out":"","cap":"summe + zahl = 2 + 4 = 6 → summe ist jetzt 6.","pap":["n3"]},{"line":6,"vars":{"zahl":"5","summe":"6"},"out":"","cap":"zahl + 1 = 4 + 1 = 5 → zahl ist jetzt 5.","pap":["n4"]},{"line":3,"vars":{"zahl":"5","summe":"6"},"out":"","cap":"Prüfen: 5 \u003c= 5? Ja → Schleife läuft (weiter).","pap":["d1"]},{"line":4,"vars":{"zahl":"5","summe":"6"},"out":"","cap":"Prüfen: 5 % 2 == 0? Nein → der eingerückte Teil wird übersprungen.","pap":["d2"]},{"line":6,"vars":{"zahl":"6","summe":"6"},"out":"","cap":"zahl + 1 = 5 + 1 = 6 → zahl ist jetzt 6.","pap":["n4"]},{"line":3,"vars":{"zahl":"6","summe":"6"},"out":"","cap":"Prüfen: 6 \u003c= 5? Nein → Schleife endet.","pap":["d1"]},{"line":7,"vars":{"zahl":"6","summe":"6"},"out":"6\n","cap":"Ausgabe: 6","pap":["out"]}]},{"id":"kino","title":"Kinokasse (Eingabe 12)","code":"alter = int(input(\"Alter: \"))\nif alter \u003c 14:\n    preis = 5\nelse:\n    preis = 8\nprint(\"Preis:\", preis, \"€\")\n","steps":[{"line":1,"vars":{"alter":"12"},"out":"Alter: 12\n","cap":"Eingabe: Du tippst 12. int(…) macht daraus eine Zahl → alter = 12.","pap":["in"]},{"line":2,"vars":{"alter":"12"},"out":"Alter: 12\n","cap":"Prüfen: 12 \u003c 14? Ja → ja-Zweig.","pap":["d"]},{"line":3,"vars":{"alter":"12","preis":"5"},"out":"Alter: 12\n","cap":"preis bekommt den Wert 5.","pap":["ja"]},{"line":6,"vars":{"alter":"12","preis":"5"},"out":"Alter: 12\nPreis: 5 €\n","cap":"Ausgabe: Preis: 5 €","pap":["out"]}]},{"id":"summe_for","title":"Summe mit for","code":"summe = 0\nfor i in range(1, 5):\n    summe = summe + i\nprint(summe)\n","steps":[{"line":1,"vars":{"summe":"0"},"out":"","cap":"summe bekommt den Wert 0.","pap":["n1"]},{"line":2,"vars":{"summe":"0","i":"1"},"out":"","cap":"i bekommt den ersten Wert aus range(1, 5): i = 1.","pap":["init","d"]},{"line":3,"vars":{"summe":"1","i":"1"},"out":"","cap":"summe + i = 0 + 1 = 1 → summe ist jetzt 1.","pap":["add"]},{"line":2,"vars":{"summe":"1","i":"2"},"out":"","cap":"i bekommt den nächsten Wert aus range(1, 5): i = 2.","pap":["inc","d"]},{"line":3,"vars":{"summe":"3","i":"2"},"out":"","cap":"summe + i = 1 + 2 = 3 → summe ist jetzt 3.","pap":["add"]},{"line":2,"vars":{"summe":"3","i":"3"},"out":"","cap":"i bekommt den nächsten Wert aus range(1, 5): i = 3.","pap":["inc","d"]},{"line":3,"vars":{"summe":"6","i":"3"},"out":"","cap":"summe + i = 3 + 3 = 6 → summe ist jetzt 6.","pap":["add"]},{"line":2,"vars":{"summe":"6","i":"4"},"out":"","cap":"i bekommt den nächsten Wert aus range(1, 5): i = 4.","pap":["inc","d"]},{"line":3,"vars":{"summe":"10","i":"4"},"out":"","cap":"summe + i = 6 + 4 = 10 → summe ist jetzt 10.","pap":["add"]},{"line":2,"vars":{"summe":"10","i":"4"},"out":"","cap":"range(1, 5) hat keine Werte mehr → die Schleife endet. Im PAP würde i ← i + 1 jetzt 5 ergeben, die Frage an der Raute heißt dann „nein“. Python holt einfach keinen neuen Wert mehr aus range – i bleibt 4.","pap":["d"]},{"line":4,"vars":{"summe":"10","i":"4"},"out":"10\n","cap":"Ausgabe: 10","pap":["out"]}]}]</script>
+<script type="application/json" id="pap-data">{"sym_term":{"w":150,"h":70,"nodes":[{"id":null,"t":"term","x":75,"y":35,"w":110,"h":40,"s":"Start"}],"edges":[]},"blank_term":{"w":150,"h":70,"nodes":[{"id":null,"t":"term","x":75,"y":35,"w":110,"h":40,"s":""}],"edges":[]},"sym_op":{"w":150,"h":70,"nodes":[{"id":null,"t":"op","x":75,"y":35,"w":120,"h":40,"s":"x ← 0"}],"edges":[]},"blank_op":{"w":150,"h":70,"nodes":[{"id":null,"t":"op","x":75,"y":35,"w":120,"h":40,"s":""}],"edges":[]},"sym_dec":{"w":150,"h":70,"nodes":[{"id":null,"t":"dec","x":75,"y":35,"w":130,"h":60,"s":"x > 0?"}],"edges":[]},"blank_dec":{"w":150,"h":70,"nodes":[{"id":null,"t":"dec","x":75,"y":35,"w":130,"h":60,"s":""}],"edges":[]},"sym_io":{"w":150,"h":70,"nodes":[{"id":null,"t":"io","x":75,"y":35,"w":130,"h":40,"s":"Eingabe: x"}],"edges":[]},"blank_io":{"w":150,"h":70,"nodes":[{"id":null,"t":"io","x":75,"y":35,"w":130,"h":40,"s":""}],"edges":[]},"sym_sub":{"w":150,"h":70,"nodes":[{"id":null,"t":"sub","x":75,"y":35,"w":130,"h":40,"s":"begruesse(…)"}],"edges":[]},"blank_sub":{"w":150,"h":70,"nodes":[{"id":null,"t":"sub","x":75,"y":35,"w":130,"h":40,"s":""}],"edges":[]},"sym_line":{"w":150,"h":70,"nodes":[],"edges":[{"p":[[75,8],[75,62]]}]},"pin":{"w":425,"h":315,"nodes":[{"id":"s","t":"term","x":170,"y":22,"w":90,"h":32,"s":"Start"},{"id":"in","t":"io","x":170,"y":80,"w":150,"h":34,"s":"Eingabe: PIN"},{"id":"d","t":"dec","x":170,"y":152,"w":150,"h":64,"s":"PIN richtig?"},{"id":"ok","t":"io","x":170,"y":232,"w":210,"h":34,"s":"Ausgabe: Startbildschirm"},{"id":"e","t":"term","x":170,"y":292,"w":90,"h":32,"s":"Ende"},{"id":"no","t":"io","x":345,"y":152,"w":150,"h":44,"s":"Ausgabe:\n„Falsche PIN“"}],"edges":[{"p":[[170,38],[170,63]]},{"p":[[170,97],[170,120]]},{"p":[[170,184],[170,215]],"l":["ja",177,204]},{"p":[[170,249],[170,276]]},{"p":[[245,152],[270,152]],"l":["nein",249,144]},{"p":[[345,130],[345,50],[170,50]]}]},"kino":{"w":340,"h":392,"nodes":[{"id":"s","t":"term","x":170,"y":22,"w":90,"h":32,"s":"Start"},{"id":"in","t":"io","x":170,"y":80,"w":170,"h":34,"s":"Eingabe: alter"},{"id":"d","t":"dec","x":170,"y":152,"w":150,"h":64,"s":"alter \u003c 14?"},{"id":"ja","t":"op","x":60,"y":222,"w":110,"h":34,"s":"preis ← 5"},{"id":"nein","t":"op","x":280,"y":222,"w":110,"h":34,"s":"preis ← 8"},{"id":"out","t":"io","x":170,"y":312,"w":170,"h":34,"s":"Ausgabe: preis"},{"id":"e","t":"term","x":170,"y":370,"w":90,"h":32,"s":"Ende"}],"edges":[{"p":[[170,38],[170,63]]},{"p":[[170,97],[170,120]]},{"p":[[95,152],[60,152],[60,205]],"l":["ja",90,144,"end"]},{"p":[[245,152],[280,152],[280,205]],"l":["nein",250,144]},{"p":[[60,239],[60,268],[170,268]],"l":null,"a":false},{"p":[[280,239],[280,268],[170,268]],"l":null,"a":false},{"p":[[170,268],[170,295]]},{"p":[[170,329],[170,354]]}]},"tr_kino":{"w":340,"h":392,"nodes":[{"id":"s","t":"term","x":170,"y":22,"w":90,"h":32,"s":"Start"},{"id":"in","t":"io","x":170,"y":80,"w":170,"h":34,"s":"Eingabe: alter"},{"id":"d","t":"dec","x":170,"y":152,"w":150,"h":64,"s":"alter \u003c 14?"},{"id":"ja","t":"op","x":60,"y":222,"w":110,"h":34,"s":"preis ← 5"},{"id":"nein","t":"op","x":280,"y":222,"w":110,"h":34,"s":"preis ← 8"},{"id":"out","t":"io","x":170,"y":312,"w":170,"h":34,"s":"Ausgabe: preis"},{"id":"e","t":"term","x":170,"y":370,"w":90,"h":32,"s":"Ende"}],"edges":[{"p":[[170,38],[170,63]]},{"p":[[170,97],[170,120]]},{"p":[[95,152],[60,152],[60,205]],"l":["ja",90,144,"end"]},{"p":[[245,152],[280,152],[280,205]],"l":["nein",250,144]},{"p":[[60,239],[60,268],[170,268]],"l":null,"a":false},{"p":[[280,239],[280,268],[170,268]],"l":null,"a":false},{"p":[[170,268],[170,295]]},{"p":[[170,329],[170,354]]}]},"ue1":{"w":360,"h":332,"nodes":[{"id":"s","t":"term","x":180,"y":22,"w":90,"h":32,"s":"Start"},{"id":"in","t":"io","x":180,"y":80,"w":170,"h":34,"s":"Eingabe: zahl"},{"id":"d","t":"dec","x":180,"y":152,"w":150,"h":64,"s":"zahl gerade?"},{"id":"ja","t":"io","x":80,"y":222,"w":130,"h":44,"s":"Ausgabe:\n„gerade“"},{"id":"nein","t":"io","x":280,"y":222,"w":130,"h":44,"s":"Ausgabe:\n„ungerade“"},{"id":"e","t":"term","x":180,"y":310,"w":90,"h":32,"s":"Ende"}],"edges":[{"p":[[180,38],[180,63]]},{"p":[[180,97],[180,120]]},{"p":[[105,152],[80,152],[80,205]],"l":["ja",100,144,"end"]},{"p":[[255,152],[280,152],[280,205]],"l":["nein",260,144]},{"p":[[80,239],[80,268],[180,268]],"l":null,"a":false},{"p":[[280,239],[280,268],[180,268]],"l":null,"a":false},{"p":[[180,268],[180,294]]}]},"t1_hitze":{"w":360,"h":332,"nodes":[{"id":"s","t":"term","x":180,"y":22,"w":90,"h":32,"s":"Start"},{"id":"in","t":"io","x":180,"y":80,"w":170,"h":34,"s":"Eingabe: temp"},{"id":"d","t":"dec","x":180,"y":152,"w":150,"h":64,"s":"temp ≥ 30?"},{"id":"ja","t":"io","x":80,"y":222,"w":130,"h":44,"s":"Ausgabe:\n„Hitzefrei!“"},{"id":"nein","t":"io","x":280,"y":222,"w":130,"h":44,"s":"Ausgabe:\n„Unterricht“"},{"id":"e","t":"term","x":180,"y":310,"w":90,"h":32,"s":"Ende"}],"edges":[{"p":[[180,38],[180,63]]},{"p":[[180,97],[180,120]]},{"p":[[105,152],[80,152],[80,205]],"l":["ja",100,144,"end"]},{"p":[[255,152],[280,152],[280,205]],"l":["nein",260,144]},{"p":[[80,239],[80,268],[180,268]],"l":null,"a":false},{"p":[[280,239],[280,268],[180,268]],"l":null,"a":false},{"p":[[180,268],[180,294]]}]},"tr_gerade":{"w":372,"h":548,"nodes":[{"id":"s","t":"term","x":140,"y":22,"w":90,"h":32,"s":"Start"},{"id":"n1","t":"op","x":140,"y":78,"w":150,"h":34,"s":"zahl ← 1"},{"id":"n2","t":"op","x":140,"y":130,"w":150,"h":34,"s":"summe ← 0"},{"id":"d1","t":"dec","x":140,"y":200,"w":150,"h":64,"s":"zahl ≤ 5?"},{"id":"d2","t":"dec","x":140,"y":290,"w":170,"h":64,"s":"zahl gerade?"},{"id":"n3","t":"op","x":140,"y":370,"w":180,"h":34,"s":"summe ← summe + zahl"},{"id":"n4","t":"op","x":140,"y":430,"w":150,"h":34,"s":"zahl ← zahl + 1"},{"id":"out","t":"io","x":300,"y":470,"w":130,"h":34,"s":"Ausgabe: summe"},{"id":"e","t":"term","x":300,"y":527,"w":90,"h":32,"s":"Ende"}],"edges":[{"p":[[140,38],[140,61]]},{"p":[[140,95],[140,113]]},{"p":[[140,147],[140,168]]},{"p":[[140,232],[140,258]],"l":["ja",147,249]},{"p":[[140,322],[140,353]],"l":["ja",147,342]},{"p":[[140,387],[140,413]]},{"p":[[225,290],[255,290],[255,430],[215,430]],"l":["nein",229,282]},{"p":[[65,430],[22,430],[22,157],[140,157]]},{"p":[[215,200],[300,200],[300,453]],"l":["nein",222,192]},{"p":[[300,487],[300,511]]}]},"tr_summe_for":{"w":382,"h":472,"nodes":[{"id":"s","t":"term","x":140,"y":22,"w":90,"h":32,"s":"Start"},{"id":"n1","t":"op","x":140,"y":78,"w":160,"h":34,"s":"summe ← 0"},{"id":"init","t":"op","x":140,"y":130,"w":160,"h":34,"s":"i ← 1"},{"id":"d","t":"dec","x":140,"y":200,"w":150,"h":64,"s":"i ≤ 4?"},{"id":"add","t":"op","x":140,"y":280,"w":180,"h":34,"s":"summe ← summe + i"},{"id":"inc","t":"op","x":140,"y":340,"w":180,"h":34,"s":"i ← i + 1"},{"id":"out","t":"io","x":305,"y":392,"w":140,"h":34,"s":"Ausgabe: summe"},{"id":"e","t":"term","x":305,"y":449,"w":90,"h":32,"s":"Ende"}],"edges":[{"p":[[140,38],[140,61]]},{"p":[[140,95],[140,113]]},{"p":[[140,147],[140,168]]},{"p":[[140,232],[140,263]],"l":["ja",147,249]},{"p":[[140,297],[140,323]]},{"p":[[50,340],[22,340],[22,157],[140,157]]},{"p":[[215,200],[305,200],[305,375]],"l":["nein",222,192]},{"p":[[305,409],[305,433]]}]},"t2_pap":{"w":382,"h":360,"nodes":[{"id":"s","t":"term","x":140,"y":22,"w":90,"h":32,"s":"Start"},{"id":null,"t":"op","x":140,"y":78,"w":160,"h":34,"s":"x ← 1"},{"id":"d","t":"dec","x":140,"y":148,"w":150,"h":64,"s":"x \u003c 20?"},{"id":null,"t":"op","x":140,"y":228,"w":180,"h":34,"s":"x ← x · 2"},{"id":"out","t":"io","x":305,"y":280,"w":140,"h":34,"s":"Ausgabe: x"},{"id":"e","t":"term","x":305,"y":337,"w":90,"h":32,"s":"Ende"}],"edges":[{"p":[[140,38],[140,61]]},{"p":[[140,95],[140,116]]},{"p":[[140,180],[140,211]],"l":["ja",147,197]},{"p":[[50,228],[22,228],[22,105],[140,105]]},{"p":[[215,148],[305,148],[305,263]],"l":["nein",222,140]},{"p":[[305,297],[305,321]]}]},"t3_summe0":{"w":382,"h":472,"nodes":[{"id":"s","t":"term","x":140,"y":22,"w":90,"h":32,"s":"Start"},{"id":null,"t":"op","x":140,"y":78,"w":160,"h":34,"s":"summe ← 0"},{"id":null,"t":"io","x":140,"y":130,"w":160,"h":34,"s":"Eingabe: zahl"},{"id":"d","t":"dec","x":140,"y":200,"w":150,"h":64,"s":"zahl ≠ 0?"},{"id":null,"t":"op","x":140,"y":280,"w":180,"h":34,"s":"summe ← summe + zahl"},{"id":null,"t":"io","x":140,"y":340,"w":180,"h":34,"s":"Eingabe: zahl"},{"id":"out","t":"io","x":305,"y":392,"w":140,"h":34,"s":"Ausgabe: summe"},{"id":"e","t":"term","x":305,"y":449,"w":90,"h":32,"s":"Ende"}],"edges":[{"p":[[140,38],[140,61]]},{"p":[[140,95],[140,113]]},{"p":[[140,147],[140,168]]},{"p":[[140,232],[140,263]],"l":["ja",147,249]},{"p":[[140,297],[140,323]]},{"p":[[56,340],[22,340],[22,157],[140,157]]},{"p":[[215,200],[305,200],[305,375]],"l":["nein",222,192]},{"p":[[305,409],[305,433]]}]}}</script>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+  function txt(g, x, y, s, cls, anchor) { var t = el("text", { x: x, y: y, "class": cls }, g); if (anchor) t.setAttribute("text-anchor", anchor); t.textContent = s; return t; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function escH(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  // ================= PAP renderer (shared with the Probe-LKs, injected at build time) =================
+  var papSvg = function papSvg(spec, aria, cls) {
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function r(n) { return Math.round(n * 10) / 10; }
+  var out = [];
+  spec.edges.forEach(function (e) {
+    var p = e.p, d = "M" + p.map(function (q) { return r(q[0]) + " " + r(q[1]); }).join(" L");
+    out.push('<path class="pe" d="' + d + '"/>');
+    if (e.a !== false) {
+      var a = p[p.length - 2], b = p[p.length - 1], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), L = 8, W = 4.5;
+      var bx = b[0] - L * Math.cos(ang), by = b[1] - L * Math.sin(ang);
+      out.push('<path class="pa" d="M' + r(b[0]) + " " + r(b[1]) + " L" + r(bx - W * Math.sin(ang)) + " " + r(by + W * Math.cos(ang)) +
+        " L" + r(bx + W * Math.sin(ang)) + " " + r(by - W * Math.cos(ang)) + ' Z"/>');
+    }
+    if (e.l) out.push('<text class="pl" x="' + e.l[1] + '" y="' + e.l[2] + '"' + (e.l[3] ? ' text-anchor="' + e.l[3] + '"' : "") + ">" + esc(e.l[0]) + "</text>");
+  });
+  spec.nodes.forEach(function (n) {
+    var x0 = n.x - n.w / 2, x1 = n.x + n.w / 2, y0 = n.y - n.h / 2, y1 = n.y + n.h / 2, d, k = 12, extra = "";
+    if (n.t === "term") d = "M" + (x0 + n.h / 2) + " " + y0 + " H" + (x1 - n.h / 2) + " A" + n.h / 2 + " " + n.h / 2 + " 0 0 1 " + (x1 - n.h / 2) + " " + y1 + " H" + (x0 + n.h / 2) + " A" + n.h / 2 + " " + n.h / 2 + " 0 0 1 " + (x0 + n.h / 2) + " " + y0 + " Z";
+    else if (n.t === "io") d = "M" + (x0 + k) + " " + y0 + " H" + x1 + " L" + (x1 - k) + " " + y1 + " H" + x0 + " Z";
+    else if (n.t === "dec") d = "M" + n.x + " " + y0 + " L" + x1 + " " + n.y + " L" + n.x + " " + y1 + " L" + x0 + " " + n.y + " Z";
+    else {
+      d = "M" + x0 + " " + y0 + " H" + x1 + " V" + y1 + " H" + x0 + " Z";
+      if (n.t === "sub") extra = '<path class="ps" d="M' + (x0 + 8) + " " + y0 + " V" + y1 + " M" + (x1 - 8) + " " + y0 + " V" + y1 + '"/>';
+    }
+    var lines = String(n.s || "").split("\n"), t = "";
+    lines.forEach(function (ln, i) {
+      if (ln) t += '<text class="pt" x="' + n.x + '" y="' + r(n.y + 4.5 + (i - (lines.length - 1) / 2) * 15) + '" text-anchor="middle">' + esc(ln) + "</text>";
+    });
+    out.push('<g class="pn"' + (n.id ? ' data-id="' + n.id + '"' : "") + '><path d="' + d + '"/>' + extra + t + "</g>");
+  });
+  return '<svg class="pap' + (cls ? " " + cls : "") + '" viewBox="0 0 ' + spec.w + " " + spec.h + '" width="' + spec.w + '" role="img" aria-label="' + esc(aria || "Programmablaufplan") + '">' + out.join("") + "</svg>";
+};
+  var PAP = JSON.parse($("#pap-data").textContent);
+  function papInto(host, key, aria) { host.innerHTML = papSvg(PAP[key], aria); return host.querySelector("svg"); }
+  function papHl(svg, ids) { $$(".pn", svg).forEach(function (g) { g.classList.toggle("hl", ids.indexOf(g.getAttribute("data-id")) >= 0); }); }
+
+  // ================= code blocks: line numbers + light syntax colouring =================
+  var TOK = /(#.*$)|("[^"]*"|'[^']*')|\b(if|elif|else|while|for|in|def|return|and|or|not|True|False)\b|\b(print|input|int|float|str|range|type|len)\b|\b(\d+(?:\.\d+)?)\b/g;
+  function colour(line) {
+    var out = "", last = 0, m;
+    TOK.lastIndex = 0;
+    while ((m = TOK.exec(line))) {
+      out += escH(line.slice(last, m.index));
+      var cls = m[1] ? "tk-com" : m[2] ? "tk-str" : m[3] ? "tk-kw" : m[4] ? "tk-fn" : "tk-num";
+      out += '<span class="' + cls + '">' + escH(m[0]) + "</span>";
+      last = m.index + m[0].length;
+    }
+    return out + escH(line.slice(last));
+  }
+  function formatPre(pre) {
+    var code = pre.textContent.replace(/\n$/, "");
+    pre.innerHTML = code.split("\n").map(function (l, i) { return '<span class="ln" data-n="' + (i + 1) + '">' + (colour(l) || " ") + "</span>"; }).join("");
+  }
+  $$("pre.py").forEach(function (pre) { if (!pre.hasAttribute("data-gaps") && pre.id !== "pz-built") formatPre(pre); });
+  // gap code: keep the circled letters, colour the rest
+  $$("pre.py[data-gaps]").forEach(formatPre);
+
+  // ================= sorting exercises =================
+  function sorter(rootId, scoreId) {
+    var root = document.getElementById(rootId), LABELS = root.getAttribute("data-labels").split("|");
+    var items = $$(".sort-item", root), score = document.getElementById(scoreId);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      LABELS.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  // ================= 1) PAP symbol gallery + symbol exercise =================
+  var GAL = [
+    { key: "term", name: "Grenzstelle (Start/Ende)", sg: "– (das Struktogramm hat keinen eigenen Start)", txt: "Jeder PAP hat <strong>genau einen Start</strong> und mindestens ein <strong>Ende</strong>. Form: Oval bzw. Rechteck mit runden Ecken.", bsp: "Start · Ende" },
+    { key: "op", name: "Operation", sg: "Anweisungsblock (Rechteck)", txt: "Eine <strong>Tätigkeit</strong>: eine Rechnung oder Zuweisung. Form: Rechteck.", bsp: "summe ← summe + zahl" },
+    { key: "dec", name: "Verzweigung", sg: "Verzweigung (Dreieck mit ja/nein)", txt: "Eine <strong>Frage mit ja oder nein</strong>. Aus der Raute führen zwei beschriftete Pfeile. Form: Raute.", bsp: "alter < 14?" },
+    { key: "io", name: "Ein-/Ausgabe", sg: "Anweisungsblock mit „Eingabe:“ / „Ausgabe:“", txt: "Daten kommen herein (<strong>Eingabe</strong>) oder werden angezeigt (<strong>Ausgabe</strong>). Form: Parallelogramm.", bsp: "Eingabe: alter · Ausgabe: preis" },
+    { key: "line", name: "Ablauflinie", sg: "– (im Struktogramm gilt: von oben nach unten)", txt: "Verbindet die Symbole. Der <strong>Pfeil</strong> zeigt, was als Nächstes kommt. Führt er zurück nach oben, entsteht eine <strong>Schleife</strong>.", bsp: "Pfeil von der Raute zurück zur Eingabe" },
+    { key: "sub", name: "Unterprogramm", sg: "Aufruf (Rechteck mit Namen)", txt: "Ruft einen <strong>eigenen Programmteil</strong> auf, der woanders beschrieben ist – in Python eine Funktion (→ 7). Form: Rechteck mit doppelten Seitenlinien.", bsp: "begruesse(\"Mia\")" }
+  ];
+  var gal = $("#gal"), info = $("#gal-info"), galPrint = $("#gal-print");
+  GAL.forEach(function (e) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("data-key", e.key); b.setAttribute("aria-pressed", "false");
+    b.innerHTML = papSvg(PAP["sym_" + e.key], e.name) + "<b>" + e.name + "</b>";
+    b.addEventListener("click", function () {
+      $$("button", gal).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      info.innerHTML = "<h4>" + e.name + "</h4><p>" + e.txt + "</p><p><strong>Beispiel:</strong> <code>" + escH(e.bsp) + "</code></p><p><strong>Im Struktogramm:</strong> " + e.sg + "</p>";
+    });
+    gal.appendChild(b);
+    var card = document.createElement("div"); card.className = "card"; card.style.margin = ".6rem 0";
+    card.innerHTML = "<h4>" + e.name + "</h4>" + papSvg(PAP["sym_" + e.key], e.name) + "<p>" + e.txt + "</p>";
+    galPrint.appendChild(card);
+  });
+  papInto($("#pin-fig"), "pin", "PAP: Handy mit PIN entsperren");
+  // symbol exercise: shapes without text, shuffled order
+  var symRoot = $("#sym"), SYM = { term: "Start/Ende", op: "Operation", dec: "Verzweigung", io: "Ein-/Ausgabe", sub: "Unterprogramm" };
+  ["dec", "io", "sub", "term", "op"].forEach(function (k, i) {
+    var it = document.createElement("div"); it.className = "sort-item"; it.setAttribute("data-answer", SYM[k]);
+    it.innerHTML = "<p>" + "abcde".charAt(i) + ")</p>" + papSvg(PAP["blank_" + k], "Symbol " + "abcde".charAt(i)) + '<div class="sort-btns no-print"></div><div class="sol"><strong>' + SYM[k] + "</strong></div>";
+    symRoot.appendChild(it);
+  });
+  $$("#sym svg").forEach(function (s) { s.style.maxWidth = "140px"; s.style.margin = "0 0 .4rem"; });
+  sorter("sym", "sym-score");
+  sorter("typ", "typ-score");
+  sorter("fa", "fa-score");
+  sorter("bt", "bt-score");
+  sorter("vc", "vc-score");
+
+  // ================= structogram renderer (DIN 66261 style, as on the Struktogramm page) =================
+  var SH = { a: 32, ifh: 46, caseh: 52, lh: 32, bar: 22 };
+  function hList(L, w) { if (!L || !L.length) return SH.a; var s = 0; L.forEach(function (n) { s += hNode(n, w); }); return s; }
+  function hNode(n, w) {
+    switch (n.t) {
+      case "a": return SH.a;
+      case "if": return SH.ifh + Math.max(hList(n.yes, w / 2), hList(n.no, w / 2));
+      case "while": case "for": return SH.lh + hList(n.body, w - SH.bar);
+    }
+  }
+  function blk(g, d, id) { var e = el("rect", { x: d[0], y: d[1], width: d[2], height: d[3], "class": "blk" }, g); if (id) e.setAttribute("data-id", id); return e; }
+  function dList(g, L, x, y, w, H) {
+    if (!L || !L.length) { blk(g, [x, y, w, H]); txt(g, x + w / 2, y + H / 2 + 5, "∅", "st", "middle"); return; }
+    var used = 0;
+    L.forEach(function (n, i) { var h = (i === L.length - 1) ? H - used : hNode(n, w); dNode(g, n, x, y + used, w, h); used += h; });
+  }
+  function dNode(g, n, x, y, w, h) {
+    if (n.t === "a") { blk(g, [x, y, w, h], n.id); txt(g, x + 8, y + h / 2 + 5, n.s, "st"); }
+    else if (n.t === "if") {
+      blk(g, [x, y, w, SH.ifh], n.id);
+      el("path", { d: "M" + x + " " + y + " L" + (x + w / 2) + " " + (y + SH.ifh) + " L" + (x + w) + " " + y, "class": "sl" }, g);
+      txt(g, x + w / 2, y + 18, n.s, "st", "middle");
+      txt(g, x + 5, y + SH.ifh - 6, "ja", "sm"); txt(g, x + w - 5, y + SH.ifh - 6, "nein", "sm", "end");
+      dList(g, n.yes, x, y + SH.ifh, w / 2, h - SH.ifh);
+      dList(g, n.no, x + w / 2, y + SH.ifh, w / 2, h - SH.ifh);
+    }
+  }
+  function drawS(svg, L, W) {
+    var H = hList(L, W);
+    svg.setAttribute("viewBox", "-2 -2 " + (W + 4) + " " + (H + 4));
+    svg.setAttribute("width", W + 4);
+    dList(svg, L, 0, 0, W, H);
+    return svg;
+  }
+
+  // ================= scratch-like block renderer (own drawing, as on the Struktogramm page) =================
+  var SCOL = { ev: ["#FFBF00", "#CC9900"], ctl: ["#FFAB19", "#CF8B17"], vr: ["#FF8C1A", "#DB6E00"], lk: ["#9966FF", "#774DCB"],
+               op: ["#59C059", "#389438"], se: ["#5CB1D6", "#2E8EB8"] };
+  var cv = document.createElement("canvas").getContext("2d");
+  cv.font = "600 12px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  function tw(s) { return cv.measureText(s).width; }
+  function gapBefore(p, i) { return i === 0 ? 0 : 5; }
+  function mRow(ps) { var w = 0, h = 0; ps.forEach(function (p, i) { var m = mP(p); w += m.w + gapBefore(p, i); h = Math.max(h, m.h); }); return { w: w, h: h }; }
+  function mP(p) {
+    var m, h;
+    if (typeof p === "string") return { w: tw(p), h: 16 };
+    if (p.n !== undefined) return { w: Math.max(24, tw(p.n) + 16), h: 24 };
+    if (p.dd !== undefined) return { w: tw(p.dd + " ▾") + 16, h: 24 };
+    if (p.flag) return { w: 18, h: 18 };
+    if (p.r !== undefined) return { w: Math.max(24, tw(p.r) + 18), h: 24 };
+    if (p.b !== undefined) { m = mRow(p.b); h = Math.max(24, m.h + 6); return { w: m.w + h, h: h }; }
+  }
+  function rRow(g, ps, x, cy, cat) { ps.forEach(function (p, i) { x += gapBefore(p, i); var m = mP(p); rP(g, p, x, cy, m, cat); x += m.w; }); }
+  function rP(g, p, x, cy, m, cat) {
+    var c;
+    if (typeof p === "string") { txt(g, x, cy + 4.5, p, "sbt"); return; }
+    if (p.n !== undefined) { el("rect", { x: x, y: cy - 12, width: m.w, height: 24, rx: 12, "class": "sbin" }, g); txt(g, x + m.w / 2, cy + 4.5, p.n, "sbit", "middle"); return; }
+    if (p.dd !== undefined) { c = SCOL[cat]; el("rect", { x: x, y: cy - 12, width: m.w, height: 24, rx: 4, fill: c[1], stroke: c[1] }, g); txt(g, x + 8, cy + 4.5, p.dd + " ▾", "sbt"); return; }
+    if (p.flag) {
+      el("path", { d: "M" + (x + 3) + " " + (cy + 9) + " V" + (cy - 8), stroke: "#45993d", "stroke-width": 2, fill: "none" }, g);
+      el("path", { d: "M" + (x + 4) + " " + (cy - 8) + " Q" + (x + 9) + " " + (cy - 11) + " " + (x + 12) + " " + (cy - 7) + " T" + (x + 17) + " " + (cy - 6) + " V" + (cy + 1) + " Q" + (x + 13) + " " + (cy - 2) + " " + (x + 9) + " " + (cy + 1) + " T" + (x + 4) + " " + cy + " Z", fill: "#4cbf56", stroke: "#45993d" }, g);
+      return;
+    }
+    if (p.r !== undefined) { c = SCOL[p.c]; el("rect", { x: x, y: cy - m.h / 2, width: m.w, height: m.h, rx: m.h / 2, fill: c[0], stroke: c[1] }, g); txt(g, x + m.w / 2, cy + 4.5, p.r, "sbt", "middle"); return; }
+    if (p.b !== undefined) {
+      c = SCOL[p.c]; var h = m.h;
+      el("path", { d: "M" + x + " " + cy + " L" + (x + h / 2) + " " + (cy - h / 2) + " H" + (x + m.w - h / 2) + " L" + (x + m.w) + " " + cy + " L" + (x + m.w - h / 2) + " " + (cy + h / 2) + " H" + (x + h / 2) + " Z", fill: c[0], stroke: c[1] }, g);
+      rRow(g, p.b, x + h / 2, cy, p.c);
+    }
+  }
+  function headH(b) { return Math.max(40, mRow(b.p).h + 16); }
+  function wBlock(b) { return Math.max(mRow(b.p).w + 16, b.k === "st" ? 56 : 110); }
+  function hStack(L) { var s = 0; (L || []).forEach(function (b) { s += hB(b); }); return s; }
+  function hB(b) {
+    if (b.k === "hat") return headH(b) + 16;
+    if (b.k === "st") return headH(b);
+    if (b.k === "c") return headH(b) + Math.max(24, hStack(b.body)) + 24;
+    if (b.k === "ce") return headH(b) + Math.max(24, hStack(b.body)) + 24 + Math.max(24, hStack(b.els)) + 24;
+  }
+  function maxW(L, x) { var m = 0; (L || []).forEach(function (b) { m = Math.max(m, x + wBlock(b), maxW(b.body, x + 16), maxW(b.els, x + 16)); }); return m; }
+  function cPath(x, y, w, h, inners) {
+    var d = "M" + x + " " + (y + 4) + " Q" + x + " " + y + " " + (x + 4) + " " + y + " H" + (x + 12) + " l6 6 h20 l6 -6 H" + (x + w - 4) +
+            " Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + 4) + " V" + (y + h - 4) + " Q" + (x + w) + " " + (y + h) + " " + (x + w - 4) + " " + (y + h) +
+            " H" + (x + 60) + " l-6 6 h-20 l-6 -6 H" + (x + 16);
+    var cy = y + h;
+    inners.forEach(function (ih, i) {
+      cy += ih;
+      d += " V" + cy + " H" + (x + 28) + " l6 6 h20 l6 -6 H" + (x + w - 4) + " Q" + (x + w) + " " + cy + " " + (x + w) + " " + (cy + 4) +
+           " V" + (cy + 20) + " Q" + (x + w) + " " + (cy + 24) + " " + (x + w - 4) + " " + (cy + 24);
+      if (i < inners.length - 1) { d += " H" + (x + 60) + " l-6 6 h-20 l-6 -6 H" + (x + 16); cy += 24; }
+      else d += " H" + (x + 44) + " l-6 6 h-20 l-6 -6 H" + (x + 4) + " Q" + x + " " + (cy + 24) + " " + x + " " + (cy + 20) + " Z";
+    });
+    return d;
+  }
+  function sStack(g, L, x, y) { (L || []).forEach(function (b) { y = sBlock(g, b, x, y); }); return y; }
+  function sBlock(g, b, x, y) {
+    var c = SCOL[b.c], w = wBlock(b), h = headH(b), d, p;
+    function attrs(dd) { var a = { d: dd, fill: c[0], stroke: c[1], "stroke-width": 1 }; if (b.id) a["data-id"] = b.id; return a; }
+    if (b.k === "hat") {
+      var H = h + 16;
+      d = "M" + x + " " + (y + 16) + " C" + (x + 20) + " " + (y - 4) + " " + (x + 60) + " " + (y - 4) + " " + (x + 80) + " " + (y + 16) + " H" + (x + w - 4) +
+          " Q" + (x + w) + " " + (y + 16) + " " + (x + w) + " " + (y + 20) + " V" + (y + H - 4) + " Q" + (x + w) + " " + (y + H) + " " + (x + w - 4) + " " + (y + H) +
+          " H" + (x + 44) + " l-6 6 h-20 l-6 -6 H" + (x + 4) + " Q" + x + " " + (y + H) + " " + x + " " + (y + H - 4) + " Z";
+      el("path", attrs(d), g); rRow(g, b.p, x + 8, y + 16 + h / 2, b.c); return y + H;
+    }
+    if (b.k === "st") {
+      d = "M" + x + " " + (y + 4) + " Q" + x + " " + y + " " + (x + 4) + " " + y + " H" + (x + 12) + " l6 6 h20 l6 -6 H" + (x + w - 4) +
+          " Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + 4) + " V" + (y + h - 4) + " Q" + (x + w) + " " + (y + h) + " " + (x + w - 4) + " " + (y + h) +
+          " H" + (x + 44) + " l-6 6 h-20 l-6 -6 H" + (x + 4) + " Q" + x + " " + (y + h) + " " + x + " " + (y + h - 4) + " Z";
+      el("path", attrs(d), g); rRow(g, b.p, x + 8, y + h / 2, b.c); return y + h;
+    }
+    var i1 = Math.max(24, hStack(b.body)), inners = [i1];
+    if (b.k === "ce") inners.push(Math.max(24, hStack(b.els)));
+    p = el("path", attrs(cPath(x, y, w, h, inners)), g);
+    rRow(g, b.p, x + 8, y + h / 2, b.c);
+    sStack(g, b.body, x + 16, y + h);
+    var yy = y + h + i1;
+    if (b.k === "ce") { txt(g, x + 8, yy + 16.5, "sonst", "sbt"); sStack(g, b.els, x + 16, yy + 24); yy += 24 + inners[1]; }
+    return yy + 24;
+  }
+  function drawB(svg, L) {
+    var W = maxW(L, 0), H = hStack(L);
+    svg.setAttribute("viewBox", "-1 -2 " + (W + 2) + " " + (H + 10));
+    svg.setAttribute("width", W + 2);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    sStack(svg, L, 0, 0);
+    return svg;
+  }
+  function V(name) { return { r: name, c: "vr" }; }
+  function N(v) { return { n: String(v) }; }
+  function DD(v) { return { dd: v }; }
+  function newSvg(cls) { var s = document.createElementNS(NS, "svg"); s.setAttribute("class", cls); s.setAttribute("aria-hidden", "true"); return s; }
+  var HAT = { k: "hat", c: "ev", p: ["Wenn", { flag: 1 }, "angeklickt wird"] };
+
+  // ================= 2) four representations of the Kinokasse =================
+  var A = function (s, id) { return { t: "a", s: s, id: id }; };
+  var qSg = drawS($("#q-sg"), [A("Eingabe: alter", "in"), { t: "if", s: "alter < 14?", id: "d", yes: [A("preis ← 5", "ja")], no: [A("preis ← 8", "nein")] }, A("Ausgabe: preis", "out")], 260);
+  var qPap = papInto($("#q-pap"), "kino", "PAP Kinokasse");
+  var qSb = drawB($("#q-sb"), [HAT,
+    { k: "st", c: "se", id: "in", p: ["frage", N("Alter?"), "und warte"] },
+    { k: "st", c: "vr", id: "in", p: ["setze", DD("alter"), "auf", { r: "Antwort", c: "se" }] },
+    { k: "ce", c: "ctl", id: "d", p: ["falls", { b: [V("alter"), "<", N(14)], c: "op" }, ", dann"],
+      body: [{ k: "st", c: "vr", id: "ja", p: ["setze", DD("preis"), "auf", N(5)] }], els: [{ k: "st", c: "vr", id: "nein", p: ["setze", DD("preis"), "auf", N(8)] }] },
+    { k: "st", c: "lk", id: "out", p: ["sage", V("preis")] }]);
+  var PY_LINES = { "in": [1], d: [2], ja: [3], nein: [4, 5], out: [6] };
+  var PART_TXT = {
+    "in": "<strong>Eingabe:</strong> Struktogramm „Eingabe: alter“ · PAP Parallelogramm · Scratch „frage … und warte“ · Python <code>int(input(…))</code>.",
+    d: "<strong>Bedingung:</strong> Struktogramm Dreieck mit ja/nein · PAP Raute · Scratch „falls … dann … sonst“ · Python <code>if alter &lt; 14:</code>.",
+    ja: "<strong>ja-Zweig:</strong> läuft, wenn die Bedingung wahr ist. In Python ist er unter dem <code>if</code> eingerückt.",
+    nein: "<strong>nein-Zweig:</strong> läuft, wenn die Bedingung falsch ist. In Python steht er unter <code>else:</code>, in Scratch unter „sonst“.",
+    out: "<strong>Ausgabe:</strong> Struktogramm „Ausgabe: preis“ · PAP Parallelogramm · Scratch „sage“ · Python <code>print(…)</code>."
+  };
+  $$("#parts button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var part = b.getAttribute("data-part");
+      $$("#parts button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      $$(".blk", qSg).forEach(function (e) { e.classList.toggle("hl", e.getAttribute("data-id") === part); });
+      papHl(qPap, [part]);
+      $$("[data-id]", qSb).forEach(function (e) { e.classList.toggle("hl", e.getAttribute("data-id") === part); });
+      $$("#q-py .ln").forEach(function (l) { l.classList.toggle("cur", PY_LINES[part].indexOf(+l.getAttribute("data-n")) >= 0); });
+      $("#partinfo").innerHTML = PART_TXT[part];
+    });
+  });
+
+  // ================= 5) predict output, gap text, parsons =================
+  function norm(s) { return s.trim().replace(/\s+/g, " "); }
+  $$("[data-predict]").forEach(function (card) {
+    var inp = $("input", card), fb = $(".fb", card), ans = card.getAttribute("data-answer");
+    function chk() {
+      var ok = norm(inp.value) === norm(ans);
+      fb.textContent = ok ? "✓ Richtig!" : "✗ Noch nicht. Geh das Programm Zeile für Zeile durch und notiere die Werte.";
+      fb.className = "fb " + (ok ? "ok" : "bad");
+    }
+    $("button", card).addEventListener("click", chk);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") chk(); });
+  });
+  $("#gaps-check").addEventListener("click", function () {
+    var sel = $$("#gaps select"), n = 0;
+    sel.forEach(function (s) { var ok = s.value === s.getAttribute("data-ok"); s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok); if (ok) n++; });
+    var fb = $("#gaps-fb");
+    fb.textContent = n === sel.length ? "✓ Alles richtig! while wiederholt, solange das Passwort ungleich (!=) 1234 ist. input fragt erneut." : n + " von " + sel.length + " richtig – rot markierte Lücken noch einmal prüfen.";
+    fb.className = "fb " + (n === sel.length ? "ok" : "bad");
+  });
+  var pzBtns = $$("#pz-pool button"), pzBuilt = $("#pz-built"), pzScore = $("#pz-score"), pzNext = 0, pzErr = 0, pzLines = [];
+  function pzUpd() { pzScore.textContent = pzNext === pzBtns.length ? "Geschafft – mit " + pzErr + " Fehlversuch" + (pzErr === 1 ? "" : "en") + "! 🎉" : pzNext + " von " + pzBtns.length + " Zeilen richtig gesetzt"; }
+  function pzShow() {
+    if (!pzLines.length) { pzBuilt.innerHTML = '<span class="ln" data-n="·"> </span>'; return; }
+    pzBuilt.innerHTML = pzLines.map(function (l, i) { return '<span class="ln" data-n="' + (i + 1) + '">' + colour(l) + "</span>"; }).join("");
+  }
+  function pzStart() {
+    pzNext = 0; pzErr = 0; pzLines = [];
+    var pool = $("#pz-pool");
+    shuffle(pzBtns).forEach(function (b) { b.disabled = false; pool.appendChild(b); });
+    pzShow(); pzUpd();
+  }
+  pzBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (+b.getAttribute("data-i") === pzNext) { b.disabled = true; pzLines.push(b.getAttribute("data-line")); pzNext++; pzShow(); }
+      else { pzErr++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 700); }
+      pzUpd();
+    });
+  });
+  $("#pz-reset").addEventListener("click", pzStart);
+  pzStart();
+
+  // ================= 6) tracer: precomputed with sys.settrace, frame(t) is a pure function of t =================
+  var TRACE = JSON.parse($("#trace-data").textContent);
+  var trSel = $("#trsel"), trPap = $("#tr-pap"), cap = $("#tr-cap"), vbox = $("#tr-vars"), outBox = $("#tr-out");
+  var slider = $("#tr-t"), playBtn = $("#tr-play"), thead = $("#tr-table thead"), tbody = $("#tr-table tbody");
+  var cur = 0, T = 0, playing = false, last = 0, rows = [], papEl = null, pres = $$("pre.tr-prog");
+  TRACE.forEach(function (p, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = p.title;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function () { load(i); });
+    trSel.appendChild(b);
+  });
+  function varNames(p) { var n = []; p.steps.forEach(function (s) { Object.keys(s.vars).forEach(function (k) { if (n.indexOf(k) < 0) n.push(k); }); }); return n; }
+  function load(i) {
+    if (playing) stop();
+    cur = i; var p = TRACE[i], names = varNames(p);
+    $$("button", trSel).forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    pres.forEach(function (pre, k) { pre.hidden = k !== i; });
+    papEl = papInto(trPap, "tr_" + p.id, "PAP zum Programm " + p.title);
+    thead.innerHTML = "<tr><th>Nr.</th><th>Zeile</th><th>Was passiert?</th>" + names.map(function (n) { return '<th class="c">' + n + "</th>"; }).join("") + "</tr>";
+    tbody.innerHTML = "";
+    p.steps.forEach(function (s, k) {
+      var prev = k ? p.steps[k - 1].vars : {};
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + (k + 1) + "</td><td>" + s.line + "</td><td>" + escH(s.cap) + "</td>" + names.map(function (n) {
+        var v = s.vars[n] === undefined ? "–" : s.vars[n];
+        return '<td class="c' + (s.vars[n] !== undefined && s.vars[n] !== prev[n] ? " chg" : "") + '">' + escH(v) + "</td>";
+      }).join("");
+      tbody.appendChild(tr);
+    });
+    rows = $$("tr", tbody);
+    T = 0; show(0); playBtn.textContent = "▶ Start";
+  }
+  function stepOf(t) { var n = TRACE[cur].steps.length; return Math.min(n - 1, Math.round(t * (n - 1))); }
+  function show(t) {
+    var p = TRACE[cur], k = stepOf(t), s = p.steps[k], prev = k ? p.steps[k - 1].vars : {}, n = p.steps.length;
+    $$(".ln", pres[cur]).forEach(function (l) { l.classList.toggle("cur", +l.getAttribute("data-n") === s.line); });
+    papHl(papEl, s.pap);
+    rows.forEach(function (row, i) { row.classList.toggle("later", i > k); row.classList.toggle("now", i === k); });
+    cap.textContent = "Schritt " + (k + 1) + " von " + n + " (Zeile " + s.line + "): " + s.cap;
+    vbox.innerHTML = Object.keys(s.vars).map(function (v) { return "<div" + (s.vars[v] !== prev[v] ? ' class="chg"' : "") + ">" + escH(v + " = " + s.vars[v]) + "</div>"; }).join("") || '<span class="gg">noch keine Variablen</span>';
+    outBox.textContent = s.out;
+    slider.value = Math.round(t * 1000);
+    $("#tr-back").disabled = k === 0; $("#tr-step").disabled = k === n - 1;
+    var wrap = $(".tracewrap"); if (rows[k] && wrap.scrollHeight > wrap.clientHeight) wrap.scrollTop = Math.max(0, rows[k].offsetTop - wrap.clientHeight + rows[k].offsetHeight + 4);
+  }
+  function stop() { playing = false; playBtn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  function tick(now) {
+    if (!playing) return;
+    T = Math.min(1, T + (now - last) / (TRACE[cur].steps.length * 1400)); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) T = 0;
+    if (reduce) { goStep(stepOf(T) + 1); return; }   // reduced motion: one step per click
+    playing = true; playBtn.textContent = "❚❚ Pause"; last = performance.now();
+    requestAnimationFrame(tick);
+  });
+  function goStep(k) { if (playing) stop(); var n = TRACE[cur].steps.length; k = Math.max(0, Math.min(n - 1, k)); T = k / (n - 1); show(T); playBtn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Start"; }
+  $("#tr-step").addEventListener("click", function () { goStep(stepOf(T) + 1); });
+  $("#tr-back").addEventListener("click", function () { goStep(stepOf(T) - 1); });
+  $("#tr-reset").addEventListener("click", function () { goStep(0); });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); playBtn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  // printing shows the end frame of the selected program
+  window.addEventListener("beforeprint", function () { if (playing) stop(); T = 1; show(1); });
+  load(0);
+
+  // ================= 9) bug hunt: click the faulty line =================
+  $$(".bugcard").forEach(function (card) {
+    var pre = $("pre.bug", card), fb = $(".fb", card), want = +pre.getAttribute("data-zeile");
+    $$(".ln", pre).forEach(function (l) {
+      l.addEventListener("click", function () {
+        var ok = +l.getAttribute("data-n") === want;
+        $$(".ln", pre).forEach(function (x) { x.classList.remove("ok", "bad"); });
+        l.classList.add(ok ? "ok" : "bad");
+        fb.textContent = ok ? "✓ Gefunden!" : "✗ Diese Zeile ist in Ordnung. Lies die Fehlermeldung oder mach einen Schreibtischtest.";
+        fb.className = "fb no-print " + (ok ? "ok" : "bad");
+        if (ok) card.classList.add("done");
+      });
+    });
+  });
+
+  // ================= 10) matching scratch <-> python =================
+  var MP = $$("#match-src > div").map(function (d) { return { sb: JSON.parse(d.getAttribute("data-sb")), pre: $("pre", d) }; });
+  var mL = $("#match-l"), mR = $("#match-r"), mScore = $("#match-score"), mSel = null, mDone = 0, mErr = 0;
+  function mBtn(i, node) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-i", i); b.setAttribute("aria-pressed", "false");
+    var n = document.createElement("span"); n.className = "pairnum"; b.appendChild(n); b.appendChild(node); return b;
+  }
+  function mUpd() { mScore.textContent = mDone + " von " + MP.length + " Paaren" + (mDone === MP.length ? " – fertig mit " + mErr + " Fehler" + (mErr === 1 ? "" : "n") + "! 🎉" : ""); }
+  function mStart() {
+    $$("button", mL).concat($$("button", mR)).forEach(function (b) { b.parentNode.removeChild(b); });
+    mSel = null; mDone = 0; mErr = 0;
+    MP.forEach(function (m, i) {
+      var b = mBtn(i, drawB(newSvg("sb"), m.sb)); b.setAttribute("aria-label", "Scratch-Block " + (i + 1));
+      b.addEventListener("click", function () {
+        if (b.classList.contains("ok")) return;
+        $$("button", mL).forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true"); mSel = b;
+      });
+      mL.appendChild(b);
+    });
+    shuffle(MP.map(function (m, i) { return i; })).forEach(function (i) {
+      var b = mBtn(i, MP[i].pre.cloneNode(true)); b.setAttribute("aria-label", "Python-Code");
+      b.addEventListener("click", function () {
+        if (!mSel || b.classList.contains("ok")) return;
+        if (mSel.getAttribute("data-i") === b.getAttribute("data-i")) {
+          mDone++;
+          [mSel, b].forEach(function (x) { x.classList.add("ok"); x.setAttribute("aria-pressed", "false"); $(".pairnum", x).textContent = "✓ " + mDone; });
+          mSel = null;
+        } else { mErr++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 700); }
+        mUpd();
+      });
+      mR.appendChild(b);
+    });
+    mUpd();
+  }
+  $("#match-reset").addEventListener("click", mStart);
+  mStart();
+  // print: pairs side by side
+  MP.forEach(function (m) {
+    var f = document.createElement("div"); f.className = "pair"; f.style.margin = ".4rem 0";
+    var a = document.createElement("figure"); a.appendChild(drawB(newSvg("sb"), m.sb));
+    var b = document.createElement("figure"); b.appendChild(m.pre.cloneNode(true));
+    f.appendChild(a); f.appendChild(b); $("#match-print").appendChild(f);
+  });
+
+  // ================= exercises: solution PAP =================
+  papInto($("#ue1-pap"), "ue1", "Lösung: PAP gerade oder ungerade");
+
+  // ================= checklist with progress (per-viewer convenience only) =================
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "informatik9-python-pap-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+})();
+</script>
+</body>
+</html>

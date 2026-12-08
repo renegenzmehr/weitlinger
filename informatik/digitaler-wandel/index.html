@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digitaler Wandel</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #4338ca; --accent-soft: #e8e8fb;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #dde1ea;
+    --hl: #fde68a; --node: #ffffff; --line: #1f2430;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #a5a8f5; --accent-soft: #25264a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2e3442;
+      --hl: #6b5512; --node: #1d212b; --line: #c9cedb;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #312e81, #4338ca 60%, #6366f1); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  @media (max-width: 520px) {
+    table { font-size: .85rem; } th, td { padding: .35rem .4rem; hyphens: manual; overflow-wrap: break-word; }
+  }
+
+  /* Vorgriff notice */
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1.6rem; }
+  .vorgriff b.big { display: block; font-size: 1.2rem; margin-bottom: .3rem; }
+  .vorgriff p { margin: .3rem 0; }
+  .lp li { margin: .35rem 0; }
+  .lp .to { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+
+  /* buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1a1c; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [role=button]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fb { font-weight: 700; min-height: 1.4em; }
+  .fb.ok { color: var(--green); } .fb.bad { color: var(--red); }
+  select, input[type=text] { font: inherit; padding: .25rem .4rem; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); max-width: 100%; }
+  select.ok, input.ok { border-color: var(--green); box-shadow: 0 0 0 2px var(--green); }
+  select.bad, input.bad { border-color: var(--red); box-shadow: 0 0 0 2px var(--red); }
+  .gap-text { line-height: 2.2; }
+  .fill td select { width: 100%; }
+  .ctl-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+
+  /* order exercise */
+  .pool { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .pool button { font: inherit; font-size: .92rem; cursor: pointer; border-radius: 8px; padding: .35rem .7rem; border: 2px solid var(--border); background: var(--bg); color: var(--text); text-align: left; }
+  .pool button.bad { border-color: var(--red); background: var(--red-soft); }
+  .pool button:disabled { opacity: .3; cursor: default; }
+  ol.done-list { margin: .3rem 0; padding-left: 1.6rem; min-height: 1.5rem; }
+  ol.done-list li { margin: .2rem 0; color: var(--green); font-weight: 600; }
+
+  /* figures */
+  figure { margin: 1rem 0; }
+  .figwrap svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  svg text { fill: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .pap .nd { fill: var(--node); stroke: var(--line); stroke-width: 1.6; transition: fill .2s; }
+  .pap .nd.hl { fill: var(--hl); stroke-width: 3; }
+  .pap .ed { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .pap .lbl { font-size: 12px; font-weight: 700; fill: var(--muted); }
+  .pap text.t { font-size: 14px; }
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); min-width: 0; }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; font-weight: 600; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .varbox { display: inline-block; border: 2px solid var(--accent); border-radius: 10px; padding: .15rem .7rem; font-weight: 700; margin: .3rem 0; }
+  .varbox span { color: var(--accent); }
+  .pick { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .4rem 0; }
+  .pick button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .pick button[aria-pressed="true"] { color: #0c1a1c; } }
+  #ean-own { width: 9.5rem; letter-spacing: .05em; }
+
+  /* clickable figures with an info panel */
+  .parts { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .parts button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .parts button[aria-pressed="true"] { color: #0c1a1c; } }
+  .infobox { border: 2px solid var(--accent); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; margin: .5rem 0 1rem; }
+  .infobox h4 { margin: 0 0 .3rem; color: var(--accent); }
+  .infobox p { margin: .25rem 0; }
+  .iot g.dev { cursor: pointer; }
+  .iot g.dev circle { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+  .iot g.dev.sel circle { fill: var(--hl); stroke-width: 3.5; }
+  .iot g.dev:focus { outline: none; }
+  .iot g.dev:focus-visible circle { stroke: var(--text); stroke-width: 3.5; }
+  .iot .wire { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+  .iot .house { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .iot .em { font-size: 22px; }
+  .iot .cap { font-size: 12px; font-weight: 600; }
+  .rev { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: 1rem 0 .4rem; }
+  @media (max-width: 620px) { .rev { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .rev button { font: inherit; cursor: pointer; border: 2px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text); padding: .6rem .5rem; text-align: center; }
+  .rev button b { display: block; font-size: 1.3rem; color: var(--accent); }
+  .rev button .em { font-size: 1.6rem; display: block; }
+  .rev button small { display: block; color: var(--muted); font-size: .82rem; }
+  .rev button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .timeline { list-style: none; margin: 1rem 0; padding: 0 0 0 1.2rem; border-left: 3px solid var(--accent); }
+  .timeline li { position: relative; margin: 0 0 .5rem; }
+  .timeline li::before { content: ""; position: absolute; left: -1.72rem; top: .75rem; width: .85rem; height: .85rem; border-radius: 50%; background: var(--accent); }
+  .timeline button { font: inherit; text-align: left; width: 100%; cursor: pointer; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); padding: .45rem .7rem; }
+  .timeline button b { color: var(--accent); margin-right: .4rem; }
+  .timeline .more { display: none; padding: .4rem .7rem .2rem; font-size: .95rem; }
+  .timeline li.open .more { display: block; }
+  .timeline li.open button { border-color: var(--accent); }
+  .print-only { display: none; }
+  .disz { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin: 1rem 0; }
+  .disz .card b.big { display: block; font-size: 1.1rem; color: var(--accent); }
+  .disz .card .em { font-size: 1.6rem; }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div, .pap .nd { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .card, details, .vorgriff { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .print-only { display: block !important; }
+    .infobox { display: none; }
+    .timeline .more { display: block; }
+    .anim { border: none; padding: 0; }
+    /* keep headings with the content that follows them */
+    h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    .timeline li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Informatik</a> › <span>Digitaler Wandel</span></div>
+  <h1>🌐 Digitaler Wandel</h1>
+  <p>Informatik · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📋 Lehrplan</a>
+  <a href="#tests">📝 Probe-LKs</a>
+  <a href="#pap">1 Abläufe als PAP</a>
+  <a href="#teildisziplinen">2 Teildisziplinen</a>
+  <a href="#berufe">3 Berufe</a>
+  <a href="#ki">4 KI</a>
+  <a href="#auswirkungen">5 Auswirkungen</a>
+  <a href="#industrie">6 Industrie 4.0 und IoT</a>
+  <a href="#codes">7 Strichcode und QR-Code</a>
+  <a href="#meilensteine">8 Meilensteine</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" id="vorgriff" role="note">
+  <b class="big">⚠️ Vorgriff nach Lehrplan – noch nicht im Unterricht.</b>
+  <p>Die Seite wird angepasst, sobald ihr das Thema behandelt.</p>
+  <p>Grundlage ist der neue Fachlehrplan Informatik für die Sekundarschule in Sachsen-Anhalt. Er ist eine <strong>Fassung zur Erprobung</strong> (Stand 01.08.2026) und kann sich noch ändern. Eure Lehrkraft setzt außerdem eigene Schwerpunkte – was im Unterricht drankommt, kann von dieser Seite abweichen.</p>
+</div>
+
+<!-- ============ LEHRPLAN ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📋</span> Was sagt der Lehrplan?</h2>
+  <p>Im Lehrplan heißt das Thema für Klasse 9 <strong>„Digitaler Wandel“</strong>. Am Ende sollst du Folgendes können:</p>
+  <ul class="lp">
+    <li>Abläufe aus dem digitalen Alltag (z. B. Pfandautomat, Online-Bestellung) als <strong>Programmablaufplan</strong> zeichnen <span class="to">→ Abschnitt 1</span></li>
+    <li>die <strong>Teildisziplinen der Informatik</strong> nennen und passenden <strong>Ausbildungsberufen</strong> zuordnen <span class="to">→ 2</span></li>
+    <li>wichtige <strong>Berufsfelder der Informatik</strong> erklären: Was macht man dort, was braucht man dafür, wohin kann man sich entwickeln? <span class="to">→ 3</span></li>
+    <li>darüber nachdenken, wie sich <strong>Informatik-Berufe verändern</strong> <span class="to">→ 3</span></li>
+    <li>den Einsatz von <strong>Künstlicher Intelligenz</strong> in Berufen und in deinem eigenen Leben <strong>bewerten</strong> <span class="to">→ 4</span></li>
+    <li>einschätzen, wie digitale Technik <strong>Gesellschaft, Wirtschaft und Umwelt</strong> im Lauf der Zeit verändert hat <span class="to">→ 5</span></li>
+    <li>die Begriffe <strong>Industrie 4.0</strong> und <strong>Internet of Things (IoT)</strong> erklären <span class="to">→ 6</span></li>
+    <li><strong>Daten als Bild</strong> lesen – <strong>Strichcode</strong> und <strong>QR-Code</strong> – und begründen, warum Berufe wie Logistik, Handel oder Medizin sie nutzen <span class="to">→ 7</span></li>
+    <li><strong>Persönlichkeiten und Meilensteine</strong> der Informatik vorstellen <span class="to">→ 8</span></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 Tipp</strong>
+    „Präsentieren“ steht ausdrücklich im Lehrplan. Gut möglich, dass ihr einen Kurzvortrag zu einer Person oder einem Meilenstein haltet – in Abschnitt 8 findest du Ideen.
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Digitaler Wandel heißt: Computer und Vernetzung verändern, wie wir arbeiten, einkaufen, lernen und leben – mit Chancen und mit Risiken.</div>
+</section>
+
+<!-- ============ PROBE-LKS ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrollen (je 20 Minuten)</h2>
+  <p>Alle drei Probe-LKs kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Teildisziplinen zuordnen, Industrie 4.0 und IoT richtig oder falsch, PAP eines Pfandautomaten lesen, EAN-Prüfziffer berechnen, Meilensteine ordnen, KI im Alltag (14 P.)</li>
+    <li><a href="probetest-2.html"><strong>Probe-LK 2</strong></a> <span class="pill">Standard</span> – PAP-Symbole, PAP einer Online-Bestellung zeichnen, Aufbau eines QR-Codes, Fehlerkorrektur, Tätigkeiten und Ausbildungsberufe, Auswirkungen digitaler Technik (15 P.)</li>
+    <li><a href="probetest-3.html"><strong>Probe-LK 3</strong></a> <span class="pill fire">🔥 Schwer</span> – Strichcode auf Fehler prüfen, industrielle Revolutionen vergleichen, KI bei Bewerbungen beurteilen, PAP einer Fußgängerampel untersuchen (13 P.)</li>
+  </ul>
+  <p class="gg">Die Probe-LKs sind nach dem Lehrplan gebaut – nicht nach eurem Unterricht, den es zu diesem Thema noch nicht gab.</p>
+</section>
+
+<!-- ============ 1 PAP ============ -->
+<section id="pap">
+  <h2><span class="num">1</span> Digitale Alltagsabläufe als Programmablaufplan</h2>
+  <p>Ein <strong>Programmablaufplan (PAP)</strong> zeigt einen Ablauf als Bild aus genormten Symbolen (DIN 66001), verbunden durch Pfeile. Du liest ihn von oben nach unten und folgst den Pfeilen.</p>
+  <div class="grid">
+    <div class="card"><h4>⬭ Start / Ende</h4><p>Abgerundetes Rechteck (Oval). Jeder PAP hat genau einen Start.</p></div>
+    <div class="card"><h4>▭ Operation</h4><p>Rechteck: etwas wird getan oder berechnet, z. B. <em>summe ← summe + 0,25 €</em>.</p></div>
+    <div class="card"><h4>◇ Verzweigung</h4><p>Raute mit einer Ja-/Nein-Frage. Zwei Ausgänge, beschriftet mit <em>ja</em> und <em>nein</em>.</p></div>
+    <div class="card"><h4>▱ Ein-/Ausgabe</h4><p>Parallelogramm: Daten kommen herein (Flasche, Tastendruck) oder gehen hinaus (Bon, Anzeige).</p></div>
+  </div>
+
+  <h3>🍾 Animation: der Pfandautomat</h3>
+  <figure class="anim" id="anim-pap">
+    <div class="a-title">Animation: drei Flaschen gehen durch den PAP</div>
+    <div class="figwrap"><svg class="pap" viewBox="0 0 450 612" role="img" aria-label="Programmablaufplan Pfandautomat: Start, summe auf 0 setzen, Eingabe Flasche, Strichcode scannen, Verzweigung Pfandflasche? Bei ja summe um 0,25 Euro erhöhen, bei nein Flasche zurückgeben. Dann Verzweigung weitere Flasche? Bei ja zurück zur Eingabe, bei nein Ausgabe Bon und Ende."></svg></div>
+    <div class="varbox">summe = <span id="pap-sum">0,00 €</span></div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><input type="range" class="a-rng" min="0" max="1000" step="1" value="0" aria-label="Zeitschieber"></div>
+    <figcaption class="a-cap" aria-live="polite"></figcaption>
+  </figure>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Eine Raute hat immer zwei beschriftete Ausgänge. Führt ein Pfeil zurück nach oben, entsteht eine <strong>Schleife</strong> – so verarbeitet der Automat beliebig viele Flaschen.</div>
+
+  <h3>🎯 Übung: Online-Bestellung in die richtige Reihenfolge</h3>
+  <p class="no-print">Tippe die Schritte in der Reihenfolge an, in der sie im PAP stehen. <span class="score" id="ord-shop-score" aria-live="polite"></span></p>
+  <div class="orderex" id="ord-shop" data-score="ord-shop-score">
+    <div class="pool no-print">
+      <button type="button" data-pos="4">Verzweigung: Zahlung erfolgreich?</button>
+      <button type="button" data-pos="1">Eingabe: Artikel in den Warenkorb</button>
+      <button type="button" data-pos="6">Ende</button>
+      <button type="button" data-pos="3">Eingabe: Adresse und Zahlungsart</button>
+      <button type="button" data-pos="0">Start</button>
+      <button type="button" data-pos="5">Ausgabe: Bestellbestätigung per E-Mail</button>
+      <button type="button" data-pos="2">Verzweigung: Weiter einkaufen?</button>
+    </div>
+    <ol class="done-list"></ol>
+    <p class="sol print-only">Lösung: Start → Eingabe: Artikel in den Warenkorb → Verzweigung: Weiter einkaufen? (ja: zurück zum Warenkorb) → Eingabe: Adresse und Zahlungsart → Verzweigung: Zahlung erfolgreich? (nein: zurück zur Zahlungsart) → Ausgabe: Bestellbestätigung → Ende</p>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Weitere Alltagsabläufe zum Üben</strong>Fußgängerampel mit Taster · Fahrkartenautomat · Smartphone entsperren (PIN, drei Versuche) · Selbstbedienungskasse. Zeichne den PAP auf Papier und lass ihn von jemandem „durchlaufen“.</div>
+</section>
+
+<!-- ============ 2 TEILDISZIPLINEN ============ -->
+<section id="teildisziplinen">
+  <h2><span class="num">2</span> Die Teildisziplinen der Informatik</h2>
+  <p>Informatik ist ein großes Fach. Man teilt es meist in vier Bereiche – von der Hardware bis zur Anwendung in anderen Fächern.</p>
+  <div class="disz">
+    <div class="card"><span class="em">🔌</span><b class="big">Technische Informatik</b><p>Die <strong>Hardware</strong>: Wie sind Prozessor, Speicher, Sensoren und Netzwerke aufgebaut? Wie arbeiten sie zusammen?</p><p class="gg">Beispiele: Mikrocontroller im Auto, Netzwerktechnik, Chipentwurf</p></div>
+    <div class="card"><span class="em">🧮</span><b class="big">Theoretische Informatik</b><p>Die <strong>mathematischen Grundlagen</strong>: Was kann ein Computer überhaupt berechnen? Wie schnell geht das? Wie beschreibt man Sprachen und Automaten?</p><p class="gg">Beispiele: Turingmaschine, Automaten, Grenzen der Berechenbarkeit</p></div>
+    <div class="card"><span class="em">💻</span><b class="big">Praktische Informatik</b><p>Die <strong>Software</strong>: Programmiersprachen, Algorithmen, Datenbanken, Betriebssysteme – und wie man große Programme sauber entwickelt.</p><p class="gg">Beispiele: App programmieren, Datenbank anlegen, Betriebssystem</p></div>
+    <div class="card"><span class="em">🏥</span><b class="big">Angewandte Informatik</b><p>Informatik <strong>in anderen Bereichen</strong>: Wirtschaft, Medizin, Verkehr, Medien. Hier geht es darum, echte Aufgaben mit Computern zu lösen.</p><p class="gg">Beispiele: Wirtschafts-, Medizin-, Geoinformatik</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Technisch = Hardware · theoretisch = Mathematik und Grenzen · praktisch = Software · angewandt = Informatik in anderen Fachgebieten.</div>
+
+  <h3>🎯 Übung: Welche Teildisziplin?</h3>
+  <p class="no-print">Tippe bei jedem Beispiel auf die passende Teildisziplin. <span class="score" id="sort-disz-score" aria-live="polite"></span></p>
+  <div class="sortex" data-labels="technisch|theoretisch|praktisch|angewandt" data-score="sort-disz-score">
+    <div class="sort-item" data-answer="technisch"><p>a) Eine Firma entwirft einen neuen Chip für Smartwatches.</p><div class="sort-btns no-print"></div><div class="sol"><strong>technisch:</strong> Aufbau von Hardware.</div></div>
+    <div class="sort-item" data-answer="praktisch"><p>b) Ein Team programmiert eine Lern-App und testet sie auf Fehler.</p><div class="sort-btns no-print"></div><div class="sol"><strong>praktisch:</strong> Softwareentwicklung.</div></div>
+    <div class="sort-item" data-answer="theoretisch"><p>c) Eine Forscherin beweist, dass es für ein Problem kein Programm geben kann, das es immer löst.</p><div class="sort-btns no-print"></div><div class="sol"><strong>theoretisch:</strong> Grenzen der Berechenbarkeit.</div></div>
+    <div class="sort-item" data-answer="angewandt"><p>d) Ein Krankenhaus bekommt Software, die Patientenakten digital verwaltet.</p><div class="sort-btns no-print"></div><div class="sol"><strong>angewandt:</strong> Informatik in der Medizin (Medizininformatik).</div></div>
+    <div class="sort-item" data-answer="technisch"><p>e) Ein Mikrocontroller im Auto wird mit Sensoren verbunden.</p><div class="sort-btns no-print"></div><div class="sol"><strong>technisch:</strong> Hardware und Schnittstellen.</div></div>
+    <div class="sort-item" data-answer="praktisch"><p>f) Eine Entwicklerin schreibt ein Programm, das Fotos automatisch nach Datum sortiert.</p><div class="sort-btns no-print"></div><div class="sol"><strong>praktisch:</strong> Ein Programm entwickeln ist Softwareentwicklung.</div></div>
+  </div>
+
+  <h3>Teildisziplin und Ausbildungsberuf</h3>
+  <p>Eine amtliche Zuordnung gibt es nicht – viele Berufe berühren mehrere Bereiche. Diese Zuordnung passt <strong>besonders gut</strong>:</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Teil&shy;disziplin</th><th>passender Ausbildungsberuf (Beispiele)</th><th>Was man dort tut</th></tr>
+    <tr><td><strong>technisch</strong></td><td>IT-System-Elektroniker/-in · Fach&shy;informatiker/-in Digitale Vernetzung</td><td>Geräte, Netzwerke und Anlagen aufbauen, anschließen, prüfen</td></tr>
+    <tr><td><strong>praktisch</strong></td><td>Fach&shy;informatiker/-in Anwendungs&shy;entwicklung · Fach&shy;informatiker/-in System&shy;integration</td><td>Programme entwickeln und testen; Server, Software und Netze einrichten und betreuen</td></tr>
+    <tr><td><strong>angewandt</strong></td><td>Kaufmann/-frau für Digitalisierungs&shy;management · Kaufmann/-frau für IT-System-Management · Fach&shy;informatiker/-in Daten- und Prozess&shy;analyse</td><td>Betriebe digitalisieren, IT-Lösungen beraten und verkaufen, Daten auswerten</td></tr>
+    <tr><td><strong>theoretisch</strong></td><td>am ehesten Mathematisch-technische/r Software&shy;entwickler/-in – sonst meist ein <strong>Studium</strong> (Informatik)</td><td>mathematische Verfahren in Software umsetzen</td></tr>
+  </table>
+  </div>
+  <div class="box tipp"><strong class="label">💡 In der LK</strong>Begründe deine Zuordnung mit der <strong>Tätigkeit</strong>: „Systemintegration passt zur praktischen Informatik, weil … – sie berührt aber auch die technische, weil …“. Eine gute Begründung zählt mehr als die eine „richtige“ Antwort.</div>
+</section>
+
+<!-- ============ 3 BERUFE ============ -->
+<section id="berufe">
+  <h2><span class="num">3</span> Berufsfelder der Informatik</h2>
+  <p>Seit dem <strong>1. August 2020</strong> gelten neue Ausbildungsordnungen für die IT-Berufe. Die Ausbildung ist <strong>dual</strong> (Betrieb + Berufsschule) und dauert in der Regel <strong>3 Jahre</strong>.</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Ausbildungsberuf</th><th>Aufgaben</th></tr>
+    <tr><td><strong>Fachinformatiker/-in</strong> – Anwendungsentwicklung</td><td>Software planen, programmieren, testen, an Kundenwünsche anpassen</td></tr>
+    <tr><td><strong>Fachinformatiker/-in</strong> – Systemintegration</td><td>Computer, Server und Netzwerke einrichten, betreuen, Störungen beheben</td></tr>
+    <tr><td><strong>Fachinformatiker/-in</strong> – Daten- und Prozessanalyse <em>(neu seit 2020)</em></td><td>Daten aus Produktion und Verwaltung auswerten, Abläufe digital verbessern</td></tr>
+    <tr><td><strong>Fachinformatiker/-in</strong> – Digitale Vernetzung <em>(neu seit 2020)</em></td><td>Netzwerke und vernetzte Maschinen (Industrie 4.0) einrichten und überwachen</td></tr>
+    <tr><td><strong>IT-System-Elektroniker/-in</strong></td><td>IT-Geräte und Netzwerke installieren, anschließen, warten – auch die Stromversorgung</td></tr>
+    <tr><td><strong>Kaufmann/-frau für IT-System-Management</strong></td><td>Kunden beraten, IT-Lösungen anbieten und verkaufen, Projekte planen</td></tr>
+    <tr><td><strong>Kaufmann/-frau für Digitalisierungsmanagement</strong></td><td>Abläufe im eigenen Betrieb digitalisieren, Software auswählen und einführen</td></tr>
+  </table>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>🎒 Voraussetzungen</h4><ul><li>Interesse an Technik und am Problemlösen</li><li>logisches Denken, Mathe</li><li>Englisch (Fachbegriffe, Anleitungen)</li><li>Teamarbeit und Geduld beim Fehlersuchen</li></ul><p class="gg">Ein bestimmter Schulabschluss ist für eine duale Ausbildung gesetzlich nicht vorgeschrieben – die Betriebe wählen selbst aus.</p></div>
+    <div class="card"><h4>🚀 Möglichkeiten</h4><ul><li>Weiterbildung, z. B. Geprüfte/-r Berufsspezialist/-in IT (IHK) oder Techniker/-in Informatik</li><li>Studium: Informatik, Wirtschafts-, Medizin-, Medieninformatik</li><li>Spezialisierung: IT-Sicherheit, Datenanalyse, KI, Spiele</li><li>Arbeit in fast jeder Branche</li></ul></div>
+  </div>
+
+  <h3>Berufe im Wandel</h3>
+  <div class="grid">
+    <div class="card"><h4>Namen ändern sich</h4><p>Aus <strong>Informatikkaufmann/-frau</strong> wurde 2020 <strong>Kaufmann/-frau für Digitalisierungsmanagement</strong>, aus <strong>IT-System-Kaufmann/-frau</strong> wurde <strong>Kaufmann/-frau für IT-System-Management</strong>.</p></div>
+    <div class="card"><h4>Neue Aufgaben entstehen</h4><p>Mit Industrie 4.0 und großen Datenmengen kamen 2020 die Fachrichtungen <strong>Daten- und Prozessanalyse</strong> und <strong>Digitale Vernetzung</strong> dazu. Neue Tätigkeiten wie IT-Sicherheit oder KI-Entwicklung wachsen.</p></div>
+    <div class="card"><h4>Routine wird automatisiert</h4><p>Einfache, sich wiederholende Aufgaben übernehmen Programme und KI. Gefragt bleibt, wer Probleme versteht, Ergebnisse prüft und mit Menschen arbeitet.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die vier IT-Ausbildungsberufe seit 2020: Fachinformatiker/-in (4 Fachrichtungen), IT-System-Elektroniker/-in, Kaufmann/-frau für IT-System-Management, Kaufmann/-frau für Digitalisierungsmanagement.</div>
+
+  <h3>🎯 Übung: Wer macht das?</h3>
+  <p class="no-print">Wähle zu jeder Tätigkeit den passenden Beruf und prüfe. <span class="score" id="fill-beruf-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="fill-beruf">
+    <tr><th>Tätigkeit</th><th>Beruf</th></tr>
+    <tr><td>Programmiert eine App für die Terminbuchung einer Arztpraxis.</td><td><select data-correct="FI Anwendungsentwicklung" aria-label="Beruf zu Tätigkeit 1"></select></td></tr>
+    <tr><td>Richtet im Rathaus neue Server ein und kümmert sich um Störungen im Netzwerk.</td><td><select data-correct="FI Systemintegration" aria-label="Beruf zu Tätigkeit 2"></select></td></tr>
+    <tr><td>Wertet Maschinendaten einer Fabrik aus, um Ausfälle früh zu erkennen.</td><td><select data-correct="FI Daten- und Prozessanalyse" aria-label="Beruf zu Tätigkeit 3"></select></td></tr>
+    <tr><td>Berät einen Handwerksbetrieb und verkauft ihm passende Computer und Software.</td><td><select data-correct="Kaufmann/-frau für IT-System-Management" aria-label="Beruf zu Tätigkeit 4"></select></td></tr>
+    <tr><td>Verlegt Netzwerkkabel, schließt Geräte an und prüft die Stromversorgung.</td><td><select data-correct="IT-System-Elektroniker/-in" aria-label="Beruf zu Tätigkeit 5"></select></td></tr>
+  </table>
+  </div>
+  <div class="ctl-row no-print"><button type="button" class="btn primary" id="fill-beruf-check">Prüfen</button></div>
+</section>
+
+<!-- ============ 4 KI ============ -->
+<section id="ki">
+  <h2><span class="num">4</span> Künstliche Intelligenz in Beruf und Alltag bewerten</h2>
+  <p><strong>Künstliche Intelligenz (KI)</strong> nennt man Programme, die aus vielen Beispielen Muster lernen und dann selbst Vorhersagen treffen, Texte schreiben oder Bilder erkennen. Seit 2022 Chatbots wie ChatGPT frei nutzbar wurden, ist KI im Alltag angekommen.</p>
+  <div class="grid">
+    <div class="card"><h4>🏭 KI in Berufen</h4><ul><li><strong>Medizin:</strong> hilft, Auffälligkeiten auf Röntgenbildern zu finden – entscheiden muss die Ärztin.</li><li><strong>Logistik:</strong> plant Routen und Lager.</li><li><strong>Handel:</strong> schlägt Produkte vor, sagt Nachfrage voraus.</li><li><strong>Büro:</strong> fasst Texte zusammen, übersetzt, schreibt Entwürfe.</li><li><strong>IT:</strong> hilft beim Programmieren und Fehlersuchen.</li></ul></div>
+    <div class="card"><h4>📱 KI in deinem Alltag</h4><ul><li>Sprachassistent und Übersetzer</li><li>Chatbots für Fragen und Hausaufgabenhilfe</li><li>Empfehlungen in Video- und Musik-Apps</li><li>Gesichtserkennung beim Entsperren</li><li>Filter für Fotos und Spam</li></ul></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>✅ Chancen</h4><ul><li>spart Zeit bei Routine</li><li>erkennt Muster in riesigen Datenmengen</li><li>hilft beim Lernen und Erklären</li><li>barrierefrei: Vorlesen, Untertitel, Übersetzen</li></ul></div>
+    <div class="card"><h4>⚠️ Risiken</h4><ul><li><strong>Falsche Antworten:</strong> KI kann überzeugend klingende Fehler erfinden.</li><li><strong>Bias (Verzerrung):</strong> Waren die Trainingsdaten einseitig, bevorzugt oder benachteiligt die KI bestimmte Gruppen.</li><li><strong>Datenschutz:</strong> Was du eingibst, kann gespeichert und weiterverwendet werden.</li><li><strong>Verantwortung:</strong> Wer haftet, wenn die KI sich irrt?</li><li><strong>Selbst lernen:</strong> Wer alles abgibt, lernt selbst nichts.</li></ul></div>
+  </div>
+  <div class="box"><strong class="label">🔎 KI-Check: vier Fragen vor dem Einsatz</strong>
+    <ol style="margin:.3rem 0 0">
+      <li><strong>Wofür?</strong> Hilft mir die KI, oder soll sie meine Arbeit ersetzen?</li>
+      <li><strong>Welche Daten</strong> gebe ich preis? (keine Namen, Adressen, Fotos, Passwörter)</li>
+      <li><strong>Kann ich das Ergebnis prüfen?</strong> Mit Buch, Quelle oder eigenem Wissen?</li>
+      <li><strong>Wer entscheidet?</strong> Bei wichtigen Dingen (Noten, Gesundheit, Bewerbungen) muss ein Mensch entscheiden.</li>
+    </ol>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>KI ist ein Werkzeug, keine Wahrheitsmaschine. Bewerten heißt: Chancen und Risiken abwägen und begründet entscheiden.</div>
+
+  <h3>🎯 Übung: Chance oder Risiko?</h3>
+  <p class="no-print">Tippe auf das, was die Aussage vor allem beschreibt. <span class="score" id="sort-ki-score" aria-live="polite"></span></p>
+  <div class="sortex" data-labels="Chance|Risiko" data-score="sort-ki-score">
+    <div class="sort-item" data-answer="Risiko"><p>a) Ein Chatbot nennt eine Quelle, die es gar nicht gibt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Risiko:</strong> erfundene Angaben – immer nachprüfen.</div></div>
+    <div class="sort-item" data-answer="Chance"><p>b) Eine App liest einem sehbehinderten Menschen Texte vor.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Chance:</strong> Barrierefreiheit.</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>c) Eine KI für Bewerbungen wurde fast nur mit Lebensläufen von Männern trainiert und sortiert Frauen öfter aus.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Risiko:</strong> Bias durch einseitige Trainingsdaten.</div></div>
+    <div class="sort-item" data-answer="Chance"><p>d) Ein Logistikunternehmen spart mit KI-Routenplanung Fahrten und Kraftstoff.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Chance:</strong> effizienter, weniger Verbrauch.</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>e) Du lädst ein Klassenfoto in eine kostenlose KI-App hoch.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Risiko:</strong> Datenschutz – fremde Gesichter, unklare Speicherung.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 AUSWIRKUNGEN ============ -->
+<section id="auswirkungen">
+  <h2><span class="num">5</span> Auswirkungen digitaler Technik – damals und heute</h2>
+  <p>Der Lehrplan unterscheidet drei Blickrichtungen:</p>
+  <div class="grid">
+    <div class="card"><h4>👥 gesellschaftlich</h4><p>Wie leben und kommunizieren Menschen? Soziale Netzwerke, ständige Erreichbarkeit, Online-Lernen, Falschmeldungen, Datenschutz.</p></div>
+    <div class="card"><h4>💶 ökonomisch</h4><p>Was ändert sich in Wirtschaft und Arbeit? Neue Berufe und Firmen, Online-Handel, Automatisierung, Jobs fallen weg oder verändern sich.</p></div>
+    <div class="card"><h4>🌱 ökologisch</h4><p>Was bedeutet das für die Umwelt? Strom für Geräte und Rechenzentren, Rohstoffe, Elektroschrott – aber auch Einsparungen, z. B. Videokonferenz statt Dienstreise.</p></div>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Zeit</th><th>Technik</th><th>Was sich verändert hat</th></tr>
+    <tr><td>ab ca. 1970</td><td>Elektronik, Computer in Fabriken und Büros</td><td>Maschinen werden programmiert, viele Handgriffe automatisiert</td></tr>
+    <tr><td>1990er</td><td>Internet, World Wide Web</td><td>E-Mail, Webseiten, erste Online-Shops – Informationen weltweit abrufbar</td></tr>
+    <tr><td>ab 2007</td><td>Smartphone, soziale Netzwerke</td><td>immer online, Apps für alles, neue Formen von Kommunikation und Mobbing</td></tr>
+    <tr><td>2010er</td><td>Industrie 4.0, Internet der Dinge</td><td>Maschinen und Geräte vernetzen sich und tauschen Daten aus</td></tr>
+    <tr><td>2020er</td><td>KI für alle</td><td>Texte und Bilder auf Knopfdruck; Fragen nach Wahrheit, Urheberschaft und Strombedarf</td></tr>
+  </table>
+  </div>
+  <div class="box"><strong class="label">⚡ Beispiel Energie</strong>Rechenzentren verbrauchten 2024 weltweit rund <strong>1,5 %</strong> des Stroms. Die Internationale Energieagentur (IEA) erwartet bis 2030 etwa eine <strong>Verdopplung</strong> – vor allem wegen KI. <span class="gg">(Quelle: IEA, Energy and AI, 2025)</span></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Jede neue Technik hat Folgen für Menschen, Wirtschaft und Umwelt – selten nur gute oder nur schlechte. Beim Reflektieren nennst du beide Seiten.</div>
+
+  <h3>🎯 Übung: Welche Blickrichtung?</h3>
+  <p class="no-print"><span class="score" id="sort-ausw-score" aria-live="polite"></span></p>
+  <div class="sortex" data-labels="gesellschaftlich|ökonomisch|ökologisch" data-score="sort-ausw-score">
+    <div class="sort-item" data-answer="ökologisch"><p>a) Alte Handys landen als Elektroschrott im Müll, wertvolle Metalle gehen verloren.</p><div class="sort-btns no-print"></div><div class="sol"><strong>ökologisch:</strong> Rohstoffe und Umwelt.</div></div>
+    <div class="sort-item" data-answer="ökonomisch"><p>b) Eine Bank schließt Filialen, weil fast alle Kunden Online-Banking nutzen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>ökonomisch:</strong> Arbeitsplätze und Geschäftsmodell ändern sich.</div></div>
+    <div class="sort-item" data-answer="gesellschaftlich"><p>c) Großeltern halten per Videoanruf Kontakt zu ihren Enkeln im Ausland.</p><div class="sort-btns no-print"></div><div class="sol"><strong>gesellschaftlich:</strong> Kommunikation und Zusammenleben.</div></div>
+    <div class="sort-item" data-answer="ökologisch"><p>d) Ein neues Rechenzentrum braucht so viel Strom wie eine Kleinstadt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>ökologisch:</strong> Energiebedarf.</div></div>
+    <div class="sort-item" data-answer="gesellschaftlich"><p>e) Eine Falschmeldung verbreitet sich in wenigen Stunden millionenfach.</p><div class="sort-btns no-print"></div><div class="sol"><strong>gesellschaftlich:</strong> Meinungsbildung und Vertrauen.</div></div>
+    <div class="sort-item" data-answer="ökonomisch"><p>f) Eine kleine Firma verkauft ihre Produkte über einen Online-Shop in ganz Europa.</p><div class="sort-btns no-print"></div><div class="sol"><strong>ökonomisch:</strong> neue Absatzmärkte.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 INDUSTRIE 4.0 / IOT ============ -->
+<section id="industrie">
+  <h2><span class="num">6</span> Industrie 4.0 und Internet of Things</h2>
+  <h3>Die vier industriellen Revolutionen</h3>
+  <p class="no-print">Tippe auf eine Stufe.</p>
+  <div class="rev no-print" id="rev">
+    <button type="button" data-k="0" aria-pressed="false"><span class="em">🚂</span><b>1.0</b><small>ab Ende 18. Jh.</small></button>
+    <button type="button" data-k="1" aria-pressed="false"><span class="em">⚡</span><b>2.0</b><small>um 1900</small></button>
+    <button type="button" data-k="2" aria-pressed="false"><span class="em">🖥️</span><b>3.0</b><small>ab ca. 1970</small></button>
+    <button type="button" data-k="3" aria-pressed="false"><span class="em">🌐</span><b>4.0</b><small>heute</small></button>
+  </div>
+  <div class="infobox" id="rev-info" aria-live="polite"><p>Wähle eine Stufe aus.</p></div>
+  <div class="print-only" id="rev-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Industrie 4.0</strong> heißt: Maschinen, Werkstücke und Menschen sind über das Internet vernetzt und tauschen selbstständig Daten aus (cyber-physische Systeme). Der Begriff wurde 2011 auf der Hannover Messe bekannt.</div>
+
+  <h3>🏠 Internet of Things: das smarte Zuhause</h3>
+  <p><strong>Internet of Things (IoT)</strong>, deutsch <em>Internet der Dinge</em>: Alltagsgegenstände haben Sensoren, einen kleinen Computer und eine Netzverbindung. <strong>Sensoren</strong> messen, <strong>Aktoren</strong> handeln (schalten, bewegen).</p>
+  <p class="no-print">Tippe auf ein Gerät.</p>
+  <figure class="figwrap">
+    <svg class="iot" id="iot" viewBox="0 0 420 300" role="img" aria-label="Smart Home: Im Haus Thermostat, Fenstersensor, Rauchmelder, Lampe und Saugroboter, alle per Funk mit dem Router verbunden. Der Router ist mit der Cloud verbunden, die Cloud mit der App auf dem Handy."></svg>
+    <figcaption>Gestrichelte Linien: Datenverbindung (meist Funk/WLAN).</figcaption>
+  </figure>
+  <div class="infobox" id="iot-info" aria-live="polite"><p>Wähle ein Gerät aus.</p></div>
+  <div class="print-only" id="iot-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>IoT = Gegenstand + Sensor/Aktor + Netzverbindung. Industrie 4.0 ist IoT in der Fabrik.</div>
+
+  <h3>🎯 Übung: Lückentext</h3>
+  <div class="gap-text" id="gap-iot">
+    In einem Smart Home misst ein <select data-correct="Sensor" aria-label="Lücke 1"><option value="">…</option><option>Sensor</option><option>Aktor</option><option>Router</option></select> die Temperatur.
+    Ein <select data-correct="Aktor" aria-label="Lücke 2"><option value="">…</option><option>Sensor</option><option>Aktor</option><option>Router</option></select> öffnet dann das Ventil der Heizung.
+    Die Geräte sind über den <select data-correct="Router" aria-label="Lücke 3"><option value="">…</option><option>Sensor</option><option>Aktor</option><option>Router</option></select> mit dem Internet verbunden.
+    Sind in einer Fabrik Maschinen auf diese Weise vernetzt, spricht man von <select data-correct="Industrie 4.0" aria-label="Lücke 4"><option value="">…</option><option>Industrie 2.0</option><option>Industrie 3.0</option><option>Industrie 4.0</option></select>.
+    Die dritte industrielle Revolution brachte vor allem <select data-correct="Elektronik und Computer" aria-label="Lücke 5"><option value="">…</option><option>die Dampfmaschine</option><option>das Fließband</option><option>Elektronik und Computer</option></select>.
+  </div>
+  <div class="ctl-row no-print"><button type="button" class="btn primary" id="gap-iot-check">Prüfen</button><span class="score" id="gap-iot-score" aria-live="polite"></span></div>
+  <p class="sol print-only">Lösung: Sensor · Aktor · Router · Industrie 4.0 · Elektronik und Computer</p>
+</section>
+
+<!-- ============ 7 CODES ============ -->
+<section id="codes">
+  <h2><span class="num">7</span> Daten als Bild: Strichcode und QR-Code</h2>
+  <p>Kassen, Paketzentren und Krankenhäuser lesen Daten nicht ab, sondern <strong>scannen</strong> sie. Dafür werden Zahlen in ein Bild übersetzt, das ein Scanner schnell und fehlerarm lesen kann.</p>
+
+  <h3>Der Strichcode EAN-13</h3>
+  <p>Auf fast jeder Verpackung steht ein <strong>EAN-13</strong> (heute offiziell <strong>GTIN-13</strong>): 13 Ziffern, darüber schwarze Striche und weiße Lücken. Die Striche sind 1 bis 4 Module breit; jede Ziffer besteht aus 7 Modulen.</p>
+  <p class="no-print">Tippe auf einen Teil des Codes.</p>
+  <figure class="figwrap">
+    <svg id="ean-bars" viewBox="0 0 345 150" role="img" aria-label="Strichcode EAN-13 mit den 13 Ziffern darunter"></svg>
+  </figure>
+  <div class="parts no-print" id="ean-parts">
+    <button type="button" class="btn" data-k="rand" aria-pressed="false">Randzeichen</button>
+    <button type="button" class="btn" data-k="mitte" aria-pressed="false">Mittelzeichen</button>
+    <button type="button" class="btn" data-k="praefix" aria-pressed="false">Präfix</button>
+    <button type="button" class="btn" data-k="nummer" aria-pressed="false">Unternehmens- und Artikelnummer</button>
+    <button type="button" class="btn" data-k="pz" aria-pressed="false">Prüfziffer</button>
+  </div>
+  <div class="infobox" id="ean-info" aria-live="polite"><p>Wähle einen Teil aus.</p></div>
+  <div class="print-only" id="ean-print"></div>
+
+  <h3>🧮 Animation: So wird die Prüfziffer berechnet</h3>
+  <div class="pick no-print" id="ean-pick">
+    <span class="gg">Beispiel:</span>
+    <button type="button" class="btn" data-n="400638133393" aria-pressed="true">A</button>
+    <button type="button" class="btn" data-n="426012345678" aria-pressed="false">B</button>
+    <button type="button" class="btn" data-n="421234500001" aria-pressed="false">C</button>
+    <label class="gg" for="ean-own">eigene 12 Ziffern:</label><input type="text" id="ean-own" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="z. B. 400…">
+  </div>
+  <figure class="anim" id="anim-ean">
+    <div class="a-title">Animation: Prüfziffer Schritt für Schritt</div>
+    <div class="figwrap"><svg viewBox="0 0 420 236" role="img" aria-label="Die ersten 12 Ziffern werden abwechselnd mit 1 und 3 multipliziert, die Produkte addiert. Die Prüfziffer ergänzt die Summe zur nächsten Zehnerzahl."></svg></div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><input type="range" class="a-rng" min="0" max="1000" step="1" value="0" aria-label="Zeitschieber"></div>
+    <figcaption class="a-cap" aria-live="polite"></figcaption>
+  </figure>
+  <div class="box merke"><strong class="label">✔ Merke: Prüfziffer EAN-13</strong>
+    1. Die ersten 12 Ziffern von links abwechselnd mit <strong>1, 3, 1, 3, …</strong> malnehmen.<br>
+    2. Alle Produkte <strong>addieren</strong>.<br>
+    3. Die Prüfziffer ist die Zahl, die die Summe zur <strong>nächsten Zehnerzahl</strong> ergänzt. Ist die Summe schon eine Zehnerzahl, ist die Prüfziffer <strong>0</strong>.
+  </div>
+  <div class="box"><strong class="label">Wozu die Prüfziffer?</strong>Der Scanner rechnet selbst nach. Passt die Prüfziffer nicht, war der Scan fehlerhaft – die Kasse piept nicht und es wird neu gescannt. So erkennt sie <strong>jeden Fehler in einer einzelnen Ziffer</strong> und die meisten Zahlendreher.</div>
+
+  <h3>🎯 Übung: Rechne selbst</h3>
+  <div class="table-wrap">
+  <table id="ean-ex">
+    <tr><th>erste 12 Ziffern</th><th>Summe der Produkte</th><th>Prüfziffer</th><th></th></tr>
+    <tr data-n="401234567890"><td><strong>401234567890</strong></td><td><input type="text" inputmode="numeric" size="4" aria-label="Summe 1"></td><td><input type="text" inputmode="numeric" size="2" aria-label="Prüfziffer 1"></td><td class="fb"></td></tr>
+    <tr data-n="440555123456"><td><strong>440555123456</strong></td><td><input type="text" inputmode="numeric" size="4" aria-label="Summe 2"></td><td><input type="text" inputmode="numeric" size="2" aria-label="Prüfziffer 2"></td><td class="fb"></td></tr>
+  </table>
+  </div>
+  <div class="ctl-row no-print"><button type="button" class="btn primary" id="ean-ex-check">Prüfen</button></div>
+  <details><summary>Lösung</summary><div class="loesung">
+    401234567890: 4·1 + 0·3 + 1·1 + 2·3 + 3·1 + 4·3 + 5·1 + 6·3 + 7·1 + 8·3 + 9·1 + 0·3 = <strong>89</strong> → bis 90 fehlt 1 → Prüfziffer <strong>1</strong>, vollständig 4012345678901.<br>
+    440555123456: 4 + 12 + 0 + 15 + 5 + 15 + 1 + 6 + 3 + 12 + 5 + 18 = <strong>96</strong> → bis 100 fehlen 4 → Prüfziffer <strong>4</strong>, vollständig 4405551234564.
+  </div></details>
+
+  <h3>Der QR-Code</h3>
+  <p>Der <strong>QR-Code</strong> (<em>Quick Response</em>) wurde 1994 von der japanischen Firma Denso Wave für die Autoindustrie entwickelt. Er ist ein <strong>2D-Code</strong>: Er speichert Daten in Zeilen <em>und</em> Spalten aus schwarzen und weißen Quadraten (Modulen) – viel mehr als ein Strichcode, z. B. eine ganze Internetadresse.</p>
+  <p class="no-print">Tippe auf einen Teil.</p>
+  <figure class="figwrap">
+    <svg id="qr" viewBox="0 0 330 330" role="img" aria-label="Schema eines QR-Codes Version 2 mit 25 mal 25 Modulen: drei Positionsmarken in den Ecken, Ausrichtungsmuster unten rechts, Taktmuster zwischen den Positionsmarken, Formatinformation neben den Positionsmarken, Datenbereich und Ruhezone."></svg>
+    <figcaption>Schema eines QR-Codes (Version 2, 25 × 25 Module). Die Datenmodule sind ausgedacht – das Bild ist <strong>kein</strong> scannbarer Code.</figcaption>
+  </figure>
+  <div class="parts no-print" id="qr-parts">
+    <button type="button" class="btn" data-k="finder" aria-pressed="false">Positionsmarken</button>
+    <button type="button" class="btn" data-k="align" aria-pressed="false">Ausrichtungsmuster</button>
+    <button type="button" class="btn" data-k="timing" aria-pressed="false">Taktmuster</button>
+    <button type="button" class="btn" data-k="format" aria-pressed="false">Formatinformation</button>
+    <button type="button" class="btn" data-k="data" aria-pressed="false">Daten + Fehlerkorrektur</button>
+    <button type="button" class="btn" data-k="quiet" aria-pressed="false">Ruhezone</button>
+  </div>
+  <div class="infobox" id="qr-info" aria-live="polite"><p>Wähle einen Teil aus.</p></div>
+  <div class="print-only" id="qr-print"></div>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Fehlerkorrekturstufe</th><th>L</th><th>M</th><th>Q</th><th>H</th></tr>
+    <tr><td>so viel darf etwa beschädigt sein</td><td>7 %</td><td>15 %</td><td>25 %</td><td>30 %</td></tr>
+  </table>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Drei <strong>Positionsmarken</strong> zeigen dem Scanner Lage und Drehung. Dank <strong>Fehlerkorrektur</strong> bleibt der Code lesbar, auch wenn ein Teil verschmutzt oder verdeckt ist – je höher die Stufe, desto mehr Module braucht der Code.</div>
+
+  <h3>Codes in Berufsfeldern</h3>
+  <div class="grid">
+    <div class="card"><h4>📦 Logistik</h4><p>Jedes Paket bekommt einen Code. An jeder Station wird gescannt – so weiß man jederzeit, wo es ist (Sendungsverfolgung), und Sortieranlagen leiten es automatisch weiter.</p></div>
+    <div class="card"><h4>🛒 Handel</h4><p>Die Kasse liest den EAN-Code und holt Preis und Namen aus der Datenbank. Gleichzeitig zählt das Warenwirtschaftssystem den Bestand herunter und bestellt rechtzeitig nach.</p></div>
+    <div class="card"><h4>💊 Medizin</h4><p>Verschreibungspflichtige Medikamente tragen seit 2019 einen 2D-Code (Data-Matrix-Code) mit Seriennummer gegen Fälschungen. Patientenarmbänder mit Code helfen, Verwechslungen zu vermeiden.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Codes machen Daten <strong>schnell</strong> (Scannen statt Tippen), <strong>sicher</strong> (Prüfziffer, Fehlerkorrektur) und <strong>automatisch verarbeitbar</strong> (Datenbank, Sendungsverfolgung).</div>
+
+  <h3>🎯 Übung: richtig oder falsch?</h3>
+  <p class="no-print"><span class="score" id="sort-code-score" aria-live="polite"></span></p>
+  <div class="sortex" data-labels="richtig|falsch" data-score="sort-code-score">
+    <div class="sort-item" data-answer="falsch"><p>a) Die ersten Ziffern eines EAN-Codes geben an, in welchem Land das Produkt hergestellt wurde.</p><div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> Das Präfix nennt die Organisation, die die Nummer vergeben hat (400–440 = GS1 Germany) – nicht das Herstellungsland.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Ein QR-Code kann auch dann noch gelesen werden, wenn ein kleiner Teil fehlt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> Fehlerkorrektur, je nach Stufe etwa 7 % bis 30 %.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Ein QR-Code hat vier Positionsmarken, eine in jeder Ecke.</p><div class="sort-btns no-print"></div><div class="sol"><strong>falsch:</strong> Es sind drei. Die freie vierte Ecke verrät dem Scanner die Drehung.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Ein Strichcode speichert Daten nur in einer Richtung (nebeneinander), ein QR-Code in zwei.</p><div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> 1D-Code gegenüber 2D-Code.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Die Prüfziffer kann auch 0 sein.</p><div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> wenn die Summe schon eine Zehnerzahl ist (Beispiel C oben).</div></div>
+  </div>
+</section>
+
+<!-- ============ 8 MEILENSTEINE ============ -->
+<section id="meilensteine">
+  <h2><span class="num">8</span> Persönlichkeiten und Meilensteine</h2>
+  <p class="no-print">Tippe auf einen Eintrag, um mehr zu erfahren.</p>
+  <ol class="timeline" id="tl"></ol>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Lovelace 1843 (erste Programmidee) · Turing 1936 (Turingmaschine) · Zuse 1941 (Z3) · Berners-Lee 1989/1991 (World Wide Web) · iPhone 2007.</div>
+  <div class="box tipp"><strong class="label">💡 Kurzvortrag vorbereiten</strong>Wer war die Person, wann und wo hat sie gelebt? Was hat sie erfunden oder entdeckt? Warum ist das heute noch wichtig? Prüfe Jahreszahlen immer in einer zweiten Quelle.</div>
+
+  <h3>🎯 Übung: Ordne die Meilensteine</h3>
+  <p class="no-print">Tippe die Ereignisse vom ältesten zum jüngsten an. <span class="score" id="ord-tl-score" aria-live="polite"></span></p>
+  <div class="orderex" id="ord-tl" data-score="ord-tl-score">
+    <div class="pool no-print">
+      <button type="button" data-pos="4">Erste Webseite öffentlich im Netz</button>
+      <button type="button" data-pos="2">Zuse stellt die Z3 vor</button>
+      <button type="button" data-pos="6">ChatGPT wird veröffentlicht</button>
+      <button type="button" data-pos="0">Ada Lovelace beschreibt ein Programm</button>
+      <button type="button" data-pos="5">Das iPhone wird vorgestellt</button>
+      <button type="button" data-pos="3">Erster Strichcode an einer Kasse gescannt</button>
+      <button type="button" data-pos="1">Turing beschreibt die Turingmaschine</button>
+    </div>
+    <ol class="done-list"></ol>
+    <p class="sol print-only">Lösung: Lovelace (1843) → Turing (1936) → Z3 (1941) → Strichcode an der Kasse (1974) → erste Webseite öffentlich (1991) → iPhone (2007) → ChatGPT (2022)</p>
+  </div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Nenne die vier PAP-Symbole und ihre Bedeutung.</summary>
+    <div class="loesung">Oval: Start/Ende · Rechteck: Operation · Raute: Verzweigung (ja/nein) · Parallelogramm: Ein-/Ausgabe. Pfeile verbinden die Symbole.</div></details>
+  <details><summary>2. Zeichne einen PAP für eine Fußgängerampel mit Taster.</summary>
+    <div class="loesung">Start → Ausgabe: Autos grün, Fußgänger rot → Eingabe: Taster → Verzweigung „Taster gedrückt?“ (nein: zurück zur Eingabe) → Ausgabe: Autos gelb, dann rot → Ausgabe: Fußgänger grün → Operation: warten → Ausgabe: Fußgänger rot → Ausgabe: Autos grün → zurück zur Eingabe. <em>Eine Ampel läuft immer weiter, daher braucht dieser PAP kein Ende.</em></div></details>
+  <details><summary>3. Ordne zu: Chipentwurf · Turingmaschine · App-Programmierung · Medizininformatik.</summary>
+    <div class="loesung">technische · theoretische · praktische · angewandte Informatik.</div></details>
+  <details><summary>4. Begründe, welcher Teildisziplin der Beruf Fachinformatiker/-in Systemintegration am nächsten steht.</summary>
+    <div class="loesung">Am nächsten der <strong>praktischen</strong> Informatik, weil Software, Server und Betriebssysteme eingerichtet und betreut werden. Auch die <strong>technische</strong> Informatik ist begründbar, weil Netzwerke und Hardware dazugehören. Entscheidend ist die Begründung.</div></details>
+  <details><summary>5. Erkläre an einem Beispiel, wie sich ein IT-Beruf verändert hat.</summary>
+    <div class="loesung">Z. B.: Aus Informatikkaufmann/-frau wurde 2020 Kaufmann/-frau für Digitalisierungsmanagement – der Schwerpunkt liegt jetzt darauf, Abläufe im Betrieb zu digitalisieren. Oder: 2020 kamen die Fachrichtungen Daten- und Prozessanalyse und Digitale Vernetzung dazu, weil Fabriken vernetzt sind und viele Daten entstehen.</div></details>
+  <details><summary>6. Was bedeutet Bias bei KI? Nenne ein Beispiel.</summary>
+    <div class="loesung">Bias ist eine Verzerrung: Die KI behandelt Gruppen ungleich, weil ihre Trainingsdaten einseitig waren. Beispiel: Eine Bewerbungs-KI, die mit früheren, überwiegend männlichen Einstellungen trainiert wurde, bewertet Frauen schlechter.</div></details>
+  <details><summary>7. Bewerte: „In der Schule sollte KI verboten werden.“</summary>
+    <div class="loesung">Pro Verbot: Schüler lernen nichts, wenn KI die Aufgaben erledigt; Fehler und Datenschutz. Contra: KI kann erklären, üben, übersetzen und hilft Menschen mit Einschränkungen; ihr werdet im Beruf damit arbeiten. Mögliches Urteil: kein Totalverbot, sondern klare Regeln – KI als Hilfe, nicht als Ersatz, Ergebnisse prüfen, keine persönlichen Daten.</div></details>
+  <details><summary>8. Erkläre den Unterschied zwischen Industrie 3.0 und Industrie 4.0.</summary>
+    <div class="loesung">3.0: Maschinen werden durch Elektronik und Computer gesteuert, arbeiten aber jede für sich nach festem Programm. 4.0: Maschinen, Werkstücke und Menschen sind vernetzt und tauschen selbstständig Daten aus – z. B. meldet eine Maschine selbst, wann sie gewartet werden muss.</div></details>
+  <details><summary>9. Berechne die Prüfziffer zu 410102030405.</summary>
+    <div class="loesung">4·1 + 1·3 + 0·1 + 1·3 + 0·1 + 2·3 + 0·1 + 3·3 + 0·1 + 4·3 + 0·1 + 5·3 = 4 + 3 + 0 + 3 + 0 + 6 + 0 + 9 + 0 + 12 + 0 + 15 = <strong>52</strong> → bis 60 fehlen 8 → Prüfziffer <strong>8</strong>.</div></details>
+  <details><summary>10. Begründe, warum ein Paketdienst QR-Codes oder Strichcodes einsetzt.</summary>
+    <div class="loesung">Scannen ist viel schneller und fehlerärmer als Abtippen; jede Station kann den Standort speichern (Sendungsverfolgung); Sortieranlagen leiten Pakete automatisch; Prüfziffer bzw. Fehlerkorrektur erkennen Lesefehler.</div></details>
+  <details><summary>11. Nenne je eine gesellschaftliche, ökonomische und ökologische Auswirkung des Smartphones.</summary>
+    <div class="loesung">Gesellschaftlich: ständige Erreichbarkeit, soziale Netzwerke, Cybermobbing. Ökonomisch: App-Wirtschaft, mobiles Bezahlen, neue Berufe. Ökologisch: Rohstoffabbau für Akkus und Chips, Elektroschrott, Strombedarf.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kenne die PAP-Symbole und kann einen Alltagsablauf als PAP zeichnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann einen PAP mit Schleife durchlaufen und sagen, was herauskommt.</label></li>
+    <li><label><input type="checkbox"> Ich kann die vier Teildisziplinen der Informatik nennen und mit Beispielen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Ausbildungsberufe einer Teildisziplin zuordnen und das begründen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die IT-Ausbildungsberufe, ihre Aufgaben und Voraussetzungen.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wie sich IT-Berufe verändert haben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Chancen und Risiken von KI nennen (Bias, Datenschutz, falsche Antworten) und eine Entscheidung begründen.</label></li>
+    <li><label><input type="checkbox"> Ich kann gesellschaftliche, ökonomische und ökologische Auswirkungen digitaler Technik unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann die vier industriellen Revolutionen ordnen und Industrie 4.0 erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann IoT mit Sensor, Aktor und Netzverbindung erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Prüfziffer eines EAN-13 berechnen und prüfen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne den Aufbau eines QR-Codes und die Fehlerkorrektur.</label></li>
+    <li><label><input type="checkbox"> Ich kann begründen, warum Logistik, Handel und Medizin Codes nutzen.</label></li>
+    <li><label><input type="checkbox"> Ich kann wichtige Personen und Meilensteine der Informatik zeitlich ordnen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Alle Seiten abgerufen am 08.12.2026. Texte vereinfacht nach diesen Quellen formuliert.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Informatik Sachsen-Anhalt, Fassung zur schulpraktischen Erprobung, Stand 01.08.2026, Abschnitt 3.4: <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/LP_SKS_Informatik_SpE_01082026n.pdf">bildung-lsa.de</a></li>
+    <li>BIBB, Pressemitteilung zur Neuordnung der IT-Berufe (12.03.2020): <a href="https://www.bibb.de/de/pressemitteilung_121075.php">bibb.de</a>; BERUFENET-Steckbrief Fachinformatiker/-in Digitale Vernetzung (Dauer 3 Jahre, kein Schulabschluss vorgeschrieben): <a href="https://rest.arbeitsagentur.de/infosysbub/berufepool-rest/ct/v1/steckbriefe/133560.pdf">arbeitsagentur.de</a>; IHK Schwerin, Geprüfte/-r Berufsspezialist/-in IT: <a href="https://www.ihk.de/schwerin/bildung/ihk-weiterbildung/fortbildungsberufe-und-pruefungen-von-a-z/gepruefter-berufsspezialist-in-it-7075800">ihk.de</a>; Ausbildungsverordnung Mathematisch-technische/r Softwareentwickler/-in: <a href="https://www.gesetze-im-internet.de/softwareentwausbv/">gesetze-im-internet.de</a></li>
+    <li>Prüfziffer berechnen – GS1 UK: <a href="https://www.gs1uk.org/knowledge-hub/what-is-a-check-digit">gs1uk.org</a>; GS1-Präfixe (400–440 = GS1 Germany, kein Herkunftsland) – Wikipedia, List of GS1 country codes: <a href="https://en.wikipedia.org/wiki/List_of_GS1_country_codes">wikipedia.org</a>; erster Kassenscan 1974 – <a href="https://www.history.com/this-day-in-history/barcode-scanner-invention-first-use">history.com</a> und <a href="https://www.gs1.org/articles/marsh-holds-place-honor-history-gs1-barcode">gs1.org</a></li>
+    <li>QR-Code: Denso Wave, Fehlerkorrektur – <a href="https://www.qrcode.com/en/about/error_correction.html">qrcode.com</a>; Keyence, Aufbau des QR-Codes – <a href="https://www.keyence.com/ss/products/auto_id/codereader/basic_2d/qr.jsp">keyence.com</a>; IEEE Spectrum zur Entstehung – <a href="https://spectrum.ieee.org/how-a-board-game-and-skyscrapers-inspired-the-development-of-the-qr-code">spectrum.ieee.org</a></li>
+    <li>Pharmazeutische Zeitung zu securPharm: <a href="https://www.pharmazeutische-zeitung.de/informationen-zum-start/">pharmazeutische-zeitung.de</a></li>
+    <li>Wissenschaftliche Dienste des Bundestags, Industrie 4.0: <a href="https://www.bundestag.de/blob/474528/cae2bfac57f1bf797c8a6e13394b5e70/industrie-4-0-data.pdf">bundestag.de</a>; Zeitangaben der vier Stufen: Forschungsunion/acatech, Recommendations for implementing the strategic initiative Industrie 4.0 (2013), Abb. 1 – <a href="https://en.acatech.de/publication/recommendations-for-implementing-the-strategic-initiative-industrie-4-0-final-report-of-the-industrie-4-0-working-group/">acatech.de</a></li>
+    <li>Einwegpfand 25 Cent: Verbraucherzentrale – <a href="https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/abfall/fragen-und-antworten-zum-einwegpfand-dosenpfand-11505">verbraucherzentrale.de</a></li>
+    <li>IEA, Energy and AI (2025): <a href="https://www.iea.org/reports/energy-and-ai/executive-summary">iea.org</a></li>
+    <li>Meilensteine: Britannica zu Ada Lovelace – <a href="https://www.britannica.com/story/ada-lovelace-the-first-computer-programmer">britannica.com</a> und Alan Turing – <a href="https://www.britannica.com/biography/Alan-Turing">britannica.com</a>; Konrad-Adenauer-Stiftung zur Z3 – <a href="https://www.kas.de/de/web/geschichtsbewusst/essay/-/content/12-mai-1941-konrad-zuse-stellt-den-ersten-computer-vor">kas.de</a>; CERN, A short history of the Web – <a href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web/">home.cern</a>; Apple zum iPhone – <a href="https://www.apple.com/de/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/">apple.com</a>; OpenAI zu ChatGPT – <a href="https://openai.com/index/chatgpt/">openai.com</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Informatik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var f1 = function (n) { return Math.round(n * 10) / 10; };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var eur = function (c) { return (c / 100).toFixed(2).replace(".", ",") + " €"; };
+
+  // ---------- animation helper: frame(t) is a pure function of t in [0,1]; print shows the end frame ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = document.getElementById(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); if (cfg.after) cfg.after(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    var api = { end: function () { running = false; t = 1; show(); setBtn(); }, redraw: function () { show(); }, reset: function () { running = false; t = 0; show(); setBtn(); } };
+    allAnims.push(api);
+    return api;
+  }
+  function toEnd() { allAnims.forEach(function (a) { a.end(); }); }
+  window.addEventListener("beforeprint", toEnd);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+
+  // ---------- PAP drawing (DIN 66001 symbols) ----------
+  function shape(n, hl) {
+    var x = n.x, y = n.y, w = n.w, h = n.h, cls = "nd" + (hl ? " hl" : ""), s = "";
+    if (n.k === "term") s = '<rect class="' + cls + '" x="' + (x - w / 2) + '" y="' + (y - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + h / 2 + '"/>';
+    else if (n.k === "proc") s = '<rect class="' + cls + '" x="' + (x - w / 2) + '" y="' + (y - h / 2) + '" width="' + w + '" height="' + h + '"/>';
+    else if (n.k === "io") { var k = 12; s = '<path class="' + cls + '" d="M' + (x - w / 2 + k) + " " + (y - h / 2) + " H" + (x + w / 2) + " L" + (x + w / 2 - k) + " " + (y + h / 2) + " H" + (x - w / 2) + ' Z"/>'; }
+    else s = '<path class="' + cls + '" d="M' + x + " " + (y - h / 2) + " L" + (x + w / 2) + " " + y + " L" + x + " " + (y + h / 2) + " L" + (x - w / 2) + " " + y + ' Z"/>';
+    return s + '<text class="t" x="' + x + '" y="' + (y + 4.5) + '" text-anchor="middle">' + esc(n.t) + "</text>";
+  }
+  function edge(pts, label, lx, ly) {
+    var d = "M" + pts.map(function (p) { return p[0] + " " + p[1]; }).join(" L");
+    return '<path class="ed" d="' + d + '" marker-end="url(#pap-arr)"/>' + (label ? '<text class="lbl" x="' + lx + '" y="' + ly + '">' + label + "</text>" : "");
+  }
+  var ARROW = '<defs><marker id="pap-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--line)"/></marker></defs>';
+  var PN = {
+    start: { k: "term", x: 170, y: 28, w: 120, h: 36, t: "Start" },
+    init: { k: "proc", x: 170, y: 88, w: 170, h: 38, t: "summe ← 0 €" },
+    ein: { k: "io", x: 170, y: 150, w: 180, h: 38, t: "Eingabe: Flasche" },
+    scan: { k: "proc", x: 170, y: 212, w: 180, h: 38, t: "Strichcode scannen" },
+    dec1: { k: "dec", x: 170, y: 284, w: 180, h: 64, t: "Pfandflasche?" },
+    add: { k: "proc", x: 170, y: 362, w: 196, h: 38, t: "summe ← summe + 0,25 €" },
+    back: { k: "io", x: 358, y: 362, w: 150, h: 38, t: "Flasche zurück" },
+    dec2: { k: "dec", x: 170, y: 446, w: 196, h: 64, t: "Weitere Flasche?" },
+    bon: { k: "io", x: 170, y: 524, w: 196, h: 38, t: "Ausgabe: Bon (summe)" },
+    end: { k: "term", x: 170, y: 586, w: 120, h: 36, t: "Ende" }
+  };
+  var PE = [
+    edge([[170, 46], [170, 68]]), edge([[170, 107], [170, 130]]), edge([[170, 169], [170, 192]]), edge([[170, 231], [170, 251]]),
+    edge([[170, 316], [170, 342]], "ja", 178, 333),
+    edge([[260, 284], [358, 284], [358, 342]], "nein", 272, 276),
+    edge([[170, 381], [170, 413]]),
+    '<path class="ed" d="M358 381 V398 H170"/>',
+    edge([[72, 446], [30, 446], [30, 150], [86, 150]], "ja", 40, 438),
+    edge([[170, 478], [170, 504]], "nein", 178, 496),
+    edge([[170, 543], [170, 567]])
+  ].join("");
+  // scenario: bottle 1 deposit, bottle 2 no deposit, bottle 3 deposit
+  var PS = [
+    ["start", 0, "Der Automat startet."],
+    ["init", 0, "Die Variable summe wird auf 0 € gesetzt."],
+    ["ein", 0, "Flasche 1 wird eingelegt (Eingabe)."],
+    ["scan", 0, "Der Automat liest den Strichcode von Flasche 1."],
+    ["dec1", 0, "Pfandflasche? – Ja, das Pfandzeichen ist erkannt."],
+    ["add", 25, "summe ← 0 € + 0,25 € = 0,25 €"],
+    ["dec2", 25, "Weitere Flasche? – Ja."],
+    ["ein", 25, "Flasche 2 wird eingelegt."],
+    ["scan", 25, "Der Automat liest den Strichcode von Flasche 2."],
+    ["dec1", 25, "Pfandflasche? – Nein, kein Pfand auf dieser Flasche."],
+    ["back", 25, "Flasche 2 wird zurückgegeben (Ausgabe). summe bleibt gleich."],
+    ["dec2", 25, "Weitere Flasche? – Ja."],
+    ["ein", 25, "Flasche 3 wird eingelegt."],
+    ["scan", 25, "Der Automat liest den Strichcode von Flasche 3."],
+    ["dec1", 25, "Pfandflasche? – Ja."],
+    ["add", 50, "summe ← 0,25 € + 0,25 € = 0,50 €"],
+    ["dec2", 50, "Weitere Flasche? – Nein, Bon-Taste gedrückt."],
+    ["bon", 50, "Ausgabe: Der Bon über 0,50 € wird gedruckt."],
+    ["end", 50, "Ende."]
+  ];
+  var papStep = function (t) { return Math.min(PS.length - 1, Math.floor(t * PS.length)); };
+  anim("anim-pap", {
+    dauer: 19000,
+    frame: function (t) {
+      var cur = PS[papStep(t)][0], s = ARROW + PE;
+      Object.keys(PN).forEach(function (k) { s += shape(PN[k], k === cur); });
+      return s;
+    },
+    text: function (t) { var i = papStep(t); return "Schritt " + (i + 1) + " von " + PS.length + ": " + PS[i][2]; },
+    after: function (t) { document.getElementById("pap-sum").textContent = eur(PS[papStep(t)][1]); }
+  });
+
+  // ---------- EAN-13: check digit and bar pattern ----------
+  function checkDigit(d12) { var s = 0; for (var i = 0; i < 12; i++) s += +d12[i] * (i % 2 ? 3 : 1); return (10 - s % 10) % 10; }
+  var L = ["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"];
+  var PAR = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL", "LGGLGL"];
+  var inv = function (p) { return p.replace(/./g, function (c) { return c === "0" ? "1" : "0"; }); };
+  function eanModules(d13) {
+    var m = "101", par = PAR[+d13[0]];
+    for (var i = 1; i <= 6; i++) { var l = L[+d13[i]]; m += par[i - 1] === "L" ? l : inv(l).split("").reverse().join(""); }
+    m += "01010";
+    for (var j = 7; j <= 12; j++) m += inv(L[+d13[j]]);
+    return m + "101";
+  }
+  var EAN_DEMO = "400638133393" + checkDigit("400638133393");
+  var eanSel = null;
+  function drawBars() {
+    var mods = eanModules(EAN_DEMO), M = 3, X0 = 33, s = '<rect x="0" y="0" width="345" height="150" fill="#fff"/>';
+    var guard = function (i) { return i < 3 || (i >= 45 && i < 50) || i >= 92; };
+    var zones = { rand: [[0, 3], [92, 95]], mitte: [[45, 50]], praefix: [[3, 17]], nummer: [[17, 45], [50, 85]], pz: [[85, 92]] };
+    if (eanSel) zones[eanSel].forEach(function (z) { s += '<rect x="' + (X0 + z[0] * M - 1) + '" y="2" width="' + ((z[1] - z[0]) * M + 2) + '" height="146" fill="#fde68a"/>'; });
+    // the first digit has no bars of its own: highlight the area of the printed digit as well
+    if (eanSel === "praefix") s += '<rect x="' + (X0 - 22) + '" y="118" width="21" height="30" fill="#fde68a"/>';
+    for (var i = 0; i < 95; i++) if (mods[i] === "1") s += '<rect class="bar" x="' + (X0 + i * M) + '" y="10" width="' + M + '" height="' + (guard(i) ? 118 : 108) + '" fill="#000"/>';
+    var dig = function (x, ch, bold) { return '<text x="' + x + '" y="136" text-anchor="middle" font-size="16" style="fill:#000"' + (bold ? ' font-weight="800"' : "") + ">" + ch + "</text>"; };
+    s += dig(X0 - 12, EAN_DEMO[0], eanSel === "praefix");
+    for (var a = 1; a <= 6; a++) s += dig(X0 + (3 + (a - 1) * 7 + 3.5) * M, EAN_DEMO[a], (eanSel === "praefix" && a < 3) || (eanSel === "nummer"));
+    for (var b = 7; b <= 12; b++) s += dig(X0 + (50 + (b - 7) * 7 + 3.5) * M, EAN_DEMO[b], (eanSel === "nummer" && b < 12) || (eanSel === "pz" && b === 12));
+    document.getElementById("ean-bars").innerHTML = s;
+  }
+  var EAN_INFO = {
+    rand: ["Randzeichen", "Links und rechts je 3 Module (Strich – Lücke – Strich), etwas länger als die anderen Striche. Sie zeigen dem Scanner Anfang und Ende."],
+    mitte: ["Mittelzeichen", "5 Module in der Mitte. Sie trennen die linke von der rechten Hälfte. Links und rechts sind die Ziffern unterschiedlich verschlüsselt – so erkennt der Scanner auch, ob er den Code verkehrt herum liest."],
+    praefix: ["Präfix (hier 400)", "Die ersten Ziffern nennen die GS1-Organisation, die die Nummer vergeben hat. 400 bis 440 steht für GS1 Germany. Das ist nicht unbedingt das Land, in dem das Produkt hergestellt wurde. Die erste Ziffer hat keine eigenen Striche – sie steckt im Muster der linken Hälfte."],
+    nummer: ["Unternehmens- und Artikelnummer", "Die nächsten Ziffern kennzeichnen das Unternehmen und das einzelne Produkt. Die Kasse sucht mit dieser Nummer Preis und Namen in ihrer Datenbank – der Preis selbst steht nicht im Code."],
+    pz: ["Prüfziffer", "Die letzte Ziffer wird aus den ersten 12 berechnet. Stimmt sie beim Scannen nicht, wurde falsch gelesen."]
+  };
+  function eanPick(k) {
+    eanSel = k;
+    document.querySelectorAll("#ean-parts button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); });
+    document.getElementById("ean-info").innerHTML = "<h4>" + EAN_INFO[k][0] + "</h4><p>" + EAN_INFO[k][1] + "</p>";
+    drawBars();
+  }
+  document.querySelectorAll("#ean-parts button").forEach(function (b) { b.addEventListener("click", function () { eanPick(b.dataset.k); }); });
+  drawBars();
+  document.getElementById("ean-print").innerHTML = "<dl>" + Object.keys(EAN_INFO).map(function (k) { return "<dt><strong>" + EAN_INFO[k][0] + "</strong></dt><dd>" + EAN_INFO[k][1] + "</dd>"; }).join("") + "</dl>";
+
+  // check digit animation: phase 0 digits, 1..12 multiply, 13 sum, 14 check digit
+  var eanDigits = "400638133393";
+  function eanState(t) {
+    var phase = Math.min(14, Math.floor(t * 15)), sum = 0, prods = [];
+    for (var i = 0; i < 12; i++) { var p = +eanDigits[i] * (i % 2 ? 3 : 1); prods.push(p); if (i < phase) sum += p; }
+    return { phase: phase, prods: prods, sum: sum };
+  }
+  var eanAnim = anim("anim-ean", {
+    dauer: 15000,
+    frame: function (t) {
+      var st = eanState(t), s = "", W = 31, X = 24;
+      for (var i = 0; i < 12; i++) {
+        var x = X + i * W + 14, on = st.phase === i + 1, done = st.phase > i;
+        s += '<rect x="' + (X + i * W) + '" y="18" width="28" height="32" rx="5" fill="' + (on ? "var(--hl)" : "var(--card)") + '" stroke="var(--accent)" stroke-width="' + (on ? 3 : 1.5) + '"/>';
+        s += '<text x="' + x + '" y="40" text-anchor="middle" font-size="17" font-weight="700">' + eanDigits[i] + "</text>";
+        if (done) {
+          s += '<text x="' + x + '" y="80" text-anchor="middle" font-size="14" style="fill:' + (i % 2 ? "var(--orange)" : "var(--accent)") + '" font-weight="700">×' + (i % 2 ? 3 : 1) + "</text>";
+          s += '<text x="' + x + '" y="120" text-anchor="middle" font-size="16" font-weight="700">' + st.prods[i] + "</text>";
+        }
+      }
+      if (st.phase >= 1) s += '<text x="210" y="160" text-anchor="middle" font-size="16">Summe bisher: <tspan font-weight="800">' + st.sum + "</tspan></text>";
+      if (st.phase >= 14) {
+        var cd = (10 - st.sum % 10) % 10, next = st.sum + cd;
+        s += '<text x="210" y="190" text-anchor="middle" font-size="15">nächste Zehnerzahl: ' + next + " → es fehlen " + cd + "</text>";
+        s += '<rect x="60" y="202" width="300" height="30" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>';
+        s += '<text x="210" y="223" text-anchor="middle" font-size="16" font-weight="800">Prüfziffer ' + cd + " → " + eanDigits + cd + "</text>";
+      }
+      return s;
+    },
+    text: function (t) {
+      var st = eanState(t), i = st.phase - 1;
+      if (st.phase === 0) return "Die ersten 12 Ziffern stehen fest. Gesucht ist die 13. Ziffer, die Prüfziffer.";
+      if (st.phase <= 12) return (i + 1) + ". Ziffer: " + eanDigits[i] + " × " + (i % 2 ? 3 : 1) + " = " + st.prods[i] + " (Stelle " + (i + 1) + " ist " + (i % 2 ? "gerade → mal 3" : "ungerade → mal 1") + ")";
+      if (st.phase === 13) return "Alle Produkte addiert: Summe = " + st.sum + ".";
+      var cd = (10 - st.sum % 10) % 10;
+      return cd ? "Bis zur nächsten Zehnerzahl " + (st.sum + cd) + " fehlen " + cd + ". Die Prüfziffer ist " + cd + "." : "Die Summe " + st.sum + " ist schon eine Zehnerzahl – die Prüfziffer ist 0.";
+    }
+  });
+  function setEan(n) { eanDigits = n; eanAnim.reset(); }
+  document.querySelectorAll("#ean-pick button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#ean-pick button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      document.getElementById("ean-own").value = ""; setEan(b.dataset.n);
+    });
+  });
+  document.getElementById("ean-own").addEventListener("input", function (e) {
+    var v = e.target.value.replace(/\D/g, "").slice(0, 12); e.target.value = v;
+    if (v.length === 12) { document.querySelectorAll("#ean-pick button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); }); setEan(v); }
+  });
+
+  // self-calc table
+  document.getElementById("ean-ex-check").addEventListener("click", function () {
+    document.querySelectorAll("#ean-ex tr[data-n]").forEach(function (tr) {
+      var n = tr.dataset.n, s = 0; for (var i = 0; i < 12; i++) s += +n[i] * (i % 2 ? 3 : 1);
+      var ins = tr.querySelectorAll("input"), okS = ins[0].value.trim() === String(s), okP = ins[1].value.trim() === String(checkDigit(n));
+      ins[0].className = okS ? "ok" : "bad"; ins[1].className = okP ? "ok" : "bad";
+      var fb = tr.querySelector(".fb"); fb.className = "fb " + (okS && okP ? "ok" : "bad"); fb.textContent = okS && okP ? "✓" : "✗";
+    });
+  });
+
+  // ---------- QR code schema, version 2 (25 x 25 modules) ----------
+  var N = 25, Q = 4, MS = 10, qrSel = null;
+  function inFinder(r, c) { return (r < 7 && c < 7) || (r < 7 && c >= N - 7) || (r >= N - 7 && c < 7); }
+  function inSep(r, c) { return !inFinder(r, c) && ((r < 8 && c < 8) || (r < 8 && c >= N - 8) || (r >= N - 8 && c < 8)); }
+  function inAlign(r, c) { return r >= 16 && r <= 20 && c >= 16 && c <= 20; }
+  function inTiming(r, c) { return (r === 6 && c >= 8 && c <= N - 9) || (c === 6 && r >= 8 && r <= N - 9); }
+  function inFormat(r, c) {
+    if (r === 8 && (c <= 8 || c >= N - 8) && c !== 6) return true;
+    if (c === 8 && (r <= 8 || r >= N - 8) && r !== 6) return true;
+    return false;
+  }
+  function region(r, c) {
+    if (inFinder(r, c)) return "finder"; if (inSep(r, c)) return "sep"; if (inAlign(r, c)) return "align";
+    if (inTiming(r, c)) return "timing"; if (inFormat(r, c)) return "format"; return "data";
+  }
+  function finderDark(r, c) {
+    var R = r >= N - 7 ? r - (N - 7) : r, C = c >= N - 7 ? c - (N - 7) : c;
+    return R === 0 || R === 6 || C === 0 || C === 6 || (R >= 2 && R <= 4 && C >= 2 && C <= 4);
+  }
+  function alignDark(r, c) { var R = r - 16, C = c - 16; return R === 0 || R === 4 || C === 0 || C === 4 || (R === 2 && C === 2); }
+  var seed = 7; function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  var QD = [];
+  for (var r = 0; r < N; r++) { QD.push([]); for (var c = 0; c < N; c++) {
+    var g = region(r, c), d;
+    if (g === "finder") d = finderDark(r, c); else if (g === "sep") d = false; else if (g === "align") d = alignDark(r, c);
+    else if (g === "timing") d = (r === 6 ? c : r) % 2 === 0; else if (r === N - 8 && c === 8) d = true; else d = rnd() < 0.5;
+    QD[r].push(d);
+  } }
+  function drawQR() {
+    var tot = (N + 2 * Q) * MS, s = '<rect x="0" y="0" width="' + tot + '" height="' + tot + '" fill="#fff"/>';
+    if (qrSel === "quiet") s += '<path d="M0 0 H' + tot + " V" + tot + " H0 Z M" + Q * MS + " " + Q * MS + " V" + (Q + N) * MS + " H" + (Q + N) * MS + " V" + Q * MS + ' Z" fill="#fde68a" fill-rule="evenodd"/>';
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+      var g = region(r, c), x = (c + Q) * MS, y = (r + Q) * MS, hl = qrSel && (g === qrSel || (qrSel === "finder" && g === "sep"));
+      if (hl) s += '<rect x="' + x + '" y="' + y + '" width="' + MS + '" height="' + MS + '" fill="#fde68a"/>';
+      if (QD[r][c]) s += '<rect x="' + x + '" y="' + y + '" width="' + MS + '" height="' + MS + '" fill="' + (hl ? "#b45309" : "#000") + '"/>';
+    }
+    document.getElementById("qr").innerHTML = s;
+  }
+  var QR_INFO = {
+    finder: ["Positionsmarken (3)", "Drei große Quadrate in den Ecken. An ihnen erkennt der Scanner, wo der Code ist, wie groß er ist und wie er gedreht ist – aus jeder Richtung. Ein heller Rand (Separator) trennt sie vom Rest."],
+    align: ["Ausrichtungsmuster", "Ein kleines Quadrat unten rechts. Es hilft, Verzerrungen auszugleichen, wenn der Code schräg fotografiert wird oder auf einer gewölbten Fläche klebt. Ab Version 2 vorhanden – große Codes haben mehrere."],
+    timing: ["Taktmuster", "Eine Linie aus abwechselnd schwarzen und weißen Modulen zwischen den Positionsmarken, waagerecht und senkrecht. Daran zählt der Scanner das Raster ab."],
+    format: ["Formatinformation", "Streifen direkt neben den Positionsmarken, zur Sicherheit doppelt vorhanden. Sie verraten die Fehlerkorrekturstufe und das Muster (die Maske), mit dem die Daten gemischt wurden."],
+    data: ["Daten und Fehlerkorrektur", "Der ganze Rest: die eigentlichen Daten (z. B. eine Internetadresse) und zusätzliche Korrekturdaten. Mit ihnen lassen sich beschädigte Teile wiederherstellen – je nach Stufe etwa 7 % (L), 15 % (M), 25 % (Q) oder 30 % (H)."],
+    quiet: ["Ruhezone", "Ein heller Rand von mindestens 4 Modulen rund um den Code. Ohne ihn verwechselt der Scanner Code und Umgebung."]
+  };
+  function qrPick(k) {
+    qrSel = k;
+    document.querySelectorAll("#qr-parts button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); });
+    document.getElementById("qr-info").innerHTML = "<h4>" + QR_INFO[k][0] + "</h4><p>" + QR_INFO[k][1] + "</p>";
+    drawQR();
+  }
+  document.querySelectorAll("#qr-parts button").forEach(function (b) { b.addEventListener("click", function () { qrPick(b.dataset.k); }); });
+  drawQR();
+  document.getElementById("qr-print").innerHTML = "<dl>" + Object.keys(QR_INFO).map(function (k) { return "<dt><strong>" + QR_INFO[k][0] + "</strong></dt><dd>" + QR_INFO[k][1] + "</dd>"; }).join("") + "</dl>";
+
+  // ---------- industrial revolutions ----------
+  var REV = [
+    ["1. industrielle Revolution – Mechanisierung", "ab Ende des 18. Jahrhunderts", "Dampfmaschinen treiben mechanische Webstühle und andere Maschinen an. Fabriken entstehen, Arbeit wandert vom Handwerk in die Fabrik."],
+    ["2. industrielle Revolution – Elektrifizierung", "um 1900 (Beginn des 20. Jahrhunderts)", "Elektrischer Strom treibt Maschinen an. Mit dem Fließband und Arbeitsteilung beginnt die Massenproduktion."],
+    ["3. industrielle Revolution – Automatisierung", "ab Anfang der 1970er-Jahre", "Elektronik und Computer steuern Maschinen. Programmierbare Steuerungen und Industrieroboter übernehmen Arbeitsschritte – jede Maschine arbeitet ihr festes Programm ab."],
+    ["4. industrielle Revolution – Vernetzung (Industrie 4.0)", "heute, Begriff seit 2011", "Maschinen, Werkstücke und Menschen sind über das Internet vernetzt (cyber-physische Systeme). Ein Werkstück „sagt“ der Maschine per Funkchip, was mit ihm passieren soll; Maschinen melden selbst, wann sie gewartet werden müssen."]
+  ];
+  document.querySelectorAll("#rev button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = +b.dataset.k;
+      document.querySelectorAll("#rev button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      document.getElementById("rev-info").innerHTML = "<h4>" + REV[k][0] + "</h4><p><strong>" + REV[k][1] + ":</strong> " + REV[k][2] + "</p>";
+    });
+  });
+  document.getElementById("rev-print").innerHTML = "<ol>" + REV.map(function (r) { return "<li><strong>" + r[0] + "</strong> (" + r[1] + "): " + r[2] + "</li>"; }).join("") + "</ol>";
+
+  // ---------- smart home ----------
+  var IOT = [
+    { id: "therm", x: 80, y: 125, em: "🌡️", cap: "Thermostat", h: "Thermostat – Sensor und Aktor", p: "Misst die Raumtemperatur (Sensor) und öffnet oder schließt das Heizungsventil (Aktor). Regel: „Wenn das Fenster offen ist, Heizung aus.“" },
+    { id: "fenster", x: 190, y: 228, em: "🪟", cap: "Fenstersensor", h: "Fenstersensor – Sensor", p: "Meldet, ob das Fenster offen oder zu ist. Diese Daten nutzen Thermostat und Alarmanlage." },
+    { id: "rauch", x: 300, y: 125, em: "🚨", cap: "Rauchmelder", h: "Rauchmelder – Sensor", p: "Erkennt Rauch, piept laut und schickt zusätzlich eine Nachricht aufs Handy – auch wenn niemand zu Hause ist." },
+    { id: "lampe", x: 80, y: 228, em: "💡", cap: "Lampe", h: "Smarte Lampe – Aktor", p: "Wird per App oder Sprachbefehl geschaltet und gedimmt, z. B. automatisch bei Sonnenuntergang." },
+    { id: "robo", x: 300, y: 228, em: "🧹", cap: "Saugroboter", h: "Saugroboter – Sensoren und Aktoren", p: "Erkennt Hindernisse mit Sensoren, fährt mit Motoren (Aktoren) und erstellt eine Karte der Wohnung. Achtung Datenschutz: Die Karte zeigt, wie du wohnst." },
+    { id: "router", x: 190, y: 140, em: "📶", cap: "Router", h: "Router / Hub", p: "Verbindet alle Geräte per WLAN oder Funk mit dem Internet. Fällt er aus, funktionieren viele smarte Funktionen nicht mehr." },
+    { id: "cloud", x: 370, y: 40, em: "☁️", cap: "Cloud", h: "Cloud-Server des Herstellers", p: "Speichert und verarbeitet die Daten. Vorteil: Steuerung von unterwegs. Risiko: Daten liegen beim Hersteller, und schlecht geschützte Geräte können gehackt werden." },
+    { id: "app", x: 50, y: 40, em: "📱", cap: "App", h: "App auf dem Handy", p: "Zeigt die Messwerte und schaltet Geräte – von überall, solange Handy und Cloud online sind." }
+  ];
+  var iotSel = null;
+  function drawIot() {
+    var s = '<path class="house" d="M30 85 L210 62 L390 85 V285 H30 Z"/>';
+    var P = {}; IOT.forEach(function (d) { P[d.id] = d; });
+    // the vertical wire to the window sensor starts below the router caption
+    ["therm", "fenster", "rauch", "lampe", "robo"].forEach(function (k) { s += '<path class="wire" d="M' + P[k].x + " " + P[k].y + " L" + P.router.x + " " + (P.router.y + (k === "fenster" ? 48 : 0)) + '"/>'; });
+    s += '<path class="wire" d="M190 140 L370 40"/><path class="wire" d="M370 40 C 260 10, 140 10, 50 40"/>';
+    IOT.forEach(function (d) {
+      s += '<g class="dev' + (iotSel === d.id ? " sel" : "") + '" data-id="' + d.id + '" tabindex="0" role="button" aria-label="' + d.cap + '"><circle cx="' + d.x + '" cy="' + d.y + '" r="24"/>' +
+        '<text class="em" x="' + d.x + '" y="' + (d.y + 8) + '" text-anchor="middle">' + d.em + '</text><text class="cap" x="' + d.x + '" y="' + (d.y + 40) + '" text-anchor="middle">' + d.cap + "</text></g>";
+    });
+    var svg = document.getElementById("iot"); svg.innerHTML = s;
+    svg.querySelectorAll("g.dev").forEach(function (g) {
+      var go = function () { iotPick(g.getAttribute("data-id")); };
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  }
+  function iotPick(id) {
+    iotSel = id; var d = IOT.filter(function (x) { return x.id === id; })[0];
+    document.getElementById("iot-info").innerHTML = "<h4>" + d.em + " " + d.h + "</h4><p>" + d.p + "</p>";
+    drawIot();
+    var g = document.querySelector('#iot g.dev[data-id="' + id + '"]'); if (g) g.focus();
+  }
+  drawIot();
+  document.getElementById("iot-print").innerHTML = "<ul>" + IOT.map(function (d) { return "<li><strong>" + d.h + ":</strong> " + d.p + "</li>"; }).join("") + "</ul>";
+
+  // ---------- timeline of milestones ----------
+  var TL = [
+    ["1843", "Ada Lovelace", "Die britische Mathematikerin beschreibt für die geplante Rechenmaschine (Analytical Engine) von Charles Babbage eine Rechenvorschrift für die Bernoulli-Zahlen. Sie gilt deshalb oft als erste Programmiererin – unter Historikern ist das umstritten. Gebaut wurde die Maschine nie."],
+    ["1936", "Alan Turing", "Der britische Mathematiker beschreibt die <strong>Turingmaschine</strong>: ein gedachtes Modell, mit dem man klärt, was ein Computer überhaupt berechnen kann. Grundlage der theoretischen Informatik."],
+    ["1941", "Konrad Zuse – Z3", "Am 12. Mai 1941 stellt Zuse in Berlin die <strong>Z3</strong> vor, den ersten funktionsfähigen programmgesteuerten Rechenautomaten. Das Original wurde im Krieg zerstört, ein Nachbau steht im Deutschen Museum in München."],
+    ["1974", "Erster Strichcode an der Kasse", "In einem Supermarkt in Ohio (USA) wird zum ersten Mal ein Produkt per Strichcode an der Kasse gescannt – eine Packung Kaugummi."],
+    ["1989", "Tim Berners-Lee – Idee des World Wide Web", "Am Forschungszentrum CERN bei Genf schreibt der britische Physiker im März 1989 seinen Vorschlag für ein Netz aus verlinkten Dokumenten. Ende 1990 laufen der erste Browser und der erste Webserver."],
+    ["1991", "Das Web wird öffentlich", "Im August 1991 stellt Berners-Lee die Web-Software über das Internet für alle bereit – das Web wird öffentlich. Das Internet selbst ist älter – das Web ist ein Dienst darin."],
+    ["1994", "QR-Code", "Die japanische Firma Denso Wave entwickelt den QR-Code, um Autoteile in der Fabrik schnell zu erfassen."],
+    ["2007", "iPhone", "Am 9. Januar 2007 stellt Apple das iPhone vor. Smartphones mit Touchscreen und Apps verbreiten sich danach weltweit."],
+    ["2011", "Industrie 4.0", "Auf der Hannover Messe wird der Begriff „Industrie 4.0“ bekannt."],
+    ["2022", "ChatGPT", "Am 30. November 2022 wird der Chatbot ChatGPT veröffentlicht – generative KI wird für alle nutzbar."]
+  ];
+  var tl = document.getElementById("tl");
+  tl.innerHTML = TL.map(function (e, i) {
+    return '<li><button type="button" aria-expanded="false" aria-controls="tl-' + i + '"><b>' + e[0] + "</b>" + e[1] + '</button><div class="more" id="tl-' + i + '">' + e[2] + "</div></li>";
+  }).join("");
+  tl.querySelectorAll("button").forEach(function (b) {
+    b.addEventListener("click", function () { var li = b.parentNode, open = !li.classList.contains("open"); li.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); });
+  });
+
+  // ---------- sorting exercises (several groups, first try counts) ----------
+  document.querySelectorAll(".sortex").forEach(function (box) {
+    var labels = box.dataset.labels.split("|"), items = box.querySelectorAll(".sort-item"), score = document.getElementById(box.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var bb = it.querySelector(".sort-btns");
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          bb.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        bb.appendChild(b);
+      });
+    });
+  });
+
+  // ---------- order exercises: tap in the right order ----------
+  document.querySelectorAll(".orderex").forEach(function (box) {
+    var btns = box.querySelectorAll(".pool button"), list = box.querySelector(".done-list"), score = document.getElementById(box.dataset.score), next = 0, miss = 0;
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (+b.dataset.pos === next) {
+          next++; b.disabled = true; b.classList.remove("bad");
+          var li = document.createElement("li"); li.textContent = b.textContent; list.appendChild(li);
+          btns.forEach(function (o) { o.classList.remove("bad"); });
+        } else { miss++; b.classList.add("bad"); }
+        score.textContent = next === btns.length ? "Fertig! " + (miss ? miss + " Fehlversuch" + (miss > 1 ? "e" : "") : "Ohne Fehler 🎉") : next + " von " + btns.length + " richtig";
+      });
+    });
+  });
+
+  // ---------- fill-in table: jobs ----------
+  var JOBS = ["FI Anwendungsentwicklung", "FI Systemintegration", "FI Daten- und Prozessanalyse", "IT-System-Elektroniker/-in", "Kaufmann/-frau für IT-System-Management"];
+  var jobSel = document.querySelectorAll("#fill-beruf select");
+  jobSel.forEach(function (s) { s.innerHTML = '<option value="">– wählen –</option>' + JOBS.map(function (j) { return "<option>" + j + "</option>"; }).join(""); });
+  document.getElementById("fill-beruf-check").addEventListener("click", function () {
+    var r = 0; jobSel.forEach(function (s) { var ok = s.value === s.dataset.correct; if (ok) r++; s.className = ok ? "ok" : "bad"; });
+    document.getElementById("fill-beruf-score").textContent = r + " von " + jobSel.length + " richtig" + (r === jobSel.length ? " 🎉" : "");
+  });
+
+  // ---------- gap text ----------
+  document.getElementById("gap-iot-check").addEventListener("click", function () {
+    var sels = document.querySelectorAll("#gap-iot select"), r = 0;
+    sels.forEach(function (s) { var ok = s.value === s.dataset.correct; if (ok) r++; s.className = ok ? "ok" : "bad"; });
+    document.getElementById("gap-iot-score").textContent = r + " von " + sels.length + " richtig" + (r === sels.length ? " 🎉" : "");
+  });
+
+  // ---------- checklist with progress (per-viewer convenience only) ----------
+  var boxes = document.querySelectorAll("#checklist input"), bar = document.getElementById("bar"), ptext = document.getElementById("ptext");
+  var KEY = "informatik9-digitaler-wandel-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>

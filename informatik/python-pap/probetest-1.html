@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Informatik 9 · Programmablaufplan und Python</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#dde1ea;
+  --accent:#4338ca; --accent-soft:#e8e8fb; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+    --accent:#a5a8f5; --accent-soft:#25264a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+  --accent:#a5a8f5; --accent-soft:#25264a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#312e81,#4338ca 60%,#6366f1);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0c1a1c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#0c1a1c}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#0c1a1c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#0c1a1c}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+.sg .blk{fill:var(--card);stroke:currentColor;stroke-width:1.5}
+.sg .sl{stroke:currentColor;stroke-width:1.5;fill:none}
+.fig.sg text.sm{font-size:12px;font-weight:600;fill:var(--muted)}
+details.eh .sg{margin:8px 0}
+.figrow{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-start}
+.figrow>div{flex:1 1 180px;min-width:0}
+.figrow p{margin:6px 0 0}
+.scratch{margin:8px 0 12px;font:600 .92rem system-ui,sans-serif}
+.sb{display:block;width:fit-content;max-width:100%;margin:2px 0;padding:5px 10px;border-radius:6px;color:#fff;background:#FFAB19;border:1px solid #CF8B17}
+.sb.ev{background:#c99400;border-color:#a37800;border-radius:14px 14px 6px 6px}
+.sb.vr{background:#d96d00;border-color:#b35a00}
+.sb.se{background:#2e8eb8;border-color:#237399}
+.sb.lk{background:#7a4fd6;border-color:#6340b0}
+.sb.ctl{background:#c77d0a;border-color:#a36608}
+.sb-in{margin:5px 0 3px 14px}
+.drawbox{display:none}
+@media print{.drawbox{display:block;height:9.5cm;margin-top:6px;border:1.5px solid #555;border-radius:4px;break-inside:avoid}}
+.sbin{display:inline-block;background:#fff;color:#333;border-radius:10px;padding:0 7px;font-weight:500}
+.sbop{display:inline-block;background:#59c059;border:1px solid #389438;border-radius:6px;padding:0 6px}
+.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto;color:var(--text)}
+.fig text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:currentColor}
+.fig .ln{stroke:currentColor;fill:none;stroke-width:2}
+.fig .grid{stroke:var(--line);fill:none;stroke-width:1}
+.fig .kurve{stroke:var(--accent);fill:none;stroke-width:3}
+.fig .dot{fill:currentColor}
+.fig .bg{fill:var(--card);stroke:currentColor;stroke-width:2}
+.figcap{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 8px}
+pre.py,pre.out{font-family:Consolas,"Courier New",monospace;font-size:.9rem;line-height:1.5;border-radius:8px;padding:8px 10px;margin:8px 0;overflow-x:auto}
+pre.py{background:var(--bg);border:1px solid var(--line)}
+pre.py .ln::before{content:attr(data-n);display:inline-block;width:1.6em;margin-right:.6em;text-align:right;color:var(--muted)}
+pre.out{background:#111827;color:#e5e7eb;white-space:pre-wrap}
+pre.out.err{color:#fecaca}
+.pap{display:block;max-width:100%;height:auto;margin:8px auto;color:var(--text)}
+.pap .pn path{fill:var(--card);stroke:currentColor;stroke-width:1.6}
+.pap .pe{fill:none;stroke:currentColor;stroke-width:1.6}
+.pap .pa{fill:currentColor}
+.pap .ps{fill:none}
+.pap .pt{fill:currentColor;font:500 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pap .pl{fill:var(--muted);font:600 12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.symrow{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:6px 0}
+.symrow figure{margin:0;text-align:center;font-weight:700}
+.symrow .pap{width:120px;margin:0 auto}
+.codepair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 14px;align-items:start}
+.codepair>div{min-width:0}
+.codepair p{margin:6px 0 0}
+@media print{.keep{break-inside:avoid}.codepair,pre,.symrow{break-inside:avoid}.codepair.three{grid-template-columns:repeat(3,max-content);justify-content:space-between}}
+@media (max-width:520px){pre.py,pre.out{font-size:.78rem;padding:6px}pre.py .ln::before{width:1.2em;margin-right:.4em}details.eh{padding:8px 8px}.card{padding:14px 12px}}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+  .fig{color:#000}
+  .pap{color:#000}
+  pre.out{background:#f3f4f6;color:#000;border:1px solid #999}
+  pre.out.err{color:#7f1d1d}
+  .fig .grid{stroke:#bbb}
+  .sb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Informatik</a> › <a href="./">Programmablaufplan und Python</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Informatik Klasse 9</h1>
+  <p>Leistungskontrolle Programmablaufplan und Python: PAP-Symbole, Datentypen, Schleife verfolgen, Fehlerarten, PAP und Programm</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine (Lineal zum Zeichnen) &nbsp;·&nbsp; <strong>Gesamt:</strong> 14 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <p class="screen-only" style="margin:.5rem 0 0">Hinweis: Das Thema war noch nicht im Unterricht. Die Probe-LK übt den Stoff der Lernseite (Python als Beispielsprache).</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="14" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="2">
+    <h3>Aufgabe 1 – PAP-Symbole <span class="pkt">(2 P.)</span></h3>
+    <div class="keep"><div class="symrow"><figure><svg class="pap fig" viewBox="0 0 150 70" width="150" role="img" aria-label="Symbol ①"><g class="pn"><path d="M75 5 L140 35 L75 65 L10 35 Z"/></g></svg><figcaption>①</figcaption></figure><figure><svg class="pap fig" viewBox="0 0 150 70" width="150" role="img" aria-label="Symbol ②"><g class="pn"><path d="M22 15 H140 L128 55 H10 Z"/></g></svg><figcaption>②</figcaption></figure><figure><svg class="pap fig" viewBox="0 0 150 70" width="150" role="img" aria-label="Symbol ③"><g class="pn"><path d="M40 15 H110 A20 20 0 0 1 110 55 H40 A20 20 0 0 1 40 15 Z"/></g></svg><figcaption>③</figcaption></figure><figure><svg class="pap fig" viewBox="0 0 150 70" width="150" role="img" aria-label="Symbol ④"><g class="pn"><path d="M15 15 H135 V55 H15 Z"/></g></svg><figcaption>④</figcaption></figure></div><div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Gib</strong> an, wofür die Symbole im Programmablaufplan stehen. <em>(2 P.)</em></p><div class="row auto-item" data-correct="Verzweigung" data-solution="Verzweigung"><label class="q" for="a1-0">Symbol ①</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="Start/Ende">Start/Ende</option><option value="Operation">Operation</option><option value="Verzweigung">Verzweigung</option><option value="Ein-/Ausgabe">Ein-/Ausgabe</option><option value="Unterprogramm">Unterprogramm</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Ein-/Ausgabe" data-solution="Ein-/Ausgabe"><label class="q" for="a1-1">Symbol ②</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Start/Ende">Start/Ende</option><option value="Operation">Operation</option><option value="Verzweigung">Verzweigung</option><option value="Ein-/Ausgabe">Ein-/Ausgabe</option><option value="Unterprogramm">Unterprogramm</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Start/Ende" data-solution="Start/Ende"><label class="q" for="a1-2">Symbol ③</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="Start/Ende">Start/Ende</option><option value="Operation">Operation</option><option value="Verzweigung">Verzweigung</option><option value="Ein-/Ausgabe">Ein-/Ausgabe</option><option value="Unterprogramm">Unterprogramm</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Operation" data-solution="Operation"><label class="q" for="a1-3">Symbol ④</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="Start/Ende">Start/Ende</option><option value="Operation">Operation</option><option value="Verzweigung">Verzweigung</option><option value="Ein-/Ausgabe">Ein-/Ausgabe</option><option value="Unterprogramm">Unterprogramm</option></select><span class="fb"></span></span></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>(2 P.)</strong> ① Verzweigung (Raute) · ② Ein-/Ausgabe (Parallelogramm) · ③ Start/Ende (abgerundetes Rechteck) · ④ Operation (Rechteck) <span class="hint">– je 0,5 P.</span></p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="2">
+    <h3>Aufgabe 2 – Datentypen <span class="pkt">(2 P.)</span></h3>
+    <div class="keep"><div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Gib</strong> den Datentyp in Python <strong>an</strong>. <em>(2 P.)</em></p><div class="row auto-item" data-correct="int" data-solution="int" data-expr="-8" data-kind="type"><label class="q" for="a2-0"><code>-8</code></label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="int">int</option><option value="float">float</option><option value="str">str</option><option value="bool">bool</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="float" data-solution="float" data-expr="0.5" data-kind="type"><label class="q" for="a2-1"><code>0.5</code></label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="int">int</option><option value="float">float</option><option value="str">str</option><option value="bool">bool</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="str" data-solution="str" data-expr="&quot;Hallo&quot;" data-kind="type"><label class="q" for="a2-2"><code>"Hallo"</code></label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="int">int</option><option value="float">float</option><option value="str">str</option><option value="bool">bool</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="bool" data-solution="bool" data-expr="5 &gt; 9" data-kind="type"><label class="q" for="a2-3">das Ergebnis von <code>5 &gt; 9</code></label><span class="ctl"><select id="a2-3"><option value="">–</option><option value="int">int</option><option value="float">float</option><option value="str">str</option><option value="bool">bool</option></select><span class="fb"></span></span></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>(2 P.)</strong> int (ganze Zahl) · float (Kommazahl) · str (Text in Anführungszeichen) · bool (ein Vergleich ergibt True oder False) <span class="hint">– je 0,5 P.</span></p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Eine for-Schleife verfolgen <span class="pkt">(3 P.)</span></h3>
+    <div class="keep"><pre class="py" data-py="t1_schleife"><span class="ln" data-n="1">summe = 0
+</span><span class="ln" data-n="2">for i in range(1, 5):
+</span><span class="ln" data-n="3">    summe = summe + i * 2
+</span><span class="ln" data-n="4">print(summe)
+</span></pre><div class="part"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Gib an</strong>, wie oft Zeile 3 ausgeführt wird. <em>(1 P.)</em></p><div class="row auto-item" data-correct="4" data-solution="4" data-expr="len(range(1, 5))" data-kind="value"><label class="q" for="a3-0">Anzahl</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="a3b"><label for="a3b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Lege</strong> eine Trace-Tabelle mit den Werten von <code>i</code> und <code>summe</code> nach jedem Durchlauf <strong>an</strong>. <em>(1 P.)</em></label><textarea id="a3b" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div><div class="part"><p>c) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Gib</strong> die Ausgabe <strong>an</strong>. <em>(1 P.)</em></p><div class="row auto-item" data-correct="20" data-solution="20" data-ref="t1_schleife"><label class="q" for="a3-1">Ausgabe</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="8">8</option><option value="10">10</option><option value="20">20</option><option value="30">30</option></select><span class="fb"></span></span></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (1 P.)</strong></p><p><strong>4-mal</strong> – <code>range(1, 5)</code> liefert 1, 2, 3, 4. Der Endwert 5 gehört nicht dazu.</p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><div class="tablewrap"><table><tr><th>i</th><th>summe</th></tr><tr><td>Start</td><td>0</td></tr><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>6</td></tr><tr><td>3</td><td>12</td></tr><tr><td>4</td><td>20</td></tr></table></div><p class="hint">Bewertung: 1 P. bei höchstens einem falschen Wert, 0,5 P. bei zwei.</p></div><div class="eh-part"><p><strong>c) (1 P.)</strong></p><pre class="out" data-expect="t1_schleife">20</pre><p>2 + 4 + 6 + 8 = 20</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Fehlerarten <span class="pkt">(3 P.)</span></h3>
+    <div class="keep"><div class="codepair three"><div><p><strong>Programm A</strong></p><pre class="py" data-py="t1_err_a"><span class="ln" data-n="1">print("Hallo"
+</span></pre></div><div><p><strong>Programm B</strong></p><pre class="py" data-py="t1_err_b"><span class="ln" data-n="1">x = 10
+</span><span class="ln" data-n="2">y = 0
+</span><span class="ln" data-n="3">print(x / y)
+</span></pre></div><div><p><strong>Programm C</strong></p><pre class="py" data-py="t1_err_c"><span class="ln" data-n="1"># Fläche eines Rechtecks
+</span><span class="ln" data-n="2">laenge = 5
+</span><span class="ln" data-n="3">breite = 3
+</span><span class="ln" data-n="4">print(laenge + breite)
+</span></pre></div></div><div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Ordne</strong> jedem Programm die Fehlerart <strong>zu</strong>. <em>(1,5 P.)</em></p><div class="row auto-item" data-correct="Syntaxfehler" data-solution="Syntaxfehler" data-fehler="t1_err_a"><label class="q" for="a4-0">Programm A</label><span class="ctl"><select id="a4-0"><option value="">–</option><option value="Syntaxfehler">Syntaxfehler</option><option value="Laufzeitfehler">Laufzeitfehler</option><option value="logischer Fehler">logischer Fehler</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Laufzeitfehler" data-solution="Laufzeitfehler" data-fehler="t1_err_b"><label class="q" for="a4-1">Programm B</label><span class="ctl"><select id="a4-1"><option value="">–</option><option value="Syntaxfehler">Syntaxfehler</option><option value="Laufzeitfehler">Laufzeitfehler</option><option value="logischer Fehler">logischer Fehler</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="logischer Fehler" data-solution="logischer Fehler" data-fehler="t1_err_c"><label class="q" for="a4-2">Programm C</label><span class="ctl"><select id="a4-2"><option value="">–</option><option value="Syntaxfehler">Syntaxfehler</option><option value="Laufzeitfehler">Laufzeitfehler</option><option value="logischer Fehler">logischer Fehler</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1.5" data-id="a4b"><label for="a4b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> Programm C soll die Fläche des Rechtecks berechnen. <strong>Berichtige</strong> das Programm und <strong>gib</strong> die richtige Ausgabe <strong>an</strong>. <em>(1,5 P.)</em></label><textarea id="a4b" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (1,5 P.)</strong></p><p>A: <strong>Syntaxfehler</strong> – die Klammer wird nicht geschlossen, Python meldet <code>SyntaxError: '(' was never closed</code>. B: <strong>Laufzeitfehler</strong> – Teilen durch 0: <code>ZeroDivisionError: division by zero</code>. C: <strong>logischer Fehler</strong> – das Programm läuft, gibt aber 8 aus. <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1,5 P.)</strong></p><pre class="py" data-py="t1_err_c_fix"><span class="ln" data-n="1"># Fläche eines Rechtecks
+</span><span class="ln" data-n="2">laenge = 5
+</span><span class="ln" data-n="3">breite = 3
+</span><span class="ln" data-n="4">print(laenge * breite)
+</span></pre><pre class="out" data-expect="t1_err_c_fix">15</pre><p class="hint">Bewertung: 1 P. <code>*</code> statt <code>+</code> in Zeile 4, 0,5 P. Ausgabe 15.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="4">
+    <h3>Aufgabe 5 – Vom Problem zum PAP und Programm <span class="pkt">(4 P.)</span></h3>
+    <div class="keep"><p>Ein Programm fragt nach der Temperatur in Grad. Ab 30 Grad gibt es „Hitzefrei!“ aus, sonst „Unterricht“.</p><div class="part open" data-max="2" data-id="a5a"><label for="a5a">a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Zeichne</strong> den Programmablaufplan. <em>(2 P.)</em></label><textarea id="a5a" rows="7"></textarea><div class="drawbox" aria-hidden="true"></div></div><div class="part open" data-max="2" data-id="a5b"><label for="a5b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Schreibe</strong> das Programm in Python. <em>(2 P.)</em></label><textarea id="a5b" rows="6"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><svg class="pap fig" viewBox="0 0 360 332" width="360" role="img" aria-label="Lösung: PAP Hitzefrei"><path class="pe" d="M180 38 L180 63"/><path class="pa" d="M180 63 L175.5 55 L184.5 55 Z"/><path class="pe" d="M180 97 L180 120"/><path class="pa" d="M180 120 L175.5 112 L184.5 112 Z"/><path class="pe" d="M105 152 L80 152 L80 205"/><path class="pa" d="M80 205 L75.5 197 L84.5 197 Z"/><text class="pl" x="100" y="144" text-anchor="end">ja</text><path class="pe" d="M255 152 L280 152 L280 205"/><path class="pa" d="M280 205 L275.5 197 L284.5 197 Z"/><text class="pl" x="260" y="144">nein</text><path class="pe" d="M80 239 L80 268 L180 268"/><path class="pe" d="M280 239 L280 268 L180 268"/><path class="pe" d="M180 268 L180 294"/><path class="pa" d="M180 294 L175.5 286 L184.5 286 Z"/><g class="pn" data-id="s"><path d="M151 6 H209 A16 16 0 0 1 209 38 H151 A16 16 0 0 1 151 6 Z"/><text class="pt" x="180" y="26.5" text-anchor="middle">Start</text></g><g class="pn" data-id="in"><path d="M107 63 H265 L253 97 H95 Z"/><text class="pt" x="180" y="84.5" text-anchor="middle">Eingabe: temp</text></g><g class="pn" data-id="d"><path d="M180 120 L255 152 L180 184 L105 152 Z"/><text class="pt" x="180" y="156.5" text-anchor="middle">temp ≥ 30?</text></g><g class="pn" data-id="ja"><path d="M27 200 H145 L133 244 H15 Z"/><text class="pt" x="80" y="219" text-anchor="middle">Ausgabe:</text><text class="pt" x="80" y="234" text-anchor="middle">„Hitzefrei!“</text></g><g class="pn" data-id="nein"><path d="M227 200 H345 L333 244 H215 Z"/><text class="pt" x="280" y="219" text-anchor="middle">Ausgabe:</text><text class="pt" x="280" y="234" text-anchor="middle">„Unterricht“</text></g><g class="pn" data-id="e"><path d="M151 294 H209 A16 16 0 0 1 209 326 H151 A16 16 0 0 1 151 294 Z"/><text class="pt" x="180" y="314.5" text-anchor="middle">Ende</text></g></svg><p class="hint">Bewertung: 0,5 P. Start und Ende, 0,5 P. Eingabe als Parallelogramm, 0,5 P. Raute mit Bedingung und ja/nein, 0,5 P. beide Ausgaben als Parallelogramm im richtigen Zweig.</p></div><div class="eh-part"><p><strong>b) (2 P.)</strong></p><pre class="py" data-py="t1_hitze" data-input="31"><span class="ln" data-n="1">temp = int(input("Temperatur: "))
+</span><span class="ln" data-n="2">if temp &gt;= 30:
+</span><span class="ln" data-n="3">    print("Hitzefrei!")
+</span><span class="ln" data-n="4">else:
+</span><span class="ln" data-n="5">    print("Unterricht")
+</span></pre><pre class="out" data-expect="t1_hitze">Temperatur: 31
+Hitzefrei!</pre><p>Probe mit 30 (Grenzwert):</p><pre class="out" data-expect="t1_hitze" data-input="30">Temperatur: 30
+Hitzefrei!</pre><p class="hint">Bewertung: 0,5 P. <code>int(input(…))</code>, 0,5 P. <code>if temp &gt;= 30:</code> (auch <code>&gt; 29</code>), 0,5 P. <code>else:</code>, 0,5 P. beide <code>print</code> richtig eingerückt. Bei <code>&gt; 30</code> 0,5 P. Abzug – 30 Grad wäre dann kein Hitzefrei.</p></div></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>14</td><td>13–11</td><td>10–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Informatik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>

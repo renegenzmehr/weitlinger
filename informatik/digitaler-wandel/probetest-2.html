@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 2 · Informatik 9 · Digitaler Wandel</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#dde1ea;
+  --accent:#4338ca; --accent-soft:#e8e8fb; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+    --accent:#a5a8f5; --accent-soft:#25264a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+  --accent:#a5a8f5; --accent-soft:#25264a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#312e81,#4338ca 60%,#6366f1);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0c1a1c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#0c1a1c}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#0c1a1c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#0c1a1c}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto;color:var(--text)}
+.fig text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:currentColor}
+.fig .nd{fill:var(--card);stroke:currentColor;stroke-width:1.6}
+.fig .ed{stroke:currentColor;stroke-width:1.6;fill:none}
+.fig .lbl{font-size:12px;font-weight:700;fill:var(--muted)}
+.fig .big{font-size:20px;font-weight:800}
+.fig.qr{max-width:300px}
+.fig.qr text{fill:#fff;font-weight:800;font-size:15px}
+.figcap{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.vg{margin:.5rem 0 0;font-size:.92rem}
+.drawbox{display:none}
+@media print{.drawbox{display:block;height:9.5cm;margin-top:6px;border:1.5px solid #555;border-radius:4px;break-inside:avoid}}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+  .fig{color:#000}
+  .fig:not(.qr){max-width:340px}
+  .fig.qr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Informatik</a> › <a href="./">Digitaler Wandel</a> › <span>Probe-LK 2</span></div>
+  <h1>Probe-LK 2 · Informatik Klasse 9</h1>
+  <p>Leistungskontrolle Digitaler Wandel: PAP-Symbole, PAP zeichnen, QR-Code, Berufe, Auswirkungen digitaler Technik</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine (Lineal zum Zeichnen) &nbsp;·&nbsp; <strong>Gesamt:</strong> 15 Punkte</p>
+    <p class="vg screen-only"><strong>Vorgriff nach Lehrplan:</strong> Das Thema war noch nicht im Unterricht. Diese Probe-LK richtet sich nach dem Lehrplan (Erprobungsfassung) und wird angepasst, sobald ihr das Thema behandelt.</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="15" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="2">
+    <h3>Aufgabe 1 – Symbole im Programmablaufplan <span class="pkt">(2 P.)</span></h3>
+    <figure style="margin:0"><svg class="fig" viewBox="0 0 420 90" role="img" aria-label="Vier PAP-Symbole: A Parallelogramm, B Raute, C abgerundetes Rechteck, D Rechteck"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs><path class="nd" d="M19 20 H103 L91 60 H7 Z"/><text x="55" y="44.5" text-anchor="middle" class="big">A</text><path class="nd" d="M160 10 L205 40 L160 70 L115 40 Z"/><text x="160" y="44.5" text-anchor="middle" class="big">B</text><rect class="nd" x="217" y="20" width="90" height="40" rx="20"/><text x="262" y="44.5" text-anchor="middle" class="big">C</text><rect class="nd" x="320" y="20" width="90" height="40"/><text x="365" y="44.5" text-anchor="middle" class="big">D</text></svg></figure><div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Gib</strong> an, wofür jedes Symbol steht. <em>(2 P.)</em></p><div class="row auto-item" data-correct="Ein-/Ausgabe" data-solution="Ein-/Ausgabe"><label class="q" for="b1-0">Symbol A</label><span class="ctl"><select id="b1-0"><option value="">–</option><option value="Start/Ende">Start/Ende</option><option value="Operation">Operation</option><option value="Verzweigung">Verzweigung</option><option value="Ein-/Ausgabe">Ein-/Ausgabe</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Verzweigung" data-solution="Verzweigung"><label class="q" for="b1-1">Symbol B</label><span class="ctl"><select id="b1-1"><option value="">–</option><option value="Start/Ende">Start/Ende</option><option value="Operation">Operation</option><option value="Verzweigung">Verzweigung</option><option value="Ein-/Ausgabe">Ein-/Ausgabe</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Start/Ende" data-solution="Start/Ende"><label class="q" for="b1-2">Symbol C</label><span class="ctl"><select id="b1-2"><option value="">–</option><option value="Start/Ende">Start/Ende</option><option value="Operation">Operation</option><option value="Verzweigung">Verzweigung</option><option value="Ein-/Ausgabe">Ein-/Ausgabe</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Operation" data-solution="Operation"><label class="q" for="b1-3">Symbol D</label><span class="ctl"><select id="b1-3"><option value="">–</option><option value="Start/Ende">Start/Ende</option><option value="Operation">Operation</option><option value="Verzweigung">Verzweigung</option><option value="Ein-/Ausgabe">Ein-/Ausgabe</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p>A Parallelogramm = <strong>Ein-/Ausgabe</strong> · B Raute = <strong>Verzweigung</strong> · C abgerundetes Rechteck = <strong>Start/Ende</strong> · D Rechteck = <strong>Operation</strong> <span class="hint">– je 0,5 P.</span></p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="4">
+    <h3>Aufgabe 2 – Online-Bestellung als PAP <span class="pkt">(4 P.)</span></h3>
+    <div class="material"><p style="margin:0">Ein Kunde legt einen Artikel in den Warenkorb. Will er weiter einkaufen, legt er den nächsten Artikel hinein. Danach gibt er Adresse und Zahlungsart ein. Klappt die Zahlung nicht, muss er die Zahlungsart neu eingeben. Am Ende bekommt er eine Bestellbestätigung per E-Mail.</p></div><div class="part open" data-max="4" data-id="b2"><label for="b2"><span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Zeichne</strong> einen Programmablaufplan für diesen Ablauf. (Am Bildschirm: beschreibe die Symbole von oben nach unten.) <em>(4 P.)</em></label><textarea id="b2" rows="7"></textarea><div class="drawbox" aria-hidden="true"></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><p>Start → <em>Ein-/Ausgabe</em> „Artikel in den Warenkorb“ → <em>Raute</em> „Weiter einkaufen?“ (ja: Pfeil zurück zum Warenkorb) → nein: <em>Ein-/Ausgabe</em> „Adresse und Zahlungsart“ → <em>Raute</em> „Zahlung erfolgreich?“ (nein: Pfeil zurück zur Zahlungsart) → ja: <em>Ausgabe</em> „Bestellbestätigung per E-Mail“ → Ende.</p><p class="hint">Bewertung: 1 P. Start/Ende und passende Symbole · 1 P. Schleife „weiter einkaufen“ mit Rücksprung · 1 P. Verzweigung „Zahlung erfolgreich?“ mit Rücksprung · 1 P. richtige Reihenfolge mit Ausgabe der Bestätigung. Ausgänge der Rauten mit ja/nein beschriftet, sonst höchstens 3 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Aufbau eines QR-Codes <span class="pkt">(3 P.)</span></h3>
+    <figure style="margin:0"><svg class="fig qr" viewBox="0 0 330 330" role="img" aria-label="Schema eines QR-Codes mit vier markierten Teilen: 1 großes Quadrat oben links, 2 kleines Quadrat unten rechts, 3 Linie aus abwechselnd schwarzen und weißen Modulen zwischen den oberen Ecken, 4 heller Rand um den Code."><rect x="1" y="1" width="328" height="328" fill="#fff" stroke="#999" stroke-width="2"/><rect x="40" y="40" width="10" height="10" fill="#000"/><rect x="50" y="40" width="10" height="10" fill="#000"/><rect x="60" y="40" width="10" height="10" fill="#000"/><rect x="70" y="40" width="10" height="10" fill="#000"/><rect x="80" y="40" width="10" height="10" fill="#000"/><rect x="90" y="40" width="10" height="10" fill="#000"/><rect x="100" y="40" width="10" height="10" fill="#000"/><rect x="130" y="40" width="10" height="10" fill="#000"/><rect x="150" y="40" width="10" height="10" fill="#000"/><rect x="160" y="40" width="10" height="10" fill="#000"/><rect x="200" y="40" width="10" height="10" fill="#000"/><rect x="220" y="40" width="10" height="10" fill="#000"/><rect x="230" y="40" width="10" height="10" fill="#000"/><rect x="240" y="40" width="10" height="10" fill="#000"/><rect x="250" y="40" width="10" height="10" fill="#000"/><rect x="260" y="40" width="10" height="10" fill="#000"/><rect x="270" y="40" width="10" height="10" fill="#000"/><rect x="280" y="40" width="10" height="10" fill="#000"/><rect x="40" y="50" width="10" height="10" fill="#000"/><rect x="100" y="50" width="10" height="10" fill="#000"/><rect x="140" y="50" width="10" height="10" fill="#000"/><rect x="160" y="50" width="10" height="10" fill="#000"/><rect x="190" y="50" width="10" height="10" fill="#000"/><rect x="220" y="50" width="10" height="10" fill="#000"/><rect x="280" y="50" width="10" height="10" fill="#000"/><rect x="40" y="60" width="10" height="10" fill="#000"/><rect x="60" y="60" width="10" height="10" fill="#000"/><rect x="70" y="60" width="10" height="10" fill="#000"/><rect x="80" y="60" width="10" height="10" fill="#000"/><rect x="100" y="60" width="10" height="10" fill="#000"/><rect x="120" y="60" width="10" height="10" fill="#000"/><rect x="160" y="60" width="10" height="10" fill="#000"/><rect x="220" y="60" width="10" height="10" fill="#000"/><rect x="240" y="60" width="10" height="10" fill="#000"/><rect x="250" y="60" width="10" height="10" fill="#000"/><rect x="260" y="60" width="10" height="10" fill="#000"/><rect x="280" y="60" width="10" height="10" fill="#000"/><rect x="40" y="70" width="10" height="10" fill="#000"/><rect x="60" y="70" width="10" height="10" fill="#000"/><rect x="70" y="70" width="10" height="10" fill="#000"/><rect x="80" y="70" width="10" height="10" fill="#000"/><rect x="100" y="70" width="10" height="10" fill="#000"/><rect x="120" y="70" width="10" height="10" fill="#000"/><rect x="130" y="70" width="10" height="10" fill="#000"/><rect x="150" y="70" width="10" height="10" fill="#000"/><rect x="160" y="70" width="10" height="10" fill="#000"/><rect x="170" y="70" width="10" height="10" fill="#000"/><rect x="180" y="70" width="10" height="10" fill="#000"/><rect x="220" y="70" width="10" height="10" fill="#000"/><rect x="240" y="70" width="10" height="10" fill="#000"/><rect x="250" y="70" width="10" height="10" fill="#000"/><rect x="260" y="70" width="10" height="10" fill="#000"/><rect x="280" y="70" width="10" height="10" fill="#000"/><rect x="40" y="80" width="10" height="10" fill="#000"/><rect x="60" y="80" width="10" height="10" fill="#000"/><rect x="70" y="80" width="10" height="10" fill="#000"/><rect x="80" y="80" width="10" height="10" fill="#000"/><rect x="100" y="80" width="10" height="10" fill="#000"/><rect x="120" y="80" width="10" height="10" fill="#000"/><rect x="130" y="80" width="10" height="10" fill="#000"/><rect x="140" y="80" width="10" height="10" fill="#000"/><rect x="170" y="80" width="10" height="10" fill="#000"/><rect x="180" y="80" width="10" height="10" fill="#000"/><rect x="190" y="80" width="10" height="10" fill="#000"/><rect x="200" y="80" width="10" height="10" fill="#000"/><rect x="220" y="80" width="10" height="10" fill="#000"/><rect x="240" y="80" width="10" height="10" fill="#000"/><rect x="250" y="80" width="10" height="10" fill="#000"/><rect x="260" y="80" width="10" height="10" fill="#000"/><rect x="280" y="80" width="10" height="10" fill="#000"/><rect x="40" y="90" width="10" height="10" fill="#000"/><rect x="100" y="90" width="10" height="10" fill="#000"/><rect x="120" y="90" width="10" height="10" fill="#000"/><rect x="130" y="90" width="10" height="10" fill="#000"/><rect x="140" y="90" width="10" height="10" fill="#000"/><rect x="160" y="90" width="10" height="10" fill="#000"/><rect x="220" y="90" width="10" height="10" fill="#000"/><rect x="280" y="90" width="10" height="10" fill="#000"/><rect x="40" y="100" width="10" height="10" fill="#000"/><rect x="50" y="100" width="10" height="10" fill="#000"/><rect x="60" y="100" width="10" height="10" fill="#000"/><rect x="70" y="100" width="10" height="10" fill="#000"/><rect x="80" y="100" width="10" height="10" fill="#000"/><rect x="90" y="100" width="10" height="10" fill="#000"/><rect x="100" y="100" width="10" height="10" fill="#000"/><rect x="120" y="100" width="10" height="10" fill="#000"/><rect x="140" y="100" width="10" height="10" fill="#000"/><rect x="160" y="100" width="10" height="10" fill="#000"/><rect x="180" y="100" width="10" height="10" fill="#000"/><rect x="200" y="100" width="10" height="10" fill="#000"/><rect x="220" y="100" width="10" height="10" fill="#000"/><rect x="230" y="100" width="10" height="10" fill="#000"/><rect x="240" y="100" width="10" height="10" fill="#000"/><rect x="250" y="100" width="10" height="10" fill="#000"/><rect x="260" y="100" width="10" height="10" fill="#000"/><rect x="270" y="100" width="10" height="10" fill="#000"/><rect x="280" y="100" width="10" height="10" fill="#000"/><rect x="130" y="110" width="10" height="10" fill="#000"/><rect x="140" y="110" width="10" height="10" fill="#000"/><rect x="150" y="110" width="10" height="10" fill="#000"/><rect x="160" y="110" width="10" height="10" fill="#000"/><rect x="170" y="110" width="10" height="10" fill="#000"/><rect x="180" y="110" width="10" height="10" fill="#000"/><rect x="190" y="110" width="10" height="10" fill="#000"/><rect x="40" y="120" width="10" height="10" fill="#000"/><rect x="70" y="120" width="10" height="10" fill="#000"/><rect x="80" y="120" width="10" height="10" fill="#000"/><rect x="90" y="120" width="10" height="10" fill="#000"/><rect x="100" y="120" width="10" height="10" fill="#000"/><rect x="120" y="120" width="10" height="10" fill="#000"/><rect x="140" y="120" width="10" height="10" fill="#000"/><rect x="160" y="120" width="10" height="10" fill="#000"/><rect x="170" y="120" width="10" height="10" fill="#000"/><rect x="200" y="120" width="10" height="10" fill="#000"/><rect x="250" y="120" width="10" height="10" fill="#000"/><rect x="270" y="120" width="10" height="10" fill="#000"/><rect x="60" y="130" width="10" height="10" fill="#000"/><rect x="90" y="130" width="10" height="10" fill="#000"/><rect x="130" y="130" width="10" height="10" fill="#000"/><rect x="170" y="130" width="10" height="10" fill="#000"/><rect x="180" y="130" width="10" height="10" fill="#000"/><rect x="190" y="130" width="10" height="10" fill="#000"/><rect x="210" y="130" width="10" height="10" fill="#000"/><rect x="220" y="130" width="10" height="10" fill="#000"/><rect x="240" y="130" width="10" height="10" fill="#000"/><rect x="250" y="130" width="10" height="10" fill="#000"/><rect x="280" y="130" width="10" height="10" fill="#000"/><rect x="70" y="140" width="10" height="10" fill="#000"/><rect x="90" y="140" width="10" height="10" fill="#000"/><rect x="100" y="140" width="10" height="10" fill="#000"/><rect x="120" y="140" width="10" height="10" fill="#000"/><rect x="130" y="140" width="10" height="10" fill="#000"/><rect x="140" y="140" width="10" height="10" fill="#000"/><rect x="150" y="140" width="10" height="10" fill="#000"/><rect x="160" y="140" width="10" height="10" fill="#000"/><rect x="170" y="140" width="10" height="10" fill="#000"/><rect x="190" y="140" width="10" height="10" fill="#000"/><rect x="200" y="140" width="10" height="10" fill="#000"/><rect x="210" y="140" width="10" height="10" fill="#000"/><rect x="230" y="140" width="10" height="10" fill="#000"/><rect x="240" y="140" width="10" height="10" fill="#000"/><rect x="250" y="140" width="10" height="10" fill="#000"/><rect x="270" y="140" width="10" height="10" fill="#000"/><rect x="70" y="150" width="10" height="10" fill="#000"/><rect x="120" y="150" width="10" height="10" fill="#000"/><rect x="130" y="150" width="10" height="10" fill="#000"/><rect x="140" y="150" width="10" height="10" fill="#000"/><rect x="160" y="150" width="10" height="10" fill="#000"/><rect x="200" y="150" width="10" height="10" fill="#000"/><rect x="210" y="150" width="10" height="10" fill="#000"/><rect x="230" y="150" width="10" height="10" fill="#000"/><rect x="240" y="150" width="10" height="10" fill="#000"/><rect x="250" y="150" width="10" height="10" fill="#000"/><rect x="260" y="150" width="10" height="10" fill="#000"/><rect x="100" y="160" width="10" height="10" fill="#000"/><rect x="110" y="160" width="10" height="10" fill="#000"/><rect x="120" y="160" width="10" height="10" fill="#000"/><rect x="130" y="160" width="10" height="10" fill="#000"/><rect x="140" y="160" width="10" height="10" fill="#000"/><rect x="150" y="160" width="10" height="10" fill="#000"/><rect x="170" y="160" width="10" height="10" fill="#000"/><rect x="200" y="160" width="10" height="10" fill="#000"/><rect x="230" y="160" width="10" height="10" fill="#000"/><rect x="240" y="160" width="10" height="10" fill="#000"/><rect x="250" y="160" width="10" height="10" fill="#000"/><rect x="260" y="160" width="10" height="10" fill="#000"/><rect x="270" y="160" width="10" height="10" fill="#000"/><rect x="50" y="170" width="10" height="10" fill="#000"/><rect x="70" y="170" width="10" height="10" fill="#000"/><rect x="110" y="170" width="10" height="10" fill="#000"/><rect x="160" y="170" width="10" height="10" fill="#000"/><rect x="170" y="170" width="10" height="10" fill="#000"/><rect x="210" y="170" width="10" height="10" fill="#000"/><rect x="220" y="170" width="10" height="10" fill="#000"/><rect x="240" y="170" width="10" height="10" fill="#000"/><rect x="260" y="170" width="10" height="10" fill="#000"/><rect x="270" y="170" width="10" height="10" fill="#000"/><rect x="40" y="180" width="10" height="10" fill="#000"/><rect x="50" y="180" width="10" height="10" fill="#000"/><rect x="80" y="180" width="10" height="10" fill="#000"/><rect x="90" y="180" width="10" height="10" fill="#000"/><rect x="100" y="180" width="10" height="10" fill="#000"/><rect x="130" y="180" width="10" height="10" fill="#000"/><rect x="150" y="180" width="10" height="10" fill="#000"/><rect x="160" y="180" width="10" height="10" fill="#000"/><rect x="170" y="180" width="10" height="10" fill="#000"/><rect x="180" y="180" width="10" height="10" fill="#000"/><rect x="210" y="180" width="10" height="10" fill="#000"/><rect x="230" y="180" width="10" height="10" fill="#000"/><rect x="250" y="180" width="10" height="10" fill="#000"/><rect x="280" y="180" width="10" height="10" fill="#000"/><rect x="60" y="190" width="10" height="10" fill="#000"/><rect x="70" y="190" width="10" height="10" fill="#000"/><rect x="110" y="190" width="10" height="10" fill="#000"/><rect x="130" y="190" width="10" height="10" fill="#000"/><rect x="150" y="190" width="10" height="10" fill="#000"/><rect x="160" y="190" width="10" height="10" fill="#000"/><rect x="170" y="190" width="10" height="10" fill="#000"/><rect x="180" y="190" width="10" height="10" fill="#000"/><rect x="220" y="190" width="10" height="10" fill="#000"/><rect x="240" y="190" width="10" height="10" fill="#000"/><rect x="280" y="190" width="10" height="10" fill="#000"/><rect x="70" y="200" width="10" height="10" fill="#000"/><rect x="100" y="200" width="10" height="10" fill="#000"/><rect x="120" y="200" width="10" height="10" fill="#000"/><rect x="130" y="200" width="10" height="10" fill="#000"/><rect x="150" y="200" width="10" height="10" fill="#000"/><rect x="160" y="200" width="10" height="10" fill="#000"/><rect x="170" y="200" width="10" height="10" fill="#000"/><rect x="180" y="200" width="10" height="10" fill="#000"/><rect x="190" y="200" width="10" height="10" fill="#000"/><rect x="200" y="200" width="10" height="10" fill="#000"/><rect x="210" y="200" width="10" height="10" fill="#000"/><rect x="220" y="200" width="10" height="10" fill="#000"/><rect x="230" y="200" width="10" height="10" fill="#000"/><rect x="240" y="200" width="10" height="10" fill="#000"/><rect x="120" y="210" width="10" height="10" fill="#000"/><rect x="160" y="210" width="10" height="10" fill="#000"/><rect x="170" y="210" width="10" height="10" fill="#000"/><rect x="180" y="210" width="10" height="10" fill="#000"/><rect x="200" y="210" width="10" height="10" fill="#000"/><rect x="240" y="210" width="10" height="10" fill="#000"/><rect x="250" y="210" width="10" height="10" fill="#000"/><rect x="260" y="210" width="10" height="10" fill="#000"/><rect x="40" y="220" width="10" height="10" fill="#000"/><rect x="50" y="220" width="10" height="10" fill="#000"/><rect x="60" y="220" width="10" height="10" fill="#000"/><rect x="70" y="220" width="10" height="10" fill="#000"/><rect x="80" y="220" width="10" height="10" fill="#000"/><rect x="90" y="220" width="10" height="10" fill="#000"/><rect x="100" y="220" width="10" height="10" fill="#000"/><rect x="130" y="220" width="10" height="10" fill="#000"/><rect x="160" y="220" width="10" height="10" fill="#000"/><rect x="170" y="220" width="10" height="10" fill="#000"/><rect x="190" y="220" width="10" height="10" fill="#000"/><rect x="200" y="220" width="10" height="10" fill="#000"/><rect x="220" y="220" width="10" height="10" fill="#000"/><rect x="240" y="220" width="10" height="10" fill="#000"/><rect x="250" y="220" width="10" height="10" fill="#000"/><rect x="280" y="220" width="10" height="10" fill="#000"/><rect x="40" y="230" width="10" height="10" fill="#000"/><rect x="100" y="230" width="10" height="10" fill="#000"/><rect x="130" y="230" width="10" height="10" fill="#000"/><rect x="150" y="230" width="10" height="10" fill="#000"/><rect x="200" y="230" width="10" height="10" fill="#000"/><rect x="240" y="230" width="10" height="10" fill="#000"/><rect x="250" y="230" width="10" height="10" fill="#000"/><rect x="280" y="230" width="10" height="10" fill="#000"/><rect x="40" y="240" width="10" height="10" fill="#000"/><rect x="60" y="240" width="10" height="10" fill="#000"/><rect x="70" y="240" width="10" height="10" fill="#000"/><rect x="80" y="240" width="10" height="10" fill="#000"/><rect x="100" y="240" width="10" height="10" fill="#000"/><rect x="130" y="240" width="10" height="10" fill="#000"/><rect x="150" y="240" width="10" height="10" fill="#000"/><rect x="190" y="240" width="10" height="10" fill="#000"/><rect x="200" y="240" width="10" height="10" fill="#000"/><rect x="210" y="240" width="10" height="10" fill="#000"/><rect x="220" y="240" width="10" height="10" fill="#000"/><rect x="230" y="240" width="10" height="10" fill="#000"/><rect x="240" y="240" width="10" height="10" fill="#000"/><rect x="40" y="250" width="10" height="10" fill="#000"/><rect x="60" y="250" width="10" height="10" fill="#000"/><rect x="70" y="250" width="10" height="10" fill="#000"/><rect x="80" y="250" width="10" height="10" fill="#000"/><rect x="100" y="250" width="10" height="10" fill="#000"/><rect x="120" y="250" width="10" height="10" fill="#000"/><rect x="150" y="250" width="10" height="10" fill="#000"/><rect x="160" y="250" width="10" height="10" fill="#000"/><rect x="190" y="250" width="10" height="10" fill="#000"/><rect x="210" y="250" width="10" height="10" fill="#000"/><rect x="220" y="250" width="10" height="10" fill="#000"/><rect x="240" y="250" width="10" height="10" fill="#000"/><rect x="250" y="250" width="10" height="10" fill="#000"/><rect x="260" y="250" width="10" height="10" fill="#000"/><rect x="40" y="260" width="10" height="10" fill="#000"/><rect x="60" y="260" width="10" height="10" fill="#000"/><rect x="70" y="260" width="10" height="10" fill="#000"/><rect x="80" y="260" width="10" height="10" fill="#000"/><rect x="100" y="260" width="10" height="10" fill="#000"/><rect x="140" y="260" width="10" height="10" fill="#000"/><rect x="150" y="260" width="10" height="10" fill="#000"/><rect x="230" y="260" width="10" height="10" fill="#000"/><rect x="270" y="260" width="10" height="10" fill="#000"/><rect x="280" y="260" width="10" height="10" fill="#000"/><rect x="40" y="270" width="10" height="10" fill="#000"/><rect x="100" y="270" width="10" height="10" fill="#000"/><rect x="140" y="270" width="10" height="10" fill="#000"/><rect x="150" y="270" width="10" height="10" fill="#000"/><rect x="180" y="270" width="10" height="10" fill="#000"/><rect x="190" y="270" width="10" height="10" fill="#000"/><rect x="220" y="270" width="10" height="10" fill="#000"/><rect x="230" y="270" width="10" height="10" fill="#000"/><rect x="250" y="270" width="10" height="10" fill="#000"/><rect x="270" y="270" width="10" height="10" fill="#000"/><rect x="40" y="280" width="10" height="10" fill="#000"/><rect x="50" y="280" width="10" height="10" fill="#000"/><rect x="60" y="280" width="10" height="10" fill="#000"/><rect x="70" y="280" width="10" height="10" fill="#000"/><rect x="80" y="280" width="10" height="10" fill="#000"/><rect x="90" y="280" width="10" height="10" fill="#000"/><rect x="100" y="280" width="10" height="10" fill="#000"/><rect x="120" y="280" width="10" height="10" fill="#000"/><rect x="180" y="280" width="10" height="10" fill="#000"/><rect x="200" y="280" width="10" height="10" fill="#000"/><rect x="210" y="280" width="10" height="10" fill="#000"/><rect x="220" y="280" width="10" height="10" fill="#000"/><rect x="230" y="280" width="10" height="10" fill="#000"/><rect x="240" y="280" width="10" height="10" fill="#000"/><rect x="270" y="280" width="10" height="10" fill="#000"/><rect x="280" y="280" width="10" height="10" fill="#000"/><rect x="38" y="38" width="74" height="74" fill="none" stroke="#c2410c" stroke-width="4"/><circle cx="20" cy="20" r="13" fill="#c2410c"/><text x="20" y="25" text-anchor="middle">1</text><rect x="198" y="198" width="54" height="54" fill="none" stroke="#c2410c" stroke-width="4"/><circle cx="270" cy="270" r="13" fill="#c2410c"/><text x="270" y="275" text-anchor="middle">2</text><rect x="118" y="98" width="94" height="14" fill="none" stroke="#c2410c" stroke-width="4"/><circle cx="165" cy="132" r="13" fill="#c2410c"/><text x="165" y="137" text-anchor="middle">3</text><path d="M260 4 H326 V70" fill="none" stroke="#c2410c" stroke-width="4"/><circle cx="306" cy="20" r="13" fill="#c2410c"/><text x="306" y="25" text-anchor="middle">4</text></svg><figcaption class="figcap">Schema – kein scannbarer Code</figcaption></figure><div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Benenne</strong> die markierten Teile. <em>(2 P.)</em></p><div class="row auto-item" data-correct="Positionsmarke" data-solution="Positionsmarke"><label class="q" for="b3-0">Teil 1</label><span class="ctl"><select id="b3-0"><option value="">–</option><option value="Positionsmarke">Positionsmarke</option><option value="Ausrichtungsmuster">Ausrichtungsmuster</option><option value="Taktmuster">Taktmuster</option><option value="Formatinformation">Formatinformation</option><option value="Ruhezone">Ruhezone</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Ausrichtungsmuster" data-solution="Ausrichtungsmuster"><label class="q" for="b3-1">Teil 2</label><span class="ctl"><select id="b3-1"><option value="">–</option><option value="Positionsmarke">Positionsmarke</option><option value="Ausrichtungsmuster">Ausrichtungsmuster</option><option value="Taktmuster">Taktmuster</option><option value="Formatinformation">Formatinformation</option><option value="Ruhezone">Ruhezone</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Taktmuster" data-solution="Taktmuster"><label class="q" for="b3-2">Teil 3</label><span class="ctl"><select id="b3-2"><option value="">–</option><option value="Positionsmarke">Positionsmarke</option><option value="Ausrichtungsmuster">Ausrichtungsmuster</option><option value="Taktmuster">Taktmuster</option><option value="Formatinformation">Formatinformation</option><option value="Ruhezone">Ruhezone</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Ruhezone" data-solution="Ruhezone"><label class="q" for="b3-3">Teil 4</label><span class="ctl"><select id="b3-3"><option value="">–</option><option value="Positionsmarke">Positionsmarke</option><option value="Ausrichtungsmuster">Ausrichtungsmuster</option><option value="Taktmuster">Taktmuster</option><option value="Formatinformation">Formatinformation</option><option value="Ruhezone">Ruhezone</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="b3b"><label for="b3b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> Auf einem QR-Code klebt ein kleiner Aufkleber. <strong>Erkläre</strong>, warum der Code trotzdem gelesen werden kann. <em>(1 P.)</em></label><textarea id="b3b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><p>1 <strong>Positionsmarke</strong> · 2 <strong>Ausrichtungsmuster</strong> · 3 <strong>Taktmuster</strong> · 4 <strong>Ruhezone</strong> <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><p>Der QR-Code enthält zusätzlich <strong>Fehlerkorrekturdaten</strong>. Mit ihnen lassen sich fehlende oder beschädigte Teile wiederherstellen – je nach Stufe etwa 7 % bis 30 % des Codes.</p><p class="hint">Bewertung: 0,5 P. Fehlerkorrektur, 0,5 P. „fehlende Teile werden wiederhergestellt / es gibt zusätzliche Daten“.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Berufe in der Informatik <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jeder Tätigkeit den passenden Ausbildungsberuf <strong>zu</strong>. <em>(2 P.)</em></p><div class="row auto-item stack" data-correct="FI Anwendungsentwicklung" data-solution="FI Anwendungsentwicklung"><label class="q" for="b4-0">testet ein neues Kassenprogramm für einen Supermarkt und behebt Fehler</label><span class="ctl"><select id="b4-0"><option value="">–</option><option value="FI Anwendungsentwicklung">FI Anwendungsentwicklung</option><option value="FI Systemintegration">FI Systemintegration</option><option value="FI Digitale Vernetzung">FI Digitale Vernetzung</option><option value="Kaufmann/-frau für Digitalisierungsmanagement">Kaufmann/-frau für Digitalisierungsmanagement</option><option value="IT-System-Elektroniker/-in">IT-System-Elektroniker/-in</option></select><span class="fb"></span></span></div><div class="row auto-item stack" data-correct="FI Digitale Vernetzung" data-solution="FI Digitale Vernetzung"><label class="q" for="b4-1">vernetzt Maschinen in einer Fabrik und überwacht deren Datenverbindungen</label><span class="ctl"><select id="b4-1"><option value="">–</option><option value="FI Anwendungsentwicklung">FI Anwendungsentwicklung</option><option value="FI Systemintegration">FI Systemintegration</option><option value="FI Digitale Vernetzung">FI Digitale Vernetzung</option><option value="Kaufmann/-frau für Digitalisierungsmanagement">Kaufmann/-frau für Digitalisierungsmanagement</option><option value="IT-System-Elektroniker/-in">IT-System-Elektroniker/-in</option></select><span class="fb"></span></span></div><div class="row auto-item stack" data-correct="Kaufmann/-frau für Digitalisierungsmanagement" data-solution="Kaufmann/-frau für Digitalisierungsmanagement"><label class="q" for="b4-2">führt im eigenen Betrieb eine Software für Rechnungen ein und schult die Kollegen</label><span class="ctl"><select id="b4-2"><option value="">–</option><option value="FI Anwendungsentwicklung">FI Anwendungsentwicklung</option><option value="FI Systemintegration">FI Systemintegration</option><option value="FI Digitale Vernetzung">FI Digitale Vernetzung</option><option value="Kaufmann/-frau für Digitalisierungsmanagement">Kaufmann/-frau für Digitalisierungsmanagement</option><option value="IT-System-Elektroniker/-in">IT-System-Elektroniker/-in</option></select><span class="fb"></span></span></div><div class="row auto-item stack" data-correct="FI Systemintegration" data-solution="FI Systemintegration"><label class="q" for="b4-3">richtet Server und Benutzerkonten im Netzwerk einer Schule ein</label><span class="ctl"><select id="b4-3"><option value="">–</option><option value="FI Anwendungsentwicklung">FI Anwendungsentwicklung</option><option value="FI Systemintegration">FI Systemintegration</option><option value="FI Digitale Vernetzung">FI Digitale Vernetzung</option><option value="Kaufmann/-frau für Digitalisierungsmanagement">Kaufmann/-frau für Digitalisierungsmanagement</option><option value="IT-System-Elektroniker/-in">IT-System-Elektroniker/-in</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="b4b"><label for="b4b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Erläutere</strong>, warum einfache Routineaufgaben in IT-Berufen weniger werden und welche Fähigkeit dadurch wichtiger wird. <em>(1 P.)</em></label><textarea id="b4b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong></p><p>Kassenprogramm testen → <strong>FI Anwendungsentwicklung</strong> · Maschinen vernetzen → <strong>FI Digitale Vernetzung</strong> · Software im eigenen Betrieb einführen → <strong>Kaufmann/-frau für Digitalisierungsmanagement</strong> · Server einrichten → <strong>FI Systemintegration</strong> <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong></p><p>Routine wird zunehmend von Programmen und KI erledigt (Automatisierung). Wichtiger werden z. B. Probleme verstehen und lösen, Ergebnisse prüfen, mit Kunden und im Team arbeiten, Neues lernen.</p><p class="hint">Bewertung: 0,5 P. Begründung (Automatisierung/KI), 0,5 P. passende Fähigkeit.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="3">
+    <h3>Aufgabe 5 – Auswirkungen digitaler Technik <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jede Folge einer Blickrichtung <strong>zu</strong>. <em>(1,5 P.)</em></p><div class="row auto-item stack" data-correct="ökologisch" data-solution="ökologisch"><label class="q" for="b5-0">Für Smartphone-Akkus werden Rohstoffe wie Lithium und Kobalt abgebaut.</label><span class="ctl"><select id="b5-0"><option value="">–</option><option value="gesellschaftlich">gesellschaftlich</option><option value="ökonomisch">ökonomisch</option><option value="ökologisch">ökologisch</option></select><span class="fb"></span></span></div><div class="row auto-item stack" data-correct="ökonomisch" data-solution="ökonomisch"><label class="q" for="b5-1">In Supermärkten ersetzen Selbstbedienungskassen einen Teil der Kassenplätze.</label><span class="ctl"><select id="b5-1"><option value="">–</option><option value="gesellschaftlich">gesellschaftlich</option><option value="ökonomisch">ökonomisch</option><option value="ökologisch">ökologisch</option></select><span class="fb"></span></span></div><div class="row auto-item stack" data-correct="gesellschaftlich" data-solution="gesellschaftlich"><label class="q" for="b5-2">Jugendliche verabreden sich fast nur noch über Messenger.</label><span class="ctl"><select id="b5-2"><option value="">–</option><option value="gesellschaftlich">gesellschaftlich</option><option value="ökonomisch">ökonomisch</option><option value="ökologisch">ökologisch</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1.5" data-id="b5b"><label for="b5b">b) <span class="afb" title="Anforderungsbereich">AFB III</span> Immer mehr Menschen kaufen online statt im Geschäft. <strong>Beurteile</strong> diese Entwicklung: Nenne je eine positive und eine negative Folge und triff ein begründetes Urteil. <em>(1,5 P.)</em></label><textarea id="b5b" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (1,5 P.)</strong></p><p>Rohstoffe → <strong>ökologisch</strong> · Selbstbedienungskassen → <strong>ökonomisch</strong> · Messenger → <strong>gesellschaftlich</strong> <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1,5 P.)</strong></p><p>Positiv z. B.: bequem, große Auswahl, Preise vergleichen, neue Arbeitsplätze in Logistik und IT, auch kleine Firmen erreichen viele Kunden. Negativ z. B.: Geschäfte in der Innenstadt schließen, mehr Lieferverkehr und Verpackungsmüll, Retouren, Daten über das Kaufverhalten. Urteil: begründet abgewogen.</p><p class="hint">Bewertung: 0,5 P. positive Folge, 0,5 P. negative Folge, 0,5 P. begründetes Urteil.</p></div></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>15–14</td><td>13–12</td><td>11–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Informatik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
