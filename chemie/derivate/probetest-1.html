@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Chemie 9 · Ethanol, Essigsäure und Kunststoffe</title>
+<style>
+:root{
+  --bg:#f7f6fb; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#e0dcea;
+  --accent:#7c3aed; --accent-soft:#efe7fd; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+    --accent:#b394f5; --accent-soft:#2c2342; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+  --accent:#b394f5; --accent-soft:#2c2342; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1a1230}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1a1230}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1a1230}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1a1230}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+}
+
+.figwrap{margin:8px 0 12px}
+.figwrap > svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.figwrap.narrow > svg{max-width:420px}
+.figcap{font-size:.9rem;color:var(--muted);text-align:center;margin:4px 0 0}
+.lbl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:22px}
+.lbl-grid .row .q{flex:0 0 auto;font-weight:700}
+.wortliste{margin:6px 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:8px;font-size:.95rem}
+.gaptext{line-height:2;margin:6px 0 10px}
+.gap{display:inline-block;min-width:2.2em;padding:0 6px;border-bottom:2px solid var(--accent);font-weight:700;text-align:center}
+@media print{
+  .lbl-grid .ctl:has(.lines) select,.sel-print-line select{display:none}
+  .lbl-grid .lines,.sel-print-line .lines{display:inline-block;width:11em;vertical-align:bottom}
+  .lbl-grid .lines span,.sel-print-line .lines span{height:1.4em}
+  .figwrap > svg{max-width:15cm}
+}
+:root{--f-line:#3a4150; --f-fill:#ffffff; --f-core:#fde68a; --f-core-s:#b45309; --f-el:#0284c7; --f-out:#dc2626; --f-c:#4b5563; --f-c-hi:#7c3aed; --f-bond:#8b8fa3; --f-weak:#d97706; --f-text:#1f2430; --f-tag:#ffffff; --f-tag-s:#7c3aed; --f-cell:#f3f0fa; --f-bar:#a78bfa; --f-grid:#d8d3e6;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--f-line:#c9ced8; --f-fill:#1d212b; --f-core:#7c5a10; --f-core-s:#fbbf24; --f-el:#38bdf8; --f-out:#f87171; --f-c:#8b95a7; --f-c-hi:#b394f5; --f-bond:#7d8396; --f-weak:#f0a557; --f-text:#e6e8ee; --f-tag:#1d212b; --f-tag-s:#b394f5; --f-cell:#262b38; --f-bar:#7c5fd0; --f-grid:#3a4152;}}
+:root[data-theme="dark"]{--f-line:#c9ced8; --f-fill:#1d212b; --f-core:#7c5a10; --f-core-s:#fbbf24; --f-el:#38bdf8; --f-out:#f87171; --f-c:#8b95a7; --f-c-hi:#b394f5; --f-bond:#7d8396; --f-weak:#f0a557; --f-text:#e6e8ee; --f-tag:#1d212b; --f-tag-s:#b394f5; --f-cell:#262b38; --f-bar:#7c5fd0; --f-grid:#3a4152;}
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--f-line:#3a4150; --f-fill:#ffffff; --f-core:#fde68a; --f-core-s:#b45309; --f-el:#0284c7; --f-out:#dc2626; --f-c:#4b5563; --f-c-hi:#7c3aed; --f-bond:#8b8fa3; --f-weak:#d97706; --f-text:#1f2430; --f-tag:#ffffff; --f-tag-s:#7c3aed; --f-cell:#f3f0fa; --f-bar:#a78bfa; --f-grid:#d8d3e6;}}
+.figrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.figrow svg{width:31%;min-width:150px;max-width:210px;height:auto}
+.cf text{fill:var(--f-text);font:600 14px system-ui,sans-serif}
+.cf .tag circle{fill:var(--f-tag);stroke:var(--f-tag-s);stroke-width:2}
+.cf .tag text{font:700 15px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cf .lead{stroke:var(--f-line);stroke-width:1.3}
+.cf .shell{fill:none;stroke:var(--f-line);stroke-width:1.2;stroke-dasharray:4 4;opacity:.75}
+.cf .core{fill:var(--f-core);stroke:var(--f-core-s);stroke-width:1.5}
+.cf .el{fill:var(--f-el)}
+.cf .el.out{fill:var(--f-out)}
+.cf .atom{fill:var(--f-c);stroke:var(--f-fill);stroke-width:1.2}
+.cf .atom.hi{fill:var(--f-c-hi)}
+.cf .bond{stroke:var(--f-bond);stroke-width:3;stroke-linecap:round}
+.cf .bond.hi{stroke:var(--f-c-hi)}
+.cf .weak{stroke:var(--f-weak);stroke-width:2;stroke-dasharray:4 4}
+.cf .free{fill:var(--f-el);stroke:var(--f-fill);stroke-width:1}
+.cf .cell{fill:var(--f-cell);stroke:var(--f-line);stroke-width:1}
+.cf .cell.mark{stroke:var(--f-tag-s);stroke-width:2.5}
+.cf .hd{font:700 13px system-ui,sans-serif;text-anchor:middle}
+.cf .small{font:500 12px system-ui,sans-serif}
+.cf .axis{stroke:var(--f-line);stroke-width:1.2}
+.cf .grid{stroke:var(--f-grid);stroke-width:1}
+.cf .bar{fill:var(--f-bar);stroke:var(--f-tag-s);stroke-width:1.2}
+.cf .frame{fill:none;stroke:var(--f-line);stroke-width:1.2;stroke-dasharray:3 4;opacity:.6}
+
+:root{--m-c:#374151; --m-h:#f3f4f6; --m-h-s:#6b7280; --m-o:#dc2626; --m-n:#2563eb; --m-bond:#6b7280; --m-plus:#b91c1c; --m-minus:#1d4ed8;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--m-c:#9ca3af; --m-h:#e5e7eb; --m-h-s:#e5e7eb; --m-o:#f87171; --m-n:#60a5fa; --m-bond:#9aa1b2; --m-plus:#f87171; --m-minus:#7cb8f0;}}
+:root[data-theme="dark"]{--m-c:#9ca3af; --m-h:#e5e7eb; --m-h-s:#e5e7eb; --m-o:#f87171; --m-n:#60a5fa; --m-bond:#9aa1b2; --m-plus:#f87171; --m-minus:#7cb8f0;}
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--m-c:#374151; --m-h:#f3f4f6; --m-h-s:#6b7280; --m-o:#dc2626; --m-n:#2563eb; --m-bond:#6b7280; --m-plus:#b91c1c; --m-minus:#1d4ed8;}}
+.om .bd{stroke:var(--m-bond);stroke-width:2.4;stroke-linecap:round}
+.om .bd.ball{stroke-width:4}
+.om .sym{font:700 18px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--f-text)}
+.om .ac{fill:var(--m-c)} .om .ah{fill:var(--m-h);stroke:var(--m-h-s);stroke-width:1.2} .om .ao{fill:var(--m-o)} .om .an{fill:var(--m-n)}
+.om .bsym{font:700 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.om .bsym.h{font-size:11px;fill:#1f2430}
+.om .chg{font:800 18px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.om .lbl{font:800 16px system-ui,sans-serif}
+.om .arrow{stroke:var(--f-line);stroke-width:2.5}
+
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#f7f6fb; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#e0dcea; --accent:#7c3aed; --accent-soft:#efe7fd; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea; --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;}}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Chemie</a> › <a href="./">Ethanol, Essigsäure und Kunststoffe</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Chemie Klasse 9</h1>
+  <p>Leistungskontrolle Derivate der Kohlenwasserstoffe: Stoffklassen, FCKW und Ozonschicht, Gärung, Kunststoffe, Ethanol und Essigsäure</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 15 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <p class="screen-only" style="margin:.5rem 0 0"><strong>Hinweis:</strong> Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff der Lernseite (Vorgriff nach Lehrplan).</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="15" autocomplete="off" onsubmit="return false">
+  <section class="card task zusammen" id="aufgabe-1" data-pts="3">
+    <h3>Aufgabe 1 – Stoffklassen erkennen <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jeden Stoff A bis D seiner Stoffklasse <strong>zu</strong>. <em>(2 P.)</em></p><div class="figwrap"><svg class="cf om" id="lk1-abcd" viewBox="0 0 660 136" role="img" aria-labelledby="lk1-abcd-t"><title id="lk1-abcd-t">Vier Strukturformeln A bis D</title><text class="lbl" x="8" y="22">A</text><line class="bd" x1="50" y1="78" x2="56" y2="78"/><line class="bd" x1="67" y1="67" x2="67" y2="61"/><line class="bd" x1="67" y1="89" x2="67" y2="95"/><line class="bd" x1="78" y1="78" x2="84" y2="78"/><line class="bd" x1="92.5" y1="67" x2="92.5" y2="61"/><line class="bd" x1="97.5" y1="67" x2="97.5" y2="61"/><line class="bd" x1="106" y1="78" x2="112" y2="78"/><line class="bd" x1="134" y1="78" x2="140" y2="78"/><text class="sym" data-e="H" x="39" y="79">H</text><text class="sym" data-e="C" x="67" y="79">C</text><text class="sym" data-e="H" x="67" y="51">H</text><text class="sym" data-e="H" x="67" y="107">H</text><text class="sym" data-e="C" x="95" y="79">C</text><text class="sym" data-e="O" x="123" y="79">O</text><text class="sym" data-e="O" x="95" y="51">O</text><text class="sym" data-e="H" x="151" y="79">H</text><text class="lbl" x="198" y="22">B</text><line class="bd" x1="229" y1="78" x2="235" y2="78"/><line class="bd" x1="246" y1="67" x2="246" y2="61"/><line class="bd" x1="246" y1="89" x2="246" y2="95"/><line class="bd" x1="257" y1="78" x2="263" y2="78"/><line class="bd" x1="285" y1="78" x2="291" y2="78"/><text class="sym" data-e="H" x="218" y="79">H</text><text class="sym" data-e="C" x="246" y="79">C</text><text class="sym" data-e="H" x="246" y="51">H</text><text class="sym" data-e="H" x="246" y="107">H</text><text class="sym" data-e="O" x="274" y="79">O</text><text class="sym" data-e="H" x="302" y="79">H</text><text class="lbl" x="338" y="22">C</text><line class="bd" x1="370" y1="78" x2="376" y2="78"/><line class="bd" x1="387" y1="67" x2="387" y2="61"/><line class="bd" x1="387" y1="89" x2="387" y2="95"/><line class="bd" x1="398" y1="78" x2="404" y2="78"/><line class="bd" x1="415" y1="67" x2="415" y2="61"/><line class="bd" x1="415" y1="89" x2="415" y2="95"/><line class="bd" x1="426" y1="78" x2="432" y2="78"/><line class="bd" x1="443" y1="67" x2="443" y2="61"/><line class="bd" x1="443" y1="89" x2="443" y2="95"/><line class="bd" x1="454" y1="78" x2="460" y2="78"/><text class="sym" data-e="H" x="359" y="79">H</text><text class="sym" data-e="C" x="387" y="79">C</text><text class="sym" data-e="H" x="387" y="51">H</text><text class="sym" data-e="H" x="387" y="107">H</text><text class="sym" data-e="C" x="415" y="79">C</text><text class="sym" data-e="H" x="415" y="51">H</text><text class="sym" data-e="H" x="415" y="107">H</text><text class="sym" data-e="C" x="443" y="79">C</text><text class="sym" data-e="H" x="443" y="51">H</text><text class="sym" data-e="H" x="443" y="107">H</text><text class="sym" data-e="H" x="471" y="79">H</text><text class="lbl" x="508" y="22">D</text><line class="bd" x1="549" y1="78" x2="555" y2="78"/><line class="bd" x1="566" y1="67" x2="566" y2="61"/><line class="bd" x1="566" y1="89" x2="566" y2="95"/><line class="bd" x1="577" y1="78" x2="583" y2="78"/><line class="bd" x1="594" y1="67" x2="594" y2="61"/><line class="bd" x1="594" y1="89" x2="594" y2="95"/><line class="bd" x1="605" y1="78" x2="611" y2="78"/><text class="sym" data-e="H" x="538" y="79">H</text><text class="sym" data-e="C" x="566" y="79">C</text><text class="sym" data-e="H" x="566" y="51">H</text><text class="sym" data-e="H" x="566" y="107">H</text><text class="sym" data-e="C" x="594" y="79">C</text><text class="sym" data-e="H" x="594" y="51">H</text><text class="sym" data-e="H" x="594" y="107">H</text><text class="sym" data-e="Cl" x="622" y="79">Cl</text><line class="grid" x1="190" y1="8" x2="190" y2="130"/><line class="grid" x1="330" y1="8" x2="330" y2="130"/><line class="grid" x1="500" y1="8" x2="500" y2="130"/></svg></div><p class="figcap">Strukturformeln: Jeder Strich ist eine Bindung.</p><div class="row auto-item" data-correct="Alkansäure" data-solution="Alkansäure"><label class="q" for="a1-0">Stoff A</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="Alkan">Alkan</option><option value="Alkanol">Alkanol</option><option value="Alkansäure">Alkansäure</option><option value="Halogenkohlenwasserstoff">Halogenkohlenwasserstoff</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Alkanol" data-solution="Alkanol"><label class="q" for="a1-1">Stoff B</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Alkan">Alkan</option><option value="Alkanol">Alkanol</option><option value="Alkansäure">Alkansäure</option><option value="Halogenkohlenwasserstoff">Halogenkohlenwasserstoff</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Alkan" data-solution="Alkan"><label class="q" for="a1-2">Stoff C</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="Alkan">Alkan</option><option value="Alkanol">Alkanol</option><option value="Alkansäure">Alkansäure</option><option value="Halogenkohlenwasserstoff">Halogenkohlenwasserstoff</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Halogenkohlenwasserstoff" data-solution="Halogenkohlenwasserstoff"><label class="q" for="a1-3">Stoff D</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="Alkan">Alkan</option><option value="Alkanol">Alkanol</option><option value="Alkansäure">Alkansäure</option><option value="Halogenkohlenwasserstoff">Halogenkohlenwasserstoff</option></select><span class="fb"></span></span></div></div>
+    <div class="part"><p>b) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Gib</strong> den Namen von Stoff B <strong>an</strong>. <em>(1 P.)</em></p><div class="row auto-item" data-correct="Methanol" data-solution="Methanol"><label class="q" for="a1-b">Stoff B heißt</label><span class="ctl"><select id="a1-b"><option value="">–</option><option value="Methan">Methan</option><option value="Methanol">Methanol</option><option value="Ethanol">Ethanol</option><option value="Methansäure">Methansäure</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> A: Alkansäure (Carboxygruppe –COOH, Ethansäure) · B: Alkanol (Hydroxygruppe –OH) · C: Alkan (nur C und H, Propan) · D: Halogenkohlenwasserstoff (Chlor-Atom, Chlorethan) <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Methanol CH₃OH – ein C-Atom (Meth-) und die Endung -ol.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – FCKW und Ozonschicht <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(3 P.)</em></p><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">a) FCKW wurden verboten, weil sie leicht brennen und sehr giftig sind.</span><span class="ctl"><label class="opt"><input type="radio" name="a2-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a2-0" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">b) In der Stratosphäre spaltet UV-Strahlung Chlor-Atome aus FCKW-Molekülen ab.</span><span class="ctl"><label class="opt"><input type="radio" name="a2-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a2-1" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">c) Ein einzelnes Chlor-Atom kann viele Ozon-Moleküle zerstören.</span><span class="ctl"><label class="opt"><input type="radio" name="a2-2" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a2-2" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">d) Die Ozonschicht fängt einen großen Teil der UV-Strahlung der Sonne ab.</span><span class="ctl"><label class="opt"><input type="radio" name="a2-3" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a2-3" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">e) Bodennahes Ozon im Sommer ist harmlos, weil es die Ozonschicht auffüllt.</span><span class="ctl"><label class="opt"><input type="radio" name="a2-4" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a2-4" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">f) FCKW werden in der unteren Luftschicht schnell abgebaut.</span><span class="ctl"><label class="opt"><input type="radio" name="a2-5" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a2-5" value="falsch"> falsch</label><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><ul><li>a) <strong>falsch</strong> – FCKW sind unbrennbar und kaum giftig; wegen der Zerstörung der Ozonschicht wurden sie schrittweise verboten (Montreal-Protokoll 1987).</li><li>b) <strong>richtig</strong></li><li>c) <strong>richtig</strong> – das Chlor-Atom wird im Kreislauf nicht verbraucht.</li><li>d) <strong>richtig</strong></li><li>e) <strong>falsch</strong> – bodennahes Ozon ist ein Schadstoff, reizt Augen und Atemwege, und gelangt nicht in die Ozonschicht.</li><li>f) <strong>falsch</strong> – sie sind reaktionsträge und steigen deshalb bis in die Stratosphäre auf.</li></ul><p class="hint">Je richtiger Antwort 0,5 P.</p></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-3" data-pts="4">
+    <h3>Aufgabe 3 – Hefe bei der Arbeit <span class="pkt">(4 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> Hefe vergärt Glucose. <strong>Ergänze</strong> die Reaktionsgleichung: C₆H₁₂O₆ → 2 <span class="gap">(1)</span> + 2 <span class="gap">(2)</span> <em>(1 P.)</em></p><div class="row auto-item" data-correct="C₂H₅OH" data-solution="C₂H₅OH"><label class="q" for="a3-1">Lücke (1)</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="C₂H₅OH">C₂H₅OH</option><option value="CH₃COOH">CH₃COOH</option><option value="H₂O">H₂O</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="CO₂" data-solution="CO₂"><label class="q" for="a3-2">Lücke (2)</label><span class="ctl"><select id="a3-2"><option value="">–</option><option value="CO₂">CO₂</option><option value="O₂">O₂</option><option value="H₂">H₂</option></select><span class="fb"></span></span></div></div>
+    <div class="part open" data-max="1" data-id="a3b"><label for="a3b">b) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Nenne</strong> die Aufgabe der Hefe bei dieser Reaktion. <em>(1 P.)</em></label><textarea id="a3b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div>
+    <div class="part open" data-max="2" data-id="a3c"><label for="a3c">c) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Beschreibe</strong>, wie man das Gas nachweisen kann, das bei dieser Reaktion entsteht. Gib die Beobachtung an. <em>(2 P.)</em></label><textarea id="a3c" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>a) (1 P.)</strong> (1) C₂H₅OH (Ethanol) · (2) CO₂ (Kohlenstoffdioxid) <span class="hint">– je 0,5 P. Probe: links und rechts je 6 C, 12 H, 6 O.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Die Enzyme der Hefe wirken als <strong>Biokatalysator</strong>: Sie ermöglichen bzw. beschleunigen die Reaktion und werden dabei nicht verbraucht.</p></div><div class="eh-part"><p><strong>c) (2 P.)</strong> Das Gas wird (mit einem Glasrohr) in <strong>Kalkwasser</strong> geleitet (1 P.). Das Kalkwasser wird <strong>milchig trüb</strong> – Nachweis für Kohlenstoffdioxid (1 P.).</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Kunststoffe <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> Die Abbildung zeigt den Bau von drei Kunststoffen. <strong>Ordne</strong> jedem Ausschnitt die Kunststoffgruppe <strong>zu</strong> und wähle in der letzten Zeile aus. <em>(2 P.)</em></p><div class="figwrap"><svg class="cf om" id="lk1-xyz" viewBox="0 0 372 156" role="img" aria-labelledby="lk1-xyz-t"><title id="lk1-xyz-t">Drei Ausschnitte aus Kunststoffen X, Y und Z: Linien sind Molekülketten, rote Striche Querverbindungen</title><g class="tag"><circle cx="14" cy="14" r="13"/><text x="14" y="15">X</text></g><polyline points="10,44 14,46.4 18,48.2 22,49 26,48.5 30,47 34,44.7 38,42.2 42,40.2 46,39.1 50,39.2 54,40.5 58,42.6 62,45.1 66,47.3 70,48.7 74,48.9 78,48 82,46.1 86,43.6 90,41.3 94,39.6 98,39 102,39.6 106,41.3 110,43.7" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="10,71 14,70 18,68.1 22,65.7 26,63.4 30,61.6 34,61 38,61.6 42,63.2 46,65.6 50,68 54,70 58,70.9 62,70.7 66,69.3 70,67.1 74,64.6 78,62.5 82,61.2 86,61.1 90,62.2 94,64.2 98,66.7 102,69 106,70.5 110,71" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="10,86.7 14,84.6 18,83.2 22,83.1 26,84.1 30,86.1 34,88.6 38,90.9 42,92.5 46,93 50,92.3 54,90.5 58,88.1 62,85.7 66,83.9 70,83 74,83.4 78,84.9 82,87.2 86,89.6 90,91.7 94,92.9 98,92.8 102,91.6 106,89.5 110,87" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="10,105.4 14,106.8 18,109.1 22,111.6 26,113.6 30,114.8 34,114.8 38,113.7 42,111.6 46,109.1 50,106.9 54,105.4 58,105 62,105.9 66,107.8 70,110.2 74,112.5 78,114.3 82,115 86,114.5 90,112.9 94,110.5 98,108.1 102,106.1 106,105.1 110,105.3" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="10,134.5 14,136.3 18,137 22,136.5 26,134.9 30,132.6 34,130.2 38,128.2 42,127.1 46,127.2 50,128.5 54,130.7 58,133.2 62,135.3 66,136.7 70,136.9 74,135.9 78,134 82,131.5 86,129.2 90,127.6 94,127 98,127.7 102,129.4 106,131.8 110,134.2" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><line x1="18" y1="48.2" x2="18" y2="68.1" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="36" y1="43.5" x2="36" y2="61.1" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="54" y1="40.5" x2="54" y2="70" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="72" y1="49" x2="72" y2="65.9" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="90" y1="41.3" x2="90" y2="62.2" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="108" y1="42.4" x2="108" y2="70.9" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="28" y1="62.4" x2="28" y2="85" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="46" y1="65.6" x2="46" y2="93" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="64" y1="70.1" x2="64" y2="84.7" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="82" y1="61.2" x2="82" y2="87.2" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="100" y1="67.9" x2="100" y2="92.4" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="18" y1="83.2" x2="18" y2="109.1" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="36" y1="89.8" x2="36" y2="114.4" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="54" y1="90.5" x2="54" y2="105.4" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="72" y1="83.1" x2="72" y2="111.4" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="90" y1="91.7" x2="90" y2="112.9" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="108" y1="88.3" x2="108" y2="105" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="28" y1="114.4" x2="28" y2="133.8" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="46" y1="109.1" x2="46" y2="127.2" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="64" y1="106.7" x2="64" y2="136.2" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="82" y1="115" x2="82" y2="131.5" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="100" y1="107" x2="100" y2="128.4" style="stroke:var(--f-out)" stroke-width="2.8"/><g class="tag"><circle cx="139" cy="14" r="13"/><text x="139" y="15">Y</text></g><polyline points="135,44 139,46.4 143,48.2 147,49 151,48.5 155,47 159,44.7 163,42.2 167,40.2 171,39.1 175,39.2 179,40.5 183,42.6 187,45.1 191,47.3 195,48.7 199,48.9 203,48 207,46.1 211,43.6 215,41.3 219,39.6 223,39 227,39.6 231,41.3 235,43.7" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="135,71 139,70 143,68.1 147,65.7 151,63.4 155,61.6 159,61 163,61.6 167,63.2 171,65.6 175,68 179,70 183,70.9 187,70.7 191,69.3 195,67.1 199,64.6 203,62.5 207,61.2 211,61.1 215,62.2 219,64.2 223,66.7 227,69 231,70.5 235,71" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="135,86.7 139,84.6 143,83.2 147,83.1 151,84.1 155,86.1 159,88.6 163,90.9 167,92.5 171,93 175,92.3 179,90.5 183,88.1 187,85.7 191,83.9 195,83 199,83.4 203,84.9 207,87.2 211,89.6 215,91.7 219,92.9 223,92.8 227,91.6 231,89.5 235,87" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="135,105.4 139,106.8 143,109.1 147,111.6 151,113.6 155,114.8 159,114.8 163,113.7 167,111.6 171,109.1 175,106.9 179,105.4 183,105 187,105.9 191,107.8 195,110.2 199,112.5 203,114.3 207,115 211,114.5 215,112.9 219,110.5 223,108.1 227,106.1 231,105.1 235,105.3" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="135,134.5 139,136.3 143,137 147,136.5 151,134.9 155,132.6 159,130.2 163,128.2 167,127.1 171,127.2 175,128.5 179,130.7 183,133.2 187,135.3 191,136.7 195,136.9 199,135.9 203,134 207,131.5 211,129.2 215,127.6 219,127 223,127.7 227,129.4 231,131.8 235,134.2" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><g class="tag"><circle cx="264" cy="14" r="13"/><text x="264" y="15">Z</text></g><polyline points="260,44 264,46.4 268,48.2 272,49 276,48.5 280,47 284,44.7 288,42.2 292,40.2 296,39.1 300,39.2 304,40.5 308,42.6 312,45.1 316,47.3 320,48.7 324,48.9 328,48 332,46.1 336,43.6 340,41.3 344,39.6 348,39 352,39.6 356,41.3 360,43.7" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="260,71 264,70 268,68.1 272,65.7 276,63.4 280,61.6 284,61 288,61.6 292,63.2 296,65.6 300,68 304,70 308,70.9 312,70.7 316,69.3 320,67.1 324,64.6 328,62.5 332,61.2 336,61.1 340,62.2 344,64.2 348,66.7 352,69 356,70.5 360,71" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="260,86.7 264,84.6 268,83.2 272,83.1 276,84.1 280,86.1 284,88.6 288,90.9 292,92.5 296,93 300,92.3 304,90.5 308,88.1 312,85.7 316,83.9 320,83 324,83.4 328,84.9 332,87.2 336,89.6 340,91.7 344,92.9 348,92.8 352,91.6 356,89.5 360,87" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="260,105.4 264,106.8 268,109.1 272,111.6 276,113.6 280,114.8 284,114.8 288,113.7 292,111.6 296,109.1 300,106.9 304,105.4 308,105 312,105.9 316,107.8 320,110.2 324,112.5 328,114.3 332,115 336,114.5 340,112.9 344,110.5 348,108.1 352,106.1 356,105.1 360,105.3" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><polyline points="260,134.5 264,136.3 268,137 272,136.5 276,134.9 280,132.6 284,130.2 288,128.2 292,127.1 296,127.2 300,128.5 304,130.7 308,133.2 312,135.3 316,136.7 320,136.9 324,135.9 328,134 332,131.5 336,129.2 340,127.6 344,127 348,127.7 352,129.4 356,131.8 360,134.2" fill="none" style="stroke:var(--f-c-hi)" stroke-width="2.2"/><line x1="278" y1="47.9" x2="278" y2="62.4" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="330" y1="61.7" x2="330" y2="86" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="294" y1="92.9" x2="294" y2="110.4" style="stroke:var(--f-out)" stroke-width="2.8"/><line x1="346" y1="109.3" x2="346" y2="127.2" style="stroke:var(--f-out)" stroke-width="2.8"/><line class="grid" x1="122" y1="6" x2="122" y2="150"/><line class="grid" x1="247" y1="6" x2="247" y2="150"/></svg></div><p class="figcap">Linien: Molekülketten · rote Striche: Querverbindungen zwischen den Ketten</p><div class="row auto-item" data-correct="Duroplast" data-solution="Duroplast"><label class="q" for="a4-0">Kunststoff X</label><span class="ctl"><select id="a4-0"><option value="">–</option><option value="Thermoplast">Thermoplast</option><option value="Elastomer">Elastomer</option><option value="Duroplast">Duroplast</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Thermoplast" data-solution="Thermoplast"><label class="q" for="a4-1">Kunststoff Y</label><span class="ctl"><select id="a4-1"><option value="">–</option><option value="Thermoplast">Thermoplast</option><option value="Elastomer">Elastomer</option><option value="Duroplast">Duroplast</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Elastomer" data-solution="Elastomer"><label class="q" for="a4-2">Kunststoff Z</label><span class="ctl"><select id="a4-2"><option value="">–</option><option value="Thermoplast">Thermoplast</option><option value="Elastomer">Elastomer</option><option value="Duroplast">Duroplast</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Y" data-solution="Y"><label class="q" for="a4-3">Diesen Kunststoff kann man einschmelzen und neu formen:</label><span class="ctl"><select id="a4-3"><option value="">–</option><option value="X">X</option><option value="Y">Y</option><option value="Z">Z</option></select><span class="fb"></span></span></div></div>
+    <div class="part open" data-max="1" data-id="a4b"><label for="a4b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Begründe</strong>, warum Pfannengriffe aus einem Duroplast hergestellt werden. <em>(1 P.)</em></label><textarea id="a4b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> X: Duroplast (engmaschig vernetzt) · Y: Thermoplast (nicht vernetzt) · Z: Elastomer (weitmaschig vernetzt) · einschmelzbar: Y <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Duroplaste sind engmaschig vernetzt und werden beim Erwärmen nicht weich – der Griff bleibt auch auf dem heißen Herd fest und formstabil.</p></div></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-5" data-pts="2">
+    <h3>Aufgabe 5 – Ethanol und Essigsäure <span class="pkt">(2 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Wähle</strong> die richtige Angabe. <em>(1 P.)</em></p><div class="row auto-item" data-correct="rot" data-solution="rot"><label class="q" for="a5-0">Universalindikator in Speiseessig färbt sich</label><span class="ctl"><select id="a5-0"><option value="">–</option><option value="rot">rot</option><option value="grün">grün</option><option value="blau">blau</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Bakterien und Sauerstoff" data-solution="Bakterien und Sauerstoff"><label class="q" for="a5-1">Essigsäure entsteht aus Ethanol durch</label><span class="ctl"><select id="a5-1"><option value="">–</option><option value="Bakterien und Sauerstoff">Bakterien und Sauerstoff</option><option value="Hefe unter Luftabschluss">Hefe unter Luftabschluss</option><option value="Destillation">Destillation</option></select><span class="fb"></span></span></div></div>
+    <div class="part open" data-max="1" data-id="a5b"><label for="a5b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Erkläre</strong>, warum sich Ethanol mit Wasser mischt, Ethan aber nicht. <em>(1 P.)</em></label><textarea id="a5b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><div class="eh-part"><p><strong>a) (1 P.)</strong> rot (sauer) · Bakterien und Sauerstoff (Essigsäuregärung) <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Ethanol hat eine <strong>Hydroxygruppe</strong> –OH; zwischen ihr und den Wasser-Molekülen wirken starke Anziehungskräfte (Wasserstoffbrücken). Ethan hat nur C- und H-Atome und zieht Wasser-Moleküle kaum an.</p></div></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>15–14</td><td>13–12</td><td>11–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Chemie</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank,.task>blockquote{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  /* opt-in: a task marked class="zusammen" stays whole on one page (figure plus all
+     questions), also as task 1. :not(#_) adds ID weight to beat the #aufgabe-1 rule. */
+  .task.zusammen:not(#_),.task.zusammen:not(#_) .keep,.task.zusammen:not(#_) .part{break-inside:avoid!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list;
+      // a task 1 marked "zusammen" stays whole and gets the shared list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1:not(.zusammen)") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
