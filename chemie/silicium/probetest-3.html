@@ -353,7 +353,10 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
       for (var t = walk.nextNode(); t; t = walk.nextNode()) {
         var el = t.parentElement;
         if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
-        if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) continue;
+        // .print-only text (e.g. "Zur Auswahl: ...") is hidden on screen, where build() also
+        // runs (DOMContentLoaded; headless print-to-pdf fires no beforeprint) - it is printed,
+        // so it counts; otherwise every field got the list again
+        if (!el.closest(".print-only") && (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length)) continue;
         text += t.nodeValue + " ";
       }
       if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
