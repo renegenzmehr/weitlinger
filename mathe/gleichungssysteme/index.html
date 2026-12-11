@@ -860,5 +860,67 @@ svg .tri{fill:var(--warn-soft);stroke:none}
   show(reduce ? last : 0);
 })();
 </script>
+<style>
+/* print of the exercises (rules: lernseiten-werkzeuge/bauauftrag-lernseite.md): squared work area or lines
+   at each task, solutions collected at the end of the exercise section; screen unchanged (.pex is print-only) */
+.pex{display:none}
+@media print{
+  .pex{display:block}
+  .pex-hide,.fill input,.fill .mark,.fill [data-out]{display:none!important}
+  .pex-line{display:inline-block!important;min-width:4.5em;height:1.1em;border-bottom:1px solid #000;vertical-align:baseline}
+  svg.pex-grid{display:block;width:100%;height:auto;max-width:none;margin:6px 0 0}
+  .pex-lines .pex-w{display:block;height:1.8em;border-bottom:1px solid #000}
+  .sol-sammel{margin:.6rem 0 0;font-size:.9rem;border-top:1px dashed #999;padding-top:.4rem}
+  p.sol-sammel{break-before:avoid;break-inside:avoid}
+  .sol-sammel .pex-s{margin:.4rem 0;break-inside:avoid}
+  .sol-sammel .pex-s > b{display:block}
+  .sol-sammel svg{max-width:260px!important}
+  h2,h3{break-after:avoid}
+}
+</style>
+<script>/* print view of the exercises, built once after the page scripts */
+(function () {
+  function q(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function node(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function txt(e) { return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }
+  // squared paper in mm (5 mm squares) as SVG: printed without "background graphics"
+  function grid(rows) {
+    var w = 180, h = rows * 5, s = '<svg class="pex pex-grid" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">', i;
+    for (i = 0; i <= w; i += 5) s += '<line x1="' + i + '" y1="0" x2="' + i + '" y2="' + h + '" stroke="#bbb" stroke-width=".2"/>';
+    for (i = 0; i <= h; i += 5) s += '<line x1="0" y1="' + i + '" x2="' + w + '" y2="' + i + '" stroke="#bbb" stroke-width=".2"/>';
+    return s + "</svg>";
+  }
+  // 1. fill-in tables with data-soll: write-in line instead of the field, solutions after the exercise
+  q(".fill").forEach(function (card) {
+    var ins = q("input[data-soll]", card); if (!ins.length) return;
+    ins.forEach(function (i) { i.insertAdjacentElement("afterend", node("span", "pex pex-line", "")); });
+    card.appendChild(node("p", "pex sol-sammel", "<strong>Lösungen:</strong> " + ins.map(function (i) {
+      return i.getAttribute("aria-label") + ": " + String(i.dataset.soll).replace(".", ",");
+    }).join(" · ")));
+  });
+  // 2. tasks of the exercise section: work area at the task, solutions collected at the end of the section
+  var sec = document.getElementById("uebungen"), ds = q("#uebungen details");
+  if (!sec || !ds.length) return;
+  var parts = [];
+  ds.forEach(function (d, k) {
+    var card = d.closest(".card") || d.parentNode, h = card.previousElementSibling;
+    while (h && h.tagName !== "H3") h = h.previousElementSibling;
+    var title = h ? txt(h).replace(/^(Grundlagen|Grafisch|Rechnerisch|Sachaufgabe|Anwenden|Schwer|[A-ZÄÖÜ][a-zäöüß]+)\s*(?=Aufgabe)/, "") : "Aufgabe " + (k + 1);
+    var task = txt(card).replace(txt(d), "");
+    var words = /begründe|erkläre|beschreibe|entscheide|bewerte/i.test(task) && !/berechne|löse|rechne|bestimme|gib .* an|zeichne/i.test(task);
+    var draw = /zeichn|grafisch|skizz|netz|koordinatensystem/i.test(task + " " + title);
+    var rows = draw ? 22 : task.length > 220 ? 14 : 9;
+    d.classList.add("pex-hide");
+    d.insertAdjacentElement("afterend", words
+      ? node("div", "pex pex-lines", new Array(7).join('<span class="pex-w"></span>'))
+      : node("div", "pex", grid(rows)));
+    var c = d.cloneNode(true), s = c.querySelector("summary"); if (s) s.remove();
+    // the copy must not be picked up by page scripts: no ids, no data-* hooks
+    q("*", c).forEach(function (e) { Array.prototype.slice.call(e.attributes).forEach(function (a) { if (a.name === "id" || a.name.indexOf("data-") === 0) e.removeAttribute(a.name); }); });
+    parts.push('<div class="pex-s"><b>' + title.replace(/</g, "&lt;") + "</b>" + c.innerHTML + "</div>");
+  });
+  sec.appendChild(node("div", "pex sol-sammel", "<strong>Lösungen</strong>" + parts.join("")));
+})();
+</script>
 </body>
 </html>
