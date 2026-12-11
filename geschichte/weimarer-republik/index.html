@@ -323,6 +323,9 @@
     div.sol-sammel { break-inside: auto; }
     .sol-sammel p { margin: .2rem 0; }
     .kq-fig, .kq-q { break-after: avoid; }
+    #kartenuebung { break-inside: avoid; }
+    /* keep map, answer lines, options and solutions of the map exercise on one page */
+    #kartenuebung .figwrap > svg { width: auto; max-width: 100%; max-height: 125mm; }
     .src { break-inside: auto; }
     .src > blockquote { break-inside: avoid; break-after: avoid; }
   }
@@ -505,12 +508,6 @@
   <div class="legend no-print" id="km-legend23"></div>
   <div class="legend no-print" id="km-legend14" hidden></div>
   <div class="infobox" id="km-info" aria-live="polite">Tippe auf ein Gebiet oder einen Namen.</div>
-  <h3>🎯 Übung: Stumme Karte</h3>
-  <p class="kq-q">Auf dieser Karte fehlen die Namen. Welche Gebiete sind mit A bis D markiert?</p>
-  <div class="figwrap wide kq-fig"><svg class="fig km" id="kq-svg" viewBox="0 0 660 610" role="img" aria-label="Stumme Karte Mitteleuropas nach 1919 mit den Buchstaben A bis D"></svg></div>
-  <p class="swipe no-print">↔ Karte seitlich verschieben</p>
-  <div class="kq no-print" id="kq"></div>
-  <p class="no-print"><button type="button" class="btn primary" id="kq-check">Prüfen</button> <span class="score" id="kq-score" aria-live="polite"></span></p>
   <div class="frac" aria-label="Deutschland verliert ein Siebtel der Fläche und ein Zehntel der Bevölkerung">
     <div><strong>Fläche: 1/7 weg</strong><div class="row"><span class="sq on"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span></div></div>
     <div><strong>Bevölkerung: 1/10 weg</strong><div class="row"><span class="pp on">🧍</span><span class="pp">🧍</span><span class="pp">🧍</span><span class="pp">🧍</span><span class="pp">🧍</span><span class="pp">🧍</span><span class="pp">🧍</span><span class="pp">🧍</span><span class="pp">🧍</span><span class="pp">🧍</span></div></div>
@@ -694,6 +691,17 @@
     <tr><td><strong>Putsch</strong></td><td>gewaltsamer Versuch einer kleinen Gruppe, die Macht zu übernehmen</td></tr>
     <tr><td><strong>Präsidialkabinett</strong></td><td>Regierung ohne Mehrheit im Reichstag, gestützt nur auf den Reichspräsidenten</td></tr>
   </table></div>
+</section>
+
+<!-- ============ KARTENÜBUNG (own section, away from the labelled map in section 3) ============ -->
+<section id="kartenuebung">
+  <h2><span class="num">🗺</span> Kartenübung</h2>
+  <h3>🎯 Übung: Stumme Karte</h3>
+  <p class="kq-q">Auf dieser Karte fehlen die Namen. Welche Gebiete sind mit A bis D markiert?</p>
+  <div class="figwrap wide kq-fig"><svg class="fig km" id="kq-svg" viewBox="0 0 660 610" role="img" aria-label="Stumme Karte Mitteleuropas nach 1919 mit den Buchstaben A bis D"></svg></div>
+  <p class="swipe no-print">↔ Karte seitlich verschieben</p>
+  <div class="kq no-print" id="kq"></div>
+  <p class="no-print"><button type="button" class="btn primary" id="kq-check">Prüfen</button> <span class="score" id="kq-score" aria-live="polite"></span></p>
 </section>
 
 <!-- ============ ÜBUNGEN ============ -->
@@ -1116,7 +1124,7 @@
   });
   $("#kq-check").addEventListener("click", function () {
     var sels = $$("#kq select"), n = 0;
-    sels.forEach(function (s) { var ok = s.value === s.getAttribute("data-ok"); if (ok) n++; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok); });
+    sels.forEach(function (s) { var ok = s.value === s.getAttribute("data-ok"); if (ok) n++; s.classList.toggle("ok", ok); s.classList.toggle("bad", s.value !== "" && !ok); });
     $("#kq-score").textContent = n + " von " + sels.length + " richtig" + (n === sels.length ? " – super! 🎉" : "");
   });
   printBlock($("#kq-check").parentNode, "<div class=\"pex-kq\">" + KQ.map(function (q) { return "<p><b>" + q[0] + "</b> <span class=\"blank long\"></span></p>"; }).join("") +
@@ -1190,14 +1198,14 @@
   // ---------- 5) gap text ----------
   $("#gap-check").addEventListener("click", function () {
     var sels = $$("#gap select"), n = 0;
-    sels.forEach(function (s) { var ok = s.value === s.getAttribute("data-ok"); if (ok) n++; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok); });
+    sels.forEach(function (s) { var ok = s.value === s.getAttribute("data-ok"); if (ok) n++; s.classList.toggle("ok", ok); s.classList.toggle("bad", s.value !== "" && !ok); });
     $("#gap-score").textContent = n + " von " + sels.length + " richtig" + (n === sels.length ? " – super! 🎉" : "");
   });
 
   // ---------- 6) fill-in table ----------
   $("#fill-check").addEventListener("click", function () {
     var ins = $$("#fill input"), n = 0;
-    ins.forEach(function (i) { var ok = i.value.replace(/\D/g, "") === i.getAttribute("data-ok"); if (ok) n++; i.classList.toggle("ok", ok); i.classList.toggle("bad", !ok); });
+    ins.forEach(function (i) { var ok = i.value.replace(/\D/g, "") === i.getAttribute("data-ok"); if (ok) n++; i.classList.toggle("ok", ok); i.classList.toggle("bad", i.value.trim() !== "" && !ok); });
     $("#fill-score").textContent = n + " von " + ins.length + " richtig" + (n === ins.length ? " – super! 🎉" : " – schau in die Animation oben.");
   });
 
@@ -1295,7 +1303,8 @@
     function stop() { playing = false; btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
     function tick(now) {
       if (!playing) return;
-      T = Math.min(1, T + (now - last) / opts.dur); last = now;
+      // a frame timestamp may lie before the click time: never let T drop below 0
+      T = clamp(T + (now - last) / opts.dur, 0, 1); last = now;
       show(T);
       if (T >= 1) { stop(); return; }
       requestAnimationFrame(tick);

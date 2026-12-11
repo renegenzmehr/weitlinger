@@ -185,6 +185,7 @@
   .quellen { font-size: .9rem; }
   .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
   footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  .gap-opts, .opt-list, .pq { display: none; }
   @media print {
     nav, .no-print { display: none; }
     body { background: #fff; color: #000; }
@@ -209,6 +210,18 @@
     .sort-btns.long button { display: block; width: 100%; padding: .1rem 0; font-weight: 400; }
     .order-list button { background: none !important; border-color: #999 !important; color: #000 !important; }
     .order-list .ord-num { border: 1px solid #000 !important; background: none !important; color: transparent !important; }
+    /* dropdowns on paper: write-in line plus options; exercise block: lines, solutions at the end */
+    select { display: none !important; }
+    .gap-opts { display: inline; font-size: .9em; }
+    .opt-list { display: block; margin: .3rem 0; font-size: .92rem; font-style: italic; }
+    .lu-fb { display: none; }
+    .lu-row .gap-line { min-width: 12em; }
+    .pq { display: block; }
+    .pq-item { break-inside: avoid; padding: .2rem 0; }
+    .pq-item p { margin: 0 0 .15rem; font-weight: 600; }
+    .pq-lines .wline { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    .pq-sol { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; }
+    .pq-sol p { margin: .2rem 0; }
   }
 </style>
 </head>
@@ -1084,5 +1097,46 @@
 </script>
 <script>/* print: show content of closed <details> (solutions), restore afterwards */
 (function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+<script>/* print: dropdowns as write-in line plus options, questions of the exercise block with lines and the
+   solutions collected at its end (same print rules as geschichte/weimarer-republik) */
+(function () {
+  function q(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function opts(sel) { return q("option", sel).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent.trim(); }); }
+  function span(cls, text) { var e = document.createElement("span"); e.className = cls; e.textContent = text; return e; }
+  // runs of neighbouring dropdowns with the same options get one list; single ones get their options in brackets
+  var sels = q("main select"), i = 0;
+  sels.forEach(function (s) {
+    var line = s.nextElementSibling;
+    // keep the select's own feedback element as its next sibling (page scripts rely on it)
+    if (!line || !line.classList.contains("gap-line")) { line = span("gap-line", ""); s.parentNode.appendChild(line); }
+  });
+  while (i < sels.length) {
+    var key = opts(sels[i]).join("|"), j = i;
+    while (j + 1 < sels.length && opts(sels[j + 1]).join("|") === key && sels[j + 1].closest(".lu-row") && sels[i].closest(".lu-row")) j++;
+    if (j > i) {
+      var row = sels[i].closest(".lu-row"), p = document.createElement("p");
+      p.className = "opt-list"; p.textContent = "Zur Auswahl: " + opts(sels[i]).join(" · ");
+      row.parentNode.insertBefore(p, row);
+    } else {
+      var line2 = sels[i].parentNode.querySelector(".gap-line") === sels[i].nextElementSibling ? sels[i].nextElementSibling : sels[i].parentNode.lastElementChild;
+      line2.insertAdjacentElement("afterend", span("gap-opts", " (" + opts(sels[i]).join(" / ") + ")"));
+    }
+    i = j + 1;
+  }
+  // exercise block "Übungen mit Lösungen": questions with write-in lines, solutions at the end
+  var box = document.getElementById("uebungen"), ds = q("#uebungen details");
+  if (!box || !ds.length) return;
+  var pq = document.createElement("div"), html = "", sol = "";
+  pq.className = "pq";
+  ds.forEach(function (d) {
+    var sum = d.querySelector("summary"), m = sum.textContent.match(/^\s*(\d+\.)/);
+    html += '<div class="pq-item"><p>' + sum.innerHTML + '</p><div class="pq-lines">' + new Array(5).join('<span class="wline"></span>') + "</div></div>";
+    sol += "<p>" + (m ? m[1] + " " : "") + d.querySelector(".loesung").innerHTML + "</p>";
+    d.classList.add("no-print");
+  });
+  pq.innerHTML = html + '<div class="pq-sol"><strong>Lösungen:</strong>' + sol + "</div>";
+  ds[ds.length - 1].insertAdjacentElement("afterend", pq);
+})();
+</script>
 </body>
 </html>
