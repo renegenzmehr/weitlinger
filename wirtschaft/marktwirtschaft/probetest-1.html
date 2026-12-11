@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Wirtschaft 9 · Soziale Marktwirtschaft</title>
+<style>
+:root{
+  --bg:#f3f8f7; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#d9e2e3;
+  --accent:#0f766e; --accent-soft:#ddf3f0; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111a19; --card:#1a2524; --text:#e6e8ee; --muted:#9aa3b5; --line:#2d3e3c;
+    --accent:#5fd4c4; --accent-soft:#163532; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111a19; --card:#1a2524; --text:#e6e8ee; --muted:#9aa3b5; --line:#2d3e3c;
+  --accent:#5fd4c4; --accent-soft:#163532; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#134e4a,#0f766e);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0c1a1c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#0c1a1c}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#0c1a1c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#0c1a1c}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+}
+
+.figwrap{margin:.6rem 0}
+.figwrap > svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.figcap{font-size:.85rem;color:var(--muted);margin:4px 0 0;text-align:center}
+.sv-text{fill:var(--text)}.sv-muted{fill:var(--muted)}.sv-line{stroke:var(--line)}.sv-axis{stroke:var(--muted)}
+.sv-card{fill:var(--card);stroke:var(--line)}.sv-soft{fill:var(--accent-soft)}.sv-acc{fill:var(--accent)}.sv-acc-s{stroke:var(--accent)}
+.sv-cross{stroke:var(--text);stroke-width:3;stroke-linecap:round}
+.sachtext{margin:8px 0 12px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:var(--card)}
+.sachtext h4{margin:0 0 2px;font-size:1.08rem}
+.sachtext .quelle{font-size:.85rem;color:var(--muted);margin:0 0 8px}
+.sachtext p{margin:0 0 8px}
+.sachtext .s{font-size:.78rem;font-weight:700;color:var(--accent);vertical-align:super;margin-right:1px}
+.sachtext .abs{font-weight:700;color:var(--muted);margin-right:4px}
+.vertrag{margin:8px 0 12px;padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-size:.95rem}
+.vertrag h4{margin:0 0 6px}
+.vertrag dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;margin:0}
+.vertrag dt{font-weight:600;color:var(--muted)}
+.vertrag dd{margin:0}
+@media (max-width:480px){.vertrag dl{grid-template-columns:1fr}.vertrag dd{margin-bottom:6px}}
+.material table th,.material table td{text-align:left}
+.print-only{display:none}
+@media print{.print-only{display:block}.zur-auswahl{font-size:.9rem;font-style:italic;margin:2px 0 4px}}
+@media print{
+  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--text:#000;--muted:#444;--line:#999;--accent:#0f766e;--accent-soft:#ddf3f0;--warn:#9a6411;--warn-soft:#fbf1df;--ok:#1d6b3b;--ok-soft:#e5f4ea;--bad:#a3262a;--bad-soft:#fbeaea}
+  .figwrap > svg{max-width:10.5cm}
+  .sachtext,.vertrag{break-inside:avoid}
+  .keyblock{break-inside:avoid}
+  /* tasks whose material and questions belong on one sheet */
+  .print-newpage{break-before:page}
+  .print-newpage .figwrap > svg{max-width:8.5cm}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Wirtschaft</a> › <a href="./">Soziale Marktwirtschaft</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Wirtschaft Klasse 9</h1>
+  <p>Wirtschaftskreislauf, Funktionen des Geldes, Geschäftsfähigkeit, Verbraucherrechte, Ordnungselemente, Kauf im Internet</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 16 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <p class="screen-only" style="margin:.5rem 0 0"><strong>Hinweis:</strong> Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff der Lernseite (Vorgriff nach Lehrplan).</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="16" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="3">
+    <h3>Aufgabe 1 – Geldströme im Wirtschaftskreislauf <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jedem Beispiel den passenden Geldstrom zu (von → an). <em>(3 P.)</em></p><p class="print-only zur-auswahl">Zur Auswahl: Haushalte → Unternehmen · Unternehmen → Haushalte · Haushalte → Staat · Staat → Haushalte · Unternehmen → Staat · Staat → Unternehmen · Haushalte → Banken · Banken → Unternehmen · Unternehmen → Ausland · Ausland → Unternehmen</p><div class="row auto-item" data-correct="Staat → Haushalte" data-solution="Staat → Haushalte"><label class="q" for="a1-0">a) Herr Wolf bekommt Arbeitslosengeld.</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="Haushalte → Unternehmen">Haushalte → Unternehmen</option><option value="Unternehmen → Haushalte">Unternehmen → Haushalte</option><option value="Haushalte → Staat">Haushalte → Staat</option><option value="Staat → Haushalte">Staat → Haushalte</option><option value="Unternehmen → Staat">Unternehmen → Staat</option><option value="Staat → Unternehmen">Staat → Unternehmen</option><option value="Haushalte → Banken">Haushalte → Banken</option><option value="Banken → Unternehmen">Banken → Unternehmen</option><option value="Unternehmen → Ausland">Unternehmen → Ausland</option><option value="Ausland → Unternehmen">Ausland → Unternehmen</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Ausland → Unternehmen" data-solution="Ausland → Unternehmen"><label class="q" for="a1-1">b) Ein Autohersteller aus Sachsen-Anhalt bekommt Geld für Autos, die er nach Polen verkauft.</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Haushalte → Unternehmen">Haushalte → Unternehmen</option><option value="Unternehmen → Haushalte">Unternehmen → Haushalte</option><option value="Haushalte → Staat">Haushalte → Staat</option><option value="Staat → Haushalte">Staat → Haushalte</option><option value="Unternehmen → Staat">Unternehmen → Staat</option><option value="Staat → Unternehmen">Staat → Unternehmen</option><option value="Haushalte → Banken">Haushalte → Banken</option><option value="Banken → Unternehmen">Banken → Unternehmen</option><option value="Unternehmen → Ausland">Unternehmen → Ausland</option><option value="Ausland → Unternehmen">Ausland → Unternehmen</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Haushalte → Staat" data-solution="Haushalte → Staat"><label class="q" for="a1-2">c) Frau Lange zahlt Lohnsteuer.</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="Haushalte → Unternehmen">Haushalte → Unternehmen</option><option value="Unternehmen → Haushalte">Unternehmen → Haushalte</option><option value="Haushalte → Staat">Haushalte → Staat</option><option value="Staat → Haushalte">Staat → Haushalte</option><option value="Unternehmen → Staat">Unternehmen → Staat</option><option value="Staat → Unternehmen">Staat → Unternehmen</option><option value="Haushalte → Banken">Haushalte → Banken</option><option value="Banken → Unternehmen">Banken → Unternehmen</option><option value="Unternehmen → Ausland">Unternehmen → Ausland</option><option value="Ausland → Unternehmen">Ausland → Unternehmen</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Banken → Unternehmen" data-solution="Banken → Unternehmen"><label class="q" for="a1-3">d) Eine Gärtnerei bekommt von der Bank Geld für ein neues Gewächshaus.</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="Haushalte → Unternehmen">Haushalte → Unternehmen</option><option value="Unternehmen → Haushalte">Unternehmen → Haushalte</option><option value="Haushalte → Staat">Haushalte → Staat</option><option value="Staat → Haushalte">Staat → Haushalte</option><option value="Unternehmen → Staat">Unternehmen → Staat</option><option value="Staat → Unternehmen">Staat → Unternehmen</option><option value="Haushalte → Banken">Haushalte → Banken</option><option value="Banken → Unternehmen">Banken → Unternehmen</option><option value="Unternehmen → Ausland">Unternehmen → Ausland</option><option value="Ausland → Unternehmen">Ausland → Unternehmen</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Haushalte → Unternehmen" data-solution="Haushalte → Unternehmen"><label class="q" for="a1-4">e) Familie Yilmaz kauft ein neues Sofa.</label><span class="ctl"><select id="a1-4"><option value="">–</option><option value="Haushalte → Unternehmen">Haushalte → Unternehmen</option><option value="Unternehmen → Haushalte">Unternehmen → Haushalte</option><option value="Haushalte → Staat">Haushalte → Staat</option><option value="Staat → Haushalte">Staat → Haushalte</option><option value="Unternehmen → Staat">Unternehmen → Staat</option><option value="Staat → Unternehmen">Staat → Unternehmen</option><option value="Haushalte → Banken">Haushalte → Banken</option><option value="Banken → Unternehmen">Banken → Unternehmen</option><option value="Unternehmen → Ausland">Unternehmen → Ausland</option><option value="Ausland → Unternehmen">Ausland → Unternehmen</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Unternehmen → Ausland" data-solution="Unternehmen → Ausland"><label class="q" for="a1-5">f) Ein Stahlwerk bezahlt Eisenerz aus Brasilien.</label><span class="ctl"><select id="a1-5"><option value="">–</option><option value="Haushalte → Unternehmen">Haushalte → Unternehmen</option><option value="Unternehmen → Haushalte">Unternehmen → Haushalte</option><option value="Haushalte → Staat">Haushalte → Staat</option><option value="Staat → Haushalte">Staat → Haushalte</option><option value="Unternehmen → Staat">Unternehmen → Staat</option><option value="Staat → Unternehmen">Staat → Unternehmen</option><option value="Haushalte → Banken">Haushalte → Banken</option><option value="Banken → Unternehmen">Banken → Unternehmen</option><option value="Unternehmen → Ausland">Unternehmen → Ausland</option><option value="Ausland → Unternehmen">Ausland → Unternehmen</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>(3 P.)</strong></p><ul><li>a) Herr Wolf bekommt Arbeitslosengeld. → <strong>Staat → Haushalte</strong></li><li>b) Ein Autohersteller aus Sachsen-Anhalt bekommt Geld für Autos, die er nach Polen verkauft. → <strong>Ausland → Unternehmen</strong> – Export</li><li>c) Frau Lange zahlt Lohnsteuer. → <strong>Haushalte → Staat</strong></li><li>d) Eine Gärtnerei bekommt von der Bank Geld für ein neues Gewächshaus. → <strong>Banken → Unternehmen</strong> – Kredit</li><li>e) Familie Yilmaz kauft ein neues Sofa. → <strong>Haushalte → Unternehmen</strong> – Konsumausgaben</li><li>f) Ein Stahlwerk bezahlt Eisenerz aus Brasilien. → <strong>Unternehmen → Ausland</strong> – Import</li></ul><p class="hint">Je richtiger Antwort 0,5 P.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="2">
+    <h3>Aufgabe 2 – Funktionen des Geldes <span class="pkt">(2 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jedem Beispiel die Funktion des Geldes zu, die im Vordergrund steht. <em>(2 P.)</em></p><p class="print-only zur-auswahl">Zur Auswahl: Tauschmittel · Wertmaßstab · Wertaufbewahrungsmittel</p><div class="row auto-item" data-correct="Wertmaßstab" data-solution="Wertmaßstab"><label class="q" for="a2-0">a) Jana vergleicht: Die Jeans kostet 40 €, der Pulli 25 €.</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="Tauschmittel">Tauschmittel</option><option value="Wertmaßstab">Wertmaßstab</option><option value="Wertaufbewahrungsmittel">Wertaufbewahrungsmittel</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Tauschmittel" data-solution="Tauschmittel"><label class="q" for="a2-1">b) Max bezahlt sein Mittagessen in der Mensa.</label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="Tauschmittel">Tauschmittel</option><option value="Wertmaßstab">Wertmaßstab</option><option value="Wertaufbewahrungsmittel">Wertaufbewahrungsmittel</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Wertaufbewahrungsmittel" data-solution="Wertaufbewahrungsmittel"><label class="q" for="a2-2">c) Frau Roth spart seit Jahren für den Führerschein ihrer Tochter.</label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="Tauschmittel">Tauschmittel</option><option value="Wertmaßstab">Wertmaßstab</option><option value="Wertaufbewahrungsmittel">Wertaufbewahrungsmittel</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Tauschmittel" data-solution="Tauschmittel"><label class="q" for="a2-3">d) Ein Gärtner nimmt für seine Blumen Euro statt Kartoffeln.</label><span class="ctl"><select id="a2-3"><option value="">–</option><option value="Tauschmittel">Tauschmittel</option><option value="Wertmaßstab">Wertmaßstab</option><option value="Wertaufbewahrungsmittel">Wertaufbewahrungsmittel</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><div class="eh-part"><p><strong>(2 P.)</strong></p><ul><li>a) Jana vergleicht: Die Jeans kostet 40 €, der Pulli 25 €. → <strong>Wertmaßstab</strong></li><li>b) Max bezahlt sein Mittagessen in der Mensa. → <strong>Tauschmittel</strong></li><li>c) Frau Roth spart seit Jahren für den Führerschein ihrer Tochter. → <strong>Wertaufbewahrungsmittel</strong></li><li>d) Ein Gärtner nimmt für seine Blumen Euro statt Kartoffeln. → <strong>Tauschmittel</strong></li></ul><p class="hint">Je richtiger Antwort 0,5 P.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="4">
+    <h3>Aufgabe 3 – Geschäftsfähigkeit <span class="pkt">(4 P.)</span></h3>
+    <div class="part" data-auto-pts="1"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Entscheide</strong>, ob der Vertrag wirksam, schwebend unwirksam oder unwirksam ist. Die Eltern wissen jeweils nichts davon. <em>(4 P.)</em></p><p class="print-only zur-auswahl">Zur Auswahl: wirksam · schwebend unwirksam · unwirksam</p><div class="row auto-item" data-correct="wirksam" data-solution="wirksam"><label class="q" for="a3-0">a) Nele (12) kauft von ihrem Taschengeld eine Haarspange für 4 € und bezahlt bar.</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="wirksam">wirksam</option><option value="schwebend unwirksam">schwebend unwirksam</option><option value="unwirksam">unwirksam</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="schwebend unwirksam" data-solution="schwebend unwirksam"><label class="q" for="a3-1">b) Kevin (16) bestellt eine Spielkonsole für 450 € und zahlt in zehn Raten.</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="wirksam">wirksam</option><option value="schwebend unwirksam">schwebend unwirksam</option><option value="unwirksam">unwirksam</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="unwirksam" data-solution="unwirksam"><label class="q" for="a3-2">c) Lotta (5) kauft am Kiosk mit eigenem Geld einen Lolli.</label><span class="ctl"><select id="a3-2"><option value="">–</option><option value="wirksam">wirksam</option><option value="schwebend unwirksam">schwebend unwirksam</option><option value="unwirksam">unwirksam</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="wirksam" data-solution="wirksam"><label class="q" for="a3-3">d) Sven (17) bekommt von seinem Onkel ein Buch geschenkt.</label><span class="ctl"><select id="a3-3"><option value="">–</option><option value="wirksam">wirksam</option><option value="schwebend unwirksam">schwebend unwirksam</option><option value="unwirksam">unwirksam</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><div class="eh-part"><p><strong>(4 P.)</strong></p><ul><li>a) Nele (12) kauft von ihrem Taschengeld eine Haarspange für 4 € und bezahlt bar. → <strong>wirksam</strong> – Taschengeldparagraf: sofort vollständig mit Taschengeld bezahlt.</li><li>b) Kevin (16) bestellt eine Spielkonsole für 450 € und zahlt in zehn Raten. → <strong>schwebend unwirksam</strong> – beschränkt geschäftsfähig, Raten nicht vom Taschengeldparagrafen gedeckt; die Eltern müssen genehmigen.</li><li>c) Lotta (5) kauft am Kiosk mit eigenem Geld einen Lolli. → <strong>unwirksam</strong> – unter 7 Jahren geschäftsunfähig – nichtig.</li><li>d) Sven (17) bekommt von seinem Onkel ein Buch geschenkt. → <strong>wirksam</strong> – nur rechtlicher Vorteil.</li></ul><p class="hint">Je richtiger Antwort 1 P.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="2">
+    <h3>Aufgabe 4 – Verbraucherrechte <span class="pkt">(2 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(2 P.)</em></p><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">a) Zeigt sich ein Mangel im ersten Jahr nach dem Kauf, wird vermutet, dass er schon beim Kauf da war.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-0" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">b) Die Gewährleistung ist ein freiwilliges Versprechen des Herstellers.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-1" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">c) Einen fehlerfreien Pulli aus dem Laden muss der Händler immer umtauschen.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-2" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-2" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">d) Die Gewährleistungsfrist beim Kauf neuer Ware beträgt zwei Jahre.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-3" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-3" value="falsch"> falsch</label><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><div class="eh-part"><p><strong>(2 P.)</strong></p><ul><li>a) Zeigt sich ein Mangel im ersten Jahr nach dem Kauf, wird vermutet, dass er schon beim Kauf da war. → <strong>richtig</strong> – Beweislastumkehr beim Kauf vom Händler.</li><li>b) Die Gewährleistung ist ein freiwilliges Versprechen des Herstellers. → <strong>falsch</strong> – Sie ist ein gesetzliches Recht gegenüber dem Verkäufer; freiwillig ist die Garantie.</li><li>c) Einen fehlerfreien Pulli aus dem Laden muss der Händler immer umtauschen. → <strong>falsch</strong> – Umtausch ist nur Kulanz.</li><li>d) Die Gewährleistungsfrist beim Kauf neuer Ware beträgt zwei Jahre. → <strong>richtig</strong></li></ul><p class="hint">Je richtiger Antwort 0,5 P.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="3">
+    <h3>Aufgabe 5 – Ordnungselemente der Sozialen Marktwirtschaft <span class="pkt">(3 P.)</span></h3>
+    <div class="part open" data-max="3" data-id="a5"><label for="a5"><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Nenne</strong> zwei Ordnungselemente der Sozialen Marktwirtschaft. <strong>Erkläre</strong> an einem davon, warum es für die Soziale Marktwirtschaft wichtig ist. <em>(3 P.)</em></label><textarea id="a5" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>(3 P.)</strong></p><p>Je 0,5 P. für zwei Ordnungselemente, z. B. Privateigentum, Vertragsfreiheit, Gewerbefreiheit, Berufsfreiheit, freie Preisbildung, Wettbewerb, Tarifautonomie, soziale Sicherung (1 P.).</p><p>Erklärung (2 P.), z. B. <em>Wettbewerb:</em> Viele Anbieter werben um Kunden, deshalb müssen sie gute Qualität zu günstigen Preisen anbieten (1 P.); der Staat verbietet Preisabsprachen, damit der Wettbewerb nicht ausgeschaltet wird (1 P.). Oder <em>soziale Sicherung:</em> Wer krank, alt oder arbeitslos ist, wird über die Sozialversicherung unterstützt (1 P.); das ist der soziale Ausgleich, der die Marktwirtschaft „sozial“ macht (1 P.).</p><p class="hint">Bewertung: zwei richtige Elemente 1 P.; Erklärung mit Wirkung (1 P.) und Bezug zur Sozialen Marktwirtschaft (1 P.).</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-6" data-pts="2">
+    <h3>Aufgabe 6 – Kauf im Internet <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a6"><p class="fehlertext" style="margin:6px 0 10px;padding:10px 14px;background:var(--accent-soft);border-radius:8px">Aylin (18) bestellt in einem Online-Shop eine Lampe für 60 €. Die Lampe kommt an und funktioniert, aber sie gefällt Aylin nicht. Fünf Tage nach Erhalt schreibt sie dem Shop. Der Shop antwortet: „Umtausch ausgeschlossen!“</p><label for="a6"><span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Beurteile</strong>, ob Aylin die Lampe zurückgeben kann. <strong>Begründe</strong> deine Antwort. <em>(2 P.)</em></label><textarea id="a6" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><div class="eh-part"><p><strong>(2 P.)</strong></p><p>Ja, Aylin kann die Lampe zurückgeben: Bei Käufen im Internet hat sie ein gesetzliches Widerrufsrecht von 14 Tagen ab Erhalt der Ware, ohne Begründung; fünf Tage liegen in der Frist (1 P.). Die Antwort des Shops ändert daran nichts – das gesetzliche Widerrufsrecht kann der Händler nicht ausschließen; Aylin muss den Widerruf erklären und die Lampe zurückschicken (1 P.).</p><p class="hint">Bewertung: Ergebnis mit Widerrufsrecht und 14-Tage-Frist (1 P.); begründet, warum der Ausschluss des Shops nicht gilt (1 P.).</p></div></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <div class="keyblock">
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>16–15</td><td>14–12</td><td>11–10</td><td>9–7</td><td>6–4</td><td>3–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Personen und Firmen in den Aufgaben sind erfunden. Gesetze vereinfacht wie auf der Lernseite.</p>
+  </div>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Wirtschaft</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank,.task>blockquote{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  /* opt-in: a task marked class="zusammen" stays whole on one page (figure plus all
+     questions), also as task 1. :not(#_) adds ID weight to beat the #aufgabe-1 rule. */
+  .task.zusammen:not(#_),.task.zusammen:not(#_) .keep,.task.zusammen:not(#_) .part{break-inside:avoid!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        // .print-only text (e.g. "Zur Auswahl: ...") is hidden on screen, where build() also
+        // runs (DOMContentLoaded; headless print-to-pdf fires no beforeprint) - it is printed,
+        // so it counts; otherwise every field got the list again
+        if (!el.closest(".print-only") && (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length)) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list;
+      // a task 1 marked "zusammen" stays whole and gets the shared list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1:not(.zusammen)") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
