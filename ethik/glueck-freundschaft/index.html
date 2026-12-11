@@ -196,6 +196,30 @@
     #treppe .stufe.off { opacity: 1 !important; }
     #urteil-beispiel.js li.todo { opacity: 1 !important; }
   }
+  /* druck-uebungen:start */
+  /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+  .print-only { display: none; }
+  @media print {
+    .print-only { display: block !important; }
+    span.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .selcheck select, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-box { display: inline-block; width: 1.8em; height: 1.4em; border: 1px solid #000; border-radius: 3px; vertical-align: middle; }
+    .pr-gopts { font-size: .85rem; }
+    .pr-words { border: 1px solid #999; border-radius: 6px; padding: .3rem .6rem; margin: .3rem 0 .5rem; }
+    .cloze { line-height: 2.1; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    div.sol-sammel > strong { display: block; break-after: avoid; }
+  }
+  /* druck-uebungen:end */
 </style>
 </head>
 <body>
@@ -945,6 +969,60 @@
     });
     sels.forEach(function (s) { s.addEventListener("change", function () { s.classList.remove("ok", "bad"); }); });
   });
+
+  // druck-uebungen:start
+  // ---------- print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  (function () {
+    function byDe(a, b) { return a.localeCompare(b, "de", { numeric: true }); }
+    function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function prEsc(t) { return String(t).replace(/­/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+    function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+    function prSammel(ref, parts) {
+      return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(prEsc).join(" · ")));
+    }
+    function letter(el) { var m = el ? el.textContent.match(/^\s*([a-z])\)/) : null; return m ? m[1] + ") " : ""; }
+    function opts(s) { return $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; }); }
+    function answerText(s) { var o = $$("option", s).filter(function (x) { return (x.value || x.textContent) === s.dataset.answer; })[0]; return o ? o.textContent : s.dataset.answer; }
+    // choice buttons: labels as boxes, solutions by item letter
+    $$(".sorter").forEach(function (sorter) {
+      var labels = sorter.dataset.labels.split("|"), items = $$(".sort-item", sorter);
+      items.forEach(function (it) {
+        prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", labels.map(function (l) { return "<span>☐ " + prEsc(l) + "</span>"; }).join("")));
+      });
+      prHint(sorter, "Kreuze bei jedem Beispiel die passende Antwort an.");
+      prSammel(sorter, items.map(function (it, i) { return (letter($("p", it)) || (i + 1) + ". ") + it.dataset.answer; }));
+    });
+    // dropdown exercises: write line (shared word list or options in brackets), number boxes for the order task
+    $$(".selcheck").forEach(function (box) {
+      var sels = $$("select", box), first = opts(sels[0]);
+      var order = first.every(function (o) { return /^\d+$/.test(o); });
+      var shared = !order && sels.length > 1 && sels.every(function (s) { return opts(s).join("|") === first.join("|"); });
+      sels.forEach(function (s, i) {
+        var num = letter(s.closest(".selrow")) ? "" : "<b>(" + (i + 1) + ")</b> ";
+        var field = order ? "<span class=\"pr-box\"></span>" : "<span class=\"pr-line\"></span>";
+        var o = !order && !shared ? " <span class=\"pr-gopts\">(" + opts(s).sort(byDe).map(prEsc).join(" / ") + ")</span>" : "";
+        s.insertAdjacentHTML("beforebegin", "<span class=\"print-only pr-field\">" + (order ? "" : num) + field + o + "</span>");
+      });
+      var ref = $(".check-row", box);
+      prHint(sels[0].closest(".selrow") || $(".cloze", box), order ? "Schreibe die Nummern 1–" + sels.length + " in die Kästchen." :
+        shared ? "Schreibe die passende Lösung aus der Auswahl auf die Linie." : "Schreibe das passende Wort aus der Klammer auf die Linie.");
+      // word list between hint and first row
+      if (shared) box.insertBefore(prEl("p", "print-only pr-words", "<b>Auswahl:</b> " + first.map(prEsc).join(" · ")), sels[0].closest(".selrow"));
+      var parts;
+      if (order) parts = ["von oben nach unten " + sels.map(function (s) { return s.dataset.answer; }).join(" – ")];
+      else parts = sels.map(function (s, i) { return (letter(s.closest(".selrow")) || "(" + (i + 1) + ") ") + answerText(s); });
+      prSammel(ref, parts);
+    });
+    // exercises with solutions: write lines under each question, solutions collected at the end of the section
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (last) prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
 
   // ---------- staircase animation: frame(t) is a pure function of t in [0,1] ----------
   var STEPS = 5, DUR = 12000;

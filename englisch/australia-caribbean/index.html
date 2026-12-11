@@ -251,6 +251,32 @@
   .tests li { margin: .4rem 0; }
   .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
   .pill.fire { background: #c53030; color: #fff; }
+  /* druck-uebungen:start */
+  /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+  .pr-choice, .pr-field, .pr-hint, .pr-words, .pr-write, .pr-block, .sol-sammel { display: none; }
+  @media print {
+    span.print-only, b.print-only, .print-only.pr-field { display: inline !important; }
+    .sort-ex .sol, .sort-ex .sort-btns, .drill select, .drill input[type=text], .drill .mark, .drill .print-ans, .drill .show-sol, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 7em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .fill-table .pr-field { flex: 1 1 auto; }
+    .fill-table .pr-line { width: 92%; }
+    .pr-gopts { font-size: .85rem; }
+    .pr-words { border: 1px solid #999; border-radius: 6px; padding: .3rem .6rem; margin: .3rem 0 .5rem; }
+    .pr-block { break-inside: avoid; }
+    .pr-block ol, .pr-block ul { margin: .3rem 0; padding-left: 1.4rem; }
+    .pr-block li { margin: .35rem 0; break-inside: avoid; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    div.sol-sammel > strong { display: block; break-after: avoid; }
+  }
+  /* druck-uebungen:end */
 
 </style>
 </head>
@@ -1083,6 +1109,69 @@
   var reefSvg = $(".reeffig"), RLAB = { b1: "healthy coral", b2: "warmer water", b3: "coral bleaching", b4: "the coral dies" };
   $("#reef").addEventListener("infoshow", function (e) { reefSvg.setAttribute("data-state", e.detail); $(".r-label", reefSvg).textContent = RLAB[e.detail]; });
   reefSvg.setAttribute("data-state", "b1"); $(".r-label", reefSvg).textContent = RLAB.b1;
+
+  var PR_HINT = {};
+  var PR_EXTRA = [];
+  // druck-uebungen:start
+  // ---------- print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  (function () {
+    function byDe(a, b) { return a.localeCompare(b, "de", { numeric: true }); }
+    function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function prEsc(t) { return String(t).replace(/­/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+    function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+    function prSammel(ref, parts) {
+      return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(prEsc).join(" · ")));
+    }
+    function letter(el) { var m = el ? el.textContent.match(/^\s*([a-z])\)/) : null; return m ? m[1] + ") " : ""; }
+    function alts(f) { return f.getAttribute("data-answer").split("|").join(" / "); }
+    // hint from the screen intro (without score and buttons), unless it describes tapping
+    function intro(ex, tail) {
+      var p = $(":scope > p.no-print", ex), t = p ? Array.prototype.map.call(p.childNodes, function (c) { return c.nodeType === 3 || (c.tagName !== "BUTTON" && !c.classList.contains("score")) ? c.textContent : ""; }).join("").replace(/\s+/g, " ").trim() : "";
+      return PR_HINT[ex.id] || ((t && !/Tippe/.test(t) ? t + " " : "") + tail);
+    }
+    function opts(s) { return $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; }); }
+    // choice buttons: options as boxes, solutions by item letter
+    $$(".sort-ex").forEach(function (ex) {
+      var labels = ex.getAttribute("data-options").split("|");
+      $$(".sort-item", ex).forEach(function (it) {
+        prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", labels.map(function (o) { return "<span>☐ " + prEsc(o) + "</span>"; }).join("")));
+      });
+      prHint(ex, intro(ex, "Kreuze die passende Antwort an."));
+      prSammel(ex, $$(".sort-item", ex).map(function (it, i) { return (letter($("p", it)) || (i + 1) + ". ") + it.dataset.answer; }));
+    });
+    // drills: write lines; selects with their options (one shared list if all selects offer the same words)
+    $$(".drill").forEach(function (ex) {
+      var fields = $$("select[data-answer], input[data-answer]", ex), sels = fields.filter(function (f) { return f.tagName === "SELECT"; });
+      var shared = sels.length > 1 && sels.length === fields.length && sels.every(function (s) { return opts(s).join("|") === opts(sels[0]).join("|"); });
+      var table = ex.classList.contains("fill-table"), n = 0, parts = [];
+      $$(".row", ex).filter(function (r) { return !r.classList.contains("head"); }).forEach(function (row) {
+        var fs = $$("select[data-answer], input[data-answer]", row);
+        if (!fs.length) return;
+        var lab = letter(row), first = $("span", row);
+        fs.forEach(function (f) {
+          var num = !table && !lab ? "<b>(" + (++n) + ")</b> " : "";
+          var o = f.tagName === "SELECT" && !shared ? " <span class=\"pr-gopts\">(" + opts(f).sort(byDe).map(prEsc).join(" / ") + ")</span>" : "";
+          f.insertAdjacentHTML("beforebegin", "<span class=\"print-only pr-field\">" + num + "<span class=\"pr-line\"></span>" + o + "</span>");
+        });
+        if (table) parts.push(first.textContent.trim() + ": " + fs.map(alts).join(" – "));
+        else if (lab) parts.push(lab + fs.map(alts).join(" – "));
+        else fs.forEach(function (f, i) { parts.push("(" + (n - fs.length + i + 1) + ") " + alts(f)); });
+      });
+      if (shared) ex.insertBefore(prEl("p", "print-only pr-words", "<b>Auswahl:</b> " + opts(sels[0]).map(prEsc).join(" · ")), ex.firstChild);
+      prHint(ex, intro(ex, sels.length ? (shared ? "Schreibe die passende Lösung aus der Auswahl auf die Linie." : "Schreibe die passende Lösung aus der Klammer auf die Linie.") : "Fülle die Tabelle aus."));
+      prSammel(ex, parts);
+    });
+    PR_EXTRA.forEach(function (f) { f(prEl, prEsc, prAfter, prHint, prSammel, byDe); });
+    // exercises with solutions: write lines under each question, solutions collected at the end of the section
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (last) prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
 
   checklist("englisch9-australia-caribbean-check");
 
