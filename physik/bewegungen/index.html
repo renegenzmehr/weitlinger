@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bewegungen von Körpern – Geschwindigkeit, Beschleunigung, Kräfte, Anhalteweg</title>
+<style>
+  :root {
+    --bg: #f8f6f4; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #c2410c; --accent-soft: #fdece3;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --blue: #2563a8; --blue-soft: #e4eefa;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e4dcd6;
+    --wire: #3b4252; --glow: #facc15; --core: #8a8f99;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #fb9a62; --accent-soft: #3a241a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --blue: #7fb0f0; --blue-soft: #1b2a40;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2e3442;
+      --wire: #c9cfdb; --glow: #fde047; --core: #6b7280;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #7c2d12, #c2410c 60%, #ea580c); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--blue); background: var(--blue-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .f { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 1.08em; }
+  .big { font-size: 1.25rem; font-weight: 700; text-align: center; margin: .6rem 0; }
+
+  /* Topic map in the overview */
+  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; list-style: none; padding: 0; margin: 1rem 0; }
+  .topics a { display: block; height: 100%; text-decoration: none; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: .6rem .8rem; background: var(--bg); }
+  .topics a b { color: var(--accent); display: block; }
+
+  /* Worked examples: given / wanted / formula / calculation / answer */
+  .calc { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 10px; padding: .7rem 1rem; margin: .8rem 0; background: var(--bg); }
+  .calc h4 { margin: 0 0 .4rem; }
+  .calc p { margin: .15rem 0; }
+  .calc p > b:first-child { display: inline-block; min-width: 6.2rem; color: var(--accent); }
+  .calc .r { font-weight: 700; }
+
+  /* Figures and SVG */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg .mut { fill: var(--muted); }
+  svg .acc { fill: var(--accent); }
+  svg [data-part] { cursor: pointer; }
+  .info { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; background: var(--bg); min-height: 3em; margin-top: .4rem; }
+  .info b { color: var(--accent); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 36rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+
+  /* Sliders and readouts */
+  .ctl { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem .7rem; align-items: center; margin: .6rem 0; }
+  .ctl label { font-weight: 600; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctl output { font-weight: 700; min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .readout { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .readout span { background: var(--accent-soft); border-radius: 8px; padding: .3rem .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+  .tbl-small { font-size: .88rem; margin: .4rem 0; }
+  .tbl-small td, .tbl-small th { padding: .25rem .45rem; text-align: right; }
+
+  /* Buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns, .btnrow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #1a0f08; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select, input[type=number], input[type=text] { font: inherit; font-size: .92rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .35rem; max-width: 100%; }
+  input[type=number] { width: 6.5rem; }
+  .ok > select, .ok > input, select.ok, input.ok { border-color: var(--green); background: var(--green-soft); }
+  .bad > select, .bad > input, select.bad, input.bad { border-color: var(--red); background: var(--red-soft); }
+  .ans { display: none; font-weight: 600; font-size: .88rem; }
+  .print-only, .gap-line, .ord-box { display: none; }
+  .gap-opts { font-size: .85rem; }
+  .solved .ans { display: inline; margin-left: .3rem; }
+  .gap { line-height: 2.3; }
+
+  /* Order exercise */
+  .order { list-style: none; padding: 0; margin: .6rem 0; }
+  .order li { display: flex; gap: .5rem; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; margin: .35rem 0; background: var(--bg); }
+  .order li span { flex: 1; }
+  .order li.ok { border-color: var(--green); background: var(--green-soft); }
+  .order li.bad { border-color: var(--red); background: var(--red-soft); }
+  .order button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; width: 2rem; height: 2rem; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  details .calc { background: var(--card); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (max-width: 560px) { table.fill.narrow { table-layout: fixed; font-size: .85rem; } table.fill.narrow select { width: 100%; font-size: .8rem; padding: .15rem .1rem; } table.fill.narrow td, table.fill.narrow th { padding: .35rem .3rem; overflow-wrap: anywhere; } }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  /* Transformer measurement table: six narrow columns must fit 390 px */
+  table.mt { table-layout: fixed; }
+  table.mt th, table.mt td { padding: .35rem .3rem; text-align: center; font-variant-numeric: tabular-nums; }
+  table.mt input { width: 100%; text-align: center; padding: .2rem .1rem; }
+  table.mt td.ru, table.mt td.rn { font-weight: 700; background: var(--accent-soft); }
+  @media (max-width: 480px) { table.mt { font-size: .82rem; } table.mt input { font-size: .82rem; } }
+  /* Probe-LK list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .calc { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    .ans, .sort-item .sol { display: none !important; }
+    .print-only { display: block !important; }
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .sort-item { break-inside: avoid; }
+    [data-a] select { display: none !important; }
+    h2, h3, p.print-only, .opt-liste { break-after: avoid; }
+    .table-wrap { break-inside: avoid; overflow: visible; }
+    .gap-line { display: inline-block !important; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .mini .gap-line { display: block !important; width: 100%; margin-top: .9rem; }
+    .fill td .gap-line { width: 100%; min-width: 6em; }
+    .fill input { border: 1px solid #000 !important; background: #fff !important; }
+    .order li { background: none; }
+    .ord-box { display: inline-block !important; width: 1.6em; height: 1.6em; border: 1px solid #000; flex: none; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .opt-liste { margin: .3rem 0 .5rem; font-size: .92rem; }
+    .opt-liste ul { margin: .2rem 0; }
+    .anim { border: none; padding: 0; }
+  }
+  /* Pre-emptive topic banner (as on biologie/nervensystem) */
+  :root { --orange: #b8681a; --orange-soft: #fcf0e1; --bike: #2563a8; --car: #c2410c; }
+  @media (prefers-color-scheme: dark) { :root { --orange: #f0a557; --orange-soft: #3a2c1b; --bike: #7fb0f0; --car: #fb9a62; } }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; }
+  .goals li { margin: .3rem 0; }
+  .faust { border: 2px dashed var(--orange); border-radius: 10px; padding: .7rem 1rem; margin: .8rem 0; background: var(--orange-soft); }
+  .faust .tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--orange); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .8rem; margin: .8rem 0; }
+  .steps > div { border: 1px solid var(--border); border-radius: 12px; padding: .7rem .9rem; background: var(--bg); }
+  .steps h4 { margin: 0 0 .3rem; color: var(--accent); }
+  .steps ul, .steps ol { margin: .2rem 0; padding-left: 1.1rem; }
+  .fill input[type=text] { width: 5.5rem; text-align: center; }
+  .anim.big svg { max-width: 40rem; }
+  .ok-line { color: var(--green); font-weight: 700; }
+  .bad-line { color: var(--red); font-weight: 700; }
+  .mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; margin: .8rem 0; }
+  .mini figure { margin: 0; border: 1px solid var(--border); border-radius: 10px; padding: .4rem; background: var(--bg); }
+  .mini figcaption { margin: .2rem 0 .3rem; font-weight: 700; color: var(--text); }
+  .mini select { width: 100%; }
+  .mini .ans { display: none; }
+  .solved .mini .ans, .mini.solved .ans { display: block; margin: .2rem 0 0; }
+  .mini figure.ok { border-color: var(--green); background: var(--green-soft); }
+  .mini figure.bad { border-color: var(--red); background: var(--red-soft); }
+  @media print { .faust { break-inside: avoid; } .mini figure { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Physik</a> › <span>Bewegungen von Körpern</span></div>
+  <h1>🚲 Bewegungen von Körpern</h1>
+  <p>Bewegung beschreiben · Geschwindigkeit · Beschleunigung · Diagramme · Newton'sche Gesetze · Reibung · Anhalteweg – Physik Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#beschreiben">1 Beschreiben</a>
+  <a href="#geschwindigkeit">2 Geschwindigkeit</a>
+  <a href="#beschleunigt">3 Beschleunigung</a>
+  <a href="#diagramme">4 Diagramme</a>
+  <a href="#experiment">5 Experiment</a>
+  <a href="#newton">6 Newton</a>
+  <a href="#fall">7 Freier Fall</a>
+  <a href="#reibung">8 Reibung</a>
+  <a href="#verkehr">9 Straßenverkehr</a>
+  <a href="#uebungen">✎ Test-Training</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Ein Auto fährt an der Ampel los, ein Radfahrer rollt gleichmäßig dahin, ein Ball fällt vom Tisch. Physik beschreibt solche Bewegungen mit wenigen Größen: <strong>Weg</strong>, <strong>Zeit</strong>, <strong>Geschwindigkeit</strong> und <strong>Beschleunigung</strong>. Mit den Gesetzen von Newton erklärst du, <em>warum</em> sich eine Bewegung ändert – und warum ein Auto bei Tempo 50 so viel länger bis zum Stillstand braucht als bei Tempo 30.</p>
+  <p>Laut Lehrplan Physik Sachsen-Anhalt gehört das Thema zum Kompetenzschwerpunkt <strong>„Bewegungen von Körpern untersuchen, beschreiben und vorhersagen“</strong>. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🧭 Bewegungen nach <strong>Bahnform und Bewegungsart</strong> ordnen, das <strong>Modell Punktmasse</strong> und das <strong>Bezugssystem</strong> anwenden → <a href="#beschreiben">Abschnitt 1</a></li>
+    <li>🚀 mit <strong>Geschwindigkeit</strong> und <strong>Beschleunigung</strong> rechnen, die <strong>gleichmäßig beschleunigte Bewegung</strong> beschreiben → <a href="#geschwindigkeit">Abschnitt 2</a> und <a href="#beschleunigt">3</a></li>
+    <li>📈 Informationen aus <strong>s-t- und v-t-Diagrammen</strong> entnehmen → <a href="#diagramme">Abschnitt 4</a></li>
+    <li>🔬 <strong>Experimente</strong> durchführen und auswerten: Bestimmung der Bewegungsart, Untersuchung von Reibungskräften, Messabweichungen → <a href="#experiment">Abschnitt 5</a> und <a href="#reibung">8</a></li>
+    <li>⚖️ die <strong>Newton'schen Gesetze</strong> erläutern und aus einer Bewegungsänderung auf eine Kraft schließen → <a href="#newton">Abschnitt 6</a></li>
+    <li>🍎 die <strong>Gravitationskraft</strong> als beschleunigende Kraft kennen, Galilei und Newton einordnen → <a href="#fall">Abschnitt 7</a></li>
+    <li>🚸 Regeln im <strong>Straßenverkehr</strong> mit Bewegungsgesetzen und Newton begründen → <a href="#verkehr">Abschnitt 9</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit dieser Seite</strong>Starte die Animationen, bewege die Schieber und tippe auf die Grafiken. Jede Übung zeigt dir sofort, ob du richtig liegst. Rechenbeispiele gehen immer gleich: <b>gegeben → gesucht → Formel → Rechnung → Antwort</b>. Leg dir einen Taschenrechner bereit.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben und Rechnungen vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Bahnform und Bewegungsart, v-t-Diagramm auswerten, Anfahren eines Motorrollers berechnen, Anhalteweg mit Faustformeln, Newton und Reibung (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 BEWEGUNG BESCHREIBEN ============ -->
+<section id="beschreiben">
+  <h2><span class="num">1</span> Bewegungen beschreiben</h2>
+  <p>Ein Körper <strong>bewegt sich</strong>, wenn er seine Lage gegenüber einem anderen Körper ändert. Dieser andere Körper ist der <strong>Bezugskörper</strong>. Mit ihm legst du ein <strong>Bezugssystem</strong> fest – zum Beispiel die Straße, den Bahnsteig oder den Zug.</p>
+
+  <h3>Bezugssystem: Ruht der Fahrgast oder bewegt er sich?</h3>
+  <figure class="anim" id="anim-bezug">
+    <div class="a-title">Animation: Zug am Bahnsteig</div>
+    <svg viewBox="0 0 420 170" role="img" aria-label="Zug mit Fahrgast fährt am Bahnsteig vorbei, wahlweise vom Bahnsteig oder aus dem Zug betrachtet"></svg>
+    <div class="btnrow no-print" style="margin:.3rem 0">
+      <button type="button" class="btn" id="bz-bahnsteig" aria-pressed="true">Blick vom Bahnsteig</button>
+      <button type="button" class="btn" id="bz-zug" aria-pressed="false">Blick aus dem Zug</button>
+    </div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <p class="a-cap"></p>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>🚆 Bezugssystem Bahnsteig</h4><p>Der Zug und der Fahrgast bewegen sich. Baum und Bahnsteig ruhen.</p></div>
+    <div class="card"><h4>🪑 Bezugssystem Zug</h4><p>Der Fahrgast <strong>ruht</strong> – er sitzt ja still auf seinem Platz. Bahnsteig und Baum ziehen nach hinten vorbei.</p></div>
+  </div>
+
+  <h3>Modell Punktmasse</h3>
+  <p>Oft kommt es auf Form und Größe eines Körpers nicht an. Dann denkst du dir seine ganze Masse in <strong>einem Punkt</strong> vereint. Das ist das <strong>Modell Punktmasse</strong>. Es passt, wenn der Weg viel länger ist als der Körper und wenn der Körper sich nicht dreht oder verformt.</p>
+
+  <h3>Bahnform und Bewegungsart</h3>
+  <div class="two">
+    <div>
+      <p><strong>Bahnform</strong> = Form der Linie, auf der sich der Körper bewegt:</p>
+      <ul>
+        <li><strong>geradlinig</strong> – Fahrstuhl, Zug auf gerader Strecke</li>
+        <li><strong>kreisförmig</strong> – Karussell, Spitze des Uhrzeigers</li>
+        <li><strong>krummlinig</strong> – geworfener Ball, Kurvenfahrt</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>Bewegungsart</strong> = wie sich die Geschwindigkeit ändert:</p>
+      <ul>
+        <li><strong>gleichförmig</strong> – Geschwindigkeit bleibt gleich</li>
+        <li><strong>beschleunigt</strong> – der Körper wird schneller</li>
+        <li><strong>verzögert</strong> – der Körper wird langsamer (Bremsen)</li>
+      </ul>
+    </div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 420 130" id="bahnen" role="img" aria-label="Drei Bahnformen: geradlinig, kreisförmig, krummlinig">
+      <g data-part="gerade"><rect x="5" y="5" width="130" height="120" fill="transparent"/><line x1="20" y1="70" x2="120" y2="70" stroke="var(--accent)" stroke-width="4"/><circle cx="20" cy="70" r="6" fill="var(--text)"/><path d="M112 62 L124 70 L112 78" fill="none" stroke="var(--accent)" stroke-width="4"/><text x="70" y="115" text-anchor="middle" font-size="14" font-weight="700">geradlinig</text></g>
+      <g data-part="kreis"><rect x="145" y="5" width="130" height="120" fill="transparent"/><circle cx="210" cy="60" r="38" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="248" cy="60" r="6" fill="var(--text)"/><text x="210" y="115" text-anchor="middle" font-size="14" font-weight="700">kreisförmig</text></g>
+      <g data-part="krumm"><rect x="285" y="5" width="130" height="120" fill="transparent"/><path d="M295 95 Q350 -10 405 95" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="295" cy="95" r="6" fill="var(--text)"/><text x="350" y="115" text-anchor="middle" font-size="14" font-weight="700">krummlinig</text></g>
+    </svg>
+    <figcaption>Tippe auf eine Bahnform. Der schwarze Punkt ist der Körper als Punktmasse.</figcaption>
+  </figure>
+  <div class="info" id="bahnen-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf eine Bahnform.</span></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ob sich ein Körper bewegt, hängt vom <strong>Bezugssystem</strong> ab. Eine Bewegung beschreibst du mit <strong>Bahnform</strong> (geradlinig, kreisförmig, krummlinig) und <strong>Bewegungsart</strong> (gleichförmig, beschleunigt, verzögert).</div>
+
+  <h3>🎯 Übung: Ordne die Bewegungen ein</h3>
+  <p class="no-print">Wähle die passende Antwort. <span class="score" id="bb-score" aria-live="polite"></span></p>
+  <div id="bb">
+    <div class="sort-item" data-answer="krummlinig" data-labels="geradlinig|kreisförmig|krummlinig"><p><b>Bahnform:</b> ein Skispringer vom Absprung bis zur Landung</p><div class="sort-btns no-print"></div><div class="sol">Er fliegt einen Bogen – krummlinig.</div></div>
+    <div class="sort-item" data-answer="geradlinig" data-labels="geradlinig|kreisförmig|krummlinig"><p><b>Bahnform:</b> ein Sprinter auf der 100-m-Bahn</p><div class="sort-btns no-print"></div><div class="sol">Die 100-m-Strecke ist gerade – geradlinig.</div></div>
+    <div class="sort-item" data-answer="kreisförmig" data-labels="geradlinig|kreisförmig|krummlinig"><p><b>Bahnform:</b> die Spitze eines Windradflügels</p><div class="sort-btns no-print"></div><div class="sol">Der Flügel dreht sich um die Nabe, seine Spitze läuft im Kreis.</div></div>
+    <div class="sort-item" data-answer="gleichförmig" data-labels="gleichförmig|beschleunigt|verzögert"><p><b>Bewegungsart:</b> ein Auto mit Tempomat, konstant 120 km/h geradeaus</p><div class="sort-btns no-print"></div><div class="sol">Die Geschwindigkeit bleibt gleich – gleichförmig.</div></div>
+    <div class="sort-item" data-answer="beschleunigt" data-labels="gleichförmig|beschleunigt|verzögert"><p><b>Bewegungsart:</b> ein Apfel fällt vom Baum</p><div class="sort-btns no-print"></div><div class="sol">Der Apfel wird beim Fallen immer schneller.</div></div>
+    <div class="sort-item" data-answer="verzögert" data-labels="gleichförmig|beschleunigt|verzögert"><p><b>Bewegungsart:</b> ein Radfahrer bremst vor der roten Ampel</p><div class="sort-btns no-print"></div><div class="sol">Er wird langsamer – verzögert.</div></div>
+    <div class="sort-item" data-answer="ja" data-labels="ja|nein"><p><b>Punktmasse?</b> ein Auto auf der Fahrt von Magdeburg nach Berlin</p><div class="sort-btns no-print"></div><div class="sol">Ja: Der Weg (rund 150 km) ist riesig im Vergleich zur Länge des Autos.</div></div>
+    <div class="sort-item" data-answer="nein" data-labels="ja|nein"><p><b>Punktmasse?</b> ein Auto beim Einparken in eine enge Lücke</p><div class="sort-btns no-print"></div><div class="sol">Nein: Hier kommt es genau auf Länge, Breite und Drehung des Autos an.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 GESCHWINDIGKEIT ============ -->
+<section id="geschwindigkeit">
+  <h2><span class="num">2</span> Geschwindigkeit</h2>
+  <p>Die <strong>Geschwindigkeit <span class="f">v</span></strong> gibt an, welchen Weg ein Körper in einer bestimmten Zeit zurücklegt (laut Lehrplan schon Thema in Klasse 7/8 – hier zur Wiederholung).</p>
+  <p class="big"><span class="f">v</span> = <span class="f">s</span> / <span class="f">t</span></p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Größe</th><th>Formelzeichen</th><th>Einheit</th></tr>
+    <tr><td>Weg</td><td class="f">s</td><td>Meter (m), Kilometer (km)</td></tr>
+    <tr><td>Zeit</td><td class="f">t</td><td>Sekunde (s), Stunde (h)</td></tr>
+    <tr><td>Geschwindigkeit</td><td class="f">v</td><td>Meter pro Sekunde (m/s), Kilometer pro Stunde (km/h)</td></tr>
+  </table>
+  </div>
+
+  <h3>Umrechnen: km/h ↔ m/s</h3>
+  <p>1 km/h = 1000 m / 3600 s. Deshalb gilt: <strong>km/h → m/s: durch 3,6 teilen</strong> und <strong>m/s → km/h: mal 3,6 nehmen</strong>.</p>
+  <figure style="margin:.6rem 0">
+    <svg viewBox="0 0 420 70" role="img" aria-label="Umrechnung: km/h geteilt durch 3,6 ergibt m/s, m/s mal 3,6 ergibt km/h">
+      <rect x="10" y="15" width="110" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="65" y="41" text-anchor="middle" font-size="16" font-weight="700">km/h</text>
+      <rect x="300" y="15" width="110" height="40" rx="8" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/><text x="355" y="41" text-anchor="middle" font-size="16" font-weight="700">m/s</text>
+      <path d="M126 28 H290" stroke="var(--text)" stroke-width="2" marker-end="url(#pf)"/><text x="210" y="22" text-anchor="middle" font-size="13">: 3,6</text>
+      <path d="M294 44 H130" stroke="var(--text)" stroke-width="2" marker-end="url(#pf)"/><text x="210" y="62" text-anchor="middle" font-size="13">· 3,6</text>
+      <defs><marker id="pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--text)"/></marker></defs>
+    </svg>
+  </figure>
+  <div class="ctl no-print" style="grid-template-columns:auto 1fr auto">
+    <label for="um-kmh">Geschwindigkeit</label><input type="range" id="um-kmh" min="0" max="200" step="1" value="50"><output id="um-o"></output>
+  </div>
+  <div class="readout" aria-live="polite"><span id="um-out"></span></div>
+
+  <h3>Größenordnungen aus dem Alltag</h3>
+  <div class="table-wrap">
+  <table class="tbl-small" style="max-width:34rem">
+    <tr><th style="text-align:left">Bewegung</th><th>in km/h</th><th>in m/s</th></tr>
+    <tr><td style="text-align:left">Fußgänger</td><td>5</td><td>1,4</td></tr>
+    <tr><td style="text-align:left">Radfahrer</td><td>18</td><td>5</td></tr>
+    <tr><td style="text-align:left">Auto innerorts</td><td>50</td><td>13,9</td></tr>
+    <tr><td style="text-align:left">Auto auf der Autobahn (Richtgeschwindigkeit)</td><td>130</td><td>36,1</td></tr>
+    <tr><td style="text-align:left">ICE</td><td>300</td><td>83,3</td></tr>
+  </table>
+  </div>
+
+  <h3>Rechenbeispiel</h3>
+  <div class="calc">
+    <h4>Beispiel: Sprint im Sportunterricht</h4>
+    <p><b>Gegeben:</b> <span class="g">s = 100 m</span>; <span class="g">t = 16 s</span></p>
+    <p><b>Gesucht:</b> Geschwindigkeit <span class="f">v</span> in m/s und km/h</p>
+    <p><b>Formel:</b> <span class="f">v</span> = <span class="f">s</span> / <span class="f">t</span></p>
+    <p><b>Rechnung:</b> <span class="f">v</span> = 100 m / 16 s = 6,25 m/s; 6,25 · 3,6 = 22,5 km/h</p>
+    <p><b>Antwort:</b> Du läufst mit <span class="r">v = 6,25 m/s</span>, das sind <span class="r">v = 22,5 km/h</span> (Durchschnittsgeschwindigkeit).</p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><span class="f">v</span> = <span class="f">s</span> / <span class="f">t</span>. Von km/h nach m/s teilst du durch 3,6 – von m/s nach km/h nimmst du mal 3,6.</div>
+
+  <h3>🎯 Übung: Rechne um</h3>
+  <p class="no-print">Trage das Ergebnis ein (Komma erlaubt). <span class="score" id="um-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="umt">
+    <tr><th>gegeben</th><th>gesucht</th><th>Ergebnis</th></tr>
+    <tr><td>36 km/h</td><td>in m/s</td><td data-num="10"><input type="text" inputmode="decimal" aria-label="36 km/h in m/s"></td></tr>
+    <tr><td>90 km/h</td><td>in m/s</td><td data-num="25"><input type="text" inputmode="decimal" aria-label="90 km/h in m/s"></td></tr>
+    <tr><td>72 km/h</td><td>in m/s</td><td data-num="20"><input type="text" inputmode="decimal" aria-label="72 km/h in m/s"></td></tr>
+    <tr><td>15 m/s</td><td>in km/h</td><td data-num="54"><input type="text" inputmode="decimal" aria-label="15 m/s in km/h"></td></tr>
+    <tr><td>30 m/s</td><td>in km/h</td><td data-num="108"><input type="text" inputmode="decimal" aria-label="30 m/s in km/h"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="umt-check">Prüfen</button><button type="button" class="btn" id="umt-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 3 BESCHLEUNIGUNG ============ -->
+<section id="beschleunigt">
+  <h2><span class="num">3</span> Gleichförmig oder beschleunigt?</h2>
+  <p>Ein <strong>Radfahrer</strong> fährt mit gleichbleibend 5 m/s (18 km/h) an der Ampel vorbei. Genau in diesem Moment fährt daneben ein <strong>Auto</strong> los. Es wird jede Sekunde um 1 m/s schneller. Wer liegt nach 10 Sekunden vorn?</p>
+  <figure class="anim big" id="anim-wettrennen">
+    <div class="a-title">Animation: Rad gegen Auto</div>
+    <svg viewBox="0 0 420 482" role="img" aria-label="Radfahrer und Auto auf einer Straße, darunter das s-t-Diagramm und das v-t-Diagramm, die mitgezeichnet werden"></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <div class="readout" aria-live="polite"><span id="wr-t"></span><span id="wr-rad" style="color:var(--bike)"></span><span id="wr-auto" style="color:var(--car)"></span></div>
+    <p class="a-cap"></p>
+  </figure>
+
+  <div class="grid">
+    <div class="card"><h4 style="color:var(--bike)">🚲 Gleichförmige Bewegung</h4><p>Die Geschwindigkeit bleibt gleich. In gleichen Zeiten legt der Körper gleiche Wege zurück.</p><p class="big"><span class="f">s</span> = <span class="f">v</span> · <span class="f">t</span></p><p>s-t-Diagramm: <strong>Gerade</strong> durch den Ursprung. v-t-Diagramm: <strong>waagerechte</strong> Linie.</p></div>
+    <div class="card"><h4 style="color:var(--car)">🚗 Gleichmäßig beschleunigte Bewegung</h4><p>Die Geschwindigkeit wächst in jeder Sekunde um denselben Betrag. Start aus dem Stand:</p><p class="big"><span class="f">v</span> = <span class="f">a</span> · <span class="f">t</span> &nbsp; <span class="f">s</span> = ½ · <span class="f">a</span> · <span class="f">t</span>²</p><p>s-t-Diagramm: <strong>Parabel</strong>. v-t-Diagramm: <strong>steigende Gerade</strong>.</p></div>
+  </div>
+
+  <h3>Die Beschleunigung</h3>
+  <p>Die <strong>Beschleunigung <span class="f">a</span></strong> gibt an, wie schnell sich die Geschwindigkeit ändert:</p>
+  <p class="big"><span class="f">a</span> = Δ<span class="f">v</span> / Δ<span class="f">t</span> &nbsp; Einheit: m/s²</p>
+  <p>Δ (Delta) heißt „Änderung“. Das Auto in der Animation hat <span class="f">a</span> = 1 m/s²: Es wird in jeder Sekunde um 1 m/s schneller. Beim <strong>Bremsen</strong> nimmt die Geschwindigkeit ab – das heißt <strong>Verzögerung</strong> oder Bremsverzögerung.</p>
+
+  <h3>Rechenbeispiele</h3>
+  <div class="calc">
+    <h4>Beispiel 1: Beschleunigung eines Autos</h4>
+    <p><b>Gegeben:</b> Start aus dem Stand; <span class="g">v = 100 km/h</span> ≈ 27,8 m/s nach <span class="g">t = 10 s</span></p>
+    <p><b>Gesucht:</b> Beschleunigung <span class="f">a</span></p>
+    <p><b>Formel:</b> <span class="f">a</span> = Δ<span class="f">v</span> / Δ<span class="f">t</span></p>
+    <p><b>Rechnung:</b> <span class="f">a</span> = 27,8 m/s / 10 s ≈ 2,8 m/s²</p>
+    <p><b>Antwort:</b> Das Auto beschleunigt mit <span class="r">a ≈ 2,8 m/s²</span>.</p>
+  </div>
+  <div class="calc">
+    <h4>Beispiel 2: Motorrad fährt an</h4>
+    <p><b>Gegeben:</b> Start aus dem Stand; <span class="g">a = 4 m/s²</span>; <span class="g">t = 5 s</span></p>
+    <p><b>Gesucht:</b> Geschwindigkeit <span class="f">v</span> und Weg <span class="f">s</span> nach 5 s</p>
+    <p><b>Formel:</b> <span class="f">v</span> = <span class="f">a</span> · <span class="f">t</span>; <span class="f">s</span> = ½ · <span class="f">a</span> · <span class="f">t</span>²</p>
+    <p><b>Rechnung:</b> <span class="f">v</span> = 4 m/s² · 5 s = 20 m/s = 72 km/h; <span class="f">s</span> = ½ · 4 m/s² · (5 s)² = ½ · 4 · 25 m = 50 m</p>
+    <p><b>Antwort:</b> Nach 5 s fährt das Motorrad <span class="r">v = 20 m/s</span> (72 km/h) und hat <span class="r">s = 50 m</span> zurückgelegt.</p>
+  </div>
+  <div class="calc">
+    <h4>Beispiel 3: Gleichförmige Fahrt</h4>
+    <p><b>Gegeben:</b> <span class="g">v = 18 km/h</span> = 5 m/s; <span class="g">t = 2 min</span> = 120 s</p>
+    <p><b>Gesucht:</b> Weg <span class="f">s</span></p>
+    <p><b>Formel:</b> <span class="f">s</span> = <span class="f">v</span> · <span class="f">t</span></p>
+    <p><b>Rechnung:</b> <span class="f">s</span> = 5 m/s · 120 s = 600 m</p>
+    <p><b>Antwort:</b> Der Radfahrer fährt in 2 Minuten <span class="r">s = 600 m</span>.</p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Gleichförmig: <span class="f">v</span> bleibt gleich, <span class="f">s</span> = <span class="f">v</span> · <span class="f">t</span>. Gleichmäßig beschleunigt aus dem Stand: <span class="f">v</span> = <span class="f">a</span> · <span class="f">t</span> und <span class="f">s</span> = ½ · <span class="f">a</span> · <span class="f">t</span>². Die Beschleunigung <span class="f">a</span> = Δ<span class="f">v</span> / Δ<span class="f">t</span> hat die Einheit m/s².</div>
+
+  <h3>🎯 Übung: Lückentext</h3>
+  <p class="no-print">Wähle die passenden Wörter. Die Animation oben hilft dir. <span class="score" id="gap-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="gap">
+    Bei einer gleichförmigen Bewegung bleibt die <span data-a="Geschwindigkeit" data-opts="Geschwindigkeit|Beschleunigung|Strecke"></span> gleich.
+    Im s-t-Diagramm ergibt sie eine <span data-a="Gerade" data-opts="Gerade|Parabel|waagerechte Linie"></span>.
+    Das Auto fährt aus dem Stand mit <span class="f">a</span> = 1 m/s² los. Nach 4 s fährt es <span data-a="4 m/s" data-opts="4 m/s|8 m/s|16 m/s"></span> und hat <span data-a="8 m" data-opts="4 m|8 m|16 m"></span> zurückgelegt.
+    Nach 10 s hat das Auto <span data-a="einen gleich langen Weg" data-opts="einen halb so langen Weg|einen gleich langen Weg|einen doppelt so langen Weg"></span> zurückgelegt wie der Radfahrer.
+    Doppelte Zeit bedeutet beim Auto einen <span data-a="viermal so langen" data-opts="doppelt so langen|viermal so langen|gleich langen"></span> Weg.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="gap-check">Prüfen</button><button type="button" class="btn" id="gap-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 4 DIAGRAMME ============ -->
+<section id="diagramme">
+  <h2><span class="num">4</span> Diagramme lesen</h2>
+  <p>Im <strong>s-t-Diagramm</strong> steht der Weg nach oben, im <strong>v-t-Diagramm</strong> die Geschwindigkeit. Achte immer zuerst auf die <strong>Achsenbeschriftung</strong> – eine waagerechte Linie bedeutet im s-t-Diagramm etwas ganz anderes als im v-t-Diagramm.</p>
+  <div class="box achtung"><strong class="label">⚠ Typischer Fehler</strong>Waagerechte Linie im <strong>s-t-Diagramm</strong>: Der Weg ändert sich nicht – der Körper <strong>ruht</strong>. Waagerechte Linie im <strong>v-t-Diagramm</strong>: Die Geschwindigkeit bleibt gleich – der Körper fährt <strong>gleichförmig</strong>.</div>
+
+  <h3>🎯 Übung: Welche Bewegung zeigt das Diagramm?</h3>
+  <p class="no-print">Wähle unter jedem Diagramm die Bewegungsart. <span class="score" id="dg-score" aria-live="polite"></span></p>
+  <div class="mini" id="dg"></div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="dg-check">Prüfen</button><button type="button" class="btn" id="dg-solve">Lösung zeigen</button></div>
+
+  <h3>Werte aus einem v-t-Diagramm ablesen</h3>
+  <p>Eine Straßenbahn fährt von einer Haltestelle zur nächsten. Das Diagramm zeigt ihre Geschwindigkeit. Tippe auf einen Abschnitt.</p>
+  <figure>
+    <svg viewBox="0 0 420 250" id="tram" role="img" aria-label="v-t-Diagramm einer Straßenbahn: in 5 s von 0 auf 10 m/s, dann 10 s lang 10 m/s, dann in 4 s Bremsen auf 0"></svg>
+    <figcaption>v-t-Diagramm der Straßenbahn (vereinfacht). Abschnitt A: Anfahren, B: gleichförmige Fahrt, C: Bremsen.</figcaption>
+  </figure>
+  <div class="info" id="tram-info" aria-live="polite"><span class="no-print">👆 Tippe auf Abschnitt A, B oder C.</span></div>
+  <div class="box tipp"><strong class="label">💡 Weg aus dem v-t-Diagramm</strong>Bei gleichförmiger Fahrt ist der Weg <span class="f">s</span> = <span class="f">v</span> · <span class="f">t</span> – im Diagramm ist das die <strong>Rechteckfläche</strong> unter der Linie.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Erst die Achsen lesen, dann die Form: Im v-t-Diagramm bedeutet „steigt“ beschleunigt, „waagerecht“ gleichförmig und „fällt“ verzögert. Die Beschleunigung ist <span class="f">a</span> = Δ<span class="f">v</span> / Δ<span class="f">t</span> eines Abschnitts.</div>
+
+  <h3>🎯 Übung: Lies ab und rechne</h3>
+  <p class="no-print">Nutze das Straßenbahn-Diagramm. <span class="score" id="tr-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="trt">
+    <tr><th>Frage</th><th>Ergebnis</th></tr>
+    <tr><td>Geschwindigkeit nach 3 s in m/s</td><td data-num="6"><input type="text" inputmode="decimal" aria-label="Geschwindigkeit nach 3 s"></td></tr>
+    <tr><td>Beschleunigung in Abschnitt A in m/s²</td><td data-num="2"><input type="text" inputmode="decimal" aria-label="Beschleunigung in A"></td></tr>
+    <tr><td>Weg in Abschnitt B in m</td><td data-num="100"><input type="text" inputmode="decimal" aria-label="Weg in B"></td></tr>
+    <tr><td>Bremsverzögerung in Abschnitt C in m/s²</td><td data-num="2.5"><input type="text" inputmode="decimal" aria-label="Bremsverzögerung in C"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="trt-check">Prüfen</button><button type="button" class="btn" id="trt-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 5 EXPERIMENT BEWEGUNGSART ============ -->
+<section id="experiment">
+  <h2><span class="num">5</span> Experiment: Bestimmung der Bewegungsart</h2>
+  <p><b>Frage:</b> Wie bewegt sich ein Wagen, der eine leicht geneigte Fahrbahn hinabrollt – gleichförmig oder gleichmäßig beschleunigt?</p>
+  <div class="steps">
+    <div><h4>1 Planen</h4>
+      <ul><li><b>Vermutung:</b> Der Wagen wird immer schneller.</li>
+      <li><b>Geräte:</b> Fahrbahn mit Klotz zum Neigen, Wagen, Maßband, Stoppuhr (besser: Lichtschranke oder Handy-Video)</li>
+      <li><b>Idee:</b> Für mehrere Wege <span class="f">s</span> die Zeit <span class="f">t</span> messen – immer aus dem Stand.</li></ul></div>
+    <div><h4>2 Durchführen</h4>
+      <ol><li>Fahrbahn leicht neigen, Startpunkt markieren.</li>
+      <li>Marken bei 0,25 m, 0,50 m, 1,00 m und 1,50 m setzen.</li>
+      <li>Wagen loslassen (nicht anschieben) und die Zeit bis zur Marke messen.</li>
+      <li>Jede Messung dreimal, dann den Mittelwert bilden.</li></ol></div>
+    <div><h4>3 Auswerten</h4>
+      <ul><li>Für jede Zeile <span class="f">s</span> / <span class="f">t</span> und <span class="f">s</span> / <span class="f">t</span>² berechnen.</li>
+      <li>Ist <span class="f">s</span> / <span class="f">t</span> gleich → gleichförmig.</li>
+      <li>Ist <span class="f">s</span> / <span class="f">t</span>² gleich → gleichmäßig beschleunigt, und <span class="f">a</span> = 2 · <span class="f">s</span> / <span class="f">t</span>².</li></ul></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 420 150" id="fahrbahn" role="img" aria-label="Geneigte Fahrbahn mit Wagen, Marken bei 0,25 m, 0,5 m, 1 m und 1,5 m, Lichtschranke und Handy-Kamera">
+      <path d="M20 40 L400 120" stroke="var(--wire)" stroke-width="5"/>
+      <path d="M20 40 L20 130 L400 130 L400 120" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <rect x="10" y="44" width="22" height="86" fill="var(--core)" opacity=".6"/>
+      <g data-part="wagen" transform="translate(40 44) rotate(12)"><rect x="-4" y="-24" width="44" height="18" rx="4" fill="var(--accent)"/><circle cx="6" cy="-4" r="5" fill="var(--text)"/><circle cx="30" cy="-4" r="5" fill="var(--text)"/></g>
+      <g font-size="11" text-anchor="middle">
+        <g data-part="marke"><line x1="98" y1="56" x2="98" y2="70" stroke="var(--text)" stroke-width="2"/><text x="98" y="84">0,25 m</text>
+        <line x1="162" y1="70" x2="162" y2="84" stroke="var(--text)" stroke-width="2"/><text x="162" y="98">0,5 m</text>
+        <line x1="288" y1="96" x2="288" y2="110" stroke="var(--text)" stroke-width="2"/><text x="288" y="124">1 m</text>
+        <line x1="392" y1="118" x2="392" y2="128" stroke="var(--text)" stroke-width="2"/><text x="380" y="145">1,5 m</text></g>
+      </g>
+      <g data-part="schranke"><rect x="280" y="54" width="16" height="40" rx="3" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/><text x="288" y="48" text-anchor="middle" font-size="11">Lichtschranke</text></g>
+      <g data-part="handy"><rect x="160" y="8" width="20" height="34" rx="4" fill="var(--card)" stroke="var(--text)" stroke-width="2"/><circle cx="170" cy="30" r="4" fill="var(--blue)"/><text x="190" y="22" font-size="11">Handy-Video</text></g>
+    </svg>
+    <figcaption>Versuchsaufbau (nicht maßstäblich). Tippe auf Wagen, Marken, Lichtschranke oder Handy.</figcaption>
+  </figure>
+  <div class="info" id="fb-info" aria-live="polite"><span class="no-print">👆 Tippe auf ein Teil des Aufbaus.</span></div>
+
+  <h3>Messtabelle</h3>
+  <p><span class="pill">Beispielwerte</span> Die Tabelle ist mit <strong>Beispielwerten</strong> gefüllt – keine echte Messung. Trage eigene Messwerte ein (Komma erlaubt), die Quotienten werden sofort berechnet. Mit „waagerechte Fahrbahn“ siehst du Beispielwerte für einen angestoßenen Wagen auf ebener Bahn.</p>
+  <div class="table-wrap">
+  <table class="fill mt" id="mb">
+    <tr><th><span class="f">s</span> in m</th><th><span class="f">t</span> in s</th><th><span class="f">s</span> / <span class="f">t</span> in m/s</th><th><span class="f">s</span> / <span class="f">t</span>² in m/s²</th></tr>
+    <tr data-row><td><input type="text" inputmode="decimal" aria-label="Weg Messung 1"></td><td><input type="text" inputmode="decimal" aria-label="Zeit Messung 1"></td><td class="ru">–</td><td class="rn">–</td></tr>
+    <tr data-row><td><input type="text" inputmode="decimal" aria-label="Weg Messung 2"></td><td><input type="text" inputmode="decimal" aria-label="Zeit Messung 2"></td><td class="ru">–</td><td class="rn">–</td></tr>
+    <tr data-row><td><input type="text" inputmode="decimal" aria-label="Weg Messung 3"></td><td><input type="text" inputmode="decimal" aria-label="Zeit Messung 3"></td><td class="ru">–</td><td class="rn">–</td></tr>
+    <tr data-row><td><input type="text" inputmode="decimal" aria-label="Weg Messung 4"></td><td><input type="text" inputmode="decimal" aria-label="Zeit Messung 4"></td><td class="ru">–</td><td class="rn">–</td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn" id="mb-ex1">Beispiel: geneigte Fahrbahn</button><button type="button" class="btn" id="mb-ex2">Beispiel: waagerechte Fahrbahn</button><button type="button" class="btn" id="mb-clear">Tabelle leeren</button></div>
+  <figure style="margin:.6rem 0">
+    <svg viewBox="0 0 420 230" id="mb-svg" role="img" aria-label="s-t-Diagramm der Messwerte aus der Messtabelle"></svg>
+    <figcaption>s-t-Diagramm der Messwerte: Liegen die Punkte auf einer Geraden durch den Ursprung, ist die Bewegung gleichförmig – auf einer Kurve, die immer steiler wird, beschleunigt.</figcaption>
+  </figure>
+  <p class="info" id="mb-out" aria-live="polite"></p>
+
+  <h3>Experimentieranordnungen vergleichen</h3>
+  <div class="grid">
+    <div class="card"><h4>⏱️ Stoppuhr per Hand</h4><p>Einfach und billig. Aber deine <strong>Reaktionszeit</strong> beim Starten und Stoppen verfälscht kurze Zeiten stark.</p></div>
+    <div class="card"><h4>🔦 Lichtschranke</h4><p>Der Wagen unterbricht einen Lichtstrahl, ein Zähler misst <strong>auf Tausendstel Sekunden</strong>. Sehr genau, aber nur an wenigen Stellen.</p></div>
+    <div class="card"><h4>📱 Videoanalyse</h4><p>Das Handy filmt die Fahrt neben einem Maßstab. Eine App liefert <strong>viele Messpunkte</strong> und zeichnet die Diagramme – digital protokolliert.</p></div>
+  </div>
+  <h3>Messabweichungen</h3>
+  <p>Kein Messwert ist exakt. <strong>Zufällige</strong> Abweichungen schwanken mal nach oben, mal nach unten – zum Beispiel durch die Reaktionszeit beim Stoppen. Sie werden kleiner, wenn du mehrmals misst und den Mittelwert bildest. <strong>Systematische</strong> Abweichungen verschieben alle Werte in dieselbe Richtung – zum Beispiel, wenn du den Wagen jedes Mal leicht anschiebst.</p>
+  <div class="box merke"><strong class="label">✔ Merke – Experiment</strong>Misst du aus dem Stand und ist <span class="f">s</span> / <span class="f">t</span>² in allen Zeilen etwa gleich, ist die Bewegung <strong>gleichmäßig beschleunigt</strong>. Ist <span class="f">s</span> / <span class="f">t</span> gleich, ist sie <strong>gleichförmig</strong>. Mehrfach messen verkleinert zufällige Abweichungen.</div>
+
+  <h3>🎯 Übung: Versuchsablauf ordnen</h3>
+  <p class="no-print">Bringe die Schritte mit ↑ und ↓ in die richtige Reihenfolge. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <ol class="order" id="ord">
+    <li data-pos="1"><span>Frage und Vermutung aufschreiben</span></li>
+    <li data-pos="2"><span>Fahrbahn neigen, Startpunkt und Marken setzen</span></li>
+    <li data-pos="3"><span>Wagen aus dem Stand loslassen und die Zeit bis zur Marke messen</span></li>
+    <li data-pos="4"><span>Jede Messung wiederholen und den Mittelwert in die Messtabelle eintragen</span></li>
+    <li data-pos="5"><span>s / t und s / t² berechnen und vergleichen</span></li>
+    <li data-pos="6"><span>Ergebnis formulieren und die Vermutung prüfen</span></li>
+  </ol>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ord-check">Prüfen</button></div>
+
+  <h3>🎯 Übung: Zufällig oder systematisch?</h3>
+  <p class="no-print"><span class="score" id="ma-score" aria-live="polite"></span></p>
+  <div id="ma">
+    <div class="sort-item" data-answer="zufällig" data-labels="zufällig|systematisch"><p>Du drückst die Stoppuhr mal etwas zu früh, mal etwas zu spät.</p><div class="sort-btns no-print"></div><div class="sol">Die Abweichung schwankt in beide Richtungen – zufällig. Hilfe: mehrmals messen.</div></div>
+    <div class="sort-item" data-answer="systematisch" data-labels="zufällig|systematisch"><p>Das Maßband ist am Anfang 2 cm abgeschnitten, alle Wege sind falsch.</p><div class="sort-btns no-print"></div><div class="sol">Alle Werte sind in dieselbe Richtung verschoben – systematisch.</div></div>
+    <div class="sort-item" data-answer="systematisch" data-labels="zufällig|systematisch"><p>Du schiebst den Wagen beim Start jedes Mal leicht an.</p><div class="sort-btns no-print"></div><div class="sol">Der Wagen ist jedes Mal zu schnell – die Zeiten sind immer zu kurz: systematisch.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 NEWTON ============ -->
+<section id="newton">
+  <h2><span class="num">6</span> Kraft und Bewegung: die Newton'schen Gesetze</h2>
+  <p>Ändert sich die Bewegung eines Körpers – wird er schneller, langsamer oder ändert er die Richtung –, dann wirkt eine <strong>Kraft</strong> auf ihn. Umgekehrt gilt: Ohne Kraft ändert sich die Bewegung nicht. Das hat <strong>Isaac Newton</strong> in drei Gesetzen zusammengefasst. Die Einheit der Kraft heißt nach ihm <strong>Newton (N)</strong>.</p>
+  <figure>
+    <svg viewBox="0 0 420 160" id="newton-svg" role="img" aria-label="Drei Bilder: Fahrgast im bremsenden Bus kippt nach vorn; Auto mit Kraftpfeil wird schneller; zwei Skateboarder stoßen sich voneinander ab">
+      <g data-part="t1"><rect x="5" y="5" width="130" height="150" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+        <text x="20" y="22" font-size="10" class="mut">Fahrtrichtung</text><path d="M86 18 h30" stroke="var(--muted)" stroke-width="2" marker-end="url(#pn)"/>
+        <rect x="14" y="30" width="112" height="78" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/><circle cx="34" cy="112" r="7" fill="var(--text)"/><circle cx="106" cy="112" r="7" fill="var(--text)"/>
+        <path d="M60 104 L66 78 L80 56" stroke="var(--text)" stroke-width="4" fill="none"/><circle cx="85" cy="48" r="8" fill="var(--text)"/><path d="M92 44 h20" stroke="var(--accent)" stroke-width="3" marker-end="url(#pn)"/>
+        <text x="70" y="135" text-anchor="middle" font-size="12" font-weight="700">1 Trägheit</text><text x="70" y="150" text-anchor="middle" font-size="11" class="mut">Bus bremst</text></g>
+      <g data-part="t2"><rect x="145" y="5" width="130" height="150" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+        <rect x="165" y="70" width="70" height="28" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="180" cy="102" r="7" fill="var(--text)"/><circle cx="220" cy="102" r="7" fill="var(--text)"/>
+        <path d="M238 84 h26" stroke="var(--accent)" stroke-width="4" marker-end="url(#pn)"/><text x="250" y="70" text-anchor="middle" font-size="12" font-weight="700" class="acc">F</text>
+        <text x="210" y="135" text-anchor="middle" font-size="12" font-weight="700">2 F = m · a</text><text x="210" y="150" text-anchor="middle" font-size="11" class="mut">Kraft beschleunigt</text></g>
+      <g data-part="t3"><rect x="285" y="5" width="130" height="150" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+        <rect x="300" y="96" width="40" height="7" rx="3" fill="var(--text)"/><rect x="360" y="96" width="40" height="7" rx="3" fill="var(--text)"/>
+        <circle cx="320" cy="50" r="8" fill="var(--text)"/><path d="M320 58 V94" stroke="var(--text)" stroke-width="4"/><circle cx="380" cy="50" r="8" fill="var(--text)"/><path d="M380 58 V94" stroke="var(--text)" stroke-width="4"/>
+        <path d="M320 68 H350 M380 68 H350" stroke="var(--text)" stroke-width="3"/>
+        <path d="M312 82 h-22" stroke="var(--accent)" stroke-width="3" marker-end="url(#pn)"/><path d="M388 82 h22" stroke="var(--accent)" stroke-width="3" marker-end="url(#pn)"/>
+        <text x="350" y="135" text-anchor="middle" font-size="12" font-weight="700">3 Wechselwirkung</text><text x="350" y="150" text-anchor="middle" font-size="11" class="mut">beide rollen weg</text></g>
+      <defs><marker id="pn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--accent)"/></marker></defs>
+    </svg>
+    <figcaption>Tippe auf ein Bild.</figcaption>
+  </figure>
+  <div class="info" id="newton-info" aria-live="polite"><span class="no-print">👆 Tippe auf eines der drei Bilder.</span></div>
+  <div class="grid">
+    <div class="card"><h4>1 Trägheitsgesetz</h4><p>Ein Körper bleibt in <strong>Ruhe</strong> oder bewegt sich <strong>gleichförmig geradlinig</strong> weiter, solange keine Kraft seinen Bewegungszustand ändert.</p></div>
+    <div class="card"><h4>2 Newton'sches Grundgesetz</h4><p>Die Kraft ist Masse mal Beschleunigung: <span class="f">F</span> = <span class="f">m</span> · <span class="f">a</span>. Große Masse → für dieselbe Beschleunigung braucht man mehr Kraft. 1 N = 1 kg · m/s².</p></div>
+    <div class="card"><h4>3 Wechselwirkungsgesetz</h4><p>Übt Körper A eine Kraft auf Körper B aus, übt B eine <strong>gleich große, entgegengesetzte</strong> Kraft auf A aus. Kräfte treten immer paarweise auf.</p></div>
+  </div>
+  <h3>Rechenbeispiel</h3>
+  <div class="calc">
+    <h4>Beispiel: Kraft beim Anfahren</h4>
+    <p><b>Gegeben:</b> <span class="g">m = 1200 kg</span> (Auto mit Fahrer); <span class="g">a = 2,5 m/s²</span></p>
+    <p><b>Gesucht:</b> Antriebskraft <span class="f">F</span> (Reibung vernachlässigt)</p>
+    <p><b>Formel:</b> <span class="f">F</span> = <span class="f">m</span> · <span class="f">a</span></p>
+    <p><b>Rechnung:</b> <span class="f">F</span> = 1200 kg · 2,5 m/s² = 3000 N</p>
+    <p><b>Antwort:</b> Die Antriebskraft beträgt <span class="r">F = 3000 N</span>.</p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ändert sich die Bewegung, wirkt eine Kraft. Trägheitsgesetz: ohne Kraft keine Änderung. Grundgesetz: <span class="f">F</span> = <span class="f">m</span> · <span class="f">a</span>. Wechselwirkungsgesetz: Kraft und Gegenkraft sind gleich groß und entgegengesetzt.</div>
+
+  <h3>🎯 Übung: Welches Gesetz steckt dahinter?</h3>
+  <p class="no-print">Ordne jedem Beispiel das passende Gesetz zu. <span class="score" id="ng-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="ng">
+    <tr><th>Beispiel</th><th>Gesetz</th></tr>
+    <tr><td>Der Sicherheitsgurt hält dich bei einer Vollbremsung im Sitz.</td><td data-a="Trägheitsgesetz"></td></tr>
+    <tr><td>Ein Ruderboot: Die Ruder drücken das Wasser nach hinten, das Boot fährt nach vorn.</td><td data-a="Wechselwirkungsgesetz"></td></tr>
+    <tr><td>Ein voll beladener Lkw beschleunigt langsamer als ein leerer.</td><td data-a="Grundgesetz F = m · a"></td></tr>
+    <tr><td>Eine Rakete stößt heiße Gase nach unten aus und steigt nach oben.</td><td data-a="Wechselwirkungsgesetz"></td></tr>
+    <tr><td>Beim Anfahren des Busses wirst du nach hinten in den Sitz gedrückt.</td><td data-a="Trägheitsgesetz"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ng-check">Prüfen</button><button type="button" class="btn" id="ng-solve">Lösung zeigen</button></div>
+
+  <h3>🎯 Übung: F = m · a</h3>
+  <p class="no-print">Ergänze die fehlenden Werte. <span class="score" id="fm-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="fm">
+    <tr><th><span class="f">m</span> in kg</th><th><span class="f">a</span> in m/s²</th><th><span class="f">F</span> in N</th></tr>
+    <tr><td>60</td><td>2</td><td data-num="120"><input type="text" inputmode="decimal" aria-label="F Zeile 1"></td></tr>
+    <tr><td>1500</td><td>3</td><td data-num="4500"><input type="text" inputmode="decimal" aria-label="F Zeile 2"></td></tr>
+    <tr><td>80</td><td data-num="0.5"><input type="text" inputmode="decimal" aria-label="a Zeile 3"></td><td>40</td></tr>
+    <tr><td data-num="1000"><input type="text" inputmode="decimal" aria-label="m Zeile 4"></td><td>0,5</td><td>500</td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="fm-check">Prüfen</button><button type="button" class="btn" id="fm-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 7 FREIER FALL ============ -->
+<section id="fall">
+  <h2><span class="num">7</span> Gravitationskraft und freier Fall</h2>
+  <p>Die Erde zieht jeden Körper an – mit der <strong>Gravitationskraft</strong> (Gewichtskraft). Lässt du einen Körper los, beschleunigt ihn diese Kraft nach unten. Ohne Luftwiderstand ist das der <strong>freie Fall</strong>: eine gleichmäßig beschleunigte Bewegung mit der <strong>Fallbeschleunigung</strong></p>
+  <p class="big"><span class="f">g</span> ≈ 9,81 m/s² &nbsp;(zum Rechnen oft ≈ 10 m/s²)</p>
+  <p>Gewichtskraft: <span class="f">F</span><sub>G</sub> = <span class="f">m</span> · <span class="f">g</span>. Ein Körper mit 1 kg hat auf der Erde eine Gewichtskraft von etwa 9,81 N ≈ 10 N.</p>
+  <figure class="anim" id="anim-fall">
+    <div class="a-title">Animation: Fallröhre – Kugel und Feder</div>
+    <svg viewBox="0 0 420 300" role="img" aria-label="Zwei Röhren: links mit Luft fällt die Feder langsamer als die Kugel, rechts ohne Luft fallen beide gleich schnell"></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <p class="a-cap"></p>
+    <figcaption>Vereinfachte Darstellung, Fallzeit stark verlangsamt. Die Feder in Luft ist nur angedeutet: Sie sinkt langsam, weil die Luft sie bremst.</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>🔭 Galileo Galilei (1564–1642)</h4><p>Er untersuchte Fallbewegungen mit Kugeln auf <strong>geneigten Rinnen</strong> – so lief der Fall langsam genug zum Messen. Ergebnis: Der Weg wächst mit dem <strong>Quadrat der Zeit</strong>. Ohne Luftwiderstand fallen alle Körper gleich schnell.</p></div>
+    <div class="card"><h4>🍎 Isaac Newton (1643–1727)</h4><p>Er fasste die Bewegungsgesetze zusammen und erklärte mit der <strong>Gravitation</strong> den fallenden Apfel und die Bahn des Mondes mit denselben Gesetzen.</p></div>
+    <div class="card"><h4>🌍 Neues Weltbild</h4><p>Vorher galt oft: Schwere Körper fallen schneller, und jede Bewegung braucht einen dauernden Antrieb. Galilei und Newton zeigten mit Experimenten und Mathematik: Auf der Erde und am Himmel gelten <strong>dieselben Gesetze</strong>.</p></div>
+  </div>
+  <p class="gg">Die Lebensdaten sind gesichert; die Darstellung des älteren Weltbildes ist vereinfacht.</p>
+  <div class="box tipp"><strong class="label">💡 Idealisierung: Chance und Grenze</strong>Physik lässt oft Störendes weg: kein Luftwiderstand, Körper als Punktmasse, gleichbleibende Bremsverzögerung. <strong>Chance:</strong> Die Gesetze werden einfach und rechenbar. <strong>Grenze:</strong> Für ein Blatt Papier oder einen Fallschirmspringer stimmen die Ergebnisse nicht mehr – dort ist der Luftwiderstand entscheidend.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Gravitationskraft beschleunigt fallende Körper. Ohne Luftwiderstand fallen alle Körper gleich schnell: <span class="f">v</span> = <span class="f">g</span> · <span class="f">t</span> und <span class="f">s</span> = ½ · <span class="f">g</span> · <span class="f">t</span>² mit <span class="f">g</span> ≈ 9,81 m/s².</div>
+
+  <h3>🎯 Übung: Ein Stein fällt</h3>
+  <p class="no-print">Rechne mit <span class="f">g</span> = 10 m/s² und ohne Luftwiderstand. <span class="score" id="ff-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="ff">
+    <tr><th><span class="f">t</span> in s</th><th><span class="f">v</span> in m/s</th><th><span class="f">s</span> in m</th></tr>
+    <tr><td>1</td><td data-num="10"><input type="text" inputmode="decimal" aria-label="v nach 1 s"></td><td data-num="5"><input type="text" inputmode="decimal" aria-label="s nach 1 s"></td></tr>
+    <tr><td>2</td><td data-num="20"><input type="text" inputmode="decimal" aria-label="v nach 2 s"></td><td data-num="20"><input type="text" inputmode="decimal" aria-label="s nach 2 s"></td></tr>
+    <tr><td>3</td><td data-num="30"><input type="text" inputmode="decimal" aria-label="v nach 3 s"></td><td data-num="45"><input type="text" inputmode="decimal" aria-label="s nach 3 s"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ff-check">Prüfen</button><button type="button" class="btn" id="ff-solve">Lösung zeigen</button></div>
+  <div id="gn">
+    <div class="sort-item" data-answer="falsch" data-labels="richtig|falsch"><p>In einer luftleeren Röhre fällt eine Kugel schneller als eine Feder.</p><div class="sort-btns no-print"></div><div class="sol"><b>Falsch:</b> Ohne Luft fallen beide gleich schnell.</div></div>
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Galilei ließ Kugeln geneigte Rinnen hinabrollen, um den Fall langsamer und messbar zu machen.</p><div class="sort-btns no-print"></div><div class="sol"><b>Richtig.</b></div></div>
+  </div>
+</section>
+
+<!-- ============ 8 REIBUNG ============ -->
+<section id="reibung">
+  <h2><span class="num">8</span> Experiment: Untersuchung von Reibungskräften</h2>
+  <p>Schiebst du einen Schrank, musst du ziehen und drücken – die <strong>Reibungskraft</strong> wirkt gegen die Bewegung. Sie entsteht, weil sich die Oberflächen verhaken. Es gibt drei Arten:</p>
+  <div class="grid">
+    <div class="card"><h4>🧱 Haftreibung</h4><p>Der Körper ruht noch. Du musst sie überwinden, damit er sich <strong>losreißt</strong>.</p></div>
+    <div class="card"><h4>🛷 Gleitreibung</h4><p>Der Körper rutscht über die Unterlage. Sie ist <strong>kleiner</strong> als die Haftreibung.</p></div>
+    <div class="card"><h4>🛞 Rollreibung</h4><p>Der Körper rollt auf Rädern oder Rollen. Sie ist <strong>viel kleiner</strong> als die Gleitreibung.</p></div>
+  </div>
+  <p><b>Frage:</b> Wovon hängt die Reibungskraft ab – von der Unterlage, von der Last, von der Art der Reibung?</p>
+  <div class="steps">
+    <div><h4>1 Planen</h4><ul><li><b>Geräte:</b> Holzklotz mit Haken, Zusatzgewicht, Federkraftmesser, Unterlagen (Tisch, Schmirgelpapier), runde Stifte als Rollen</li><li>Nur <strong>eine</strong> Größe ändern, den Rest gleich lassen.</li></ul></div>
+    <div><h4>2 Durchführen</h4><ol><li>Klotz mit dem Federkraftmesser waagerecht und <strong>langsam</strong> ziehen.</li><li>Kraft beim Losreißen ablesen (Haftreibung).</li><li>Kraft beim gleichmäßigen Weiterziehen ablesen (Gleitreibung).</li><li>Unterlage und Last ändern, dann auf Rollen wiederholen.</li></ol></div>
+    <div><h4>3 Auswerten</h4><ul><li>Werte in die Messtabelle eintragen und vergleichen.</li><li>Gleichmäßig ziehen heißt: keine Beschleunigung – Zugkraft und Reibungskraft sind gleich groß.</li></ul></div>
+  </div>
+  <figure class="anim" id="anim-reib">
+    <div class="a-title">Animation: Klotz mit dem Federkraftmesser ziehen</div>
+    <svg viewBox="0 0 420 260" role="img" aria-label="Holzklotz wird mit Federkraftmesser gezogen; darunter das Kraft-Zeit-Diagramm mit Haftreibung und Gleitreibung"></svg>
+    <div class="btnrow no-print" style="margin:.3rem 0">
+      <label for="rb-u" style="font-weight:600">Unterlage:</label>
+      <select id="rb-u"><option value="tisch">Tisch</option><option value="schmirgel">Schmirgelpapier</option><option value="rollen">auf Rollen</option></select>
+      <label for="rb-l" style="font-weight:600">Last:</label>
+      <select id="rb-l"><option value="1">ein Klotz</option><option value="2">zwei Klötze</option></select>
+    </div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <p class="a-cap"></p>
+  </figure>
+  <h3>Messtabelle</h3>
+  <p><span class="pill">Beispielwerte</span> Ein Holzklotz (Gewichtskraft etwa 5 N). Die Werte sind gerundete <strong>Beispielwerte</strong>, keine echte Messung – deine Werte hängen von Klotz und Unterlage ab.</p>
+  <div class="table-wrap">
+  <table class="tbl-small" id="rb-tab" style="max-width:36rem">
+    <tr><th style="text-align:left">Unterlage, Last</th><th>Haftreibung in N</th><th>Gleit- bzw. Rollreibung in N</th></tr>
+    <tr><td style="text-align:left">Tisch, ein Klotz</td><td>2,4</td><td>1,8</td></tr>
+    <tr><td style="text-align:left">Tisch, zwei Klötze</td><td>4,8</td><td>3,6</td></tr>
+    <tr><td style="text-align:left">Schmirgelpapier, ein Klotz</td><td>3,6</td><td>3,0</td></tr>
+    <tr><td style="text-align:left">auf Rollen, ein Klotz</td><td>–</td><td>0,2</td></tr>
+  </table>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Reibung im Straßenverkehr</strong>Ein Auto bremst nur, weil die Reifen auf der Straße <strong>haften</strong>. Auf nasser oder vereister Straße ist die Reibung kleiner – das Auto kann nicht so stark verzögern und der Bremsweg wird länger. Das ABS verhindert, dass die Räder blockieren und rutschen: Haftreibung ist größer als Gleitreibung.</div>
+  <div class="box merke"><strong class="label">✔ Merke – Experiment</strong>Haftreibung &gt; Gleitreibung &gt; Rollreibung. Die Reibungskraft wird größer, wenn die Unterlage rauer ist und wenn der Körper stärker auf die Unterlage drückt (größere Last).</div>
+
+  <h3>🎯 Übung: Werte die Messtabelle aus</h3>
+  <p class="no-print">Wähle die passenden Wörter. <span class="score" id="rg-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="rg">
+    Beim Losreißen braucht man mehr Kraft als beim Weiterziehen: Die Haftreibung ist <span data-a="größer" data-opts="größer|kleiner|gleich groß"></span> als die Gleitreibung.
+    Bei doppelter Last ist die Reibungskraft etwa <span data-a="doppelt so groß" data-opts="halb so groß|gleich groß|doppelt so groß"></span>.
+    Auf Schmirgelpapier ist die Reibung <span data-a="größer" data-opts="größer|kleiner"></span> als auf dem Tisch.
+    Am kleinsten ist die <span data-a="Rollreibung" data-opts="Haftreibung|Gleitreibung|Rollreibung"></span>.
+    Zieht man den Klotz gleichmäßig, ist die Zugkraft <span data-a="gleich groß wie" data-opts="größer als|gleich groß wie|kleiner als"></span> die Reibungskraft.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="rg-check">Prüfen</button><button type="button" class="btn" id="rg-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 9 STRASSENVERKEHR ============ -->
+<section id="verkehr">
+  <h2><span class="num">9</span> Bewegungen im Straßenverkehr: der Anhalteweg</h2>
+  <p>Ein Kind läuft auf die Straße. Bis das Auto steht, vergeht Zeit – und das Auto fährt weiter. Der <strong>Anhalteweg</strong> besteht aus zwei Teilen:</p>
+  <div class="grid">
+    <div class="card"><h4>🧠 Reaktionsweg</h4><p>Vom Erkennen der Gefahr bis zum Treten der Bremse fährt das Auto <strong>ungebremst</strong> weiter – gleichförmig: <span class="f">s</span><sub>R</sub> = <span class="f">v</span> · <span class="f">t</span><sub>R</sub>. Die Reaktionszeit <span class="f">t</span><sub>R</sub> liegt bei etwa 0,8 bis 1,2 s.</p></div>
+    <div class="card"><h4>🛑 Bremsweg</h4><p>Das Auto wird gleichmäßig langsamer bis zum Stillstand. Bremszeit <span class="f">t</span><sub>B</sub> = <span class="f">v</span> / <span class="f">a</span>. Weil es im Mittel nur halb so schnell fährt: <span class="f">s</span><sub>B</sub> = <span class="f">v</span> · <span class="f">t</span><sub>B</sub> / 2.</p></div>
+  </div>
+  <p class="big">Anhalteweg = Reaktionsweg + Bremsweg</p>
+
+  <h3>🧮 Anhalteweg-Rechner (Physik)</h3>
+  <figure class="anim" style="border-style:solid" id="ah">
+    <div class="a-title">Anhalteweg-Rechner</div>
+    <svg viewBox="0 0 420 150" id="ah-svg" role="img" aria-label="Straße mit Reaktionsweg und Bremsweg als farbige Abschnitte und einem Hindernis"></svg>
+    <div class="ctl no-print">
+      <label for="ah-v">Geschwindigkeit</label><input type="range" id="ah-v" min="10" max="130" step="10" value="50"><output id="ah-v-o"></output>
+      <label for="ah-t">Reaktionszeit</label><input type="range" id="ah-t" min="0.5" max="2" step="0.1" value="1"><output id="ah-t-o"></output>
+      <label for="ah-a">Bremsverzögerung</label><input type="range" id="ah-a" min="2" max="9" step="0.1" value="7.7"><output id="ah-a-o"></output>
+      <label for="ah-d">Kind in</label><input type="range" id="ah-d" min="5" max="80" step="1" value="14"><output id="ah-d-o"></output>
+    </div>
+    <div class="btnrow no-print" style="margin:.3rem 0">
+      <button type="button" class="btn" id="ah-gefahr">Gefahrbremsung ≈ 7,7 m/s²</button>
+      <button type="button" class="btn" id="ah-normal">Normalbremsung ≈ 3,9 m/s²</button>
+      <button type="button" class="btn" id="ah-abgelenkt">abgelenkt: 2 s</button>
+    </div>
+    <div class="readout" aria-live="polite"><span id="ah-sr"></span><span id="ah-sb"></span><span id="ah-s"></span></div>
+    <p class="a-cap" id="ah-out"></p>
+  </figure>
+  <p class="gg">Die Werte 3,9 m/s² (normale Bremsung) und 7,7 m/s² (Gefahrbremsung) folgen rechnerisch aus den Faustformeln: Bei 50 km/h ≈ 13,9 m/s und 25 m Bremsweg ist <span class="f">a</span> = <span class="f">v</span>² / (2 · <span class="f">s</span><sub>B</sub>) ≈ 3,9 m/s², bei 12,5 m Bremsweg ≈ 7,7 m/s². Auf nasser oder glatter Straße ist die Verzögerung deutlich kleiner – stelle den Schieber kleiner ein.</p>
+
+  <h3>Rechenbeispiel (Physik)</h3>
+  <div class="calc">
+    <h4>Beispiel: Gefahrbremsung bei 50 km/h</h4>
+    <p><b>Gegeben:</b> <span class="g">v = 50 km/h</span> ≈ 13,9 m/s; <span class="g">t = 1 s</span> Reaktionszeit; <span class="g">a = 7,7 m/s²</span></p>
+    <p><b>Gesucht:</b> Reaktionsweg, Bremsweg, Anhalteweg</p>
+    <p><b>Formel:</b> <span class="f">s</span><sub>R</sub> = <span class="f">v</span> · <span class="f">t</span><sub>R</sub>; <span class="f">t</span><sub>B</sub> = <span class="f">v</span> / <span class="f">a</span>; <span class="f">s</span><sub>B</sub> = <span class="f">v</span> · <span class="f">t</span><sub>B</sub> / 2</p>
+    <p><b>Rechnung:</b> <span class="f">s</span><sub>R</sub> = 13,9 m/s · 1 s ≈ 13,9 m; <span class="f">t</span><sub>B</sub> = 13,9 m/s / 7,7 m/s² ≈ 1,8 s; <span class="f">s</span><sub>B</sub> = 13,9 m/s · 1,8 s / 2 ≈ 12,5 m</p>
+    <p><b>Antwort:</b> Reaktionsweg ≈ 13,9 m, Bremsweg ≈ 12,5 m, Anhalteweg <span class="r">s ≈ 26,4 m</span>.</p>
+  </div>
+
+  <h3>Die Faustformeln der Fahrschule</h3>
+  <div class="faust">
+    <span class="tag">⚠ Faustformel – keine physikalische Formel</span>
+    <p style="margin:.3rem 0">Die Fahrschule rechnet schnell im Kopf, mit <span class="f">v</span> in km/h und dem Ergebnis in Metern:</p>
+    <ul style="margin:.2rem 0">
+      <li><strong>Reaktionsweg</strong> = (<span class="f">v</span> : 10) · 3</li>
+      <li><strong>Bremsweg, normale Bremsung</strong> = (<span class="f">v</span> : 10) · (<span class="f">v</span> : 10)</li>
+      <li><strong>Bremsweg, Gefahrbremsung</strong> = (<span class="f">v</span> : 10) · (<span class="f">v</span> : 10) : 2</li>
+      <li><strong>Anhalteweg</strong> = Reaktionsweg + Bremsweg</li>
+    </ul>
+    <p style="margin:.3rem 0">Die Faustformeln sind gerundete Schätzwerte. „· 3“ entspricht einer Reaktionszeit von etwa 1 s (genau wären 50 km/h ≈ 13,9 m/s, die Faustformel gibt 15 m – etwas mehr, also auf der sicheren Seite). Sag in einer Aufgabe immer dazu, ob du die normale Bremsung oder die Gefahrbremsung meinst.</p>
+  </div>
+  <div class="calc">
+    <h4>Beispiel: Faustformel bei 50 km/h</h4>
+    <p><b>Gegeben:</b> <span class="g">v = 50 km/h</span></p>
+    <p><b>Rechnung:</b> Reaktionsweg = (50 : 10) · 3 = 15 m; Bremsweg normal = 5 · 5 = 25 m; Gefahrbremsung = 25 m : 2 = 12,5 m</p>
+    <p><b>Antwort:</b> Anhalteweg bei normaler Bremsung <span class="r">s = 40 m</span>, bei Gefahrbremsung <span class="r">s = 27,5 m</span>.</p>
+  </div>
+  <div class="box achtung"><strong class="label">⚠ Tempo 30 oder Tempo 50?</strong>Nach einem Beispiel des Deutschen Verkehrssicherheitsrats (DVR): Eine Person tritt <strong>14 m</strong> vor dem Auto auf die Straße. Mit Tempo 30 (Gefahrbremsung, Faustformel): 9 m Reaktionsweg + 4,5 m Bremsweg = 13,5 m – das Auto steht knapp davor. Mit Tempo 50 ist schon der Reaktionsweg (15 m) länger als 14 m: Das Auto trifft die Person <strong>ungebremst</strong>.</div>
+  <p><strong>Doppelte Geschwindigkeit</strong> heißt: doppelter Reaktionsweg, aber <strong>vierfacher Bremsweg</strong>. Deshalb gilt vor Schulen und in Wohngebieten oft Tempo 30.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Anhalteweg = Reaktionsweg + Bremsweg. Der Reaktionsweg wächst mit <span class="f">v</span>, der Bremsweg mit <span class="f">v</span>². Faustformeln (Fahrschule): Reaktionsweg (<span class="f">v</span> : 10) · 3, Bremsweg (<span class="f">v</span> : 10)², bei Gefahrbremsung die Hälfte.</div>
+
+  <h3>🎯 Übung: Faustformel-Tabelle (normale Bremsung)</h3>
+  <p class="no-print">Rechne mit den Faustformeln für eine <strong>normale Bremsung</strong>. <span class="score" id="fa-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill mt" id="fa">
+    <tr><th><span class="f">v</span> in km/h</th><th>Reak&shy;tions&shy;weg in m</th><th>Brems&shy;weg in m</th><th>An&shy;halte&shy;weg in m</th></tr>
+    <tr><td>30</td><td data-num="9"><input type="text" inputmode="decimal" aria-label="Reaktionsweg bei 30"></td><td data-num="9"><input type="text" inputmode="decimal" aria-label="Bremsweg bei 30"></td><td data-num="18"><input type="text" inputmode="decimal" aria-label="Anhalteweg bei 30"></td></tr>
+    <tr><td>60</td><td data-num="18"><input type="text" inputmode="decimal" aria-label="Reaktionsweg bei 60"></td><td data-num="36"><input type="text" inputmode="decimal" aria-label="Bremsweg bei 60"></td><td data-num="54"><input type="text" inputmode="decimal" aria-label="Anhalteweg bei 60"></td></tr>
+    <tr><td>100</td><td data-num="30"><input type="text" inputmode="decimal" aria-label="Reaktionsweg bei 100"></td><td data-num="100"><input type="text" inputmode="decimal" aria-label="Bremsweg bei 100"></td><td data-num="130"><input type="text" inputmode="decimal" aria-label="Anhalteweg bei 100"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="fa-check">Prüfen</button><button type="button" class="btn" id="fa-solve">Lösung zeigen</button></div>
+
+  <h3>🎯 Übung: Regeln physikalisch begründen</h3>
+  <p class="no-print">Wähle zu jeder Regel die passende Begründung. <span class="score" id="rv-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="rv">
+    <tr><th>Regel</th><th>Physikalische Begründung</th></tr>
+    <tr><td>Gurtpflicht im Auto</td><td data-a="Trägheit: Der Körper bewegt sich beim Aufprall weiter"></td></tr>
+    <tr><td>Kein Handy am Steuer</td><td data-a="längere Reaktionszeit, längerer Reaktionsweg"></td></tr>
+    <tr><td>Tempo 30 vor Schulen</td><td data-a="Bremsweg wächst mit v², Anhalteweg viel kürzer"></td></tr>
+    <tr><td>Bei Nässe langsamer fahren</td><td data-a="kleinere Reibung, kleinere Bremsverzögerung"></td></tr>
+    <tr><td>Ladung sichern</td><td data-a="Trägheit: Der Körper bewegt sich beim Aufprall weiter"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="rv-check">Prüfen</button><button type="button" class="btn" id="rv-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ TEST-TRAINING ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Test-Training: Bewegungen und Kräfte</h2>
+  <p>Rechne erst selbst auf Papier, dann klappe die Lösung auf.</p>
+
+  <details><summary>1. Ein Zug fährt 45 Minuten lang gleichförmig mit 120 km/h. Welchen Weg legt er zurück?</summary>
+    <div class="loesung"><div class="calc">
+      <p><b>Gegeben:</b> <span class="g">v = 120 km/h</span>; <span class="g">t = 45 min</span> = 0,75 h</p>
+      <p><b>Gesucht:</b> Weg <span class="f">s</span></p>
+      <p><b>Formel:</b> <span class="f">s</span> = <span class="f">v</span> · <span class="f">t</span></p>
+      <p><b>Rechnung:</b> <span class="f">s</span> = 120 km/h · 0,75 h = 90 km</p>
+      <p><b>Antwort:</b> Der Zug fährt <span class="r">s = 90 km</span>.</p></div></div></details>
+
+  <details><summary>2. Ein Radfahrer wird in 4 s von 2 m/s auf 6 m/s schneller. Berechne die Beschleunigung.</summary>
+    <div class="loesung"><div class="calc">
+      <p><b>Gegeben:</b> <span class="g">v1 = 2 m/s</span>; <span class="g">v2 = 6 m/s</span>; <span class="g">t = 4 s</span></p>
+      <p><b>Gesucht:</b> Beschleunigung <span class="f">a</span></p>
+      <p><b>Formel:</b> <span class="f">a</span> = Δ<span class="f">v</span> / Δ<span class="f">t</span></p>
+      <p><b>Rechnung:</b> <span class="f">a</span> = (6 m/s − 2 m/s) / 4 s = 4 m/s / 4 s = 1 m/s²</p>
+      <p><b>Antwort:</b> Die Beschleunigung beträgt <span class="r">a = 1 m/s²</span>.</p></div></div></details>
+
+  <details><summary>3. Ein Auto beschleunigt aus dem Stand 8 s lang mit 3 m/s². Wie schnell ist es dann (in m/s und km/h), und welchen Weg hat es zurückgelegt?</summary>
+    <div class="loesung"><div class="calc">
+      <p><b>Gegeben:</b> <span class="g">a = 3 m/s²</span>; <span class="g">t = 8 s</span>; Start aus dem Stand</p>
+      <p><b>Gesucht:</b> <span class="f">v</span> und <span class="f">s</span></p>
+      <p><b>Formel:</b> <span class="f">v</span> = <span class="f">a</span> · <span class="f">t</span>; <span class="f">s</span> = ½ · <span class="f">a</span> · <span class="f">t</span>²</p>
+      <p><b>Rechnung:</b> <span class="f">v</span> = 3 m/s² · 8 s = 24 m/s = 86,4 km/h; <span class="f">s</span> = ½ · 3 m/s² · (8 s)² = ½ · 3 · 64 m = 96 m</p>
+      <p><b>Antwort:</b> Das Auto fährt <span class="r">v = 24 m/s</span> (86,4 km/h) und hat <span class="r">s = 96 m</span> zurückgelegt.</p></div></div></details>
+
+  <details><summary>4. Ein Stein fällt 1,5 s lang frei (g = 10 m/s², ohne Luftwiderstand). Wie tief ist er gefallen, wie schnell ist er?</summary>
+    <div class="loesung"><div class="calc">
+      <p><b>Gegeben:</b> <span class="g">g = 10 m/s²</span>; <span class="g">t = 1,5 s</span></p>
+      <p><b>Gesucht:</b> Fallweg <span class="f">s</span> und Geschwindigkeit <span class="f">v</span></p>
+      <p><b>Formel:</b> <span class="f">s</span> = ½ · <span class="f">g</span> · <span class="f">t</span>²; <span class="f">v</span> = <span class="f">g</span> · <span class="f">t</span></p>
+      <p><b>Rechnung:</b> <span class="f">s</span> = ½ · 10 m/s² · (1,5 s)² = 5 · 2,25 m = 11,25 m; <span class="f">v</span> = 10 m/s² · 1,5 s = 15 m/s</p>
+      <p><b>Antwort:</b> Der Stein fällt <span class="r">s = 11,25 m</span> tief und ist <span class="r">v = 15 m/s</span> (54 km/h) schnell.</p></div></div></details>
+
+  <details><summary>5. Ein Skateboarder (60 kg) wird mit 1,5 m/s² beschleunigt. Welche Kraft ist nötig?</summary>
+    <div class="loesung"><div class="calc">
+      <p><b>Gegeben:</b> <span class="g">m = 60 kg</span>; <span class="g">a = 1,5 m/s²</span></p>
+      <p><b>Gesucht:</b> Kraft <span class="f">F</span></p>
+      <p><b>Formel:</b> <span class="f">F</span> = <span class="f">m</span> · <span class="f">a</span></p>
+      <p><b>Rechnung:</b> <span class="f">F</span> = 60 kg · 1,5 m/s² = 90 N</p>
+      <p><b>Antwort:</b> Nötig ist eine Kraft von <span class="r">F = 90 N</span> (Reibung vernachlässigt).</p></div></div></details>
+
+  <details><summary>6. Berechne mit den Faustformeln den Anhalteweg bei 80 km/h – einmal mit normaler Bremsung, einmal mit Gefahrbremsung.</summary>
+    <div class="loesung"><div class="calc">
+      <p><b>Gegeben:</b> <span class="g">v = 80 km/h</span></p>
+      <p><b>Gesucht:</b> Anhalteweg (Faustformel)</p>
+      <p><b>Rechnung:</b> Reaktionsweg = 8 · 3 = 24 m; Bremsweg normal = 8 · 8 = 64 m; Gefahrbremsung = 64 m : 2 = 32 m</p>
+      <p><b>Antwort:</b> Normale Bremsung <span class="r">s = 88 m</span>, Gefahrbremsung <span class="r">s = 56 m</span>.</p></div></div></details>
+
+  <details><summary>7. Warum verlängert sich der Bremsweg auf das Vierfache, wenn man doppelt so schnell fährt?</summary>
+    <div class="loesung">Bei doppelter Geschwindigkeit dauert das Bremsen <strong>doppelt so lange</strong> (<span class="f">t</span><sub>B</sub> = <span class="f">v</span> / <span class="f">a</span>), und das Auto fährt dabei im Mittel <strong>doppelt so schnell</strong>. 2 · 2 = 4: Der Bremsweg wird viermal so lang.</div></details>
+
+  <details><summary>8. Ein Fahrgast steht im Bus. Der Bus fährt plötzlich an. Was passiert, und welches Gesetz erklärt das?</summary>
+    <div class="loesung">Der Fahrgast kippt <strong>nach hinten</strong>. Sein Körper will wegen seiner <strong>Trägheit</strong> in Ruhe bleiben, während der Bus unter seinen Füßen nach vorn beschleunigt (Trägheitsgesetz).</div></details>
+
+  <details><summary>9. Ein Auto fährt gleichförmig geradeaus. Wirkt eine Kraft auf das Auto?</summary>
+    <div class="loesung">Der Motor treibt zwar an, aber Luftwiderstand und Rollreibung bremsen genauso stark. Die Kräfte heben sich auf – deshalb ändert sich die Bewegung nicht (Trägheitsgesetz).</div></details>
+
+  <details><summary>10. Ein Ball rollt auf dem Rasen langsamer und bleibt liegen. Schließe auf die Kraft.</summary>
+    <div class="loesung">Die Bewegung ändert sich – also wirkt eine Kraft. Es ist die <strong>Reibungskraft</strong> (Rollreibung und Luftwiderstand), die gegen die Bewegung wirkt.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, warum eine Bewegung vom Bezugssystem abhängt.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wann ich einen Körper als Punktmasse betrachten darf.</label></li>
+    <li><label><input type="checkbox"> Ich kann Bewegungen nach Bahnform und Bewegungsart ordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit v = s / t rechnen und km/h in m/s umrechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Beschleunigung mit a = Δv / Δt berechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit v = a · t und s = ½ · a · t² rechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann s-t- und v-t-Diagramme lesen und die Bewegungsart erkennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Experiment zur Bewegungsart durchführen und mit s / t² auswerten.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Ursachen für Messabweichungen und kann Messanordnungen vergleichen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die drei Newton'schen Gesetze an Beispielen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit F = m · a rechnen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, dass die Gravitationskraft fallende Körper beschleunigt (g ≈ 9,81 m/s²).</label></li>
+    <li><label><input type="checkbox"> Ich kann beschreiben, was Galilei und Newton am Weltbild verändert haben.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Haft-, Gleit- und Rollreibung und das Reibungs-Experiment.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Anhalteweg berechnen – physikalisch und mit den Faustformeln.</label></li>
+    <li><label><input type="checkbox"> Ich kann Verkehrsregeln mit Bewegungsgesetzen und Newton begründen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 11.12.2026. Erklärungen vereinfacht formuliert. Geschwindigkeiten im Alltag, Reibungs- und Messwerte sind gerundete Beispielwerte.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Physik Sachsen-Anhalt, Stand 01.08.2019, Kompetenzschwerpunkt „Bewegungen von Körpern untersuchen, beschreiben und vorhersagen“ (S. 26; Klasse 7/8: „Bewegungen von Körpern beschreiben und messen“, S. 13): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_physik_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>ADAC: Anhalteweg berechnen – Faustformeln für Reaktionsweg, Bremsweg und Gefahrbremsung, Reaktionszeit 0,8 bis 1,2 s: <a href="https://www.adac.de/verkehr/rund-um-den-fuehrerschein/erwerb/anhalteweg-berechnen/">adac.de</a> und <a href="https://www.adac.de/verkehr/rund-um-den-fuehrerschein/erwerb/bremsweg-berechnen/">adac.de (Bremsweg)</a></li>
+    <li>Deutscher Verkehrssicherheitsrat (DVR): Praxishilfen zur Verkehrssicherheit „Geschwindigkeit und Abstand“ – Reaktionszeit etwa 0,8 s bei hoher Aufmerksamkeit, Faustformeln, Beispiel Person in 14 m Entfernung bei 30, 50 und 60 km/h: <a href="https://www.dvr.de/fileadmin/downloads/materialien-fuer-betriebe-und-oeffentliche-einrichtungen/Praxishilfe_fuer_IK_und_BG/Praxishilfen-zur-Verkehrssicherheit-Abstand.pdf">dvr.de (PDF)</a></li>
+    <li>Wikipedia: Bremsweg – Verzögerung hinter den Faustformeln: normale Bremsung ca. 3,9 m/s², Gefahrbremsung ca. 7,7 m/s²; Bremsweg <span class="f">s</span> = <span class="f">v</span>² / (2<span class="f">a</span>): <a href="https://de.wikipedia.org/wiki/Bremsweg">de.wikipedia.org</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Physik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function de(x, d) { // number -> German string with up to d decimals
+    var s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s.replace(".", ",");
+  }
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var x = parseFloat(String(v).trim().replace(",", ".")); return isFinite(x) ? x : NaN; }
+
+  // ---------- Generic: choice buttons (sort / true-false) ----------
+  function choice(container, scoreEl) {
+    var items = container.querySelectorAll(".sort-item");
+    function upd() {
+      if (!scoreEl) return;
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      scoreEl.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = it.querySelector(".sort-btns");
+      it.dataset.labels.split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+  choice($("bb"), $("bb-score"));
+  choice($("ma"), $("ma-score"));
+  choice($("gn"), null);
+
+  // ---------- Generic: select fill-in (table cells, inline gaps, figures) ----------
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function selectFill(root, optsFor, scoreEl, checkBtn, solveBtn) {
+    var cells = Array.prototype.slice.call(root.querySelectorAll("[data-a]"));
+    cells.forEach(function (c) {
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Auswahl");
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "– wählen –"; sel.appendChild(o0);
+      optsFor(c).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.a;
+      c.appendChild(sel); c.appendChild(ans);
+      sel.addEventListener("change", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) { var ok = c.querySelector("select").value === c.dataset.a; c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++; });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+  function fromData(c) { return shuffle(c.dataset.opts.split("|")); }
+  selectFill($("gap"), fromData, $("gap-score"), $("gap-check"), $("gap-solve"));
+  selectFill($("rg"), fromData, $("rg-score"), $("rg-check"), $("rg-solve"));
+  var GESETZE = ["Trägheitsgesetz", "Grundgesetz F = m · a", "Wechselwirkungsgesetz"];
+  selectFill($("ng"), function () { return GESETZE.slice(); }, $("ng-score"), $("ng-check"), $("ng-solve"));
+  var GRUENDE = ["Trägheit: Der Körper bewegt sich beim Aufprall weiter", "längere Reaktionszeit, längerer Reaktionsweg",
+    "Bremsweg wächst mit v², Anhalteweg viel kürzer", "kleinere Reibung, kleinere Bremsverzögerung"];
+  selectFill($("rv"), function () { return GRUENDE.slice(); }, $("rv-score"), $("rv-check"), $("rv-solve"));
+
+  // ---------- Diagram types: small s-t / v-t sketches ----------
+  (function () {
+    // shape: points in a 0..1 box (x = time, y = quantity); ans = motion type
+    var DG = [
+      { ax: "s", pts: "line", ans: "gleichförmig" },
+      { ax: "v", pts: "up", ans: "gleichmäßig beschleunigt" },
+      { ax: "s", pts: "flat", ans: "Ruhe" },
+      { ax: "v", pts: "flat", ans: "gleichförmig" },
+      { ax: "s", pts: "parab", ans: "gleichmäßig beschleunigt" },
+      { ax: "v", pts: "down", ans: "gleichmäßig verzögert" }
+    ];
+    var OPTS = ["Ruhe", "gleichförmig", "gleichmäßig beschleunigt", "gleichmäßig verzögert"];
+    function curve(k) {
+      var X0 = 26, X1 = 140, Y0 = 92, Y1 = 14, p = [];
+      for (var i = 0; i <= 20; i++) {
+        var x = i / 20, y = k === "line" ? 0.85 * x : k === "up" ? 0.85 * x : k === "flat" ? 0.55 : k === "parab" ? 0.88 * x * x : 0.85 * (1 - x);
+        p.push((X0 + x * (X1 - X0)).toFixed(1) + "," + (Y0 - y * (Y0 - Y1)).toFixed(1));
+      }
+      return p.join(" ");
+    }
+    var host = $("dg");
+    DG.forEach(function (d, i) {
+      var f = document.createElement("figure");
+      f.dataset.a = d.ans;
+      f.innerHTML = '<figcaption>Diagramm ' + "ABCDEF"[i] + '</figcaption>' +
+        '<svg viewBox="0 0 150 110" role="img" aria-label="' + d.ax + '-t-Diagramm ' + "ABCDEF"[i] + '">' +
+        '<line x1="26" y1="92" x2="146" y2="92" stroke="var(--text)" stroke-width="1.5"/><line x1="26" y1="92" x2="26" y2="6" stroke="var(--text)" stroke-width="1.5"/>' +
+        '<text x="30" y="12" font-size="12" font-weight="700">' + d.ax + '</text><text x="140" y="106" font-size="12" font-weight="700" text-anchor="end">t</text>' +
+        '<polyline points="' + curve(d.pts) + '" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>';
+      host.appendChild(f);
+    });
+    selectFill(host, function () { return OPTS.slice(); }, $("dg-score"), $("dg-check"), $("dg-solve"));
+  })();
+
+  // ---------- Generic: numeric fill-in ----------
+  function numFill(root, scoreEl, checkBtn, solveBtn) {
+    var cells = root.querySelectorAll("td[data-num]");
+    cells.forEach(function (c) {
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.num.replace(".", ",");
+      c.appendChild(ans);
+      c.querySelector("input").addEventListener("input", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) {
+        var v = num(c.querySelector("input").value), a = parseFloat(c.dataset.num);
+        var ok = isFinite(v) && Math.abs(v - a) <= Math.abs(a) * 0.01;
+        c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++;
+      });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+  numFill($("umt"), $("um-score"), $("umt-check"), $("umt-solve"));
+  numFill($("trt"), $("tr-score"), $("trt-check"), $("trt-solve"));
+  numFill($("fm"), $("fm-score"), $("fm-check"), $("fm-solve"));
+  numFill($("ff"), $("ff-score"), $("ff-check"), $("ff-solve"));
+  numFill($("fa"), $("fa-score"), $("fa-check"), $("fa-solve"));
+
+  // ---------- Order exercise ----------
+  (function () {
+    var list = $("ord");
+    var lis = Array.prototype.slice.call(list.children);
+    var order = [2, 5, 0, 4, 1, 3]; // fixed scrambled start so print and screen agree
+    order.forEach(function (i) { list.appendChild(lis[i]); });
+    lis.forEach(function (li) {
+      var up = document.createElement("button"); up.type = "button"; up.textContent = "↑"; up.className = "no-print"; up.setAttribute("aria-label", "nach oben");
+      var dn = document.createElement("button"); dn.type = "button"; dn.textContent = "↓"; dn.className = "no-print"; dn.setAttribute("aria-label", "nach unten");
+      up.addEventListener("click", function () { if (li.previousElementSibling) list.insertBefore(li, li.previousElementSibling); clear(); });
+      dn.addEventListener("click", function () { if (li.nextElementSibling) list.insertBefore(li.nextElementSibling, li); clear(); });
+      li.appendChild(up); li.appendChild(dn);
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ Platz " + li.dataset.pos;
+      li.appendChild(ans);
+    });
+    function clear() { Array.prototype.forEach.call(list.children, function (li) { li.classList.remove("ok", "bad"); }); }
+    $("ord-check").addEventListener("click", function () {
+      var r = 0;
+      Array.prototype.forEach.call(list.children, function (li, i) { var ok = +li.dataset.pos === i + 1; li.classList.toggle("ok", ok); li.classList.toggle("bad", !ok); if (ok) r++; });
+      $("ord-score").textContent = r + " von 6 an der richtigen Stelle" + (r === 6 ? " 🎉" : "");
+    });
+  })();
+
+  // ---------- Print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  (function () {
+    var byNum = function (a, b) { return a.localeCompare(b, "de", { numeric: true }); };
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function host(root) { return root.parentNode.classList.contains("table-wrap") ? root.parentNode : root; }
+    // in front of the exercise; inside .table-wrap so that hint, options and table stay on one printed page
+    function lead(root, node) { var h = host(root); if (h !== root) h.insertBefore(node, root); else h.parentNode.insertBefore(node, h); }
+    function hint(root, text) { lead(root, mk("p", "print-only", "<em>" + text + "</em>")); }
+    function sammel(root, parts, id) {
+      var h = host(root), p = mk("p", "print-only sol-sammel", "<strong>Lösungen:</strong> " + parts.map(esc).join("; "));
+      if (id) p.id = id;
+      var anchor = h.nextElementSibling && h.nextElementSibling.classList.contains("btnrow") ? h.nextElementSibling : h;
+      anchor.parentNode.insertBefore(p, anchor.nextSibling);
+      return p;
+    }
+    // choice exercises: numbered items, boxes come from the buttons (print CSS)
+    ["bb", "ma", "gn"].forEach(function (id) {
+      var parts = [];
+      $(id).querySelectorAll(".sort-item").forEach(function (it, i) {
+        it.querySelector("p").insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+        parts.push((i + 1) + ". " + it.dataset.answer);
+      });
+      hint($(id), id === "gn" ? "Richtig oder falsch? Kreuze an." : "Kreuze die passende Antwort an.");
+      sammel($(id), parts, id + "-loes");
+    });
+    // inline gaps: numbered write line plus the options of this gap
+    ["gap", "rg"].forEach(function (id) {
+      var parts = [];
+      $(id).querySelectorAll("[data-a]").forEach(function (c, i) {
+        c.insertAdjacentHTML("afterbegin", '<b class="print-only">(' + (i + 1) + ') </b><span class="gap-line"></span>' +
+          '<span class="print-only gap-opts"> (' + c.dataset.opts.split("|").sort(byNum).map(esc).join(" / ") + ')</span>');
+        parts.push("(" + (i + 1) + ") " + c.dataset.a);
+      });
+      hint($(id), "Schreibe in jede Lücke eines der Wörter in Klammern.");
+      sammel($(id), parts, id + "-loes");
+    });
+    // tables / figures with one shared option list
+    [["ng", GESETZE], ["rv", GRUENDE], ["dg", ["Ruhe", "gleichförmig", "gleichmäßig beschleunigt", "gleichmäßig verzögert"]]].forEach(function (x) {
+      var root = $(x[0]), parts = [];
+      root.querySelectorAll("[data-a]").forEach(function (c, i) {
+        c.insertAdjacentHTML("beforeend", '<span class="gap-line"></span>');
+        var label = c.tagName === "FIGURE" ? "ABCDEF"[i] : (i + 1) + ".";
+        if (c.tagName !== "FIGURE") c.parentNode.firstElementChild.insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+        parts.push(label + " " + c.dataset.a);
+      });
+      var box = mk("div", "print-only opt-liste", "<em>Schreibe die passende Antwort auf die Linie. Zur Auswahl:</em><ul>" +
+        x[1].map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>");
+      lead(root, box);
+      sammel(root, parts, x[0] + "-loes");
+    });
+    // numeric tables: answers per row
+    ["umt", "trt", "fm", "ff", "fa"].forEach(function (id) {
+      var rows = Array.prototype.slice.call($(id).querySelectorAll("tr")).filter(function (r) { return r.querySelector("td[data-num]"); });
+      var byLabel = rows.every(function (r) { return !r.firstElementChild.hasAttribute("data-num"); });
+      var parts = rows.map(function (r, i) {
+        var a = Array.prototype.map.call(r.querySelectorAll("td[data-num]"), function (c) { return c.dataset.num.replace(".", ","); }).join(" / ");
+        return (byLabel ? r.firstElementChild.textContent.trim() : "Zeile " + (i + 1)) + " → " + a;
+      });
+      hint($(id), "Trage die Ergebnisse in die Kästchen ein.");
+      sammel($(id), parts, id + "-loes");
+    });
+    // order: number boxes; solution follows the printed order
+    var ord = $("ord");
+    Array.prototype.forEach.call(ord.children, function (li) { li.insertAdjacentHTML("afterbegin", '<b class="ord-box" aria-hidden="true"></b>'); });
+    hint(ord, "Nummeriere die Schritte in der richtigen Reihenfolge (1 bis 6).");
+    var ordSol = sammel(ord, [], "ord-loes");
+    window.ordPrintSol = function () {
+      ordSol.innerHTML = "<strong>Lösung</strong> (von oben nach unten): " + Array.prototype.map.call(ord.children, function (li) { return li.dataset.pos; }).join(" – ");
+    };
+    window.ordPrintSol();
+  })();
+
+  // ---------- Click infos on SVG parts ----------
+  function partInfo(svg, out, texts) {
+    function h(e) {
+      var g = e.target.closest("[data-part]");
+      if (!g || !texts[g.dataset.part]) return;
+      out.innerHTML = texts[g.dataset.part];
+    }
+    svg.addEventListener("pointerdown", h);
+    svg.addEventListener("click", h);
+  }
+  partInfo($("bahnen"), $("bahnen-info"), {
+    gerade: "<b>Geradlinig:</b> Die Bahn ist eine Gerade – z. B. Fahrstuhl, fallender Stein, Zug auf gerader Strecke.",
+    kreis: "<b>Kreisförmig:</b> Der Körper läuft immer im gleichen Abstand um einen Mittelpunkt – z. B. Karussell, Spitze des Uhrzeigers.",
+    krumm: "<b>Krummlinig:</b> Die Bahn ist gebogen, aber kein Kreis – z. B. geworfener Ball, Auto in einer Kurve."
+  });
+  partInfo($("fahrbahn"), $("fb-info"), {
+    wagen: "<b>Wagen:</b> immer am selben Startpunkt aus dem Stand loslassen – nicht anschieben.",
+    marke: "<b>Marken:</b> Wege vom Startpunkt aus messen (0,25 m bis 1,5 m). Bei gleichmäßiger Beschleunigung braucht der Wagen für den vierfachen Weg nur die doppelte Zeit.",
+    schranke: "<b>Lichtschranke:</b> Der Wagen unterbricht den Lichtstrahl, ein Zähler stoppt die Zeit sehr genau – ohne deine Reaktionszeit.",
+    handy: "<b>Handy-Video:</b> Film die Fahrt mit einem Maßstab im Bild. Eine Analyse-App liest Bild für Bild Ort und Zeit ab und zeichnet die Diagramme."
+  });
+  partInfo($("newton-svg"), $("newton-info"), {
+    t1: "<b>Trägheitsgesetz:</b> Der Bus bremst, aber dein Körper will mit derselben Geschwindigkeit weiterfahren – du kippst nach vorn. Deshalb: festhalten und anschnallen.",
+    t2: "<b>Grundgesetz F = m · a:</b> Die Antriebskraft beschleunigt das Auto. Doppelte Kraft → doppelte Beschleunigung. Doppelte Masse → halbe Beschleunigung.",
+    t3: "<b>Wechselwirkungsgesetz:</b> Stößt du dich vom anderen ab, drückt er genauso stark zurück. Beide rollen in entgegengesetzte Richtungen."
+  });
+
+  // ---------- km/h <-> m/s converter ----------
+  (function () {
+    function upd() {
+      var k = +$("um-kmh").value;
+      $("um-o").textContent = k + " km/h";
+      $("um-out").textContent = k + " km/h = " + k + " : 3,6 m/s ≈ " + de(k / 3.6, 1) + " m/s";
+    }
+    $("um-kmh").addEventListener("input", upd); upd();
+  })();
+
+  // ---------- Tram v-t diagram ----------
+  (function () {
+    var X = function (t) { return 50 + t * 17; }, Y = function (v) { return 210 - v * 15; };
+    var s = "";
+    for (var t = 0; t <= 20; t++) s += '<line x1="' + X(t) + '" y1="' + Y(0) + '" x2="' + X(t) + '" y2="' + Y(12) + '" stroke="var(--border)"/>';
+    for (var v = 0; v <= 12; v += 2) s += '<line x1="' + X(0) + '" y1="' + Y(v) + '" x2="' + X(20) + '" y2="' + Y(v) + '" stroke="var(--border)"/>';
+    s += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + (X(20) + 8) + '" y2="' + Y(0) + '" stroke="var(--text)" stroke-width="2"/>';
+    s += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + (Y(12) - 8) + '" stroke="var(--text)" stroke-width="2"/>';
+    for (t = 0; t <= 20; t += 5) s += '<text x="' + X(t) + '" y="' + (Y(0) + 16) + '" text-anchor="middle" font-size="12">' + t + '</text>';
+    for (t = 1; t <= 19; t++) if (t % 5) s += '<text x="' + X(t) + '" y="' + (Y(0) + 14) + '" text-anchor="middle" font-size="8" class="mut">' + t + '</text>';
+    for (v = 0; v <= 12; v += 2) s += '<text x="' + (X(0) - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12">' + v + '</text>';
+    s += '<text x="' + X(20) + '" y="' + (Y(0) + 34) + '" text-anchor="end" font-size="12" font-weight="700">t in s</text>';
+    s += '<text x="' + (X(0) + 6) + '" y="' + (Y(12) - 4) + '" font-size="12" font-weight="700">v in m/s</text>';
+    var seg = [["A", 0, 0, 5, 10], ["B", 5, 10, 15, 10], ["C", 15, 10, 19, 0]];
+    seg.forEach(function (g) {
+      var x1 = X(g[1]), y1 = Y(g[2]), x2 = X(g[3]), y2 = Y(g[4]);
+      s += '<g data-part="' + g[0] + '"><line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="transparent" stroke-width="22"/>' +
+        '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="var(--accent)" stroke-width="4"/>' +
+        '<text x="' + ((x1 + x2) / 2 + (g[0] === "B" ? 0 : g[0] === "A" ? -14 : 14)) + '" y="' + ((y1 + y2) / 2 - 8) + '" text-anchor="middle" font-size="15" font-weight="700" class="acc">' + g[0] + '</text></g>';
+    });
+    $("tram").innerHTML = s;
+    partInfo($("tram"), $("tram-info"), {
+      A: "<b>Abschnitt A – Anfahren:</b> Die Linie steigt gleichmäßig: gleichmäßig beschleunigt. Lies ab, wie lange der Abschnitt dauert und welche Geschwindigkeit am Ende erreicht ist.",
+      B: "<b>Abschnitt B – gleichförmige Fahrt:</b> Die Linie ist waagerecht: Die Bahn fährt 10 m/s, von 5 s bis 15 s. Der Weg ist die Rechteckfläche unter der Linie.",
+      C: "<b>Abschnitt C – Bremsen:</b> Die Linie fällt gleichmäßig auf 0: gleichmäßig verzögert. Die Bahn steht am Ende an der Haltestelle."
+    });
+  })();
+
+  // ---------- Measurement table: s/t and s/t^2 ----------
+  (function () {
+    var EX1 = [[0.25, 1.02], [0.5, 1.40], [1.0, 2.03], [1.5, 2.43]];   // inclined track, from rest (a about 0.5 m/s^2)
+    var EX2 = [[0.25, 0.62], [0.5, 1.27], [1.0, 2.49], [1.5, 3.77]];   // level track, pushed (v about 0.4 m/s)
+    var rows = Array.prototype.slice.call($("mb").querySelectorAll("tr[data-row]")), out = $("mb-out");
+    // s-t plot of the measured points: t 0..4 s, s 0..1.6 m (points outside are clipped to the frame)
+    var MX = function (t) { return 50 + t * 85; }, MY = function (s) { return 190 - s * 105; };
+    function plot(pts) {
+      var g = "", k;
+      for (k = 0; k <= 4; k += 0.5) g += '<line x1="' + MX(k) + '" y1="' + MY(0) + '" x2="' + MX(k) + '" y2="' + MY(1.6) + '" stroke="var(--border)"/>';
+      for (k = 0; k <= 1.6001; k += 0.2) g += '<line x1="' + MX(0) + '" y1="' + MY(k).toFixed(1) + '" x2="' + MX(4) + '" y2="' + MY(k).toFixed(1) + '" stroke="var(--border)"/>';
+      g += '<line x1="' + MX(0) + '" y1="' + MY(0) + '" x2="' + (MX(4) + 8) + '" y2="' + MY(0) + '" stroke="var(--text)" stroke-width="2"/><line x1="' + MX(0) + '" y1="' + MY(0) + '" x2="' + MX(0) + '" y2="' + (MY(1.6) - 8) + '" stroke="var(--text)" stroke-width="2"/>';
+      for (k = 0; k <= 4; k++) g += '<text x="' + MX(k) + '" y="' + (MY(0) + 16) + '" text-anchor="middle" font-size="12">' + k + '</text>';
+      for (k = 0; k <= 1.6001; k += 0.4) g += '<text x="' + (MX(0) - 6) + '" y="' + (MY(k) + 4).toFixed(1) + '" text-anchor="end" font-size="12">' + de(k, 1) + '</text>';
+      g += '<text x="' + (MX(4) + 8) + '" y="' + (MY(0) + 32) + '" text-anchor="end" font-size="12" font-weight="700">t in s</text><text x="' + (MX(0) + 6) + '" y="' + (MY(1.6) - 6) + '" font-size="12" font-weight="700">s in m</text>';
+      (pts || []).forEach(function (p) {
+        g += '<circle data-k="mp" data-t="' + p[0] + '" data-s="' + p[1] + '" cx="' + Math.min(MX(4), MX(p[0])).toFixed(1) + '" cy="' + Math.max(MY(1.6), MY(p[1])).toFixed(1) + '" r="5" fill="var(--accent)"/>';
+      });
+      $("mb-svg").innerHTML = g;
+    }
+    function spread(a) { return Math.max.apply(null, a) / Math.min.apply(null, a); }
+    function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+    function upd() {
+      var q1 = [], q2 = [];
+      var pts = [];
+      rows.forEach(function (r) {
+        var v = Array.prototype.map.call(r.querySelectorAll("input"), function (i) { var x = num(i.value); return x > 0 ? x : NaN; });
+        var s = v[0], t = v[1], ok = s > 0 && t > 0;
+        r.querySelector(".ru").textContent = ok ? de(s / t, 3) : "–";
+        r.querySelector(".rn").textContent = ok ? de(s / (t * t), 3) : "–";
+        if (ok) { q1.push(s / t); q2.push(s / (t * t)); pts.push([t, s]); }
+      });
+      plot(pts);
+      if (q1.length < 3) { out.innerHTML = "Trage mindestens drei Zeilen mit <i>s</i> und <i>t</i> ein."; return; }
+      if (spread(q1) <= 1.1) out.innerHTML = "<b>s / t ist etwa gleich</b> (" + de(mean(q1), 2) + " m/s): Die Bewegung ist <b>gleichförmig</b>, <i>v</i> ≈ " + de(mean(q1), 2) + " m/s.";
+      else if (spread(q2) <= 1.1) out.innerHTML = "<b>s / t wächst, s / t² ist etwa gleich</b> (" + de(mean(q2), 3) + " m/s²): Die Bewegung ist <b>gleichmäßig beschleunigt</b>, <i>a</i> = 2 · s / t² ≈ " + de(2 * mean(q2), 2) + " m/s².";
+      else out.innerHTML = "Weder s / t noch s / t² ist etwa gleich. Prüfe die Messwerte – oder die Bewegung ist ungleichmäßig.";
+    }
+    function fill(data) {
+      rows.forEach(function (r, k) {
+        r.querySelectorAll("input").forEach(function (inp, j) { inp.value = data ? String(data[k][j]).replace(".", ",") : ""; });
+      });
+      upd();
+    }
+    rows.forEach(function (r) { r.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("input", upd); }); });
+    $("mb-ex1").addEventListener("click", function () { fill(EX1); });
+    $("mb-ex2").addEventListener("click", function () { fill(EX2); });
+    $("mb-clear").addEventListener("click", function () { fill(null); });
+    fill(EX1);
+  })();
+
+  // ---------- Stopping distance calculator (physics) ----------
+  (function () {
+    function faust(v) { var r = v / 10 * 3, b = (v / 10) * (v / 10); return { r: r, n: b, g: b / 2 }; }
+    function upd() {
+      var vk = +$("ah-v").value, tR = +$("ah-t").value, a = +$("ah-a").value, d = +$("ah-d").value;
+      var v = vk / 3.6, sR = v * tR, sB = v * v / (2 * a), s = sR + sB;
+      $("ah-v-o").textContent = vk + " km/h";
+      $("ah-t-o").textContent = de(tR, 1) + " s";
+      $("ah-a-o").textContent = de(a, 1) + " m/s²";
+      $("ah-d-o").textContent = d + " m";
+      $("ah-sr").textContent = "Reaktionsweg " + de(sR, 1) + " m";
+      $("ah-sb").textContent = "Bremsweg " + de(sB, 1) + " m";
+      $("ah-s").textContent = "Anhalteweg " + de(s, 1) + " m";
+      var msg;
+      if (s <= d) msg = '<span class="ok-line">Das Auto steht ' + de(d - s, 1) + " m vor dem Kind.</span>";
+      else if (sR >= d) msg = '<span class="bad-line">Das Auto erreicht das Kind schon während der Reaktionszeit – ungebremst mit ' + vk + " km/h.</span>";
+      else { var vi = Math.sqrt(v * v - 2 * a * (d - sR)); msg = '<span class="bad-line">Das Auto trifft das Kind noch mit etwa ' + de(vi * 3.6, 0) + " km/h.</span>"; }
+      var f = faust(vk);
+      $("ah-out").innerHTML = msg + "<br>Zum Vergleich die Faustformel (Fahrschule): normale Bremsung " + de(f.r + f.n, 1) + " m, Gefahrbremsung " + de(f.r + f.g, 1) + " m.";
+      // road drawing: scale so that the longer of s and d fits
+      var L = Math.max(s, d) * 1.08, X = function (m) { return 20 + m / L * 380; }, sv = "";
+      sv += '<rect x="10" y="40" width="400" height="54" rx="6" fill="var(--bg)" stroke="var(--border)"/>';
+      sv += '<line x1="10" y1="67" x2="410" y2="67" stroke="var(--border)" stroke-width="2" stroke-dasharray="10 8"/>';
+      sv += '<rect x="' + X(0) + '" y="52" width="' + (X(sR) - X(0)).toFixed(1) + '" height="10" fill="var(--blue)" data-k="sr"/>';
+      sv += '<rect x="' + X(sR).toFixed(1) + '" y="52" width="' + (X(s) - X(sR)).toFixed(1) + '" height="10" fill="var(--accent)" data-k="sb"/>';
+      sv += '<rect x="' + (X(s) - 22).toFixed(1) + '" y="70" width="24" height="12" rx="3" fill="var(--accent)" data-k="auto"/>';
+      sv += '<g data-k="kind"><line x1="' + X(d).toFixed(1) + '" y1="36" x2="' + X(d).toFixed(1) + '" y2="98" stroke="var(--red)" stroke-width="3"/><circle cx="' + X(d).toFixed(1) + '" cy="28" r="6" fill="var(--red)"/></g>';
+      sv += '<text x="' + X(d).toFixed(1) + '" y="116" text-anchor="middle" font-size="12" font-weight="700">Kind ' + d + ' m</text>';
+      sv += '<rect x="20" y="128" width="12" height="10" fill="var(--blue)"/><text x="36" y="137" font-size="12">Reaktionsweg</text>';
+      sv += '<rect x="140" y="128" width="12" height="10" fill="var(--accent)"/><text x="156" y="137" font-size="12">Bremsweg</text>';
+      sv += '<text x="20" y="20" font-size="12" class="mut">Gefahr erkannt</text>';
+      $("ah-svg").innerHTML = sv;
+    }
+    ["ah-v", "ah-t", "ah-a", "ah-d"].forEach(function (id) { $(id).addEventListener("input", upd); });
+    function set(id, v) { $(id).value = v; upd(); }
+    $("ah-gefahr").addEventListener("click", function () { set("ah-a", 7.7); });
+    $("ah-normal").addEventListener("click", function () { set("ah-a", 3.9); });
+    $("ah-abgelenkt").addEventListener("click", function () { set("ah-t", 2); });
+    upd();
+  })();
+
+  // ---------- Checklist ----------
+  (function () {
+    var boxes = document.querySelectorAll("#checklist input");
+    function upd() {
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      $("bar").style.width = Math.round(n / boxes.length * 100) + "%";
+      $("ptext").textContent = n + " von " + boxes.length + " Punkten geschafft" + (n === boxes.length ? " – stark!" : "");
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", upd); }); upd();
+  })();
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = $(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    allAnims.push(function () { running = false; started = true; t = 1; show(); setBtn(); }); // no auto-restart after print
+    return { redraw: show };
+  }
+  // print: end frames and open worked solutions (closed <details> print only their summary)
+  function toEnd() { if (window.ordPrintSol) window.ordPrintSol(); allAnims.forEach(function (f) { f(); }); document.querySelectorAll("#uebungen details").forEach(function (d) { d.open = true; }); }
+  window.addEventListener("beforeprint", toEnd);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+
+  // ---------- Animation: frame of reference (platform vs. train) ----------
+  var bz = { zug: false };
+  function trainSvg(x) {
+    return '<g><rect x="' + x + '" y="62" width="120" height="50" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2.5"/>' +
+      '<rect x="' + (x + 12) + '" y="72" width="30" height="20" rx="3" fill="var(--card)" stroke="var(--blue)"/><rect x="' + (x + 78) + '" y="72" width="30" height="20" rx="3" fill="var(--card)" stroke="var(--blue)"/>' +
+      '<circle cx="' + (x + 60) + '" cy="78" r="6" fill="var(--accent)"/><rect x="' + (x + 54) + '" y="84" width="12" height="16" rx="3" fill="var(--accent)"/>' +
+      '<circle cx="' + (x + 22) + '" cy="116" r="7" fill="var(--text)"/><circle cx="' + (x + 98) + '" cy="116" r="7" fill="var(--text)"/></g>';
+  }
+  var bzAnim = anim("anim-bezug", {
+    dauer: 6000,
+    frame: function (t) {
+      var shift = 260 * t, s = "";
+      var trainX = bz.zug ? 150 : 10 + shift, world = bz.zug ? -shift : 0;
+      s += '<line x1="0" y1="124" x2="420" y2="124" stroke="var(--wire)" stroke-width="3"/>';
+      // platform, tree and person on the platform belong to the ground
+      s += '<g transform="translate(' + world.toFixed(1) + ' 0)">';
+      s += '<rect x="20" y="128" width="380" height="14" fill="var(--core)" opacity=".7"/><text x="210" y="160" text-anchor="middle" font-size="12" class="mut">Bahnsteig</text>';
+      s += '<rect x="336" y="60" width="8" height="64" fill="#8b5a2b"/><circle cx="340" cy="50" r="22" fill="var(--green)" opacity=".8"/>';
+      s += '<circle cx="60" cy="22" r="6" fill="var(--text)"/><rect x="55" y="29" width="10" height="20" rx="3" fill="var(--text)"/>';
+      s += '</g>';
+      s += trainSvg(trainX);
+      s += '<text x="410" y="16" text-anchor="end" font-size="12" font-weight="700" class="acc">' + (bz.zug ? "Bezugssystem: Zug" : "Bezugssystem: Bahnsteig") + '</text>';
+      return s;
+    },
+    text: function () {
+      return bz.zug ? "Aus dem Zug betrachtet: Der Fahrgast (orange) ruht. Bahnsteig, Baum und die wartende Person bewegen sich nach hinten."
+        : "Vom Bahnsteig betrachtet: Zug und Fahrgast (orange) bewegen sich nach rechts. Baum, Bahnsteig und die wartende Person ruhen.";
+    }
+  });
+  function setBz(z) { bz.zug = z; $("bz-zug").setAttribute("aria-pressed", z); $("bz-bahnsteig").setAttribute("aria-pressed", !z); bzAnim.redraw(); }
+  $("bz-zug").addEventListener("click", function () { setBz(true); });
+  $("bz-bahnsteig").addEventListener("click", function () { setBz(false); });
+
+  // ---------- Animation: cyclist (uniform, 5 m/s) vs. car (a = 1 m/s^2 from rest), 10 s ----------
+  var VR = 5, AA = 1, TE = 10;
+  var WR = {
+    xs: function (s) { return 40 + s * 7; },          // track: 0..50 m
+    tx: function (t) { return 50 + t * 34; },         // diagrams: 0..10 s
+    sy: function (s) { return 275 - s * 3; },         // s-t: 0..50 m
+    vy: function (v) { return 450 - v * 13; }         // v-t: 0..10 m/s
+  };
+  function sRad(T) { return VR * T; }
+  function sAuto(T) { return 0.5 * AA * T * T; }
+  function vAuto(T) { return AA * T; }
+  function axes(y0, y1, yTicks, yfn, ylab) {
+    var s = "", t;
+    for (t = 0; t <= TE; t++) s += '<line x1="' + WR.tx(t) + '" y1="' + y1 + '" x2="' + WR.tx(t) + '" y2="' + y0 + '" stroke="var(--border)"/>';
+    yTicks.forEach(function (v) { s += '<line x1="' + WR.tx(0) + '" y1="' + yfn(v) + '" x2="' + WR.tx(TE) + '" y2="' + yfn(v) + '" stroke="var(--border)"/><text x="' + (WR.tx(0) - 5) + '" y="' + (yfn(v) + 4) + '" text-anchor="end" font-size="11">' + v + '</text>'; });
+    s += '<line x1="' + WR.tx(0) + '" y1="' + y0 + '" x2="' + (WR.tx(TE) + 10) + '" y2="' + y0 + '" stroke="var(--text)" stroke-width="2"/>';
+    s += '<line x1="' + WR.tx(0) + '" y1="' + y0 + '" x2="' + WR.tx(0) + '" y2="' + (y1 - 8) + '" stroke="var(--text)" stroke-width="2"/>';
+    for (t = 0; t <= TE; t += 2) s += '<text x="' + WR.tx(t) + '" y="' + (y0 + 14) + '" text-anchor="middle" font-size="11">' + t + '</text>';
+    s += '<text x="' + (WR.tx(TE) + 12) + '" y="' + (y0 + 27) + '" text-anchor="end" font-size="11" font-weight="700">t in s</text>';
+    s += '<text x="' + (WR.tx(0) + 6) + '" y="' + (y1 - 4) + '" font-size="12" font-weight="700">' + ylab + '</text>';
+    return s;
+  }
+  function poly(fn, yfn, T) {
+    var p = [];
+    for (var i = 0; i <= 100; i++) { var tt = T * i / 100; p.push(WR.tx(tt).toFixed(1) + "," + yfn(fn(tt)).toFixed(1)); }
+    return p.join(" ");
+  }
+  anim("anim-wettrennen", {
+    dauer: 10000,
+    frame: function (t) {
+      var T = t * TE, s = "";
+      // track
+      s += '<rect x="10" y="22" width="400" height="72" rx="6" fill="var(--bg)" stroke="var(--border)"/>';
+      s += '<line x1="10" y1="58" x2="410" y2="58" stroke="var(--border)" stroke-width="2" stroke-dasharray="10 8"/>';
+      for (var m = 0; m <= 50; m += 10) s += '<line x1="' + WR.xs(m) + '" y1="94" x2="' + WR.xs(m) + '" y2="100" stroke="var(--text)"/><text x="' + WR.xs(m) + '" y="112" text-anchor="middle" font-size="11">' + m + ' m</text>';
+      s += '<text x="12" y="16" font-size="12" font-weight="700">Straße</text><text x="410" y="16" text-anchor="end" font-size="12" font-weight="700">t = ' + de(T, 1).replace(/^(\d+)$/, "$1,0") + ' s</text>';
+      var xb = WR.xs(sRad(T)), xc = WR.xs(sAuto(T));
+      s += '<g data-k="rad" data-x="' + xb.toFixed(2) + '"><circle cx="' + (xb - 9) + '" cy="48" r="7" fill="none" stroke="var(--bike)" stroke-width="2.5"/><circle cx="' + (xb + 9) + '" cy="48" r="7" fill="none" stroke="var(--bike)" stroke-width="2.5"/>' +
+        '<path d="M' + (xb - 9) + ' 48 L' + xb + ' 36 L' + (xb + 9) + ' 48 M' + xb + ' 36 L' + (xb - 2) + ' 28" stroke="var(--bike)" stroke-width="2.5" fill="none"/><circle cx="' + (xb - 2) + '" cy="24" r="4" fill="var(--bike)"/></g>';
+      s += '<g data-k="auto" data-x="' + xc.toFixed(2) + '"><rect x="' + (xc - 16) + '" y="66" width="32" height="14" rx="4" fill="var(--car)"/><rect x="' + (xc - 9) + '" y="60" width="16" height="8" rx="3" fill="var(--car)"/>' +
+        '<circle cx="' + (xc - 9) + '" cy="82" r="4.5" fill="var(--text)"/><circle cx="' + (xc + 9) + '" cy="82" r="4.5" fill="var(--text)"/></g>';
+      // s-t diagram
+      s += axes(275, 125, [0, 10, 20, 30, 40, 50], WR.sy, "s in m");
+      s += '<polyline points="' + poly(sRad, WR.sy, T) + '" fill="none" stroke="var(--bike)" stroke-width="3"/>';
+      s += '<polyline points="' + poly(sAuto, WR.sy, T) + '" fill="none" stroke="var(--car)" stroke-width="3"/>';
+      s += '<circle data-k="st-rad" cx="' + WR.tx(T).toFixed(2) + '" cy="' + WR.sy(sRad(T)).toFixed(2) + '" r="5" fill="var(--bike)"/>';
+      s += '<circle data-k="st-auto" cx="' + WR.tx(T).toFixed(2) + '" cy="' + WR.sy(sAuto(T)).toFixed(2) + '" r="5" fill="var(--car)"/>';
+      s += '<text x="' + (WR.tx(0) + 70) + '" y="140" font-size="12" font-weight="700" style="fill:var(--bike)">Rad</text><text x="' + (WR.tx(0) + 110) + '" y="140" font-size="12" font-weight="700" style="fill:var(--car)">Auto</text>';
+      // v-t diagram
+      s += axes(450, 320, [0, 2, 4, 6, 8, 10], WR.vy, "v in m/s");
+      s += '<polyline points="' + poly(function () { return VR; }, WR.vy, T) + '" fill="none" stroke="var(--bike)" stroke-width="3"/>';
+      s += '<polyline points="' + poly(vAuto, WR.vy, T) + '" fill="none" stroke="var(--car)" stroke-width="3"/>';
+      s += '<circle data-k="vt-rad" cx="' + WR.tx(T).toFixed(2) + '" cy="' + WR.vy(VR).toFixed(2) + '" r="5" fill="var(--bike)"/>';
+      s += '<circle data-k="vt-auto" cx="' + WR.tx(T).toFixed(2) + '" cy="' + WR.vy(vAuto(T)).toFixed(2) + '" r="5" fill="var(--car)"/>';
+      return s;
+    },
+    text: function (t) {
+      var T = t * TE;
+      $("wr-t").textContent = "t = " + de(T, 1) + " s";
+      $("wr-rad").textContent = "Rad: s = " + de(sRad(T), 1) + " m, v = " + de(VR, 1) + " m/s";
+      $("wr-auto").textContent = "Auto: s = " + de(sAuto(T), 1) + " m, v = " + de(vAuto(T), 1) + " m/s";
+      if (t >= 1) return "Nach 10 s haben beide 50 m zurückgelegt – das Auto holt den Radfahrer genau hier ein. Es fährt jetzt 10 m/s, doppelt so schnell wie der Radfahrer. Den größten Vorsprung (12,5 m) hatte der Radfahrer nach 5 s, als beide gleich schnell waren.";
+      if (Math.abs(T - 5) < 0.05) return "Nach 5 s sind beide gleich schnell (5 m/s). Der Radfahrer ist jetzt am weitesten vorn: 25 m − 12,5 m = 12,5 m Vorsprung. Ab jetzt holt das Auto auf.";
+      if (T < 5) return "Der Radfahrer ist vorn: Das Auto fährt noch langsamer als 5 m/s. Im s-t-Diagramm ist die Linie des Rads eine Gerade, die des Autos eine Parabel.";
+      return "Das Auto ist jetzt schneller als der Radfahrer und holt auf. Im v-t-Diagramm liegt seine Linie über der des Rads.";
+    }
+  });
+
+  // ---------- Animation: fall tube with and without air ----------
+  anim("anim-fall", {
+    dauer: 4000,
+    frame: function (t) {
+      var s = "", top = 40, H = 220;
+      [[110, "mit Luft"], [310, "luftleer"]].forEach(function (c, i) {
+        s += '<rect x="' + (c[0] - 45) + '" y="30" width="90" height="250" rx="12" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"' + (i ? ' stroke-dasharray="6 4"' : "") + '/>';
+        s += '<text x="' + c[0] + '" y="20" text-anchor="middle" font-size="13" font-weight="700">' + c[1] + '</text>';
+        var yb = top + H * t * t;                      // ball: s ~ t^2
+        var yf = i ? yb : top + H * 0.25 * t;          // feather: in air slow (simplified), in vacuum like the ball
+        s += '<circle data-k="kugel' + i + '" cx="' + (c[0] - 18) + '" cy="' + yb.toFixed(1) + '" r="9" fill="var(--text)"/>';
+        s += '<g data-k="feder' + i + '" transform="translate(' + (c[0] + 18) + ' ' + yf.toFixed(1) + ') rotate(' + (i ? 0 : 20 * Math.sin(t * 12)) + ')"><ellipse cx="0" cy="0" rx="5" ry="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><line x1="0" y1="-14" x2="0" y2="18" stroke="var(--accent)" stroke-width="1.5"/></g>';
+      });
+      return s;
+    },
+    text: function (t) {
+      if (t >= 1) return "Ohne Luft kommen Kugel und Feder gleichzeitig unten an. In Luft bremst der Luftwiderstand die leichte, große Feder stark – die Kugel kaum.";
+      return "Die Kugel wird immer schneller: In der doppelten Zeit fällt sie viermal so weit. Rechts fällt die Feder genau mit der Kugel.";
+    }
+  });
+
+  // ---------- Animation: pulling a block with a spring scale ----------
+  var RB = { tisch: [2.4, 1.8], schmirgel: [3.6, 3.0], rollen: [0.2, 0.2] };
+  function rbVals() { var u = $("rb-u").value, l = +$("rb-l").value; return { u: u, H: RB[u][0] * l, G: RB[u][1] * l, roll: u === "rollen" }; }
+  var T0 = 0.4; // breakaway moment for friction; rollers start almost at once
+  function rbForce(t, v) {
+    var tb = v.roll ? 0.05 : T0;
+    return t <= tb ? v.H * t / tb : v.G;
+  }
+  var rbAnim = anim("anim-reib", {
+    dauer: 7000,
+    frame: function (t) {
+      var v = rbVals(), tb = v.roll ? 0.05 : T0, F = rbForce(t, v);
+      var bx = 40 + (t > tb ? (t - tb) / (1 - tb) * 170 : 0), s = "";
+      // surface
+      s += '<rect x="10" y="78" width="400" height="10" fill="' + (v.u === "schmirgel" ? "#a8895a" : "var(--core)") + '" opacity=".8"/>';
+      if (v.roll) for (var k = 0; k < 6; k++) s += '<circle cx="' + (bx + 8 + k * 11) + '" cy="73" r="5" fill="var(--text)"/>';
+      var by = v.roll ? 30 : 40;
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + by + '" width="70" height="38" rx="3" fill="#c8945a" stroke="#7a5630" stroke-width="2"/>';
+      if (+$("rb-l").value === 2) s += '<rect x="' + (bx + 8).toFixed(1) + '" y="' + (by - 22) + '" width="54" height="22" rx="3" fill="#c8945a" stroke="#7a5630" stroke-width="2"/>';
+      // spring scale: body length grows with force
+      var x0 = bx + 70, ext = 20 + F * 9;
+      s += '<line x1="' + x0.toFixed(1) + '" y1="' + (by + 19) + '" x2="' + (x0 + 16).toFixed(1) + '" y2="' + (by + 19) + '" stroke="var(--text)" stroke-width="2"/>';
+      s += '<rect x="' + (x0 + 16).toFixed(1) + '" y="' + (by + 11) + '" width="' + (ext + 30).toFixed(1) + '" height="16" rx="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>';
+      s += '<path d="M' + (x0 + 16).toFixed(1) + ' ' + (by + 19) + ' ' + Array.apply(null, Array(8)).map(function (_, i) { return "L" + (x0 + 16 + (i + 0.5) * ext / 8).toFixed(1) + " " + (by + (i % 2 ? 14 : 24)); }).join(" ") + '" fill="none" stroke="var(--accent)" stroke-width="1.5"/>';
+      s += '<text x="' + (x0 + 30 + ext / 2).toFixed(1) + '" y="' + (by + 2) + '" text-anchor="middle" font-size="13" font-weight="700" class="acc" data-k="F">' + de(F, 1) + ' N</text>';
+      s += '<circle cx="' + (x0 + 52 + ext).toFixed(1) + '" cy="' + (by + 19) + '" r="8" fill="var(--accent)"/>';
+      // F-t diagram
+      var X = function (tt) { return 50 + tt * 340; }, Y = function (f) { return 240 - f * 15; };
+      for (var f = 0; f <= 8; f += 2) s += '<line x1="' + X(0) + '" y1="' + Y(f) + '" x2="' + X(1) + '" y2="' + Y(f) + '" stroke="var(--border)"/><text x="' + (X(0) - 5) + '" y="' + (Y(f) + 4) + '" text-anchor="end" font-size="11">' + f + '</text>';
+      s += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + (X(1) + 8) + '" y2="' + Y(0) + '" stroke="var(--text)" stroke-width="2"/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + (Y(8) - 8) + '" stroke="var(--text)" stroke-width="2"/>';
+      s += '<text x="' + (X(0) + 6) + '" y="' + (Y(8) - 4) + '" font-size="12" font-weight="700">F in N</text><text x="' + (X(1) + 8) + '" y="' + (Y(0) + 14) + '" text-anchor="end" font-size="11" font-weight="700">Zeit</text>';
+      var p = [];
+      for (var i = 0; i <= 200; i++) { var tt = t * i / 200; p.push(X(tt).toFixed(1) + "," + Y(rbForce(tt, v)).toFixed(1)); if (tt < tb && t * (i + 1) / 200 > tb) p.push(X(tb).toFixed(1) + "," + Y(v.H).toFixed(1), X(tb).toFixed(1) + "," + Y(v.G).toFixed(1)); }
+      s += '<polyline points="' + p.join(" ") + '" fill="none" stroke="var(--accent)" stroke-width="3"/>';
+      if (!v.roll && t > tb) s += '<text x="' + (X(tb) + 6) + '" y="' + (Y(v.H) - 6) + '" font-size="11">Losreißen: Haftreibung ' + de(v.H, 1) + ' N</text><text x="' + (X(0.62)) + '" y="' + (Y(v.G) + 16) + '" font-size="11">Gleitreibung ' + de(v.G, 1) + ' N</text>';
+      if (v.roll && t > tb) s += '<text x="' + X(0.3) + '" y="' + (Y(v.G) - 8) + '" font-size="11">Rollreibung ' + de(v.G, 1) + ' N</text>';
+      return s;
+    },
+    text: function (t) {
+      var v = rbVals(), tb = v.roll ? 0.05 : T0;
+      if (t <= tb && !v.roll) return "Die Zugkraft steigt, aber der Klotz haftet noch. Er reißt sich erst bei " + de(v.H, 1) + " N los.";
+      if (v.roll) return "Auf Rollen genügt schon eine sehr kleine Kraft: Die Rollreibung beträgt nur " + de(v.G, 1) + " N.";
+      return "Der Klotz gleitet. Zum gleichmäßigen Weiterziehen braucht man nur noch " + de(v.G, 1) + " N – weniger als beim Losreißen (" + de(v.H, 1) + " N).";
+    }
+  });
+  ["rb-u", "rb-l"].forEach(function (id) { $(id).addEventListener("change", function () { rbAnim.redraw(); }); });
+})();
+</script>
+</body>
+</html>
