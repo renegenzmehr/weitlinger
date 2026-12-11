@@ -261,6 +261,9 @@
     #vgl tr.vopt-row td { font-size: .8rem; font-weight: 400; padding: 0 .4rem .5rem; }
     #match-print td:last-child { width: 38%; }
     .m-erkl { margin: .5rem 0 0 1.4rem; padding: 0; }
+    .ord-print { list-style: none; margin: .3rem 0; padding: 0; break-inside: avoid; }
+    .ord-print li { display: flex; justify-content: space-between; max-width: 22rem; border-bottom: 1px solid #ccc; padding: .3rem 0; }
+    .ord-print li i { display: inline-block; width: 2.4em; border-bottom: 1px solid #000; height: 1.1em; }
     .anim-live { display: none !important; }
     .has-sel .hot:not(.sel) { opacity: 1; }
     .vgl .cell { display: none; }
@@ -1146,6 +1149,14 @@
         return "<b>" + lab + "</b> " + (named ? "" : "<strong>" + ans + "</strong> – ") + sol.innerHTML;
       }));
     });
+    // Bach's stations: fixed shuffled list with a place number to fill in
+    var oc = $("#ord-reset").parentNode, oh = mk("h3", "print-only", "🎯 Übung: Bachs Lebensweg in die richtige Reihenfolge");
+    oc.parentNode.insertBefore(oh, oc.nextSibling);
+    var op = mk("p", "print-only pr-hint", "<em>Nummeriere die Orte in der Reihenfolge, in der Bach dort lebte und arbeitete (1 bis 6).</em>");
+    oh.parentNode.insertBefore(op, oh.nextSibling);
+    var ol2 = mk("ol", "print-only ord-print", [4, 0, 5, 1, 3, 2].map(function (i) { return "<li><span>" + ORD[i] + "</span><span>Platz <i></i></span></li>"; }).join(""));
+    op.parentNode.insertBefore(ol2, op.nextSibling);
+    sammel(ol2, [ORD.map(function (o, i) { return "<b>" + (i + 1) + ".</b> " + o; }).join(" – ")]);
     // comparison table: write lines (.printans), both statements of a row as options
     $$("#vgl tr").forEach(function (tr, i) {
       if (!i) return;
