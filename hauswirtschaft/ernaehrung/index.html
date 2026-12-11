@@ -432,7 +432,7 @@
   <div class="box"><strong class="label">ℹ Für wen gelten die Empfehlungen?</strong>Die DGE hat Kreis und Empfehlungen <strong>2024</strong> neu herausgegeben. Sie gelten ausdrücklich für <strong>gesunde Erwachsene</strong>. Die Mengen passen deshalb nicht genau für Jugendliche – die Grundregeln, welche Lebensmittel gut sind, helfen aber auch dir. Deshalb findest du hier bewusst keine Gramm-Angaben.</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Ausgewogen heißt: <strong>abwechslungsreich aus allen sieben Gruppen</strong>, viel Pflanzliches, Tierisches in kleineren Mengen und vor allem Wasser trinken.</div>
 
-  <h3 class="no-print">🎯 Baukasten: Stell einen Tagesplan zusammen</h3>
+  <h3>🎯 Baukasten: Stell einen Tagesplan zusammen</h3>
   <div class="no-print">
     <p>Wähle eine Mahlzeit und tippe dann auf Lebensmittel. Tippst du im Plan auf ein Lebensmittel, fliegt es wieder raus. Unten siehst du, welche Gruppen dein Plan schon enthält.</p>
     <div class="meal-tabs" id="meal-tabs" role="group" aria-label="Mahlzeit wählen"></div>
@@ -982,6 +982,14 @@
     fb.innerHTML = "<strong>Gruppen in deinem Plan:</strong><ul>" + list + "</ul>" + tips.map(function (t) { return "<div>" + t + "</div>"; }).join("");
   }
   $("#plan-reset").addEventListener("click", function () { plan = [[], [], [], []]; curMeal = 0; paintPlan(); });
+  // print: empty planning template with write lines - open task, no fixed solution
+  (function () {
+    var tpl = document.createElement("div"); tpl.className = "print-only pr-block pr-plan";
+    tpl.innerHTML = "<p class=\"pr-hint\"><em><strong>Offene Aufgabe – keine feste Lösung.</strong> Schreibe zu jeder Mahlzeit auf, was du essen und trinken würdest. Kreuze danach an, welche Gruppen dein Plan enthält.</em></p>" +
+      MEALS.map(function (m) { return "<p style=\"margin:.4rem 0 0\"><b>" + m + ":</b></p><div class=\"pr-write\"><span></span><span></span></div>"; }).join("") +
+      "<p><b>Gruppen in meinem Plan:</b> " + Object.keys(GROUP_NAMES).map(function (g) { return "☐ " + GROUP_NAMES[g]; }).join(" · ") + "</p>";
+    var live = $("#meals").closest(".no-print"); live.parentNode.insertBefore(tpl, live.nextSibling);
+  })();
   paintPlan();
 
   // ---------- 4) interactive food label ----------

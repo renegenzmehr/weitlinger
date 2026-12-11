@@ -274,6 +274,7 @@
     .sol-sammel p { margin: .25rem 0; }
     p.sol-sammel { break-before: avoid; } /* no solution line alone at the top of a page */
     div.sol-sammel { break-inside: auto; }
+    .pr-keep { break-inside: avoid; }
     /* druck-uebungen:end */
   }
 </style>
@@ -1214,6 +1215,13 @@
       var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
       return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
     }).join("")));
+  })();
+  (function () { // flat advert and its questions on one printed page
+    var wrap = $("#anz").closest(".table-wrap"), first = wrap, nodes = [wrap];
+    while (first.previousElementSibling && !first.classList.contains("card")) { first = first.previousElementSibling; nodes.unshift(first); }
+    if (wrap.nextElementSibling && wrap.nextElementSibling.classList.contains("sol-sammel")) nodes.push(wrap.nextElementSibling);
+    var keep = document.createElement("div"); keep.className = "pr-keep"; first.parentNode.insertBefore(keep, first);
+    nodes.forEach(function (n) { keep.appendChild(n); });
   })();
   // druck-uebungen:end
 
