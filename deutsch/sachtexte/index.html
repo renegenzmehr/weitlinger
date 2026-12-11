@@ -148,13 +148,93 @@
   .chart text { fill: var(--text); font-size: 12px; font-family: inherit; }
   .chart .bar { fill: var(--accent); }
   .chart .axis { stroke: var(--muted); }
+  .chart .grid-line { stroke: var(--border); }
+  .chart .line { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .chart .dot { fill: var(--accent); }
+  /* exercise chart: larger text so values stay readable at 390 px */
+  #ausleih-chart text { font-size: 15px; }
+  #ausleih-chart text.quelle { font-size: 12px; }
+
+  /* section exercises: choice buttons, cloze, ordering (pattern from geschichte/imperialismus) */
+  .ueb { margin-top: 1.4rem; padding-top: .4rem; border-top: 2px dashed var(--border); }
+  .ueb h3 { margin-top: .6rem; }
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--muted); background: var(--card); color: var(--text); }
+  .btn { margin-top: .5rem; }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .sort-btns.long button { flex: 1 1 100%; text-align: left; font-weight: 500; }
+  /* neutral rest state, red only for wrong; explanation after a right answer in green */
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); border-left: 4px solid var(--green); }
+  .print-only, .print-inline, .gap-opts { display: none; }
+  .sort-item.done .sol, .cloze.done .sol, .order.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  .textprobe { display: block; margin-top: .25rem; padding: .4rem .7rem; border-radius: 8px; background: var(--bg); border: 1px dashed var(--border); font-style: italic; }
+  .cloze p { margin: .5rem 0; line-height: 2.1; }
+  .cloze select { font: inherit; font-size: .92rem; max-width: 100%; padding: .15rem .3rem; border-radius: 6px;
+    border: 1px solid var(--muted); background: var(--card); color: var(--text); }
+  .cloze select.ok { border-color: var(--green); background: var(--green-soft); }
+  .cloze select.bad { border-color: var(--red); background: var(--red-soft); }
+  .gap-line { display: none; }
+  /* ordering: tap the steps in the right order */
+  .order-list { list-style: none; margin: .6rem 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+  .order-list button { width: 100%; display: flex; align-items: center; gap: .7rem; text-align: left; font: inherit; color: var(--text);
+    background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: .5rem .8rem; cursor: pointer; }
+  .order-list .ord-num { flex-shrink: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px dashed var(--muted);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .order-list button.ok { border-color: var(--green); background: var(--green-soft); cursor: default; }
+  .order-list button.ok .ord-num { border: 0; background: var(--green); color: #fff; }
+  .order-list button.bad { border-color: var(--red); background: var(--red-soft); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, .order-list button.ok .ord-num { color: #101414; }
+  }
+
   footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
   @media print {
     nav, .no-print { display: none; }
     body { background: #fff; color: #000; }
-    section { break-inside: avoid-page; border-color: #ccc; }
+    /* CHANGED: sections now hold exercises and are often longer than a page */
+    section { break-inside: auto; border-color: #ccc; }
+    h2, h3 { break-after: avoid; }
+    tr, svg, .box, .card, ol.steps li { break-inside: avoid; }
     details { display: block; }
     details > *:not(summary) { display: block !important; }
+    /* exercises: options with boxes, gap lines instead of dropdowns, empty number boxes for ordering,
+       solutions collected at the end of each exercise */
+    .sol, .print-only { display: block !important; }
+    .print-inline, .gap-opts { display: inline !important; }
+    .score { display: none !important; }
+    .gap-opts { font-size: .9rem; margin: 0 .3rem; }
+    /* chart exercise: diagram and questions a-f on one page */
+    .druck-seite { break-before: page; break-inside: avoid; }
+    #ausleih-chart { max-width: 9cm; margin: .3rem auto; }
+    .druck-seite .sort-item { padding: .35rem 0; }
+    .druck-seite .sol-sammel { break-inside: avoid; }
+    /* old collected exercises: answer lines and boxes instead of solutions at the item */
+    #uebungen details { break-inside: avoid; }
+    #uebungen details summary { list-style: none; }
+    #uebungen details summary::-webkit-details-marker { display: none; }
+    #uebungen details .loesung { display: none !important; }
+    .druck-optionen span { margin-right: 1.2rem; }
+    .schreiblinie { height: 1.9em; border-bottom: 1px solid #000; }
+    .sort-item .sol { display: none !important; }
+    .sort-item, .order { break-inside: avoid; }
+    .ueb .anweisung { break-after: avoid; }
+    .druck-block { break-inside: avoid; }
+    .sort-btns { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+    .sort-btns button { border: 0; padding: 0; background: none !important; color: #000 !important; font-weight: 400; }
+    .sort-btns button::before { content: "☐ "; }
+    .sol-sammel { margin-top: .6rem; font-size: .92rem; border-top: 1px dashed #999; padding-top: .4rem; border-left: 0; background: none; }
+    .cloze select { display: none; }
+    .gap-line { display: inline-block; min-width: 7em; border-bottom: 1px solid #000; }
+    .sort-btns.long { display: block; }
+    .sort-btns.long button { display: block; width: 100%; padding: .1rem 0; font-weight: 400; }
+    .order-list button { background: none !important; border-color: #999 !important; color: #000 !important; }
+    .order-list .ord-num { border: 1px solid #000 !important; background: none !important; color: transparent !important; }
   }
   .tests li { margin: .4rem 0; }
   .tests a { color: var(--accent); }
@@ -232,6 +312,44 @@
     <strong>Kontinuierliche Texte</strong> = Fließtext (Sätze, Absätze).<br>
     <strong>Diskontinuierliche Texte</strong> = Diagramme, Tabellen, Schaubilder, Karten.
   </div>
+
+  <div class="ueb">
+    <h3>🎯 Übung: Welche Art von Text ist das?</h3>
+    <p class="anweisung">Ordne jeden Text der passenden Gruppe zu. <span class="score" id="textart-score" aria-live="polite"></span></p>
+    <div id="textart-ex" data-labels="Sachtext – kontinuierlich|Sachtext – diskontinuierlich|literarischer Text">
+      <div class="sort-item" data-answer="Sachtext – diskontinuierlich"><p>a) ein Busfahrplan mit den Abfahrtszeiten in Spalten</p>
+        <div class="sort-btns"></div><div class="sol"><strong>diskontinuierlich:</strong> Die Informationen stehen in einer Tabelle, nicht in Sätzen.</div></div>
+      <div class="sort-item" data-answer="Sachtext – kontinuierlich"><p>b) ein Lexikonartikel über Vulkane</p>
+        <div class="sort-btns"></div><div class="sol"><strong>kontinuierlich:</strong> Ein Lexikonartikel erklärt Wirkliches in Sätzen und Absätzen.</div></div>
+      <div class="sort-item" data-answer="Sachtext – kontinuierlich"><p>c) ein Zeitungskommentar zur Frage, ob Handys in der Schule verboten werden sollen</p>
+        <div class="sort-btns"></div><div class="sol"><strong>kontinuierlich:</strong> Ein Kommentar ist ein Sachtext mit Meinung – geschrieben als Fließtext.</div></div>
+      <div class="sort-item" data-answer="literarischer Text"><p>d) eine Fabel, in der ein Fuchs einen Raben überlistet</p>
+        <div class="sort-btns"></div><div class="sol"><strong>literarisch:</strong> Die Handlung ist ausgedacht – sprechende Tiere gibt es nur in der Fiktion.</div></div>
+      <div class="sort-item" data-answer="Sachtext – diskontinuierlich"><p>e) ein Kreisdiagramm zu den Lieblingsfächern einer Klasse</p>
+        <div class="sort-btns"></div><div class="sol"><strong>diskontinuierlich:</strong> Ein Diagramm zeigt Informationen als Grafik.</div></div>
+      <div class="sort-item" data-answer="Sachtext – diskontinuierlich"><p>f) die Nährwerttabelle auf einer Müslipackung</p>
+        <div class="sort-btns"></div><div class="sol"><strong>diskontinuierlich:</strong> Zahlen in Zeilen und Spalten, kein Fließtext.</div></div>
+      <div class="sort-item" data-answer="Sachtext – kontinuierlich"><p>g) ein Zeitungsbericht über die Eröffnung eines Schwimmbads</p>
+        <div class="sort-btns"></div><div class="sol"><strong>kontinuierlich:</strong> Der Bericht informiert über ein echtes Ereignis in Sätzen.</div></div>
+      <div class="sort-item" data-answer="literarischer Text"><p>h) eine Kurzgeschichte über den Streit zweier Freunde</p>
+        <div class="sort-btns"></div><div class="sol"><strong>literarisch:</strong> Eine Kurzgeschichte erzählt eine erdachte Handlung.</div></div>
+    </div>
+
+    <h3>📰 Übung: Welche Textsorte liegt vor?</h3>
+    <p class="anweisung">Lies die kurzen Textausschnitte und bestimme die Textsorte. Es gibt mehr Antworten als Texte. <span class="score" id="textsorte-score" aria-live="polite"></span></p>
+    <div id="textsorte-ex" data-labels="Nachricht|Reportage|Kommentar|Interview|Lexikonartikel|Anleitung">
+      <div class="sort-item" data-answer="Kommentar"><p>a) <span class="textprobe">Die Stadt will den Jugendclub schließen, um Geld zu sparen. Das ist kurzsichtig: Wer Jugendlichen ihren Treffpunkt nimmt, darf sich über Langeweile auf der Straße nicht wundern.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>Kommentar:</strong> Der Verfasser wertet („kurzsichtig“) und begründet seine Meinung.</div></div>
+      <div class="sort-item" data-answer="Interview"><p>b) <span class="textprobe">Wie lange trainierst du pro Woche? – Etwa zwölf Stunden, in den Ferien mehr. – Und wann machst du Hausaufgaben? – Meistens gleich nach der Schule.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>Interview:</strong> Frage und Antwort wechseln sich ab.</div></div>
+      <div class="sort-item" data-answer="Nachricht"><p>c) <span class="textprobe">Wegen eines Rohrbruchs bleibt das Hallenbad Nord bis Freitag geschlossen. Das teilte die Stadtverwaltung am Montag mit.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>Nachricht:</strong> kurz, sachlich, das Wichtigste zuerst (Was? Wo? Wie lange? Warum?), keine Meinung.</div></div>
+      <div class="sort-item" data-answer="Reportage"><p>d) <span class="textprobe">Es riecht nach gebrannten Mandeln. Zwischen den Buden drängen sich die Menschen, ein Kind lacht auf dem Karussell. Ich stelle mich in die lange Schlange vor dem Riesenrad.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>Reportage:</strong> Eindrücke vor Ort (Geruch, Geräusche), Präsens, der Verfasser ist selbst dabei.</div></div>
+      <div class="sort-item" data-answer="Lexikonartikel"><p>e) <span class="textprobe">Biber: größtes Nagetier Europas. Biber leben an Flüssen und Seen. Sie fällen Bäume mit ihren Zähnen und bauen Dämme aus Ästen und Schlamm.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>Lexikonartikel:</strong> Stichwort am Anfang, dann neutrale, genaue Erklärung.</div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 1 TEXTARBEIT ============ -->
@@ -285,6 +403,42 @@
   <div class="box fehler">
     <strong class="label">✘ Typische Fehler</strong>
     Zu viel markieren · Text nur einmal lesen · in der Zusammenfassung Meinung einbauen · Präteritum statt Präsens · ganze Sätze abschreiben.
+  </div>
+
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Die Fünf-Schritt-Lesemethode führt dich vom Überblick zur Kernaussage. Markiere sparsam und gib jedem Absatz eine eigene Überschrift – dann fällt dir die Zusammenfassung leicht.
+  </div>
+
+  <div class="ueb">
+    <div class="druck-block">
+    <h3>📖 Übung: Lena erschließt einen Sachtext</h3>
+    <p class="anweisung">Lena bereitet sich mit dem Artikel „Weniger Schlaf durch Bildschirme“ auf die Arbeit vor. Bringe ihre Arbeitsschritte in die Reihenfolge der Fünf-Schritt-Lesemethode. <span class="no-print">Tippe sie nacheinander an. Passt ein Schritt noch nicht, wird er rot. </span><span class="print-inline">Nummeriere die Kreise von 1 bis 5. </span><span class="score" id="lesen-score" aria-live="polite"></span></p>
+    <div class="order" id="lesen-order">
+      <ol class="order-list">
+        <li><button type="button" data-pos="4"><span class="ord-num"></span><span>Sie unterstreicht Schlüsselwörter und notiert am Rand kurze Stichworte.</span></button></li>
+        <li><button type="button" data-pos="2"><span class="ord-num"></span><span>Sie überlegt, was sie schon über Schlaf weiß und was sie erfahren will.</span></button></li>
+        <li><button type="button" data-pos="5"><span class="ord-num"></span><span>Sie schreibt über jeden Absatz eine eigene kurze Überschrift.</span></button></li>
+        <li><button type="button" data-pos="1"><span class="ord-num"></span><span>Sie schaut sich Überschrift, Bild und Diagramm an, ohne den Text zu lesen.</span></button></li>
+        <li><button type="button" data-pos="3"><span class="ord-num"></span><span>Sie liest Absatz für Absatz und klärt das Wort „hemmt“ aus dem Zusammenhang.</span></button></li>
+      </ol>
+      <button type="button" class="btn no-print" id="lesen-reset">Von vorn beginnen</button>
+      <div class="sol"><strong>Lösung:</strong> Überschrift, Bild und Diagramm ansehen (Überfliegen) → überlegen, was sie weiß und wissen will (Fragen stellen) → Absatz für Absatz lesen, Wörter klären (gründlich lesen) → Schlüsselwörter unterstreichen, Stichworte notieren (Markieren &amp; Notizen) → Absatzüberschriften schreiben (Zusammenfassen)</div>
+    </div>
+    </div>
+
+    <h3>✏️ Übung: Welches Zeichen gehört an den Rand?</h3>
+    <p class="anweisung">Lena macht Randnotizen. Welches Zeichen passt zur Textstelle? Es gibt mehr Zeichen als Textstellen. <span class="score" id="rand-score" aria-live="polite"></span></p>
+    <div id="rand-ex" data-labels="?|Def.|Bsp.|Arg.|→">
+      <div class="sort-item" data-answer="→"><p>a) neben dem Satz: <span class="textprobe">Wer müde in die Schule kommt, kann sich deshalb schlechter konzentrieren.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>→ (Folge):</strong> Der Satz nennt, was aus dem Schlafmangel folgt („deshalb“).</div></div>
+      <div class="sort-item" data-answer="?"><p>b) neben dem Wort „Studie“ – Lena weiß nicht genau, was damit gemeint ist</p>
+        <div class="sort-btns"></div><div class="sol"><strong>? (unklar):</strong> Unbekanntes markiert man zum Nachschlagen.</div></div>
+      <div class="sort-item" data-answer="Def."><p>c) neben dem Satz: <span class="textprobe">Als Schlafmangel bezeichnet man es, wenn ein Mensch über längere Zeit weniger schläft, als sein Körper braucht.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>Def. (Definition):</strong> Der Satz erklärt, was der Begriff „Schlafmangel“ bedeutet.</div></div>
+      <div class="sort-item" data-answer="Bsp."><p>d) neben dem Satz: <span class="textprobe">Viele Bildschirme strahlen blaues Licht ab, auch Tablets und Spielkonsolen.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>Bsp. (Beispiel):</strong> Tablets und Spielkonsolen sind Beispiele für weitere Bildschirme.</div></div>
+    </div>
   </div>
 </section>
 
@@ -345,6 +499,45 @@
   <div class="box tipp">
     <strong class="label">💡 Antwort-Formel für offene Fragen</strong>
     <strong>Behauptung</strong> (Antwort in eigenen Worten) → <strong>Beleg</strong> (Zitat mit Zeile) → <strong>Erklärung</strong> (was zeigt das?)
+  </div>
+
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Der Operator sagt dir, was du tun sollst. Belege deine Antworten mit Zitat und Zeilenangabe – und unterscheide überprüfbare Fakten von Meinungen.
+  </div>
+
+  <div class="ueb">
+    <h3>🔍 Übung: Fakt oder Meinung?</h3>
+    <p class="anweisung">Lässt sich die Aussage überprüfen (Fakt) oder ist sie eine Wertung (Meinung)? <span class="score" id="fakt-score" aria-live="polite"></span></p>
+    <div id="fakt-ex" data-labels="Fakt|Meinung">
+      <div class="sort-item" data-answer="Fakt"><p>a) „Die Schulbibliothek ist montags bis freitags von 8 bis 14 Uhr geöffnet.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Fakt:</strong> Die Öffnungszeiten kann man nachprüfen.</div></div>
+      <div class="sort-item" data-answer="Meinung"><p>b) „Das Essen in der neuen Mensa ist viel zu teuer für Schüler.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Meinung:</strong> „viel zu teuer“ ist eine Wertung – was zu teuer ist, sieht jeder anders.</div></div>
+      <div class="sort-item" data-answer="Meinung"><p>c) „Zum Glück wurde das langweilige Theaterstück abgesagt.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Meinung:</strong> Signalwörter „zum Glück“ und „langweilig“.</div></div>
+      <div class="sort-item" data-answer="Fakt"><p>d) „Im Jahr 2025 nahmen 312 Schüler am Sportfest teil.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Fakt:</strong> eine Zahl zu einem Ereignis – überprüfbar.</div></div>
+      <div class="sort-item" data-answer="Fakt"><p>e) „Halle liegt an der Saale.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Fakt:</strong> Das lässt sich auf jeder Karte überprüfen.</div></div>
+      <div class="sort-item" data-answer="Fakt"><p>f) „Laut einer Umfrage der Schülervertretung wünschen sich 60 Prozent längere Pausen.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Fakt:</strong> Der Satz gibt ein Umfrageergebnis wieder. Ob die Umfrage das ergab, kann man prüfen – auch wenn es um Wünsche geht.</div></div>
+      <div class="sort-item" data-answer="Meinung"><p>g) „Jeder Jugendliche sollte mindestens ein Buch im Monat lesen.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Meinung:</strong> Signalwort „sollte“ – eine Forderung, keine Tatsache.</div></div>
+    </div>
+
+    <h3>🧭 Übung: Welcher Operator steckt dahinter?</h3>
+    <p class="anweisung">Die kursiven Texte sind Schülerantworten. Zu welchem Operator in der Aufgabe passt die Antwort? Es gibt mehr Operatoren als Antworten. <span class="score" id="operator-score" aria-live="polite"></span></p>
+    <div id="operator-ex" data-labels="nennen|erklären|belegen|vergleichen|beurteilen">
+      <div class="sort-item" data-answer="belegen"><p>a) <span class="textprobe">Dass viele Jugendliche zu wenig schlafen, zeigt die Stelle „nur 35 Prozent der 14- bis 17-Jährigen“ (Z. 2).</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>belegen:</strong> Die Aussage wird mit einem Zitat und einer Zeilenangabe bewiesen.</div></div>
+      <div class="sort-item" data-answer="beurteilen"><p>b) <span class="textprobe">Ich halte die Handypause vor dem Schlafen für sinnvoll, weil ich selbst danach besser einschlafe.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>beurteilen:</strong> eigene Meinung („Ich halte … für“) mit Begründung.</div></div>
+      <div class="sort-item" data-answer="nennen"><p>c) <span class="textprobe">Smartphone, Tablet, Spielkonsole.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>nennen:</strong> nur aufzählen, ohne Erklärung – Stichpunkte reichen.</div></div>
+      <div class="sort-item" data-answer="vergleichen"><p>d) <span class="textprobe">Beide Texte behandeln Schlafmangel. Text A nennt vor allem Zahlen, Text B lässt dagegen Schüler selbst zu Wort kommen.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>vergleichen:</strong> Gemeinsamkeit („beide“) und Unterschied („dagegen“).</div></div>
+    </div>
   </div>
 </section>
 
@@ -418,6 +611,72 @@
     <li><strong>Gedankenstrich:</strong> für Einschübe oder Pausen – wie hier.</li>
     <li><strong>Semikolon:</strong> trennt stärker als ein Komma, schwächer als ein Punkt.</li>
   </ul>
+
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Im Nebensatz steht das gebeugte Verb am Ende – Haupt- und Nebensatz trennst du immer durch ein Komma. Die Konjunktion zeigt, wie die Sätze zusammenhängen: Grund, Bedingung, Zeit, Gegengrund, Zweck oder Folge.
+  </div>
+
+  <div class="ueb">
+    <h3>🔗 Übung: Konjunktionen nach Sinnrichtung sortieren</h3>
+    <p class="anweisung">Welche Sinnrichtung hat die unterstrichene Konjunktion? <span class="score" id="konj-score" aria-live="polite"></span></p>
+    <div id="konj-ex" data-labels="kausal|konditional|temporal|konzessiv|final|konsekutiv">
+      <div class="sort-item" data-answer="konzessiv"><p>a) Ich lerne heute noch, <u>obwohl</u> ich sehr müde bin.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>konzessiv:</strong> Die Müdigkeit wäre ein Gegengrund – trotzdem lerne ich.</div></div>
+      <div class="sort-item" data-answer="temporal"><p>b) <u>Nachdem</u> wir den Text gelesen hatten, markierten wir die Schlüsselwörter.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>temporal:</strong> Es geht um die zeitliche Abfolge.</div></div>
+      <div class="sort-item" data-answer="final"><p>c) Sie spricht leise, <u>damit</u> ihr kleiner Bruder weiterschläft.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>final:</strong> Der Nebensatz nennt den Zweck (wozu?).</div></div>
+      <div class="sort-item" data-answer="kausal"><p>d) <u>Da</u> sein Wecker kaputt war, hat Ben verschlafen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>kausal:</strong> Der kaputte Wecker ist der Grund (warum?).</div></div>
+      <div class="sort-item" data-answer="konditional"><p>e) <u>Falls</u> es morgen regnet, fällt das Training aus.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>konditional:</strong> Der Nebensatz nennt eine Bedingung (unter welcher Bedingung?).</div></div>
+      <div class="sort-item" data-answer="konsekutiv"><p>f) Es schneite stark, <u>sodass</u> der Schulbus ausfiel.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>konsekutiv:</strong> Der Ausfall des Busses ist die Folge des Schnees.</div></div>
+      <div class="sort-item" data-answer="temporal"><p>g) <u>Bevor</u> du die Arbeit abgibst, prüfst du die Kommas.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>temporal:</strong> Erst prüfen, dann abgeben – eine Zeitangabe (wann?).</div></div>
+      <div class="sort-item" data-answer="kausal"><p>h) Wir öffnen das Fenster, <u>weil</u> die Luft stickig ist.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>kausal:</strong> Die stickige Luft ist der Grund.</div></div>
+    </div>
+
+    <h3>🧩 Übung: Welche Konjunktion passt?</h3>
+    <p class="anweisung">Welche Konjunktion trifft in jeder Lücke den Sinn? <span class="no-print">Wähle sie aus. Grün = richtig, rot = noch einmal versuchen. </span><span class="print-inline">Kreuze je Lücke eine Konjunktion an. </span><span class="score" id="mia-score" aria-live="polite"></span></p>
+    <div class="cloze" id="mia-cloze">
+      <p>Mia liest den Sachtext zweimal,
+        <select data-answer="weil" aria-label="Lücke 1"><option value="">…</option><option>weil</option><option>obwohl</option><option>damit</option></select><span class="gap-line"></span>
+        sie beim ersten Lesen nicht alles verstanden hat.
+        <select data-answer="Obwohl" aria-label="Lücke 2"><option value="">…</option><option>Weil</option><option>Damit</option><option>Obwohl</option></select><span class="gap-line"></span>
+        der Text recht lang ist, braucht sie dafür nur zehn Minuten. Sie markiert nur wenige Wörter,
+        <select data-answer="damit" aria-label="Lücke 3"><option value="">…</option><option>nachdem</option><option>obwohl</option><option>damit</option></select><span class="gap-line"></span>
+        die Seite übersichtlich bleibt.</p>
+      <p><select data-answer="Falls" aria-label="Lücke 4"><option value="">…</option><option>Damit</option><option>Falls</option><option>Obwohl</option></select><span class="gap-line"></span>
+        sie ein Wort nicht kennt, liest sie den Satz davor noch einmal.
+        <select data-answer="Nachdem" aria-label="Lücke 5"><option value="">…</option><option>Nachdem</option><option>Damit</option><option>Sodass</option></select><span class="gap-line"></span>
+        sie alles markiert hat, schreibt sie die Zusammenfassung. Am Ende ist sie so gut vorbereitet,
+        <select data-answer="dass" aria-label="Lücke 6"><option value="">…</option><option>weil</option><option>dass</option><option>damit</option></select><span class="gap-line"></span>
+        sie ganz ruhig in die Arbeit geht.</p>
+      <div class="sol"><strong>Lösung:</strong> weil · Obwohl · damit · Falls · Nachdem · dass</div>
+    </div>
+
+    <h3>✒️ Übung: Steht das Komma richtig?</h3>
+    <p class="anweisung">Prüfe jeden Satz mit den Kommaregeln oben. <span class="score" id="komma-score" aria-live="polite"></span></p>
+    <div id="komma-ex" data-labels="Komma richtig|Komma falsch">
+      <div class="sort-item" data-answer="Komma falsch"><p>a) Wir brauchen Brot, Käse, und Äpfel.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Vor „und“ in einer Aufzählung steht kein Komma.</div></div>
+      <div class="sort-item" data-answer="Komma richtig"><p>b) Der Text, den wir lesen, ist kurz.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Der eingeschobene Relativsatz wird auf beiden Seiten abgetrennt.</div></div>
+      <div class="sort-item" data-answer="Komma richtig"><p>c) Sie lernt jeden Tag, um die Arbeit zu bestehen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Infinitivgruppe mit „um … zu“ – Komma.</div></div>
+      <div class="sort-item" data-answer="Komma falsch"><p>d) Weil es regnet bleiben wir, drinnen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Das Komma gehört hinter den Nebensatz: „Weil es regnet, bleiben wir drinnen.“</div></div>
+      <div class="sort-item" data-answer="Komma richtig"><p>e) Herr Kühn, unser Trainer, ist heute krank.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Die Apposition „unser Trainer“ wird eingeschlossen.</div></div>
+      <div class="sort-item" data-answer="Komma falsch"><p>f) Der lange Artikel, ist sehr spannend.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Zwischen Subjekt und Prädikat steht kein Komma – außer, dort endet ein eingeschobener Nebensatz oder Zusatz (wie in b und e).</div></div>
+      <div class="sort-item" data-answer="Komma richtig"><p>g) Wir wissen nicht, ob der Bus heute pünktlich kommt.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Der ob-Satz ist ein Nebensatz und wird abgetrennt.</div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 4 DIAGRAMME ============ -->
@@ -484,6 +743,82 @@
       Zusammenfassend lässt sich sagen, dass Jugendliche ihr Handy immer länger nutzen, der Zuwachs sich aber zuletzt verlangsamt.
     </div>
   </details>
+
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Ein Diagramm wertest du in vier Schritten aus: Einleitung, Beschreibung, Deutung, Schluss. Nenne immer Einheit und Quelle – und halte deine eigene Meinung aus der Beschreibung heraus.
+  </div>
+
+  <div class="ueb">
+    <h3>📊 Übung: Welche Diagrammart passt?</h3>
+    <p class="anweisung">Du willst diese Informationen darstellen. Welche Darstellung eignet sich am besten? <span class="score" id="diaart-score" aria-live="polite"></span></p>
+    <div id="diaart-ex" data-labels="Säulendiagramm|Liniendiagramm|Kreisdiagramm|Tabelle">
+      <div class="sort-item" data-answer="Kreisdiagramm"><p>a) welcher Anteil der Klasse mit dem Bus, mit dem Rad oder zu Fuß zur Schule kommt</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Kreisdiagramm:</strong> Alle Teile zusammen ergeben die ganze Klasse (100 %).</div></div>
+      <div class="sort-item" data-answer="Liniendiagramm"><p>b) wie sich der Wasserstand eines Flusses einen Monat lang Tag für Tag verändert hat</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Liniendiagramm:</strong> Es zeigt einen Verlauf mit vielen Messpunkten über einen Zeitraum. (Säulen eignen sich eher, um wenige Werte zu vergleichen – wie im Beispieldiagramm oben mit vier Jahren.)</div></div>
+      <div class="sort-item" data-answer="Säulendiagramm"><p>c) wie viele Tore fünf Mannschaften in dieser Saison geschossen haben</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Säulendiagramm:</strong> Es vergleicht die Werte verschiedener Gruppen.</div></div>
+      <div class="sort-item" data-answer="Tabelle"><p>d) alle Abfahrtszeiten einer Buslinie an jeder Haltestelle zum Nachschlagen</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Tabelle:</strong> Viele genaue Werte, übersichtlich in Zeilen und Spalten.</div></div>
+      <div class="sort-item" data-answer="Liniendiagramm"><p>e) wie sich die Temperatur an einem Tag von 6 bis 18 Uhr verändert hat</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Liniendiagramm:</strong> wieder eine Entwicklung über die Zeit – hier über einen Tag.</div></div>
+    </div>
+
+    <div class="druck-seite">
+    <h3>📈 Übung: Ein Liniendiagramm auswerten</h3>
+    <svg class="chart" id="ausleih-chart" viewBox="0 0 420 300" role="img" aria-label="Liniendiagramm: Ausleihen einer Stadtbibliothek pro Jahr in Tausend, 2020 bis 2025">
+      <text x="210" y="16" text-anchor="middle" font-weight="700">Ausleihen einer Stadtbibliothek</text>
+      <text x="210" y="34" text-anchor="middle" font-weight="700">pro Jahr (in Tausend)</text>
+      <line class="grid-line" x1="50" y1="183.33" x2="405" y2="183.33"/>
+      <line class="grid-line" x1="50" y1="116.67" x2="405" y2="116.67"/>
+      <line class="grid-line" x1="50" y1="50.0" x2="405" y2="50.0"/>
+      <line class="axis" x1="50" y1="250" x2="405" y2="250"/>
+      <line class="axis" x1="50" y1="45" x2="50" y2="250"/>
+      <text x="42" y="255.0" text-anchor="end">0</text>
+      <text x="42" y="188.3" text-anchor="end">20</text>
+      <text x="42" y="121.7" text-anchor="end">40</text>
+      <text x="42" y="55.0" text-anchor="end">60</text>
+      <polyline class="line" points="85,110.0 143,133.33 201,123.33 259,103.33 317,83.33 375,90.0"/>
+      <g class="punkte">
+        <circle class="dot" cx="85" cy="110.0" r="5"/><text x="85" y="98.0" text-anchor="middle">42</text>
+        <circle class="dot" cx="143" cy="133.33" r="5"/><text x="143" y="157.3" text-anchor="middle">35</text>
+        <circle class="dot" cx="201" cy="123.33" r="5"/><text x="201" y="147.3" text-anchor="middle">38</text>
+        <circle class="dot" cx="259" cy="103.33" r="5"/><text x="259" y="91.3" text-anchor="middle">44</text>
+        <circle class="dot" cx="317" cy="83.33" r="5"/><text x="317" y="71.3" text-anchor="middle">50</text>
+        <circle class="dot" cx="375" cy="90.0" r="5"/><text x="375" y="114.0" text-anchor="middle">48</text>
+      </g>
+      <text x="85" y="270" text-anchor="middle">2020</text>
+      <text x="143" y="270" text-anchor="middle">2021</text>
+      <text x="201" y="270" text-anchor="middle">2022</text>
+      <text x="259" y="270" text-anchor="middle">2023</text>
+      <text x="317" y="270" text-anchor="middle">2024</text>
+      <text x="375" y="270" text-anchor="middle">2025</text>
+      <text x="210" y="293" text-anchor="middle" class="quelle">Quelle: erfundene Übungsdaten</text>
+    </svg>
+    <p class="anweisung">Lies das Diagramm genau – auch den Titel. Wähle bei jeder Frage die passende Antwort. <span class="score" id="ausleih-score" aria-live="polite"></span></p>
+    <div id="ausleih-ex">
+      <div class="sort-item" data-correct="2" data-labels="35 Ausleihen|3 500 Ausleihen|35 000 Ausleihen">
+        <p>a) Wie viele Ausleihen gab es im Jahr 2021?</p>
+        <div class="sort-btns"></div><div class="sol">Der Titel sagt „in Tausend“: 35 bedeutet <strong>35 000</strong> Ausleihen.</div></div>
+      <div class="sort-item" data-correct="1" data-labels="um 8 000|um 15 000|um 50 000">
+        <p>b) Um wie viel stiegen die Ausleihen von 2021 bis 2024?</p>
+        <div class="sort-btns"></div><div class="sol">50 000 − 35 000 = <strong>15 000</strong>.</div></div>
+      <div class="sort-item" data-correct="1" data-labels="Die Ausleihen sinken jedes Jahr ab.|Die Ausleihen steigen jedes Jahr an.|Die Ausleihen bleiben etwa gleich.">
+        <p>c) Welche Aussage beschreibt die Entwicklung von 2021 bis 2024 richtig?</p>
+        <div class="sort-btns long"></div><div class="sol">35 → 38 → 44 → 50: Die Zahl wächst in jedem Jahr.</div></div>
+      <div class="sort-item" data-correct="0" data-labels="Die Zahl geht leicht zurück.|Die Zahl steigt noch einmal deutlich.|Die Zahl verdoppelt sich beinahe.">
+        <p>d) Was zeigt das Diagramm für 2025 im Vergleich zu 2024?</p>
+        <div class="sort-btns long"></div><div class="sol">Von 50 000 auf 48 000 – ein leichter Rückgang.</div></div>
+      <div class="sort-item" data-correct="0" data-labels="Das Liniendiagramm zeigt die Ausleihen von 2020 bis 2025.|Den höchsten Wert erreichen die Ausleihen im Jahr 2024.|Zusammenfassend wird in der Bibliothek wieder mehr gelesen.">
+        <p>e) Welcher Satz gehört in die Einleitung einer Diagrammauswertung?</p>
+        <div class="sort-btns long"></div><div class="sol">Die Einleitung nennt Diagrammart, Thema und Zeitraum. Der höchste Wert gehört in die Beschreibung, „zusammenfassend“ in den Schluss.</div></div>
+      <div class="sort-item" data-correct="2" data-labels="Von 2022 bis 2023 nahmen die Ausleihen zu.|2025 lag der Wert etwas unter dem von 2024.|2021 sank die Zahl leider auf einen schwachen Wert.">
+        <p>f) Welcher Satz mischt eine Meinung in die Beschreibung?</p>
+        <div class="sort-btns long"></div><div class="sol">„leider“ und „schwachen“ sind Wertungen – sie gehören nicht in die Beschreibung.</div></div>
+    </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 5 FUNKTION ============ -->
@@ -522,6 +857,42 @@
     „Der Text hat vor allem eine <em>informierende</em> Funktion, da er sachlich über … berichtet. Das erkennt man an … (Z. …).“<br>
     „Das Diagramm ergänzt den Text, indem es die Aussage, dass …, mit Zahlen belegt.“
   </div>
+
+  <div class="ueb">
+    <h3>🎯 Übung: Welche Funktion hat der Text?</h3>
+    <p class="anweisung">Lies die kurzen Texte und bestimme jeweils die Hauptfunktion. <span class="score" id="funktion-score" aria-live="polite"></span></p>
+    <div id="funktion-ex" data-labels="informieren|kommentieren|appellieren|anleiten|regeln">
+      <div class="sort-item" data-answer="anleiten"><p>a) <span class="textprobe">1. Akku einsetzen. 2. Einschaltknopf drei Sekunden gedrückt halten. 3. Sprache auswählen und mit OK bestätigen.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>anleiten:</strong> nummerierte Schrittfolge, Infinitive („einsetzen“, „halten“).</div></div>
+      <div class="sort-item" data-answer="appellieren"><p>b) <span class="textprobe">Mach mit beim Frühjahrsputz im Stadtpark! Komm am Samstag um 10 Uhr zum Haupteingang – jede Hand zählt!</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>appellieren:</strong> direkte Ansprache, Imperativ („Mach mit!“), Ausrufezeichen – der Leser soll handeln.</div></div>
+      <div class="sort-item" data-answer="informieren"><p>c) <span class="textprobe">Am Dienstag hat die Stadt einen neuen Radweg eröffnet. Er ist 3,5 Kilometer lang und verbindet den Bahnhof mit dem Gewerbegebiet.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>informieren:</strong> sachliche Fakten (wann, was, wie lang), keine Wertung.</div></div>
+      <div class="sort-item" data-answer="regeln"><p>d) <span class="textprobe">§ 3: Im Schulhaus ist Rennen verboten. Fahrräder dürfen nur in den Ständern auf dem Hof abgestellt werden.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>regeln:</strong> Paragraf, „ist verboten“, „dürfen nur“ – verbindliche Vorschriften wie in einer Hausordnung.</div></div>
+      <div class="sort-item" data-answer="kommentieren"><p>e) <span class="textprobe">Der neue Radweg endet nach 800 Metern mitten auf einer Wiese. Wer plant so etwas? Für mich ist das rausgeworfenes Geld.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>kommentieren:</strong> rhetorische Frage, Meinung des Verfassers („Für mich …“).</div></div>
+      <div class="sort-item" data-answer="informieren"><p>f) <span class="textprobe">Delfine sind Säugetiere. Sie atmen durch ein Blasloch auf dem Kopf und können mehrere Minuten lang tauchen.</span></p>
+        <div class="sort-btns"></div><div class="sol"><strong>informieren:</strong> neutrale Sachinformation wie in einem Lexikon.</div></div>
+    </div>
+
+    <h3>🧱 Übung: Wozu dient dieser Textbestandteil?</h3>
+    <p class="anweisung">Ein Zeitungsartikel über gefährliche Schulwege hat mehrere Bestandteile. Wähle jeweils die passende Funktion. <span class="score" id="bestandteil-score" aria-live="polite"></span></p>
+    <div id="bestandteil-ex">
+      <div class="sort-item" data-correct="1" data-labels="Es teilt den langen Text in einzelne Abschnitte ein.|Es belegt die Aussagen im Text mit genauen Zahlen.|Es soll beim Leser vor allem Gefühle wecken.">
+        <p>a) ein Säulendiagramm neben dem Text</p>
+        <div class="sort-btns long"></div><div class="sol">Diagramme veranschaulichen Zahlen und <strong>belegen</strong> die Aussagen des Textes.</div></div>
+      <div class="sort-item" data-correct="0" data-labels="Es macht den Text glaubwürdig, weil eine Fachfrau spricht.|Es fasst den ganzen Artikel in einem kurzen Satz zusammen.|Es fordert die Leser auf, morgens früher loszugehen.">
+        <p>b) der Satz einer Polizistin: „Die meisten Unfälle passieren morgens zwischen 7 und 8 Uhr.“</p>
+        <div class="sort-btns long"></div><div class="sol">Ein Zitat einer Expertin macht den Text <strong>glaubwürdig</strong> und lebendig.</div></div>
+      <div class="sort-item" data-correct="2" data-labels="Sie wecken Gefühle und ziehen die Aufmerksamkeit an.|Sie belegen die Aussagen des Textes mit Zahlen.|Sie gliedern den Text und erleichtern die Orientierung.">
+        <p>c) kurze fett gedruckte Zeilen zwischen den Absätzen, etwa „Gefährliche Kreuzungen“ und „Was die Stadt plant“</p>
+        <div class="sort-btns long"></div><div class="sol">Zwischenüberschriften <strong>gliedern</strong> den Text.</div></div>
+      <div class="sort-item" data-correct="1" data-labels="Er gliedert den Text in mehrere einzelne Teile.|Er fasst das Wichtigste des Artikels kurz zusammen.|Er gibt die Meinung des Verfassers zum Thema wieder.">
+        <p>d) der fett gedruckte Vorspann direkt unter der Überschrift</p>
+        <div class="sort-btns long"></div><div class="sol">Der Vorspann (Lead) <strong>fasst das Wichtigste</strong> zusammen.</div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ ÜBUNGEN ============ -->
@@ -535,34 +906,34 @@
   </div>
   <p style="font-size:.9rem;color:var(--muted)">(Zahlen in Klammern = Satz/Zeile für die Belege)</p>
 
-  <details><summary>1. Nenne die Hauptursache für den Schlafmangel.</summary>
+  <details data-zeilen="1"><summary>1. Nenne die Hauptursache für den Schlafmangel.</summary>
     <div class="loesung">Die Nutzung von Smartphones vor dem Einschlafen (Z. 3).</div></details>
 
-  <details><summary>2. Richtig oder falsch? „Die meisten Jugendlichen schlafen ausreichend.“ Belege.</summary>
+  <details data-zeilen="2" data-optionen="richtig|falsch"><summary>2. Richtig oder falsch? „Die meisten Jugendlichen schlafen ausreichend.“ Belege.</summary>
     <div class="loesung"><strong>Falsch.</strong> Nur „35 Prozent der 14- bis 17-Jährigen“ (Z. 2) schlafen ausreichend, also weniger als die Hälfte.</div></details>
 
-  <details><summary>3. Erkläre, warum Bildschirme den Schlaf stören.</summary>
+  <details data-zeilen="3"><summary>3. Erkläre, warum Bildschirme den Schlaf stören.</summary>
     <div class="loesung">Das blaue Licht der Bildschirme verhindert, dass der Körper genügend Melatonin bildet (vgl. Z. 4). Dieses Hormon macht müde. Fehlt es, kann man schlechter einschlafen.</div></details>
 
-  <details><summary>4. Bestimme die Hauptfunktion des Textes und begründe.</summary>
+  <details data-zeilen="3"><summary>4. Bestimme die Hauptfunktion des Textes und begründe.</summary>
     <div class="loesung">Der Text ist vor allem <strong>informierend</strong>: Er nennt Fakten (35 Prozent, Z. 2) und erklärt Ursachen sachlich (Z. 3 f.). Im letzten Satz (Z. 6) gibt es zusätzlich einen <strong>appellativen</strong> Anteil (Rat der Experten).</div></details>
 
-  <details><summary>5. Setze die fehlenden Kommas: „Wer müde in die Schule kommt kann sich schlechter konzentrieren obwohl er sich Mühe gibt.“</summary>
+  <details data-zeilen="2"><summary>5. Setze die fehlenden Kommas: „Wer müde in die Schule kommt kann sich schlechter konzentrieren obwohl er sich Mühe gibt.“</summary>
     <div class="loesung">Wer müde in die Schule kommt<strong>,</strong> kann sich schlechter konzentrieren<strong>,</strong> obwohl er sich Mühe gibt.<br>(NS + HS + NS → beide Nebensätze abtrennen)</div></details>
 
-  <details><summary>6. das oder dass? „Experten raten, ___ man ___ Handy früher weglegt.“</summary>
+  <details data-zeilen="1"><summary>6. das oder dass? „Experten raten, ___ man ___ Handy früher weglegt.“</summary>
     <div class="loesung">Experten raten, <strong>dass</strong> man <strong>das</strong> Handy früher weglegt. (<em>das</em> = Artikel, ersetzbar durch <em>dieses</em>)</div></details>
 
-  <details><summary>7. Bestimme die Satzglieder: „Experten raten den Jugendlichen eine frühere Bildschirmpause.“</summary>
+  <details data-zeilen="3"><summary>7. Bestimme die Satzglieder: „Experten raten den Jugendlichen eine frühere Bildschirmpause.“</summary>
     <div class="loesung">Experten = Subjekt · raten = Prädikat · den Jugendlichen = Dativobjekt · eine frühere Bildschirmpause = Akkusativobjekt</div></details>
 
-  <details><summary>8. Formuliere einen Einleitungssatz für eine Zusammenfassung.</summary>
+  <details data-zeilen="2"><summary>8. Formuliere einen Einleitungssatz für eine Zusammenfassung.</summary>
     <div class="loesung">In dem Sachtext „Weniger Schlaf durch Bildschirme“ geht es darum, dass viele Jugendliche zu wenig schlafen, weil sie abends ihr Smartphone nutzen.</div></details>
 
-  <details><summary>9. Fakt oder Meinung? „Smartphones sind das Schlimmste, was Jugendlichen passieren konnte.“</summary>
+  <details data-zeilen="1" data-optionen="Fakt|Meinung"><summary>9. Fakt oder Meinung? „Smartphones sind das Schlimmste, was Jugendlichen passieren konnte.“</summary>
     <div class="loesung"><strong>Meinung</strong> – stark wertend („das Schlimmste“), nicht überprüfbar.</div></details>
 
-  <details><summary>10. Setze die Kommas: „Sie legt das Handy weg um besser schlafen zu können und liest stattdessen ein Buch das ihr ihre Oma geschenkt hat.“</summary>
+  <details data-zeilen="2"><summary>10. Setze die Kommas: „Sie legt das Handy weg um besser schlafen zu können und liest stattdessen ein Buch das ihr ihre Oma geschenkt hat.“</summary>
     <div class="loesung">Sie legt das Handy weg<strong>,</strong> um besser schlafen zu können<strong>,</strong> und liest stattdessen ein Buch<strong>,</strong> das ihr ihre Oma geschenkt hat.<br>(Infinitivgruppe mit <em>um … zu</em> wird eingeschlossen, Relativsatz abgetrennt)</div></details>
 </section>
 
@@ -628,5 +999,157 @@
     update();
   })();
 </script>
+<script>
+  // section exercises with instant feedback (pattern from geschichte/imperialismus)
+  (function () {
+    // Choice exercises: labels per container or per item (data-labels, split at "|");
+    // answer is data-answer (label text) or data-correct (0-based index). First attempt counts.
+    function choiceExercise(rootId, scoreId) {
+      var root = document.getElementById(rootId);
+      var items = root.querySelectorAll(".sort-item");
+      var score = document.getElementById(scoreId);
+      function updateScore() {
+        var done = 0, right = 0;
+        items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+        score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+      }
+      items.forEach(function (it) {
+        var box = it.querySelector(".sort-btns");
+        var labels = (it.dataset.labels || root.dataset.labels).split("|");
+        labels.forEach(function (l, idx) {
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () {
+            var ok = it.dataset.correct !== undefined ? idx === +it.dataset.correct : l === it.dataset.answer;
+            box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+            b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+            if (it.dataset.ok === undefined) { it.dataset.ok = ok ? "1" : "0"; }
+            if (ok) it.classList.add("done");
+            updateScore();
+          });
+          box.appendChild(b);
+        });
+      });
+      // print: solutions collected at the end of the exercise (not under the item)
+      var sammel = document.createElement("p");
+      sammel.className = "print-only sol-sammel";
+      var parts = [];
+      items.forEach(function (it) {
+        var labels = (it.dataset.labels || root.dataset.labels).split("|");
+        var answer = it.dataset.correct !== undefined ? labels[+it.dataset.correct] : it.dataset.answer;
+        var m = it.querySelector("p").textContent.match(/^([a-z])\)/);
+        parts.push((m ? m[1] + ") " : "") + answer);
+      });
+      sammel.innerHTML = "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> ";
+      sammel.appendChild(document.createTextNode(parts.join(" · ")));
+      root.appendChild(sammel);
+      addReset(root, function () {
+        items.forEach(function (it) {
+          it.classList.remove("done"); delete it.dataset.ok;
+          it.querySelectorAll(".sort-btns button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+        });
+        updateScore();
+      });
+    }
+    // "start again" button below an exercise
+    function addReset(root, fn) {
+      var r = document.createElement("button");
+      r.type = "button"; r.className = "btn no-print reset"; r.textContent = "Von vorn beginnen";
+      r.addEventListener("click", fn);
+      root.appendChild(r);
+    }
+    ["textart", "textsorte", "rand", "fakt", "operator", "konj", "komma", "diaart", "ausleih", "funktion", "bestandteil"]
+      .forEach(function (n) { choiceExercise(n + "-ex", n + "-score"); });
+
+    // Cloze with dropdown gaps: green/red per gap, empty gap stays neutral, solution once all gaps are right
+    function clozeExercise(rootId, scoreId) {
+      var root = document.getElementById(rootId);
+      var sels = root.querySelectorAll("select");
+      var score = document.getElementById(scoreId);
+      function update() {
+        var right = 0;
+        sels.forEach(function (s) {
+          var ok = s.value === s.dataset.answer;
+          s.classList.toggle("ok", s.value !== "" && ok);
+          s.classList.toggle("bad", s.value !== "" && !ok);
+          if (ok) right++;
+        });
+        root.classList.toggle("done", right === sels.length);
+        score.textContent = right + " von " + sels.length + " Lücken richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+      }
+      sels.forEach(function (s) {
+        s.addEventListener("change", update);
+        // print: the options of each gap as boxes, so the gap has exactly one right answer on paper too
+        var o = document.createElement("span");
+        o.className = "gap-opts";
+        o.textContent = "(" + [].slice.call(s.options).filter(function (x) { return x.value !== ""; }).map(function (x) { return "☐ " + x.text; }).join("  ") + ")";
+        s.nextElementSibling.after(o);
+      });
+      addReset(root, function () { sels.forEach(function (s) { s.value = ""; }); update(); });
+      update();
+    }
+    clozeExercise("mia-cloze", "mia-score");
+
+    // Ordering: tap the steps in order; a wrong tap turns red and counts as a miss
+    function orderExercise(rootId, scoreId, resetId) {
+      var root = document.getElementById(rootId);
+      var btns = root.querySelectorAll(".order-list button");
+      var score = document.getElementById(scoreId);
+      var next = 1, misses = 0;
+      function paint() {
+        var all = next > btns.length;
+        root.classList.toggle("done", all);
+        score.textContent = (next - 1) + " von " + btns.length + " eingeordnet, " + misses + " Fehlversuch" + (misses === 1 ? "" : "e") + (all ? " – Reihenfolge vollständig." : "");
+      }
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.classList.contains("ok")) return;
+          btns.forEach(function (o) { o.classList.remove("bad"); });
+          if (+b.dataset.pos === next) {
+            b.classList.add("ok"); b.querySelector(".ord-num").textContent = next; next++;
+          } else {
+            b.classList.add("bad"); misses++;
+          }
+          paint();
+        });
+      });
+      document.getElementById(resetId).addEventListener("click", function () {
+        next = 1; misses = 0;
+        btns.forEach(function (b) { b.classList.remove("ok", "bad"); b.querySelector(".ord-num").textContent = ""; });
+        paint();
+      });
+      paint();
+    }
+    orderExercise("lesen-order", "lesen-score", "lesen-reset");
+
+    // old collected exercises: on paper boxes/answer lines at the item, all solutions at the end
+    (function () {
+      var sec = document.getElementById("uebungen");
+      var list = document.createElement("ol");
+      sec.querySelectorAll("details[data-zeilen]").forEach(function (d) {
+        var box = document.createElement("div");
+        box.className = "print-only";
+        if (d.dataset.optionen) {
+          var opt = document.createElement("div");
+          opt.className = "druck-optionen";
+          d.dataset.optionen.split("|").forEach(function (t) { var sp = document.createElement("span"); sp.textContent = "☐ " + t; opt.appendChild(sp); });
+          box.appendChild(opt);
+        }
+        for (var i = 0; i < +d.dataset.zeilen; i++) { var l = document.createElement("div"); l.className = "schreiblinie"; box.appendChild(l); }
+        d.appendChild(box);
+        var li = document.createElement("li");
+        li.innerHTML = d.querySelector(".loesung").innerHTML;
+        list.appendChild(li);
+      });
+      var sammel = document.createElement("div");
+      sammel.className = "print-only sol-sammel";
+      sammel.innerHTML = "<strong>Lösungen:</strong>";
+      sammel.appendChild(list);
+      sec.appendChild(sammel);
+    })();
+  })();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
 </body>
 </html>
