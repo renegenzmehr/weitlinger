@@ -211,11 +211,28 @@
     figure, .box, table, .card, .vorgriff, .qlist li, .sort-item { break-inside: avoid; }
     h2, h3 { break-after: avoid; }
     details > *:not(summary) { display: block !important; }
-    .sol, .ans { display: block !important; }
     .anim { border: none; padding: 0; }
     .print-only { display: block !important; }
     .screen-only { display: none !important; }
     .info { display: none !important; }
+    /* exercises on paper: boxes or write lines, solutions collected at the end of each exercise (never at the item) */
+    .sort-item .sol, .ans, select.q, #uebungen details .loesung { display: none !important; }
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .gap-line.print-only { display: inline-block !important; min-width: 7em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .qlist .gap-line.print-only { min-width: 16em; margin-top: .3rem; }
+    .gap-opts { font-size: .85rem; }
+    .pr-hint { margin: .2rem 0 .3rem; break-after: avoid; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .88rem; line-height: 1.4; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel p { margin: .15rem 0; }
+    .swatch { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #dis-key { break-after: avoid; }
+    #dis-svg .tile rect { fill: #fff !important; stroke: #000 !important; stroke-width: 1.2px !important; stroke-dasharray: none !important; }
   }
 </style>
 </head>
@@ -1255,6 +1272,68 @@ function geoView(lon0, lat0, kx, s) {
       score.textContent = right + " von " + DIS.length + " richtig" + (right === DIS.length ? " – super!" : " – dick gestrichelt umrandete Felder sind noch falsch.");
     });
     document.getElementById("dis-reset").addEventListener("click", function () { disMap("dis-svg", false); score.textContent = ""; });
+  })();
+
+  // ---------- Print: boxes / write lines, solutions collected at the end of each exercise ----------
+  // Built once at load; every node is .print-only (hidden on screen).
+  (function () {
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function hint(before, text) { before.parentNode.insertBefore(mk("p", "print-only pr-hint", "<em>" + text + "</em>"), before); }
+    function sammel(after, lines, cls) {
+      var d = mk("div", "print-only sol-sammel" + (cls ? " " + cls : ""), "<strong>Lösungen:</strong>" + lines.map(function (l) { return "<p>" + l + "</p>"; }).join(""));
+      after.parentNode.insertBefore(d, after.nextSibling);
+    }
+    function opts(sel) { return Array.prototype.filter.call(sel.options, function (o) { return o.value; }).map(function (o) { return esc(o.textContent); }).join(" / "); }
+    function ansText(sel) { var a = sel.nextElementSibling; return a && a.classList.contains("ans") ? a.textContent.replace(/^\s*→\s*/, "") : sel.getAttribute("data-a"); }
+    // choice exercises: the buttons become boxes (print CSS), solution text of each item collected below
+    document.querySelectorAll(".sorter").forEach(function (box) {
+      hint(box, box.id === "s-rf" ? "Kreuze an: richtig oder falsch?" : "Kreuze bei jeder Aufgabe die passende Antwort an.");
+      sammel(box, Array.prototype.map.call(box.querySelectorAll(".sort-item"), function (it) {
+        var m = it.querySelector("p").textContent.match(/^([a-z])\)/);
+        return "<b>" + (m ? m[1] + ")" : "") + "</b> " + it.querySelector(".sol").innerHTML;
+      }));
+    });
+    // question lists with a dropdown per item: write line plus the options of this item (appended, so the select stays next to .ans)
+    ["ex-kari", "ex-dia", "ex-tab"].forEach(function (id) {
+      var box = document.getElementById(id), lines = [];
+      box.querySelectorAll(".qlist li").forEach(function (li, i) {
+        var sel = li.querySelector("select.q"), m = li.firstElementChild.textContent.match(/^([a-z])\)/), lab = m ? m[1] + ")" : (i + 1) + ".";
+        li.appendChild(mk("span", "print-only gap-line"));
+        li.appendChild(mk("div", "print-only gap-opts", "(" + opts(sel) + ")"));
+        lines.push("<b>" + lab + "</b> " + esc(ansText(sel)));
+      });
+      hint(box, "Schreibe die passende Antwort auf die Linie. Zur Auswahl stehen die Antworten in Klammern.");
+      sammel(box, lines);
+    });
+    // inline cloze: numbered write line plus options inserted before each select
+    (function () {
+      var box = document.getElementById("ex-agr"), parts = [];
+      box.querySelectorAll("select.q").forEach(function (sel, i) {
+        var n = "(" + (i + 1) + ")";
+        sel.parentNode.insertBefore(mk("b", "print-only", n + " "), sel);
+        sel.parentNode.insertBefore(mk("span", "print-only gap-line"), sel);
+        sel.parentNode.insertBefore(mk("span", "print-only gap-opts", " (" + opts(sel) + ") "), sel);
+        parts.push("<b>" + n + "</b> " + esc(ansText(sel)));
+      });
+      hint(box, "Schreibe in jede Lücke eines der Wörter in Klammern.");
+      sammel(box, [parts.join(" · ")]);
+    })();
+    // colour-class map: colour the empty fields by hand, the solution map follows in the details below
+    hint(document.getElementById("dis-key"), "Male jedes Feld in der Farbe seiner Klasse aus. Die Lösungskarte steht am Ende der Übung.");
+    // collected questions: write lines under each question, all solutions at the end of the section
+    (function () {
+      var sec = document.getElementById("uebungen"), dets = sec.querySelectorAll("details"), lines = [];
+      dets.forEach(function (d, i) {
+        var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+        for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+        d.appendChild(w);
+        var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+        lines.push("<b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML);
+      });
+      hint(dets[0], "Beantworte die Fragen auf den Linien. Die Lösungen stehen am Ende des Abschnitts.");
+      sammel(dets[dets.length - 1], lines, "lang");
+    })();
   })();
 
   // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------

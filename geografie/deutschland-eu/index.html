@@ -199,11 +199,34 @@
     section { break-inside: auto; }
     figure, .box, .card, .anim, .levels li, .pick { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
-    .sol { display: block !important; }
     .print-show { display: block; }
     .info { display: none; }
     .vorgriff { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    /* exercises on paper: boxes or write lines, solutions collected at the end of each exercise (never at the item) */
+    .sort-item .sol, .pick .sol, .pick .fb, .pick select, .gap select, #uebungen details .loesung { display: none !important; }
+    .print-only { display: block !important; }
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-item { break-inside: avoid; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .gap-line.print-only { display: inline-block !important; min-width: 7em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pick .gap-line.print-only { min-width: 14em; }
+    .pick .q { flex: 0 1 auto; }
+    .ord-box.print-only { display: inline-block !important; width: 1.6em; height: 1.6em; border: 1px solid #000; vertical-align: middle; margin-right: .5em; }
+    .gap-opts { font-size: .85rem; }
+    .pick .gap-opts { flex-basis: 100%; }
+    .pr-hint { margin: .2rem 0 .3rem; break-after: avoid; }
+    .opt-liste { margin: .2rem 0 .3rem; font-size: .92rem; break-after: avoid; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .88rem; line-height: 1.4; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel p { margin: .15rem 0; }
+    .key i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+  .print-only { display: none; }
 </style>
 </head>
 <body>
@@ -752,6 +775,85 @@ var GEO = {"eu":{"SWE":[[[19.08,57.84],[18.81,57.71],[18.79,57.48],[18.91,57.4],
   }
   document.querySelectorAll(".picks").forEach(function (b) { selectExercise(b, ".pick"); });
   document.querySelectorAll(".gap").forEach(function (b) { selectExercise(b, ".g"); });
+
+  // ---------- Print: boxes / write lines, solutions collected at the end of each exercise ----------
+  // Built once at load; every node is .print-only (hidden on screen).
+  (function () {
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function hint(before, text) { before.parentNode.insertBefore(mk("p", "print-only pr-hint", "<em>" + text + "</em>"), before); }
+    function sammel(after, lines, cls) {
+      var d = mk("div", "print-only sol-sammel" + (cls ? " " + cls : ""), "<strong>Lösungen:</strong>" + lines.map(function (l) { return "<p>" + l + "</p>"; }).join(""));
+      after.parentNode.insertBefore(d, after.nextSibling);
+    }
+    function optList(sel) { return Array.prototype.filter.call(sel.options, function (o) { return o.value; }).map(function (o) { return o.textContent; }); }
+    // choice exercises: the buttons become boxes (print CSS), solution text of each item collected below
+    document.querySelectorAll(".sorter").forEach(function (box) {
+      hint(box, "Kreuze bei jeder Aufgabe die passende Antwort an.");
+      sammel(box, Array.prototype.map.call(box.querySelectorAll(".sort-item"), function (it) {
+        var m = it.querySelector("p").textContent.match(/^([a-z])\)/);
+        return "<b>" + (m ? m[1] + ")" : "") + "</b> " + it.querySelector(".sol").innerHTML;
+      }));
+    });
+    // dropdown items: write line (or number box for an order) plus the options; one shared option list if all items have the same options
+    document.querySelectorAll(".picks").forEach(function (box) {
+      var items = box.querySelectorAll(".pick"), lists = Array.prototype.map.call(items, function (it) { return optList(it.querySelector("select")); });
+      // most frequent option list is printed once above the items; items with other options get their own list
+      var cnt = {}, common = lists[0];
+      lists.forEach(function (l) { var k = l.join("|"); cnt[k] = (cnt[k] || 0) + 1; if (cnt[k] > cnt[common.join("|")]) common = l; });
+      var shared = cnt[common.join("|")] > 1;
+      var order = lists[0].every(function (o) { return /^\d+$/.test(o); }), lines = [];
+      items.forEach(function (it, i) {
+        var q = it.querySelector(".q"), t = q.textContent.trim(), m = t.match(/^([a-z])\)/), lab;
+        if (m) lab = m[1] + ")";
+        else if (/^[A-Z★](\s|$)/.test(t)) lab = t.charAt(0);
+        else { lab = "abcdefgh"[i] + ")"; q.insertBefore(mk("b", "print-only", lab + " "), q.firstChild); }
+        if (order) q.insertBefore(mk("span", "print-only ord-box"), q.firstChild);
+        else {
+          it.appendChild(mk("span", "print-only gap-line"));
+          if (!shared || lists[i].join("|") !== common.join("|")) it.appendChild(mk("div", "print-only gap-opts", "(" + lists[i].map(esc).join(" / ") + ")"));
+        }
+        var sol = it.querySelector(".sol");
+        lines.push((sol.textContent.indexOf(lab + " ") === 0 ? "" : "<b>" + lab + "</b> ") + sol.innerHTML);
+      });
+      if (order) hint(box, "Nummeriere die Ereignisse: 1 = zuerst, " + lists[0].length + " = zuletzt.");
+      else if (shared) box.parentNode.insertBefore(mk("div", "print-only opt-liste", "<em>Schreibe die passende Antwort auf die Linie. Zur Auswahl:</em> " + common.map(esc).join(" · ")), box);
+      else hint(box, "Schreibe die passende Antwort auf die Linie. Zur Auswahl stehen die Antworten in Klammern.");
+      sammel(box, lines);
+    });
+    // inline cloze: numbered write line plus options inside each gap
+    document.querySelectorAll(".gap").forEach(function (box) {
+      var parts = [];
+      box.querySelectorAll(".g").forEach(function (g, i) {
+        var sel = g.querySelector("select"), n = "(" + (i + 1) + ")";
+        g.insertBefore(mk("span", "print-only gap-opts", " (" + optList(sel).map(esc).join(" / ") + ")"), sel);
+        g.insertBefore(mk("span", "print-only gap-line"), g.firstChild);
+        g.insertBefore(mk("b", "print-only", n + " "), g.firstChild);
+        parts.push("<b>" + n + "</b> " + esc(g.dataset.answer));
+      });
+      hint(box, "Schreibe in jede Lücke eines der Wörter in Klammern.");
+      sammel(box, [parts.join(" · ")]);
+    });
+    // open task with a text field on screen: write lines on paper
+    document.querySelectorAll("textarea.no-print").forEach(function (ta) {
+      var w = mk("div", "print-only schreib");
+      for (var k = 0; k < 6; k++) w.appendChild(document.createElement("i"));
+      ta.parentNode.insertBefore(w, ta.nextSibling);
+    });
+    // collected questions: write lines under each question, all solutions at the end of the section
+    (function () {
+      var sec = document.getElementById("uebungen"), dets = sec.querySelectorAll("details"), lines = [];
+      dets.forEach(function (d, i) {
+        var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+        for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+        d.appendChild(w);
+        var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+        lines.push("<b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML);
+      });
+      hint(dets[0], "Beantworte die Fragen auf den Linien. Die Lösungen stehen am Ende des Abschnitts.");
+      sammel(dets[dets.length - 1], lines, "lang");
+    })();
+  })();
 
   // ---------- Projection helpers ----------
   function pathOf(rings, P) {
