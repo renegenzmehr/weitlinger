@@ -1462,7 +1462,8 @@
     .sol-sammel { margin: .5rem 0 .8rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
     p.sol-sammel { break-before: avoid; }
     div.sol-sammel { break-inside: auto; }
-    .sol-sammel p { margin: .15rem 0; }
+    /* one solution per entry; a div, because solutions may contain block elements */
+    .sol-sammel .pex-s { margin: .15rem 0; }
     ol.order > li::before { content: "___ "; }
   }
 </style>
@@ -1477,7 +1478,7 @@
   function sammel(parts, label) {
     var long = parts.join("").replace(/<[^>]+>/g, "").length > 260;
     if (!long) return node("p", "pex sol-sammel", "<strong>" + (label || (parts.length > 1 ? "Lösungen:" : "Lösung:")) + "</strong> " + parts.join(" · "));
-    return node("div", "pex sol-sammel", "<strong>" + (label || "Lösungen:") + "</strong>" + parts.map(function (p) { return "<p>" + p + "</p>"; }).join(""));
+    return node("div", "pex sol-sammel", "<strong>" + (label || "Lösungen:") + "</strong>" + parts.map(function (p) { return '<div class="pex-s">' + p + "</div>"; }).join(""));
   }
   function after(ref, el) { ref.insertAdjacentElement("afterend", el); return el; }
   // deterministic print-only mix (screen Math.random untouched); never the solved or the reversed order
@@ -1580,7 +1581,7 @@
       d.classList.add("pex-hide");
     });
     var box = after(ds[ds.length - 1], node("div", "pex", html));
-    after(box, node("div", "pex sol-sammel", "<strong>Lösungen:</strong>" + sol.map(function (p) { return "<p>" + p + "</p>"; }).join("")));
+    after(box, node("div", "pex sol-sammel", "<strong>Lösungen:</strong>" + sol.map(function (p) { return '<div class="pex-s">' + p + "</div>"; }).join("")));
   }
 })();
 </script>
