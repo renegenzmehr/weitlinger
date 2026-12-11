@@ -205,6 +205,9 @@
     .fill td select { min-width: 0; font-size: .8rem; padding: .2rem .1rem; }
   }
 
+  /* print-only parts of the exercises (built by the print script at the end) */
+  .pr-in, .pr-blk, .pr-opts { display: none; }
+
   details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
   details summary { cursor: pointer; font-weight: 600; }
   details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
@@ -228,13 +231,43 @@
     figure, .box, table, .kit, .vorgriff, .exp > div { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
     .sol { display: block !important; }
-    .fill .ans, .fill td.ok .ans { display: block !important; }
+    .fill .ans, .fill td.ok .ans { display: none !important; }
     .info:not(.has) { display: none; }
     .anim { border: none; padding: 0; }
     .anim-live, .a-cap { display: none !important; }
     .print-only { display: block !important; }
     .kit-live { display: none !important; }
     .kit-print { display: block !important; }
+    /* exercises on paper: boxes for the options, blank lines instead of selects, solutions collected at the end of each exercise */
+    .pq .sort-item .sol { display: none !important; }
+    .pq .sort-item { break-inside: avoid; }
+    .pq .sort-btns { display: flex !important; flex-wrap: wrap; gap: .2rem 1.2rem; }
+    .pq .sort-btns button { border: 0 !important; padding: 0; background: none !important; color: #000 !important; font-weight: 400; outline: none !important; }
+    .pq .sort-btns button::before { content: "☐ "; }
+    .pr-in { display: inline !important; }
+    .pr-blk { display: block !important; }
+    .pr-opts { display: block !important; font-size: .85em; margin-top: .2rem; }
+    .gapline { display: inline-block !important; min-width: 3em; border-bottom: 1px solid #000; }
+    .gapline.wide { min-width: 9em; }
+    .gapopt { font-size: .8em; color: #444; }
+    .sol-sammel { font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; margin: .6rem 0 1rem; }
+    .sol-sammel ul { margin: .2rem 0 0; padding-left: 0; list-style: none; }
+    .pr-aufg .loesung { display: none !important; }
+    .pr-aufg > summary { list-style: none; }
+    .pr-aufg > summary::-webkit-details-marker { display: none; }
+    .pr-line { height: 1.9em; border-bottom: 1px solid #999; }
+    .pr-match { list-style: none; padding: 0; }
+    .pr-match li { margin: .5rem 0; }
+    .keep { break-inside: avoid; }
+    details:not(.pr-aufg) { break-inside: avoid; }
+    h3 { break-after: avoid; }
+    h2, h3 + p { break-after: avoid; }
+    h3 + p { break-inside: avoid; }
+    /* long collected solutions may break between entries, never inside one or right after the title */
+    .sol-sammel > strong { display: block; break-after: avoid; }
+    .sol-sammel li { break-inside: avoid; }
+    /* closed <details> would print only their summary: show the content (fallback to the beforeprint handler) */
+    details::details-content { content-visibility: visible !important; display: block !important; }
   }
 </style>
 </head>
@@ -454,14 +487,14 @@
   <div class="box merke"><strong class="label">✔ Merke</strong>Alkanole haben die Hydroxygruppe –OH, ihre Namen enden auf -ol (Methanol, Ethanol, Propan-1-ol). Wegen der OH-Gruppe mischen sich kurze Alkanole mit Wasser und sieden viel höher als die Alkane.</div>
 
   <h3>🎯 Übung: Ausfülltabelle Alkanole</h3>
-  <p class="no-print">Wähle in jeder Zelle die passende Angabe. Tipp: Die Siedetemperatur steigt mit der Kettenlänge. <span class="score" id="fill-score" aria-live="polite"></span></p>
+  <p>Diese Alkanole stehen nicht in der Tabelle oben. Leite die Formel aus der allgemeinen Formel der Alkanole ab und zähle alle H-Atome im Molekül. <span class="score no-print" id="fill-score" aria-live="polite"></span></p>
   <div class="table-wrap">
   <table class="fill" id="fill">
-    <tr><th>Name</th><th>Formel</th><th>siedet bei etwa</th></tr>
-    <tr><td><strong>Methanol</strong></td><td data-a="CH₃OH" data-opts="CH₃OH|C₂H₅OH|CH₄"></td><td data-a="65 °C" data-opts="65 °C|78 °C|97 °C|118 °C"></td></tr>
-    <tr><td><strong>Ethanol</strong></td><td data-a="C₂H₅OH" data-opts="C₂H₆|C₂H₅OH|CH₃COOH"></td><td data-a="78 °C" data-opts="65 °C|78 °C|97 °C|118 °C"></td></tr>
-    <tr><td><strong>Propan-1-ol</strong></td><td data-a="C₃H₇OH" data-opts="C₃H₈|C₃H₇OH|C₃H₇COOH"></td><td data-a="97 °C" data-opts="65 °C|78 °C|97 °C|118 °C"></td></tr>
-    <tr><td><strong>Butan-1-ol</strong></td><td data-a="C₄H₉OH" data-opts="C₄H₁₀|C₄H₉OH|C₄H₉Cl"></td><td data-a="118 °C" data-opts="65 °C|78 °C|97 °C|118 °C"></td></tr>
+    <tr><th>Name</th><th>Formel</th><th>H-Atome im Molekül</th></tr>
+    <tr><td><strong>Hexan-1-ol</strong></td><td data-a="C₆H₁₃OH" data-opts="C₆H₁₄OH|C₆H₁₃OH|C₆H₁₂OH"></td><td data-a="14" data-opts="12|13|14|15"></td></tr>
+    <tr><td><strong>Pentan-1-ol</strong></td><td data-a="C₅H₁₁OH" data-opts="C₅H₁₁OH|C₅H₁₂OH|C₅H₁₀OH"></td><td data-a="12" data-opts="11|12|13|14"></td></tr>
+    <tr><td><strong>Octan-1-ol</strong></td><td data-a="C₈H₁₇OH" data-opts="C₈H₁₆OH|C₈H₁₈OH|C₈H₁₇OH"></td><td data-a="18" data-opts="17|18|19|20"></td></tr>
+    <tr><td><strong>Heptan-1-ol</strong></td><td data-a="C₇H₁₅OH" data-opts="C₇H₁₄OH|C₇H₁₅OH|C₇H₁₆OH"></td><td data-a="16" data-opts="14|15|16|17"></td></tr>
   </table>
   </div>
   <div class="fill-ctl no-print">
@@ -1531,6 +1564,93 @@
   update();
 })();
 </script>
+<script>/* paper version of all exercises (print only, screen unchanged): options with boxes, blank lines instead of
+   selects, numbering lists for ordering tasks; solutions collected at the end of each exercise, never under the item */
+(function () {
+  "use strict";
+  function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, cls, html) { var e = document.createElement(tag); e.className = cls; e.innerHTML = html; e.setAttribute("aria-hidden", "true"); return e; }
+  function after(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); }
+  function nextIsDetails(ref) { var n = ref.nextElementSibling; return !!n && n.tagName === "DETAILS"; }
+  function byAlpha(a, b) { return a.localeCompare(b, "de"); }
+  function sammel(title, items) { return el("div", "pr-blk sol-sammel", "<strong>" + title + "</strong><ul>" + items.join("") + "</ul>"); }
+  // 1) choice exercises (one button per option): boxes via CSS; item solutions collected below the exercise
+  all("div[data-opts]").forEach(function (box) {
+    var items = all(".sort-item", box);
+    if (!items.length) return;
+    box.classList.add("pq");
+    if (nextIsDetails(box)) return; // a solution box below the exercise already exists
+    var parts = items.map(function (it, i) {
+      var p = it.querySelector("p"), m = p && p.textContent.match(/^\s*([a-z])\)/), lab = m ? m[1] + ")" : (i + 1) + ".";
+      if (!m && p) p.insertBefore(el("span", "pr-in", lab + " "), p.firstChild);
+      var sol = it.querySelector(".sol");
+      return "<li>" + lab + " " + (sol ? sol.innerHTML : it.getAttribute("data-answer")) + "</li>";
+    });
+    after(box, sammel("Lösungen", parts));
+  });
+  // 2) gap texts with selects: blank line plus the choices
+  all(".lt span[data-a]").forEach(function (g) {
+    if (g.querySelector(".gapline")) return;
+    var s = g.querySelector("select");
+    if (s) s.classList.add("no-print");
+    g.appendChild(el("span", "pr-in gapline", "&nbsp;"));
+    g.appendChild(el("span", "pr-in gapopt", " (" + g.getAttribute("data-o").split("|").join(" · ") + ")"));
+  });
+  // 3) fill-in tables: choices with boxes in every cell, solutions below the table
+  all("table.fill").forEach(function (t) {
+    var rows = [];
+    all("tr", t).forEach(function (tr) {
+      var cells = all("td[data-a]", tr);
+      if (!cells.length) return;
+      cells.forEach(function (td) {
+        td.appendChild(el("span", "pr-opts", td.getAttribute("data-opts").split("|").map(function (o) { return "☐&nbsp;" + o; }).join(" &nbsp; ")));
+      });
+      rows.push("<li>" + tr.cells[0].textContent + ": " + cells.map(function (td) { return td.getAttribute("data-a"); }).join(" · ") + "</li>");
+    });
+    var wrap = t.parentNode.classList.contains("table-wrap") ? t.parentNode : t;
+    if (!nextIsDetails(wrap)) after(wrap, sammel("Lösungen", rows));
+  });
+  // 4) matching: left items with a line, right items alphabetically (solution stays in the box below)
+  all(".match").forEach(function (m) {
+    var cols = all(".mcol", m);
+    if (cols.length !== 2) return;
+    var L = all("button", cols[0]).sort(function (a, b) { return a.dataset.i - b.dataset.i; });
+    var names = all("button", cols[1]).map(function (b) { return b.textContent; }).sort(byAlpha);
+    after(m, el("div", "pr-blk", "<ul class=\"pr-match\">" + L.map(function (b) { return "<li>" + b.textContent + " → <span class=\"gapline wide\">&nbsp;</span></li>"; }).join("") +
+      "</ul><p>Zur Auswahl: " + names.join(" · ") + "</p>"));
+  });
+  // 5) ordering pools: numbering list, alphabetical (reversed if that happens to be the solution order)
+  all(".pool").forEach(function (pool) {
+    var chain = pool.nextElementSibling, words = all("button", pool).map(function (b) { return b.textContent; }).sort(byAlpha);
+    if (!words.length) return;
+    var d = chain; while (d && d.tagName !== "DETAILS") d = d.nextElementSibling;
+    var sol = d ? d.textContent : "", pos = words.map(function (w) { return sol.indexOf(w); });
+    if (pos.every(function (x, i) { return i === 0 || x > pos[i - 1]; })) words.reverse();
+    after(chain && chain.tagName === "OL" ? chain : pool, el("div", "pr-blk keep", "<p>Nummeriere in der richtigen Reihenfolge (1, 2, 3 …):</p><ul class=\"pr-match\">" +
+      words.map(function (w) { return "<li>☐ " + w + "</li>"; }).join("") + "</ul>"));
+  });
+  // 6) open tasks and "think first" questions: writing lines under the question, solutions collected at the end
+  function tasks(list, title, anchor, label) {
+    if (!list.length) return;
+    var parts = list.map(function (d, i) {
+      d.classList.add("pr-aufg");
+      var s = d.querySelector("summary"), l = d.querySelector(".loesung");
+      after(s, el("div", "pr-blk", "<div class=\"pr-line\"></div><div class=\"pr-line\"></div><div class=\"pr-line\"></div>"));
+      return "<li>" + label(d, i) + " " + l.innerHTML + "</li>";
+    });
+    after(anchor, sammel(title, parts));
+  }
+  var ue = document.getElementById("uebungen");
+  if (ue) {
+    var aufg = all(":scope > details", ue).filter(function (d) { return d.querySelector("summary").textContent.trim() !== "Lösung"; });
+    tasks(aufg, "Lösungen zu den Aufgaben", aufg[aufg.length - 1], function (d) { var m = d.querySelector("summary").textContent.match(/^\s*(\d+)\./); return m ? m[1] + "." : ""; });
+  }
+  all(".exp").forEach(function (x) {
+    tasks(all("details", x), "Lösungen zum Versuch", x, function (d) { var h = d.parentNode.querySelector("h4"); return h ? h.textContent.replace(/^[^\wÄÖÜäöü\d]+/, "") + ":" : ""; });
+  });
+})();</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
 <!-- script:end -->
 </body>
 </html>

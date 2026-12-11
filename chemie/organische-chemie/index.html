@@ -184,6 +184,19 @@
     .fill td select { min-width: 0; font-size: .8rem; padding: .2rem .1rem; }
   }
 
+  /* section exercises (sections 3, 4, 7, 8, 9): pictures as items, selects with a neutral empty state */
+  .ex-row { display: flex; align-items: center; gap: .6rem; margin: 0 0 .4rem; }
+  .ex-svg { max-width: 75%; height: auto; display: block; }
+  .fx { font-size: 1.1rem; font-weight: 700; }
+  .sel-ex select { font: inherit; font-size: .9rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .15rem .3rem; max-width: 100%; }
+  .sel-ex select.ok { border-color: var(--green); background: var(--green-soft); }
+  .sel-ex select.bad { border-color: var(--red); background: var(--red-soft); }
+  .eqx { font-size: 1.05rem; font-weight: 700; line-height: 2.4; margin: .3rem 0; overflow-wrap: anywhere; }
+  .atab { max-width: 30rem; }
+  .atab th, .atab td { text-align: center; vertical-align: middle; }
+  .atab th:first-child, .atab td:first-child { text-align: left; }
+  .pr-in, .pr-blk, .pr-opts { display: none; }
+
   details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
   details summary { cursor: pointer; font-weight: 600; }
   details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
@@ -207,13 +220,44 @@
     figure, .box, table, .kit { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
     .sol { display: block !important; }
-    .fill .ans, .fill td.ok .ans { display: block !important; }
+    .fill .ans, .fill td.ok .ans { display: none !important; }
     .info:not(.has) { display: none; }
     .anim { border: none; padding: 0; }
     .anim-live, .a-cap { display: none !important; }
     .print-only { display: block !important; }
     .kit-live { display: none !important; }
     .kit-print { display: block !important; }
+    /* exercises on paper: boxes for the options, blank lines instead of selects, solutions collected at the end of each exercise */
+    .pq .sort-item .sol { display: none !important; }
+    .pq .sort-item { break-inside: avoid; }
+    .pq .sort-btns { display: flex !important; flex-wrap: wrap; gap: .2rem 1.2rem; }
+    .pq .sort-btns button { border: 0 !important; padding: 0; background: none !important; color: #000 !important; font-weight: 400; outline: none !important; }
+    .pq .sort-btns button::before { content: "☐ "; }
+    .pr-in { display: inline !important; }
+    .pr-blk { display: block !important; }
+    .pr-opts { display: block !important; font-size: .85em; margin-top: .2rem; }
+    .gapline { display: inline-block !important; min-width: 3em; border-bottom: 1px solid #000; }
+    .gapline.wide { min-width: 9em; }
+    .gapopt { font-size: .8em; color: #444; }
+    .sol-sammel { font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; margin: .6rem 0 1rem; }
+    .sol-sammel ul { margin: .2rem 0 0; padding-left: 0; list-style: none; }
+    .pr-aufg .loesung { display: none !important; }
+    .pr-aufg > summary { list-style: none; }
+    .pr-aufg > summary::-webkit-details-marker { display: none; }
+    .pr-line { height: 1.9em; border-bottom: 1px solid #999; }
+    .pr-match { list-style: none; padding: 0; }
+    .pr-match li { margin: .5rem 0; }
+    .keep { break-inside: avoid; }
+    #gr.pq { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+    details:not(.pr-aufg) { break-inside: avoid; }
+    h3 { break-after: avoid; }
+    h2, h3 + p { break-after: avoid; }
+    h3 + p { break-inside: avoid; }
+    /* long collected solutions may break between entries, never inside one or right after the title */
+    .sol-sammel > strong { display: block; break-after: avoid; }
+    .sol-sammel li { break-inside: avoid; }
+    /* closed <details> would print only their summary: show the content (fallback to the beforeprint handler) */
+    details::details-content { content-visibility: visible !important; display: block !important; }
   }
 </style>
 </head>
@@ -460,6 +504,32 @@
   <div class="box vorgriff" id="isomerie"><strong class="label">🔭 Vorgriff nach Lehrplan – noch nicht im Unterricht</strong>
     <strong>Gleiche Atome, andere Anordnung:</strong> Schon bei 4 C-Atomen und 10 H-Atomen (C₄H₁₀) gibt es zwei verschiedene Stoffe: eine unverzweigte Kette (<span class="nw">CH₃–CH₂–CH₂–CH₃</span>, Butan) und eine verzweigte Kette (Isobutan). Bei 10 C-Atomen und 22 H-Atomen sind es schon 75 verschiedene Anordnungen. Auch das sorgt für die riesige Vielfalt – und es ist genau das, was bei Wöhler passiert ist: gleiche Atome, andere Verknüpfung, anderer Stoff.</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Das C-Atom hat 4 Außenelektronen und geht 4 Bindungen ein (<strong>Vierbindigkeit</strong>). C-Atome verbinden sich zu Ketten, verzweigten Ketten und Ringen – daher die riesige Vielfalt der organischen Stoffe.</div>
+
+  <div class="keep">
+  <h3>🎯 Übung: Welches Kohlenstoff-Gerüst ist das?</h3>
+  <p>Gezeichnet sind nur die C-Atome. Entscheide bei jedem Gerüst: unverzweigte Kette, verzweigte Kette oder geschlossener Ring? Wie schräg oder geknickt etwas gezeichnet ist, spielt keine Rolle. <span class="score no-print" id="gr-score" aria-live="polite"></span></p>
+  <div id="gr" class="pq" data-opts="unverzweigte Kette|verzweigte Kette|geschlossener Ring">
+    <div class="sort-item" data-answer="verzweigte Kette"><div class="ex-row"><span class="ex-l">a)</span><svg class="ex-svg" data-mol="sk:iso4"></svg></div><div class="sort-btns"></div><div class="sol"><strong>verzweigte Kette:</strong> Das mittlere C-Atom hat 3 C-Nachbarn – dort zweigt die Kette ab.</div></div>
+    <div class="sort-item" data-answer="unverzweigte Kette"><div class="ex-row"><span class="ex-l">b)</span><svg class="ex-svg" data-mol="sk:knick5"></svg></div><div class="sort-btns"></div><div class="sol"><strong>unverzweigte Kette:</strong> Kein C-Atom hat mehr als 2 C-Nachbarn, und die Kette hat zwei Enden. Die Knicke ändern daran nichts.</div></div>
+    <div class="sort-item" data-answer="geschlossener Ring"><div class="ex-row"><span class="ex-l">c)</span><svg class="ex-svg" data-mol="sk:ring6"></svg></div><div class="sort-btns"></div><div class="sol"><strong>geschlossener Ring:</strong> Jedes C-Atom hat genau 2 C-Nachbarn, und es gibt kein Ende.</div></div>
+    <div class="sort-item" data-answer="unverzweigte Kette"><div class="ex-row"><span class="ex-l">d)</span><svg class="ex-svg" data-mol="sk:zz4"></svg></div><div class="sort-btns"></div><div class="sol"><strong>unverzweigte Kette:</strong> Die C-Atome liegen hintereinander, jedes hat höchstens 2 C-Nachbarn. Der Zickzack ist normal.</div></div>
+    <div class="sort-item" data-answer="geschlossener Ring"><div class="ex-row"><span class="ex-l">e)</span><svg class="ex-svg" data-mol="sk:ring5"></svg></div><div class="sort-btns"></div><div class="sol"><strong>geschlossener Ring:</strong> 5 C-Atome, die Kette schließt sich – es gibt kein Ende.</div></div>
+    <div class="sort-item" data-answer="verzweigte Kette"><div class="ex-row"><span class="ex-l">f)</span><svg class="ex-svg" data-mol="sk:verz6"></svg></div><div class="sort-btns"></div><div class="sol"><strong>verzweigte Kette:</strong> Das dritte C-Atom hat 3 C-Nachbarn – dort zweigt ein C-Atom nach unten ab.</div></div>
+  </div>
+  <details><summary>Lösung</summary><div class="loesung">a) verzweigte Kette · b) unverzweigte Kette · c) geschlossener Ring · d) unverzweigte Kette · e) geschlossener Ring · f) verzweigte Kette.<br>Regel: Hat ein C-Atom 3 oder 4 C-Nachbarn, ist die Kette verzweigt. Hat jedes C-Atom genau 2 C-Nachbarn, ist es ein Ring.</div></details>
+  </div>
+
+  <h3>🎯 Übung: Lückentext Bindungen zählen</h3>
+  <p>Wende die Strichregel an: Ein Teil der Striche eines C-Atoms geht zu anderen C-Atomen, an den übrigen Strichen hängen H-Atome. Wähle in jeder Lücke das Passende. <span class="no-print">Grün = richtig, rot = nochmal überlegen. Leere Lücken zählen nicht.</span> <span class="score no-print" id="vb-score" aria-live="polite"></span></p>
+  <p class="lt sel-ex" id="vb">
+    Ein C-Atom an einer Verzweigung hat 3 C-Nachbarn. Zahl der H-Atome daran: <span data-a="1" data-o="0|1|2|3|4" data-po></span>.
+    Ein C-Atom am Ende einer Kette hat 1 C-Nachbarn. Zahl der H-Atome daran: <span data-a="3" data-o="0|1|2|3|4" data-po></span>.
+    Ein C-Atom mitten in einer unverzweigten Kette hat 2 C-Nachbarn. Zahl der H-Atome daran: <span data-a="2" data-o="0|1|2|3|4" data-po></span>.
+    Ein H-Atom hat nur einen Strich. In einer Formel steht es deshalb immer <span data-a="außen am Molekül" data-o="zwischen zwei C-Atomen|außen am Molekül|in der Mitte eines Rings" data-po></span>.
+    Silicium hat wie Kohlenstoff 4 Außenelektronen. Ein Si-Atom geht deshalb <span data-a="4" data-o="2|3|4|6" data-po></span> Bindungen ein.
+  </p>
+  <div class="fill-ctl no-print"><button type="button" class="btn primary" id="vb-check">Prüfen</button><button type="button" class="btn" id="vb-reset">Zurücksetzen</button></div>
+  <details><summary>Lösung</summary><div class="loesung">Verzweigung: 4 − 3 = 1 · Kettenende: 4 − 1 = 3 · Kettenmitte: 4 − 2 = 2 · außen am Molekül (mit nur einem Strich kann es nichts weiter verbinden) · 4 (wie beim C-Atom: 4 Außenelektronen, 4 Bindungen)</div></details>
 </section>
 
 <!-- ============ 4 KOHLENWASSERSTOFFE ============ -->
@@ -508,6 +578,19 @@
   </figure>
   <p class="info" id="formeln-info" aria-live="polite"><span class="no-print">👆 Tippe auf Summenformel, Strukturformel, Halbstrukturformel oder Modell.</span></p>
   <div class="box merke"><strong class="label">✔ Merke</strong>Kohlenwasserstoffe bestehen nur aus C und H – der einfachste ist Methan CH₄ mit 4 H-Atomen an den Ecken eines Tetraeders. Man schreibt sie als Summenformel, Strukturformel oder Halbstrukturformel.</div>
+
+  <h3>🎯 Übung: Welche Formelart ist das?</h3>
+  <p>Ordne jede Darstellung der passenden Art zu. Es sind andere Moleküle als im Bild oben. <span class="score no-print" id="fa-score" aria-live="polite"></span></p>
+  <div id="fa" class="pq" data-opts="Summenformel|Strukturformel|Halbstrukturformel|Kugel-Stab-Modell">
+    <div class="sort-item" data-answer="Halbstrukturformel"><p>a) <span class="fx">CH₃–CH₂–CH₂–CH₃</span></p><div class="sort-btns"></div><div class="sol"><strong>Halbstrukturformel</strong> (Butan): zeigt die Kette der C-Atome, die H-Atome stehen direkt hinter ihrem C-Atom.</div></div>
+    <div class="sort-item" data-answer="Strukturformel"><div class="ex-row"><span class="ex-l">b)</span><svg class="ex-svg" data-mol="letter:alk2"></svg></div><div class="sort-btns"></div><div class="sol"><strong>Strukturformel</strong> (Ethan): Jede Bindung ist ein Strich – jedes C hat 4 Striche, jedes H einen.</div></div>
+    <div class="sort-item" data-answer="Summenformel"><p>c) <span class="fx">C₄H₁₀</span></p><div class="sort-btns"></div><div class="sol"><strong>Summenformel</strong> (Butan): sagt nur, welche Atome wie oft vorkommen – 4 C und 10 H. Wie sie verbunden sind, sieht man nicht.</div></div>
+    <div class="sort-item" data-answer="Halbstrukturformel"><p>d) <span class="fx">CH₃–CH₃</span></p><div class="sort-btns"></div><div class="sol"><strong>Halbstrukturformel:</strong> zwei CH₃-Gruppen, der Strich ist die Bindung zwischen den C-Atomen.</div></div>
+    <div class="sort-item" data-answer="Kugel-Stab-Modell"><div class="ex-row"><span class="ex-l">e)</span><svg class="ex-svg" data-mol="ball:alk4"></svg></div><div class="sort-btns"></div><div class="sol"><strong>Kugel-Stab-Modell</strong> (Butan): Kugeln für die Atome, Stäbe für die Bindungen.</div></div>
+    <div class="sort-item" data-answer="Summenformel"><p>f) <span class="fx">C₂H₆</span></p><div class="sort-btns"></div><div class="sol"><strong>Summenformel</strong> (Ethan): 2 C-Atome und 6 H-Atome, ohne Bindungen.</div></div>
+    <div class="sort-item" data-answer="Strukturformel"><div class="ex-row"><span class="ex-l">g)</span><svg class="ex-svg" data-mol="letter:alk1"></svg></div><div class="sort-btns"></div><div class="sol"><strong>Strukturformel</strong> (Methan): ein C-Atom mit 4 Strichen zu 4 H-Atomen.</div></div>
+  </div>
+  <details><summary>Lösung</summary><div class="loesung">a) Halbstrukturformel · b) Strukturformel · c) Summenformel · d) Halbstrukturformel · e) Kugel-Stab-Modell · f) Summenformel · g) Strukturformel</div></details>
 </section>
 
 <!-- ============ 5 ALKANE ============ -->
@@ -562,13 +645,15 @@
   </ul>
   <div class="eq">Cₙ H₂ₙ₊₂<small>allgemeine Formel der Alkane: zu n C-Atomen gehören 2 · n + 2 H-Atome (Beispiel: n = 3 → C₃H₈)</small></div>
 
-  <h3>🎯 Übung: Formel und Name zuordnen</h3>
-  <p class="no-print">Tippe links eine Formel an und dann rechts den passenden Namen. <span class="score" id="match-score" aria-live="polite"></span></p>
+  <div class="keep">
+  <h3>🎯 Übung: Halbstrukturformel und Name zuordnen</h3>
+  <p>Ordne jeder Halbstrukturformel den passenden Namen zu. Zähle dazu die C-Atome. Zwei Namen bleiben übrig. <span class="no-print">Tippe links eine Formel an und dann rechts den Namen.</span> <span class="score no-print" id="match-score" aria-live="polite"></span></p>
   <div class="match no-print" id="match">
     <div class="mcol" id="match-l"></div>
     <div class="mcol" id="match-r"></div>
   </div>
   <details><summary>Lösung</summary><div class="loesung" id="match-sol"></div></details>
+  </div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Alkane: nur Einfachbindungen, allgemeine Formel CₙH₂ₙ₊₂, Namen auf -an. In der homologen Reihe unterscheiden sich benachbarte Glieder um eine CH₂-Gruppe.</div>
 </section>
 
@@ -589,15 +674,15 @@
   <p class="gg">Quelle der Siedetemperaturen: Wikipedia, Artikel „Alkane“, Tabelle der unverzweigten Alkane (Werte in Kelvin, hier in °C umgerechnet und gerundet), abgerufen 2026-12-08.</p>
 
   <h3>🎯 Übung: Ausfülltabelle</h3>
-  <p class="no-print">Wähle in jeder Zelle die passende Angabe. <span class="score" id="fill-score" aria-live="polite"></span></p>
+  <p>Summenformel: Nutze die allgemeine Formel der Alkane. Zustand: Lies am Säulendiagramm oben ab, ob der Stoff bei 20 °C gasförmig, flüssig oder fest ist. <span class="score no-print" id="fill-score" aria-live="polite"></span></p>
   <div class="table-wrap">
   <table class="fill" id="fill">
-    <tr><th>Name</th><th>Summen&shy;formel</th><th>bei 20 °C</th></tr>
+    <tr><th>Name</th><th>Summen&shy;formel</th><th>bei 20 °C (Diagramm)</th></tr>
+    <tr><td><strong>Pentan</strong></td><td data-a="C₅H₁₂" data-opts="C₅H₈|C₅H₁₀|C₅H₁₂"></td><td data-a="flüssig" data-opts="gasförmig|flüssig|fest"></td></tr>
     <tr><td><strong>Methan</strong></td><td data-a="CH₄" data-opts="CH₄|C₂H₆|CH₂"></td><td data-a="gasförmig" data-opts="gasförmig|flüssig|fest"></td></tr>
-    <tr><td><strong>Ethan</strong></td><td data-a="C₂H₆" data-opts="C₂H₄|C₂H₆|C₂H₈"></td><td data-a="gasförmig" data-opts="gasförmig|flüssig|fest"></td></tr>
-    <tr><td><strong>Propan</strong></td><td data-a="C₃H₈" data-opts="C₃H₆|C₃H₈|C₃H₁₀"></td><td data-a="gasförmig" data-opts="gasförmig|flüssig|fest"></td></tr>
-    <tr><td><strong>Hexan</strong></td><td data-a="C₆H₁₄" data-opts="C₆H₁₂|C₆H₁₄|C₆H₁₆"></td><td data-a="flüssig" data-opts="gasförmig|flüssig|fest"></td></tr>
     <tr><td><strong>Octan</strong></td><td data-a="C₈H₁₈" data-opts="C₈H₁₆|C₈H₁₈|C₈H₂₀"></td><td data-a="flüssig" data-opts="gasförmig|flüssig|fest"></td></tr>
+    <tr><td><strong>Butan</strong></td><td data-a="C₄H₁₀" data-opts="C₄H₁₀|C₄H₁₂|C₄H₁₄"></td><td data-a="gasförmig" data-opts="gasförmig|flüssig|fest"></td></tr>
+    <tr><td><strong>Propan</strong></td><td data-a="C₃H₈" data-opts="C₃H₆|C₃H₈|C₃H₁₀"></td><td data-a="gasförmig" data-opts="gasförmig|flüssig|fest"></td></tr>
   </table>
   </div>
   <div class="fill-ctl no-print">
@@ -606,12 +691,7 @@
     <button type="button" class="btn" id="fill-reset">Zurücksetzen</button>
   </div>
 
-  <h3>🎯 Übung: Sortiere nach der Siedetemperatur</h3>
-  <p class="no-print">Tippe die Alkane in der richtigen Reihenfolge an – von der <strong>niedrigsten</strong> zur <strong>höchsten</strong> Siedetemperatur. <span class="score" id="ord-score" aria-live="polite"></span></p>
-  <div class="pool no-print" id="ord-pool"></div>
-  <ol class="ord-chain no-print" id="ord-chain"></ol>
-  <p class="no-print"><button type="button" class="btn" id="ord-reset">Neu mischen</button></p>
-  <details><summary>Lösung</summary><div class="loesung">Methan → Propan → Pentan → Octan → Decan. Je mehr C-Atome, desto höher die Siedetemperatur.</div></details>
+  <p class="gg">Welcher Stoff höher siedet, übst du in den <a href="#uebungen">Übungen</a> („Was siedet höher?“).</p>
   <div class="box merke"><strong class="label">✔ Merke</strong>In der homologen Reihe steigt mit der Kettenlänge die Siedetemperatur: Methan bis Butan sind bei 20 °C gasförmig, Pentan bis Decan flüssig. Alkane lösen sich nicht in Wasser und sind brennbar.</div>
 </section>
 
@@ -630,6 +710,18 @@
     <div class="card"><h4>ungesättigt</h4><p>Mindestens eine <strong>Doppel-</strong> oder <strong>Dreifachbindung</strong> zwischen C-Atomen (Ethen, Ethin). Ungesättigte Kohlenwasserstoffe reagieren leichter.</p></div>
   </div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Ethan C₂H₆ (Einfachbindung), Ethen C₂H₄ (Doppelbindung), Ethin C₂H₂ (Dreifachbindung). In jedem Molekül hat jedes C-Atom genau 4 Bindungen.</div>
+
+  <h3>🎯 Übung: Ethan, Ethen oder Ethin?</h3>
+  <p>Ordne jede Angabe dem richtigen Stoff zu. Bei den Kugel-Stab-Modellen helfen die Stäbe zwischen den C-Atomen. Das Zeichen = steht für eine Doppelbindung. <span class="score no-print" id="ee-score" aria-live="polite"></span></p>
+  <div id="ee" class="pq" data-opts="Ethan|Ethen|Ethin">
+    <div class="sort-item" data-answer="Ethin"><div class="ex-row"><span class="ex-l">a)</span><svg class="ex-svg" data-mol="ball:c2-3"></svg></div><div class="sort-btns"></div><div class="sol"><strong>Ethin:</strong> drei Stäbe zwischen den C-Atomen (Dreifachbindung), an jedem C-Atom nur 1 H-Atom.</div></div>
+    <div class="sort-item" data-answer="Ethan"><p>b) <span class="fx">CH₃–CH₃</span></p><div class="sort-btns"></div><div class="sol"><strong>Ethan:</strong> an jedem C-Atom 3 H-Atome und eine Einfachbindung zwischen den C-Atomen – zusammen C₂H₆.</div></div>
+    <div class="sort-item" data-answer="Ethen"><p>c) Dieses Gas lässt Obst schneller reifen.</p><div class="sort-btns"></div><div class="sol"><strong>Ethen:</strong> lässt Obst reifen und ist der Ausgangsstoff für den Kunststoff Polyethylen.</div></div>
+    <div class="sort-item" data-answer="Ethan"><div class="ex-row"><span class="ex-l">d)</span><svg class="ex-svg" data-mol="ball:c2-1"></svg></div><div class="sort-btns"></div><div class="sol"><strong>Ethan:</strong> nur ein Stab zwischen den C-Atomen (Einfachbindung), 6 H-Atome.</div></div>
+    <div class="sort-item" data-answer="Ethin"><p>e) Jedes C-Atom trägt nur 1 H-Atom.</p><div class="sort-btns"></div><div class="sol"><strong>Ethin:</strong> 3 Striche zum anderen C-Atom + 1 Strich zum H-Atom = 4 Bindungen.</div></div>
+    <div class="sort-item" data-answer="Ethen"><p>f) <span class="fx">CH₂=CH₂</span></p><div class="sort-btns"></div><div class="sol"><strong>Ethen:</strong> Das = ist die Doppelbindung, an jedem C-Atom 2 H-Atome – zusammen C₂H₄.</div></div>
+  </div>
+  <details><summary>Lösung</summary><div class="loesung">a) Ethin · b) Ethan · c) Ethen · d) Ethan · e) Ethin · f) Ethen</div></details>
 </section>
 
 <!-- ============ 8 VERBRENNUNG ============ -->
@@ -648,6 +740,32 @@
     <div class="card"><h4>⚠️ Zu wenig Sauerstoff</h4><p>Bei <strong>unvollständiger Verbrennung</strong> entstehen auch <strong>Ruß</strong> (<a href="../kohlenstoff/#russ">siehe Kohlenstoff</a>) und das giftige <strong>Kohlenstoffmonoxid</strong> CO. Deshalb: Gasgeräte nie in geschlossenen Räumen ohne Lüftung betreiben.</p></div>
   </div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Kohlenwasserstoff + Sauerstoff → Kohlenstoffdioxid + Wasser (vollständige Verbrennung). Das CO₂ verstärkt den Treibhauseffekt – ein Grund, Erdöl und Erdgas sparsam zu nutzen.</div>
+
+  <div class="keep">
+  <h3>🎯 Übung: Atome zählen bei der Verbrennung von Propan</h3>
+  <p>Zähle die Atome auf beiden Seiten der Gleichung <span class="nw">C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O</span>. Tipp: Die Zahl vor einer Formel gilt für jedes Atom darin – zum Beispiel 2 H₂O = 4 H-Atome und 2 O-Atome. <span class="score no-print" id="az-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="atab sel-ex" id="az">
+    <tr><th>Atomsorte</th><th>links<br><span class="gg">C₃H₈ + 5 O₂</span></th><th>rechts<br><span class="gg">3 CO₂ + 4 H₂O</span></th></tr>
+    <tr><td>C-Atome</td><td><span data-a="3" data-o="3|4|5|6|8|10" data-l="C-Atome links"></span></td><td><span data-a="3" data-o="3|4|5|6|8|10" data-l="C-Atome rechts"></span></td></tr>
+    <tr><td>H-Atome</td><td><span data-a="8" data-o="3|4|5|6|8|10" data-l="H-Atome links"></span></td><td><span data-a="8" data-o="3|4|5|6|8|10" data-l="H-Atome rechts"></span></td></tr>
+    <tr><td>O-Atome</td><td><span data-a="10" data-o="3|4|5|6|8|10" data-l="O-Atome links"></span></td><td><span data-a="10" data-o="3|4|5|6|8|10" data-l="O-Atome rechts"></span></td></tr>
+  </table>
+  </div>
+  <div class="fill-ctl no-print"><button type="button" class="btn primary" id="az-check">Prüfen</button><button type="button" class="btn" id="az-reset">Zurücksetzen</button></div>
+  <details><summary>Lösung</summary><div class="loesung">C-Atome: links 3, rechts 3<br>H-Atome: links 8, rechts 4 · 2 = 8<br>O-Atome: links 5 · 2 = 10, rechts 3 · 2 + 4 · 1 = 10<br>Auf beiden Seiten stehen gleich viele Atome – die Gleichung stimmt.</div></details>
+  </div>
+
+  <div class="keep">
+  <h3>🎯 Übung: Verbrennungsgleichungen ergänzen</h3>
+  <p>Ergänze die fehlenden Zahlen (1 bis 8), sodass links und rechts gleich viele Atome stehen. Die Zahl vor dem Kohlenwasserstoff ist vorgegeben. Tipp: erst C ausgleichen, dann H, zuletzt O. <span class="score no-print" id="vg-score" aria-live="polite"></span></p>
+  <div class="sel-ex" id="vg">
+    <p class="eqx">Ethen: C₂H₄ + <span class="nw"><span data-a="3" data-o="1|2|3|4|5|6|7|8" data-l="Zahl vor O₂ bei Ethen"></span> O₂</span> → <span class="nw"><span data-a="2" data-o="1|2|3|4|5|6|7|8" data-l="Zahl vor CO₂ bei Ethen"></span> CO₂</span> + <span class="nw"><span data-a="2" data-o="1|2|3|4|5|6|7|8" data-l="Zahl vor H₂O bei Ethen"></span> H₂O</span></p>
+    <p class="eqx">🔥 Ethan: 2 C₂H₆ + <span class="nw"><span data-a="7" data-o="1|2|3|4|5|6|7|8" data-l="Zahl vor O₂ bei Ethan"></span> O₂</span> → <span class="nw"><span data-a="4" data-o="1|2|3|4|5|6|7|8" data-l="Zahl vor CO₂ bei Ethan"></span> CO₂</span> + <span class="nw"><span data-a="6" data-o="1|2|3|4|5|6|7|8" data-l="Zahl vor H₂O bei Ethan"></span> H₂O</span></p>
+  </div>
+  <div class="fill-ctl no-print"><button type="button" class="btn primary" id="vg-check">Prüfen</button><button type="button" class="btn" id="vg-reset">Zurücksetzen</button></div>
+  <details><summary>Lösung</summary><div class="loesung">Ethen: C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O (je Seite 2 C, 4 H, 6 O)<br>Ethan: 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O (je Seite 4 C, 12 H, 14 O)</div></details>
+  </div>
 </section>
 
 <!-- ============ 9 ERDÖL UND ERDGAS ============ -->
@@ -667,6 +785,16 @@
   </figure>
   <p class="info" id="turm-info" aria-live="polite"><span class="no-print">👆 Tippe auf eine Fraktion rechts am Turm.</span></p>
   <div class="box merke"><strong class="label">✔ Merke</strong>Erdgas ist vor allem Methan, Erdöl ein Gemisch vieler Kohlenwasserstoffe. Durch fraktionierte Destillation trennt man Erdöl nach Siedetemperaturen: oben kurze Moleküle (Gas, Benzin), unten lange (Heizöl, Rückstand).</div>
+
+  <h3>🎯 Übung: Wofür braucht man die Fraktion?</h3>
+  <p>Ordne jeder Verwendung die passende Fraktion zu. Eine Fraktion bleibt übrig. <span class="score no-print" id="vw-score" aria-live="polite"></span></p>
+  <div id="vw" class="pq" data-opts="Gas|Benzin|Petroleum (Kerosin)|Dieselöl, Heizöl|Rückstand">
+    <div class="sort-item" data-answer="Rückstand"><p>a) Bitumen für den Straßenbau</p><div class="sort-btns"></div><div class="sol"><strong>Rückstand:</strong> sehr lange Moleküle, die im Turm nicht verdampfen.</div></div>
+    <div class="sort-item" data-answer="Petroleum (Kerosin)"><p>b) Treibstoff für Flugzeuge</p><div class="sort-btns"></div><div class="sol"><strong>Petroleum (Kerosin):</strong> Flugzeuge tanken Kerosin.</div></div>
+    <div class="sort-item" data-answer="Gas"><p>c) Propan und Butan für Campingkocher</p><div class="sort-btns"></div><div class="sol"><strong>Gas:</strong> Propan und Butan sieden unter 20 °C und bleiben oben im Turm gasförmig.</div></div>
+    <div class="sort-item" data-answer="Benzin"><p>d) Treibstoff für Ottomotoren</p><div class="sort-btns"></div><div class="sol"><strong>Benzin:</strong> Kohlenwasserstoffe mit etwa 5 bis 10 C-Atomen, Treibstoff für Ottomotoren.</div></div>
+  </div>
+  <details><summary>Lösung</summary><div class="loesung">a) Rückstand · b) Petroleum (Kerosin) · c) Gas · d) Benzin. Übrig bleibt Dieselöl, Heizöl.</div></details>
 </section>
 
 <!-- ============ ÜBUNGEN ============ -->
@@ -696,6 +824,20 @@
     <div class="sort-item" data-answer="richtig"><p>i) Bei der vollständigen Verbrennung von Methan entstehen Kohlenstoffdioxid und Wasser.</p>
       <div class="sort-btns no-print"></div><div class="sol"><strong>richtig:</strong> CH₄ + 2 O₂ → CO₂ + 2 H₂O. (Vorgriff)</div></div>
   </div>
+
+  <h3>🎯 Übung: Was siedet höher? (Vorgriff)</h3>
+  <p>Entscheide bei jedem Paar, welcher Stoff bzw. welche Erdöl-Fraktion die <strong>höhere</strong> Siedetemperatur hat. Bei den Alkanen stehen nur die Summenformeln. <span class="score no-print" id="sv-score" aria-live="polite"></span></p>
+  <div id="sv" class="pq">
+    <div class="sort-item" data-o="C₅H₁₂|C₂H₆" data-answer="C₅H₁₂"><p>a) Alkane</p><div class="sort-btns"></div><div class="sol"><strong>C₅H₁₂</strong> (Pentan, etwa 36 °C) siedet höher als C₂H₆ (Ethan, etwa −88 °C): längere Kette, stärkere Anziehung.</div></div>
+    <div class="sort-item" data-o="C₃H₈|C₈H₁₈" data-answer="C₈H₁₈"><p>b) Alkane</p><div class="sort-btns"></div><div class="sol"><strong>C₈H₁₈</strong> (Octan, etwa 126 °C) siedet höher als C₃H₈ (Propan, etwa −42 °C).</div></div>
+    <div class="sort-item" data-o="C₄H₁₀|C₁₀H₂₂" data-answer="C₁₀H₂₂"><p>c) Alkane</p><div class="sort-btns"></div><div class="sol"><strong>C₁₀H₂₂</strong> (Decan, etwa 174 °C) siedet höher als C₄H₁₀ (Butan, etwa −1 °C).</div></div>
+    <div class="sort-item" data-o="C₆H₁₄|CH₄" data-answer="C₆H₁₄"><p>d) Alkane</p><div class="sort-btns"></div><div class="sol"><strong>C₆H₁₄</strong> (Hexan, etwa 69 °C) siedet höher als CH₄ (Methan, etwa −162 °C).</div></div>
+    <div class="sort-item" data-o="Benzin|Dieselöl, Heizöl" data-answer="Dieselöl, Heizöl"><p>e) Erdöl-Fraktionen</p><div class="sort-btns"></div><div class="sol"><strong>Dieselöl, Heizöl</strong> (etwa 250–350 °C) siedet höher als Benzin (etwa 30–180 °C).</div></div>
+    <div class="sort-item" data-o="Rückstand|Petroleum (Kerosin)" data-answer="Rückstand"><p>f) Erdöl-Fraktionen</p><div class="sort-btns"></div><div class="sol"><strong>Rückstand</strong> (über etwa 350 °C) siedet höher als Petroleum (etwa 180–250 °C).</div></div>
+    <div class="sort-item" data-o="Gas|Benzin" data-answer="Benzin"><p>g) Erdöl-Fraktionen</p><div class="sort-btns"></div><div class="sol"><strong>Benzin</strong> (etwa 30–180 °C) siedet höher als die Gas-Fraktion (unter etwa 30 °C).</div></div>
+    <div class="sort-item" data-o="Petroleum (Kerosin)|Dieselöl, Heizöl" data-answer="Dieselöl, Heizöl"><p>h) Erdöl-Fraktionen</p><div class="sort-btns"></div><div class="sol"><strong>Dieselöl, Heizöl</strong> (etwa 250–350 °C) siedet höher als Petroleum (etwa 180–250 °C).</div></div>
+  </div>
+  <details><summary>Lösung</summary><div class="loesung">a) C₅H₁₂ · b) C₈H₁₈ · c) C₁₀H₂₂ · d) C₆H₁₄ · e) Dieselöl, Heizöl · f) Rückstand · g) Benzin · h) Dieselöl, Heizöl. Regel: Je länger die Moleküle, desto höher die Siedetemperatur – im Destillationsturm kondensieren sie weiter unten.</div></details>
 
   <h3>✍️ Aufgaben</h3>
   <details><summary>1. Erkläre, was man heute unter organischer Chemie versteht.</summary>
@@ -757,7 +899,15 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Click-info helper: tap a .hot part -> text in the info box ----------
-  function clickInfo(fig, info, TEXT) {
+  function clickInfo(fig, info, TEXT, onPaper) {
+    // onPaper: list all texts below the figure for print (the tap info itself is not printed)
+    if (onPaper) {
+      var ul = document.createElement("ul");
+      ul.className = "print-only";
+      ul.innerHTML = $$(".hot", fig).map(function (g) { return "<li>" + TEXT[g.getAttribute("data-k")] + "</li>"; }).join("");
+      info.parentNode.insertBefore(ul, info.nextSibling);
+      info.classList.add("no-print"); // the list replaces the tap info on paper
+    }
     $$(".hot", fig).forEach(function (g) {
       function pick() {
         $$(".hot.sel", fig).forEach(function (o) { o.classList.remove("sel"); });
@@ -1113,7 +1263,7 @@
       ethan: "<strong>Ethan C₂H₆:</strong> Einfachbindung zwischen den C-Atomen. Jedes C-Atom: 1 Strich zum anderen C + 3 Striche zu H = 4. Ein Alkan, Bestandteil von Erdgas.",
       ethen: "<strong>Ethen C₂H₄:</strong> Doppelbindung (2 Striche) zwischen den C-Atomen, deshalb nur noch 2 H-Atome an jedem C. Ethen lässt Obst reifen und ist der Ausgangsstoff für den Kunststoff Polyethylen.",
       ethin: "<strong>Ethin C₂H₂:</strong> Dreifachbindung (3 Striche) zwischen den C-Atomen, deshalb nur 1 H-Atom an jedem C. Ethin (Acetylen) verbrennt mit sehr heißer Flamme – zum Schweißen."
-    });
+    }, true);
   })();
 
   // ---------- Combustion of methane (particle picture) ----------
@@ -1172,7 +1322,7 @@
       kerosin: "<strong>Petroleum (Kerosin):</strong> etwas längere Moleküle. Treibstoff für Flugzeuge.",
       diesel: "<strong>Dieselöl und leichtes Heizöl:</strong> noch längere Moleküle. Treibstoff für Dieselmotoren, Brennstoff für Heizungen.",
       rest: "<strong>Rückstand:</strong> sehr lange Moleküle, die bei etwa 400 °C nicht verdampfen. Daraus gewinnt man Schmieröl, schweres Heizöl und Bitumen für den Straßenbau."
-    });
+    }, true);
   })();
 
   // ---------- Two-choice exercises (organic/inorganic, true/false) ----------
@@ -1227,9 +1377,10 @@
   });
 
   // ---------- Matching: formula <-> name ----------
-  var PAIRS = [["CH₄", "Methan"], ["C₂H₆", "Ethan"], ["C₃H₈", "Propan"], ["C₄H₁₀", "Butan"], ["C₅H₁₂", "Pentan"], ["C₈H₁₈", "Octan"]];
+  var PAIRS = [["CH₃–CH₂–CH₂–CH₂–CH₃", "Pentan"], ["CH₃–CH₂–CH₃", "Propan"], ["CH₃–CH₂–CH₂–CH₂–CH₂–CH₃", "Hexan"], ["CH₃–CH₂–CH₂–CH₃", "Butan"]];
+  var EXTRA = ["Ethan", "Heptan"]; // names without a partner: more names than formulas
   var mL = $("#match-l"), mR = $("#match-r"), mScore = $("#match-score"), pickL = null, pickR = null, mDone = 0;
-  $("#match-sol").innerHTML = PAIRS.map(function (p) { return "<strong>" + p[0] + "</strong> = " + p[1]; }).join(" · ");
+  $("#match-sol").innerHTML = PAIRS.map(function (p) { return "<strong>" + p[0] + "</strong> = " + p[1]; }).join("<br>") + "<br>Übrig bleiben: " + EXTRA.join(", ");
   function mUpdate() { mScore.textContent = mDone + " von " + PAIRS.length + " Paaren" + (mDone === PAIRS.length ? " – perfekt! 🎉" : ""); }
   function tryMatch() {
     if (!pickL || !pickR) return;
@@ -1258,7 +1409,10 @@
     col.appendChild(b);
   }
   shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mL, PAIRS[i][0], i, "l"); });
-  shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mR, PAIRS[i][1], i, "r"); });
+  shuffle(PAIRS.map(function (p) { return p[1]; }).concat(EXTRA)).forEach(function (name) {
+    var i = -1; PAIRS.forEach(function (p, k) { if (p[1] === name) i = k; });
+    mk(mR, name, i < 0 ? "x" + EXTRA.indexOf(name) : i, "r");
+  });
   mUpdate();
 
   // ---------- Fill-in table ----------
@@ -1292,30 +1446,131 @@
     fillCells.forEach(function (td) { td.classList.remove("ok", "bad"); $("select", td).value = ""; });
   });
 
-  // ---------- Sorting by boiling point ----------
-  var ORDER = ["Methan", "Propan", "Pentan", "Octan", "Decan"];
-  var pool = $("#ord-pool"), chain = $("#ord-chain"), oScore = $("#ord-score"), next = 0, errors = 0;
-  function oUpdate() { oScore.textContent = next === ORDER.length ? "Geschafft – mit " + errors + " Fehlversuch" + (errors === 1 ? "" : "en") + "! 🎉" : next + " von " + ORDER.length + " richtig eingereiht"; }
-  function ordStart() {
-    next = 0; errors = 0; pool.innerHTML = ""; chain.innerHTML = "";
-    shuffle(ORDER).forEach(function (w) {
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = w;
-      b.addEventListener("click", function () {
-        if (w === ORDER[next]) {
-          next++; b.disabled = true;
-          var li = document.createElement("li"); li.textContent = w; chain.appendChild(li);
-        } else {
-          errors++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600);
-        }
-        oUpdate();
-      });
-      pool.appendChild(b);
-    });
-    oUpdate();
+  // ---------- Section exercises (sections 3, 4, 7, 8, 9) ----------
+  // Pictures inside exercise items: data-mol="sk:<skeleton>" | "letter:alk<n>" | "ball:alk<n>" | "ball:c2-<bond order>".
+  // aria-labels stay neutral so they do not give the answer away.
+  var SKEL = {
+    iso4: [[[0, 40], [40, 40], [80, 40], [40, 0]], [[0, 1], [1, 2], [1, 3]]],
+    knick5: [[[0, 70], [36, 70], [72, 70], [72, 34], [108, 34]], [[0, 1], [1, 2], [2, 3], [3, 4]]],
+    zz4: [[[0, 40], [34, 16], [68, 40], [102, 16]], [[0, 1], [1, 2], [2, 3]]],
+    verz6: [[[0, 40], [34, 16], [68, 40], [102, 16], [136, 40], [68, 76]], [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5]]],
+    ring6: [[], []], ring5: [[], []]
+  };
+  [["ring6", 6], ["ring5", 5]].forEach(function (r) {
+    var n = r[1], R = n === 6 ? 32 : 30;
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      SKEL[r[0]][0].push([R * Math.cos(a), R * Math.sin(a)]);
+      SKEL[r[0]][1].push([i, (i + 1) % n]);
+    }
+  });
+  // two C atoms with single/double/triple bond; C–C drawn longer than in section 7 so the sticks stay countable
+  function c2(order) {
+    var a = [{ e: "C", x: -26, y: 0 }, { e: "C", x: 26, y: 0 }], b = [[0, 1, order]];
+    function h(x, y, c) { a.push({ e: "H", x: x, y: y }); b.push([c, a.length - 1, 1]); }
+    if (order === 1) { h(-26, -38, 0); h(-26, 38, 0); h(-64, 0, 0); h(26, -38, 1); h(26, 38, 1); h(64, 0, 1); }
+    if (order === 2) { h(-47, -32, 0); h(-47, 32, 0); h(47, -32, 1); h(47, 32, 1); }
+    if (order === 3) { h(-64, 0, 0); h(64, 0, 1); }
+    return { atoms: a, bonds: b };
   }
-  $("#ord-reset").addEventListener("click", ordStart);
-  ordStart();
+  // same scale for every picture (k px per drawing unit), so small and large molecules keep their proportions
+  function fitSvg(svg, pts, pad, inner, k) {
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    pts.forEach(function (p) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
+    var w = x1 - x0 + 2 * pad, h = y1 - y0 + 2 * pad;
+    svg.setAttribute("viewBox", f1(x0 - pad) + " " + f1(y0 - pad) + " " + f1(w) + " " + f1(h));
+    svg.style.width = f1(w * k) + "px";
+    svg.innerHTML = inner;
+  }
+  $$("svg[data-mol]").forEach(function (svg) {
+    var k = svg.getAttribute("data-mol").split(":"), mode = k[0], what = k[1], m;
+    svg.setAttribute("role", "img");
+    if (mode === "sk") {
+      var S = SKEL[what], pts = S[0].map(function (p) { return { x: p[0], y: p[1] }; }), s = "";
+      S[1].forEach(function (b) { s += bondLines(pts[b[0]], pts[b[1]], 1, 0, 0, 0, ' stroke-width="4"'); });
+      pts.forEach(function (p) { s += '<circle class="at-c" data-e="C" cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="11"/><text class="w m-sym" x="' + f1(p.x) + '" y="' + f1(p.y + 1) + '" font-size="11">C</text>'; });
+      svg.setAttribute("aria-label", "Gerüst aus " + pts.length + " C-Atomen");
+      fitSvg(svg, pts, 14, s, 1.15);
+      return;
+    }
+    var isC2 = what.indexOf("c2") === 0, inner;
+    m = isC2 ? c2(+what.split("-")[1]) : alkane(+what.slice(3), 0, 0, 32);
+    svg.setAttribute("aria-label", "Molekül-Darstellung");
+    inner = drawMol(m.atoms, m.bonds, mode, mode === "ball" ? 0.9 : 0.85);
+    // thinner sticks for C2 ball models: double and triple bonds stay separate lines
+    if (isC2 && mode === "ball") inner = inner.replace(/stroke-width="3.6"/g, 'stroke-width="2.2"');
+    fitSvg(svg, m.atoms, 14, inner, isC2 ? 1.25 : 0.95);
+  });
+
+  // choice exercises reuse twoChoice (buttons stay printable: boxes and collected solutions via CSS)
+  twoChoice($("#gr"), $("#gr-score"));
+  twoChoice($("#fa"), $("#fa-score"));
+  twoChoice($("#ee"), $("#ee-score"));
+  twoChoice($("#vw"), $("#vw-score"));
+
+  // select exercises: empty fields stay neutral and are not counted
+  function selEx(id) {
+    var root = $("#" + id), score = $("#" + id + "-score"), gaps = $$("span[data-a]", root);
+    gaps.forEach(function (g, i) {
+      var sel = document.createElement("select");
+      sel.className = "no-print";
+      sel.setAttribute("aria-label", g.getAttribute("data-l") || "Lücke " + (i + 1));
+      sel.innerHTML = '<option value="">…</option>' + g.getAttribute("data-o").split("|").map(function (o) { return "<option>" + o + "</option>"; }).join("");
+      sel.addEventListener("change", function () { mark(g); });
+      g.appendChild(sel);
+      // paper version: blank line, optionally with the choices
+      var line = document.createElement("span");
+      line.className = "pr-in gapline"; line.innerHTML = "&nbsp;"; line.setAttribute("aria-hidden", "true");
+      g.appendChild(line);
+      if (g.hasAttribute("data-po")) {
+        var o = document.createElement("span");
+        o.className = "pr-in gapopt"; o.setAttribute("aria-hidden", "true");
+        o.textContent = " (" + g.getAttribute("data-o").split("|").join(" · ") + ")";
+        g.appendChild(o);
+      }
+    });
+    function mark(g) {
+      var sel = $("select", g), v = sel.value, ok = v === g.getAttribute("data-a");
+      sel.classList.toggle("ok", !!v && ok); sel.classList.toggle("bad", !!v && !ok);
+      return v ? (ok ? 1 : 0) : -1;
+    }
+    $("#" + id + "-check").addEventListener("click", function () {
+      var right = 0, open = 0;
+      gaps.forEach(function (g) { var r = mark(g); if (r === 1) right++; if (r < 0) open++; });
+      score.textContent = right + " von " + gaps.length + " richtig" + (open ? " · " + open + " noch leer" : "") + (right === gaps.length ? " – perfekt! 🎉" : "");
+    });
+    $("#" + id + "-reset").addEventListener("click", function () {
+      score.textContent = "";
+      gaps.forEach(function (g) { var sel = $("select", g); sel.value = ""; sel.classList.remove("ok", "bad"); });
+    });
+  }
+  ["vb", "az", "vg"].forEach(selEx);
+
+  // pair comparison "Was siedet höher?": like twoChoice, but every item has its own two options (data-o)
+  (function () {
+    var box = $("#sv"), score = $("#sv-score"), items = $$(".sort-item", box);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var bb = $(".sort-btns", it);
+      it.getAttribute("data-o").split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", bb).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0"; // only the first attempt counts
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        bb.appendChild(b);
+      });
+    });
+  })();
 
   // ---------- Checklist with progress (per-viewer convenience only) ----------
   var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "chemie9-organische-chemie-check", saved = [];
@@ -1331,5 +1586,92 @@
   update();
 })();
 </script>
+<script>/* paper version of all exercises (print only, screen unchanged): options with boxes, blank lines instead of
+   selects, numbering lists for ordering tasks; solutions collected at the end of each exercise, never under the item */
+(function () {
+  "use strict";
+  function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, cls, html) { var e = document.createElement(tag); e.className = cls; e.innerHTML = html; e.setAttribute("aria-hidden", "true"); return e; }
+  function after(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); }
+  function nextIsDetails(ref) { var n = ref.nextElementSibling; return !!n && n.tagName === "DETAILS"; }
+  function byAlpha(a, b) { return a.localeCompare(b, "de"); }
+  function sammel(title, items) { return el("div", "pr-blk sol-sammel", "<strong>" + title + "</strong><ul>" + items.join("") + "</ul>"); }
+  // 1) choice exercises (one button per option): boxes via CSS; item solutions collected below the exercise
+  all("div[data-opts]").forEach(function (box) {
+    var items = all(".sort-item", box);
+    if (!items.length) return;
+    box.classList.add("pq");
+    if (nextIsDetails(box)) return; // a solution box below the exercise already exists
+    var parts = items.map(function (it, i) {
+      var p = it.querySelector("p"), m = p && p.textContent.match(/^\s*([a-z])\)/), lab = m ? m[1] + ")" : (i + 1) + ".";
+      if (!m && p) p.insertBefore(el("span", "pr-in", lab + " "), p.firstChild);
+      var sol = it.querySelector(".sol");
+      return "<li>" + lab + " " + (sol ? sol.innerHTML : it.getAttribute("data-answer")) + "</li>";
+    });
+    after(box, sammel("Lösungen", parts));
+  });
+  // 2) gap texts with selects: blank line plus the choices
+  all(".lt span[data-a]").forEach(function (g) {
+    if (g.querySelector(".gapline")) return;
+    var s = g.querySelector("select");
+    if (s) s.classList.add("no-print");
+    g.appendChild(el("span", "pr-in gapline", "&nbsp;"));
+    g.appendChild(el("span", "pr-in gapopt", " (" + g.getAttribute("data-o").split("|").join(" · ") + ")"));
+  });
+  // 3) fill-in tables: choices with boxes in every cell, solutions below the table
+  all("table.fill").forEach(function (t) {
+    var rows = [];
+    all("tr", t).forEach(function (tr) {
+      var cells = all("td[data-a]", tr);
+      if (!cells.length) return;
+      cells.forEach(function (td) {
+        td.appendChild(el("span", "pr-opts", td.getAttribute("data-opts").split("|").map(function (o) { return "☐&nbsp;" + o; }).join(" &nbsp; ")));
+      });
+      rows.push("<li>" + tr.cells[0].textContent + ": " + cells.map(function (td) { return td.getAttribute("data-a"); }).join(" · ") + "</li>");
+    });
+    var wrap = t.parentNode.classList.contains("table-wrap") ? t.parentNode : t;
+    if (!nextIsDetails(wrap)) after(wrap, sammel("Lösungen", rows));
+  });
+  // 4) matching: left items with a line, right items alphabetically (solution stays in the box below)
+  all(".match").forEach(function (m) {
+    var cols = all(".mcol", m);
+    if (cols.length !== 2) return;
+    var L = all("button", cols[0]).sort(function (a, b) { return a.dataset.i - b.dataset.i; });
+    var names = all("button", cols[1]).map(function (b) { return b.textContent; }).sort(byAlpha);
+    after(m, el("div", "pr-blk", "<ul class=\"pr-match\">" + L.map(function (b) { return "<li>" + b.textContent + " → <span class=\"gapline wide\">&nbsp;</span></li>"; }).join("") +
+      "</ul><p>Zur Auswahl: " + names.join(" · ") + "</p>"));
+  });
+  // 5) ordering pools: numbering list, alphabetical (reversed if that happens to be the solution order)
+  all(".pool").forEach(function (pool) {
+    var chain = pool.nextElementSibling, words = all("button", pool).map(function (b) { return b.textContent; }).sort(byAlpha);
+    if (!words.length) return;
+    var d = chain; while (d && d.tagName !== "DETAILS") d = d.nextElementSibling;
+    var sol = d ? d.textContent : "", pos = words.map(function (w) { return sol.indexOf(w); });
+    if (pos.every(function (x, i) { return i === 0 || x > pos[i - 1]; })) words.reverse();
+    after(chain && chain.tagName === "OL" ? chain : pool, el("div", "pr-blk keep", "<p>Nummeriere in der richtigen Reihenfolge (1, 2, 3 …):</p><ul class=\"pr-match\">" +
+      words.map(function (w) { return "<li>☐ " + w + "</li>"; }).join("") + "</ul>"));
+  });
+  // 6) open tasks and "think first" questions: writing lines under the question, solutions collected at the end
+  function tasks(list, title, anchor, label) {
+    if (!list.length) return;
+    var parts = list.map(function (d, i) {
+      d.classList.add("pr-aufg");
+      var s = d.querySelector("summary"), l = d.querySelector(".loesung");
+      after(s, el("div", "pr-blk", "<div class=\"pr-line\"></div><div class=\"pr-line\"></div><div class=\"pr-line\"></div>"));
+      return "<li>" + label(d, i) + " " + l.innerHTML + "</li>";
+    });
+    after(anchor, sammel(title, parts));
+  }
+  var ue = document.getElementById("uebungen");
+  if (ue) {
+    var aufg = all(":scope > details", ue).filter(function (d) { return d.querySelector("summary").textContent.trim() !== "Lösung"; });
+    tasks(aufg, "Lösungen zu den Aufgaben", aufg[aufg.length - 1], function (d) { var m = d.querySelector("summary").textContent.match(/^\s*(\d+)\./); return m ? m[1] + "." : ""; });
+  }
+  all(".exp").forEach(function (x) {
+    tasks(all("details", x), "Lösungen zum Versuch", x, function (d) { var h = d.parentNode.querySelector("h4"); return h ? h.textContent.replace(/^[^\wÄÖÜäöü\d]+/, "") + ":" : ""; });
+  });
+})();</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
 </body>
 </html>
