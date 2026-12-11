@@ -330,7 +330,7 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
   .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
   /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
      select lists and pushed task 1 off page 1 */
-  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank{break-after:avoid}
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank,.task>blockquote{break-after:avoid}
   /* keep task intro, instruction and definition lists with the following items */
   ul.defs,.task>p,.part>p{break-inside:avoid}
   ul.defs,.task>p,.part>p{break-after:avoid}
@@ -339,7 +339,15 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
      whole so material and questions share a page; write-in parts stay whole. */
   .part{break-inside:avoid}
   #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  /* opt-in: a task marked class="zusammen" stays whole on one page (figure plus all
+     questions), also as task 1. :not(#_) adds ID weight to beat the #aufgabe-1 rule. */
+  .task.zusammen:not(#_),.task.zusammen:not(#_) .keep,.task.zusammen:not(#_) .part{break-inside:avoid!important}
   thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
 }
 </style>
 <script>
@@ -383,9 +391,10 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
       }
       if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
       // print one shared list per task, not after every field - except in task 1,
-      // which may break across pages (see CSS), so every field keeps its list
+      // which may break across pages (see CSS), so every field keeps its list;
+      // a task 1 marked "zusammen" stays whole and gets the shared list
       var key = opts.join("|");
-      if (!sel.closest("#aufgabe-1") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      if (!sel.closest("#aufgabe-1:not(.zusammen)") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
       shown.push({ box: box, key: key });
       span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
     });
