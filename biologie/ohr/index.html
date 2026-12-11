@@ -303,6 +303,103 @@
     .flow li.todo { opacity: 1; }
     .flow li.now { box-shadow: none; }
   }
+
+  /* ---------- section exercises: choice items with instant feedback ---------- */
+  .cx { margin: .4rem 0 1rem; }
+  .cx-sub { margin: 1rem 0 .2rem; font-weight: 700; }
+  .cx-item { border-top: 1px solid var(--border); padding: .6rem 0; }
+  .cx-item > p { margin: 0 0 .4rem; }
+  .cx-wave { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
+  .cx-wave .cx-pic { flex: 0 0 150px; }
+  .cx-wave .cx-pic svg { display: block; width: 150px; height: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+  .cx-wave .cx-body { flex: 1 1 220px; min-width: 0; }
+  .fig .cx-ref { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 4 3; }
+  .cx-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .9rem; color: var(--muted); margin: .2rem 0 .4rem; }
+  .cx-legend svg { width: 30px; height: 10px; vertical-align: middle; margin-right: .3rem; }
+  .cx-opts { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .cx-opts button, .cx-tab button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .7rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .cx button.ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .cx button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .cx-fb { display: none; margin: .4rem 0 0; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; }
+  .cx-item.is-ok .cx-fb { display: block; background: var(--green-soft); }
+  .cx-item.is-bad .cx-fb { display: block; background: var(--red-soft); }
+  .cx-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .5rem 0 0; }
+  .cx-msg { min-height: 1.4em; font-weight: 600; margin: .4rem 0 0; }
+  .cx-msg.ok { color: var(--green); } .cx-msg.bad { color: var(--red); }
+  /* tick table: statement rows, one button per column */
+  .cx-tab td.cx-o { text-align: center; white-space: nowrap; width: 1%; }
+  .cx-tab tr.is-ok td:first-child { background: var(--green-soft); }
+  .cx-tab tr.is-bad td:first-child { background: var(--red-soft); }
+  @media (max-width: 560px) {
+    .cx-tab, .cx-tab tbody, .cx-tab tr { display: block; }
+    .cx-tab thead { display: none; }
+    .cx-tab tr { border-top: 1px solid var(--border); padding: .4rem 0; }
+    .cx-tab td, .cx-tab td.cx-o { display: inline-block; width: auto; border: 0; padding: .2rem .3rem .2rem 0; }
+    .cx-tab td:first-child { display: block; padding: .3rem .4rem; border-radius: 6px; }
+  }
+  /* cochlea exercise: mirrored, unrolled cochlea with three tappable regions */
+  .fig .cz { cursor: pointer; outline: none; }
+  .fig .cz-hit { fill: var(--accent); fill-opacity: 0; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .fig .cz:hover .cz-hit { fill-opacity: .12; }
+  .fig .cz:focus-visible .cz-hit { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: none; }
+  .fig .cz.ok .cz-hit { fill: var(--green); fill-opacity: .35; }
+  .fig .cz.bad .cz-hit { fill: var(--red); fill-opacity: .35; }
+  .fig .cz-l { fill: var(--text); font: 800 18px system-ui, sans-serif; text-anchor: middle; }
+  .cz-list { padding-left: 1.4rem; margin: .5rem 0; }
+  .cz-list li { margin: .25rem 0; }
+  .cz-list li.todo { color: var(--muted); }
+  .cz-list li.now { font-weight: 700; }
+  .cz-list .cz-res { color: var(--green); font-weight: 700; margin-left: .4rem; }
+  .cz-list .cz-print { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .cx button.ok, .cx button.bad { color: #15200b; }
+  }
+  @media print {
+    .cx-opts button, .cx-tab button { border: 0; background: none !important; color: #000 !important; font-weight: 400; padding: 0 .9rem 0 0; }
+    .cx-opts button::before, .cx-tab button::before { content: "☐ "; }
+    .cx-fb, .cx-msg, .cx-ctl, .cz-res { display: none !important; }
+    .cx-item, .cx-tab tr, .cz-list li { break-inside: avoid; }
+    .cx-tab tr td:first-child { background: none !important; }
+    .cz-list li.todo { color: #000; }
+    .cz-list li.now { font-weight: 400; }
+    .cz-list .cz-print { display: inline; margin-left: .6rem; }
+    .fig .cz-hit { fill-opacity: 0 !important; }
+    .cz-intro, .cx-legend { break-after: avoid; }
+    .cx-key { font-size: .9rem; border-top: 1px dashed #999; padding-top: .3rem; }
+  }
+
+  /* tick table: feedback row right below the tapped row */
+  .cx-tab tr.cx-fbrow { display: none; }
+  .cx-tab tr.cx-item.is-ok + tr.cx-fbrow, .cx-tab tr.cx-item.is-bad + tr.cx-fbrow { display: table-row; }
+  .cx-tab tr.cx-fbrow td { border-top: 0; padding: 0 .5rem .5rem; }
+  .cx-fbrow .cx-fb { display: block; margin: 0; }
+  .cx-item.is-ok + .cx-fbrow .cx-fb { background: var(--green-soft); }
+  .cx-item.is-bad + .cx-fbrow .cx-fb { background: var(--red-soft); }
+  @media (max-width: 560px) {
+    .cx-tab tr.cx-item.is-ok + tr.cx-fbrow, .cx-tab tr.cx-item.is-bad + tr.cx-fbrow { display: block; border-top: 0; padding-top: 0; }
+  }
+  /* print worksheets for the older exercises (built by script, hidden on screen) */
+  .pr-ws { margin: .4rem 0; }
+  .pr-ws ol, .pr-ws ul { margin: .3rem 0; padding-left: 1.6rem; }
+  .pr-ws li { margin: .35rem 0; }
+  .pr-blank { display: inline-block; min-width: 9em; border-bottom: 1px solid #000; margin: 0 .3rem; }
+  .pr-box { display: inline-block; width: 1.8em; border-bottom: 1px solid #000; margin-right: .4rem; }
+  .pr-cols { columns: 2; column-gap: 2rem; }
+  .pr-line { display: block; border-bottom: 1px solid #000; height: 1.7em; }
+  @media print {
+    .cx-tab tr.cx-fbrow { display: none !important; }
+    #uebungen details .loesung { display: none !important; }
+    #uebungen details { break-inside: avoid; }
+    #uebungen details summary { list-style: none; }
+    #uebungen details summary::-webkit-details-marker { display: none; }
+    .pr-ws li, .pr-cols > div { break-inside: avoid; }
+    .pr-ws:not(.cx-key) { break-inside: avoid; }
+    #ord-chain:empty { display: none; }
+    #laerm .flow-ctl + .print-only { break-after: avoid; }
+    table.cx-tab { break-inside: auto; }
+    #auge-ohr h3 + p { break-after: avoid; }
+  }
 </style>
 </head>
 <body>
@@ -383,6 +480,28 @@
   <line class="axis" x1="85.7" y1="120" x2="85.7" y2="126"/><text class="lab small" x="85.7" y="142">10</text><line class="axis" x1="151.5" y1="120" x2="151.5" y2="126"/><text class="lab small" x="151.5" y="142">100</text><line class="axis" x1="217.2" y1="120" x2="217.2" y2="126"/><text class="lab small" x="217.2" y="142">1 000</text><line class="axis" x1="282.9" y1="120" x2="282.9" y2="126"/><text class="lab small" x="282.9" y="142">10 000</text><line class="axis" x1="348.6" y1="120" x2="348.6" y2="126"/><text class="lab small" x="348.6" y="142">100 000 Hz</text>
 </svg></div><p class="gg">Achse logarithmisch (jeder Strich = zehnmal so viel). Hund und Fledermaus: ungefähre Bereiche – beide hören Ultraschall.</p>
   <div class="box merke"><strong class="label">✔ Merke</strong>Der Mensch hört Töne von etwa <strong>16 Hz bis 20 000 Hz</strong> (manche Bücher: 20 Hz). Tiefer ist <strong>Infraschall</strong>, höher ist <strong>Ultraschall</strong>. Mit dem Alter sinkt die obere Grenze.</div>
+
+  <h3>🎯 Übung: Wellenbilder deuten</h3>
+  <p><b>Teil a:</b> Jedes Bild zeigt einen Ton und zum Vergleich einen Bezugston. Ist der Ton höher oder tiefer, lauter oder leiser als der Bezugston?</p>
+  <div class="cx-legend"><span><svg viewBox="0 0 30 10" aria-hidden="true" class="fig"><line x1="1" y1="5" x2="29" y2="5" class="sinus"/></svg>Ton</span><span><svg viewBox="0 0 30 10" aria-hidden="true" class="fig"><line x1="1" y1="5" x2="29" y2="5" class="cx-ref"/></svg>Bezugston</span></div>
+  <div class="cx" id="cx-welle" data-opts="höher, gleich laut|tiefer, gleich laut|gleich hoch, lauter|gleich hoch, leiser|höher und lauter|tiefer und leiser">
+    <div class="cx-item cx-wave" data-label="A" data-wave="6 10" data-ok="höher, gleich laut" data-why="Doppelt so viele Schwingungen in derselben Zeit, aber gleiche Schwingungsweite."><div class="cx-pic"></div><div class="cx-body"><p><b>Ton A</b></p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div></div>
+    <div class="cx-item cx-wave" data-label="B" data-wave="3 20" data-ok="gleich hoch, lauter" data-why="Gleich viele Schwingungen, aber doppelt so große Schwingungsweite."><div class="cx-pic"></div><div class="cx-body"><p><b>Ton B</b></p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div></div>
+    <div class="cx-item cx-wave" data-label="C" data-wave="1.5 5" data-ok="tiefer und leiser" data-why="Weniger Schwingungen und kleinere Schwingungsweite."><div class="cx-pic"></div><div class="cx-body"><p><b>Ton C</b></p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div></div>
+    <div class="cx-item cx-wave" data-label="D" data-wave="6 20" data-ok="höher und lauter" data-why="Mehr Schwingungen und größere Schwingungsweite."><div class="cx-pic"></div><div class="cx-body"><p><b>Ton D</b></p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div></div>
+    <p class="cx-ctl"><span class="score cx-score" aria-live="polite"></span><button type="button" class="btn cx-reset">Neu starten</button></p>
+    <p class="cx-key print-only"></p>
+  </div>
+  <p class="cx-sub">Teil b: Kann ein Mensch diesen Ton hören?</p>
+  <div class="cx" id="cx-hz" data-opts="Infraschall|hörbarer Schall|Ultraschall">
+    <div class="cx-item" data-label="1" data-ok="hörbarer Schall" data-why="1 000 Hz liegt zwischen 16 Hz und 20 000 Hz."><p><b>1</b> Ein Ton mit 1 000 Hz</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="2" data-ok="Ultraschall" data-why="30 000 Hz liegt über 20 000 Hz – das hört zum Beispiel ein Hund, aber kein Mensch."><p><b>2</b> Ein Ton mit 30 000 Hz</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="3" data-ok="Infraschall" data-why="5 Hz liegt unter 16 Hz."><p><b>3</b> Ein Ton mit 5 Hz</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="4" data-ok="Ultraschall" data-why="60 000 Hz liegt weit über 20 000 Hz – Fledermäuse nutzen solche Töne."><p><b>4</b> Ein Ton mit 60 000 Hz</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="5" data-ok="hörbarer Schall" data-why="200 Hz liegt zwischen 16 Hz und 20 000 Hz – ein tiefer, aber gut hörbarer Ton."><p><b>5</b> Ein Ton mit 200 Hz</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <p class="cx-ctl"><span class="score cx-score" aria-live="polite"></span><button type="button" class="btn cx-reset">Neu starten</button></p>
+    <p class="cx-key print-only"></p>
+  </div>
 </section>
 
 <!-- ============ 2 AUFBAU ============ -->
@@ -474,7 +593,7 @@
   </div>
   <div class="box tipp"><strong class="label">💡 Merkhilfe</strong><strong>Außenohr</strong> = auffangen und leiten · <strong>Mittelohr</strong> = übertragen und verstärken · <strong>Innenohr</strong> = umwandeln in elektrische Impulse · <strong>Hörnerv</strong> = weiterleiten · <strong>Gehirn</strong> = hören.</div>
 
-  <h3 class="no-print">🎯 Übung: Bestandteil → Funktion</h3>
+  <h3>🎯 Übung: Bestandteil → Funktion</h3>
   <p class="no-print">Tippe einen Bestandteil an und dann die passende Funktion. <span class="score" id="match-score" aria-live="polite"></span></p>
   <div class="match no-print" id="match">
     <div class="mcol" id="match-l"></div>
@@ -544,7 +663,7 @@
   <div class="box merke"><strong class="label">✔ Merke – Kurzform</strong>Schall → Ohrmuschel → Gehörgang → Trommelfell → Hammer → Amboss → Steigbügel → ovales Fenster → Lymphe in der Schnecke → Hörsinneszellen → Hörnerv → Gehirn</div>
   <div class="box"><strong class="label">Warum verstärken?</strong>Im Innenohr muss die Schwingung eine Flüssigkeit bewegen – das ist viel schwerer als Luft. Die Gehörknöchelchen wirken wie ein Hebel und leiten die Schwingung vom großen Trommelfell auf das kleine ovale Fenster. Dadurch wird der Druck etwa 20-mal größer.</div>
 
-  <h3 class="no-print">🎯 Übung: Schallweg in die richtige Reihenfolge</h3>
+  <h3>🎯 Übung: Schallweg in die richtige Reihenfolge</h3>
   <p class="no-print">Tippe die Stationen nacheinander an – von außen nach innen. <span class="score" id="ord-score" aria-live="polite"></span></p>
   <ol class="ord-chain" id="ord-chain"></ol>
   <div class="termbank no-print" id="ord-pool"></div>
@@ -577,6 +696,30 @@
   </div>
   <div class="box merke"><strong class="label">✔ Merke</strong><strong>Hohe Töne</strong> bringen die Membran am <strong>Anfang</strong> der Schnecke (nahe dem ovalen Fenster) am stärksten zum Schwingen, <strong>tiefe Töne</strong> an der <strong>Spitze</strong>. Je nachdem, welche Sinneszellen gereizt werden, erkennt das Gehirn die Tonhöhe.</div>
   <div class="box achtung"><strong class="label">⚠ Wichtig</strong>Hörsinneszellen wachsen beim Menschen <strong>nicht nach</strong>. Was durch Lärm zerstört ist, bleibt zerstört.</div>
+
+  <h3>🎯 Übung: Wo schwingt die Membran am stärksten?</h3>
+  <p class="cz-intro">Hier ist die ausgerollte Schnecke <strong>gespiegelt</strong> gezeichnet: Die beiden Fenster liegen rechts. In welchem Bereich schwingt die Basilarmembran bei jedem Ton am stärksten? <span class="no-print">Tippe den Bereich an.</span> <span class="score no-print" id="cz-score" aria-live="polite"></span></p>
+  <p class="cx-msg no-print" id="cz-task" aria-live="polite"></p>
+  <div class="figwrap figwrap-narrow"><svg class="fig cz-svg" viewBox="0 0 400 190" role="group" aria-label="Ausgerollte Schnecke, gespiegelt: Bereich A links an der Spitze, Bereich B in der Mitte, Bereich C rechts an den Fenstern">
+  <path class="chan" d="M330 45 H62 Q22 45 22 95 Q22 145 62 145 H330 Z"/>
+  <g class="ear"><ellipse class="window" cx="333" cy="72" rx="3.5" ry="14"/><ellipse class="window" cx="333" cy="122" rx="3.5" ry="11"/></g>
+  <text class="lab small" style="text-anchor:start" x="342" y="68">ovales</text><text class="lab small" style="text-anchor:start" x="342" y="83">Fenster</text>
+  <text class="lab small" style="text-anchor:start" x="342" y="118">rundes</text><text class="lab small" style="text-anchor:start" x="342" y="133">Fenster</text>
+  <path class="mem" d="M26 95 H328"/>
+  <g class="cz-cells"></g>
+  <g class="cz" data-z="A" tabindex="0" role="button" aria-label="Bereich A"><rect class="cz-hit" x="24" y="40" width="98" height="110" rx="8"/><text class="cz-l" x="73" y="30">A</text></g>
+  <g class="cz" data-z="B" tabindex="0" role="button" aria-label="Bereich B"><rect class="cz-hit" x="126" y="40" width="98" height="110" rx="8"/><text class="cz-l" x="175" y="30">B</text></g>
+  <g class="cz" data-z="C" tabindex="0" role="button" aria-label="Bereich C"><rect class="cz-hit" x="228" y="40" width="98" height="110" rx="8"/><text class="cz-l" x="277" y="30">C</text></g>
+  <text class="lab small" x="176" y="174">Basilarmembran mit Hörsinneszellen</text>
+</svg></div>
+  <ol class="cz-list" id="cz-list"></ol>
+  <div class="cx-ctl no-print"><button type="button" class="btn" id="cz-reset">Neu starten</button></div>
+  <p class="cx-key print-only" id="cz-key"></p>
+  <div class="cx" id="cx-schnecke" data-opts="hohe Töne|tiefe Töne|mittlere Töne">
+    <div class="cx-item" data-label="5" data-ok="hohe Töne" data-why="Nahe dem ovalen Fenster, am Anfang der Schnecke, werden hohe Töne wahrgenommen. Fehlen dort Sinneszellen, hört die Person hohe Töne schlechter."><p><b>5</b> Bei einer Person sind die Hörsinneszellen nahe dem ovalen Fenster zerstört. Welche Töne hört sie schlechter?</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <p class="cx-ctl"><span class="score cx-score" aria-live="polite"></span><button type="button" class="btn cx-reset">Neu starten</button></p>
+    <p class="cx-key print-only"></p>
+  </div>
 </section>
 
 <!-- ============ 6 GLEICHGEWICHT ============ -->
@@ -590,6 +733,22 @@
       <button type="button" class="btn no-print" data-show="vorhof">Im Ohrbild zeigen</button></div>
   </div>
   <div class="box tipp"><strong class="label">💡 Karussell-Schwindel</strong>Nach vielen Drehungen bleibst du stehen – die Lymphe in den Bogengängen dreht sich durch ihre Trägheit aber noch kurz weiter. Das Gleichgewichtsorgan meldet „Drehung“, die Augen melden „Stillstand“. Das Gehirn bekommt widersprüchliche Meldungen: Dir wird schwindlig.</div>
+
+  <div class="box merke"><strong class="label">✔ Merke</strong>Das Gleichgewichtsorgan liegt im Innenohr. Die <strong>Bogengänge</strong> melden <strong>Drehbewegungen</strong>, der <strong>Vorhof</strong> meldet die <strong>Lage des Kopfes</strong> und Beschleunigungen geradeaus.</div>
+
+  <h3>🎯 Übung: Welcher Teil des Innenohrs meldet das?</h3>
+  <p>Ordne jede Situation dem Teil des Innenohrs zu, der den Reiz aufnimmt. Ein Teil kann mehrmals passen.</p>
+  <div class="cx" id="cx-gleich" data-opts="Bogengänge|Vorhof|Hörschnecke">
+    <div class="cx-item" data-label="1" data-ok="Bogengänge" data-why="Das ist eine Drehbewegung. Die Lymphe in den Bogengängen bleibt kurz zurück und biegt die Sinneshärchen."><p><b>1</b> Du drehst dich auf einem Bürostuhl im Kreis.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="2" data-ok="Vorhof" data-why="Es geht um die Lage des Kopfes. Die Kalkkristalle im Vorhof melden sie auch ohne Bewegung."><p><b>2</b> Du liegst still im dunklen Zimmer und spürst trotzdem, dass du liegst.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="3" data-ok="Vorhof" data-why="Bremsen ist eine Beschleunigung geradeaus. Die Kalkkristalle im Vorhof verrutschen dabei."><p><b>3</b> Das Auto bremst stark, du wirst nach vorn gedrückt.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="4" data-ok="Bogengänge" data-why="Kopfschütteln ist eine Drehbewegung des Kopfes – das melden die Bogengänge."><p><b>4</b> Du schüttelst den Kopf, um „Nein“ zu sagen.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="5" data-ok="Hörschnecke" data-why="Die Klingel ist ein Schallreiz. Den nimmt die Hörschnecke auf, nicht das Gleichgewichtsorgan."><p><b>5</b> Hinter dir klingelt ein Fahrrad.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="6" data-ok="Bogengänge" data-why="Eine Pirouette ist eine schnelle Drehung – danach dreht sich die Lymphe noch kurz weiter."><p><b>6</b> Eine Eiskunstläuferin dreht eine schnelle Pirouette.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="7" data-ok="Vorhof" data-why="Oben oder unten – das ist die Lage des Kopfes. Sie meldet der Vorhof."><p><b>7</b> Beim Handstand merkst du, dass dein Kopf unten ist.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <p class="cx-ctl"><span class="score cx-score" aria-live="polite"></span><button type="button" class="btn cx-reset">Neu starten</button></p>
+    <p class="cx-key print-only"></p>
+  </div>
 </section>
 
 <!-- ============ 7 SCHUTZ ============ -->
@@ -601,7 +760,7 @@
   <rect x="58" y="40" width="26" height="400" rx="6" fill="url(#dbgrad)"/>
   <text class="lab small" style="text-anchor:end" x="50" y="444.0">0</text><text class="lab small" style="text-anchor:end" x="50" y="386.9">20</text><text class="lab small" style="text-anchor:end" x="50" y="329.7">40</text><text class="lab small" style="text-anchor:end" x="50" y="272.6">60</text><text class="lab small" style="text-anchor:end" x="50" y="215.4">80</text><text class="lab small" style="text-anchor:end" x="50" y="158.3">100</text><text class="lab small" style="text-anchor:end" x="50" y="101.1">120</text><text class="lab small" style="text-anchor:end" x="50" y="44.0">140</text>
   <text class="lab small" style="text-anchor:end" x="50" y="26">dB</text>
-  <line class="axis" x1="84" y1="440.0" x2="94" y2="440.0"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="445.0">Hörschwelle – gerade noch hörbar</text><line class="axis" x1="84" y1="354.3" x2="94" y2="354.3"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="359.3">Flüstern</text><line class="axis" x1="84" y1="268.6" x2="94" y2="268.6"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="273.6">normales Gespräch</text><line class="axis" x1="84" y1="211.4" x2="94" y2="211.4"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="216.4">laute Straße</text><line class="axis" x1="84" y1="154.3" x2="94" y2="154.3"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="159.3">Kopfhörer voll aufgedreht</text><line class="axis" x1="84" y1="125.7" x2="94" y2="125.7"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="130.7">Disco, Rockkonzert</text><line class="axis" x1="84" y1="68.6" x2="94" y2="68.6"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="73.6">Schmerzgrenze</text>
+  <line class="axis" x1="84" y1="440.0" x2="94" y2="440.0"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="445.0">Hörschwelle – gerade noch hörbar</text><line class="axis" x1="84" y1="354.3" x2="94" y2="354.3"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="359.3">Flüstern</text><line class="axis" x1="84" y1="268.6" x2="94" y2="268.6"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="273.6">normales Gespräch</text><line class="axis" x1="84" y1="211.4" x2="94" y2="211.4"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="216.4">laute Straße</text><line class="axis" x1="84" y1="154.3" x2="94" y2="154.3"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="159.3">Kopfhörer laut: etwa 100–110 dB</text><line class="axis" x1="84" y1="125.7" x2="94" y2="125.7"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="130.7">Disco, Rockkonzert</text><line class="axis" x1="84" y1="68.6" x2="94" y2="68.6"/><text class="lab" style="text-anchor:start;font-weight:500" x="98" y="73.6">Schmerzgrenze</text>
   <line x1="50" y1="197.1" x2="362" y2="197.1" class="dng-l" stroke-width="2.5" stroke-dasharray="7 4"/>
   <text class="lab dng" style="text-anchor:start;font-weight:800" x="98" y="192.1">ab 85 dB: Gefahr bei Dauerlärm</text>
   <path d="M362 197.1 H372 V40.0 H362" fill="none" class="dng-l" stroke-width="2.5"/>
@@ -622,6 +781,32 @@
     <tr><td><strong>Innenohr</strong></td><td>Hörsinneszellen durch Lärm oder Alter geschädigt</td></tr>
     <tr><td><strong>Hörnerv / Gehirn</strong></td><td>Nerv oder Hörzentrum geschädigt – das Ohr arbeitet, aber die Meldung kommt nicht an</td></tr>
   </table></div>
+
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ab etwa <strong>85 dB</strong> schadet Lärm dem Gehör, wenn er lange einwirkt – je lauter, desto schneller entsteht ein Schaden. Die <strong>Ohrtrompete</strong> sorgt für den Druckausgleich, mit <strong>zwei Ohren</strong> erkennst du die Richtung eines Geräuschs.</div>
+
+  <h3>🎯 Übung: Gefährlich oder nicht?</h3>
+  <p><b>Teil a:</b> Ist das Geräusch auf Dauer gefährlich für das Gehör?</p>
+  <div class="cx" id="cx-db" data-opts="ungefährlich fürs Gehör|gefährlich fürs Gehör">
+    <div class="cx-item" data-label="1" data-ok="ungefährlich fürs Gehör" data-why="60 dB liegen deutlich unter 85 dB."><p><b>1</b> Gespräch mit einer Freundin, etwa 60 dB</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="2" data-ok="gefährlich fürs Gehör" data-why="100 bis 110 dB liegen über 85 dB – und der Schall kommt direkt im Ohr an."><p><b>2</b> Kopfhörer laut aufgedreht, etwa 100–110 dB</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="3" data-ok="gefährlich fürs Gehör" data-why="Etwa 110 dB liegen weit über 85 dB. Gehörschutzstöpsel helfen."><p><b>3</b> Rockkonzert ohne Gehörschutz, etwa 110 dB</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="4" data-ok="gefährlich fürs Gehör" data-why="Etwa 120 dB schaden dem Gehör schon in kurzer Zeit."><p><b>4</b> Düsenflugzeug beim Start aus der Nähe, etwa 120 dB</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="5" data-ok="ungefährlich fürs Gehör" data-why="30 dB sind sehr leise."><p><b>5</b> Flüstern in der Bibliothek, etwa 30 dB</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="6" data-ok="gefährlich fürs Gehör" data-why="100 bis 110 dB liegen über 85 dB – bei der Arbeit ist Gehörschutz dann Pflicht."><p><b>6</b> Presslufthammer auf der Baustelle, etwa 100–110 dB</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <p class="cx-ctl"><span class="score cx-score" aria-live="polite"></span><button type="button" class="btn cx-reset">Neu starten</button></p>
+    <p class="cx-key print-only"></p>
+  </div>
+  <p class="cx-sub">Teil b: Richtig oder falsch?</p>
+  <div class="cx" id="cx-rf" data-opts="richtig|falsch">
+    <div class="cx-item" data-label="1" data-ok="richtig" data-why="Beim Schlucken oder Gähnen öffnet sich die Ohrtrompete, Luft strömt nach."><p><b>1</b> Beim Gähnen öffnet sich die Ohrtrompete. Dann gleicht sich der Luftdruck vor und hinter dem Trommelfell aus.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="2" data-ok="falsch" data-why="Ein Geräusch von links erreicht das linke Ohr etwas früher und etwas lauter."><p><b>2</b> Ein Geräusch von links erreicht das rechte Ohr zuerst.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="3" data-ok="falsch" data-why="Der Pfropf verschließt den Gehörgang im Außenohr. Der Schall kommt dann kaum noch beim Trommelfell an."><p><b>3</b> Auch bei einem Ohrenschmalzpfropf erreicht der Schall das Trommelfell ungehindert.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="4" data-ok="richtig" data-why="+10 dB empfinden wir etwa als doppelt so laut."><p><b>4</b> Musik mit 70 dB empfinden wir etwa doppelt so laut wie Musik mit 60 dB.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="5" data-ok="richtig" data-why="Die zugeschwollene Ohrtrompete öffnet sich nicht. Der Luftdruck vor und hinter dem Trommelfell gleicht sich nicht aus – es drückt und tut weh."><p><b>5</b> Wer mit starkem Schnupfen fliegt, hat bei der Landung eher Ohrenschmerzen, weil die Ohrtrompete zugeschwollen sein kann.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <div class="cx-item" data-label="6" data-ok="falsch" data-why="Das Gehirn vergleicht, wann und wie laut der Schall an beiden Ohren ankommt. Mit einem Ohr fehlt der Vergleich."><p><b>6</b> Mit nur einem Ohr bestimmt man die Richtung eines Geräuschs genauso gut wie mit zwei Ohren.</p><div class="cx-opts"></div><p class="cx-fb" aria-live="polite"></p></div>
+    <p class="cx-ctl"><span class="score cx-score" aria-live="polite"></span><button type="button" class="btn cx-reset">Neu starten</button></p>
+    <p class="cx-key print-only"></p>
+  </div>
 </section>
 
 <!-- ============ 8 AUGE ↔ OHR ============ -->
@@ -636,6 +821,28 @@
     <tr><th>Nerv</th><td>Sehnerv</td><td>Hörnerv</td></tr>
     <tr><th>Im Gehirn</th><td>Sehzentrum: Bild entsteht</td><td>Hörzentrum: Höreindruck entsteht</td></tr>
   </table></div>
+
+  <div class="box merke"><strong class="label">✔ Merke</strong>Auge und Ohr arbeiten nach demselben Prinzip: <strong>Reiz → Sinneszellen → Nerv → Gehirn</strong>. Erst im Gehirn entsteht das Bild oder der Höreindruck.</div>
+
+  <h3>🎯 Übung: Auge, Ohr oder beide?</h3>
+  <p>Kreuze an, für welches Sinnesorgan die Aussage gilt.</p>
+  <div class="cx" id="cx-vgl" data-opts="nur Auge|nur Ohr|beide">
+    <div class="table-wrap"><table class="cx-tab">
+      <thead><tr><th>Aussage</th><th>nur Auge</th><th>nur Ohr</th><th>beide</th></tr></thead>
+      <tbody>
+      <tr class="cx-item" data-label="1" data-ok="beide" data-why="Stäbchen und Zapfen genauso wie Hörsinneszellen erzeugen elektrische Impulse."><td><b>1</b> Sinneszellen wandeln den Reiz in elektrische Impulse um.</td></tr>
+      <tr class="cx-item" data-label="2" data-ok="nur Ohr" data-why="Hammer, Amboss und Steigbügel gibt es nur im Ohr."><td><b>2</b> Drei winzige Knochen übertragen den Reiz und verstärken ihn.</td></tr>
+      <tr class="cx-item" data-label="3" data-ok="nur Auge" data-why="Licht der Sonne kommt durch den Weltraum zu uns. Schall braucht Luft oder einen anderen Stoff."><td><b>3</b> Der Reiz kommt auch durch den luftleeren Weltraum.</td></tr>
+      <tr class="cx-item" data-label="4" data-ok="nur Auge" data-why="Eine Brille hilft, wenn Hornhaut und Linse das Licht nicht richtig auf die Netzhaut bündeln. Im Ohr wird nichts gebündelt."><td><b>4</b> Eine Brille gleicht Fehler beim Bündeln des Reizes aus.</td></tr>
+      <tr class="cx-item" data-label="5" data-ok="nur Ohr" data-why="Die Hörsinneszellen sitzen in der Schnecke, die mit Lymphe gefüllt ist."><td><b>5</b> Die Sinneszellen liegen in einem aufgewundenen, mit Lymphe gefüllten Gang.</td></tr>
+      <tr class="cx-item" data-label="6" data-ok="beide" data-why="Lauter Lärm zerstört Hörsinneszellen. Wer ohne Schutz in die Sonne schaut, kann die Sinneszellen der Netzhaut schädigen."><td><b>6</b> Ein viel zu starker Reiz kann die Sinneszellen für immer schädigen.</td></tr>
+      <tr class="cx-item" data-label="7" data-ok="nur Ohr" data-why="Vorhof und Bogengänge liegen im Innenohr, direkt neben der Schnecke."><td><b>7</b> Im selben Organ sitzt auch der Gleichgewichtssinn.</td></tr>
+      <tr class="cx-item" data-label="8" data-ok="beide" data-why="Ohne Nerv kommen die Impulse nicht im Gehirn an – und erst dort entsteht das Bild oder der Höreindruck."><td><b>8</b> Ist der Nerv durchtrennt, nimmt man nichts wahr, obwohl die Sinneszellen gesund sind.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cx-ctl"><span class="score cx-score" aria-live="polite"></span><button type="button" class="btn cx-reset">Neu starten</button></p>
+    <p class="cx-key print-only"></p>
+  </div>
 </section>
 
 <!-- ============ 9 LÄRM ============ -->
@@ -1269,6 +1476,188 @@
   update();
 })();
 
+</script>
+<script>/* section exercises: own scope, so an error here cannot stop the main page script */
+(function () {
+  "use strict";
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  // sine wave against a dashed reference wave (3 cycles, amplitude 10)
+  function wavePath(cyc, amp) {
+    var pts = [];
+    for (var i = 0; i <= 120; i++) pts.push((4 + i * 152 / 120).toFixed(1) + " " + (28 - amp * Math.sin(i / 120 * cyc * 2 * Math.PI)).toFixed(1));
+    return "M" + pts.join(" L");
+  }
+  $$(".cx-wave").forEach(function (it) {
+    var w = it.getAttribute("data-wave").split(" ");
+    it.querySelector(".cx-pic").innerHTML = '<svg class="fig" viewBox="0 0 160 56" role="img" aria-label="Wellenbild Ton ' + it.getAttribute("data-label") +
+      '"><line class="axis" x1="4" y1="28" x2="156" y2="28"/><path class="cx-ref" d="' + wavePath(3, 10) + '"/><path class="sinus" d="' + wavePath(+w[0], +w[1]) + '"/></svg>';
+  });
+
+  // ---------- choice items: tap an option, red = wrong (stays until next tap), green = right; untouched items do not count ----------
+  $$(".cx").forEach(function (box) {
+    var opts = box.getAttribute("data-opts").split("|");
+    var items = $$(".cx-item", box), score = box.querySelector(".cx-score"), msg = box.querySelector(".cx-msg");
+    function update() {
+      var ok = items.filter(function (i) { return i.classList.contains("is-ok"); }).length;
+      var bad = items.filter(function (i) { return i.classList.contains("is-bad"); }).length;
+      score.textContent = ok + " von " + items.length + " richtig" + (bad ? " · " + bad + " falsch" : "") + (ok === items.length ? " – alles richtig! 🎉" : "");
+    }
+    items.forEach(function (it) {
+      var fb = it.querySelector(".cx-fb"), isRow = it.tagName === "TR", btns = [];
+      if (isRow) { // feedback row right below the tapped row
+        var fr = document.createElement("tr"); fr.className = "cx-fbrow";
+        fr.innerHTML = '<td colspan="4"><p class="cx-fb" aria-live="polite"></p></td>';
+        it.insertAdjacentElement("afterend", fr); fb = fr.querySelector(".cx-fb");
+      }
+      opts.forEach(function (o) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = o; b.setAttribute("aria-pressed", "false");
+        if (isRow) { b.setAttribute("aria-label", "Aussage " + it.getAttribute("data-label") + ": " + o); var td = document.createElement("td"); td.className = "cx-o"; td.appendChild(b); it.appendChild(td); }
+        else it.querySelector(".cx-opts").appendChild(b);
+        btns.push(b);
+        b.addEventListener("click", function () {
+          if (it.classList.contains("is-ok")) return;
+          var right = o === it.getAttribute("data-ok");
+          btns.forEach(function (x) { x.classList.remove("ok", "bad"); x.setAttribute("aria-pressed", "false"); });
+          b.classList.add(right ? "ok" : "bad"); b.setAttribute("aria-pressed", "true");
+          it.classList.toggle("is-ok", right); it.classList.toggle("is-bad", !right);
+          var txt = right ? "✓ Richtig. " + it.getAttribute("data-why") : "✗ „" + o + "“ stimmt nicht – versuch es noch einmal.";
+          if (isRow && msg) { msg.textContent = it.getAttribute("data-label") + ": " + txt; msg.className = "cx-msg no-print " + (right ? "ok" : "bad"); }
+          if (fb) fb.textContent = txt;
+          // tick table: bring the feedback row into view (row may sit at the screen edge)
+          if (isRow && fb.scrollIntoView) fb.parentNode.parentNode.scrollIntoView({ block: "nearest" });
+          update();
+        });
+      });
+    });
+    box.querySelector(".cx-reset").addEventListener("click", function () {
+      items.forEach(function (it) { it.classList.remove("is-ok", "is-bad"); });
+      $$(".cx-fb", box).forEach(function (f) { f.textContent = ""; });
+      $$("button[aria-pressed]", box).forEach(function (x) { x.classList.remove("ok", "bad"); x.setAttribute("aria-pressed", "false"); });
+      if (msg) { msg.textContent = ""; msg.className = "cx-msg no-print"; }
+      update();
+    });
+    // print: solutions collected at the end of the exercise
+    box.querySelector(".cx-key").textContent = "Lösungen: " + items.map(function (it) { return it.getAttribute("data-label") + " " + it.getAttribute("data-ok"); }).join(" · ");
+    update();
+  });
+
+  // ---------- cochlea: tap the region of strongest vibration, one tone after the other ----------
+  var CZ = [["Pfeifton mit 16 000 Hz", "C"], ["Brummton mit 40 Hz", "A"], ["Basston mit 80 Hz", "A"], ["Fiepton mit 12 000 Hz", "C"]];
+  var czSvg = document.querySelector(".cz-svg");
+  if (!czSvg) return;
+  var NS = "http://www.w3.org/2000/svg", czCells = czSvg.querySelector(".cz-cells");
+  for (var k = 0; k < 19; k++) { var c = document.createElementNS(NS, "circle"); c.setAttribute("class", "cell"); c.setAttribute("r", "3"); c.setAttribute("cx", 34 + 16 * k); c.setAttribute("cy", "95"); czCells.appendChild(c); }
+  var zones = $$(".cz", czSvg), list = document.getElementById("cz-list"), task = document.getElementById("cz-task"), czScore = document.getElementById("cz-score");
+  var czNext = 0, czErr = 0, lis = [];
+  CZ.forEach(function (t, i) {
+    var li = document.createElement("li");
+    li.innerHTML = t[0] + '<span class="cz-res"></span><span class="cz-print">☐ A &nbsp; ☐ B &nbsp; ☐ C</span>';
+    list.appendChild(li); lis.push(li);
+  });
+  document.getElementById("cz-key").textContent = "Lösungen: " + CZ.map(function (t, i) { return (i + 1) + " " + t[1]; }).join(" · ");
+  function czUpdate() {
+    lis.forEach(function (li, i) { li.classList.toggle("now", i === czNext); li.classList.toggle("todo", i > czNext); });
+    czScore.textContent = czNext + " von " + CZ.length + " richtig" + (czNext === CZ.length ? " – mit " + czErr + " Fehlversuch" + (czErr === 1 ? "" : "en") + " 🎉" : "");
+    if (czNext < CZ.length) { task.textContent = "Ton " + (czNext + 1) + " von " + CZ.length + ": " + CZ[czNext][0] + " – tippe den Bereich an."; task.className = "cx-msg no-print"; }
+  }
+  function czPick(z) {
+    if (czNext >= CZ.length) return;
+    zones.forEach(function (g) { g.classList.remove("ok", "bad"); });
+    var g = czSvg.querySelector('.cz[data-z="' + z + '"]');
+    if (z === CZ[czNext][1]) {
+      g.classList.add("ok");
+      lis[czNext].querySelector(".cz-res").textContent = "→ Bereich " + z + " ✓";
+      czNext++; czUpdate();
+      if (czNext === CZ.length) { task.textContent = "✓ Fertig: Hohe Töne schwingen nahe den Fenstern am stärksten, tiefe an der Spitze."; task.className = "cx-msg no-print ok"; }
+    } else {
+      czErr++; g.classList.add("bad"); czUpdate();
+      task.textContent = "✗ Nicht Bereich " + z + " – versuch es noch einmal. (" + CZ[czNext][0] + ")"; task.className = "cx-msg no-print bad";
+    }
+  }
+  zones.forEach(function (g) {
+    g.addEventListener("click", function () { czPick(g.getAttribute("data-z")); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); czPick(g.getAttribute("data-z")); } });
+  });
+  document.getElementById("cz-reset").addEventListener("click", function () {
+    czNext = 0; czErr = 0; zones.forEach(function (g) { g.classList.remove("ok", "bad"); });
+    lis.forEach(function (li) { li.querySelector(".cz-res").textContent = ""; });
+    czUpdate();
+  });
+  czUpdate();
+})();
+</script>
+<script>/* print worksheets for the older exercises: write-in lines or boxes, solutions collected at the end */
+(function () {
+  "use strict";
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function sheet(after, html, key) {
+    var d = document.createElement("div");
+    d.className = "pr-ws print-only";
+    d.innerHTML = html + '<p class="cx-key">Lösungen: ' + esc(key) + "</p>";
+    after.insertAdjacentElement("afterend", d);
+    return d;
+  }
+
+  // §2 labelling: one write-in line per number; names from the legend of the explorer figure
+  var NAME = {};
+  $$("#ear-legend button").forEach(function (b) { NAME[b.getAttribute("data-part")] = b.lastChild.textContent.trim(); });
+  var badges = $$("#ear-q .badge").sort(function (a, b) { return a.getAttribute("data-num") - b.getAttribute("data-num"); });
+  if (badges.length) {
+    sheet(document.querySelector("#aufbau .print-only"),
+      '<p>Schreibe zu jeder Nummer den passenden Begriff.</p><div class="pr-cols">' +
+        badges.map(function (b) { return "<div>" + b.getAttribute("data-num") + ' <span class="pr-blank"></span></div>'; }).join("") + "</div>",
+      badges.map(function (b) { return b.getAttribute("data-num") + " " + NAME[b.getAttribute("data-part")]; }).join(" · "));
+  }
+
+  // §3 part -> function: parts numbered, functions lettered (order as shuffled on screen)
+  var mL = $$("#match-l button"), mR = $$("#match-r button");
+  if (mL.length) {
+    var letter = {};
+    mR.forEach(function (b, k) { letter[b.dataset.i] = "abcdefghij"[k]; });
+    sheet(document.getElementById("match"),
+      "<p>Schreibe hinter jeden Bestandteil den Buchstaben der passenden Funktion.</p><ol>" +
+        mL.map(function (b) { return "<li>" + esc(b.textContent.replace(/­/g, "")) + ' <span class="pr-box"></span></li>'; }).join("") +
+        '</ol><ul style="list-style:none;padding-left:0">' +
+        mR.map(function (b, k) { return "<li><b>" + "abcdefghij"[k] + ")</b> " + esc(b.textContent) + "</li>"; }).join("") + "</ul>",
+      mL.map(function (b, k) { return (k + 1) + " " + letter[b.dataset.i]; }).join(" · "));
+  }
+
+  // §4 sound path: number the shuffled stations; solution = order of the short form in the Merke box
+  var SW = ["Ohrmuschel", "Gehörgang", "Trommelfell", "Hammer", "Amboss", "Steigbügel", "ovales Fenster", "Lymphe in der Schnecke", "Hörsinneszellen", "Hörnerv", "Gehirn"];
+  var pool = $$("#ord-pool button").map(function (b) { return b.textContent; });
+  if (pool.length) {
+    sheet(document.getElementById("ord-pool"),
+      "<p>Nummeriere die Stationen des Schallwegs von außen nach innen (1 bis " + SW.length + ").</p><div class=\"pr-cols\">" +
+        pool.map(function (t) { return '<div><span class="pr-box"></span>' + esc(t) + "</div>"; }).join("") + "</div>",
+      SW.join(" → "));
+  }
+
+  // §9 loudness: write the sounds in order from quiet to loud
+  var LSO = ["Flüstern", "Gespräch", "Straßenverkehr", "Disco", "Düsenflugzeug beim Start"];
+  var lsHint = document.querySelector("#laerm .print-only");
+  if (lsHint) {
+    sheet(lsHint, "<ol>" + LSO.map(function () { return '<li><span class="pr-blank" style="min-width:14em"></span></li>'; }).join("") + "</ol>", LSO.join(" < "));
+  }
+
+  // "Übungen mit Lösungen": write-in lines per question, all solutions at the end of the section
+  var ds = $$("#uebungen details");
+  var LINES = [3, 6, 3, 3, 3, 2, 2, 3, 3];
+  ds.forEach(function (d, k) {
+    var w = document.createElement("div");
+    w.className = "print-only";
+    w.innerHTML = new Array((LINES[k] || 3) + 1).join('<span class="pr-line"></span>');
+    d.appendChild(w);
+  });
+  if (ds.length) {
+    var key = document.createElement("div");
+    key.className = "pr-ws print-only cx-key";
+    key.innerHTML = "<p><b>Lösungen</b></p><ol>" + ds.map(function (d) { return "<li>" + d.querySelector(".loesung").innerHTML + "</li>"; }).join("") + "</ol>";
+    document.getElementById("uebungen").appendChild(key);
+  }
+})();
 </script>
 <script>/* print: show content of closed <details> (solutions), restore afterwards */
 (function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
