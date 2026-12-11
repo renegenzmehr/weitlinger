@@ -195,6 +195,8 @@
     .fill td select { min-width: 0; font-size: .8rem; padding: .2rem .1rem; }
   }
 
+  /* print-only parts of the exercises (built by the print script at the end) */
+  .pr-in, .pr-blk, .pr-opts { display: none; }
   details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
   details summary { cursor: pointer; font-weight: 600; }
   details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
@@ -218,12 +220,44 @@
     figure, .box, table, .chain { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
     .sol { display: block !important; }
-    .fill .ans, .fill td.ok .ans { display: block !important; }
+    .fill .ans, .fill td.ok .ans { display: none !important; }
     .info:not(.has) { display: none; }
     .anim { border: none; padding: 0; }
     .anim-live, .a-cap { display: none !important; }
     .print-only { display: block !important; }
     .lat-print-title { display: block; font-weight: 700; color: #000; }
+    /* exercises on paper: boxes for the options, blank lines instead of selects, solutions collected at the end of each exercise */
+    .pq .sort-item .sol { display: none !important; }
+    .pq .sort-item { break-inside: avoid; }
+    .pq .sort-btns { display: flex !important; flex-wrap: wrap; gap: .2rem 1.2rem; }
+    .pq .sort-btns button { border: 0 !important; padding: 0; background: none !important; color: #000 !important; font-weight: 400; outline: none !important; }
+    .pq .sort-btns button::before { content: "☐ "; }
+    .pr-in { display: inline !important; }
+    .pr-blk { display: block !important; }
+    .pr-opts { display: block !important; font-size: .85em; margin-top: .2rem; }
+    .gapline { display: inline-block !important; min-width: 3em; border-bottom: 1px solid #000; }
+    .gapline.wide { min-width: 9em; }
+    .gapopt { font-size: .8em; color: #444; }
+    .sol-sammel { font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; margin: .6rem 0 1rem; }
+    .sol-sammel ul { margin: .2rem 0 0; padding-left: 0; list-style: none; }
+    /* long collected solutions may break between entries, never inside one or right after the title */
+    .sol-sammel > strong { display: block; break-after: avoid; }
+    .sol-sammel li { break-inside: avoid; }
+    .pr-aufg .loesung { display: none !important; }
+    .pr-aufg > summary { list-style: none; }
+    .pr-aufg > summary::-webkit-details-marker { display: none; }
+    .pr-line { height: 1.9em; border-bottom: 1px solid #999; }
+    .pr-match { list-style: none; padding: 0; }
+    .pr-match li { margin: .5rem 0; }
+    .keep { break-inside: avoid; }
+    details:not(.pr-aufg) { break-inside: avoid; }
+    h2, h3, h3 + p { break-after: avoid; }
+    h3 + p { break-inside: avoid; }
+    h2 { break-inside: avoid; }
+    table.fill { break-inside: auto; }
+    table.fill tr { break-inside: avoid; }
+    /* closed <details> would print only their summary: show the content (fallback to the beforeprint handler) */
+    details::details-content { content-visibility: visible !important; display: block !important; }
   }
 </style>
 </head>
@@ -366,6 +400,7 @@
 
   <h3>🎯 Übung: Sortiere nach dem Kohlenstoffgehalt</h3>
   <p class="no-print">Tippe die Stoffe in der richtigen Reihenfolge an – vom <strong>kleinsten</strong> zum <strong>größten</strong> Kohlenstoffgehalt. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <p class="print-only">Ordne vom <strong>kleinsten</strong> (1) zum <strong>größten</strong> Kohlenstoffgehalt.</p>
   <div class="pool no-print" id="ord-pool"></div>
   <ol class="ord-chain no-print" id="ord-chain"></ol>
   <p class="no-print"><button type="button" class="btn" id="ord-reset">Neu mischen</button></p>
@@ -532,7 +567,7 @@
   </div>
 
   <h3>🎯 Übung: Verwendung und Begründung zuordnen</h3>
-  <p class="no-print">Tippe links eine Verwendung an und dann rechts die passende Begründung aus der Struktur. <span class="score" id="match-score" aria-live="polite"></span></p>
+  <p class="no-print">Tippe links eine Verwendung an und dann rechts die passende Begründung aus der Struktur. Eine Begründung bleibt übrig. <span class="score" id="match-score" aria-live="polite"></span></p>
   <div class="match no-print" id="match">
     <div class="mcol" id="match-l"></div>
     <div class="mcol" id="match-r"></div>
@@ -544,7 +579,7 @@
   <div class="table-wrap">
   <table class="fill" id="fill">
     <tr><th>Merkmal</th><th>Diamant</th><th>Graphit</th></tr>
-    <tr data-opts="3|4"><td><strong>Bindungen je C-Atom</strong></td><td data-a="4"></td><td data-a="3"></td></tr>
+    <tr data-opts="2|3|4"><td><strong>Bindungen je C-Atom</strong></td><td data-a="4"></td><td data-a="3"></td></tr>
     <tr data-opts="Raumnetz aus Tetraedern|Schichten aus Sechsecken"><td><strong>Anordnung der Atome</strong></td><td data-a="Raumnetz aus Tetraedern"></td><td data-a="Schichten aus Sechsecken"></td></tr>
     <tr data-opts="keine|ja, entlang der Schichten"><td><strong>frei bewegliche Elektronen</strong></td><td data-a="keine"></td><td data-a="ja, entlang der Schichten"></td></tr>
     <tr data-opts="sehr hart|weich"><td><strong>Härte</strong></td><td data-a="sehr hart"></td><td data-a="weich"></td></tr>
@@ -1181,8 +1216,10 @@
     ["Druckerschwärze und Tusche", "Ruß ist tiefschwarz und besteht aus sehr feinen Teilchen."],
     ["Füllstoff in Autoreifen", "Ruß aus feinen Teilchen macht den Gummi schwarz und abriebfest."]
   ];
+  // reason without a partner: more reasons than uses, so the last pair does not follow by elimination
+  var EXTRA = ["Diamant leitet den Strom nicht – alle Außenelektronen stecken in Bindungen."];
   var mL = $("#match-l"), mR = $("#match-r"), mScore = $("#match-score"), pickL = null, pickR = null, mDone = 0;
-  $("#match-sol").innerHTML = PAIRS.map(function (p) { return "<strong>" + p[0] + ":</strong> " + p[1]; }).join("<br>");
+  $("#match-sol").innerHTML = PAIRS.map(function (p) { return "<strong>" + p[0] + ":</strong> " + p[1]; }).join("<br>") + "<br>Übrig bleibt: " + EXTRA.join(" ");
   function mUpdate() { mScore.textContent = mDone + " von " + PAIRS.length + " Paaren" + (mDone === PAIRS.length ? " – perfekt! 🎉" : ""); }
   function tryMatch() {
     if (!pickL || !pickR) return;
@@ -1211,7 +1248,10 @@
     col.appendChild(b);
   }
   shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mL, PAIRS[i][0], i, "l"); });
-  shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mR, PAIRS[i][1], i, "r"); });
+  shuffle(PAIRS.map(function (p) { return p[1]; }).concat(EXTRA)).forEach(function (text) {
+    var i = -1; PAIRS.forEach(function (p, k) { if (p[1] === text) i = k; });
+    mk(mR, text, i < 0 ? "x" + EXTRA.indexOf(text) : i, "r");
+  });
   mUpdate();
 
   // ---------- Fill-in table diamond / graphite ----------
@@ -1284,5 +1324,94 @@
   update();
 })();
 </script>
+<script>/* paper version of all exercises (print only, screen unchanged): options with boxes, blank lines instead of
+   selects, numbering lists for ordering tasks; solutions collected at the end of each exercise, never under the item */
+(function () {
+  "use strict";
+  function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, cls, html) { var e = document.createElement(tag); e.className = cls; e.innerHTML = html; e.setAttribute("aria-hidden", "true"); return e; }
+  function after(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); }
+  function nextIsDetails(ref) { var n = ref.nextElementSibling; return !!n && n.tagName === "DETAILS"; }
+  function byAlpha(a, b) { return a.localeCompare(b, "de"); }
+  function sammel(title, items) { return el("div", "pr-blk sol-sammel", "<strong>" + title + "</strong><ul>" + items.join("") + "</ul>"); }
+  // 1) choice exercises (one button per option, built by the page script): boxes via CSS; item solutions collected below
+  var boxes = [];
+  all(".sort-item").forEach(function (it) { if (boxes.indexOf(it.parentNode) < 0) boxes.push(it.parentNode); });
+  boxes.forEach(function (box) {
+    var items = all(".sort-item", box);
+    box.classList.add("pq");
+    if (nextIsDetails(box)) return; // a solution box below the exercise already exists
+    var parts = items.map(function (it, i) {
+      var p = it.querySelector("p"), m = p && p.textContent.match(/^\s*([a-z])\)/), lab = m ? m[1] + ")" : (i + 1) + ".";
+      if (!m && p) p.insertBefore(el("span", "pr-in", lab + " "), p.firstChild);
+      var sol = it.querySelector(".sol");
+      return "<li>" + lab + " " + (sol ? sol.innerHTML : it.getAttribute("data-answer")) + "</li>";
+    });
+    after(box, sammel("Lösungen", parts));
+  });
+  // 2) gap texts with selects: blank line plus the choices
+  all(".lt span[data-a]").forEach(function (g) {
+    if (g.querySelector(".gapline")) return;
+    var s = g.querySelector("select");
+    if (s) s.classList.add("no-print");
+    g.appendChild(el("span", "pr-in gapline", "&nbsp;"));
+    g.appendChild(el("span", "pr-in gapopt", " (" + g.getAttribute("data-o").split("|").join(" · ") + ")"));
+  });
+  // 3) fill-in tables: choices with boxes in every cell (choices on the cell or on the row), solutions below the table
+  all("table.fill").forEach(function (t) {
+    var rows = [];
+    all("tr", t).forEach(function (tr) {
+      var cells = all("td[data-a]", tr);
+      if (!cells.length) return;
+      cells.forEach(function (td) {
+        var opts = td.getAttribute("data-opts") || tr.getAttribute("data-opts");
+        td.appendChild(el("span", "pr-opts", opts.split("|").map(function (o) { return "☐&nbsp;" + o; }).join(" &nbsp; ")));
+      });
+      rows.push("<li>" + tr.cells[0].textContent + ": " + cells.map(function (td) { return td.getAttribute("data-a"); }).join(" · ") + "</li>");
+    });
+    var wrap = t.parentNode.classList.contains("table-wrap") ? t.parentNode : t;
+    if (!nextIsDetails(wrap)) after(wrap, sammel("Lösungen", rows));
+  });
+  // 4) matching: left items with a line, right items alphabetically (solution stays in the box below)
+  all(".match").forEach(function (m) {
+    var cols = all(".mcol", m);
+    if (cols.length !== 2) return;
+    var L = all("button", cols[0]).sort(function (a, b) { return a.dataset.i - b.dataset.i; });
+    var names = all("button", cols[1]).map(function (b) { return b.textContent; }).sort(byAlpha);
+    after(m, el("div", "pr-blk", "<ul class=\"pr-match\">" + L.map(function (b) { return "<li>" + b.textContent + " → <span class=\"gapline wide\">&nbsp;</span></li>"; }).join("") +
+      "</ul><p>Zur Auswahl: " + names.join(" · ") + "</p>"));
+  });
+  // 5) ordering pools: numbering list, alphabetical (reversed if that happens to be the solution order)
+  all(".pool").forEach(function (pool) {
+    var chain = pool.nextElementSibling, words = all("button", pool).map(function (b) { return b.textContent; }).sort(byAlpha);
+    if (!words.length) return;
+    var d = chain; while (d && d.tagName !== "DETAILS") d = d.nextElementSibling;
+    var sol = d ? d.textContent : "", pos = words.map(function (w) { return sol.indexOf(w); });
+    if (pos.every(function (x, i) { return i === 0 || x > pos[i - 1]; })) words.reverse();
+    after(chain && chain.tagName === "OL" ? chain : pool, el("div", "pr-blk keep", "<p>Nummeriere in der richtigen Reihenfolge (1, 2, 3 …):</p><ul class=\"pr-match\">" +
+      words.map(function (w) { return "<li>☐ " + w + "</li>"; }).join("") + "</ul>"));
+  });
+  // 6) open tasks: writing lines under the question, solutions collected at the end
+  function tasks(list, title, anchor, label) {
+    if (!list.length) return;
+    var parts = list.map(function (d, i) {
+      d.classList.add("pr-aufg");
+      var s = d.querySelector("summary"), l = d.querySelector(".loesung");
+      after(s, el("div", "pr-blk", "<div class=\"pr-line\"></div><div class=\"pr-line\"></div><div class=\"pr-line\"></div>"));
+      return "<li>" + label(d, i) + " " + l.innerHTML + "</li>";
+    });
+    after(anchor, sammel(title, parts));
+  }
+  var ue = document.getElementById("uebungen");
+  if (ue) {
+    var aufg = all(":scope > details", ue).filter(function (d) { return d.querySelector("summary").textContent.trim() !== "Lösung"; });
+    tasks(aufg, "Lösungen zu den Aufgaben", aufg[aufg.length - 1], function (d) { var m = d.querySelector("summary").textContent.match(/^\s*(\d+)\./); return m ? m[1] + "." : ""; });
+  }
+  all(".exp").forEach(function (x) {
+    tasks(all("details", x), "Lösungen zum Versuch", x, function (d) { var h = d.parentNode.querySelector("h4"); return h ? h.textContent.replace(/^[^\wÄÖÜäöü\d]+/, "") + ":" : ""; });
+  });
+})();</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
 </body>
 </html>
