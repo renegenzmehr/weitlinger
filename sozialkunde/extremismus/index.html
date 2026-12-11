@@ -94,6 +94,16 @@
   .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
   .sort-item.done .sol { display: block; }
   .score { font-weight: 700; color: var(--accent); }
+  /* case choice: long answer options, one per row */
+  .sort-btns.long button { flex: 1 1 100%; text-align: left; font-weight: 500; }
+  /* cloze: dropdown gaps with instant feedback */
+  .cloze p { margin: .5rem 0; line-height: 2.1; }
+  .cloze select { font: inherit; font-size: .92rem; max-width: 100%; padding: .15rem .3rem; border-radius: 6px;
+    border: 1px solid var(--accent); background: var(--card); color: var(--text); }
+  .cloze select.ok { border-color: var(--green); background: var(--green-soft); }
+  .cloze select.bad { border-color: var(--red); background: var(--red-soft); }
+  .cloze.done .sol { display: block; }
+  .gap-line { display: none; }
   button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* Step flow: how a prejudice develops */
@@ -143,6 +153,12 @@
     figure, table, svg, li, .merke, .tipp, .achtung { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
     .sol, .notes li { display: block !important; }
+    .cloze select { display: none; }
+    .gap-line { display: inline-block; min-width: 7em; border-bottom: 1px solid #000; }
+    /* case choice: print the answer options as a checkbox list */
+    .sort-btns.long { display: block; }
+    .sort-btns.long button { display: block; width: 100%; border: 0; padding: .1rem 0; background: none !important; color: #000 !important; font-weight: 400; }
+    .sort-btns.long button::before { content: "☐ "; }
     .flow.js li.later { opacity: 1; transform: none; }
   }
 </style>
@@ -213,7 +229,7 @@
 
   <h3>🎯 Übung: Stereotyp, Vorurteil oder Diskriminierung?</h3>
   <p class="no-print">Tippe bei jeder Aussage auf den passenden Begriff. <span class="score" id="sort-score" aria-live="polite"></span></p>
-  <div id="sort">
+  <div id="sort" data-labels="Stereotyp|Vorurteil|Diskriminierung">
     <div class="sort-item" data-answer="Stereotyp"><p>a) „Mädchen spielen lieber mit Puppen.“</p>
       <div class="sort-btns no-print"></div><div class="sol"><strong>Stereotyp:</strong> eine vereinfachende Verallgemeinerung über eine Gruppe – ohne offene Abwertung.</div></div>
     <div class="sort-item" data-answer="Diskriminierung"><p>b) Ein Club lässt Jugendliche mit dunkler Hautfarbe nicht hinein, obwohl sie alle Regeln einhalten.</p>
@@ -260,6 +276,23 @@
     <strong class="label">Fremdenfeindlichkeit in der Lebenswelt Jugendlicher</strong>
     Sie beginnt oft klein: abwertende „Witze“ auf dem Schulhof, Sprüche im Klassenchat, Ausgrenzung beim Sport oder geteilte Memes. Wer solche Situationen erkennt, kann früh gegensteuern (→ Abschnitt 6).
   </div>
+
+  <h3>🎯 Übung: Welcher Erklärungsansatz passt?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe bei jedem Fall auf den Erklärungsansatz, der am besten passt. <span class="score" id="ursachen-score" aria-live="polite"></span></p>
+  <div id="ursachen-ex" data-labels="Wir und die Anderen|Sündenbock|Konkurrenz|Angst und Unsicherheit|Erziehung und Umfeld|Fehlender Kontakt">
+    <div class="sort-item" data-answer="Wir und die Anderen"><p>a) Beim Sportfest werden die Klassen zufällig in Team Blau und Team Gelb gelost. Schon nach einer Stunde sagen die Blauen: „Die Gelben sind eh alle Loser.“</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Wir und die Anderen (soziale Identität):</strong> Um nichts wird gestritten – schon die bloße Zugehörigkeit zu einer Gruppe reicht, um die andere abzuwerten.</div></div>
+    <div class="sort-item" data-answer="Sündenbock"><p>b) Lea ärgert sich über schlechte Noten und zu wenig Taschengeld. Sie sagt: „Schuld daran sind die Flüchtlinge in unserer Stadt.“</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Sündenbock:</strong> Lea fühlt sich benachteiligt und sucht Schuldige für ihre eigene Lage – die Gruppe hat mit ihren Noten nichts zu tun.</div></div>
+    <div class="sort-item" data-answer="Konkurrenz"><p>c) In einer Firma sollen Stellen wegfallen. Ein Mitarbeiter schimpft: „Die Kollegen aus dem Ausland nehmen uns die Arbeit weg.“</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Konkurrenz (reale Gruppenkonflikte):</strong> Es geht um ein knappes Gut – die Arbeit. Die anderen werden als Konkurrenten gesehen.</div></div>
+    <div class="sort-item" data-answer="Angst und Unsicherheit"><p>d) Im Ort hat das große Werk geschlossen, viele wissen nicht, wie es weitergeht. Einige suchen jetzt Halt im „eigenen Volk“ und wollen „Fremde“ draußen halten.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Angst und Unsicherheit (Desintegration):</strong> Gewohnte Lebensverhältnisse brechen weg – manche suchen Halt in festen Kategorien wie „Volk“ und grenzen andere aus.</div></div>
+    <div class="sort-item" data-answer="Erziehung und Umfeld"><p>e) Mias Onkel schimpft bei jeder Familienfeier über „die Ausländer“. Mia übernimmt seine Sprüche, ohne je darüber nachzudenken.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Erziehung und Umfeld:</strong> Das Vorurteil kommt aus der Familie und wird ungeprüft übernommen.</div></div>
+    <div class="sort-item" data-answer="Fehlender Kontakt"><p>f) Ben ist in einem Dorf aufgewachsen und kannte niemanden mit anderer Herkunft. Seit er mit Samir in einer Klasse ist und mit ihm Fußball spielt, denkt er über „die Ausländer“ ganz anders.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Fehlender Kontakt (Kontakthypothese):</strong> Vorher fehlte der Kontakt, die Vorurteile hatten freie Bahn. Wer Menschen anderer Herkunft kennt, hat eher positive Einstellungen.</div></div>
+  </div>
 </section>
 
 <!-- ============ 3 DEMOKRATIE ============ -->
@@ -304,6 +337,38 @@
   <p><q>Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten und sich aus allgemein zugänglichen Quellen ungehindert zu unterrichten.</q> <span class="gg">(Art. 5 Abs. 1 GG, Satz 1)</span> Auch die Pressefreiheit ist dort garantiert.</p>
   <p>Ohne freie Information keine freie Wahl: Wer sich informieren und seine Meinung sagen kann, kann mitentscheiden. Die Presse kontrolliert die Mächtigen und deckt Missstände auf.</p>
   <div class="box achtung"><strong class="label">⚠ Grenzen</strong>Diese Rechte <q>finden ihre Schranken in den Vorschriften der allgemeinen Gesetze, den gesetzlichen Bestimmungen zum Schutze der Jugend und in dem Recht der persönlichen Ehre</q> <span class="gg">(Art. 5 Abs. 2 GG)</span>. Beleidigung oder Volksverhetzung sind also keine erlaubte „Meinung“.</div>
+
+  <h3>🎯 Übung: Lückentext Demokratie</h3>
+  <p class="no-print">Wähle in jeder Lücke das passende Wort. Grün = richtig, rot = noch einmal versuchen. <span class="score" id="demo-score" aria-live="polite"></span></p>
+  <div class="cloze" id="demo-cloze">
+    <p>Das Grundgesetz nennt die FDGO, beschrieben hat sie aber
+      <select data-answer="das Bundesverfassungsgericht" aria-label="Lücke 1"><option value="">…</option><option>der Bundestag</option><option>das Bundesverfassungsgericht</option><option>der Bundesrat</option></select><span class="gap-line"></span>.
+      Nach dem Urteil von 2017 sind ihre drei Kernelemente die
+      <select data-answer="Menschenwürde" aria-label="Lücke 2"><option value="">…</option><option>Meinungsfreiheit</option><option>Pressefreiheit</option><option>Menschenwürde</option></select><span class="gap-line"></span>,
+      das Demokratieprinzip und das
+      <select data-answer="Rechtsstaatsprinzip" aria-label="Lücke 3"><option value="">…</option><option>Rechtsstaatsprinzip</option><option>Mehrheitsprinzip</option><option>Mehrparteienprinzip</option></select><span class="gap-line"></span>.
+      Zum Rechtsstaat gehört das Gewaltmonopol: Gewalt übt nur der
+      <select data-answer="Staat" aria-label="Lücke 4"><option value="">…</option><option>Bürger</option><option>Verein</option><option>Staat</option></select><span class="gap-line"></span> aus.</p>
+    <p>Laut Art. 20 GG geht alle Staatsgewalt vom
+      <select data-answer="Volke" aria-label="Lücke 5"><option value="">…</option><option>Bundestag</option><option>Volke</option><option>Bundeskanzler</option></select><span class="gap-line"></span> aus.
+      Gesetze beschließt die
+      <select data-answer="Legislative" aria-label="Lücke 6"><option value="">…</option><option>Exekutive</option><option>Judikative</option><option>Legislative</option></select><span class="gap-line"></span>,
+      ausgeführt werden sie von der
+      <select data-answer="Exekutive" aria-label="Lücke 7"><option value="">…</option><option>Judikative</option><option>Exekutive</option><option>Legislative</option></select><span class="gap-line"></span>,
+      Recht spricht die
+      <select data-answer="Judikative" aria-label="Lücke 8"><option value="">…</option><option>Judikative</option><option>Legislative</option><option>Exekutive</option></select><span class="gap-line"></span>.
+      Die drei Gewalten
+      <select data-answer="kontrollieren sich gegenseitig" aria-label="Lücke 9"><option value="">…</option><option>gehorchen der Regierung</option><option>kontrollieren sich gegenseitig</option><option>arbeiten ohne Kontakt</option></select><span class="gap-line"></span> –
+      so kann niemand allein alle Macht an sich reißen.</p>
+    <p>Art. 5 GG schützt die Meinungs- und
+      <select data-answer="Pressefreiheit" aria-label="Lücke 10"><option value="">…</option><option>Reisefreiheit</option><option>Pressefreiheit</option><option>Berufsfreiheit</option></select><span class="gap-line"></span>.
+      Ohne freie Information keine freie
+      <select data-answer="Wahl" aria-label="Lücke 11"><option value="">…</option><option>Schule</option><option>Arbeit</option><option>Wahl</option></select><span class="gap-line"></span>.
+      Eine Grenze ist das Recht der persönlichen Ehre:
+      <select data-answer="Beleidigung" aria-label="Lücke 12"><option value="">…</option><option>Kritik an der Regierung</option><option>Beleidigung</option><option>ein Leserbrief</option></select><span class="gap-line"></span>
+      ist deshalb keine erlaubte „Meinung“.</p>
+    <div class="sol"><strong>Lösung:</strong> das Bundesverfassungsgericht · Menschenwürde · Rechtsstaatsprinzip · Staat · Volke · Legislative · Exekutive · Judikative · kontrollieren sich gegenseitig · Pressefreiheit · Wahl · Beleidigung</div>
+  </div>
 </section>
 
 <!-- ============ 4 EXTREMISMUS ============ -->
@@ -351,6 +416,27 @@
     <li>Parteien, die die FDGO beeinträchtigen oder beseitigen wollen, sind verfassungswidrig (Art. 21 Abs. 2 GG). Darüber entscheidet <strong>nur das Bundesverfassungsgericht</strong> (Art. 21 Abs. 4 GG).</li>
     <li>Ziele allein reichen für ein Verbot nicht: Laut Bundesverfassungsgericht (2017) muss es konkrete Anhaltspunkte geben, dass die Partei ihre Ziele auch erreichen <em>kann</em>. Statt eines Verbots ist auch ein Ausschluss von staatlicher Finanzierung möglich (Art. 21 Abs. 3 GG).</li>
   </ul>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Die Gruppen in den Aussagen sind erfunden. Tippe bei jeder Aussage auf „richtig“ oder „falsch“. <span class="score" id="extrem-score" aria-live="polite"></span></p>
+  <div id="extrem-ex" data-labels="richtig|falsch">
+    <div class="sort-item" data-answer="falsch"><p>a) „Radikal“ und „extremistisch“ bedeuten dasselbe.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Radikale wollen Probleme an der Wurzel packen, erkennen den demokratischen Verfassungsstaat aber an. Extremisten wollen die Grundwerte der freiheitlichen Demokratie beseitigen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Eine Partei will alle Schulnoten abschaffen und die Schule völlig neu ordnen. Dafür wirbt sie bei Wahlen und hält sich an die Urteile der Gerichte. Sie ist radikal, aber nicht extremistisch.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Die Forderung ist zugespitzt, aber die Grundprinzipien der Verfassung werden anerkannt – radikale Meinungen haben in der Demokratie ihren Platz.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Eine Gruppe will, dass künftig niemand mehr wählen darf und es keine unabhängigen Gerichte mehr gibt. Ihre Ziele sind extremistisch.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Sie will Grundprinzipien der FDGO beseitigen – das Demokratieprinzip und das Rechtsstaatsprinzip (unabhängige Gerichte).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Populismus ist immer Extremismus.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Populismus ist ein politischer Stil („wir, das Volk“ gegen „die da oben“, einfache Antworten). Er ist nicht automatisch Extremismus, kann aber Feindbilder und Vorurteile verstärken.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Rechtsextremisten meinen, nicht alle Menschen seien gleich viel wert.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Für sie entscheidet die Abstammung – deshalb lehnen sie Menschenwürde und Gleichheit (Art. 1, 3 GG) ab.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Linksextremisten wollen einen autoritären Staat, in dem nur zählt, wer nach Abstammung zum „Volk“ gehört.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Das beschreibt den Rechtsextremismus. Linksextremisten wollen den heutigen Staat und die Wirtschaftsordnung beseitigen – hin zu einem kommunistischen System oder einer Gesellschaft ganz ohne Staat.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>g) Islamismus und Islam sind dasselbe.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Islam ist eine Religion. Islamismus ist eine politische Ideologie, die sich auf die Religion beruft und eine angeblich gottgewollte Ordnung über die Gesetze gewählter Parlamente stellen will.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>h) Hat eine Partei verfassungsfeindliche Ziele, ist sie damit automatisch verboten.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Darüber entscheidet nur das Bundesverfassungsgericht. Und Ziele allein reichen nicht: Es muss konkrete Anhaltspunkte geben, dass die Partei ihre Ziele auch erreichen kann.</div></div>
+  </div>
 </section>
 
 <!-- ============ 5 INTERNET ============ -->
@@ -450,6 +536,26 @@
   </div>
   <div class="box"><strong class="label">§ 323c StGB – unterlassene Hilfeleistung</strong>Wer bei Unglücksfällen, gemeiner Gefahr oder Not nicht hilft, obwohl es erforderlich und zumutbar ist – <q>insbesondere ohne erhebliche eigene Gefahr</q> –, macht sich strafbar. Hilfe holen (110) ist fast immer möglich.</div>
 
+  <h3>🎯 Übung: Was hilft? – Fallbeispiele</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe auf die Antwort, die am besten passt. <span class="score" id="handeln-score" aria-live="polite"></span></p>
+  <div id="handeln-ex">
+    <div class="sort-item" data-correct="1" data-labels="Ich gehe sofort dazwischen und schubse die beiden Männer weg, damit sie aufhören.|Ich bitte gezielt jemanden um Hilfe („Sie mit dem Rucksack …“) und rufe die 110.|Ich gehe schnell weiter, weil mich der Streit fremder Leute nichts angeht.">
+      <p>a) Am Bahnhof pöbeln zwei betrunkene Männer einen jungen Mann wegen seiner Hautfarbe an. Sie sind aggressiv. Was ist am sinnvollsten?</p>
+      <div class="sort-btns long"></div><div class="sol"><strong>Hilfe holen, Zeuge sein:</strong> Die eigene Sicherheit geht vor – deshalb nicht selbst dazwischengehen. Wegsehen ist aber auch keine Lösung: Andere gezielt um Hilfe bitten, 110 rufen und später als Zeugin oder Zeuge aussagen.</div></div>
+    <div class="sort-item" data-correct="2" data-labels="Ich schicke auch ein Lach-Emoji, damit die anderen mich nicht komisch finden.|Ich teile das Meme in anderen Gruppen, damit alle sehen, wie schlimm es ist.|Ich schreibe, dass ich das nicht witzig finde, und rede mit einer Lehrkraft.">
+      <p>b) Im Klassenchat teilt jemand ein Meme, das Menschen mit dunkler Hautfarbe lächerlich macht. Viele schicken Lach-Emojis. Was ist am sinnvollsten?</p>
+      <div class="sort-btns long"></div><div class="sol"><strong>Widersprechen und darüber reden:</strong> Abwertende „Witze“ deutlich ablehnen ist Zivilcourage. Liken und Weiterteilen erhöhen nur die Reichweite (→ Abschnitt 5).</div></div>
+    <div class="sort-item" data-correct="0" data-labels="Ich gehe zu ihm, spreche ihn an und nehme ihn in mein Team.|Ich lache mit, damit ich nicht selbst der Nächste bin, über den alle lachen.|Ich warte erst mal ab, vielleicht hört das Auslachen von ganz allein auf.">
+      <p>c) Ein neuer Mitschüler wird wegen seines Akzents ausgelacht und beim Fußball nie mitgenommen. Was ist am sinnvollsten?</p>
+      <div class="sort-btns long"></div><div class="sol"><strong>Beistehen:</strong> Hinsehen statt wegsehen und Betroffene ansprechen – hier ohne Gefahr für dich möglich.</div></div>
+    <div class="sort-item" data-correct="2" data-labels="Stimmt: Als Einzelner kann man gegen Rassismus sowieso überhaupt nichts ausrichten.|Stimmt nicht: Man muss immer selbst eingreifen, auch wenn es dabei sehr gefährlich wird.|Teils: Zivilcourage ersetzt keine Polizei, aber jeder kann hinsehen und Hilfe holen.">
+      <p>d) Ein Freund sagt: „Gegen Rassismus kann nur die Polizei etwas tun. Zivilcourage bringt nichts.“ Welche Antwort passt am besten?</p>
+      <div class="sort-btns long"></div><div class="sol"><strong>Möglichkeiten und Grenzen:</strong> Zivilcourage ersetzt keine Polizei und keine staatlichen Maßnahmen. Trotzdem kann jeder etwas tun – ohne sich selbst in Gefahr zu bringen.</div></div>
+    <div class="sort-item" data-correct="1" data-labels="Der Staat verbietet einen Verein, der sich gegen die verfassungsmäßige Ordnung richtet.|Die Schule tritt dem Netzwerk „Schule ohne Rassismus – Schule mit Courage“ bei.|Die Polizei ermittelt gegen den Verfasser eines Hassbeitrags wegen Volksverhetzung.">
+      <p>e) Welche dieser Maßnahmen gegen Rassismus ist <strong>nichtstaatlich</strong>?</p>
+      <div class="sort-btns long"></div><div class="sol"><strong>Schulnetzwerk:</strong> „Schule ohne Rassismus – Schule mit Courage“ ist ein nichtstaatliches Netzwerk. Vereinsverbot und Strafverfolgung sind staatliche Maßnahmen.</div></div>
+  </div>
+
   <h3>Hilfsangebote (bundesweit)</h3>
   <ul>
     <li><strong>Notruf Polizei: 110</strong> – bei Gefahr sofort.</li>
@@ -480,6 +586,23 @@
   </table>
   </div>
   <p class="gg">Das Grundgesetz bindet vor allem den Staat. Für Arbeitgeber, Vermieter oder Geschäfte gilt beim Schutz vor Diskriminierung vor allem das AGG.</p>
+
+  <h3>🎯 Übung: Welches Gesetz passt?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe bei jedem Fall auf das Gesetz, das ihn regelt. Tipp: Achte darauf, ob der Staat oder ein Privater handelt. <span class="score" id="recht-score" aria-live="polite"></span></p>
+  <div id="recht-ex" data-labels="Art. 3 GG|Art. 5 GG|Art. 21 GG|§ 130 StGB|§ 86a StGB|AGG">
+    <div class="sort-item" data-answer="AGG"><p>a) Eine Hausverwaltung gibt einem Mann eine Wohnung nicht, weil er eine Behinderung hat.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>AGG:</strong> Hier benachteiligt kein Staat, sondern ein Vermieter – dafür gilt vor allem das Allgemeine Gleichbehandlungsgesetz (z. B. bei der Wohnungssuche).</div></div>
+    <div class="sort-item" data-answer="Art. 3 GG"><p>b) Ein Amt bearbeitet Anträge von Menschen eines bestimmten Glaubens absichtlich langsamer.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Art. 3 GG:</strong> Das Amt ist Teil des Staates, und das Grundgesetz bindet den Staat: Niemand darf wegen seines Glaubens benachteiligt werden.</div></div>
+    <div class="sort-item" data-answer="§ 130 StGB"><p>c) In einem öffentlichen Video wird gegen eine religiöse Gruppe zum Hass aufgestachelt.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>§ 130 StGB (Volksverhetzung):</strong> Aufstacheln zum Hass gegen eine religiöse Gruppe ist strafbar – das ist keine geschützte Meinung.</div></div>
+    <div class="sort-item" data-answer="§ 86a StGB"><p>d) Ein Jugendlicher schwenkt auf einem Stadtfest öffentlich die Fahne einer verbotenen Vereinigung.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>§ 86a StGB:</strong> Kennzeichen verbotener Parteien und Vereinigungen (z. B. Fahnen) öffentlich zu verwenden ist verboten.</div></div>
+    <div class="sort-item" data-answer="Art. 5 GG"><p>e) Die Schülerzeitung kritisiert die Bürgermeisterin scharf – sachlich und ohne Beleidigung.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Art. 5 GG:</strong> Meinungs- und Pressefreiheit schützen auch scharfe Kritik, solange sie z. B. das Recht der persönlichen Ehre nicht verletzt.</div></div>
+    <div class="sort-item" data-answer="Art. 21 GG"><p>f) Nur das Bundesverfassungsgericht darf entscheiden, ob eine Partei verfassungswidrig ist.</p>
+      <div class="sort-btns no-print"></div><div class="sol"><strong>Art. 21 GG:</strong> Parteien, die die FDGO beseitigen wollen, sind verfassungswidrig – entscheiden darf nur das Bundesverfassungsgericht (Abs. 4).</div></div>
+  </div>
 </section>
 
 <!-- ============ ÜBUNGEN ============ -->
@@ -573,32 +696,62 @@
 
 <script>
   (function () {
-    // Sorting exercise: stereotype / prejudice / discrimination
-    var LABELS = ["Stereotyp", "Vorurteil", "Diskriminierung"];
-    var items = document.querySelectorAll("#sort .sort-item");
-    var score = document.getElementById("sort-score");
-    function updateScore() {
-      var done = 0, right = 0;
-      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
-      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
-    }
-    items.forEach(function (it) {
-      var box = it.querySelector(".sort-btns");
-      LABELS.forEach(function (l) {
-        var b = document.createElement("button");
-        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
-        b.addEventListener("click", function () {
-          var ok = l === it.dataset.answer;
-          box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
-          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
-          // only the first attempt counts for the score
-          if (it.dataset.ok === undefined) { it.dataset.ok = ok ? "1" : "0"; }
-          if (ok) it.classList.add("done");
-          updateScore();
+    // Choice exercises (assign, true/false, case choice): labels per container (data-labels)
+    // or per item; the answer is data-answer (label text) or data-correct (0-based index)
+    function choiceExercise(rootId, scoreId) {
+      var root = document.getElementById(rootId);
+      var items = root.querySelectorAll(".sort-item");
+      var score = document.getElementById(scoreId);
+      function updateScore() {
+        var done = 0, right = 0;
+        items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+        score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+      }
+      items.forEach(function (it) {
+        var box = it.querySelector(".sort-btns");
+        var labels = (it.dataset.labels || root.dataset.labels).split("|");
+        labels.forEach(function (l, idx) {
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () {
+            var ok = it.dataset.correct !== undefined ? idx === +it.dataset.correct : l === it.dataset.answer;
+            box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+            b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+            // only the first attempt counts for the score
+            if (it.dataset.ok === undefined) { it.dataset.ok = ok ? "1" : "0"; }
+            if (ok) it.classList.add("done");
+            updateScore();
+          });
+          box.appendChild(b);
         });
-        box.appendChild(b);
       });
-    });
+    }
+    choiceExercise("sort", "sort-score");
+    choiceExercise("ursachen-ex", "ursachen-score");
+    choiceExercise("extrem-ex", "extrem-score");
+    choiceExercise("handeln-ex", "handeln-score");
+    choiceExercise("recht-ex", "recht-score");
+
+    // Cloze with dropdown gaps: instant green/red feedback, solution once all gaps are right
+    function clozeExercise(rootId, scoreId) {
+      var root = document.getElementById(rootId);
+      var sels = root.querySelectorAll("select");
+      var score = document.getElementById(scoreId);
+      function update() {
+        var right = 0;
+        sels.forEach(function (s) {
+          var ok = s.value === s.dataset.answer;
+          s.classList.toggle("ok", s.value !== "" && ok);
+          s.classList.toggle("bad", s.value !== "" && !ok);
+          if (ok) right++;
+        });
+        root.classList.toggle("done", right === sels.length);
+        score.textContent = right + " von " + sels.length + " Lücken richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+      }
+      sels.forEach(function (s) { s.addEventListener("change", update); });
+      update();
+    }
+    clozeExercise("demo-cloze", "demo-score");
 
     // Step flow: reveal one step at a time (print and no-JS show all steps)
     var flow = document.getElementById("flow");
