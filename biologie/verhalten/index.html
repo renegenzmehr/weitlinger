@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reflexe und Verhalten · Biologie Klasse 9</title>
+<style>
+  :root {
+    --bg: #f5f8f2; --card: #ffffff; --text: #1f2430; --muted: #566170;
+    --accent: #4d7c0f; --accent-soft: #eef6e0;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #dbe3d3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141a12; --card: #1d2419; --text: #e6eaec; --muted: #9fabb2;
+      --accent: #a3d65c; --accent-soft: #26331a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #34402c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #365314, #4d7c0f 60%, #65a30d); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .card dl { margin: .3rem 0 0; }
+  .card dt { font-weight: 700; margin-top: .5rem; }
+  .card dd { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  q { font-style: italic; }
+
+  /* Test list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .pill.fire { background: #c53030; color: #fff; }
+
+
+  /* Sorting exercise */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num, .flow li::before { color: #15200b; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Step flow: how a prejudice develops */
+  .flow { list-style: none; padding: 0; margin: 1rem 0; counter-reset: st; }
+  .flow li { counter-increment: st; position: relative; padding: .7rem 1rem .7rem 3.2rem; margin-bottom: .5rem;
+             border: 1px solid var(--border); border-radius: 10px; background: var(--bg); transition: opacity .35s, transform .35s; }
+  .flow li::before { content: counter(st); position: absolute; left: .8rem; top: .7rem; width: 1.8rem; height: 1.8rem;
+             border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .flow li b { color: var(--accent); }
+  .flow.js li.later { opacity: .18; transform: translateX(8px); }
+  .flow-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .flow li, .progress > div { transition: none; }
+    .flow.js li.later { transform: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .achtung { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .sol { display: block !important; }
+    .flow.js li.later { opacity: 1; transform: none; }
+  }
+
+  /* ---------- additions for the behaviour page ---------- */
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; } .goals li { margin: .35rem 0; }
+  .print-only { display: none; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  .figwrap { margin: .6rem 0; }
+  .figwrap > svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+  .termbank { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .termbank button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px; padding: .35rem .7rem;
+                     border: 1px solid var(--accent); background: var(--card); color: var(--accent); text-align: left; }
+  .termbank button:disabled { opacity: .35; cursor: default; }
+  .termbank button.bad, .match button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .ord-chain { list-style: none; padding: 0; margin: .5rem 0; min-height: 2rem; counter-reset: oc; }
+  .ord-chain li { counter-increment: oc; background: var(--green-soft); border: 1px solid var(--green); border-radius: 8px; padding: .25rem .6rem; margin: .3rem 0; font-weight: 600; }
+  .ord-chain li::before { content: counter(oc) ". "; color: var(--green); }
+  .match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: .5rem .8rem; }
+  .mcol { display: flex; flex-direction: column; gap: .4rem; }
+  .match button { font: inherit; font-size: .92rem; text-align: left; cursor: pointer; border-radius: 8px; padding: .4rem .6rem;
+                  border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .match .mcol:first-child button { font-weight: 700; border-color: var(--accent); color: var(--accent); }
+  .match button { hyphens: manual; overflow-wrap: break-word; }
+  .figwrap-narrow > svg { max-width: 380px; }
+  .match button[aria-pressed="true"] { outline: 3px solid var(--accent); }
+  .match button.ok { background: var(--green-soft); border-color: var(--green); color: var(--text); opacity: .8; cursor: default; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  .flow li.now { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .flow li.todo { opacity: .45; }
+  .key { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .92rem; margin: .2rem 0 .6rem; justify-content: center; }
+  .key span { display: inline-flex; align-items: center; gap: .4rem; }
+  .key svg { width: 34px; height: 10px; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 3.6rem; margin: .6rem 0; }
+  .cardbtn { margin-top: .5rem; }
+  .card .more { display: none; margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed var(--border); }
+  .card.open .more { display: block; }
+  .vgl th:first-child { width: 28%; }
+  /* SVG figures (reflex arc animation, conditioning, learning curve) */
+  :root { --skin: #f7d6bd; --skin-s: #b9805a; --bone: #ebe3d2; --bone-s: #a8987a; --musc: #e9a3a3; --musc-s: #b33a3a;
+          --cord: #f3ece0; --grey: #cfc6b8; --sens: #1d4ed8; --mot: #c2410c; --imp: #f59e0b; --lead: #3a4150; --wood: #c8b08a;
+          --s-you: #4d7c0f; --s-mouse: #7c3aed; }
+  @media (prefers-color-scheme: dark) {
+    :root { --skin: #7a5038; --skin-s: #d9a27c; --bone: #3a3d44; --bone-s: #9aa0aa; --musc: #7a2e2e; --musc-s: #f08c8c;
+            --cord: #2c2f36; --grey: #555b66; --sens: #7fb2f0; --mot: #f0a557; --imp: #fbbf24; --lead: #c9ced8; --wood: #5a4a33;
+            --s-you: #74a83a; --s-mouse: #9370ef; }
+  }
+  .fig .lab { fill: var(--text); font: 600 14px system-ui, sans-serif; text-anchor: middle; }
+  .fig .lab.small { font-size: 12.5px; font-weight: 500; fill: var(--muted); }
+  .fig .lab.on { fill: var(--accent); font-weight: 800; }
+  .fig .skin { fill: var(--skin); stroke: var(--skin-s); stroke-width: 1.5; }
+  .fig .bone { fill: var(--bone); stroke: var(--bone-s); stroke-width: 1.5; }
+  .fig .musc { fill: var(--musc); stroke: var(--musc-s); stroke-width: 1.5; }
+  .fig .tendon { fill: none; stroke: #f1f5f9; stroke-width: 5; stroke-linecap: round; }
+  .fig .tendon-o { fill: none; stroke: var(--bone-s); stroke-width: 7; stroke-linecap: round; }
+  .fig .spindle { fill: var(--imp); stroke: var(--musc-s); stroke-width: 1; opacity: .35; }
+  .fig .spindle.on { opacity: 1; }
+  .fig .cord { fill: var(--cord); stroke: var(--bone-s); stroke-width: 1.5; }
+  .fig .grey { fill: var(--grey); }
+  .fig .sens { fill: none; stroke: var(--sens); stroke-width: 3; stroke-linecap: round; }
+  .fig .mot { fill: none; stroke: var(--mot); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 9 4; }
+  .fig .up { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 3; }
+  .fig .arr-s { fill: var(--sens); } .fig .arr-m { fill: var(--mot); } .fig .arr-u { fill: var(--muted); }
+  .fig .soma { fill: var(--mot); }
+  .fig .syn { fill: var(--imp); opacity: 0; }
+  .fig .imp { fill: var(--imp); stroke: var(--lead); stroke-width: 1; }
+  .fig .table { fill: var(--wood); }
+  .fig .hammer-h { stroke: #6b7280; stroke-width: 5; stroke-linecap: round; }
+  .fig .hammer-k { fill: #dc2626; stroke: #7f1d1d; stroke-width: 1.5; }
+  .fig .hit { fill: none; stroke: var(--imp); stroke-width: 3; opacity: 0; }
+  .fig .line { fill: none; stroke: var(--lead); stroke-width: 2; }
+  .fig .soft { fill: var(--accent-soft); stroke: var(--border); }
+  .fig .drop { fill: #38bdf8; }
+  .fig .axis { stroke: var(--muted); stroke-width: 1; }
+  .fig .grid { stroke: var(--border); stroke-width: 1; }
+  .fig .s-you { fill: none; stroke: var(--s-you); stroke-width: 2; }
+  .fig .s-mouse { fill: none; stroke: var(--s-mouse); stroke-width: 2; stroke-dasharray: 6 4; }
+  .fig .d-you { fill: var(--s-you); stroke: var(--card); stroke-width: 2; }
+  .fig .d-mouse { fill: var(--s-mouse); stroke: var(--card); stroke-width: 2; }
+  .fig .val { fill: var(--text); font: 600 12px system-ui, sans-serif; text-anchor: middle; }
+  .maze-wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: center; }
+  .maze-wrap > svg { width: 100%; max-width: 340px; height: auto; touch-action: manipulation; }
+  .maze-wrap > svg:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .maze-side { flex: 1 1 220px; max-width: 340px; }
+  .pad { display: grid; grid-template-columns: repeat(3, 3.2rem); grid-template-rows: repeat(3, 3.2rem); gap: .3rem; justify-content: center; margin: .4rem 0; }
+  .pad button { font-size: 1.2rem; padding: 0; }
+  .pad [data-mv="0"] { grid-column: 2; grid-row: 1; } .pad [data-mv="3"] { grid-column: 1; grid-row: 2; }
+  .pad [data-mv="1"] { grid-column: 3; grid-row: 2; } .pad [data-mv="2"] { grid-column: 2; grid-row: 3; }
+  .maze-stat { font-weight: 600; min-height: 3em; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  .maze .cellr { fill: transparent; cursor: pointer; }
+  .maze .seen { fill: var(--accent-soft); }
+  .maze .frame { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: square; }
+  .maze .wall { stroke: var(--red); stroke-width: 4; stroke-linecap: round; }
+  .maze .wall.all { stroke: var(--text); }
+  .maze .trail { fill: none; stroke: var(--s-you); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+  .maze .trail.mouse { stroke: var(--s-mouse); }
+  .maze .me { fill: var(--s-you); stroke: var(--card); stroke-width: 2; }
+  .maze .me.mouse { fill: var(--s-mouse); }
+  .maze .gridl { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 4; }
+  .maze .bump { fill: var(--red); opacity: 0; }
+  @media print {
+    .print-only { display: block !important; }
+    .anim-live { display: none; }
+    .flow li.todo { opacity: 1; } .flow li.now { box-shadow: none; }
+    .card .more { display: block; }
+    .vorgriff { break-inside: avoid; }
+    .key, #labyrinth h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Biologie</a> › <span>Reflexe und Verhalten</span></div>
+  <h1>⚡ Reflexe und Verhalten</h1>
+  <p>Biologie · Klasse 9 · Reflexe, Reflexbogen, angeborenes und erlerntes Verhalten, Lernformen, Verhaltensexperimente</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LKs</a>
+  <a href="#verhalten">1 Verhalten</a>
+  <a href="#reflexe">2 Reflexe</a>
+  <a href="#reflexbogen">3 Reflexbogen</a>
+  <a href="#angeboren">4 Angeboren?</a>
+  <a href="#lernen">5 Lernformen</a>
+  <a href="#labyrinth">6 Labyrinth</a>
+  <a href="#lerntypen">7 Lerntypen</a>
+  <a href="#anpassung">8 Anpassung</a>
+  <a href="#umwelt">9 Umwelt</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Diese Seite zeigt, was im Lehrplan steht. Sie wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Lehrplan Biologie für Sachsen-Anhalt hat für Klasse 9 den Schwerpunkt <strong>„Grundlagen des Verhaltens anwenden“</strong>. Zum Thema Verhalten sollst du am Ende das können:</p>
+  <ul class="goals">
+    <li>👀 <strong>Verhalten</strong> (z. B. Reflexe) an Lebewesen <strong>beobachten, beschreiben und vergleichen</strong> → <a href="#verhalten">Abschnitt 1</a>, <a href="#reflexe">2</a> und <a href="#reflexbogen">3</a></li>
+    <li>🧪 <strong>Verhaltensexperimente</strong> wie den <strong>Labyrinthversuch</strong> oder einen <strong>Lerntypentest</strong> planen, durchführen und auswerten → <a href="#labyrinth">Abschnitt 6</a> und <a href="#lerntypen">7</a></li>
+    <li>📝 Verhalten <strong>dokumentieren</strong>, auch digital → <a href="#verhalten">Abschnitt 1</a></li>
+    <li>🦔 zeigen, wie Tiere mit ihrem Verhalten an ihre <strong>Lebensbedingungen angepasst</strong> sind, und den <strong>Nutzen</strong> eines Verhaltens beurteilen → <a href="#anpassung">Abschnitt 8</a></li>
+    <li>🧠 Grundlage dafür: <strong>angeborenes und erlerntes Verhalten</strong> unterscheiden → <a href="#angeboren">Abschnitt 4</a> und <a href="#lernen">5</a></li>
+    <li>🏙️ beurteilen, wie deine <strong>Umwelt dein eigenes Verhalten</strong> beeinflusst → <a href="#umwelt">Abschnitt 9</a></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    Starte die Animation, tippe auf die Karten und probiere das Labyrinth selbst aus. Jede Übung zeigt dir sofort, ob du richtig liegst. Ganz unten prüfst du mit der Checkliste, was du schon kannst.
+  </div>
+</section>
+
+<!-- ============ PROBE-LKs ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrollen (je 20 Minuten)</h2>
+  <p>Jede Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Fachbegriffe, Ablauf eines Reflexes, angeboren oder erlernt, heiße Herdplatte, Labyrinthversuch auswerten (14 P.)</li>
+    <li><a href="probetest-2.html"><strong>Probe-LK 2</strong></a> <span class="pill">Standard</span> – Merkmale von Reflexen, Lückentext zum Weg der Impulse, Lernformen zuordnen, Versuch mit Glockenton und Futter, Nutzen von Verhalten (14 P.)</li>
+    <li><a href="probetest-3.html"><strong>Probe-LK 3</strong></a> <span class="pill fire">🔥 Schwer</span> – Aussagen prüfen, Lernkurve auswerten, Versuch planen, Lerntypen beurteilen, Fachbegriffe übertragen, Totstellen beurteilen (16 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 VERHALTEN ============ -->
+<section id="verhalten">
+  <h2><span class="num">1</span> Was ist Verhalten?</h2>
+  <p><strong>Verhalten</strong> ist alles, was ein Lebewesen tut und was man von außen beobachten kann: sich bewegen, Laute geben, fressen, flüchten, sich putzen. Meist ist Verhalten eine <strong>Reaktion auf einen Reiz</strong> – wie beim Auge und Ohr: Reiz → Sinneszellen → Nerv → Gehirn oder Rückenmark → Muskel → Reaktion.</p>
+  <div class="grid">
+    <div class="card"><h4>🔎 Beobachten</h4><p>Genau hinschauen und nur das notieren, was du siehst oder hörst – mit Zeit und Häufigkeit.</p></div>
+    <div class="card"><h4>✏️ Beschreiben</h4><p>Sachlich in kurzen Sätzen: <em>Die Katze legt die Ohren an und faucht.</em> Nicht: <em>Die Katze ist sauer.</em></p></div>
+    <div class="card"><h4>📱 Dokumentieren</h4><p>Protokoll in einer Tabelle, Fotos oder ein kurzes Handy-Video. Videos kannst du später langsam abspielen und Bewegungen zählen.</p></div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>Minute</th><th>Was tut das Tier? (Beispiel: Wellensittich)</th><th>Wie oft?</th></tr>
+    <tr><td>0–1</td><td>putzt sein Gefieder</td><td>1-mal, etwa 40 s</td></tr>
+    <tr><td>1–2</td><td>klettert zum Futternapf, frisst Körner</td><td>6 Körner</td></tr>
+    <tr><td>2–3</td><td>zwitschert, als Geräusche aus dem Nachbarzimmer kommen</td><td>3-mal</td></tr>
+  </table></div>
+  <p class="gg">Ausgedachtes Beispielprotokoll – so könnte deines aussehen.</p>
+
+  <h3>🎯 Übung: Beobachtung oder Deutung?</h3>
+  <p class="no-print">Eine <strong>Beobachtung</strong> beschreibt, was man sieht. Eine <strong>Deutung</strong> vermutet, was dahintersteckt. Entscheide. <span class="score" id="sb-score" aria-live="polite"></span></p>
+  <div class="sorter" data-opts="Beobachtung|Deutung" data-score="sb-score">
+    <div class="sort-item" data-answer="Beobachtung"><p>a) Der Hund wedelt mit dem Schwanz und springt am Besitzer hoch.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Beobachtung</strong> – das kann jeder sehen.</div></div>
+    <div class="sort-item" data-answer="Deutung"><p>b) Der Hund freut sich.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Deutung</strong> – Freude kann man nicht direkt sehen.</div></div>
+    <div class="sort-item" data-answer="Beobachtung"><p>c) Die Amsel singt in einer Minute fünfmal vom Dachfirst.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Beobachtung</strong> – mit Ort und Häufigkeit, gut!</div></div>
+    <div class="sort-item" data-answer="Deutung"><p>d) Die Amsel will andere Amseln vertreiben.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Deutung</strong> – eine Vermutung, die man erst prüfen müsste.</div></div>
+    <div class="sort-item" data-answer="Beobachtung"><p>e) Die Katze legt die Ohren an und faucht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Beobachtung</strong></div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Verhalten ist alles, was ein Lebewesen beobachtbar tut. Im Protokoll trennst du <strong>Beobachtung</strong> (was du siehst) von <strong>Deutung</strong> (was du vermutest).</div>
+</section>
+
+<!-- ============ 2 REFLEXE ============ -->
+<section id="reflexe">
+  <h2><span class="num">2</span> Reflexe – blitzschnell und unwillkürlich</h2>
+  <p>Ein <strong>Reflex</strong> ist eine <strong>schnelle, unwillkürliche Reaktion</strong> auf einen bestimmten Reiz. Er läuft <strong>immer gleich</strong> ab, ohne dass du darüber nachdenkst. Viele Reflexe sind <strong>angeboren</strong> – man nennt sie <strong>unbedingte Reflexe</strong>. Die meisten schützen den Körper.</p>
+  <p class="no-print">Tippe auf eine Karte – du erfährst, wozu der Reflex gut ist.</p>
+  <div class="grid grid-r">
+    <div class="card flip"><h4>👁️ Lidschlussreflex</h4><p><strong>Reiz:</strong> Etwas fliegt auf das Auge zu oder berührt es.<br><strong>Reaktion:</strong> Das Lid schließt sich.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Wozu?</button><div class="more">Schützt das Auge vor Staub, Insekten und Verletzungen.</div></div>
+    <div class="card flip"><h4>🔆 Pupillenreflex</h4><p><strong>Reiz:</strong> helles Licht.<br><strong>Reaktion:</strong> Die Pupille wird eng.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Wozu?</button><div class="more">Weniger Licht fällt auf die Netzhaut – sie wird geschützt, du wirst weniger geblendet. Mehr dazu auf der <a href="../auge/#funktion">Auge-Seite</a>.</div></div>
+    <div class="card flip"><h4>😮‍💨 Hustenreflex</h4><p><strong>Reiz:</strong> Etwas reizt die Atemwege, z. B. ein Krümel.<br><strong>Reaktion:</strong> kräftiger Luftstoß.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Wozu?</button><div class="more">Befördert Fremdkörper und Schleim aus den Atemwegen.</div></div>
+    <div class="card flip"><h4>🔥 Rückziehreflex</h4><p><strong>Reiz:</strong> Schmerz, z. B. heiße Herdplatte.<br><strong>Reaktion:</strong> Die Hand zuckt zurück.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Wozu?</button><div class="more">Schützt vor Verbrennung und Verletzung. Die Hand ist schon weg, bevor du den Schmerz richtig spürst.</div></div>
+    <div class="card flip"><h4>🦵 Kniesehnenreflex</h4><p><strong>Reiz:</strong> Schlag auf die Sehne unter der Kniescheibe.<br><strong>Reaktion:</strong> Der Unterschenkel schnellt nach vorn.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Wozu?</button><div class="more">Solche Dehnungsreflexe helfen, beim Stehen die Haltung zu bewahren: Knickt das Knie ein, wird der Muskel gedehnt und spannt sich sofort an. Ärzte prüfen damit, ob Nervenbahnen und Rückenmark funktionieren.</div></div>
+    <div class="card flip"><h4>👶 Saug- und Greifreflex</h4><p><strong>Reiz:</strong> Berührung der Lippen bzw. der Handfläche beim Neugeborenen.<br><strong>Reaktion:</strong> Saugen bzw. Umklammern.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Wozu?</button><div class="more">Das Baby kann vom ersten Tag an trinken. Beide Reflexe verschwinden in den ersten Lebensmonaten.</div></div>
+  </div>
+  <h3>Reflex oder bewusste Handlung?</h3>
+  <div class="table-wrap"><table class="vgl">
+    <tr><th></th><th>⚡ Reflex</th><th>🤔 bewusste Handlung</th></tr>
+    <tr><th>Beispiel</th><td>Hand zuckt von der heißen Platte zurück</td><td>Du greifst nach einem Glas</td></tr>
+    <tr><th>Entscheidung</th><td>keine – läuft unwillkürlich ab</td><td>du entscheidest im Gehirn</td></tr>
+    <tr><th>Ablauf</th><td>immer gleich</td><td>jedes Mal etwas anders</td></tr>
+    <tr><th>Tempo</th><td>sehr schnell</td><td>langsamer</td></tr>
+  </table></div>
+  <div class="box achtung"><strong class="label">⚠ Wo wird umgeschaltet?</strong>Beim <strong>Kniesehnen-</strong> und beim <strong>Rückziehreflex</strong> wird im <strong>Rückenmark</strong> umgeschaltet. Lidschluss-, Pupillen- und Hustenreflex laufen über den <strong>Hirnstamm</strong> – einen Teil des Gehirns, der ohne dein Bewusstsein arbeitet. Gemeinsam ist allen: Du musst nicht nachdenken.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Reflex ist eine schnelle, unwillkürliche, immer gleich ablaufende Reaktion auf einen bestimmten Reiz. Unbedingte Reflexe sind angeboren und schützen meist den Körper.</div>
+</section>
+
+<!-- ============ 3 REFLEXBOGEN ============ -->
+<section id="reflexbogen">
+  <h2><span class="num">3</span> Der Reflexbogen am Beispiel Kniesehnenreflex</h2>
+  <p>Den Weg vom Reiz bis zur Reaktion nennt man <strong>Reflexbogen</strong>. Beim Kniesehnenreflex ist er besonders kurz. Starte die Animation – der passende Schritt leuchtet unten auf.</p>
+  <div class="anim">
+    <div class="figwrap anim-live"><svg class="fig rb-svg" id="rb-svg" viewBox="0 0 400 350" role="img" aria-label="Animation des Kniesehnenreflexes: Hammer, Oberschenkelmuskel, sensorische Nervenbahn, Rückenmark, motorische Nervenbahn, Unterschenkel">
+  <rect class="table" x="0" y="174" width="206" height="12" rx="3"/>
+  <!-- spinal cord cross-section: back side left, belly side right -->
+  <ellipse class="cord" cx="100" cy="62" rx="50" ry="34"/>
+  <path class="grey" d="M100 48 C92 36 72 34 70 46 C68 56 84 58 92 62 C84 66 70 72 74 82 C78 92 94 84 100 76 C106 86 124 94 130 82 C136 70 118 66 108 62 C118 58 134 52 130 42 C126 32 108 38 100 48Z"/>
+  <path class="up" d="M100 28 V8"/><path class="arr-u" d="M95 12 L100 2 L105 12Z"/>
+  <text class="lab small" x="108" y="12" style="text-anchor:start">zum Gehirn</text>
+  <text class="lab" x="160" y="30" style="text-anchor:start" data-s="3">Rückenmark</text>
+  <text class="lab small" x="160" y="45" style="text-anchor:start">(Querschnitt)</text>
+  <!-- thigh with extensor muscle -->
+  <path class="skin" d="M18 132 Q18 126 26 126 L208 126 Q232 128 234 150 Q232 172 208 174 L26 174 Q18 174 18 168Z"/>
+  <path class="musc rb-musc" d="M44 140 Q130 118 222 138 Q130 150 44 140Z"/>
+  <ellipse class="spindle rb-spindle" cx="118" cy="136" rx="10" ry="3.5"/>
+  <text class="lab small" x="104" y="163" data-s="1">Dehnungssinneszellen</text>
+  <!-- lower leg (rotates around the knee) -->
+  <g class="rb-leg">
+    <path class="skin" d="M194 150 L232 150 L230 318 L264 320 Q272 330 264 338 L192 338 L194 150Z"/>
+    <path class="tendon-o" d="M232 158 L228 204"/><path class="tendon" d="M232 158 L228 204"/>
+  </g>
+  <circle class="skin" cx="212" cy="150" r="22" style="stroke:none"/>
+  <ellipse class="bone" cx="232" cy="146" rx="7" ry="11"/>
+  <circle class="hit rb-hit" cx="236" cy="186" r="10"/>
+  <!-- nerve pathways -->
+  <path class="sens rb-sens" d="M118 136 C84 130 26 136 24 104 C22 76 34 62 54 62 L110 70"/>
+  <circle class="syn rb-syn" cx="113" cy="71" r="8"/>
+  <circle class="soma" cx="118" cy="72" r="5"/>
+  <path class="mot rb-mot" d="M120 70 L150 66 C176 66 188 96 178 130"/>
+  <g class="rb-arrows"></g>
+  <g class="rb-imps"></g>
+  <text class="lab" x="110" y="115" data-s="5" style="font-size:13px">Oberschenkelmuskel</text>
+  <!-- hammer: pivot is the hand above, head swings onto the tendon -->
+  <g class="rb-hammer"><path class="hammer-h" d="M300 70 L248 184"/><rect class="hammer-k" x="236" y="176" width="26" height="16" rx="4" transform="rotate(-24 249 184)"/></g>
+  <text class="lab" x="334" y="234" data-s="0">Reflexhammer</text>
+  <text class="lab small" x="100" y="250" data-s="5">Unterschenkel schnellt vor →</text>
+</svg></div>
+    <div class="key"><span><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5 H32" stroke="var(--sens)" stroke-width="3"/></svg>sensorische Nervenbahn (zum Rückenmark)</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5 H32" stroke="var(--mot)" stroke-width="3" stroke-dasharray="9 4"/></svg>motorische Nervenbahn (zum Muskel)</span></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="rb-play">▶ Start</button>
+      <input type="range" id="rb-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="rb-cap" aria-live="polite"></p>
+  </div>
+  <ol class="flow" id="rb-flow">
+    <li><b>Reiz:</b> Der Hammer trifft die Sehne unterhalb der Kniescheibe. Der Oberschenkelmuskel wird kurz gedehnt.</li>
+    <li><b>Sinneszellen:</b> Dehnungssinneszellen im Muskel werden erregt und erzeugen elektrische Impulse.</li>
+    <li>Die <b>sensorische Nervenbahn</b> leitet die Impulse zum Rückenmark.</li>
+    <li>Im <b>Rückenmark</b> wird auf eine motorische Nervenzelle umgeschaltet – ohne Umweg über das Gehirn.</li>
+    <li>Die <b>motorische Nervenbahn</b> leitet die Impulse zurück zum Oberschenkelmuskel.</li>
+    <li><b>Reaktion:</b> Der Muskel zieht sich zusammen, der Unterschenkel schnellt nach vorn.</li>
+    <li>Erst <b>danach</b> kommt eine Meldung im Gehirn an: Du spürst den Schlag und merkst, dass dein Bein gezuckt hat.</li>
+  </ol>
+  <div class="box merke"><strong class="label">✔ Merke – Reflexbogen</strong>Reiz → Sinneszellen → sensorische Nervenbahn → Rückenmark (Umschaltung) → motorische Nervenbahn → Muskel → Reaktion. Weil das Gehirn nicht entscheiden muss, ist der Weg kurz und der Reflex schnell.</div>
+
+  <h3>🎯 Übung: Reflexbogen ordnen</h3>
+  <p class="no-print">Tippe die Stationen in der richtigen Reihenfolge an. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <ol class="ord-chain" id="ord-chain"></ol>
+  <div class="termbank no-print" id="ord-pool"></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="ord-reset">Neu mischen</button></div>
+  <p class="print-only">Ordne: Rückenmark · Muskel zieht sich zusammen · Schlag auf die Sehne · motorische Nervenbahn · Dehnungssinneszellen · sensorische Nervenbahn</p>
+</section>
+
+<!-- ============ 4 ANGEBOREN ============ -->
+<section id="angeboren">
+  <h2><span class="num">4</span> Angeboren oder erlernt?</h2>
+  <div class="grid">
+    <div class="card"><h4>🧬 Angeborenes Verhalten</h4><p>Ist von Geburt an da und muss nicht geübt werden. Es läuft bei allen Tieren einer Art fast gleich ab.</p><p><em>Beispiele:</em> Saugreflex des Babys, eine junge Kreuzspinne baut ihr erstes Netz, ein Kuckucksküken schiebt die anderen Eier aus dem Nest.</p></div>
+    <div class="card"><h4>🎓 Erlerntes Verhalten</h4><p>Entsteht durch Erfahrung und Übung. Es kann sich ändern und ist bei jedem Tier, jedem Menschen etwas anders.</p><p><em>Beispiele:</em> Fahrradfahren, Sprechen, ein Hund setzt sich auf „Sitz“.</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Oft beides</strong>Viele Verhaltensweisen sind eine Mischung. Bei vielen Singvögeln ist der Grundgesang angeboren – die Feinheiten lernen junge Vögel, indem sie älteren Artgenossen zuhören.</div>
+  <h3>🎯 Übung: Sortiere</h3>
+  <p class="no-print">Angeboren oder erlernt? <span class="score" id="ae-score" aria-live="polite"></span></p>
+  <div class="sorter" data-opts="angeboren|erlernt" data-score="ae-score">
+    <div class="sort-item" data-answer="angeboren"><p>a) Ein Neugeborenes umklammert den Finger, der seine Handfläche berührt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>angeboren</strong> – Greifreflex.</div></div>
+    <div class="sort-item" data-answer="erlernt"><p>b) Ein Hund läuft in die Küche, sobald er seinen Napf klappern hört.</p><div class="sort-btns no-print"></div><div class="sol"><strong>erlernt</strong> – er hat das Klappern mit Futter verknüpft.</div></div>
+    <div class="sort-item" data-answer="angeboren"><p>c) Eine junge Kreuzspinne baut ein Radnetz, ohne je eines gesehen zu haben.</p><div class="sort-btns no-print"></div><div class="sol"><strong>angeboren</strong></div></div>
+    <div class="sort-item" data-answer="erlernt"><p>d) Du tippst Nachrichten blind mit beiden Daumen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>erlernt</strong> – durch viel Übung.</div></div>
+    <div class="sort-item" data-answer="angeboren"><p>e) Dein Auge schließt sich, wenn ein Ball darauf zufliegt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>angeboren</strong> – Lidschlussreflex.</div></div>
+    <div class="sort-item" data-answer="erlernt"><p>f) Ein Kind fährt nach einigen Stürzen sicher Fahrrad.</p><div class="sort-btns no-print"></div><div class="sol"><strong>erlernt</strong></div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Angeborenes</strong> Verhalten ist von Geburt an da und läuft bei allen Tieren einer Art gleich ab. <strong>Erlerntes</strong> Verhalten entsteht durch Erfahrung und ist veränderbar.</div>
+</section>
+
+<!-- ============ 5 LERNFORMEN ============ -->
+<section id="lernen">
+  <h2><span class="num">5</span> Wie Tiere und Menschen lernen</h2>
+  <div class="grid">
+    <div class="card"><h4>🐣 Prägung</h4><p>In einer kurzen Zeit nach dem Schlüpfen lernen Gänseküken, wem sie folgen. Der Verhaltensforscher <strong>Konrad Lorenz</strong> zog Graugansküken auf – sie liefen ihm hinterher wie einer Mutter. Was so geprägt wird, bleibt meist ein Leben lang.</p></div>
+    <div class="card"><h4>🔔 Klassische Konditionierung</h4><p>Ein Reiz, der vorher nichts bewirkte, wird mit einem anderen verknüpft und löst danach selbst eine Reaktion aus (Versuch von <strong>Pawlow</strong>, siehe unten).</p></div>
+    <div class="card"><h4>🐀 Versuch und Irrtum</h4><p>Ausprobieren: Was klappt, wird beibehalten, was nicht klappt, wird weggelassen. Beispiel: Eine Ratte lernt den Weg durch ein Labyrinth (<a href="#labyrinth">Abschnitt 6</a>).</p></div>
+    <div class="card"><h4>👀 Nachahmung</h4><p>Man schaut bei anderen ab und macht es nach. Kleinkinder winken, weil sie die Eltern winken sehen, und lernen so auch sprechen.</p></div>
+    <div class="card"><h4>💡 Einsicht</h4><p>Man denkt nach und findet eine neue Lösung, ohne lange zu probieren. Schimpansen stapelten im Versuch Kisten aufeinander, um an eine hoch hängende Banane zu kommen.</p></div>
+  </div>
+
+  <h3>Der Versuch von Pawlow</h3>
+  <p>Der russische Forscher <strong>Iwan Pawlow</strong> arbeitete mit Hunden. Kurz vor dem Füttern ließ er einen Ton erklingen – in Schulbüchern meist eine Glocke.</p>
+  <div class="figwrap figwrap-narrow"><svg class="fig" viewBox="0 0 320 352" role="img" aria-label="Klassische Konditionierung in drei Schritten: vorher löst nur Futter Speichelfluss aus, im Training kommen Ton und Futter zusammen, nachher löst der Ton allein Speichelfluss aus">
+  <rect class="soft" x="2" y="2" width="316" height="112" rx="10"/><rect class="soft" x="2" y="122" width="316" height="96" rx="10"/><rect class="soft" x="2" y="226" width="316" height="96" rx="10"/>
+  <text class="lab" x="14" y="24" style="text-anchor:start">1 Vorher</text>
+  <text x="40" y="60" font-size="28" text-anchor="middle">🍖</text><path class="line" d="M62 51 H96"/><path class="arr-u" d="M94 46 L104 51 L94 56Z"/><text x="128" y="60" font-size="28" text-anchor="middle">🐕</text><ellipse class="drop" cx="152" cy="58" rx="3.5" ry="6"/><ellipse class="drop" cx="160" cy="68" rx="3.5" ry="6"/><text class="lab small" x="176" y="58" style="text-anchor:start">Speichelfluss</text>
+  <text x="40" y="100" font-size="28" text-anchor="middle">🔔</text><path class="line" d="M62 91 H96"/><path class="arr-u" d="M94 86 L104 91 L94 96Z"/><text x="128" y="100" font-size="28" text-anchor="middle">🐕</text><text class="lab small" x="176" y="96" style="text-anchor:start">kein Speichel</text>
+  <text class="lab" x="14" y="144" style="text-anchor:start">2 Training</text>
+  <text x="40" y="184" font-size="28" text-anchor="middle">🔔</text><text class="lab" x="70" y="178">+</text><text x="100" y="184" font-size="28" text-anchor="middle">🍖</text><path class="line" d="M122 175 H146"/><path class="arr-u" d="M144 170 L154 175 L144 180Z"/><text x="178" y="184" font-size="28" text-anchor="middle">🐕</text><ellipse class="drop" cx="202" cy="182" rx="3.5" ry="6"/>
+  <text class="lab small" x="214" y="172" style="text-anchor:start">viele Male</text><text class="lab small" x="214" y="188" style="text-anchor:start">hintereinander</text>
+  <text class="lab small" x="160" y="208">Der Ton kommt immer kurz vor dem Futter.</text>
+  <text class="lab" x="14" y="248" style="text-anchor:start">3 Nachher</text>
+  <text x="40" y="288" font-size="28" text-anchor="middle">🔔</text><path class="line" d="M62 279 H96"/><path class="arr-u" d="M94 274 L104 279 L94 284Z"/><text x="128" y="288" font-size="28" text-anchor="middle">🐕</text><ellipse class="drop" cx="152" cy="286" rx="3.5" ry="6"/><ellipse class="drop" cx="160" cy="296" rx="3.5" ry="6"/><text class="lab small" x="176" y="286" style="text-anchor:start">Speichelfluss</text>
+  <text class="lab small" x="160" y="312">Der Ton allein genügt – ohne Futter.</text>
+  <text class="lab small" x="160" y="344">💧 = Speichelfluss</text>
+</svg></div>
+  <div class="table-wrap"><table>
+    <tr><th>Fachbegriff</th><th>Im Versuch</th></tr>
+    <tr><td><strong>unbedingter Reiz</strong></td><td>Futter – löst von Geburt an Speichelfluss aus</td></tr>
+    <tr><td><strong>unbedingter Reflex</strong></td><td>Speichelfluss beim Futter (angeboren)</td></tr>
+    <tr><td><strong>neutraler Reiz</strong></td><td>Ton <em>vor</em> dem Training – bewirkt nichts</td></tr>
+    <tr><td><strong>bedingter Reiz</strong></td><td>Ton <em>nach</em> dem Training – löst jetzt Speichelfluss aus</td></tr>
+    <tr><td><strong>bedingter Reflex</strong></td><td>Speichelfluss schon beim Ton (erlernt)</td></tr>
+  </table></div>
+  <div class="box tipp"><strong class="label">💡 Verlernen geht auch</strong>Ertönt der Ton danach oft ohne Futter, wird der Speichelfluss beim Ton schwächer und bleibt schließlich aus. Man nennt das <strong>Löschung</strong>.</div>
+
+  <h3 class="no-print">🎯 Übung: Lernform → Beispiel</h3>
+  <p class="no-print">Tippe eine Lernform an und dann das passende Beispiel. <span class="score" id="match-score" aria-live="polite"></span></p>
+  <div class="match no-print" id="match"><div class="mcol" id="match-l"></div><div class="mcol" id="match-r"></div></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Lernformen: <strong>Prägung</strong>, <strong>klassische Konditionierung</strong>, <strong>Versuch und Irrtum</strong>, <strong>Nachahmung</strong>, <strong>Einsicht</strong>. Bei der Konditionierung wird ein neutraler Reiz zum bedingten Reiz, der einen bedingten (erlernten) Reflex auslöst.</div>
+</section>
+
+<!-- ============ 6 LABYRINTH ============ -->
+<section id="labyrinth">
+  <h2><span class="num">6</span> Verhaltensexperiment: Lernen im Labyrinth</h2>
+  <p>In Labyrinthversuchen läuft ein Tier – oft eine Maus oder Ratte – mehrmals durch dasselbe Labyrinth. Am Ziel liegt Futter. Man zählt bei jedem Durchgang die <strong>Fehler</strong>, also wie oft es in eine Sackgasse abbiegt. Daraus zeichnet man eine <strong>Lernkurve</strong>.</p>
+  <ol class="flow">
+    <li><b>Frage:</b> Lernt eine Maus den Weg durchs Labyrinth?</li>
+    <li><b>Vermutung (Hypothese):</b> Die Zahl der Fehler sinkt von Durchgang zu Durchgang.</li>
+    <li><b>Plan:</b> Gleiches Labyrinth, gleicher Start, Futter immer am selben Ziel. Fehler zählen.</li>
+    <li><b>Durchführung und Protokoll:</b> Fehler je Durchgang in eine Tabelle schreiben.</li>
+    <li><b>Auswertung:</b> Lernkurve zeichnen und mit der Vermutung vergleichen.</li>
+  </ol>
+  <h3 class="no-print">🧀 Probier es selbst: Das unsichtbare Labyrinth</h3>
+  <p class="no-print">Die Wände sind <strong>unsichtbar</strong> – du merkst sie erst, wenn du dagegen läufst. Finde den Weg vom Start zum Käse. Jedes Abbiegen in eine Sackgasse zählt als Fehler. Nach dem Ziel startest du neu – die Wände sind wieder unsichtbar. Merk dir den Weg!</p>
+  <p class="gg no-print">Die Maus ist ein Computermodell: Sie biegt bei jedem neuen Durchgang seltener falsch ab – so wie echte Mäuse im Versuch dazulernen.</p>
+  <div class="maze-wrap no-print">
+    <svg class="fig maze" id="maze" viewBox="0 0 308 308" role="application" tabindex="0" aria-label="Labyrinth mit unsichtbaren Wänden. Pfeiltasten oder Felder antippen zum Bewegen."></svg>
+    <div class="maze-side">
+      <div class="pad" aria-label="Richtung">
+        <button type="button" class="btn" data-mv="0" aria-label="nach oben">▲</button>
+        <button type="button" class="btn" data-mv="3" aria-label="nach links">◀</button>
+        <button type="button" class="btn" data-mv="1" aria-label="nach rechts">▶</button>
+        <button type="button" class="btn" data-mv="2" aria-label="nach unten">▼</button>
+      </div>
+      <p class="maze-stat" id="mz-stat" aria-live="polite"></p>
+      <div class="flow-ctl"><button type="button" class="btn" id="mz-mouse">🐭 Maus laufen lassen</button><button type="button" class="btn" id="mz-reset">Alles zurücksetzen</button></div>
+    </div>
+  </div>
+  <h3>📈 Lernkurve</h3>
+  <div class="key"><span><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5 H32" stroke="var(--s-you)" stroke-width="2"/><circle cx="17" cy="5" r="4" fill="var(--s-you)"/></svg>du</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5 H32" stroke="var(--s-mouse)" stroke-width="2" stroke-dasharray="6 4"/><rect x="13" y="1" width="8" height="8" fill="var(--s-mouse)"/></svg>Maus</span></div>
+  <div class="figwrap anim-live"><svg class="fig curve" id="curve" viewBox="0 0 360 220" role="img" aria-label="Lernkurve: Fehler je Durchgang"></svg></div>
+  <p class="gg no-print" id="curve-table"></p>
+  <div class="print-only figwrap"><svg class="fig curve" id="curve-print" viewBox="0 0 360 220" role="img" aria-label="Beispiel-Lernkurve einer Maus"></svg><p class="gg">Beispiel-Lernkurve einer Maus (ausgedachte Werte): 4, 3, 2, 2, 1, 0, 0, 0 Fehler.</p></div>
+  <div class="box"><strong class="label">So liest du die Lernkurve</strong>Am Anfang sinkt sie steil – die Maus lernt schnell, welche Abzweigungen in Sackgassen führen. Später wird sie flach und bleibt bei 0: Weniger als null Fehler geht nicht, der Weg ist gelernt. Einzelne Ausreißer nach oben sind normal.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Beim Labyrinthversuch lernt das Tier durch <strong>Versuch und Irrtum</strong>. Die <strong>Lernkurve</strong> (Fehler je Durchgang) fällt erst steil und wird dann flach.</div>
+</section>
+
+<!-- ============ 7 LERNTYPEN ============ -->
+<section id="lerntypen">
+  <h2><span class="num">7</span> Der Lerntypentest – was steckt dahinter?</h2>
+  <p>In vielen Schulen macht man einen <strong>Lerntypentest</strong>: Man lernt Wörter auf verschiedenen Wegen und zählt, wie viele man behält.</p>
+  <div class="grid">
+    <div class="card"><h4>👁️ Lesen</h4><p>10 Wörter eine Minute lang ansehen, dann alle aufschreiben, an die man sich erinnert.</p></div>
+    <div class="card"><h4>👂 Hören</h4><p>10 andere Wörter vorgelesen bekommen, dann aufschreiben.</p></div>
+    <div class="card"><h4>✋ Tasten</h4><p>10 Gegenstände mit verbundenen Augen ertasten, dann aufschreiben.</p></div>
+  </div>
+  <div class="box"><strong class="label">Versuch fair planen</strong>Gleich viele Wörter, gleich schwere Wörter, gleich lange Lernzeit, gleiche Pause bis zum Aufschreiben, gleiche Ruhe im Raum. Nur der <strong>Weg</strong> (lesen, hören, tasten) darf sich ändern.</div>
+  <div class="box achtung"><strong class="label">⚠ Kritisch betrachtet</strong>Die Idee dahinter: Jeder Mensch sei ein fester „Lerntyp“ (z. B. Seh-, Hör- oder Fühltyp) und lerne nur auf seinem Weg gut. Diese <strong>Lerntypen-Theorie ist wissenschaftlich umstritten</strong>: Studien haben keinen Beleg gefunden, dass man besser lernt, wenn der Unterricht zum eigenen „Lerntyp“ passt. Gut belegt ist dagegen: Wer <strong>mehrere Wege verbindet</strong> – lesen, hören, selbst aufschreiben, erklären, üben – behält mehr.</div>
+  <div class="box tipp"><strong class="label">💡 Trotzdem nützlich</strong>Als <strong>Selbstbeobachtung</strong> ist der Test spannend: Du merkst, was dir gerade leichtfällt. Nutze das Ergebnis als Hinweis – nicht als Grund, andere Wege wegzulassen.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Lerntypentest ist ein Verhaltensexperiment zur Selbstbeobachtung. Feste Lerntypen sind wissenschaftlich nicht belegt – mehrere Lernwege zu verbinden hilft allen.</div>
+</section>
+
+<!-- ============ 8 ANPASSUNG ============ -->
+<section id="anpassung">
+  <h2><span class="num">8</span> Verhalten als Anpassung an die Lebensbedingungen</h2>
+  <p>Viele Verhaltensweisen helfen einem Tier, in seinem Lebensraum zu überleben und Nachwuchs großzuziehen. Man sagt: Das Verhalten hat einen <strong>Anpassungswert</strong>. Oft kostet es aber auch etwas. Tippe auf „Nutzen und Kosten“.</p>
+  <div class="grid">
+    <div class="card flip"><h4>🪲 Totstellen</h4><p>Manche Käfer lassen sich bei Gefahr fallen und bleiben reglos liegen.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Nutzen und Kosten</button><div class="more"><strong>Nutzen:</strong> Viele Fressfeinde greifen nur an, was sich bewegt. <strong>Kosten:</strong> Hilft nicht gegen Feinde, die auch reglose Beute fressen. Solange es still liegt, kann das Tier weder fressen noch fliehen.</div></div>
+    <div class="card flip"><h4>🐦 Vogelzug</h4><p>Weißstörche ziehen im Spätsommer nach Afrika und kommen im Frühjahr zurück.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Nutzen und Kosten</button><div class="more"><strong>Nutzen:</strong> Im Winter findet er hier kaum Frösche, Insekten und Regenwürmer – im Süden gibt es genug Nahrung. <strong>Kosten:</strong> Der lange Flug kostet viel Energie und ist gefährlich.</div></div>
+    <div class="card flip"><h4>🏠 Revierverhalten</h4><p>Ein Rotkehlchen singt und vertreibt Artgenossen aus seinem Revier.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Nutzen und Kosten</button><div class="more"><strong>Nutzen:</strong> Das Tier sichert sich Nahrung und Platz für Nest und Junge. <strong>Kosten:</strong> Singen und Kämpfen kosten Zeit und Kraft.</div></div>
+    <div class="card flip"><h4>🐟 Schwarm</h4><p>Viele kleine Fische schwimmen dicht zusammen.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Nutzen und Kosten</button><div class="more"><strong>Nutzen:</strong> Ein Räuber kann aus der Menge schwer ein einzelnes Tier herausgreifen. <strong>Kosten:</strong> Alle konkurrieren um dieselbe Nahrung.</div></div>
+    <div class="card flip"><h4>🦔 Winterschlaf</h4><p>Der Igel verkriecht sich im Herbst in ein Nest aus Laub.</p><button type="button" class="btn cardbtn no-print" aria-expanded="false">Nutzen und Kosten</button><div class="more"><strong>Nutzen:</strong> Er spart Energie in der Zeit, in der er keine Insekten und Würmer findet. <strong>Kosten:</strong> Er muss sich vorher ein Fettpolster anfressen; wird er oft geweckt, verbraucht er zu viel davon.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Verhalten hat einen <strong>Anpassungswert</strong>, wenn es dem Tier beim Überleben oder bei der Fortpflanzung hilft. Zum Beurteilen wägst du <strong>Nutzen</strong> und <strong>Kosten</strong> ab.</div>
+</section>
+
+<!-- ============ 9 UMWELT ============ -->
+<section id="umwelt">
+  <h2><span class="num">9</span> Die Umwelt beeinflusst dein Verhalten</h2>
+  <p>Auch dein Verhalten hängt nicht nur von dir ab. Menschen, Orte und Signale um dich herum wirken mit – oft, ohne dass du es merkst.</p>
+  <div class="grid">
+    <div class="card"><h4>👥 Freunde und Gruppe</h4><p>In einer Gruppe machen wir oft mit, was die anderen tun – auch Dinge, die wir allein nicht tun würden.</p></div>
+    <div class="card"><h4>⭐ Vorbilder</h4><p>Eltern, Geschwister, Stars im Netz: Wir ahmen Verhalten nach, das wir oft sehen (Nachahmung).</p></div>
+    <div class="card"><h4>🔊 Raum und Lärm</h4><p>Lärm, Hitze oder schlechtes Licht machen unkonzentriert. Ein ruhiger, aufgeräumter Platz hilft beim Lernen.</p></div>
+    <div class="card"><h4>📳 Signale</h4><p>Ein Benachrichtigungston und schon greift die Hand zum Handy: Ein Ton ist mit etwas Interessantem verknüpft – ähnlich wie bei Pawlows Hund.</p></div>
+  </div>
+  <h3>Selbstbeobachtung: Wo lerne ich am besten?</h3>
+  <p>Beobachte dich eine Woche lang bei den Hausaufgaben und trage ein: Wo warst du? Lag das Handy in Reichweite? War es leise oder laut? Wie gut konntest du dich konzentrieren (1 = gar nicht, 5 = sehr gut)? Danach siehst du, welche Umgebung dir hilft.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Tag</th><th>Ort</th><th>Handy da?</th><th>Lärm</th><th>Fokus (1–5)</th></tr>
+    <tr><td>Mo</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Di</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Mi</td><td></td><td></td><td></td><td></td></tr>
+  </table></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Menschen, Orte und Signale beeinflussen dein Verhalten. Wer das beobachtet, kann seine Umgebung bewusst so gestalten, dass sie ihm hilft.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Was ist ein Reflex? Nenne drei Merkmale.</summary>
+    <div class="loesung">Ein Reflex ist eine Reaktion auf einen bestimmten Reiz. Merkmale: schnell, unwillkürlich (ohne bewusste Entscheidung), läuft immer gleich ab. Unbedingte Reflexe sind angeboren.</div></details>
+  <details><summary>2. Beschreibe den Reflexbogen beim Kniesehnenreflex.</summary>
+    <div class="loesung">Schlag auf die Sehne dehnt den Oberschenkelmuskel → Dehnungssinneszellen im Muskel erzeugen Impulse → sensorische Nervenbahn zum Rückenmark → Umschaltung auf die motorische Nervenbahn → Impulse zum Oberschenkelmuskel → Muskel zieht sich zusammen, Unterschenkel schnellt vor. Das Gehirn erfährt es erst danach.</div></details>
+  <details><summary>3. Warum ist der Rückziehreflex schneller als eine überlegte Bewegung?</summary>
+    <div class="loesung">Die Impulse werden schon im Rückenmark umgeschaltet. Der Weg ist kurz, und das Gehirn muss nicht erst entscheiden.</div></details>
+  <details><summary>4. Erkläre den Versuch von Pawlow mit den Fachbegriffen.</summary>
+    <div class="loesung">Futter (unbedingter Reiz) löst Speichelfluss aus (unbedingter Reflex). Der Ton ist zuerst ein neutraler Reiz. Im Training erklingt er viele Male kurz vor dem Futter. Danach löst der Ton allein Speichelfluss aus: Er ist zum bedingten Reiz geworden, der Speichelfluss beim Ton ist ein bedingter Reflex.</div></details>
+  <details><summary>5. Eine Lernkurve fällt erst steil und wird dann flach. Erkläre.</summary>
+    <div class="loesung">Anfangs lernt das Tier schnell, welche Wege falsch sind – die Fehler sinken stark. Später sind kaum noch Fehler übrig; bei 0 kann die Kurve nicht weiter fallen und bleibt flach.</div></details>
+  <details><summary>6. Beurteile den Vogelzug des Weißstorchs.</summary>
+    <div class="loesung">Nutzen: Im Winter findet der Storch im Süden Nahrung, hier nicht. Kosten: Der Flug kostet viel Energie und ist gefährlich. Der Nutzen überwiegt – sonst würde der Storch im Winter hier verhungern.</div></details>
+  <details><summary>7. Warum sollte man sich nicht auf einen „Lerntyp“ festlegen?</summary>
+    <div class="loesung">Feste Lerntypen sind wissenschaftlich nicht belegt. Wer mehrere Wege verbindet (lesen, hören, aufschreiben, üben), behält mehr.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Verhalten beobachten, beschreiben und Beobachtung von Deutung trennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, was ein Reflex ist, und Schutzreflexe mit ihrem Nutzen nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Reflexbogen beim Kniesehnenreflex in der richtigen Reihenfolge beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Reflex und bewusste Handlung vergleichen.</label></li>
+    <li><label><input type="checkbox"> Ich kann angeborenes und erlerntes Verhalten unterscheiden und Beispiele nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Lernformen Prägung, klassische Konditionierung, Versuch und Irrtum, Nachahmung und Einsicht.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Versuch von Pawlow mit den Fachbegriffen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann einen Labyrinthversuch planen und eine Lernkurve auswerten.</label></li>
+    <li><label><input type="checkbox"> Ich kann einen Lerntypentest planen und die Lerntypen-Theorie kritisch einordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Anpassungswert eines Verhaltens mit Nutzen und Kosten beurteilen.</label></li>
+    <li><label><input type="checkbox"> Ich kann beurteilen, wie meine Umwelt mein Verhalten beeinflusst.</label></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Biologie</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function smooth(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+
+  // ---------- 1) cards with "Wozu?" info ----------
+  $$(".card.flip").forEach(function (c) {
+    var b = $(".cardbtn", c);
+    b.addEventListener("click", function () { var o = c.classList.toggle("open"); b.setAttribute("aria-expanded", o ? "true" : "false"); });
+  });
+
+  // ---------- 2) sorting exercises (one button per option) ----------
+  $$(".sorter").forEach(function (S) {
+    var opts = S.getAttribute("data-opts").split("|"), items = $$(".sort-item", S), sc = $("#" + S.getAttribute("data-score"));
+    function upd() { var n = items.filter(function (it) { return it.classList.contains("right"); }).length; sc.textContent = n + " von " + items.length + " richtig" + (n === items.length ? " 🎉" : ""); }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      opts.forEach(function (o) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = o; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          $$("button", box).forEach(function (x) { x.setAttribute("aria-pressed", "false"); x.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true");
+          var ok = o === it.getAttribute("data-answer");
+          b.classList.add(ok ? "ok" : "bad");
+          it.classList.toggle("right", ok);
+          it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- 3) order the reflex arc ----------
+  var ORDER = ["Schlag auf die Sehne", "Dehnungssinneszellen", "sensorische Nervenbahn", "Rückenmark", "motorische Nervenbahn", "Muskel zieht sich zusammen"];
+  var pool = $("#ord-pool"), chain = $("#ord-chain"), oScore = $("#ord-score"), next = 0, errors = 0;
+  function oUpdate() { oScore.textContent = next === ORDER.length ? "Geschafft – mit " + errors + " Fehlversuch" + (errors === 1 ? "" : "en") + "! 🎉" : next + " von " + ORDER.length + " Stationen"; }
+  function ordStart() {
+    next = 0; errors = 0; pool.innerHTML = ""; chain.innerHTML = "";
+    var order = shuffle(ORDER);
+    while (order.join() === ORDER.join()) order = shuffle(ORDER);
+    order.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = t;
+      b.addEventListener("click", function () {
+        if (t === ORDER[next]) {
+          next++; b.disabled = true;
+          var li = document.createElement("li"); li.textContent = t; chain.appendChild(li);
+        } else {
+          errors++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600);
+        }
+        oUpdate();
+      });
+      pool.appendChild(b);
+    });
+    oUpdate();
+  }
+  $("#ord-reset").addEventListener("click", ordStart);
+  ordStart();
+
+  // ---------- 4) matching learning form -> example ----------
+  var PAIRS = [
+    ["Prägung", "Graugansküken folgen dem ersten großen, sich bewegenden Lebewesen nach dem Schlüpfen."],
+    ["klassische Konditio\u00adnierung", "Einem Hund läuft schon beim Ton Speichel zusammen, weil danach oft Futter kam."],
+    ["Versuch und Irrtum", "Eine Ratte findet nach vielen Fehlern den Weg durchs Labyrinth."],
+    ["Nachahmung", "Ein Kleinkind winkt, weil es die Eltern winken sieht."],
+    ["Einsicht", "Ein Schimpanse stapelt Kisten, um an eine hoch hängende Banane zu kommen."]
+  ];
+  var mL = $("#match-l"), mR = $("#match-r"), mScore = $("#match-score"), pickL = null, pickR = null, done = 0;
+  function mUpdate() { mScore.textContent = done + " von " + PAIRS.length + " Paaren" + (done === PAIRS.length ? " – perfekt! 🎉" : ""); }
+  function tryMatch() {
+    if (!pickL || !pickR) return;
+    var L = pickL, R = pickR;
+    pickL = pickR = null;
+    if (L.dataset.i === R.dataset.i) {
+      done++;
+      [L, R].forEach(function (b) { b.classList.add("ok"); b.disabled = true; b.setAttribute("aria-pressed", "false"); });
+      R.insertAdjacentText("afterbegin", "✓ ");
+      R.insertAdjacentText("beforeend", " (" + L.textContent + ")");
+      mUpdate();
+    } else {
+      [L, R].forEach(function (b) { b.classList.add("bad"); b.setAttribute("aria-pressed", "false"); });
+      setTimeout(function () { L.classList.remove("bad"); R.classList.remove("bad"); }, 600);
+    }
+  }
+  function mk(col, text, i, side) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = text; b.dataset.i = i; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      $$("button", col).forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      if (side === "l") pickL = b; else pickR = b;
+      tryMatch();
+    });
+    col.appendChild(b);
+  }
+  shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mL, PAIRS[i][0], i, "l"); });
+  shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) { mk(mR, PAIRS[i][1], i, "r"); });
+  mUpdate();
+
+  // ---------- 5) reflex arc animation: frame(t) is a pure function of t in [0,1] ----------
+  var A = $("#rb-svg"), STEPS = 7, DUR = 21000;
+  var STEP_TXT = $$("#rb-flow li").map(function (li) { return li.textContent; });
+  var hammer = $(".rb-hammer", A), hit = $(".rb-hit", A), musc = $(".rb-musc", A), spindle = $(".rb-spindle", A);
+  var sens = $(".rb-sens", A), mot = $(".rb-mot", A), syn = $(".rb-syn", A), leg = $(".rb-leg", A), up = $(".up", A);
+  var gImp = $(".rb-imps", A), gArr = $(".rb-arrows", A), labs = $$(".lab[data-s]", A), kickLab = $('.lab[data-s="5"].small', A);
+  var sLen = sens.getTotalLength(), mLen = mot.getTotalLength(), uLen = up.getTotalLength();
+  // direction arrows along both pathways (static)
+  function arrowAt(path, len, f, cls) {
+    var a = path.getPointAtLength(len * f), b = path.getPointAtLength(Math.min(len, len * f + 2));
+    var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    el("path", { "class": cls, d: "M-6 -5 L6 0 L-6 5Z", transform: "translate(" + a.x.toFixed(1) + " " + a.y.toFixed(1) + ") rotate(" + ang.toFixed(1) + ")" }, gArr);
+  }
+  [0.22, 0.6, 0.9].forEach(function (f) { arrowAt(sens, sLen, f, "arr-s"); });
+  [0.35, 0.8].forEach(function (f) { arrowAt(mot, mLen, f, "arr-m"); });
+  var imps = [];
+  for (var i = 0; i < 3; i++) imps.push(el("circle", { "class": "imp", r: 5 }, gImp));
+  function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+  function frame(t) {
+    var step = Math.min(STEPS - 1, Math.floor(t * STEPS));
+    // hammer swings in, hits the tendon, swings back
+    var h = t < 0.08 ? smooth(seg(t, 0.02, 0.08)) : 1 - smooth(seg(t, 0.08, 0.16));
+    hammer.setAttribute("transform", "rotate(" + (-38 * (1 - h)).toFixed(2) + " 300 70)");
+    hit.style.opacity = (t > 0.07 && t < 0.2 ? 1 - seg(t, 0.07, 0.2) : 0).toFixed(2);
+    // stretch (thinner) during 0.08-0.28, contraction (thicker, leg kicks) during 0.71-0.86
+    var stretch = t < 0.71 ? Math.sin(Math.PI * seg(t, 0.08, 0.3)) : 0, c = smooth(seg(t, 0.71, 0.84));
+    var bulge = 118 + 5 * stretch - 8 * c;
+    musc.setAttribute("d", "M44 140 Q130 " + bulge.toFixed(1) + " 222 138 Q130 150 44 140Z");
+    spindle.classList.toggle("on", t >= 0.09 && t < 0.43);
+    leg.setAttribute("transform", "rotate(" + (-32 * c).toFixed(2) + " 212 150)");
+    kickLab.style.opacity = c.toFixed(2);
+    // impulses: train of three dots, first sensory, then up/over the synapse, then motor, finally up to the brain
+    imps.forEach(function (d, k) {
+      var u, p = null, lag = 0.022 * k;
+      if (t >= 0.28 && t < 0.45) { u = seg(t - lag, 0.28, 0.42); if (u > 0 && u < 1) p = sens.getPointAtLength(u * sLen); }
+      else if (t >= 0.57 && t < 0.73) { u = seg(t - lag, 0.57, 0.71); if (u > 0 && u < 1) p = mot.getPointAtLength(u * mLen); }
+      else if (t >= 0.86) { u = seg(t - lag, 0.87, 0.97); if (u > 0 && u < 1) p = up.getPointAtLength(u * uLen); }
+      if (p) { d.setAttribute("cx", p.x.toFixed(1)); d.setAttribute("cy", p.y.toFixed(1)); }
+      d.style.opacity = p ? "1" : "0";
+    });
+    syn.style.opacity = (t >= 0.42 && t < 0.58 ? 0.45 + 0.45 * Math.sin(Math.PI * seg(t, 0.42, 0.58)) : 0).toFixed(2);
+    labs.forEach(function (l) { l.classList.toggle("on", +l.getAttribute("data-s") === step); });
+    A.setAttribute("data-step", step);
+    A.setAttribute("data-kick", c.toFixed(2));
+    return step;
+  }
+  // static end image for printing: leg kicked, all arrows visible
+  frame(1);
+  var printCopy = A.cloneNode(true);
+  printCopy.removeAttribute("id"); printCopy.removeAttribute("aria-label"); printCopy.setAttribute("aria-hidden", "true");
+  $$(".lab", printCopy).forEach(function (l) { l.classList.remove("on"); });
+  var pw = document.createElement("div"); pw.className = "figwrap print-only"; pw.appendChild(printCopy);
+  $(".anim").insertBefore(pw, $(".anim .key"));
+
+  var flowLis = $$("#rb-flow li"), cap = $("#rb-cap"), slider = $("#rb-t"), btn = $("#rb-play");
+  var T = 0, playing = false, last = 0, shown = -1;
+  function show(t) {
+    var s = frame(t);
+    if (s !== shown) {
+      shown = s;
+      flowLis.forEach(function (li, k) { li.classList.toggle("now", k === s); li.classList.toggle("todo", k > s); });
+      cap.textContent = "Schritt " + (s + 1) + " von " + STEPS + ": " + STEP_TXT[s];
+    }
+    slider.value = Math.round(t * 1000);
+  }
+  function tick(now) {
+    if (!playing) return;
+    T = Math.min(1, T + (now - last) / DUR); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  btn.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) T = 0;
+    playing = true; btn.textContent = "❚❚ Pause"; last = performance.now();
+    requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  show(0);
+  btn.textContent = "▶ Start";
+
+  // ---------- 6) maze with invisible walls, learning curve ----------
+  // open-wall bits per cell: N=1 E=2 S=4 W=8; fixed maze so every run is the same
+  var OPEN = [2, 12, 2, 12, 6, 12, 4, 3, 12, 5, 5, 5, 5, 6, 9, 3, 9, 5, 7, 9, 2, 14, 12, 5, 5, 2, 14, 9, 3, 13, 3, 10, 9, 2, 10, 9];
+  var N = 6, CS = 48, OFF = 10, GOAL = N * N - 1, MAXRUNS = 10;
+  var DIRS = [[1, -N, 0, -1], [2, 1, 1, 0], [4, N, 0, 1], [8, -1, -1, 0]]; // bit, index step, dx, dy
+  var M = $("#maze");
+  function cx(c) { return OFF + (c % N) * CS + CS / 2; }
+  function cy(c) { return OFF + Math.floor(c / N) * CS + CS / 2; }
+  function nbs(c) { var out = []; DIRS.forEach(function (d) { if (OPEN[c] & d[0]) out.push(c + d[1]); }); return out; }
+  // solution path by breadth-first search
+  var PATH = (function () {
+    var prev = {}, q = [0]; prev[0] = -1;
+    while (q.length) { var c = q.shift(); nbs(c).forEach(function (n) { if (!(n in prev)) { prev[n] = c; q.push(n); } }); }
+    var p = []; for (var c2 = GOAL; c2 !== -1; c2 = prev[c2]) p.unshift(c2); return p;
+  })();
+  var ONPATH = {}; PATH.forEach(function (c) { ONPATH[c] = true; });
+  var gSeen = el("g", {}, M), gGrid = el("g", {}, M), gWall = el("g", {}, M), trail = el("polyline", { "class": "trail", points: "" }, M);
+  for (i = 1; i < N; i++) {
+    el("line", { "class": "gridl", x1: OFF + i * CS, y1: OFF, x2: OFF + i * CS, y2: OFF + N * CS }, gGrid);
+    el("line", { "class": "gridl", x1: OFF, y1: OFF + i * CS, x2: OFF + N * CS, y2: OFF + i * CS }, gGrid);
+  }
+  el("rect", { "class": "frame", x: OFF, y: OFF, width: N * CS, height: N * CS }, M);
+  var tG = el("text", { x: cx(GOAL), y: cy(GOAL) + 9, "font-size": 26, "text-anchor": "middle" }, M); tG.textContent = "🧀";
+  var me = el("circle", { "class": "me", r: 12, cx: cx(0), cy: cy(0) }, M);
+  var cellsR = [];
+  for (i = 0; i < N * N; i++) cellsR.push(el("rect", { "class": "cellr", x: OFF + (i % N) * CS, y: OFF + Math.floor(i / N) * CS, width: CS, height: CS, "data-c": i }, M));
+  function wallLine(c, d) {
+    var x = OFF + (c % N) * CS, y = OFF + Math.floor(c / N) * CS;
+    return d === 0 ? [x, y, x + CS, y] : d === 1 ? [x + CS, y, x + CS, y + CS] : d === 2 ? [x, y + CS, x + CS, y + CS] : [x, y, x, y + CS];
+  }
+  var you = [], mouse = [], pos = 0, runErr = 0, steps = 0, seen = {}, route = [0], busy = false, msg = "";
+  var stat = $("#mz-stat");
+  function drawState(isMouse) {
+    gSeen.innerHTML = "";
+    Object.keys(seen).forEach(function (c) { el("rect", { "class": "seen", x: OFF + (c % N) * CS + 2, y: OFF + Math.floor(c / N) * CS + 2, width: CS - 4, height: CS - 4 }, gSeen); });
+    trail.setAttribute("points", route.map(function (c) { return cx(c) + "," + cy(c); }).join(" "));
+    trail.classList.toggle("mouse", !!isMouse);
+    me.classList.toggle("mouse", !!isMouse);
+    me.setAttribute("cx", cx(pos)); me.setAttribute("cy", cy(pos));
+    M.setAttribute("data-pos", pos); M.setAttribute("data-errors", runErr);
+    M.setAttribute("data-runs", you.length); M.setAttribute("data-mouse-runs", mouse.length);
+    stat.textContent = msg || ("Durchgang " + (you.length + 1) + ": " + runErr + " Fehler, " + steps + " Schritte" + (steps ? "" : " – du bist der grüne Punkt oben links."));
+  }
+  function newRun() { pos = 0; runErr = 0; steps = 0; seen = {}; seen[0] = true; route = [0]; gWall.innerHTML = ""; }
+  function move(d) {
+    if (busy) return;
+    if (you.length >= MAXRUNS) { msg = "10 Durchgänge geschafft – setze alles zurück, um neu zu beginnen."; drawState(); return; }
+    msg = "";
+    if (!(OPEN[pos] & DIRS[d][0])) {
+      // bumped into an invisible wall: show it for this run
+      var w = wallLine(pos, d);
+      el("line", { "class": "wall", x1: w[0], y1: w[1], x2: w[2], y2: w[3] }, gWall);
+      drawState(); return;
+    }
+    var n = pos + DIRS[d][1];
+    if (ONPATH[pos] && !ONPATH[n]) runErr++;
+    pos = n; steps++; seen[n] = true; route.push(n);
+    if (pos === GOAL) {
+      you.push(runErr);
+      msg = "🧀 Ziel! Durchgang " + you.length + " mit " + runErr + " Fehler" + (runErr === 1 ? "" : "n") + ". Die Wände sind wieder unsichtbar – nochmal!";
+      drawCurve($("#curve"), you, mouse, true);
+      drawState();
+      newRun();
+      setTimeout(function () { if (!busy) drawState(); }, reduce ? 0 : 900);
+      return;
+    }
+    drawState();
+  }
+  $$("[data-mv]").forEach(function (b) { b.addEventListener("click", function () { move(+b.getAttribute("data-mv")); }); });
+  M.addEventListener("keydown", function (e) {
+    var k = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3 }[e.key];
+    if (k !== undefined) { e.preventDefault(); move(k); }
+  });
+  M.addEventListener("click", function (e) {
+    var c = e.target.getAttribute && e.target.getAttribute("data-c");
+    if (c === null || c === undefined) return;
+    c = +c;
+    var dx = (c % N) - (pos % N), dy = Math.floor(c / N) - Math.floor(pos / N);
+    for (var k = 0; k < 4; k++) if (DIRS[k][2] === dx && DIRS[k][3] === dy) move(k);
+  });
+
+  // simulated mouse: at each junction on the solution path it turns wrong with probability p, which shrinks with every run
+  var seed = 21; // chosen so the demo curve looks typical: 4, 2, 1, 1, 1, 0, 0, 0
+  function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  function mouseRoute(p) {
+    var r = [0], err = 0;
+    PATH.forEach(function (c, idx) {
+      if (c === GOAL) return;
+      nbs(c).forEach(function (b) {
+        if (ONPATH[b] || rnd() >= p) return;
+        err++;
+        // explore the dead-end branch down to its end, then walk back
+        var walk = [b], prev = c, cur = b;
+        for (;;) { var nx = nbs(cur).filter(function (x) { return x !== prev; }); if (!nx.length) break; prev = cur; cur = nx[Math.floor(rnd() * nx.length)]; walk.push(cur); }
+        r = r.concat(walk, walk.slice(0, -1).reverse(), [c]);
+      });
+      r.push(PATH[idx + 1]);
+    });
+    return { route: r, err: err };
+  }
+  var mBtn = $("#mz-mouse");
+  mBtn.addEventListener("click", function () {
+    if (busy) return;
+    if (mouse.length >= MAXRUNS) { msg = "Die Maus ist schon 10-mal gelaufen."; drawState(); return; }
+    var m = mouseRoute(0.75 * Math.pow(0.55, mouse.length));
+    busy = true; mBtn.disabled = true; msg = "";
+    newRun();
+    var k = 0;
+    function stepM() {
+      pos = m.route[k]; seen[pos] = true; route.push(pos);
+      if (k > 0 && ONPATH[m.route[k - 1]] && !ONPATH[pos]) runErr++;
+      steps = k;
+      drawState(true);
+      k++;
+      if (k < m.route.length && !reduce) { setTimeout(stepM, 90); return; }
+      if (reduce) { for (; k < m.route.length; k++) { pos = m.route[k]; seen[pos] = true; route.push(pos); if (ONPATH[m.route[k - 1]] && !ONPATH[pos]) runErr++; } }
+      mouse.push(m.err);
+      msg = "🐭 Die Maus hat es in Durchgang " + mouse.length + " mit " + m.err + " Fehler" + (m.err === 1 ? "" : "n") + " geschafft.";
+      drawState(true);
+      drawCurve($("#curve"), you, mouse, true);
+      busy = false; mBtn.disabled = false;
+      newRun();
+      setTimeout(function () { if (!busy) drawState(); }, reduce ? 0 : 1200);
+    }
+    route = [];
+    stepM();
+  });
+  $("#mz-reset").addEventListener("click", function () {
+    if (busy) return;
+    you = []; mouse = []; seed = 21; msg = ""; newRun(); drawState(); drawCurve($("#curve"), you, mouse, true);
+  });
+
+  // learning curve: errors per run, two series (you: solid line + circles, mouse: dashed line + squares)
+  function drawCurve(svg, a, b, live) {
+    svg.innerHTML = "";
+    var L = 40, R = 318, T0 = 14, B = 180, all = a.concat(b), ymax = Math.max(4, Math.max.apply(null, all.concat([0])));
+    var ystep = ymax > 8 ? 2 : 1; ymax = Math.ceil(ymax / ystep) * ystep;
+    function X(k) { return L + (k - 1) * (R - L) / (MAXRUNS - 1); }
+    function Y(v) { return B - v * (B - T0) / ymax; }
+    for (var v = 0; v <= ymax; v += ystep) {
+      el("line", { "class": v ? "grid" : "axis", x1: L, y1: Y(v), x2: R, y2: Y(v) }, svg);
+      var t = el("text", { "class": "lab small", x: L - 8, y: Y(v) + 4, style: "text-anchor:end" }, svg); t.textContent = v;
+    }
+    for (var k = 1; k <= MAXRUNS; k++) { var tx = el("text", { "class": "lab small", x: X(k), y: B + 16 }, svg); tx.textContent = k; }
+    var xl = el("text", { "class": "lab small", x: (L + R) / 2, y: B + 34 }, svg); xl.textContent = "Durchgang";
+    var yl = el("text", { "class": "lab small", x: 12, y: (T0 + B) / 2, transform: "rotate(-90 12 " + (T0 + B) / 2 + ")" }, svg); yl.textContent = "Fehler";
+    [[a, "you", "du"], [b, "mouse", "Maus"]].forEach(function (s) {
+      var d = s[0]; if (!d.length) return;
+      el("polyline", { "class": "s-" + s[1], points: d.map(function (v, k) { return X(k + 1) + "," + Y(v); }).join(" ") }, svg);
+      d.forEach(function (v, k) {
+        var m = s[1] === "you" ? el("circle", { "class": "d-you", cx: X(k + 1), cy: Y(v), r: 5 }, svg)
+                               : el("rect", { "class": "d-mouse", x: X(k + 1) - 5, y: Y(v) - 5, width: 10, height: 10 }, svg);
+        var tt = el("title", {}, m); tt.textContent = s[2] + ", Durchgang " + (k + 1) + ": " + v + " Fehler";
+      });
+      var lb = el("text", { "class": "val", x: X(d.length) + 10, y: Y(d[d.length - 1]) + (s[1] === "you" || d[d.length - 1] === 0 ? -8 : 16), style: "text-anchor:start" }, svg);
+      lb.textContent = s[2];
+    });
+    if (!all.length) { var e = el("text", { "class": "lab small", x: (L + R) / 2 + 10, y: (T0 + B) / 2 - 8 }, svg); e.textContent = "Noch keine Durchgänge –"; var e2 = el("text", { "class": "lab small", x: (L + R) / 2 + 10, y: (T0 + B) / 2 + 10 }, svg); e2.textContent = "lauf los oder schick die Maus!"; }
+    if (live) $("#curve-table").textContent = (a.length ? "Deine Fehler: " + a.join(", ") : "") + (a.length && b.length ? " · " : "") + (b.length ? "Maus: " + b.join(", ") : "");
+  }
+  newRun(); drawState(); drawCurve($("#curve"), you, mouse, true);
+  drawCurve($("#curve-print"), [], [4, 3, 2, 2, 1, 0, 0, 0], false);
+  // test hook: number of junction branches on the solution path
+  M.setAttribute("data-path-len", PATH.length);
+
+  // ---------- 7) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "biologie9-verhalten-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, k) { b.checked = !!saved[k]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], n = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) n++; });
+    bar.style.width = (n / boxes.length * 100) + "%";
+    ptext.textContent = n + " von " + boxes.length + " erledigt" + (n === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+})();
+(function () { /* print: show content of closed <details> (solutions), restore afterwards */
+  var opened = [];
+  addEventListener("beforeprint", function () { document.querySelectorAll("details:not([open])").forEach(function (d) { d.open = true; opened.push(d); }); });
+  addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+})();
+</script>
+</body>
+</html>

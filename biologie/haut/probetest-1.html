@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Biologie 9 · Die Haut als Sinnesorgan</title>
+<style>
+:root{
+  --bg:#f5f8f2; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#dbe3d3;
+  --accent:#4d7c0f; --accent-soft:#eef6e0; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141a12; --card:#1d2419; --text:#e6eaec; --muted:#9fabb2; --line:#34402c;
+    --accent:#a3d65c; --accent-soft:#26331a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141a12; --card:#1d2419; --text:#e6eaec; --muted:#9fabb2; --line:#34402c;
+  --accent:#a3d65c; --accent-soft:#26331a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#365314,#4d7c0f 60%,#65a30d);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#15200b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#15200b}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#15200b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#15200b}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+}
+
+.lbl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:22px}
+.lbl-grid .row .q{flex:0 0 auto;font-weight:700}
+.wortliste{margin:6px 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:8px;font-size:.95rem}
+.gaptext{line-height:2;margin:6px 0 10px}
+.gap{display:inline-block;min-width:2.2em;padding:0 6px;border-bottom:2px solid var(--accent);font-weight:700;text-align:center}
+.fehlertext{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px}
+@media print{
+  .lbl-grid select,.sel-print-line select{display:none}
+  .lbl-grid .lines,.sel-print-line .lines{display:inline-block;width:11em;vertical-align:bottom}
+  .lbl-grid .lines span,.sel-print-line .lines span{height:1.4em}
+}
+
+:root{--s-horn:#d9a878;--s-epi:#f6d2b8;--s-epi-s:#b9805a;--s-der:#f9e0dc;--s-der-s:#d39b92;--s-fib:#e5b3aa;--s-sub:#fff4cf;--s-fat:#ffe7a1;--s-fat-s:#d8b14a;--s-hair:#4a3222;--s-folli:#e8b99b;--s-gland:#f3e3a0;--s-gland-s:#a88a1e;--s-muscle:#d8706a;--s-sweat:#9fc9e8;--s-sweat-s:#2f6db3;--s-art:#d62828;--s-ven:#3a5fcd;--s-nerve:#c99a06;--s-corp:#fde68a;--s-corp-s:#a16207;--s-cold:#2563eb;--s-warm:#dc2626;--s-lead:#3a4150;--s-badge:#ffffff;--s-badge-t:#1f2430;--s-hl:#f59e0b;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s-horn:#8a6440;--s-epi:#7a5038;--s-epi-s:#d9a27c;--s-der:#5a3a3a;--s-der-s:#c98d84;--s-fib:#7b5250;--s-sub:#4a4024;--s-fat:#6b5a28;--s-fat-s:#d8b14a;--s-hair:#e5d3c2;--s-folli:#8a5a40;--s-gland:#6b5e22;--s-gland-s:#e8d26a;--s-muscle:#e08a84;--s-sweat:#2a4a6a;--s-sweat-s:#8ec5f5;--s-art:#f87171;--s-ven:#7fa2f5;--s-nerve:#f5c518;--s-corp:#7a6420;--s-corp-s:#fde68a;--s-cold:#60a5fa;--s-warm:#f87171;--s-lead:#c9ced8;--s-badge:#1d2419;--s-badge-t:#eef1f4;--s-hl:#fbbf24;}}
+:root[data-theme="dark"]{--s-horn:#8a6440;--s-epi:#7a5038;--s-epi-s:#d9a27c;--s-der:#5a3a3a;--s-der-s:#c98d84;--s-fib:#7b5250;--s-sub:#4a4024;--s-fat:#6b5a28;--s-fat-s:#d8b14a;--s-hair:#e5d3c2;--s-folli:#8a5a40;--s-gland:#6b5e22;--s-gland-s:#e8d26a;--s-muscle:#e08a84;--s-sweat:#2a4a6a;--s-sweat-s:#8ec5f5;--s-art:#f87171;--s-ven:#7fa2f5;--s-nerve:#f5c518;--s-corp:#7a6420;--s-corp-s:#fde68a;--s-cold:#60a5fa;--s-warm:#f87171;--s-lead:#c9ced8;--s-badge:#1d2419;--s-badge-t:#eef1f4;--s-hl:#fbbf24;}
+.figwrap{margin:.6rem 0}
+.figwrap > svg{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+/* small screens: bigger number badges so they stay readable and tappable */
+@media (max-width:620px){.skin .badge circle{r:19.5px}.skin .badge text{font-size:23px}.skin .lead{stroke-width:2}}
+.skin .l-epi{fill:var(--s-epi);stroke:var(--s-epi-s);stroke-width:1.5}
+.skin .l-horn{fill:var(--s-horn)}
+.skin .flake{fill:none;stroke:var(--s-horn);stroke-width:3;stroke-linecap:round}
+.skin .l-der{fill:var(--s-der)}
+.skin .fibre{fill:none;stroke:var(--s-fib);stroke-width:2}
+.skin .l-sub{fill:var(--s-sub)}
+.skin .fat circle{fill:var(--s-fat);stroke:var(--s-fat-s);stroke-width:1.2}
+.skin .shaft{fill:none;stroke:var(--s-hair);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.skin .folli{fill:var(--s-folli);stroke:var(--s-epi-s);stroke-width:1}
+.skin .bulb{fill:var(--s-folli);stroke:var(--s-hair);stroke-width:2}
+.skin .papilla{fill:var(--s-art);opacity:.7}
+.skin .gland{fill:var(--s-gland);stroke:var(--s-gland-s);stroke-width:1.5}
+.skin .gland-l{fill:none;stroke:var(--s-gland-s);stroke-width:1}
+.skin .muscle{fill:none;stroke:var(--s-muscle);stroke-width:7;stroke-linecap:round}
+.skin .muscle-l{fill:none;stroke:#fff;stroke-width:1;opacity:.7}
+.skin .duct{fill:none;stroke:var(--s-sweat-s);stroke-width:3.5}
+.skin .coil{fill:none;stroke:var(--s-sweat-s);stroke-width:5;stroke-linejoin:round}
+.skin .pore{fill:none;stroke:var(--s-sweat-s);stroke-width:2.5}
+.skin .art{fill:none;stroke:var(--s-art);stroke-width:6;stroke-linecap:round}
+.skin .ven{fill:none;stroke:var(--s-ven);stroke-width:6;stroke-linecap:round}
+.skin .cap{fill:none;stroke:var(--s-art);stroke-width:2.5}
+.skin .nerve{fill:none;stroke:var(--s-nerve);stroke-width:7;stroke-linecap:round}
+.skin .nerve-f{fill:none;stroke:var(--s-nerve);stroke-width:2.6;stroke-linecap:round}
+.skin .tip-c{fill:var(--s-cold)}.skin .tip-w{fill:var(--s-warm)}
+.skin .corp{fill:var(--s-corp);stroke:var(--s-corp-s);stroke-width:1.5}
+.skin .corp-l{fill:none;stroke:var(--s-corp-s);stroke-width:1}
+.skin .disc{fill:var(--s-nerve)}
+.skin .merkel{fill:var(--s-corp);stroke:var(--s-corp-s);stroke-width:1.2}
+.skin .lam{fill:var(--s-corp);stroke:var(--s-corp-s);stroke-width:1.3;fill-opacity:.55}
+.skin .lam-c{fill:var(--s-nerve);fill-opacity:1}
+.skin .hit{fill:transparent;stroke:transparent;stroke-width:16;pointer-events:all}
+.skin .leads{pointer-events:none}
+.skin .lead{stroke:var(--s-lead);stroke-width:1.4}
+.skin .dot{fill:var(--s-lead)}
+.skin .badge circle{fill:var(--s-badge);stroke:var(--s-lead);stroke-width:2}
+.skin .badge text{fill:var(--s-badge-t);font:700 17px system-ui,sans-serif;text-anchor:middle}
+@media print{.figwrap > svg{max-width:16cm}}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Biologie</a> › <a href="./">Die Haut als Sinnesorgan</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Biologie Klasse 9</h1>
+  <p>Probe-Leistungskontrolle: Aufbau und Aufgaben der Haut, Sinneskörperchen, Tastsinn</p>
+</div></header>
+
+<main>
+<section id="probetest">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 14 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite alles direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <p class="screen-only" style="margin:.5rem 0 0"><strong>Hinweis:</strong> Ein Teil des Stoffs war noch nicht im Unterricht (Vorgriff nach Lehrplan).</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="14" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="4">
+    <h3>Aufgabe 1 – Die Haut beschriften <span class="pkt">(4 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Beschrifte</strong> die Abbildung: Wähle zu jeder Nummer den passenden Begriff. <em>(4 P.)</em></p><div class="figwrap"><svg class="skin" id="a1-svg" viewBox="0 0 640 430" role="img" aria-labelledby="a1-svg-t"><title id="a1-svg-t">Querschnitt durch die Haut mit Nummern (ohne Beschriftung)</title>
+  <g class="part z-u" data-part="unterhaut"><rect class="l-sub" x="100" y="322" width="440" height="98"/><g class="fat"><circle cx="116" cy="338" r="12.5"/><circle cx="144" cy="338" r="12.5"/><circle cx="172" cy="338" r="12.5"/><circle cx="200" cy="338" r="12.5"/><circle cx="228" cy="338" r="12.5"/><circle cx="256" cy="338" r="12.5"/><circle cx="284" cy="338" r="12.5"/><circle cx="312" cy="338" r="12.5"/><circle cx="340" cy="338" r="12.5"/><circle cx="368" cy="338" r="12.5"/><circle cx="396" cy="338" r="12.5"/><circle cx="480" cy="338" r="12.5"/><circle cx="508" cy="338" r="12.5"/><circle cx="130" cy="364" r="12.5"/><circle cx="158" cy="364" r="12.5"/><circle cx="186" cy="364" r="12.5"/><circle cx="214" cy="364" r="12.5"/><circle cx="242" cy="364" r="12.5"/><circle cx="270" cy="364" r="12.5"/><circle cx="298" cy="364" r="12.5"/><circle cx="326" cy="364" r="12.5"/><circle cx="354" cy="364" r="12.5"/><circle cx="382" cy="364" r="12.5"/><circle cx="494" cy="364" r="12.5"/><circle cx="522" cy="364" r="12.5"/><circle cx="116" cy="390" r="12.5"/><circle cx="144" cy="390" r="12.5"/><circle cx="172" cy="390" r="12.5"/><circle cx="200" cy="390" r="12.5"/><circle cx="228" cy="390" r="12.5"/><circle cx="256" cy="390" r="12.5"/><circle cx="284" cy="390" r="12.5"/><circle cx="312" cy="390" r="12.5"/><circle cx="340" cy="390" r="12.5"/><circle cx="368" cy="390" r="12.5"/><circle cx="396" cy="390" r="12.5"/><circle cx="424" cy="390" r="12.5"/><circle cx="480" cy="390" r="12.5"/><circle cx="508" cy="390" r="12.5"/></g></g>
+  <g class="part z-l" data-part="lederhaut"><rect class="l-der" x="100" y="100" width="440" height="222"/><path class="fibre" d="M110 160 Q160 150 200 170 M240 150 Q300 140 360 160 M380 140 Q440 130 470 150 M120 205 Q170 195 230 212 M300 196 Q360 186 420 200 M110 262 Q200 252 260 266 M300 270 Q380 258 470 268"/></g>
+  <g class="part z-o" data-part="oberhaut"><path class="l-epi" d="M100 70 H540 V105.0 L540 105.0 L536 106.4 L532 110.3 L528 115.3 L524 119.9 L520 122.6 L516 122.6 L512 119.9 L508 115.3 L504 110.3 L500 106.4 L496 105.0 L492 106.4 L488 110.3 L484 115.3 L480 119.9 L476 122.6 L472 122.6 L468 119.9 L464 115.3 L460 110.3 L456 106.4 L452 105.0 L448 106.4 L444 110.3 L440 115.3 L436 119.9 L432 122.6 L428 122.6 L424 119.9 L420 115.3 L416 110.3 L412 106.4 L408 105.0 L404 106.4 L400 110.3 L396 115.3 L392 119.9 L388 122.6 L384 122.6 L380 119.9 L376 115.3 L372 110.3 L368 106.4 L364 105.0 L360 106.4 L356 110.3 L352 115.3 L348 119.9 L344 122.6 L340 122.6 L336 119.9 L332 115.3 L328 110.3 L324 106.4 L320 105.0 L316 106.4 L312 110.3 L308 115.3 L304 119.9 L300 122.6 L296 122.6 L292 119.9 L288 115.3 L284 110.3 L280 106.4 L276 105.0 L272 106.4 L268 110.3 L264 115.3 L260 119.9 L256 122.6 L252 122.6 L248 119.9 L244 115.3 L240 110.3 L236 106.4 L232 105.0 L228 106.4 L224 110.3 L220 115.3 L216 119.9 L212 122.6 L208 122.6 L204 119.9 L200 115.3 L196 110.3 L192 106.4 L188 105.0 L184 106.4 L180 110.3 L176 115.3 L172 119.9 L168 122.6 L164 122.6 L160 119.9 L156 115.3 L152 110.3 L148 106.4 L144 105.0 L140 106.4 L136 110.3 L132 115.3 L128 119.9 L124 122.6 L120 122.6 L116 119.9 L112 115.3 L108 110.3 L104 106.4 L100 105.0 Z"/><rect class="l-horn" x="100" y="70" width="440" height="11"/><path class="flake" d="M130 70 l14 -4 M250 70 l12 -3 M380 70 l14 -4"/></g>
+  <g class="part z-x" data-part="blutgefaesse"><path class="hit" d="M240 252 H540"/><path class="art" d="M240 250 C300 244 360 256 420 248 S500 252 540 248"/><path class="ven" d="M240 264 C300 270 360 258 420 266 S500 262 540 266"/><path class="cap" d="M358 250 V124 Q364 108 370 124 V264"/><path class="cap" d="M228 250 V128 Q234 112 240 128"/></g>
+  <g class="part z-x" data-part="nerv"><path class="hit" d="M250 236 H540"/><path class="nerve" d="M250 236 C320 232 400 240 540 234"/></g>
+  <g class="part z-x" data-part="haar"><path class="hit" d="M213 296 L186 8"/><path class="folli" d="M190 80 L202 286 L222 286 L210 80 Z"/><path class="shaft" d="M212 292 L200 70 L188 10"/><ellipse class="bulb" cx="212" cy="296" rx="15" ry="16"/><path class="papilla" d="M206 312 Q212 296 218 312 Z"/><path class="nerve-f" d="M250 236 C236 240 226 250 222 262 M222 262 C218 254 206 254 202 262"/></g>
+  <g class="part z-x" data-part="talgdruese"><path class="gland" d="M203 128 C190 118 166 120 164 136 C160 150 168 162 178 160 C170 170 182 182 194 172 C202 166 204 150 203 128 Z"/><path class="gland-l" d="M174 140 Q182 134 188 142 M176 156 Q186 150 194 158"/></g>
+  <g class="part z-x" data-part="haarmuskel"><path class="hit" d="M200 222 L124 116"/><path class="muscle" d="M200 222 C178 190 150 152 124 118"/><path class="muscle-l" d="M190 206 l6 -4 M174 184 l6 -4 M158 162 l6 -4 M142 140 l6 -4"/></g>
+  <g class="part z-x" data-part="schweissdruese"><path class="hit" d="M496.1 288 L495.1 284 L495.1 280 L496.1 276 L497.8 272 L500.0 268 L502.1 264 L503.9 260 L504.8 256 L504.9 252 L504.0 248 L502.3 244 L500.2 240 L498.0 236 L496.2 232 L495.2 228 L495.1 224 L495.9 220 L497.5 216 L499.7 212 L501.8 208 L503.7 204 L504.8 200 L505.0 196 L504.2 192 L502.6 188 L500.5 184 L498.3 180 L496.5 176 L495.3 172 L495.0 168 L495.7 164 L497.3 160 L499.3 156 L501.5 152 L503.4 148 L504.7 144 L505.0 140 L504.3 136 L502.8 132 L500.8 128 L498.6 124 L496.7 120 L495.4 116 L495.0 112 L495.6 108 L497.0 104 L499.0 100 L501.3 96 L503.2 92 L504.5 88 L505.0 84 L504.5 80 L503.1 76 L501.1 72"/><path class="duct" d="M496.1 288 L495.1 284 L495.1 280 L496.1 276 L497.8 272 L500.0 268 L502.1 264 L503.9 260 L504.8 256 L504.9 252 L504.0 248 L502.3 244 L500.2 240 L498.0 236 L496.2 232 L495.2 228 L495.1 224 L495.9 220 L497.5 216 L499.7 212 L501.8 208 L503.7 204 L504.8 200 L505.0 196 L504.2 192 L502.6 188 L500.5 184 L498.3 180 L496.5 176 L495.3 172 L495.0 168 L495.7 164 L497.3 160 L499.3 156 L501.5 152 L503.4 148 L504.7 144 L505.0 140 L504.3 136 L502.8 132 L500.8 128 L498.6 124 L496.7 120 L495.4 116 L495.0 112 L495.6 108 L497.0 104 L499.0 100 L501.3 96 L503.2 92 L504.5 88 L505.0 84 L504.5 80 L503.1 76 L501.1 72"/><path class="coil" d="M507.0 300.0 L507.4 302.5 L507.4 304.9 L506.8 307.1 L505.7 308.9 L504.1 310.4 L501.9 311.4 L499.4 311.9 L496.6 311.9 L493.6 311.4 L490.6 310.4 L487.7 308.9 L485.2 307.1 L483.2 304.9 L481.8 302.5 L481.1 300.0 L481.2 297.5 L482.1 295.1 L483.7 292.9 L486.1 291.1 L489.0 289.6 L492.4 288.6 L496.1 288.1 L499.9 288.1 L503.5 288.6 L506.9 289.6 L509.8 291.1 L512.1 292.9 L513.7 295.1 L514.5 297.5 L514.6 300.0 L513.8 302.5 L512.4 304.9 L510.4 307.1 L508.0 308.9 L505.2 310.4 L502.3 311.4 L499.4 311.9 L496.7 311.9 L494.2 311.4 L492.2 310.4 L490.7 308.9 L489.7 307.1 L489.2 304.9 L489.2 302.5 L489.7 300.0 L490.5 297.5 L491.5 295.1 L492.8 292.9 L494.1 291.1 L495.4 289.6 L496.6 288.6 L497.6 288.1 L498.4 288.1 L499.0 288.6 L499.3 289.6 L499.5 291.1 L499.4 292.9 L499.3 295.1 L499.1 297.5 L498.8 300.0 L498.5 302.5 L498.3 304.9 L498.2 307.1 L498.1 308.9 L498.0 310.4 L498.0 311.4 L498.0 311.9 L498.0 311.9 L497.9 311.4 L497.8 310.4 L497.6 308.9 L497.3 307.1 L497.0 304.9 L496.6 302.5 L496.2 300.0 L495.8 297.5 L495.6 295.1 L495.5 292.9 L495.6 291.1 L495.9 289.6 L496.5 288.6 L497.4 288.1 L498.6 288.1 L500.0 288.6 L501.6 289.6 L503.2 291.1 L504.8 292.9 L506.2 295.1 L507.5 297.5 L508.3 300.0"/><path class="pore" d="M492 66 Q500 76 508 66"/></g>
+  <g class="part z-s" data-part="tastkoerperchen"><ellipse class="hit" cx="276" cy="116" rx="12" ry="16"/><path class="nerve-f" d="M276 236 C278 190 274 160 276 128"/><ellipse class="corp" cx="276" cy="116" rx="7" ry="12"/><path class="corp-l" d="M270 110 H282 M269 116 H283 M270 122 H282"/></g>
+  <g class="part z-s" data-part="tastscheibe"><ellipse class="hit" cx="304" cy="120" rx="12" ry="9"/><path class="nerve-f" d="M304 236 C306 190 302 160 304 126"/><path class="disc" d="M294 124 Q304 116 314 124 Z"/><circle class="merkel" cx="304" cy="117" r="4.2"/></g>
+  <g class="part z-s" data-part="freieNerven"><path class="hit" d="M336 236 V84"/><path class="nerve-f" d="M336 236 C336 200 334 160 336 108 M336 108 L327 86 M336 108 L337 84 M336 108 L346 89"/></g>
+  <g class="part z-s" data-part="kaelte"><path class="hit" d="M411 236 V118"/><path class="nerve-f nerve-c" d="M411 236 C411 200 409 160 411 146 M411 146 L402 124 M411 146 L412 122 M411 146 L421 127"/><circle class="tip-c" cx="411" cy="124" r="4.5"/></g>
+  <g class="part z-s" data-part="waerme"><path class="hit" d="M452 236 V170"/><path class="nerve-f nerve-w" d="M452 236 C452 214 450 196 452 186 M452 186 L444 176 M452 186 L459 175"/><circle class="tip-w" cx="452" cy="178" r="4.5"/></g>
+  <g class="part z-s" data-part="lamellenkoerperchen"><ellipse class="hit" cx="440" cy="352" rx="22" ry="30"/><path class="nerve-f" d="M440 236 C444 270 436 300 440 330"/><ellipse class="lam" cx="440" cy="356" rx="17.68" ry="26"/><ellipse class="lam" cx="440" cy="356" rx="13.600000000000001" ry="20"/><ellipse class="lam" cx="440" cy="356" rx="9.520000000000001" ry="14"/><ellipse class="lam lam-c" cx="440" cy="356" rx="5.44" ry="8"/></g>
+  <g class="leads" aria-hidden="true"><line class="lead" x1="140" y1="26" x2="194" y2="36"/><circle class="dot" cx="194" cy="36" r="2.6"/><line class="lead" x1="40" y1="92" x2="114" y2="90"/><circle class="dot" cx="114" cy="90" r="2.6"/><line class="lead" x1="40" y1="146" x2="168" y2="146"/><circle class="dot" cx="168" cy="146" r="2.6"/><line class="lead" x1="40" y1="250" x2="114" y2="230"/><circle class="dot" cx="114" cy="230" r="2.6"/><line class="lead" x1="258" y1="26" x2="276" y2="112"/><circle class="dot" cx="276" cy="112" r="2.6"/><line class="lead" x1="600" y1="262" x2="532" y2="248"/><circle class="dot" cx="532" cy="248" r="2.6"/><line class="lead" x1="600" y1="318" x2="507" y2="300"/><circle class="dot" cx="507" cy="300" r="2.6"/><line class="lead" x1="40" y1="372" x2="118" y2="364"/><circle class="dot" cx="118" cy="364" r="2.6"/></g>
+  <g class="badge" data-part="haar" data-num="1" tabindex="0" role="button" aria-label="Nummer 1"><circle cx="140" cy="26" r="15"/><text x="140" y="27" dominant-baseline="central">1</text></g><g class="badge" data-part="oberhaut" data-num="2" tabindex="0" role="button" aria-label="Nummer 2"><circle cx="40" cy="92" r="15"/><text x="40" y="93" dominant-baseline="central">2</text></g><g class="badge" data-part="talgdruese" data-num="3" tabindex="0" role="button" aria-label="Nummer 3"><circle cx="40" cy="146" r="15"/><text x="40" y="147" dominant-baseline="central">3</text></g><g class="badge" data-part="lederhaut" data-num="4" tabindex="0" role="button" aria-label="Nummer 4"><circle cx="40" cy="250" r="15"/><text x="40" y="251" dominant-baseline="central">4</text></g><g class="badge" data-part="tastkoerperchen" data-num="5" tabindex="0" role="button" aria-label="Nummer 5"><circle cx="258" cy="26" r="15"/><text x="258" y="27" dominant-baseline="central">5</text></g><g class="badge" data-part="blutgefaesse" data-num="6" tabindex="0" role="button" aria-label="Nummer 6"><circle cx="600" cy="262" r="15"/><text x="600" y="263" dominant-baseline="central">6</text></g><g class="badge" data-part="schweissdruese" data-num="7" tabindex="0" role="button" aria-label="Nummer 7"><circle cx="600" cy="318" r="15"/><text x="600" y="319" dominant-baseline="central">7</text></g><g class="badge" data-part="unterhaut" data-num="8" tabindex="0" role="button" aria-label="Nummer 8"><circle cx="40" cy="372" r="15"/><text x="40" y="373" dominant-baseline="central">8</text></g>
+</svg></div>
+<p class="wortliste"><strong>Begriffe</strong> (nicht alle werden gebraucht): Blutgefäße · Haar · Haarmuskel · Lamellenkörperchen · Lederhaut · Nervenfaser · Oberhaut · Schweißdrüse · Talgdrüse · Tastkörperchen · Unterhaut</p><div class="lbl-grid"><div class="row auto-item" data-correct="Haar" data-solution="Haar"><label class="q" for="a1-1">Nr. 1</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Blutgefäße">Blutgefäße</option><option value="Haar">Haar</option><option value="Haarmuskel">Haarmuskel</option><option value="Lamellenkörperchen">Lamellenkörperchen</option><option value="Lederhaut">Lederhaut</option><option value="Nervenfaser">Nervenfaser</option><option value="Oberhaut">Oberhaut</option><option value="Schweißdrüse">Schweißdrüse</option><option value="Talgdrüse">Talgdrüse</option><option value="Tastkörperchen">Tastkörperchen</option><option value="Unterhaut">Unterhaut</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Oberhaut" data-solution="Oberhaut"><label class="q" for="a1-2">Nr. 2</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="Blutgefäße">Blutgefäße</option><option value="Haar">Haar</option><option value="Haarmuskel">Haarmuskel</option><option value="Lamellenkörperchen">Lamellenkörperchen</option><option value="Lederhaut">Lederhaut</option><option value="Nervenfaser">Nervenfaser</option><option value="Oberhaut">Oberhaut</option><option value="Schweißdrüse">Schweißdrüse</option><option value="Talgdrüse">Talgdrüse</option><option value="Tastkörperchen">Tastkörperchen</option><option value="Unterhaut">Unterhaut</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Talgdrüse" data-solution="Talgdrüse"><label class="q" for="a1-3">Nr. 3</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="Blutgefäße">Blutgefäße</option><option value="Haar">Haar</option><option value="Haarmuskel">Haarmuskel</option><option value="Lamellenkörperchen">Lamellenkörperchen</option><option value="Lederhaut">Lederhaut</option><option value="Nervenfaser">Nervenfaser</option><option value="Oberhaut">Oberhaut</option><option value="Schweißdrüse">Schweißdrüse</option><option value="Talgdrüse">Talgdrüse</option><option value="Tastkörperchen">Tastkörperchen</option><option value="Unterhaut">Unterhaut</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Lederhaut" data-solution="Lederhaut"><label class="q" for="a1-4">Nr. 4</label><span class="ctl"><select id="a1-4"><option value="">–</option><option value="Blutgefäße">Blutgefäße</option><option value="Haar">Haar</option><option value="Haarmuskel">Haarmuskel</option><option value="Lamellenkörperchen">Lamellenkörperchen</option><option value="Lederhaut">Lederhaut</option><option value="Nervenfaser">Nervenfaser</option><option value="Oberhaut">Oberhaut</option><option value="Schweißdrüse">Schweißdrüse</option><option value="Talgdrüse">Talgdrüse</option><option value="Tastkörperchen">Tastkörperchen</option><option value="Unterhaut">Unterhaut</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Tastkörperchen" data-solution="Tastkörperchen"><label class="q" for="a1-5">Nr. 5</label><span class="ctl"><select id="a1-5"><option value="">–</option><option value="Blutgefäße">Blutgefäße</option><option value="Haar">Haar</option><option value="Haarmuskel">Haarmuskel</option><option value="Lamellenkörperchen">Lamellenkörperchen</option><option value="Lederhaut">Lederhaut</option><option value="Nervenfaser">Nervenfaser</option><option value="Oberhaut">Oberhaut</option><option value="Schweißdrüse">Schweißdrüse</option><option value="Talgdrüse">Talgdrüse</option><option value="Tastkörperchen">Tastkörperchen</option><option value="Unterhaut">Unterhaut</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Blutgefäße" data-solution="Blutgefäße"><label class="q" for="a1-6">Nr. 6</label><span class="ctl"><select id="a1-6"><option value="">–</option><option value="Blutgefäße">Blutgefäße</option><option value="Haar">Haar</option><option value="Haarmuskel">Haarmuskel</option><option value="Lamellenkörperchen">Lamellenkörperchen</option><option value="Lederhaut">Lederhaut</option><option value="Nervenfaser">Nervenfaser</option><option value="Oberhaut">Oberhaut</option><option value="Schweißdrüse">Schweißdrüse</option><option value="Talgdrüse">Talgdrüse</option><option value="Tastkörperchen">Tastkörperchen</option><option value="Unterhaut">Unterhaut</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Schweißdrüse" data-solution="Schweißdrüse"><label class="q" for="a1-7">Nr. 7</label><span class="ctl"><select id="a1-7"><option value="">–</option><option value="Blutgefäße">Blutgefäße</option><option value="Haar">Haar</option><option value="Haarmuskel">Haarmuskel</option><option value="Lamellenkörperchen">Lamellenkörperchen</option><option value="Lederhaut">Lederhaut</option><option value="Nervenfaser">Nervenfaser</option><option value="Oberhaut">Oberhaut</option><option value="Schweißdrüse">Schweißdrüse</option><option value="Talgdrüse">Talgdrüse</option><option value="Tastkörperchen">Tastkörperchen</option><option value="Unterhaut">Unterhaut</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div><div class="row auto-item" data-correct="Unterhaut" data-solution="Unterhaut"><label class="q" for="a1-8">Nr. 8</label><span class="ctl"><select id="a1-8"><option value="">–</option><option value="Blutgefäße">Blutgefäße</option><option value="Haar">Haar</option><option value="Haarmuskel">Haarmuskel</option><option value="Lamellenkörperchen">Lamellenkörperchen</option><option value="Lederhaut">Lederhaut</option><option value="Nervenfaser">Nervenfaser</option><option value="Oberhaut">Oberhaut</option><option value="Schweißdrüse">Schweißdrüse</option><option value="Talgdrüse">Talgdrüse</option><option value="Tastkörperchen">Tastkörperchen</option><option value="Unterhaut">Unterhaut</option></select><div class="lines" aria-hidden="true"><span></span></div><span class="fb"></span></span></div></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><p><strong>(4 P.)</strong> 1 = Haar · 2 = Oberhaut · 3 = Talgdrüse · 4 = Lederhaut · 5 = Tastkörperchen · 6 = Blutgefäße · 7 = Schweißdrüse · 8 = Unterhaut</p><p class="hint">Je richtiger Beschriftung 0,5 P. Gleichwertig: Tastkörperchen = Meissner-Tastkörperchen, Lamellenkörperchen = Vater-Pacini-Körperchen, Haarmuskel = Haarbalgmuskel/Haaraufrichtemuskel, Nervenfaser = Nerv, Unterhaut = Unterhautfettgewebe.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="4">
+    <h3>Aufgabe 2 – Aufgaben der Haut <span class="pkt">(4 P.)</span></h3>
+    <div class="part"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jedem Beispiel die Aufgabe der Haut zu, die es zeigt. <em>(4 P.)</em></p><div class="row auto-item" data-correct="Schutz" data-solution="Schutz"><label class="q" for="a2-0">a) Die Hornschicht hält Krankheitserreger und Schmutz ab.</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="Schutz">Schutz</option><option value="Temperaturregelung">Temperaturregelung</option><option value="Sinnesorgan">Sinnesorgan</option><option value="Ausscheidung">Ausscheidung</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Temperaturregelung" data-solution="Temperaturregelung"><label class="q" for="a2-1">b) Bei Hitze werden die Blutgefäße der Haut weit – die Haut wird rot und gibt Wärme ab.</label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="Schutz">Schutz</option><option value="Temperaturregelung">Temperaturregelung</option><option value="Sinnesorgan">Sinnesorgan</option><option value="Ausscheidung">Ausscheidung</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Sinnesorgan" data-solution="Sinnesorgan"><label class="q" for="a2-2">c) Du spürst, wie eine Mücke auf deinem Arm landet.</label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="Schutz">Schutz</option><option value="Temperaturregelung">Temperaturregelung</option><option value="Sinnesorgan">Sinnesorgan</option><option value="Ausscheidung">Ausscheidung</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Ausscheidung" data-solution="Ausscheidung"><label class="q" for="a2-3">d) Mit dem Schweiß verlassen Wasser und Salze den Körper.</label><span class="ctl"><select id="a2-3"><option value="">–</option><option value="Schutz">Schutz</option><option value="Temperaturregelung">Temperaturregelung</option><option value="Sinnesorgan">Sinnesorgan</option><option value="Ausscheidung">Ausscheidung</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (4 P.)</summary><p><strong>(4 P.)</strong> a) Schutz · b) Temperaturregelung · c) Sinnesorgan · d) Ausscheidung <span class="hint">– je 1 P.</span></p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Welche Rezeptoren melden das? <span class="pkt">(3 P.)</span></h3>
+    <div class="part"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jedem Reiz die Rezeptoren zu, die ihn aufnehmen. Ein Begriff bleibt übrig. <em>(3 P.)</em></p><div class="row auto-item" data-correct="Kälterezeptoren" data-solution="Kälterezeptoren"><label class="q" for="a3-0">a) Ein kalter Wind kühlt die Haut deiner Wangen ab.</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="Tastkörperchen">Tastkörperchen</option><option value="freie Nervenendigungen">freie Nervenendigungen</option><option value="Kälterezeptoren">Kälterezeptoren</option><option value="Wärmerezeptoren">Wärmerezeptoren</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="freie Nervenendigungen" data-solution="freie Nervenendigungen"><label class="q" for="a3-1">b) Du stichst dich an einer Nadel – es tut weh.</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="Tastkörperchen">Tastkörperchen</option><option value="freie Nervenendigungen">freie Nervenendigungen</option><option value="Kälterezeptoren">Kälterezeptoren</option><option value="Wärmerezeptoren">Wärmerezeptoren</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Tastkörperchen" data-solution="Tastkörperchen"><label class="q" for="a3-2">c) Eine Feder streicht leicht über deine Fingerkuppe.</label><span class="ctl"><select id="a3-2"><option value="">–</option><option value="Tastkörperchen">Tastkörperchen</option><option value="freie Nervenendigungen">freie Nervenendigungen</option><option value="Kälterezeptoren">Kälterezeptoren</option><option value="Wärmerezeptoren">Wärmerezeptoren</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> a) Kälterezeptoren · b) freie Nervenendigungen (Schmerz) · c) Tastkörperchen <span class="hint">– je 1 P. (Wärmerezeptoren bleiben übrig.)</span></p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="2">
+    <h3>Aufgabe 4 – Blindenschrift <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a4"><label for="a4"><span class="afb" title="Anforderungsbereich">AFB II</span> Blinde Menschen lesen Blindenschrift (Brailleschrift) mit den Fingerkuppen. Die erhabenen Punkte liegen nur wenige Millimeter auseinander. <strong>Erkläre</strong>, warum man diese Schrift mit den Fingerkuppen ertasten kann, mit dem Rücken aber nicht. <em>(2 P.)</em></label><textarea id="a4" rows="5"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>(2 P.)</strong> In den Fingerkuppen liegen sehr viele Tastkörperchen dicht beieinander – zwei Punkte, die nur wenige Millimeter auseinanderliegen, reizen verschiedene Tastkörperchen und werden getrennt gespürt (1 P.). Am Rücken liegen die Tastpunkte weit auseinander. Mehrere nahe Punkte fühlen sich dort wie ein einziger an (1 P.).</p><p class="hint">Gleichwertig: Erklärung über den Zwei-Punkte-Abstand (Fingerkuppe wenige Millimeter, Rücken mehrere Zentimeter).</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="1">
+    <h3>Aufgabe 5 – Richtig oder falsch? <span class="pkt">(1 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(1 P.)</em></p><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">a) Die Unterhaut besteht vor allem aus Fettgewebe.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-0" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">b) Die Empfindung „kalt“ entsteht im Kälterezeptor der Haut.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-1" value="falsch"> falsch</label><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (1 P.)</summary><ul><li>a) <strong>richtig</strong> – Das Fett hält warm, polstert und speichert Energie.</li><li>b) <strong>falsch</strong> – Der Rezeptor erzeugt nur elektrische Impulse. Die Empfindung entsteht erst im Gehirn.</li></ul><p class="hint">Je 0,5 P.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>14</td><td>13–11</td><td>10–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Biologie</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
