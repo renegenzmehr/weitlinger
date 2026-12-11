@@ -1091,5 +1091,156 @@ window.__PRINCIPLES__ = {
 })();
 
 </script>
+<style>
+  /* print of the exercises (rules: lernseiten-werkzeuge/bauauftrag-lernseite.md): boxes or write-in lines
+     at the item, solutions collected at the end of each exercise */
+  .pex, .pex-opt, .pex-num { display: none; }
+  @media print {
+    .pex { display: block; }
+    h2, h3 { break-after: avoid; }
+    h2 { break-inside: avoid; }
+    .pex-opt, .pex-num { display: inline; }
+    .pex-hide, .print-only.pex-hide { display: none !important; }
+    select, span.ans, .sort-item .sol, .pex-off { display: none !important; }
+    .sort-item { break-inside: avoid; }
+    .sort-item .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.2rem; }
+    .sort-item .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important;
+      font-weight: 400 !important; box-shadow: none !important; }
+    .sort-item .sort-btns button::before { content: "☐ "; }
+    .pex-line { display: inline-block; min-width: 7em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: baseline; }
+    td .pex-line { min-width: 5em; }
+    .pex-opt { font-size: .88em; }
+    .pex-list { margin: .3rem 0; padding-left: 0; list-style: none; }
+    .pex-list li { margin: .15rem 0; break-inside: avoid; }
+    .pex-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+    .pex-q { break-inside: avoid; padding: .2rem 0; }
+    .pex-q p { margin: 0 0 .15rem; font-weight: 600; }
+    .pex-w { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    .pex-hint { margin: .3rem 0; font-size: .92rem; font-style: italic; break-after: avoid; }
+    .sol-sammel { margin: .5rem 0 .8rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    p.sol-sammel { break-before: avoid; }
+    div.sol-sammel { break-inside: auto; }
+    .sol-sammel p { margin: .15rem 0; }
+    ol.order > li::before { content: "___ "; }
+  }
+</style>
+<script>/* print view of the exercises; built once after the page scripts, screen unchanged (.pex is print-only) */
+(function () {
+  function q(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function abc(i) { return String.fromCharCode(97 + i); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function txt(e) { return e.textContent.replace(/\s+/g, " ").trim(); }
+  function node(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  // collected solutions: short ones in one line, long ones one per line
+  function sammel(parts, label) {
+    var long = parts.join("").replace(/<[^>]+>/g, "").length > 260;
+    if (!long) return node("p", "pex sol-sammel", "<strong>" + (label || (parts.length > 1 ? "Lösungen:" : "Lösung:")) + "</strong> " + parts.join(" · "));
+    return node("div", "pex sol-sammel", "<strong>" + (label || "Lösungen:") + "</strong>" + parts.map(function (p) { return "<p>" + p + "</p>"; }).join(""));
+  }
+  function after(ref, el) { ref.insertAdjacentElement("afterend", el); return el; }
+  // deterministic print-only mix (screen Math.random untouched); never the solved or the reversed order
+  function pmix(a, key) {
+    var h = 0; for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    var s = h || 1, b, n = 0;
+    function r() { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }
+    do {
+      b = a.slice();
+      for (var j = b.length - 1; j > 0; j--) { var k = Math.floor(r() * (j + 1)), t = b[j]; b[j] = b[k]; b[k] = t; }
+      n++;
+    } while (n < 50 && b.length > 2 && (b.every(function (x, i) { return x === a[i]; }) || b.every(function (x, i) { return x === a[a.length - 1 - i]; })));
+    return b;
+  }
+  // 1. choice items (☐ options): solutions of the group at its end
+  var groups = [];
+  q(".sort-item").forEach(function (it) { if (groups.indexOf(it.parentNode) < 0) groups.push(it.parentNode); });
+  groups.forEach(function (g) {
+    var parts = q(":scope > .sort-item", g).map(function (it, i) {
+      var p = it.querySelector("p"), m = p && txt(p).match(/^([a-z])\)/), sol = it.querySelector(".sol");
+      return (m ? m[1] : abc(i)) + ") " + (sol ? sol.innerHTML.trim() : esc(it.dataset.answer));
+    });
+    after(g, sammel(parts));
+  });
+  // 2. matching (left column numbered, right column lettered)
+  q(".match").forEach(function (m) {
+    var cols = q(".col", m); if (cols.length !== 2) return;
+    var L = q("button", cols[0]), R = q("button", cols[1]);
+    var html = '<p class="pex-hint">Schreibe zu jeder Nummer den passenden Buchstaben.</p><div class="pex-cols"><ol class="pex-list">' +
+      L.map(function (b, i) { return "<li>" + (i + 1) + ". " + esc(txt(b)) + ' <span class="pex-line" style="min-width:2.5em"></span></li>'; }).join("") +
+      '</ol><ul class="pex-list">' + R.map(function (b, i) { return "<li><b>" + abc(i).toUpperCase() + "</b> " + esc(txt(b)) + "</li>"; }).join("") + "</ul></div>";
+    var box = after(m, node("div", "pex", html));
+    var sol = L.map(function (b, i) { var j = R.findIndex(function (r) { return r.dataset.key === b.dataset.key; }); return (i + 1) + " → " + abc(j).toUpperCase(); });
+    after(box, sammel(sol));
+    var old = box.nextElementSibling.nextElementSibling;
+    if (old && old.classList.contains("print-only") && /^Zuordnung/.test(txt(old))) old.classList.add("pex-hide");
+  });
+  // 3. dropdown gaps built from [data-a] cells: write-in line, options, solutions at the end
+  var roots = [];
+  q("[data-a]").forEach(function (c) { if (!c.querySelector("select")) return; var r = c.closest("table, p, div"); if (roots.indexOf(r) < 0) roots.push(r); });
+  roots.forEach(function (root) {
+    var cells = q("[data-a]", root).filter(function (c) { return c.querySelector("select"); });
+    var opts = function (c) { return q("option", c.querySelector("select")).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; }); };
+    if (root.tagName === "TABLE") {
+      var head = root.rows[0].querySelector("th") ? root.rows[0] : null, seen = {}, lines = [];
+      cells.forEach(function (c) {
+        c.appendChild(node("span", "pex-line pex-opt", ""));
+        var o = (c.dataset.opts ? c.dataset.opts.split("|") : opts(c)).slice().sort(function (a, b) { return a.localeCompare(b, "de"); });
+        var k = (head ? txt(head.cells[c.cellIndex]) + ": " : "") + o.join(" · ");
+        if (!seen[k]) { seen[k] = 1; lines.push(k); }
+      });
+      var wrap = root.parentNode.classList.contains("table-wrap") ? root.parentNode : root;
+      wrap.parentNode.insertBefore(node("p", "pex pex-hint", "Zur Auswahl – " + esc(lines.join("; "))), wrap);
+      var sol = q("tr", root).filter(function (tr) { return tr.querySelector("[data-a]"); }).map(function (tr) {
+        return esc(txt(tr.cells[0])) + ": " + q("[data-a]", tr).map(function (c) { return esc(c.dataset.a); }).join(", ");
+      });
+      after(wrap, sammel(sol));
+    } else {
+      cells.forEach(function (c, i) {
+        c.insertBefore(node("span", "pex-num", "(" + (i + 1) + ") "), c.firstChild);
+        c.appendChild(node("span", "pex-line pex-opt", ""));
+        c.appendChild(node("span", "pex-opt", " (" + esc((c.dataset.opts ? c.dataset.opts.split("|") : opts(c)).join(" / ")) + ")"));
+      });
+      after(root, sammel(cells.map(function (c, i) { return "(" + (i + 1) + ") " + esc(c.dataset.a); })));
+    }
+  });
+  // 4. numeric tables: write-in line in the cell, solutions at the end
+  q("table.fill").forEach(function (t) {
+    var cells = q("td[data-num]", t); if (!cells.length) return;
+    cells.forEach(function (c) { var i = c.querySelector("input"); if (i) i.classList.add("pex-off"); c.appendChild(node("span", "pex-line pex-opt", "")); });
+    var wrap = t.parentNode.classList.contains("table-wrap") ? t.parentNode : t;
+    after(wrap, sammel(cells.map(function (c) { var i = c.querySelector("input"); return esc(i ? i.getAttribute("aria-label") : "") + ": " + c.dataset.num.replace(".", ","); })));
+  });
+  // 5. order lists with data-pos (order on screen is fixed): blanks for the number, solution at the end
+  q("ol.order").forEach(function (ol) {
+    var lis = q(":scope > li", ol).slice().sort(function (a, b) { return a.dataset.pos - b.dataset.pos; });
+    ol.parentNode.insertBefore(node("p", "pex pex-hint", "Nummeriere von alt (1) nach neu (" + lis.length + ")."), ol);
+    var ref = ol.nextElementSibling && ol.nextElementSibling.classList.contains("no-print") ? ol.nextElementSibling : ol;
+    after(ref, sammel([lis.map(function (li) { return li.dataset.pos + ". " + esc(txt(li.querySelector("span"))); }).join(" → ")], "Lösung:"));
+  });
+  // 6. tap-in-order pools (buttons with data-k = position): mixed list with blanks, solution at the end
+  q(".pbo-pool").forEach(function (pool) {
+    var items = q("button", pool).sort(function (a, b) { return a.dataset.k - b.dataset.k; }).map(function (b) { return txt(b); });
+    if (!items.length) return;
+    var box = pool.closest("div.no-print") || pool, old = box.nextElementSibling;
+    var html = '<p class="pex-hint">Nummeriere die Teile in einer typischen Reihenfolge.</p><ul class="pex-list">' +
+      pmix(items, items[0]).map(function (t) { return "<li>___ " + esc(t) + "</li>"; }).join("") + "</ul>";
+    var el = after(box, node("div", "pex", html));
+    after(el, sammel([items.map(function (t, i) { return (i + 1) + ". " + esc(t); }).join(" → ")], "Lösung:"));
+    if (old && old.classList.contains("print-only") && /nur am Bildschirm/.test(txt(old))) old.classList.add("pex-hide");
+  });
+  // 7. "Übungen mit Lösungen": questions with write-in lines, solutions collected at the end
+  var ds = q("#uebungen details");
+  if (ds.length) {
+    var html = "", sol = [];
+    ds.forEach(function (d) {
+      var s = d.querySelector("summary"), l = d.querySelector(".loesung"), m = txt(s).match(/^(\d+\.)/);
+      html += '<div class="pex-q"><p>' + s.innerHTML + "</p>" + new Array(5).join('<span class="pex-w"></span>') + "</div>";
+      sol.push((m ? m[1] + " " : "") + (l ? l.innerHTML.trim() : ""));
+      d.classList.add("pex-hide");
+    });
+    var box = after(ds[ds.length - 1], node("div", "pex", html));
+    after(box, node("div", "pex sol-sammel", "<strong>Lösungen:</strong>" + sol.map(function (p) { return "<p>" + p + "</p>"; }).join("")));
+  }
+})();
+</script>
 </body>
 </html>

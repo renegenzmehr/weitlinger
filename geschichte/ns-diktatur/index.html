@@ -1032,7 +1032,8 @@
   }
   function tick(now) {
     if (!playing) return;
-    T = Math.min(1, T + (now - last) / DUR); last = now;
+    // a frame timestamp may lie before the click time: never let T drop below 0
+    T = Math.max(0, Math.min(1, T + (now - last) / DUR)); last = now;
     show(T);
     if (T >= 1) { stop(); return; }
     requestAnimationFrame(tick);
