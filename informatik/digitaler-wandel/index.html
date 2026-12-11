@@ -203,6 +203,29 @@
     /* keep headings with the content that follows them */
     h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
     .timeline li { break-inside: avoid; }
+    /* druck-uebungen:start */
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-item .sol, .gap-text select, #fill-beruf select, #ean-ex input, #ean-ex .fb, .orderex .done-list, .pr-hide, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-gopts { font-size: .85rem; }
+    .pr-block { break-inside: avoid; }
+    .pr-block ul { margin: .3rem 0; padding-left: 0; list-style: none; }
+    .pr-block li { margin: .35rem 0; }
+    .pr-opts { font-size: .92rem; }
+    .pr-opts li { margin: .15rem 0 !important; }
+    .pr-box { display: inline-block; width: 1.6em; height: 1.4em; border: 1px solid #000; vertical-align: middle; margin-right: .5rem; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    .pr-draw { height: 15em; border: 1px solid #000; margin: .3rem 0 .9rem; break-inside: avoid; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; background: none; border-radius: 0; padding-left: 0; padding-right: 0; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    /* druck-uebungen:end */
   }
 </style>
 </head>
@@ -1107,6 +1130,84 @@
     sels.forEach(function (s) { var ok = s.value === s.dataset.correct; if (ok) r++; s.className = ok ? "ok" : "bad"; });
     document.getElementById("gap-iot-score").textContent = r + " von " + sels.length + " richtig" + (r === sels.length ? " 🎉" : "");
   });
+
+  // druck-uebungen:start
+  // ---------- print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  (function () {
+    function q(s, r) { return (r || document).querySelector(s); }
+    function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+    function byDe(a, b) { return a.localeCompare(b, "de"); }
+    function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+    function prBefore(ref, node) { ref.parentNode.insertBefore(node, ref); return node; }
+    function prHint(ref, text) { return prBefore(ref, prEl("p", "print-only pr-hint", "<em>" + text + "</em>")); }
+    function prSammel(ref, parts) {
+      return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.join(" · ")));
+    }
+    var L = "ABCDEFGHIJKL";
+    // sorting: options as boxes under every item, explanations collected after the group
+    qa(".sortex").forEach(function (box) {
+      var labels = box.dataset.labels.split("|");
+      prHint(box, "Kreuze bei jedem Beispiel die passende Antwort an.");
+      qa(".sort-item", box).forEach(function (it) {
+        prAfter(q(".sort-btns", it), prEl("div", "print-only pr-choice", labels.map(function (l) { return "<span>☐ " + esc(l) + "</span>"; }).join("")));
+      });
+      prSammel(box, qa(".sort-item", box).map(function (it) {
+        var m = q("p", it).textContent.match(/^([a-z])\)/);
+        return (m ? m[1] + ") " : "") + q(".sol", it).innerHTML;
+      }));
+    });
+    // order: the pool in its fixed mixed order with number boxes; the existing solution line closes the exercise
+    var ORD_HINT = { "ord-shop": "Nummeriere die Schritte in der Reihenfolge, in der sie im PAP stehen", "ord-tl": "Nummeriere die Ereignisse vom ältesten zum jüngsten" };
+    qa(".orderex").forEach(function (box) {
+      var btns = qa(".pool button", box), sol = q(".sol.print-only", box);
+      prBefore(sol, prEl("div", "print-only pr-block", "<p class=\"pr-hint\"><em>" + ORD_HINT[box.id] + " (1 bis " + btns.length + ").</em></p><ul>" +
+        btns.map(function (b) { return "<li><span class=\"pr-box\"></span>" + esc(b.textContent) + "</li>"; }).join("") + "</ul>"));
+      sol.classList.add("sol-sammel");
+      sol.insertAdjacentHTML("beforeend", " <br>Nummern von oben nach unten: " + btns.map(function (b) { return +b.dataset.pos + 1; }).join(" – "));
+    });
+    // fill-in table: letter line per row, lettered job list once under the table
+    (function () {
+      var sels = qa("#fill-beruf select"), wrap = q("#fill-beruf").parentNode, opts = JOBS.slice().sort(byDe);
+      prHint(wrap, "Schreibe zu jeder Tätigkeit den Buchstaben des passenden Berufs.");
+      sels.forEach(function (s, i) { s.insertAdjacentHTML("beforebegin", "<span class=\"print-only\"><b>" + (i + 1) + ".</b> <span class=\"pr-line\" style=\"min-width:3em\"></span></span>"); });
+      var list = prAfter(wrap, prEl("div", "print-only pr-block", "<ul class=\"pr-opts\">" + opts.map(function (o, i) { return "<li><b>" + L[i] + "</b> " + esc(o) + "</li>"; }).join("") + "</ul>"));
+      prSammel(list, sels.map(function (s, i) { var c = s.dataset.correct; return (i + 1) + ". " + L[opts.indexOf(c)] + " (" + esc(c) + ")"; }));
+    })();
+    // gap text: numbered write line plus the options of this gap; the existing solution line closes the exercise
+    (function () {
+      var gp = q("#gap-iot");
+      qa("select", gp).forEach(function (s, i) {
+        var opts = qa("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; }).sort(byDe);
+        s.insertAdjacentHTML("beforebegin", "<span class=\"print-only\"><b>(" + (i + 1) + ")</b> <span class=\"pr-line\"></span> <span class=\"pr-gopts\">(" + opts.map(esc).join(" / ") + ")</span></span>");
+      });
+      prHint(gp, "Schreibe in jede Lücke eines der Wörter in Klammern.");
+      var sol = gp.parentNode.querySelector("p.sol.print-only"), parts = sol.innerHTML.replace(/^Lösung:\s*/, "").split(" · ");
+      sol.innerHTML = "<strong>Lösungen:</strong> " + parts.map(function (p, i) { return "(" + (i + 1) + ") " + p; }).join(" · ");
+      sol.classList.add("sol-sammel");
+    })();
+    // check digit table: write lines instead of input fields, the solution box becomes the collected solution
+    (function () {
+      var wrap = q("#ean-ex").parentNode, det = wrap.nextElementSibling.nextElementSibling;
+      prHint(wrap, "Berechne für jede Nummer die Summe der Produkte und die Prüfziffer.");
+      qa("#ean-ex input").forEach(function (inp) { inp.insertAdjacentHTML("beforebegin", "<span class=\"print-only\"><span class=\"pr-line\" style=\"min-width:3em\"></span></span>"); });
+      det.classList.add("pr-hide");
+      prAfter(det, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong><p>" + q(".loesung", det).innerHTML + "</p>"));
+    })();
+    // exercises with solutions: write lines (drawing box for "Zeichne") under each question, solutions collected at the end
+    (function () {
+      var ds = qa("#uebungen details"), last = null;
+      ds.forEach(function (d) {
+        var draw = /Zeichne/.test(q("summary", d).textContent);
+        last = prAfter(d, draw ? prEl("div", "print-only pr-draw") : prEl("div", "print-only pr-write", "<span></span><span></span><span></span><span></span>"));
+      });
+      prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+        var m = q("summary", d).textContent.match(/^\s*(\d+)\./);
+        return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + q(".loesung", d).innerHTML + "</p>";
+      }).join("")));
+    })();
+  })();
+  // druck-uebungen:end
 
   // ---------- checklist with progress (per-viewer convenience only) ----------
   var boxes = document.querySelectorAll("#checklist input"), bar = document.getElementById("bar"), ptext = document.getElementById("ptext");

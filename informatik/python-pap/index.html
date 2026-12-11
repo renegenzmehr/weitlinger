@@ -255,6 +255,33 @@
     pre.out.err { color: #7f1d1d; }
     pre.out::before { color: #555; }
     .tr-prog[hidden] { display: none !important; }
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-item .sol, [data-predict] .sol, [data-predict] .fb, .bugcard .buginfo, #pz-built, #aendern details > .loesung, #uebungen details > .loesung { display: none !important; }
+    pre.bug .ln.ok, pre.bug .ln.bad { background: none; outline: none; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-ans { margin: .4rem 0 0; }
+    .pr-gopts { font-size: .85rem; }
+    .pr-block { break-inside: avoid; }
+    .pr-block ol, .pr-block ul { margin: .3rem 0; padding-left: 1.4rem; }
+    .pr-block li { margin: .35rem 0; }
+    .pr-block ul.pr-plain { list-style: none; padding-left: 0; }
+    .pr-block code.pr-codeline { white-space: pre; }
+    .pr-box { display: inline-block; width: 1.6em; height: 1.4em; border: 1px solid #000; vertical-align: middle; margin-right: .5rem; }
+    .pr-mrow { display: flex; align-items: center; gap: .8rem; break-inside: avoid; }
+    .pr-mrow svg { max-width: 260px; }
+    .pr-mopt pre { margin: .2rem 0; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    .pr-draw { height: 15em; border: 1px solid #000; margin: .3rem 0 .6rem; break-inside: avoid; }
+    #aendern details, #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; background: none; border-radius: 0; padding-left: 0; padding-right: 0; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
   }
 </style>
 </head>
@@ -1407,16 +1434,109 @@ Zahl: 3
   }
   $("#match-reset").addEventListener("click", mStart);
   mStart();
-  // print: pairs side by side
-  MP.forEach(function (m) {
-    var f = document.createElement("div"); f.className = "pair"; f.style.margin = ".4rem 0";
-    var a = document.createElement("figure"); a.appendChild(drawB(newSvg("sb"), m.sb));
-    var b = document.createElement("figure"); b.appendChild(m.pre.cloneNode(true));
-    f.appendChild(a); f.appendChild(b); $("#match-print").appendChild(f);
-  });
+  // print: numbered Scratch blocks with a write line, Python lines lettered in a fixed mixed order (solution: print block below)
+  var M_SHOWN = [3, 6, 1, 4, 0, 5, 2], M_L = "ABCDEFG";
+  (function () {
+    var mp = $("#match-print");
+    mp.className = "print-only pr-block";
+    mp.innerHTML = '<p class="pr-hint"><em>Schreibe zu jedem Scratch-Block den Buchstaben der passenden Python-Zeile.</em></p>';
+    var ol = document.createElement("ul"); ol.className = "pr-plain";
+    MP.forEach(function (m, i) {
+      var li = document.createElement("li"), row = document.createElement("div"); row.className = "pr-mrow";
+      row.innerHTML = "<b>" + (i + 1) + ".</b>";
+      row.appendChild(drawB(newSvg("sb"), m.sb));
+      row.insertAdjacentHTML("beforeend", '<span class="pr-line" style="min-width:3em"></span>');
+      li.appendChild(row); ol.appendChild(li);
+    });
+    mp.appendChild(ol);
+    var ul = document.createElement("ul"); ul.className = "pr-plain";
+    M_SHOWN.forEach(function (i, k) {
+      var li = document.createElement("li"); li.className = "pr-mopt"; li.innerHTML = "<b>" + M_L[k] + "</b>";
+      var c = MP[i].pre.cloneNode(true); c.removeAttribute("data-snippet"); c.removeAttribute("data-input"); c.removeAttribute("data-setup");
+      li.appendChild(c); ul.appendChild(li);
+    });
+    mp.appendChild(ul);
+  })();
 
   // ================= exercises: solution PAP =================
   papInto($("#ue1-pap"), "ue1", "Lösung: PAP gerade oder ungerade");
+
+  // ================= print: options with boxes / write lines, solutions collected at the end of each exercise =================
+  (function () {
+    var CHECK_ATTRS = ["id", "data-py", "data-expect", "data-expect-error", "data-ref", "data-expr", "data-kind", "data-input", "data-soll", "data-snippet", "data-setup", "data-gaps"];
+    function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+    function prBefore(ref, node) { ref.parentNode.insertBefore(node, ref); return node; }
+    function prHint(ref, text) { return prBefore(ref, prEl("p", "print-only pr-hint", "<em>" + text + "</em>")); }
+    // copy of a solution for the collected block: without ids and the data attributes the page checks rely on
+    function prCopy(node) {
+      var c = node.cloneNode(true);
+      [c].concat($$("*", c)).forEach(function (e) { CHECK_ATTRS.forEach(function (a) { e.removeAttribute(a); }); });
+      return c.innerHTML;
+    }
+    function prSammel(ref, parts) {
+      return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.join(" · ")));
+    }
+    function prSammelBlock(ref, parts) { return prAfter(ref, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + parts.map(function (p) { return "<p>" + p + "</p>"; }).join(""))); }
+    function letter(it) { var m = $("p", it).textContent.match(/^([a-z])\)/); return m ? m[1] + ") " : ""; }
+    // sorting groups: options as boxes under every item, explanations collected after the group
+    ["sym", "typ", "fa", "bt", "vc"].forEach(function (id) {
+      var root = document.getElementById(id), labels = root.getAttribute("data-labels").split("|");
+      prHint(root, "Kreuze die passende Antwort an.");
+      $$(".sort-item", root).forEach(function (it) {
+        prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", labels.map(function (l) { return "<span>☐ " + escH(l) + "</span>"; }).join("")));
+      });
+      prSammel(root, $$(".sort-item", root).map(function (it) { return letter(it) + prCopy($(".sol", it)); }));
+    });
+    // predict the output: write line in every card, solutions after the cards
+    var predict = $$("[data-predict]");
+    predict.forEach(function (card) { prAfter($("pre.py", card), prEl("p", "print-only pr-ans", "Ausgabe: <span class=\"pr-line\"></span>")); });
+    prSammel(predict[0].parentNode, predict.map(function (card) {
+      return $("h4", card).textContent.match(/^[a-z]\)/)[0] + " " + escH(card.getAttribute("data-answer"));
+    }));
+    // gap text: numbered write lines with the options; the existing solution block closes the exercise
+    (function () {
+      var sels = $$("#gaps select");
+      prAfter($("#gaps"), prEl("div", "print-only pr-block", "<p class=\"pr-hint\"><em>Schreibe in jede Lücke eines der Wörter in Klammern.</em></p><ul class=\"pr-plain\">" + sels.map(function (s) {
+        var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; }).sort(function (a, b) { return a.localeCompare(b, "de"); });
+        return "<li><b>" + s.getAttribute("data-gap").split(":")[1] + "</b> <span class=\"pr-line\"></span> <span class=\"pr-gopts\">(" + opts.map(escH).join(" / ") + ")</span></li>";
+      }).join("") + "</ul>"));
+      $("#gaps").parentNode.querySelector(".flow-ctl + .sol.print-only").classList.add("sol-sammel");
+    })();
+    // Parsons puzzle: lines in a fixed mixed order with number boxes, indentation kept
+    (function () {
+      var lines = $$("#pz-pool button").sort(function (a, b) { return a.getAttribute("data-i") - b.getAttribute("data-i"); }).map(function (b) { return b.getAttribute("data-line"); });
+      var shown = [2, 4, 1, 3, 0];
+      var sol = $("#pz-reset").parentNode.nextElementSibling;
+      prBefore($("#pz-reset").parentNode, prEl("div", "print-only pr-block", "<p class=\"pr-hint\"><em>Nummeriere die Zeilen in der richtigen Reihenfolge (1 bis " + lines.length + ").</em></p><ul class=\"pr-plain\">" +
+        shown.map(function (i) { return "<li><span class=\"pr-box\"></span><code class=\"pr-codeline\">" + escH(lines[i]) + "</code></li>"; }).join("") + "</ul>"));
+      sol.classList.add("sol-sammel");
+      sol.insertAdjacentHTML("afterbegin", "<p>Nummern von oben nach unten: " + shown.map(function (i) { return i + 1; }).join(" – ") + "</p>");
+    })();
+    // bug hunt: line number to write down, explanations after the programs
+    var bugs = $$(".bugcard");
+    bugs.forEach(function (card) { prAfter($("pre.bug", card), prEl("p", "print-only pr-ans", "Fehlerhafte Zeile: <span class=\"pr-line\" style=\"min-width:3em\"></span>")); });
+    prHint(bugs[0].parentNode, "Schreibe in jedem Programm die Nummer der Zeile auf, die du ändern musst.");
+    prSammelBlock(bugs[0].parentNode, bugs.map(function (card) { return "<b>" + $("h4", card).textContent.match(/^[a-z]\)/)[0] + "</b> " + prCopy($(".buginfo", card)); }));
+    // matching: solution after the print block
+    prSammel($("#match-print"), MP.map(function (m, i) { return (i + 1) + " – " + M_L[M_SHOWN.indexOf(i)]; }));
+    // tasks with details solutions: write lines (drawing box for "Zeichne") under each task, solutions collected at the end
+    function writeTasks(sel) {
+      var ds = $$(sel), last = null;
+      ds.forEach(function (d) {
+        var s = $("summary", d).textContent, ref = d;
+        if (/Zeichne/.test(s)) ref = prAfter(ref, prEl("div", "print-only pr-draw"));
+        var n = /Zeichne|Schreibe|Übersetze|Ändere/.test(s) ? 6 : 4;
+        last = prAfter(ref, prEl("div", "print-only pr-write", new Array(n + 1).join("<span></span>")));
+      });
+      prSammelBlock(last, ds.map(function (d) {
+        var m = $("summary", d).textContent.match(/^\s*([0-9]+\.|[a-z]\))/);
+        return "<b>" + (m ? m[1] : "") + "</b> " + prCopy($(".loesung", d));
+      }));
+    }
+    writeTasks("#aendern details");
+    writeTasks("#uebungen details");
+  })();
 
   // ================= checklist with progress (per-viewer convenience only) =================
   var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "informatik9-python-pap-check", saved = [];

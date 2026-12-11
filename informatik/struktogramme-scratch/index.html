@@ -223,6 +223,35 @@
     .tracewrap { max-height: none; overflow: visible; }
     .gal-print { display: block; }
     .gal, #gal-info { display: none; }
+    /* druck-uebungen:start */
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-item .sol, .lese .sol, .lese .fb, #puz-script, #uebungen details > .loesung { display: none !important; }
+    .pr-material svg { display: block; max-width: 100%; height: auto; margin: .3rem 0; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-ans { margin: .4rem 0 0; }
+    .pr-gopts { font-size: .85rem; }
+    .pr-block { break-inside: avoid; }
+    .pr-block ol, .pr-block ul { margin: .3rem 0; padding-left: 1.4rem; }
+    .pr-block li { margin: .35rem 0; }
+    .pr-block ul.pr-plain { list-style: none; padding-left: 0; }
+    .pr-box { display: inline-block; width: 1.6em; height: 1.4em; border: 1px solid #000; vertical-align: middle; margin-right: .5rem; }
+    .pr-mrow { display: flex; align-items: center; gap: .8rem; break-inside: avoid; }
+    .pr-mrow svg, .pr-mopt svg { display: block; max-width: 260px; height: auto; }
+    .pr-mopt { display: flex; align-items: flex-start; gap: .6rem; break-inside: avoid; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    .pr-draw { height: 15em; border: 1px solid #000; margin: .3rem 0 .9rem; break-inside: avoid; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; background: none; border-radius: 0; padding-left: 0; padding-right: 0; }
+    .sol-sammel p { margin: .25rem 0; }
+    .sol-sammel svg { display: block; max-width: 320px; height: auto; margin: .3rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    /* druck-uebungen:end */
   }
 </style>
 </head>
@@ -1067,6 +1096,86 @@
       { k: "st", c: "se", p: ["frage", N("Passwort?"), "und warte"] }] },
     { k: "st", c: "lk", p: ["sage", N("Willkommen!")] }]);
   drawS($("#u7"), [A("Eingabe: antwort"), { t: "while", s: "solange antwort ≠ 1234", body: [A("Ausgabe: „Falsch!“"), A("Eingabe: antwort")] }, A("Ausgabe: „Willkommen!“")], 300);
+
+  // druck-uebungen:start
+  // ================= print: options with boxes / write lines, solutions collected at the end of each exercise =================
+  (function () {
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+    function prBefore(ref, node) { ref.parentNode.insertBefore(node, ref); return node; }
+    function prHint(ref, text) { return prBefore(ref, prEl("p", "print-only pr-hint", "<em>" + text + "</em>")); }
+    // copy of a solution for the collected block, without ids
+    function prCopy(node) { var c = node.cloneNode(true); [c].concat($$("[id]", c)).forEach(function (e) { e.removeAttribute("id"); }); return c.innerHTML; }
+    function prSammel(ref, parts) {
+      return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.join(" · ")));
+    }
+    function letter(it) { var m = $("p", it).textContent.match(/^([a-z])\)/); return m ? m[1] + ") " : ""; }
+    // sorting groups: options as boxes under every item, explanations collected after the group
+    ["eig", "sig"].forEach(function (id) {
+      var root = document.getElementById(id), labels = root.getAttribute("data-labels").split("|");
+      prHint(root, "Kreuze die passende Antwort an.");
+      $$(".sort-item", root).forEach(function (it) {
+        prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", labels.map(function (l) { return "<span>☐ " + esc(l) + "</span>"; }).join("")));
+      });
+      prSammel(root, $$(".sort-item", root).map(function (it) { return letter(it) + prCopy($(".sol", it)); }));
+    });
+    // predict the output: write line in every card, solutions after the cards
+    var lese = $$(".lese .card");
+    lese.forEach(function (card) { prAfter($("svg.sg", card), prEl("p", "print-only pr-ans", "Ausgabe: <span class=\"pr-line\"></span>")); });
+    prSammel(lese[0].parentNode, lese.map(function (card) {
+      return $("h4", card).textContent.match(/^[a-z]\)/)[0] + " " + $(".sol", card).innerHTML.replace(/^<strong>Lösung:<\/strong>\s*/, "");
+    }));
+    // matching: numbered structograms with a write line, Scratch blocks lettered in a fixed mixed order
+    (function () {
+      var shown = [4, 1, 5, 0, 3, 2], L = "ABCDEF";
+      var box = prAfter($("#match-reset").parentNode, prEl("div", "print-only pr-block", "<p class=\"pr-hint\"><em>Schreibe zu jedem Struktogramm den Buchstaben des passenden Scratch-Blocks.</em></p>"));
+      var ol = prEl("ul", "pr-plain");
+      MP.forEach(function (m, i) {
+        var li = document.createElement("li"), row = prEl("div", "pr-mrow", "<b>" + (i + 1) + ".</b>");
+        row.appendChild(drawS(newSvg("sg"), m.sg, 290));
+        row.insertAdjacentHTML("beforeend", "<span class=\"pr-line\" style=\"min-width:3em\"></span>");
+        li.appendChild(row); ol.appendChild(li);
+      });
+      box.appendChild(ol);
+      var ul = prEl("ul", "pr-plain");
+      shown.forEach(function (i, k) { var li = prEl("li", "pr-mopt", "<b>" + L[k] + "</b>"); li.appendChild(drawB(newSvg("sb"), MP[i].sb)); ul.appendChild(li); });
+      box.appendChild(ul);
+      prSammel(box, MP.map(function (m, i) { return (i + 1) + " – " + L[shown.indexOf(i)]; }));
+    })();
+    // puzzle: blocks in a fixed mixed order with number boxes; the existing solution line closes the exercise
+    (function () {
+      var shown = [3, 0, 5, 1, 4, 2], sol = $("#puz-reset").parentNode.nextElementSibling;
+      prBefore($("#puz-reset").parentNode, prEl("div", "print-only pr-block", "<p class=\"pr-hint\"><em>Nummeriere die Blöcke in der richtigen Reihenfolge (1 bis " + PZ.length + ").</em></p><ul class=\"pr-plain\">" +
+        shown.map(function (i) { return "<li><span class=\"pr-box\"></span>" + esc(PZ[i].t) + "</li>"; }).join("") + "</ul>"));
+      sol.classList.add("sol-sammel");
+      sol.insertAdjacentHTML("beforeend", "<br>Nummern von oben nach unten: " + shown.map(function (i) { return i + 1; }).join(" – "));
+    })();
+    // gaps: numbered write lines with the options; the existing solution line closes the exercise
+    (function () {
+      var sels = $$("#gaps select");
+      prAfter($("#gaps"), prEl("div", "print-only pr-block", "<p class=\"pr-hint\"><em>Schreibe in jede Lücke den passenden Inhalt aus den Klammern.</em></p><ul class=\"pr-plain\">" + sels.map(function (s) {
+        var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; }).sort(function (a, b) { return a.localeCompare(b, "de"); });
+        return "<li><b>" + s.parentNode.textContent.trim().charAt(0) + "</b> <span class=\"pr-line\" style=\"min-width:12em\"></span> <span class=\"pr-gopts\">(" + opts.map(esc).join(" / ") + ")</span></li>";
+      }).join("") + "</ul>"));
+      $("#gaps").parentNode.querySelector("#gaps ~ .flow-ctl + .sol.print-only").classList.add("sol-sammel");
+    })();
+    // exercises with solutions: drawing box or write lines under each question, solutions collected at the end
+    (function () {
+      var ds = $$("#uebungen details"), last = null;
+      ds.forEach(function (d) {
+        var draw = /Zeichne|Übersetze/.test($("summary", d).textContent), ref = d;
+        // task material inside the closed details (task 7: Scratch script) is printed as its own block
+        $$(".loesung", d).filter(function (l) { return /display:\s*block/.test(l.getAttribute("style") || ""); }).forEach(function (l) { ref = prAfter(ref, prEl("div", "print-only pr-material", prCopy(l))); });
+        last = prAfter(ref, draw ? prEl("div", "print-only pr-draw") : prEl("div", "print-only pr-write", "<span></span><span></span><span></span><span></span>"));
+      });
+      prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+        var m = $("summary", d).textContent.match(/^\s*(\d+)\./), ls = $$(".loesung", d).filter(function (l) { return !/display:\s*block/.test(l.getAttribute("style") || ""); });
+        return "<div><b>" + (m ? m[1] + "." : "") + "</b> " + ls.map(prCopy).join(" ") + "</div>";
+      }).join("")));
+    })();
+  })();
+  // druck-uebungen:end
 
   // ================= checklist with progress (per-viewer convenience only) =================
   var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "informatik9-struktogramme-check", saved = [];
