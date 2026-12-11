@@ -176,9 +176,34 @@
     section { break-inside: auto; }
     figure, .box, table, .calc { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
-    .sol, .ans { display: inline !important; }
+    h2, h3, h4 { break-after: avoid; break-inside: avoid; }
+    /* exercises on paper: boxes or write lines, solutions collected at the end of each exercise (never at the item) */
+    .sort-item .sol, .ans, #fz select, #gap select, #uebungen details .loesung { display: none !important; }
+    .print-only { display: block !important; }
+    b.print-only, span.print-only { display: inline !important; }
+    .sort-item { break-inside: avoid; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    span.gap-line { display: inline-block !important; min-width: 7.5em; border-bottom: 1px solid #000; height: 1.1em; vertical-align: baseline; }
+    .fill td span.gap-line { display: block !important; width: 100%; min-width: 0; height: 1.5em; }
+    .gap-opts { font-size: .85em; }
+    .ord-box { white-space: nowrap; }
+    .ord-box i { display: inline-block; width: 2.2em; border-bottom: 1px solid #000; height: 1.1em; }
+    .pr-hint { margin: .2rem 0 .3rem; break-after: avoid; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .88rem; line-height: 1.4; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel > div { margin: .15rem 0; break-inside: avoid; }
+    #uebungen > p { break-after: avoid; }
+    #uebungen details:first-of-type { break-before: avoid; }
+    .sol-sammel.lang > strong { display: block; break-after: avoid; }
+    .sol-sammel .calc { margin: .1rem 0 .4rem; padding: 0; border: 0; }
+    .sol-sammel .calc p { margin: 0; }
     .anim { border: none; padding: 0; }
   }
+  .print-only { display: none; }
 </style>
 </head>
 <body>
@@ -1001,6 +1026,74 @@
       Array.prototype.forEach.call(list.children, function (li, i) { var ok = +li.dataset.pos === i + 1; li.classList.toggle("ok", ok); li.classList.toggle("bad", !ok); if (ok) r++; });
       $("ord-score").textContent = r + " von 6 an der richtigen Stelle" + (r === 6 ? " 🎉" : "");
     });
+  })();
+
+  // ---------- Print: boxes / write lines, solutions collected at the end of each exercise ----------
+  // Built once at load; every node is .print-only (hidden on screen).
+  (function () {
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function after(ref, el) { ref.parentNode.insertBefore(el, ref.nextSibling); return el; }
+    function hint(before, text) { before.parentNode.insertBefore(mk("p", "print-only pr-hint", "<em>" + text + "</em>"), before); }
+    function sammel(ref, lines, cls) { return after(ref, mk("div", "print-only sol-sammel" + (cls ? " " + cls : ""), "<strong>Lösungen:</strong>" + lines.map(function (l) { return "<div>" + l + "</div>"; }).join(""))); }
+    function wrap(t) { return t.closest(".table-wrap") || t; }
+    function choiceLine(it, lab) {
+      var sol = it.querySelector(".sol"), ans = it.dataset.answer;
+      var named = sol.textContent.trim().toLowerCase().indexOf(ans.split(",")[0].toLowerCase()) === 0;
+      return (lab ? "<b>" + lab + "</b> " : "") + (named ? "" : "<strong>" + ans + "</strong> – ") + sol.innerHTML;
+    }
+    // numeric tables: the inputs stay as write fields, the values go to the solution block
+    function numLines(t) {
+      var ths = t.querySelectorAll("tr:first-child th");
+      return Array.prototype.map.call(t.querySelectorAll("td[data-num]"), function (c) {
+        var h = ths[c.cellIndex].textContent.trim(), m = h.match(/^(.*) in (\S+)$/), v = c.dataset.num.replace(".", ",");
+        return "Zeile " + c.parentNode.rowIndex + ": " + (m ? m[1] + " = " + v + " " + m[2] : h + " = " + v);
+      });
+    }
+    // symbols and units: write line per cell, one option list per column
+    var fz = $("fz");
+    Array.prototype.forEach.call(fz.querySelectorAll("td[data-a]"), function (c) { c.insertBefore(mk("span", "print-only gap-line"), c.firstChild); });
+    hint(wrap(fz), "Trage Formelzeichen und Einheit ein. Formelzeichen zur Auswahl: " + SYM.join(", ") + ". Einheiten zur Auswahl: " + UNI.join(", ") + ".");
+    sammel(wrap(fz), Array.prototype.slice.call(fz.rows, 1).map(function (r) { return "<b>" + r.cells[0].textContent + ":</b> " + r.cells[1].dataset.a + ", " + r.cells[2].dataset.a; }));
+    // order: place number per step, correct order in the solution block
+    var ord = $("ord");
+    Array.prototype.forEach.call(ord.children, function (li) { li.appendChild(mk("span", "print-only ord-box", "Platz <i></i>")); });
+    hint(ord, "Schreibe hinter jeden Schritt seinen Platz (1 bis 6).");
+    sammel(ord, Array.prototype.slice.call(ord.children).sort(function (a, b) { return a.dataset.pos - b.dataset.pos; }).map(function (li) { return "<b>" + li.dataset.pos + ".</b> " + li.querySelector("span").textContent; }));
+    // measurement series: quotient per row, then the yes/no question
+    var mr = $("mr"), mrIt = wrap(mr).parentNode.querySelector(".sort-item");
+    hint(wrap(mr), "Berechne für jede Zeile U / I und trage das Ergebnis in Ω ein. Kreuze dann die passende Antwort an.");
+    sammel(mrIt, numLines(mr).concat([choiceLine(mrIt)]));
+    // gap text: write line plus the options of each gap
+    var gap = $("gap"), gl = [];
+    Array.prototype.forEach.call(gap.querySelectorAll("span[data-a]"), function (c, i) {
+      c.insertBefore(mk("span", "print-only gap-opts", " (" + c.dataset.opts.split("|").slice().sort().join(" / ") + ")"), c.firstChild);
+      c.insertBefore(mk("span", "print-only gap-line"), c.firstChild);
+      c.insertBefore(mk("b", "print-only", (i + 1) + " "), c.firstChild);
+      gl.push("<b>" + (i + 1) + "</b> " + c.dataset.a);
+    });
+    hint(gap, "Schreibe in jede Lücke das passende Wort aus der Klammer.");
+    sammel(gap, gl);
+    // true / false
+    var tf = $("tf");
+    hint(tf, "Kreuze bei jeder Aussage die passende Antwort an.");
+    sammel(tf, Array.prototype.map.call(tf.querySelectorAll(".sort-item"), function (it) { return choiceLine(it, it.querySelector("p").textContent.match(/^[a-z]\)/)[0]); }));
+    // transformer values
+    var tt = $("tt");
+    hint(wrap(tt), "Ergänze die fehlenden Werte (unbelasteter, idealer Transformator).");
+    sammel(wrap(tt), numLines(tt));
+    // collected questions: write lines under each question, all solutions at the end of the section
+    var dets = Array.prototype.slice.call(document.querySelectorAll("#uebungen details")), lines = [];
+    dets.forEach(function (d, i) {
+      var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+      for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+      d.appendChild(w);
+      var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+      lines.push("<b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML);
+    });
+    hint(dets[0], "Rechne und antworte auf den Linien. Die Lösungen stehen am Ende des Abschnitts.");
+    sammel(dets[dets.length - 1], lines, "lang");
+    // closed details would hide the write lines on paper
+    window.addEventListener("beforeprint", function () { dets.forEach(function (d) { d.open = true; }); });
   })();
 
   // ---------- Click infos on SVG parts ----------

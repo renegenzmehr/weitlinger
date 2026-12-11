@@ -171,7 +171,7 @@
   .vgl .cell.bad { border: 2px solid var(--red); background: var(--red-soft); color: var(--text); }
   .vgl td:first-child { font-weight: 700; width: 22%; }
   .vgl td { padding: .4rem; }
-  .vgl .printans { display: none; }
+  .vgl .printans, #vgl tr.vopt-row { display: none; }
 
   /* staff + keyboard */
   .staff .ln { stroke: var(--ink); stroke-width: 1.3; }
@@ -240,8 +240,27 @@
     section { break-inside: auto; }
     .figwrap, table, .card { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
-    .sol { display: block !important; }
+    h2, h3 { break-after: avoid; }
+    /* exercises on paper: boxes or write lines, solutions collected at the end of each exercise (never at the item) */
+    .sort-item .sol, #uebungen details .loesung { display: none !important; }
     .print-only { display: block !important; }
+    b.print-only, span.print-only { display: inline !important; }
+    .sort-item { break-inside: avoid; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .pr-hint { margin: .2rem 0 .3rem; break-after: avoid; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .88rem; line-height: 1.4; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel p { margin: .15rem 0; }
+    #vgl { break-inside: auto; }
+    #vgl tr { break-inside: avoid; }
+    #vgl tr.vopt-row { display: table-row; }
+    #vgl tr.vopt-row td { font-size: .8rem; font-weight: 400; padding: 0 .4rem .5rem; }
+    #match-print td:last-child { width: 38%; }
+    .m-erkl { margin: .5rem 0 0 1.4rem; padding: 0; }
     .anim-live { display: none !important; }
     .has-sel .hot:not(.sel) { opacity: 1; }
     .vgl .cell { display: none; }
@@ -1105,6 +1124,65 @@
   $("#match-reset").addEventListener("click", mStart);
   mStart();
   $("#match-print").innerHTML = "<tr><th>Begriff</th><th>Erklärung</th></tr>" + PAIRS.map(function (p) { return "<tr><td>" + p[0] + "</td><td>" + p[1] + "</td></tr>"; }).join("");
+
+  // ---------- Print: boxes / write lines, solutions collected at the end of each exercise ----------
+  // Built once at load; every node is .print-only (hidden on screen).
+  (function () {
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function hint(before, text) { before.parentNode.insertBefore(mk("p", "print-only pr-hint", "<em>" + text + "</em>"), before); }
+    function sammel(after, lines, cls) {
+      var d = mk("div", "print-only sol-sammel" + (cls ? " " + cls : ""), "<strong>Lösungen:</strong>" + lines.map(function (l) { return "<p>" + l + "</p>"; }).join(""));
+      after.parentNode.insertBefore(d, after.nextSibling);
+      return d;
+    }
+    function schreib(n) { var w = mk("div", "print-only schreib"); for (var k = 0; k < n; k++) w.appendChild(document.createElement("i")); return w; }
+    // true/false and epoch: the buttons become boxes (print CSS)
+    $$(".sortset").forEach(function (set) {
+      hint(set, "Kreuze bei jeder Aufgabe die passende Antwort an.");
+      sammel(set, $$(".sort-item", set).map(function (it, i) {
+        var m = $("p", it).textContent.match(/^([a-z])\)/), lab = m ? m[1] + ")" : "abcdefghij"[i] + ")";
+        var sol = $(".sol", it), ans = it.dataset.answer;
+        var named = sol.textContent.trim().toLowerCase().indexOf(ans.toLowerCase()) === 0;
+        return "<b>" + lab + "</b> " + (named ? "" : "<strong>" + ans + "</strong> – ") + sol.innerHTML;
+      }));
+    });
+    // comparison table: write lines (.printans), both statements of a row as options
+    $$("#vgl tr").forEach(function (tr, i) {
+      if (!i) return;
+      var row = VGL[i - 1];
+      var o = mk("tr", "vopt-row", "<td colspan=\"3\"><em>Zur Auswahl:</em> " + [row[1], row[2]].sort().join(" · ") + "</td>");
+      tr.parentNode.insertBefore(o, tr.nextSibling);
+    });
+    var vw = $("#vgl").closest(".table-wrap");
+    hint(vw, "Trage in jedes Feld die passende Aussage aus „Zur Auswahl“ ein.");
+    sammel(vw, VGL.map(function (r) { return "<b>" + r[0] + ":</b> Barock: " + r[1] + " | Romantik: " + r[2]; }));
+    // 4/4 bar: note values on write lines
+    var bm = $("#bar-msg");
+    var bh = mk("p", "print-only pr-hint", "<em>Schreibe Notenwerte auf, bis der Takt genau voll ist – also vier Schläge hat. Zur Auswahl: Ganze (4), Halbe (2), Viertel (1), Achtel (½).</em>");
+    bm.parentNode.insertBefore(bh, bm.nextSibling);
+    var bw = schreib(2); bh.parentNode.insertBefore(bw, bh.nextSibling);
+    sammel(bw, ["Jede Kombination mit genau vier Schlägen ist richtig, z. B. eine Ganze; zwei Halbe; Halbe + Viertel + Viertel; Halbe + Viertel + Achtel + Achtel."]);
+    // matching: number of the explanation per term, explanations in a fixed (alphabetical) order
+    var erkl = PAIRS.map(function (p) { return p[1]; }).sort();
+    $("#match-print").innerHTML = "<tr><th>Begriff</th><th>Nummer der Erklärung</th></tr>" + PAIRS.map(function (p) { return "<tr><td>" + p[0] + "</td><td></td></tr>"; }).join("");
+    var mw = $("#match-print").closest(".table-wrap");
+    hint(mw, "Schreibe hinter jeden Begriff die Nummer der passenden Erklärung.");
+    var ol = mk("ol", "print-only m-erkl", erkl.map(function (t) { return "<li>" + t + "</li>"; }).join(""));
+    mw.parentNode.insertBefore(ol, mw.nextSibling);
+    sammel(ol, PAIRS.map(function (p) { return "<b>" + p[0] + ":</b> " + (erkl.indexOf(p[1]) + 1) + " – " + p[1]; }));
+    // collected questions: write lines under each question, all solutions at the end of the section
+    var dets = $$("#uebungen details"), lines = [];
+    dets.forEach(function (d, i) {
+      var lo = $(".loesung", d);
+      d.appendChild(schreib(Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1))));
+      var m = $("summary", d).textContent.match(/^(\d+)\./);
+      lines.push("<b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML);
+    });
+    hint(dets[0], "Beantworte die Fragen auf den Linien. Die Lösungen stehen am Ende des Abschnitts.");
+    sammel(dets[dets.length - 1], lines, "lang");
+    // closed details would hide the write lines on paper
+    window.addEventListener("beforeprint", function () { dets.forEach(function (d) { d.open = true; }); });
+  })();
 
   // ---------- checklist with progress ----------
   var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "musik9-epochen-hiphop-check", saved = [];

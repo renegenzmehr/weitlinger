@@ -179,7 +179,7 @@
     figure, .box, table, .calc { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
     /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
-    .ans, .sort-item .sol { display: none !important; }
+    .ans, .sort-item .sol, #uebungen details .loesung { display: none !important; }
     .print-only { display: block !important; }
     span.print-only, b.print-only { display: inline !important; }
     .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
@@ -198,6 +198,15 @@
     .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
     .opt-liste { margin: .3rem 0 .5rem; font-size: .92rem; }
     .opt-liste ul { margin: .2rem 0; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel.lang > div { margin: .15rem 0; break-inside: avoid; }
+    #uebungen > p { break-after: avoid; }
+    #uebungen { break-before: page; }
+    .sol-sammel.lang > strong { display: block; break-after: avoid; }
+    .sol-sammel .calc { margin: .1rem 0 .4rem; padding: 0; border: 0; }
+    .sol-sammel .calc p { margin: 0; }
     .anim { border: none; padding: 0; }
   }
   /* Pre-emptive topic banner (as on biologie/nervensystem) */
@@ -1190,6 +1199,19 @@
       ordSol.innerHTML = "<strong>Lösung</strong> (von oben nach unten): " + Array.prototype.map.call(ord.children, function (li) { return li.dataset.pos; }).join(" – ");
     };
     window.ordPrintSol();
+    // test training: write lines under each question, all worked solutions at the end of the section
+    var dets = Array.prototype.slice.call(document.querySelectorAll("#uebungen details")), lines = [];
+    dets.forEach(function (d, i) {
+      var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+      for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+      d.appendChild(w);
+      var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+      lines.push("<div><b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML + "</div>");
+    });
+    dets[0].parentNode.insertBefore(mk("p", "print-only", "<em>Rechne und antworte auf den Linien. Die Lösungen stehen am Ende des Abschnitts.</em>"), dets[0]);
+    var last = dets[dets.length - 1];
+    var ueSol = mk("div", "print-only sol-sammel lang", "<strong>Lösungen:</strong>" + lines.join("")); ueSol.id = "uebungen-loes";
+    last.parentNode.insertBefore(ueSol, last.nextSibling);
   })();
 
   // ---------- Click infos on SVG parts ----------
