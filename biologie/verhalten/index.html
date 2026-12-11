@@ -128,7 +128,6 @@
     h2, h3 { break-after: avoid; }
     figure, table, svg, li, .merke, .tipp, .achtung { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
-    .sol { display: block !important; }
     .flow.js li.later { opacity: 1; transform: none; }
   }
 
@@ -241,6 +240,27 @@
     .card .more { display: block; }
     .vorgriff { break-inside: avoid; }
     .key, #labyrinth h3 { break-after: avoid; }
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .ord-chain, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-block { break-inside: avoid; }
+    .pr-block ol, .pr-block ul { margin: .3rem 0; padding-left: 1.4rem; }
+    .pr-block li { margin: .35rem 0; }
+    .pr-list { list-style: none; padding-left: 0 !important; }
+    .pr-opts { list-style: none; padding-left: 0 !important; font-size: .92rem; }
+    .pr-opts li { break-inside: avoid; margin: .15rem 0 !important; }
+    .pr-box { display: inline-block; width: 1.6em; height: 1.4em; border: 1px solid #000; vertical-align: middle; margin-right: .5rem; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    div.sol-sammel > strong { display: block; break-after: avoid; }
   }
 </style>
 </head>
@@ -422,7 +442,6 @@
   <ol class="ord-chain" id="ord-chain"></ol>
   <div class="termbank no-print" id="ord-pool"></div>
   <div class="flow-ctl no-print"><button type="button" class="btn" id="ord-reset">Neu mischen</button></div>
-  <p class="print-only">Ordne: Rückenmark · Muskel zieht sich zusammen · Schlag auf die Sehne · motorische Nervenbahn · Dehnungssinneszellen · sensorische Nervenbahn</p>
 </section>
 
 <!-- ============ 4 ANGEBOREN ============ -->
@@ -483,7 +502,7 @@
   </table></div>
   <div class="box tipp"><strong class="label">💡 Verlernen geht auch</strong>Ertönt der Ton danach oft ohne Futter, wird der Speichelfluss beim Ton schwächer und bleibt schließlich aus. Man nennt das <strong>Löschung</strong>.</div>
 
-  <h3 class="no-print">🎯 Übung: Lernform → Beispiel</h3>
+  <h3>🎯 Übung: Lernform → Beispiel</h3>
   <p class="no-print">Tippe eine Lernform an und dann das passende Beispiel. <span class="score" id="match-score" aria-live="polite"></span></p>
   <div class="match no-print" id="match"><div class="mcol" id="match-l"></div><div class="mcol" id="match-r"></div></div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Lernformen: <strong>Prägung</strong>, <strong>klassische Konditionierung</strong>, <strong>Versuch und Irrtum</strong>, <strong>Nachahmung</strong>, <strong>Einsicht</strong>. Bei der Konditionierung wird ein neutraler Reiz zum bedingten Reiz, der einen bedingten (erlernten) Reflex auslöst.</div>
@@ -974,6 +993,53 @@
   drawCurve($("#curve-print"), [], [4, 3, 2, 2, 1, 0, 0, 0], false);
   // test hook: number of junction branches on the solution path
   M.setAttribute("data-path-len", PATH.length);
+
+  // ---------- 6a) print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  function byDe(a, b) { return a.localeCompare(b, "de"); }
+  function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function prTxt(t) { return String(t).replace(/\u00ad/g, ""); }
+  function prEsc(t) { return prTxt(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+  function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+  function prSammel(ref, parts) {
+    return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(prEsc).join(" · ")));
+  }
+  // sorting: options as boxes; items already carry a), b), ...
+  var PR_SORT = { "sb-score": "Eine Beobachtung beschreibt, was man sieht. Eine Deutung vermutet, was dahintersteckt. Kreuze an.", "ae-score": "Angeboren oder erlernt? Kreuze an." };
+  $$(".sorter").forEach(function (S) {
+    $$(".sort-item", S).forEach(function (it) {
+      prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", S.getAttribute("data-opts").split("|").map(function (o) { return "<span>☐ " + prEsc(o) + "</span>"; }).join("")));
+    });
+    prHint(S, PR_SORT[S.getAttribute("data-score")] || "Kreuze die passende Antwort an.");
+    prSammel(S, $$(".sort-item", S).map(function (it) { var m = $("p", it).textContent.match(/^([a-z])\)/); return (m ? m[1] + ") " : "") + it.getAttribute("data-answer"); }));
+  });
+  // order: fixed mixed list (no neighbours in solution order) with number boxes
+  (function () {
+    var shown = [2, 5, 0, 4, 1, 3].map(function (i) { return ORDER[i]; });
+    var box = prAfter($("#ord-chain"), prEl("div", "print-only pr-block",
+      "<p class=\"pr-hint\"><em>Nummeriere die Stationen in der richtigen Reihenfolge (1 bis " + ORDER.length + ").</em></p><ul class=\"pr-list\">" +
+      shown.map(function (t) { return "<li><span class=\"pr-box\"></span>" + prEsc(t) + "</li>"; }).join("") + "</ul>"));
+    prSammel(box, ["von oben nach unten " + shown.map(function (t) { return ORDER.indexOf(t) + 1; }).join(" – ")]);
+  })();
+  // matching: learning forms in data order with a write line, examples sorted and lettered
+  (function () {
+    var opts = PAIRS.map(function (q) { return q[1]; }).sort(byDe), L = "ABCDEFGHIJKL";
+    var box = prAfter($("#match"), prEl("div", "print-only pr-block",
+      "<p class=\"pr-hint\"><em>Schreibe zu jeder Lernform den Buchstaben des passenden Beispiels.</em></p><ol>" +
+      PAIRS.map(function (q) { return "<li>" + prEsc(q[0]) + " <span class=\"pr-line\" style=\"min-width:3em\"></span></li>"; }).join("") +
+      "</ol><ul class=\"pr-opts\">" + opts.map(function (o, i) { return "<li><b>" + L[i] + "</b> " + prEsc(o) + "</li>"; }).join("") + "</ul>"));
+    prSammel(box, PAIRS.map(function (q, i) { return (i + 1) + ". " + prTxt(q[0]) + " – " + L[opts.indexOf(q[1])]; }));
+  })();
+  // exercises with solutions: write lines under each question, solutions collected at the end of the section
+  (function () {
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (!last) return;
+    prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
 
   // ---------- 7) checklist with progress (per-viewer convenience only) ----------
   var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "biologie9-verhalten-check", saved = [];
