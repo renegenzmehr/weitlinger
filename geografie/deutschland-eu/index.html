@@ -225,6 +225,9 @@
     .sol-sammel.lang { break-inside: auto; }
     .sol-sammel p { margin: .15rem 0; }
     .key i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .k6-daten { font-size: .88rem; margin: .3rem 0 .5rem; break-inside: avoid; }
+    .k6-daten p { margin: 0 0 .2rem; }
+    .k6-daten ul { margin: 0; padding-left: 1.1rem; }
   }
   .print-only { display: none; }
 </style>
@@ -1221,6 +1224,21 @@ var GEO = {"eu":{"SWE":[[[19.08,57.84],[18.81,57.71],[18.79,57.48],[18.91,57.4],
     });
     draw();
     document.getElementById("eum-print").innerHTML = "<p><strong>BIP je Einwohner 2025 (EU = 100):</strong> " + Object.keys(EUD).sort(function (a, b) { return EUD[b][3] - EUD[a][3]; }).map(function (k) { return EUD[k][0] + " " + EUD[k][3]; }).join(" · ") + "</p>";
+    // print only: the map shows one layer on paper, so exercise k6 gets accession year, euro and GDP per state as a list
+    (function () {
+      var years = [], h = "";
+      Object.keys(EUD).forEach(function (k) { if (years.indexOf(EUD[k][1]) < 0) years.push(EUD[k][1]); });
+      years.sort(function (a, b) { return a - b; }).forEach(function (y) {
+        h += "<li><b>" + y + (y === 1958 ? " (Gründerstaaten)" : "") + ":</b> " + Object.keys(EUD).filter(function (k) { return EUD[k][1] === y; }).map(function (k) {
+          return EUD[k][0] + " " + EUD[k][3] + (EUD[k][2] ? "\u00a0€" : "");
+        }).join(", ") + "</li>";
+      });
+      var box = document.createElement("div");
+      box.className = "print-only k6-daten";
+      box.innerHTML = "<p><strong>Daten zu den Karten:</strong> Beitrittsjahr, Staat, BIP je Einwohner 2025 (EU = 100), € = zahlt mit dem Euro</p><ul>" + h + "</ul>";
+      var k6 = document.getElementById("k6");
+      k6.parentNode.insertBefore(box, k6);
+    })();
   })();
 
   // Animation 3: EU enlargement

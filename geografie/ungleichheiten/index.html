@@ -184,12 +184,27 @@
     section { break-inside: auto; }
     figure, .box, .card { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
-    .sol { display: block !important; }
+    h2, h3 { break-after: avoid; }
+    /* exercises on paper: boxes or write lines, solutions collected at the end of each exercise (never at the item) */
+    .sort-item .sol, #uebungen details .loesung { display: none !important; }
+    .print-only { display: block !important; }
+    b.print-only, span.print-only { display: inline !important; }
+    .sort-item { break-inside: avoid; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .pr-hint { margin: .2rem 0 .3rem; break-after: avoid; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .88rem; line-height: 1.4; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel p { margin: .15rem 0; }
     .stepper.js .node.later { opacity: 1; }
     .dot.dim { opacity: 1; }
     .mapwrap { overflow: visible; }
     .mapwrap svg { min-width: 0; }
   }
+  .print-only { display: none; }
 
   /* Test list */
   .tests li { margin: .4rem 0; }
@@ -733,6 +748,43 @@
     });
     updateScore();
   });
+
+
+  // ---------- Print: boxes, solutions collected at the end of each exercise ----------
+  // Built once at load; every node is .print-only (hidden on screen).
+  (function () {
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function hint(before, text) { before.parentNode.insertBefore(mk("p", "print-only pr-hint", "<em>" + text + "</em>"), before); }
+    function sammel(after, lines, cls) {
+      var d = mk("div", "print-only sol-sammel" + (cls ? " " + cls : ""), "<strong>Lösungen:</strong>" + lines.map(function (l) { return "<p>" + l + "</p>"; }).join(""));
+      after.parentNode.insertBefore(d, after.nextSibling);
+    }
+    // choice exercises: the buttons become boxes (print CSS); the answer is named when the solution text does not start with it
+    document.querySelectorAll(".sorter").forEach(function (box) {
+      hint(box, "Kreuze bei jeder Aufgabe die passende Antwort an.");
+      sammel(box, Array.prototype.map.call(box.querySelectorAll(".sort-item"), function (it, i) {
+        var p = it.querySelector("p"), m = p.textContent.match(/^([a-z])\)/), lab = m ? m[1] + ")" : "abcdefghij"[i] + ")";
+        if (!m) p.insertBefore(mk("b", "print-only", lab + " "), p.firstChild);
+        var sol = it.querySelector(".sol"), ans = it.dataset.answer;
+        var named = sol.textContent.trim().toLowerCase().indexOf(ans.toLowerCase()) === 0;
+        return "<b>" + lab + "</b> " + (named ? "" : "<strong>" + esc(ans) + "</strong> – ") + sol.innerHTML;
+      }));
+    });
+    // collected questions: write lines under each question, all solutions at the end of the section
+    (function () {
+      var sec = document.getElementById("uebungen"), dets = sec.querySelectorAll("details"), lines = [];
+      dets.forEach(function (d, i) {
+        var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+        for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+        d.appendChild(w);
+        var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+        lines.push("<b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML);
+      });
+      hint(dets[0], "Beantworte die Fragen auf den Linien. Die Lösungen stehen am Ende des Abschnitts.");
+      sammel(dets[dets.length - 1], lines, "lang");
+    })();
+  })();
 
   // ---------- Country data: HDR 2026, values for 2025 ----------
   // [name, life expectancy, expected schooling, mean schooling, GNI per capita (2021 PPP $), HDI]
