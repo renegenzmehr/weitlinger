@@ -11,6 +11,7 @@
     --green: #1f9d63; --green-soft: #e3f6ed;
     --orange: #c97a22; --orange-soft: #fdf0e1;
     --border: #e2ddd8;
+    --red: #c53030; --red-soft: #fde8e8;
     /* colonial powers on the map */
     --m-de: #6d4c2f; --m-gb: #d14b4b; --m-fr: #3f6fd6; --m-be: #d9a400;
     --m-pt: #2a9a5f; --m-it: #8e4fc0; --m-es: #e07a1f; --m-frei: #f7f5f3;
@@ -22,6 +23,7 @@
       --green: #4cc58c; --green-soft: #1b3329;
       --orange: #f0a557; --orange-soft: #3a2c1b;
       --border: #34323c;
+      --red: #f07a7a; --red-soft: #3d2224;
       --m-de: #b08560; --m-gb: #e57373; --m-fr: #7a9ff0; --m-be: #e8c140;
       --m-pt: #52c48a; --m-it: #b98ae0; --m-es: #f0a057; --m-frei: #2c2b33;
     }
@@ -143,6 +145,43 @@
     #karte .land, .progress > div { transition: none; }
   }
 
+  /* section exercises: choice buttons, cloze, ordering (pattern from sozialkunde/extremismus) */
+  .ueb { margin-top: 1.4rem; padding-top: .4rem; border-top: 2px dashed var(--border); }
+  .ueb h3 { margin-top: .6rem; }
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--muted); background: var(--card); color: var(--text); }
+  .btn { margin-top: .5rem; }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .sort-btns.long button { flex: 1 1 100%; text-align: left; font-weight: 500; }
+  /* neutral rest state, red only for wrong; explanation after a right answer in green (as geschichte/erster-weltkrieg) */
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); border-left: 4px solid var(--green); }
+  .print-only { display: none; }
+  .sort-item.done .sol, .cloze.done .sol, .order.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  .cloze p { margin: .5rem 0; line-height: 2.1; }
+  .cloze select { font: inherit; font-size: .92rem; max-width: 100%; padding: .15rem .3rem; border-radius: 6px;
+    border: 1px solid var(--muted); background: var(--card); color: var(--text); }
+  .cloze select.ok { border-color: var(--green); background: var(--green-soft); }
+  .cloze select.bad { border-color: var(--red); background: var(--red-soft); }
+  .gap-line { display: none; }
+  /* ordering: tap the events in chronological order */
+  .order-list { list-style: none; margin: .6rem 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+  .order-list button { width: 100%; display: flex; align-items: center; gap: .7rem; text-align: left; font: inherit; color: var(--text);
+    background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: .5rem .8rem; cursor: pointer; }
+  .order-list .ord-num { flex-shrink: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px dashed var(--muted);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .order-list button.ok { border-color: var(--green); background: var(--green-soft); cursor: default; }
+  .order-list button.ok .ord-num { border: 0; background: var(--green); color: #fff; }
+  .order-list button.bad { border-color: var(--red); background: var(--red-soft); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, .order-list button.ok .ord-num { color: #101414; }
+  }
+
   .quellen { font-size: .9rem; }
   .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
   footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
@@ -155,6 +194,21 @@
     details > *:not(summary) { display: block !important; }
     #karte.aktiv .land { opacity: 1 !important; stroke-width: 1 !important; }
     .legende button { border-color: #ccc !important; font-weight: 400 !important; }
+    /* exercises: print the solutions, gap lines instead of dropdowns, empty number boxes for ordering */
+    .sol, .print-only { display: block !important; }
+    /* choice exercises on paper: options with boxes, solutions collected at the end of the exercise */
+    .sort-item .sol { display: none !important; }
+    .sort-item { break-inside: avoid; }
+    .sort-btns { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+    .sort-btns button { border: 0; padding: 0; background: none !important; color: #000 !important; font-weight: 400; }
+    .sort-btns button::before { content: "☐ "; }
+    .sol-sammel { margin-top: .6rem; font-size: .92rem; border-top: 1px dashed #999; padding-top: .4rem; border-left: 0; background: none; }
+    .cloze select { display: none; }
+    .gap-line { display: inline-block; min-width: 7em; border-bottom: 1px solid #000; }
+    .sort-btns.long { display: block; }
+    .sort-btns.long button { display: block; width: 100%; padding: .1rem 0; font-weight: 400; }
+    .order-list button { background: none !important; border-color: #999 !important; color: #000 !important; }
+    .order-list .ord-num { border: 1px solid #000 !important; background: none !important; color: transparent !important; }
   }
 </style>
 </head>
@@ -242,6 +296,23 @@
     <strong class="label">✔ Merke</strong>
     <strong>Imperialismus</strong> = Streben eines Staates nach Herrschaft über andere Länder und Völker. Das <strong>Zeitalter des Imperialismus</strong> reicht von etwa <strong>1880 bis 1914</strong>. Die Konkurrenz der Großmächte um Kolonien führte zu Spannungen – eine Ursache des 1. Weltkrieges.
   </div>
+
+  <div class="ueb">
+    <h3>🎯 Übung: Welcher Begriff passt?</h3>
+    <p class="no-print">Tippe bei jeder Beschreibung auf den passenden Begriff. <span class="score" id="begriff-score" aria-live="polite"></span></p>
+    <div id="begriff-ex" data-labels="Imperialismus|Kolonie|Kolonialismus">
+      <div class="sort-item" data-answer="Kolonie"><p>a) Ein Gebiet in Übersee, das ein fremder Staat erobert hat, regiert und für sich ausbeutet.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Kolonie:</strong> Gemeint ist ein einzelnes beherrschtes Gebiet, keine Politik und keine Epoche.</div></div>
+      <div class="sort-item" data-answer="Kolonialismus"><p>b) Die Ausbreitung europäischer Herrschaft auf andere Erdteile, die schon im 15. Jahrhundert begann.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Kolonialismus:</strong> Er begann schon im Zeitalter der „Entdeckungen“ – lange vor 1880.</div></div>
+      <div class="sort-item" data-answer="Imperialismus"><p>c) Ein Staat will mehr Macht über andere Länder – nicht nur mit Kolonien, auch mit Druck und wirtschaftlicher Abhängigkeit.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Imperialismus:</strong> das Streben nach Herrschaft über andere Länder und Völker, mit allen Mitteln.</div></div>
+      <div class="sort-item" data-answer="Kolonie"><p>d) Togo, das ab 1884 unter deutscher Herrschaft stand.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Kolonie:</strong> Togo war eine der deutschen Kolonien in Afrika.</div></div>
+      <div class="sort-item" data-answer="Imperialismus"><p>e) Nach ihm benennt man die Epoche von etwa 1880 bis 1914.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Imperialismus:</strong> Die Jahre ca. 1880–1914 heißen „Zeitalter des Imperialismus“.</div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 2 MOTIVES ============ -->
@@ -282,6 +353,29 @@
   <div class="box merke">
     <strong class="label">✔ Merke</strong>
     Drei Arten von Motiven: <strong>wirtschaftlich</strong> (Rohstoffe, Absatzmärkte), <strong>politisch</strong> (Macht, Prestige, Nationalismus) und <strong>ideologisch</strong> (Sozialdarwinismus, Rassismus, Sendungsbewusstsein).
+  </div>
+
+  <div class="ueb">
+    <h3>🎯 Übung: Motive sortieren</h3>
+    <p class="no-print">Welche Art von Motiv steckt hinter der Aussage? Tippe auf die passende Gruppe. <span class="score" id="motive-score" aria-live="polite"></span></p>
+    <div id="motive-ex" data-labels="wirtschaftlich|politisch|ideologisch">
+      <div class="sort-item" data-answer="wirtschaftlich"><p>a) Ein Textilfabrikant will Baumwolle aus Übersee billig einkaufen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Wirtschaftlich:</strong> billige Rohstoffe für die Industrie.</div></div>
+      <div class="sort-item" data-answer="ideologisch"><p>b) Ein Redner behauptet: „Im Kampf ums Dasein setzt sich das stärkere Volk durch.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Ideologisch:</strong> Sozialdarwinismus – eine wissenschaftlich falsche Lehre.</div></div>
+      <div class="sort-item" data-answer="politisch"><p>c) Die Marine wünscht sich Häfen in Übersee als Stützpunkte für ihre Schiffe.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Politisch:</strong> Stützpunkte für Flotte und Handel.</div></div>
+      <div class="sort-item" data-answer="wirtschaftlich"><p>d) Eine Fabrik sucht neue Käufer im Ausland für ihre Waren.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Wirtschaftlich:</strong> neue Absatzmärkte für Industriewaren.</div></div>
+      <div class="sort-item" data-answer="ideologisch"><p>e) Ein Missionsverein will den Menschen in Afrika das Christentum bringen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Ideologisch:</strong> Sendungsbewusstsein (Mission).</div></div>
+      <div class="sort-item" data-answer="politisch"><p>f) Eine Zeitung schreibt: „Nur ein Staat mit Kolonien zählt als Großmacht.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Politisch:</strong> Macht und Ansehen (Prestige).</div></div>
+      <div class="sort-item" data-answer="politisch"><p>g) Die Regierung hofft, dass Erfolge in Übersee von Streit im eigenen Land ablenken.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Politisch:</strong> Ablenkung von Problemen im eigenen Land.</div></div>
+      <div class="sort-item" data-answer="ideologisch"><p>h) Ein Buch stellt Europäer als „höherwertig“ dar und wertet Afrikaner ab.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Ideologisch:</strong> Rassismus – er diente zur Rechtfertigung von Unterdrückung.</div></div>
+    </div>
   </div>
 </section>
 
@@ -396,6 +490,51 @@
     <strong class="label">✔ Merke</strong>
     Auf der <strong>Berliner Konferenz 1884/85</strong> legten die europäischen Mächte Regeln für die Aufteilung Afrikas fest – ohne Afrikaner. Um <strong>1914</strong> waren nur noch <strong>Äthiopien und Liberia</strong> unabhängig. Die größten Kolonialreiche hatten <strong>Großbritannien</strong> und <strong>Frankreich</strong>.
   </div>
+
+  <div class="ueb">
+    <h3>🎯 Übung: Lückentext zum Wettlauf um Afrika</h3>
+    <p class="no-print">Wähle in jeder Lücke das passende Wort. Grün = richtig, rot = noch einmal versuchen. <span class="score" id="afrika-score" aria-live="polite"></span></p>
+    <div class="cloze" id="afrika-cloze">
+      <p>Zur Berliner Konferenz 1884/85 lud Reichskanzler
+        <select data-answer="Otto von Bismarck" aria-label="Lücke 1"><option value="">…</option><option>Bernhard von Bülow</option><option>Otto von Bismarck</option><option>Alfred von Tirpitz</option></select><span class="gap-line"></span>
+        ein. Vertreter von
+        <select data-answer="14" aria-label="Lücke 2"><option value="">…</option><option>7</option><option>22</option><option>14</option></select><span class="gap-line"></span>
+        Staaten legten fest: Wer ein Gebiet in Afrika beanspruchen wollte, musste es
+        <select data-answer="tatsächlich besetzen" aria-label="Lücke 3"><option value="">…</option><option>tatsächlich besetzen</option><option>auf Karten einzeichnen</option><option>den Nachbarn melden</option></select><span class="gap-line"></span>.
+        Afrikaner waren an der Konferenz
+        <select data-answer="gar nicht" aria-label="Lücke 4"><option value="">…</option><option>gleichberechtigt</option><option>als Beobachter</option><option>gar nicht</option></select><span class="gap-line"></span>
+        beteiligt. Das Kongogebiet wurde Privatkolonie König Leopolds II. von
+        <select data-answer="Belgien" aria-label="Lücke 5"><option value="">…</option><option>Portugal</option><option>Belgien</option><option>Frankreich</option></select><span class="gap-line"></span>.</p>
+      <p>In der Schlacht von Adua 1896 besiegte Äthiopien die Armee von
+        <select data-answer="Italien" aria-label="Lücke 6"><option value="">…</option><option>Großbritannien</option><option>Frankreich</option><option>Italien</option></select><span class="gap-line"></span>.
+        Um 1914 waren nur noch Äthiopien und
+        <select data-answer="Liberia" aria-label="Lücke 7"><option value="">…</option><option>Liberia</option><option>Ägypten</option><option>Marokko</option></select><span class="gap-line"></span>
+        unabhängig. Die größten Kolonialreiche hatten Großbritannien und
+        <select data-answer="Frankreich" aria-label="Lücke 8"><option value="">…</option><option>Portugal</option><option>Frankreich</option><option>Spanien</option></select><span class="gap-line"></span>.</p>
+      <div class="sol"><strong>Lösung:</strong> Otto von Bismarck · 14 · tatsächlich besetzen · gar nicht · Belgien · Italien · Liberia · Frankreich</div>
+    </div>
+
+    <h3>🗺️ Übung: Wer beherrschte das Gebiet um 1914?</h3>
+    <p class="no-print">Nutze die Karte oben: Tippe in der Legende auf eine Kolonialmacht und lies, welche Gebiete dazugehören. Ordne dann jedes Gebiet seiner Kolonialmacht zu. <span class="score" id="karte-score" aria-live="polite"></span></p>
+    <div id="karte-ex" data-labels="Großbritannien|Frankreich|Deutsches Reich|Portugal|Italien">
+      <div class="sort-item" data-answer="Portugal"><p>a) Angola</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Portugal:</strong> Angola liegt im Südwesten Afrikas an der Atlantikküste.</div></div>
+      <div class="sort-item" data-answer="Großbritannien"><p>b) Nigeria</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Großbritannien:</strong> Nigeria liegt in Westafrika, zwischen französischen Gebieten und Kamerun.</div></div>
+      <div class="sort-item" data-answer="Frankreich"><p>c) Madagaskar</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Frankreich:</strong> die große Insel vor der Ostküste Afrikas.</div></div>
+      <div class="sort-item" data-answer="Italien"><p>d) Libyen</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Italien:</strong> Libyen, Eritrea, Italienisch-Somaliland.</div></div>
+      <div class="sort-item" data-answer="Deutsches Reich"><p>e) Kamerun</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Deutsches Reich:</strong> Kamerun war seit 1884 deutsche Kolonie.</div></div>
+      <div class="sort-item" data-answer="Frankreich"><p>f) Algerien</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Frankreich:</strong> Algerien gehörte zum großen französischen Gebiet im Nordwesten.</div></div>
+      <div class="sort-item" data-answer="Großbritannien"><p>g) Südafrikanische Union</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Großbritannien:</strong> Die Südafrikanische Union war ein britisches Dominion.</div></div>
+      <div class="sort-item" data-answer="Portugal"><p>h) Mosambik</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Portugal:</strong> Mosambik liegt an der Ostküste, gegenüber von Madagaskar.</div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 4 GERMAN COLONIES ============ -->
@@ -423,6 +562,41 @@
     <strong class="label">✔ Merke</strong>
     Deutschland erwarb seine Kolonien vor allem <strong>1884/85</strong>. Die größten lagen in Afrika: <strong>Deutsch-Südwestafrika, Deutsch-Ostafrika, Kamerun, Togo</strong>. Mit der Forderung nach einem „<strong>Platz an der Sonne</strong>“ (Bülow, 1897) begann die deutsche <strong>Weltpolitik</strong>.
   </div>
+
+  <div class="ueb">
+    <h3>📜 Übung: Quellenarbeit – Bülows Rede von 1897</h3>
+    <p class="no-print">Lies das Zitat oben noch einmal genau. Wähle bei jeder Frage die passende Antwort. <span class="score" id="buelow-score" aria-live="polite"></span></p>
+    <div id="buelow-ex">
+      <div class="sort-item" data-correct="2" data-labels="als Reichskanzler vor Offizieren in Potsdam|als Kolonialdirektor vor Kaufleuten in Hamburg|als Staatssekretär vor dem Reichstag in Berlin">
+        <p>a) In welchem Amt und vor wem hielt Bülow die Rede?</p>
+        <div class="sort-btns long"></div><div class="sol">Bülow war damals Staatssekretär des Auswärtigen Amts und sprach im <strong>Reichstag</strong> – siehe Quellenangabe unter dem Zitat.</div></div>
+      <div class="sort-item" data-correct="1" data-labels="Deutschland soll die anderen Mächte ganz aus China verdrängen.|Deutsche in China sollen so geachtet werden wie andere Mächte.|Deutschland soll auf China verzichten und nur in Afrika handeln.">
+        <p>b) Was verlangt Bülow in dem Zitat?</p>
+        <div class="sort-btns long"></div><div class="sol">Missionar, Unternehmer, Waren, Flagge und Schiff aus Deutschland sollen in China „geradeso geachtet werden wie diejenigen anderer Mächte“.</div></div>
+      <div class="sort-item" data-correct="1" data-labels="Siedlungsland mit warmem Klima für deutsche Auswanderer|Anspruch auf Kolonien und Geltung wie die anderen Großmächte|eine gerechte Aufteilung Afrikas unter allen Staaten">
+        <p>c) Was meint Bülow mit dem „Platz an der Sonne“?</p>
+        <div class="sort-btns long"></div><div class="sol">Ein Bild für Deutschlands Anspruch auf Kolonien und Weltgeltung – gleichrangig mit den anderen Großmächten.</div></div>
+      <div class="sort-item" data-correct="0" data-labels="Er will beruhigen: Deutschland verlange nur Gleichberechtigung.|Er droht den anderen Mächten damit offen einen Krieg an.|Er verzichtet damit auf alle deutschen Ansprüche in China.">
+        <p>d) Bülow sagt: „wir wollen niemand in den Schatten stellen“. Was will er mit diesem Satz erreichen?</p>
+        <div class="sort-btns long"></div><div class="sol">Er stellt die Forderung als harmlos dar: Deutschland wolle niemanden verdrängen, aber gleich viel gelten. Gleich danach folgt das „aber“ mit der Forderung.</div></div>
+      <div class="sort-item" data-correct="1" data-labels="Sie gilt als das Ende der deutschen Kolonialpolitik.|Sie gilt als der Auftakt der deutschen Weltpolitik.|Sie gilt als der Beginn von Bismarcks Bündnispolitik.">
+        <p>e) Welche Bedeutung hat die Rede für die deutsche Politik?</p>
+        <div class="sort-btns long"></div><div class="sol">Mit der Rede begann die <strong>Weltpolitik</strong> unter Wilhelm II.: mehr Kolonien und eine große Flotte.</div></div>
+    </div>
+
+    <h3>🎯 Übung: Deutsche Kolonien – und heute?</h3>
+    <p class="no-print">Tippe bei jeder deutschen Kolonie auf den heutigen Staat bzw. die heutige Provinz. Es gibt mehr Antworten als Kolonien. <span class="score" id="kolonien-score" aria-live="polite"></span></p>
+    <div id="kolonien-ex" data-labels="Kamerun|Tansania|Samoa|Namibia|Shandong|Mosambik|Papua-Neuguinea">
+      <div class="sort-item" data-answer="Tansania"><p>a) Deutsch-Ostafrika</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Deutsch-Ostafrika:</strong> Tansania (Festland), Ruanda und Burundi – deutsch seit 1885.</div></div>
+      <div class="sort-item" data-answer="Shandong"><p>b) Kiautschou</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Kiautschou:</strong> heute Teil der Provinz Shandong in China, deutsch seit 1897/98.</div></div>
+      <div class="sort-item" data-answer="Namibia"><p>c) Deutsch-Südwestafrika</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Deutsch-Südwestafrika:</strong> heute Namibia – deutsch seit 1884.</div></div>
+      <div class="sort-item" data-answer="Papua-Neuguinea"><p>d) Deutsch-Neuguinea</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Deutsch-Neuguinea:</strong> im Pazifik, heute ein Teil von Papua-Neuguinea und weitere Inseln im Pazifik.</div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 5 HERERO AND NAMA ============ -->
@@ -449,6 +623,31 @@
   <div class="box tipp">
     <strong class="label">💡 Was ist ein Völkermord?</strong>
     Nach der UN-Völkermordkonvention sind das Handlungen, die in der <strong>Absicht</strong> begangen werden, eine nationale, ethnische, „rassische“ oder religiöse Gruppe als solche ganz oder teilweise zu zerstören – z. B. durch Tötung von Mitgliedern der Gruppe oder durch Lebensbedingungen, die ihre körperliche Zerstörung herbeiführen sollen.
+  </div>
+
+  <div class="ueb">
+    <h3>⏱ Übung: Was geschah zuerst?</h3>
+    <p class="no-print">Tippe die Ereignisse in der richtigen zeitlichen Reihenfolge an – das früheste zuerst. Passt das Ereignis noch nicht, wird es rot. <span class="score" id="herero-score" aria-live="polite"></span></p>
+    <div class="order" id="herero-order">
+      <ol class="order-list">
+        <li><button type="button" data-pos="4"><span class="ord-num"></span><span>Trotha befiehlt auch die Vernichtung der Nama.</span></button></li>
+        <li><button type="button" data-pos="1"><span class="ord-num"></span><span>Die Herero erheben sich gegen die deutsche Kolonialherrschaft.</span></button></li>
+        <li><button type="button" data-pos="6"><span class="ord-num"></span><span>Die Bundesregierung erkennt die Verbrechen als Völkermord an.</span></button></li>
+        <li><button type="button" data-pos="3"><span class="ord-num"></span><span>Trotha erlässt den Vernichtungsbefehl gegen die Herero.</span></button></li>
+        <li><button type="button" data-pos="5"><span class="ord-num"></span><span>Der Krieg endet – bis zu 100 000 Herero und Nama sind tot.</span></button></li>
+        <li><button type="button" data-pos="2"><span class="ord-num"></span><span>Schlacht am Waterberg: Die Herero fliehen in die Omaheke-Wüste.</span></button></li>
+      </ol>
+      <button type="button" class="btn no-print" id="herero-reset">Von vorn beginnen</button>
+      <div class="sol"><strong>Lösung:</strong> Aufstand der Herero (Januar 1904) → Schlacht am Waterberg (11.08.1904) → Vernichtungsbefehl gegen die Herero (02.10.1904) → Vernichtungsbefehl gegen die Nama (April 1905) → Kriegsende (1908) → Anerkennung als Völkermord (2021)</div>
+    </div>
+
+    <h3>🎯 Übung: Warum Völkermord?</h3>
+    <p class="no-print">Welche Begründung passt zur Definition im Tipp-Kasten? <span class="score" id="voelkermord-score" aria-live="polite"></span></p>
+    <div id="voelkermord-ex">
+      <div class="sort-item" data-correct="1" data-labels="Im Krieg starben auf beiden Seiten sehr viele Soldaten und Siedler.|Die Truppen wollten die Herero und Nama gezielt als Volk vernichten.|Der Krieg dauerte mit rund vier Jahren besonders lange an.">
+        <p>Man spricht beim Krieg gegen die Herero und Nama von einem Völkermord, weil …</p>
+        <div class="sort-btns long"></div><div class="sol">Entscheidend ist die <strong>Absicht</strong>, eine Gruppe als solche zu zerstören – das zeigen die Vernichtungsbefehle, das Abriegeln der Wasserstellen und die Konzentrationslager. Viele Tote oder eine lange Dauer allein machen noch keinen Völkermord.</div></div>
+    </div>
   </div>
 </section>
 
@@ -546,6 +745,29 @@
   <div class="box merke">
     <strong class="label">✔ Merke</strong>
     <strong>Ursachen</strong> (lange Vorgeschichte): Imperialismus, Kolonialpolitik, Nationalismus, Wettrüsten, Bündnissystem, Balkankrisen. <strong>Anlass</strong> (Auslöser): das Attentat von Sarajevo am 28.06.1914.
+  </div>
+
+  <div class="ueb">
+    <h3>🎯 Übung: Richtig oder falsch?</h3>
+    <p class="no-print">Prüfe jede Aussage. Tippe auf „richtig“ oder „falsch“. <span class="score" id="krieg-score" aria-live="polite"></span></p>
+    <div id="krieg-ex" data-labels="richtig|falsch">
+      <div class="sort-item" data-answer="richtig"><p>a) Zur Triple Entente gehörten Frankreich, Russland und Großbritannien.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Richtig:</strong> Die Triple Entente entstand 1907.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>b) Nach Bismarcks Entlassung 1890 wurde der Rückversicherungsvertrag mit Russland verlängert.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Falsch:</strong> Der Vertrag wurde 1890 <em>nicht</em> verlängert – Russland verbündete sich daraufhin mit Frankreich.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>c) Das Flottenwettrüsten brachte Deutschland und Großbritannien einander näher.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Falsch:</strong> Großbritannien fühlte sich bedroht und suchte neue Partner: 1904 Frankreich, 1907 Russland.</div></div>
+      <div class="sort-item" data-answer="richtig"><p>d) In der Zweiten Marokkokrise lief das deutsche Kanonenboot „Panther“ in Agadir ein.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Richtig:</strong> Das war 1911 („Panthersprung nach Agadir“).</div></div>
+      <div class="sort-item" data-answer="richtig"><p>e) Nationalismus und Wettrüsten zählen zu den langfristigen Ursachen des Krieges.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Richtig:</strong> Beide gehören zur langen Vorgeschichte des Krieges.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>f) Das Attentat von Sarajevo war die tiefere, langfristige Ursache des Krieges.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Falsch:</strong> Das Attentat war der <strong>Anlass</strong> (Auslöser). Ursachen sind z. B. Imperialismus, Nationalismus, Wettrüsten und Bündnissystem.</div></div>
+      <div class="sort-item" data-answer="richtig"><p>g) Nach den Balkankriegen standen sich Österreich-Ungarn und Serbien feindlich gegenüber.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Richtig:</strong> Die Lage auf dem Balkan blieb angespannt – dort fiel 1914 der Startschuss.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>h) Italien kämpfte schon 1914 an der Seite des Deutschen Reiches.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Falsch:</strong> Italien blieb bei Kriegsbeginn neutral und trat im Folgejahr auf Seiten der Entente in den Krieg ein.</div></div>
+    </div>
   </div>
 </section>
 
@@ -736,6 +958,128 @@
     karte.querySelectorAll('.land').forEach(function (p) {
       p.addEventListener('click', function () { waehle(p.getAttribute('data-macht')); });
     });
+  })();
+</script>
+<script>
+  // section exercises with instant feedback (pattern from sozialkunde/extremismus)
+  (function () {
+    // Choice exercises: labels per container or per item (data-labels, split at "|");
+    // answer is data-answer (label text) or data-correct (0-based index). First attempt counts.
+    function choiceExercise(rootId, scoreId) {
+      var root = document.getElementById(rootId);
+      var items = root.querySelectorAll(".sort-item");
+      var score = document.getElementById(scoreId);
+      function updateScore() {
+        var done = 0, right = 0;
+        items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+        score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+      }
+      items.forEach(function (it) {
+        var box = it.querySelector(".sort-btns");
+        var labels = (it.dataset.labels || root.dataset.labels).split("|");
+        labels.forEach(function (l, idx) {
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () {
+            var ok = it.dataset.correct !== undefined ? idx === +it.dataset.correct : l === it.dataset.answer;
+            box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+            b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+            if (it.dataset.ok === undefined) { it.dataset.ok = ok ? "1" : "0"; }
+            if (ok) it.classList.add("done");
+            updateScore();
+          });
+          box.appendChild(b);
+        });
+      });
+      // print: solutions collected at the end of the exercise (not under the item)
+      var sammel = document.createElement("p");
+      sammel.className = "print-only sol-sammel";
+      var parts = [];
+      items.forEach(function (it) {
+        var labels = (it.dataset.labels || root.dataset.labels).split("|");
+        var answer = it.dataset.correct !== undefined ? labels[+it.dataset.correct] : it.dataset.answer;
+        var m = it.querySelector("p").textContent.match(/^([a-z])\)/);
+        parts.push((m ? m[1] + ") " : "") + answer);
+      });
+      sammel.innerHTML = "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> ";
+      sammel.appendChild(document.createTextNode(parts.join(" · ")));
+      root.appendChild(sammel);
+      addReset(root, function () {
+        items.forEach(function (it) {
+          it.classList.remove("done"); delete it.dataset.ok;
+          it.querySelectorAll(".sort-btns button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+        });
+        updateScore();
+      });
+    }
+    // "start again" button below an exercise
+    function addReset(root, fn) {
+      var r = document.createElement("button");
+      r.type = "button"; r.className = "btn no-print reset"; r.textContent = "Von vorn beginnen";
+      r.addEventListener("click", fn);
+      root.appendChild(r);
+    }
+    choiceExercise("begriff-ex", "begriff-score");
+    choiceExercise("motive-ex", "motive-score");
+    choiceExercise("karte-ex", "karte-score");
+    choiceExercise("buelow-ex", "buelow-score");
+    choiceExercise("kolonien-ex", "kolonien-score");
+    choiceExercise("voelkermord-ex", "voelkermord-score");
+    choiceExercise("krieg-ex", "krieg-score");
+
+    // Cloze with dropdown gaps: green/red per gap, solution once all gaps are right
+    function clozeExercise(rootId, scoreId) {
+      var root = document.getElementById(rootId);
+      var sels = root.querySelectorAll("select");
+      var score = document.getElementById(scoreId);
+      function update() {
+        var right = 0;
+        sels.forEach(function (s) {
+          var ok = s.value === s.dataset.answer;
+          s.classList.toggle("ok", s.value !== "" && ok);
+          s.classList.toggle("bad", s.value !== "" && !ok);
+          if (ok) right++;
+        });
+        root.classList.toggle("done", right === sels.length);
+        score.textContent = right + " von " + sels.length + " Lücken richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+      }
+      sels.forEach(function (s) { s.addEventListener("change", update); });
+      addReset(root, function () { sels.forEach(function (s) { s.value = ""; }); update(); });
+      update();
+    }
+    clozeExercise("afrika-cloze", "afrika-score");
+
+    // Ordering: tap events in chronological order; a wrong tap turns red and counts as a miss
+    function orderExercise(rootId, scoreId, resetId) {
+      var root = document.getElementById(rootId);
+      var btns = root.querySelectorAll(".order-list button");
+      var score = document.getElementById(scoreId);
+      var next = 1, misses = 0;
+      function paint() {
+        var all = next > btns.length;
+        root.classList.toggle("done", all);
+        score.textContent = (next - 1) + " von " + btns.length + " eingeordnet, " + misses + " Fehlversuch" + (misses === 1 ? "" : "e") + (all ? " – Reihenfolge vollständig." : "");
+      }
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.classList.contains("ok")) return;
+          btns.forEach(function (o) { o.classList.remove("bad"); });
+          if (+b.dataset.pos === next) {
+            b.classList.add("ok"); b.querySelector(".ord-num").textContent = next; next++;
+          } else {
+            b.classList.add("bad"); misses++;
+          }
+          paint();
+        });
+      });
+      document.getElementById(resetId).addEventListener("click", function () {
+        next = 1; misses = 0;
+        btns.forEach(function (b) { b.classList.remove("ok", "bad"); b.querySelector(".ord-num").textContent = ""; });
+        paint();
+      });
+      paint();
+    }
+    orderExercise("herero-order", "herero-score", "herero-reset");
   })();
 </script>
 <script>/* print: show content of closed <details> (solutions), restore afterwards */

@@ -102,13 +102,65 @@
   .quelle { font-size: .8rem; color: var(--muted); }
   .quelle a { color: inherit; }
   footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+
+  /* Choice exercises (assign, true/false) - taken over from sozialkunde/extremismus */
+  :root { --red: #b33a3a; --red-soft: #f9e6e6; }
+  @media (prefers-color-scheme: dark) { :root { --red: #f08c8c; --red-soft: #3a2226; } }
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--muted); background: var(--card); color: var(--text); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad { color: #16151a; }
+  }
+  /* neutral rest state, red only for wrong; explanation after a right answer in green */
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); border-left: 4px solid var(--green); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  /* cloze and term assignment: dropdowns with instant feedback */
+  .cloze p { margin: .5rem 0; line-height: 2.1; }
+  .cloze select { font: inherit; font-size: .92rem; max-width: 100%; padding: .15rem .3rem; border-radius: 6px;
+    border: 1px solid var(--muted); background: var(--card); color: var(--text); }
+  .cloze select.ok { border-color: var(--green); background: var(--green-soft); }
+  .cloze select.bad { border-color: var(--red); background: var(--red-soft); }
+  .cloze.done > .sol { display: block; }
+  .cloze h4 { margin: 1rem 0 .2rem; }
+  .gap-line { display: none; }
+  /* order exercise: tap the events in the right order - taken over from informatik/digitaler-wandel */
+  .pool { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .pool button { font: inherit; font-size: .92rem; cursor: pointer; border-radius: 8px; padding: .35rem .7rem; border: 2px solid var(--border); background: var(--bg); color: var(--text); text-align: left; }
+  .pool button.bad { border-color: var(--red); background: var(--red-soft); }
+  .pool button:disabled { opacity: .3; cursor: default; }
+  ol.done-list { margin: .3rem 0; padding-left: 1.6rem; min-height: 1.5rem; }
+  ol.done-list li { margin: .2rem 0; color: var(--green); font-weight: 600; }
+  .orderex.done > .sol { display: block; }
+  .print-only { display: none; }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   @media print {
     nav, .no-print, .home { display: none; }
     body { background: #fff; color: #000; }
     section { break-inside: auto; }
     h2, h3 { break-after: avoid; }
-    figure, table, svg, li, .merke, .tipp, .achtung { break-inside: avoid; }
+    figure, table, svg, li, .merke, .tipp, .achtung, .sort-item, .lu-row { break-inside: avoid; }
     details > *:not(summary) { display: block !important; }
+    .sol, .print-only { display: block !important; }
+    /* choice exercises on paper: options with boxes, solutions collected at the end of the exercise */
+    .sort-item .sol { display: none !important; }
+    .sort-btns { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+    .sort-btns button { border: 0; padding: 0; background: none !important; color: #000 !important; font-weight: 400; }
+    .sort-btns button::before { content: "☐ "; }
+    .sol-sammel { margin-top: .6rem; font-size: .92rem; border-top: 1px dashed #999; padding-top: .4rem; }
+    .cloze select { display: none; }
+    .gap-line { display: inline-block; min-width: 7em; border-bottom: 1px solid #000; }
+    /* order exercise on paper: shuffled events with a blank for the number */
+    .orderex .pool.no-print { display: block; }
+    .orderex .pool button { display: block; border: 0; padding: .1rem 0; background: none; color: #000; opacity: 1; }
+    .orderex .pool button::before { content: "___ "; }
+    ol.done-list { display: none; }
   }
 </style>
 </head>
@@ -196,6 +248,41 @@
   <div class="box merke">
     <strong class="label">✔ Merke</strong>
     Das Attentat war der <strong>Anlass</strong> (Auslöser) des Krieges. Durch die <strong>Bündnisse</strong> zwischen den Staaten wurde aus einem Konflikt zwischen Österreich-Ungarn und Serbien ein Krieg, an dem 38 Staaten beteiligt waren – ein <strong>Weltkrieg</strong>.
+  </div>
+
+  <h3>🎯 Übung: Vom Attentat zum Weltkrieg – in die richtige Reihenfolge</h3>
+  <p class="no-print">Tippe die Ereignisse von 1914 in der Reihenfolge an, in der sie geschahen. Ein falscher Tipp wird rot. <span class="score" id="ord-juli-score" aria-live="polite"></span></p>
+  <div class="orderex" id="ord-juli" data-score="ord-juli-score">
+    <div class="pool no-print">
+      <button type="button" data-pos="3">Deutschland erklärt Frankreich den Krieg</button>
+      <button type="button" data-pos="1">Österreich-Ungarn erklärt Serbien den Krieg</button>
+      <button type="button" data-pos="4">Großbritannien erklärt Deutschland den Krieg</button>
+      <button type="button" data-pos="0">Franz Ferdinand und Sophie werden in Sarajevo ermordet</button>
+      <button type="button" data-pos="2">Deutschland erklärt Russland den Krieg</button>
+    </div>
+    <ol class="done-list"></ol>
+    <p class="sol print-only"><strong>Lösung:</strong> Attentat von Sarajevo (28.06.1914) → Österreich-Ungarn an Serbien (28.07.) → Deutschland an Russland (01.08.) → Deutschland an Frankreich (03.08.) → Großbritannien an Deutschland (04.08.1914)</p>
+  </div>
+
+  <h3>🎯 Übung: Lückentext Anlass</h3>
+  <p class="no-print">Wähle in jeder Lücke das passende Wort. Grün = richtig, rot = noch einmal versuchen. <span class="score" id="anlass-score" aria-live="polite"></span></p>
+  <div class="cloze" id="anlass-cloze">
+    <p>Der Thronfolger von
+      <select data-answer="Österreich-Ungarn" aria-label="Lücke 1"><option value="">…</option><option>Russland</option><option>Österreich-Ungarn</option><option>Serbien</option></select><span class="gap-line"></span>
+      wurde mit seiner Frau in
+      <select data-answer="Sarajevo" aria-label="Lücke 2"><option value="">…</option><option>Belgrad</option><option>Wien</option><option>Sarajevo</option></select><span class="gap-line"></span>
+      ermordet. Der Täter war ein
+      <select data-answer="bosnisch-serbischer" aria-label="Lücke 3"><option value="">…</option><option>bosnisch-serbischer</option><option>russisch-polnischer</option><option>französisch-belgischer</option></select><span class="gap-line"></span>
+      Attentäter.
+      Das Attentat war der
+      <select data-answer="Anlass" aria-label="Lücke 4"><option value="">…</option><option>Ziel</option><option>Anlass</option><option>Abschluss</option></select><span class="gap-line"></span>
+      des Krieges.
+      Weil sich die Staaten gegenseitig Hilfe versprochen hatten, traten wegen ihrer
+      <select data-answer="Bündnisverpflichtungen" aria-label="Lücke 5"><option value="">…</option><option>Handelsverträge</option><option>Kolonialgebiete</option><option>Bündnisverpflichtungen</option></select><span class="gap-line"></span>
+      immer mehr Länder in den Krieg ein. Am Ende kämpften
+      <select data-answer="38" aria-label="Lücke 6"><option value="">…</option><option>12</option><option>38</option><option>65</option></select><span class="gap-line"></span>
+      Staaten – ein Weltkrieg.</p>
+    <div class="sol"><strong>Lösung:</strong> Österreich-Ungarn · Sarajevo · bosnisch-serbischer · Anlass · Bündnisverpflichtungen · 38</div>
   </div>
 </section>
 
@@ -291,6 +378,50 @@
     <strong class="label">💡 So hängt es zusammen</strong>
     Bewegungskrieg <strong>→</strong> Schlieffenplan scheitert an der Marne <strong>→</strong> Stellungskrieg in Schützengräben <strong>→</strong> Materialschlachten (Verdun) <strong>→</strong> U-Boot-Krieg <strong>→</strong> USA treten 1917 ein <strong>→</strong> Wende
   </div>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Der Krieg verlief anders als geplant: Statt eines <strong>schnellen Sieges</strong> erstarrte die Front, und beide Seiten setzten immer mehr <strong>Kriegsgerät</strong> ein. Der Krieg auf See zog schließlich auch die <strong>USA</strong> in den Krieg.
+  </div>
+
+  <h3>🎯 Übung: Welche Methode der Kriegsführung ist gemeint?</h3>
+  <p class="no-print">Tippe bei jeder Beschreibung auf die passende Methode. <span class="score" id="methode-score" aria-live="polite"></span></p>
+  <div id="methode-ex" data-labels="Bewegungskrieg|Stellungskrieg|Materialschlacht|U-Boot-Krieg">
+    <div class="sort-item" data-answer="Stellungskrieg"><p>a) Nach der Schlacht an der Marne graben sich beide Seiten ein und kommen nicht mehr voran.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Stellungskrieg:</strong> Die Front kommt zum Erliegen, die Soldaten liegen in Schützengräben.</div></div>
+    <div class="sort-item" data-answer="U-Boot-Krieg"><p>b) Auf See greift Deutschland auch Schiffe neutraler Staaten an.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>U-Boot-Krieg:</strong> Der uneingeschränkte U-Boot-Krieg richtet sich auch gegen neutrale und zivile Schiffe.</div></div>
+    <div class="sort-item" data-answer="Bewegungskrieg"><p>c) Der deutsche Plan setzt auf einen schnellen Blitzkrieg mit raschen Gebietsgewinnen.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Bewegungskrieg:</strong> Der Schlieffenplan wollte schnelle Siege und Gebietsgewinne – er scheiterte an der Marne.</div></div>
+    <div class="sort-item" data-answer="Materialschlacht"><p>d) Geschütze, Minen, Tanks, Flugzeuge und Giftgas kommen in riesigen Mengen zum Einsatz.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Materialschlacht:</strong> Gekämpft wird mit großen Mengen an Kriegsgerät.</div></div>
+    <div class="sort-item" data-answer="Stellungskrieg"><p>e) Ein Netz aus Gräben zieht sich auf 700 km Länge durch das Land.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Stellungskrieg:</strong> Die Schützengräben waren 700 km lang.</div></div>
+    <div class="sort-item" data-answer="Bewegungskrieg"><p>f) Zu Kriegsbeginn verändert sich der Frontverlauf schnell.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Bewegungskrieg:</strong> Die Front verschiebt sich schnell – bis der Schlieffenplan scheitert.</div></div>
+    <div class="sort-item" data-answer="U-Boot-Krieg"><p>g) Als Antwort auf die englische Blockade versenkt Deutschland auch zivile Schiffe.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>U-Boot-Krieg:</strong> Gegenblockade Deutschlands gegen die englische Blockade deutscher Häfen.</div></div>
+    <div class="sort-item" data-answer="Materialschlacht"><p>h) Bei Verdun setzen 1916 beide Seiten gewaltige Mengen an Kriegsgerät ein.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Materialschlacht:</strong> Verdun gilt als größte Materialschlacht des Krieges.</div></div>
+    <p class="print-only sol-sammel"><strong>Lösungen:</strong> a) Stellungskrieg · b) U-Boot-Krieg · c) Bewegungskrieg · d) Materialschlacht · e) Stellungskrieg · f) Bewegungskrieg · g) U-Boot-Krieg · h) Materialschlacht</p>
+  </div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Entscheide bei jeder Aussage. <span class="score" id="kf-rf-score" aria-live="polite"></span></p>
+  <div id="kf-rf-ex" data-labels="richtig|falsch">
+    <div class="sort-item" data-answer="richtig"><p>a) Der Schlieffenplan scheiterte in der Schlacht an der Marne.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Richtig:</strong> An der Marne scheiterte der deutsche Plan für einen schnellen Sieg.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Nach dem Scheitern des Schlieffenplans ging der Krieg in einen Bewegungskrieg über.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Falsch:</strong> Danach begann der Stellungskrieg – vorher war Bewegungskrieg.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Russland griff später in den Krieg ein, als Deutschland erwartet hatte.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Falsch:</strong> Russland griff schneller ein – ein Grund, warum der Schlieffenplan scheiterte.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Die Schlacht von Verdun gilt als größte Materialschlacht des Krieges.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Richtig:</strong> Verdun (1916) war die größte Materialschlacht.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Die USA brachten 2 Mio. Soldaten und 33,5 Mrd. Dollar in den Krieg ein.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Richtig:</strong> Das waren die Zahlen zum Kriegseintritt der USA 1917.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Der Kriegseintritt der USA änderte am Verlauf des Krieges kaum etwas.</p>
+      <div class="sort-btns"></div><div class="sol"><strong>Falsch:</strong> Der Kriegseintritt der USA 1917 brachte die Wende im Kriegsverlauf.</div></div>
+    <p class="print-only sol-sammel"><strong>Lösungen:</strong> a) richtig · b) falsch · c) falsch · d) richtig · e) richtig · f) falsch</p>
+  </div>
 </section>
 
 <!-- ============ 4 BEGRIFFE ============ -->
@@ -312,6 +443,30 @@
     <tr><td><strong>Mittelmächte</strong></td><td>Lager um das Deutsche Reich und Österreich-Ungarn (dazu Osmanisches Reich, Bulgarien)</td></tr>
     <tr><td><strong>Entente</strong></td><td>Lager aus Frankreich, Großbritannien und Russland mit ihren Verbündeten</td></tr>
   </table>
+  </div>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Fachbegriffe machen deine Antworten <strong>kurz und genau</strong>: Ein Wort ersetzt einen ganzen Satz. Lerne sie in Gruppen, die zusammengehören – <strong>Kriegsbeginn</strong>, <strong>Lager</strong> und <strong>Kriegsführung</strong>.
+  </div>
+
+  <h3>🎯 Übung: Welcher Begriff passt zur Situation?</h3>
+  <p class="no-print">Wähle zu jeder Situation den passenden Begriff. Jeder Begriff passt in seiner Gruppe genau einmal. <span class="score" id="begriffe-score" aria-live="polite"></span></p>
+  <div class="cloze" id="begriffe-ex">
+    <h4>Kriegsbeginn und Lager</h4>
+    <div class="lu-row"><span>Ein Mann ermordet in Sarajevo gezielt Franz Ferdinand und Sophie.</span><select data-answer="Attentat" aria-label="Begriff A1"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Franz Ferdinand ist noch nicht Kaiser – aber er wäre nach dem Kaiser an der Reihe gewesen.</span><select data-answer="Thronfolger" aria-label="Begriff A2"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Zwei Staaten vereinbaren: Wird einer angegriffen, kämpft der andere mit.</span><select data-answer="Bündnisverpflichtung" aria-label="Begriff A3"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Deutschland will den Krieg mit einem schnellen Sieg entscheiden – an der Marne geht das schief.</span><select data-answer="Schlieffenplan" aria-label="Begriff A4"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Bulgarien tritt 1915 an der Seite Deutschlands und Österreich-Ungarns in den Krieg ein.</span><select data-answer="Mittelmächte" aria-label="Begriff A5"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Franzosen, Briten und Russen kämpfen gemeinsam gegen Deutschland.</span><select data-answer="Entente" aria-label="Begriff A6"></select><span class="gap-line"></span></div>
+    <h4>Kriegsführung</h4>
+    <div class="lu-row"><span>Die Truppen kommen schnell voran, die Front liegt jede Woche woanders.</span><select data-answer="Bewegungskrieg" aria-label="Begriff B1"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Monatelang ändert sich die Front kaum, die Soldaten bleiben in ihren Gräben.</span><select data-answer="Stellungskrieg" aria-label="Begriff B2"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Gekämpft wird vor allem mit riesigen Mengen an Waffen und Munition.</span><select data-answer="Materialschlacht" aria-label="Begriff B3"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Die Artillerie schießt stunden- und tagelang ohne Unterbrechung.</span><select data-answer="Trommelfeuer" aria-label="Begriff B4"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Englische Kriegsschiffe lassen keine Waren mehr in deutsche Häfen.</span><select data-answer="Blockade" aria-label="Begriff B5"></select><span class="gap-line"></span></div>
+    <div class="lu-row"><span>Auch zivile Schiffe neutraler Länder werden von Deutschland versenkt.</span><select data-answer="uneingeschränkter U-Boot-Krieg" aria-label="Begriff B6"></select><span class="gap-line"></span></div>
+    <div class="sol"><strong>Lösung:</strong> Attentat · Thronfolger · Bündnisverpflichtung · Schlieffenplan · Mittelmächte · Entente · Bewegungskrieg · Stellungskrieg · Materialschlacht · Trommelfeuer · Blockade · uneingeschränkter U-Boot-Krieg</div>
   </div>
 </section>
 
@@ -398,6 +553,90 @@
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
     }
     update();
+  })();
+</script>
+<script>
+  (function () {
+    // Choice exercises (assign, true/false) - same logic as sozialkunde/extremismus:
+    // labels per container (data-labels), answer = data-answer (label text)
+    function choiceExercise(rootId, scoreId) {
+      var root = document.getElementById(rootId);
+      var items = root.querySelectorAll(".sort-item");
+      var score = document.getElementById(scoreId);
+      function updateScore() {
+        var done = 0, right = 0;
+        items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+        score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+      }
+      items.forEach(function (it) {
+        var box = it.querySelector(".sort-btns");
+        var labels = (it.dataset.labels || root.dataset.labels).split("|");
+        labels.forEach(function (l) {
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () {
+            var ok = l === it.dataset.answer;
+            box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+            b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+            // only the first attempt counts for the score
+            if (it.dataset.ok === undefined) { it.dataset.ok = ok ? "1" : "0"; }
+            if (ok) it.classList.add("done");
+            updateScore();
+          });
+          box.appendChild(b);
+        });
+      });
+    }
+    choiceExercise("methode-ex", "methode-score");
+    choiceExercise("kf-rf-ex", "kf-rf-score");
+
+    // Term assignment: fill each dropdown with the alphabetically sorted terms of its group (A/B)
+    var TERMS = {
+      A: ["Attentat", "Bündnisverpflichtung", "Entente", "Mittelmächte", "Schlieffenplan", "Thronfolger"],
+      B: ["Bewegungskrieg", "Blockade", "Materialschlacht", "Stellungskrieg", "Trommelfeuer", "uneingeschränkter U-Boot-Krieg"]
+    };
+    document.querySelectorAll("#begriffe-ex select").forEach(function (s) {
+      var group = s.getAttribute("aria-label").replace("Begriff ", "").charAt(0);
+      s.innerHTML = '<option value="">– wählen –</option>' + TERMS[group].map(function (t) { return "<option>" + t + "</option>"; }).join("");
+    });
+
+    // Cloze with dropdown gaps: instant green/red feedback, solution once all gaps are right
+    function clozeExercise(rootId, scoreId, unit) {
+      var root = document.getElementById(rootId);
+      var sels = root.querySelectorAll("select");
+      var score = document.getElementById(scoreId);
+      function update() {
+        var right = 0;
+        sels.forEach(function (s) {
+          var ok = s.value === s.dataset.answer;
+          s.classList.toggle("ok", s.value !== "" && ok);
+          s.classList.toggle("bad", s.value !== "" && !ok);
+          if (ok) right++;
+        });
+        root.classList.toggle("done", right === sels.length);
+        score.textContent = right + " von " + sels.length + " " + unit + " richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+      }
+      sels.forEach(function (s) { s.addEventListener("change", update); });
+      update();
+    }
+    clozeExercise("anlass-cloze", "anlass-score", "Lücken");
+    clozeExercise("begriffe-ex", "begriffe-score", "Begriffen");
+
+    // Order exercise: tap in the right order - same logic as informatik/digitaler-wandel
+    document.querySelectorAll(".orderex").forEach(function (box) {
+      var btns = box.querySelectorAll(".pool button"), list = box.querySelector(".done-list"), score = document.getElementById(box.dataset.score), next = 0, miss = 0;
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (+b.dataset.pos === next) {
+            next++; b.disabled = true;
+            var li = document.createElement("li"); li.textContent = b.textContent; list.appendChild(li);
+            btns.forEach(function (o) { o.classList.remove("bad"); });
+          } else { miss++; b.classList.add("bad"); }
+          box.classList.toggle("done", next === btns.length);
+          score.textContent = next === btns.length ? "Fertig! " + (miss ? miss + " Fehlversuch" + (miss > 1 ? "e" : "") : "Ohne Fehler 🎉") : next + " von " + btns.length + " richtig";
+        });
+      });
+    });
   })();
 </script>
 <script>/* print: show content of closed <details> (solutions), restore afterwards */
