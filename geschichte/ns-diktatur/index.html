@@ -166,14 +166,15 @@
   .mcol { display: flex; flex-direction: column; gap: .4rem; }
   .match button { font: inherit; font-size: .92rem; text-align: left; cursor: pointer; border-radius: 8px; padding: .4rem .6rem;
                   border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-  .match .mcol:first-child button { font-weight: 700; border-color: var(--accent); color: var(--accent); }
-  .match button[aria-pressed="true"] { outline: 3px solid var(--accent); }
+  /* neutral rest and selection states: the subject colour is red, so red only means "wrong" */
+  .match .mcol:first-child button { font-weight: 700; border-color: var(--muted); color: var(--text); }
+  .match button[aria-pressed="true"] { outline: 3px solid var(--text); }
   .match button.ok { background: var(--green-soft); border-color: var(--green); color: var(--text); opacity: .85; cursor: default; }
   .match button .pairnum { display: inline-block; min-width: 1.4rem; font-weight: 700; color: var(--green); }
   .match button.bad, .termbank button.bad { background: var(--red); border-color: var(--red); color: #fff; }
   .termbank { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
   .termbank button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px; padding: .35rem .7rem;
-                     border: 1px solid var(--accent); background: var(--card); color: var(--accent); text-align: left; }
+                     border: 1px solid var(--muted); background: var(--card); color: var(--text); text-align: left; }
   .termbank button:disabled { opacity: .35; cursor: default; }
   .ord-chain { list-style: none; padding: 0; margin: .5rem 0; min-height: 2rem; counter-reset: oc; }
   .ord-chain li { counter-increment: oc; background: var(--green-soft); border: 1px solid var(--green); border-radius: 8px; padding: .25rem .6rem; font-weight: 600; margin: .25rem 0; }
@@ -182,13 +183,15 @@
   .sort-item p { margin: 0 0 .4rem; }
   .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
   .sort-btns button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
-    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+    padding: .35rem .8rem; border: 1px solid var(--muted); background: var(--card); color: var(--text); }
   .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
   .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
-  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  /* explanation: green after a right answer, red after a wrong one */
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); border-left: 4px solid var(--green); }
+  .sort-item.wrong .sol { background: var(--red-soft); border-left-color: var(--red); }
   .sort-item.done .sol { display: block; }
   .gap-text { line-height: 2.3; }
-  .gap-text select { font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--accent); border-radius: 6px; padding: .1rem .3rem; max-width: 100%; }
+  .gap-text select { font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: 6px; padding: .1rem .3rem; max-width: 100%; }
   .gap-text select.ok { border-color: var(--green); background: var(--green-soft); }
   .gap-text select.bad { border-color: var(--red); background: var(--red-soft); }
   @media (prefers-color-scheme: dark) {
@@ -222,6 +225,31 @@
     .anim-live { display: none; }
     .infobox { display: none; }
     .flow li.todo { opacity: 1; } .flow li.now { box-shadow: none; }
+    /* exercises on paper (blocks built by script): boxes or write-in lines, solutions collected at the end */
+    .pex { margin: .3rem 0 .9rem; }
+    .pex.keep { break-inside: avoid; }
+    .pex-hint { font-style: italic; margin: .2rem 0 .4rem; break-after: avoid; }
+    h2 { break-inside: avoid; }
+    .pex-item { break-inside: avoid; padding: .2rem 0; }
+    .pex-item p { margin: 0 0 .15rem; }
+    .pex-opts { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; }
+    .pex .blank { display: inline-block; min-width: 9em; border-bottom: 1px solid #000; }
+    .pex .blank.short { min-width: 3.5em; }
+    .pex .blank.long { min-width: 16em; }
+    .pex-choice { font-size: .9em; }
+    .pex-list { list-style: none; padding: 0; margin: .3rem 0; }
+    .pex-list li { margin: .35rem 0; }
+    .numbox { display: inline-block; width: 1.7em; height: 1.3em; border: 1px solid #000; vertical-align: middle; margin-right: .5rem; }
+    .pex-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .3rem 1.4rem; }
+    .pex-match ol, .pex-match ul { margin: 0; padding-left: 1.4rem; }
+    .pex-match ul { list-style: none; padding-left: 0; }
+    .pex-match li { margin: .3rem 0; }
+    .pex-lines .wline { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    .sol-sammel { margin: .5rem 0 0; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    /* short one-line solutions stay with their exercise, long solution lists may break */
+    p.sol-sammel { break-before: avoid; }
+    div.sol-sammel { break-inside: auto; }
+    .sol-sammel p { margin: .2rem 0; }
   }
 </style>
 </head>
@@ -338,7 +366,7 @@
   <details><summary>🎯 Aufgabe b) Was meinte Otto Wels mit seinem Satz? Warum war die Rede mutig?</summary>
     <div class="loesung">Wels wusste, dass die SPD das Gesetz nicht verhindern konnte und dass ihren Mitgliedern Verhaftung oder Tod drohten („Freiheit und Leben“). Trotzdem stimmte die SPD als einzige Partei dagegen – sie wollte die Demokratie nicht mit abschaffen („die Ehre“). Mutig war das, weil die Abgeordneten von bewaffneten SA- und SS-Männern bedroht wurden.</div></details>
 
-  <h3 class="no-print">🎯 Übung: Bring die Schritte zur Diktatur in die richtige Reihenfolge</h3>
+  <h3>🎯 Übung: Bring die Schritte zur Diktatur in die richtige Reihenfolge</h3>
   <p class="no-print">Tippe die Ereignisse nacheinander an – vom frühesten zum spätesten. <span class="score" id="o1-score" aria-live="polite"></span></p>
   <ol class="ord-chain no-print" id="o1-chain"></ol>
   <div class="termbank no-print" id="o1-pool"></div>
@@ -371,7 +399,7 @@
   </svg></div>
   <div class="infobox" id="fs-info" aria-live="polite">Tippe auf einen Bereich: Wie war es in der Demokratie – und was machten die Nationalsozialisten daraus?</div>
   <div class="box merke"><strong class="label">✔ Merke</strong><strong>Gleichschaltung</strong> = alle Bereiche von Staat und Gesellschaft werden der NSDAP unterworfen. Im <strong>Führerstaat</strong> entscheidet Hitler allein; es gilt das <strong>Führerprinzip</strong> (Befehl und Gehorsam).</div>
-  <h3 class="no-print">🎯 Übung: Bereich → Was die Nationalsozialisten daraus machten</h3>
+  <h3>🎯 Übung: Bereich → Was die Nationalsozialisten daraus machten</h3>
   <p class="no-print">Tippe links einen Bereich an und rechts die passende Veränderung. <span class="score" id="m1-score" aria-live="polite"></span></p>
   <div class="match no-print" id="m1"><div class="mcol"></div><div class="mcol"></div></div>
   <p class="quelle">Quellen: LeMO, Deutsches Historisches Museum – „Gleichschaltung“, „Einparteienstaat“, „Zerschlagung der Gewerkschaften“ (dhm.de/lemo); Deutscher Bundestag, Wissenschaftliche Dienste, „Zerschlagung der freien Gewerkschaften“ (2008); alle abgerufen 2026-12-11</p>
@@ -402,7 +430,7 @@
     Bei einer NS-Rede reicht es nicht, den Inhalt nachzuerzählen. Prüfe: Welche <strong>Schlüsselwörter</strong> kehren wieder („Volk“, „Kampf“, „Führer“)? Wer wird als <strong>Feind</strong> dargestellt? Arbeitet der Redner mit <strong>Gefühlen</strong> (Wut, Stolz, Angst) statt mit Belegen? Was wird <strong>verschwiegen</strong>? Höre dir die Rede, wenn möglich, als Tonaufnahme an: Lautstärke, Tempo und Jubel gehören zur Wirkung.
   </div>
   <div class="box merke"><strong class="label">✔ Merke</strong><strong>Propaganda</strong> lenkt Menschen mit Gefühlen, Wiederholung und Feindbildern. Goebbels’ Ministerium kontrollierte ab 1933 Presse, Rundfunk, Film und Kultur. Fotos und Reden dieser Zeit muss man immer nach Urheber und Absicht befragen.</div>
-  <h3 class="no-print">🎯 Übung: Typisch Propaganda – oder nicht?</h3>
+  <h3>🎯 Übung: Typisch Propaganda – oder nicht?</h3>
   <p class="no-print">Entscheide für jede Aussage. <span class="score" id="s1-score" aria-live="polite"></span></p>
   <div id="s1" class="no-print"></div>
   <p class="quelle">Quellen: German History in Documents and Images, „Joseph Goebbels: Zwei Reden über die Aufgaben des Reichsministeriums für Volksaufklärung und Propaganda“ (germanhistorydocs.org); LeMO, Deutsches Historisches Museum – „Bücherverbrennung“ (dhm.de/lemo); Bundesarchiv, „10. Mai 1933: Verbrennung von Büchern in Deutschland“ (bundesarchiv.de); alle abgerufen 2026-12-11</p>
@@ -445,7 +473,7 @@
   <details><summary>🎯 Quellenaufgabe: Was verrät § 2 über das Ziel der HJ? Wer verliert dadurch Einfluss?</summary>
     <div class="loesung">Die HJ steht gleichberechtigt neben Elternhaus und Schule: Der Staat will die Jugend ganz erfassen – Körper, Denken und Moral sollen nationalsozialistisch werden. Eltern, Kirchen und Vereine verlieren Einfluss; eine Freizeit ohne den Staat gibt es kaum noch.</div></details>
   <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>„Volksgemeinschaft“</strong> versprach Zusammenhalt – aber nur für die, die die Nationalsozialisten dazuzählten. Alle anderen wurden ausgegrenzt. Die Jugend sollte in <strong>HJ und BDM</strong> ganz im Sinne des Nationalsozialismus erzogen werden; ab 1939 war die Mitgliedschaft Pflicht.</div>
-  <h3 class="no-print">🎯 Übung: Lückentext Jugend</h3>
+  <h3>🎯 Übung: Lückentext Jugend</h3>
   <p class="gap-text no-print" id="gap1">Jungen von 10 bis 14 Jahren gehörten zum <select data-ok="Jungvolk"><option value="">…</option><option>BDM</option><option>Jungvolk</option><option>Jungmädelbund</option></select>, Mädchen von 14 bis 18 Jahren zum <select data-ok="BDM"><option value="">…</option><option>BDM</option><option>Jungvolk</option><option>Jungmädelbund</option></select>. Seit 1936 war die HJ <select data-ok="Staatsjugend"><option value="">…</option><option>ein Sportverein</option><option>Staatsjugend</option><option>verboten</option></select>, ab 1939 galt die <select data-ok="Jugenddienstpflicht"><option value="">…</option><option>Schulpflicht</option><option>Jugenddienstpflicht</option><option>Wehrpflicht</option></select>. Das Ziel war eine Erziehung zu <select data-ok="Gehorsam"><option value="">…</option><option>Gehorsam</option><option>Kritik</option><option>Toleranz</option></select>.</p>
   <p class="no-print"><button type="button" class="btn" id="gap1-check">Prüfen</button> <span class="score" id="gap1-score" aria-live="polite"></span></p>
   <p class="quelle">Quellen: Gesetz über die Hitler-Jugend, RGBl. 1936 I S. 993, abgedruckt bei German History in Documents and Images (germanhistorydocs.org); LeMO, Deutsches Historisches Museum – „Hitler-Jugend“, „Kraft durch Freude“, „Eintopfsonntag“, „Jüdische Selbsthilfe“ (dhm.de/lemo); USHMM Holocaust-Enzyklopädie, „Hitlerjugend“ (encyclopedia.ushmm.org); alle abgerufen 2026-12-11</p>
@@ -459,7 +487,7 @@
   <div class="stufen" aria-label="Stufen der Verfolgung"><span>Ausgrenzung</span><span>Entrechtung</span><span>Gewalt und Vertreibung</span><span>Deportation</span><span>Ermordung</span></div>
   <ol class="vt" id="vt"></ol>
   <div class="box merke"><strong class="label">✔ Merke</strong>Die Verfolgung der Juden steigerte sich von der <strong>Ausgrenzung</strong> (Boykott 1933) über die <strong>Entrechtung</strong> (Nürnberger Gesetze 1935) und offene <strong>Gewalt</strong> (Novemberpogrome 1938) bis zur <strong>Deportation</strong> und <strong>Ermordung</strong> (ab 1941).</div>
-  <h3 class="no-print">Übung: Ordne die Ereignisse der Stufe zu</h3>
+  <h3>Übung: Ordne die Ereignisse der Stufe zu</h3>
   <p class="no-print">Entscheide für jedes Ereignis. <span class="score" id="s2-score" aria-live="polite"></span></p>
   <div id="s2" class="no-print"></div>
   <p class="quelle">Quellen: LeMO, Deutsches Historisches Museum – „Boykott jüdischer Geschäfte“, „Nürnberger Gesetze 1935“, „Novemberpogrom 1938“, „Gelber Stern“, „Wannsee-Konferenz“ (dhm.de/lemo); bpb, „Wannseekonferenz“ (bpb.de); Polizeiverordnung über die Kennzeichnung der Juden, RGBl. 1941 I S. 547 (servat.unibe.ch); Bundesregierung, „27. Januar – Tag des Gedenkens“ (bundesregierung.de); alle abgerufen 2026-12-11</p>
@@ -495,7 +523,7 @@
   <div class="legend no-print" id="map-legend"></div>
   <div class="infobox" id="map-info" aria-live="polite">Tippe auf einen Ort (roter Punkt).</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Der <strong>Holocaust</strong> (die Shoah) war der geplante Mord an rund sechs Millionen europäischen Juden. Er gilt als <strong>Zivilisationsbruch</strong>. Gedenkstätten in Sachsen-Anhalt erinnern an Opfer von KZ, Zwangsarbeit und „Euthanasie“-Morden.</div>
-  <h3 class="no-print">Übung: Gedenkstätte → Was dort geschah</h3>
+  <h3>Übung: Gedenkstätte → Was dort geschah</h3>
   <p class="no-print">Tippe links einen Ort an und rechts die passende Beschreibung. <span class="score" id="m2-score" aria-live="polite"></span></p>
   <div class="match no-print" id="m2"><div class="mcol"></div><div class="mcol"></div></div>
   <p class="quelle">Quellen: Stiftung Gedenkstätten Sachsen-Anhalt – Gedenkstätten KZ Lichtenburg Prettin, für Opfer der NS-„Euthanasie“ Bernburg, für die Opfer des KZ Langenstein-Zwieberge, Feldscheune Isenschnibbe Gardelegen (stgs.sachsen-anhalt.de); bpb, „Wannseekonferenz“ und „Gedenkstätte für die Opfer des KZ Langenstein-Zwieberge“ (bpb.de); USHMM Holocaust-Enzyklopädie, „Tötungszentren: Ein Überblick“ (encyclopedia.ushmm.org); LeMO, „Konzentrationslager“ (dhm.de/lemo); alle abgerufen 2026-12-11</p>
@@ -524,7 +552,7 @@
   </div>
   <div class="box"><strong class="label">Motive und Bewertung</strong>Motive waren Glaube und Gewissen, politische Überzeugung (z. B. Sozialdemokraten, Kommunisten), Entsetzen über die Verbrechen und – bei den Offizieren – der Wunsch, den verlorenen Krieg zu beenden. Der Widerstand blieb klein und hatte keinen Erfolg. Trotzdem zeigt er: Es gab eine Wahl. Heute ehrt die Bundesrepublik die Widerstandskämpfer; ihr Mut ist ein Vorbild.</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Widerstand hatte viele <strong>Formen</strong> – von Nichtanpassung und Verweigerung über öffentlichen Protest bis zum Attentat. Bekannte Beispiele: <strong>Georg Elser</strong> (1939), die <strong>Weiße Rose</strong> (1942/43), der <strong>20. Juli 1944</strong>.</div>
-  <h3 class="no-print">🎯 Übung: Welche Stufe des Widerstands?</h3>
+  <h3>🎯 Übung: Welche Stufe des Widerstands?</h3>
   <p class="no-print">Entscheide für jedes Beispiel. <span class="score" id="s3-score" aria-live="polite"></span></p>
   <div id="s3" class="no-print"></div>
   <p class="quelle">Quellen: LeMO, Deutsches Historisches Museum – „Das Attentat auf Adolf Hitler im Münchener Bürgerbräukeller 1939“ (dhm.de/lemo); Bundesarchiv, „Georg Elser“ (bundesarchiv.de); bpb, „Vor 80 Jahren: Ermordung von Hans und Sophie Scholl“ und „20. Juli 1944: Attentat auf Adolf Hitler“ (bpb.de); USHMM, „German bishop condemns the killing of people with disabilities“ (newspapers.ushmm.org); alle abgerufen 2026-12-11</p>
@@ -536,7 +564,7 @@
   <p>Hitler wollte von Anfang an Krieg: Deutschland sollte im Osten „Lebensraum“ erobern. Am <span class="datum">01.09.1939</span> überfiel die Wehrmacht <strong>Polen</strong> – der <strong>Zweite Weltkrieg</strong> begann. Großbritannien und Frankreich erklärten Deutschland daraufhin den Krieg. Am <span class="datum">22.06.1941</span> folgte der Überfall auf die <strong>Sowjetunion</strong>. Im Osten führte Deutschland einen <strong>Vernichtungskrieg</strong>: Zivilisten, Kriegsgefangene und vor allem Jüdinnen und Juden wurden zu Millionen ermordet. Der Holocaust geschah im Schatten dieses Krieges.</p>
   <p>Am <span class="datum">08.05.1945</span> kapitulierte die Wehrmacht bedingungslos. Der Krieg in Europa war zu Ende. Weltweit waren mehr als 60 Millionen Menschen tot, ein Großteil davon Zivilisten.</p>
   <div class="box merke"><strong class="label">✔ Merke</strong>Der <strong>Zweite Weltkrieg</strong> begann am <strong>1. September 1939</strong> mit dem deutschen Überfall auf Polen und endete in Europa am <strong>8. Mai 1945</strong> mit der Kapitulation. Im Osten war er ein Vernichtungskrieg.</div>
-  <h3 class="no-print">🎯 Übung: Richtig oder falsch?</h3>
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
   <p class="no-print"><span class="score" id="s4-score" aria-live="polite"></span></p>
   <div id="s4" class="no-print"></div>
   <p class="quelle">Quellen: Landeszentrale für politische Bildung Baden-Württemberg, „Kriegsende – Zweiter Weltkrieg“ (lpb-bw.de); bpb, „Der Zweite Weltkrieg“ und „Vor 80 Jahren: Überfall auf die Sowjetunion“ (bpb.de); alle abgerufen 2026-12-11</p>
@@ -556,7 +584,7 @@
   <details><summary>✍️ Bewerte: „Das ist alles so lange her – warum sollen wir uns noch damit beschäftigen?“</summary>
     <div class="loesung"><em>Mögliche Argumente:</em> Die Geschichte zeigt, wie schnell eine Demokratie zerstört werden kann (Abschnitt 1) – das kann man nur verhindern, wenn man die Warnzeichen kennt. Die Opfer haben ein Recht darauf, dass man sich an sie erinnert. Rechtsextreme Ideen (Rassismus, Antisemitismus) gibt es noch heute. Wer weiß, wohin sie geführt haben, kann widersprechen. <em>Dein Urteil</em> sollte die Argumente abwägen und klar Stellung nehmen.</div></details>
   <div class="box merke"><strong class="label">✔ Merke</strong>Erinnern (27. Januar, Stolpersteine, Gedenkstätten) hält das Wissen über die Verbrechen wach. NS-Kennzeichen zu zeigen und den Holocaust zu leugnen ist in Deutschland <strong>strafbar</strong>.</div>
-  <h3 class="no-print">🎯 Übung: Richtig oder falsch?</h3>
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
   <p class="no-print"><span class="score" id="s5-score" aria-live="polite"></span></p>
   <div id="s5" class="no-print"></div>
   <p class="quelle">Quellen: Bundesregierung, „27. Januar – Tag des Gedenkens an die Opfer des Nationalsozialismus“ (bundesregierung.de); bpb, „27. Januar: Gedenken an die Opfer des Nationalsozialismus“ (bpb.de); Strafgesetzbuch § 86a und § 130 (gesetze-im-internet.de); alle abgerufen 2026-12-11</p>
@@ -581,7 +609,7 @@
     <tr><td><strong>Holocaust / Shoah</strong></td><td>Völkermord an rund sechs Millionen europäischen Juden</td></tr>
     <tr><td><strong>Widerstand</strong></td><td>Handeln gegen das NS-Regime – von Verweigerung bis zum Attentat</td></tr>
   </table></div>
-  <h3 class="no-print">🎯 Übung: Begriff → Erklärung</h3>
+  <h3>🎯 Übung: Begriff → Erklärung</h3>
   <p class="no-print">Tippe links einen Begriff an und rechts die passende Erklärung. <span class="score" id="m3-score" aria-live="polite"></span></p>
   <div class="match no-print" id="m3"><div class="mcol"></div><div class="mcol"></div></div>
 </section>
@@ -625,6 +653,82 @@
   function activate(node, fn) {
     node.addEventListener("click", fn);
     node.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+
+  // ---------- print view of the exercises: boxes or write-in lines, solutions collected at the end ----------
+  // (screen view unchanged: the blocks are .print-only; the interactive exercises stay .no-print)
+  function abc(i) { return "abcdefghijklmnopqrstuvwxyz".charAt(i); }
+  // fixed mixing for print (own generator, so the screen shuffles keep their random sequence)
+  function pmix(a, key) {
+    var s = 7, r = a.slice(), same = true;
+    for (var c = 0; c < key.length; c++) s = (s * 31 + key.charCodeAt(c)) % 2147483647;
+    for (var k = 0; k < 9 && same; k++) {
+      for (var i = r.length - 1; i > 0; i--) { s = (s * 16807) % 2147483647; var j = s % (i + 1), t = r[i]; r[i] = r[j]; r[j] = t; }
+      // neither the solution order nor its reverse
+      same = r.every(function (x, n) { return x === a[n]; }) || r.every(function (x, n) { return x === a[a.length - 1 - n]; });
+    }
+    return r;
+  }
+  function printBlock(after, html, sol, asList, keep) {
+    var d = document.createElement("div");
+    d.className = "print-only pex" + (keep ? " keep" : "");
+    var head = "<strong>" + (sol.length > 1 ? "Lösungen:" : "Lösung:") + "</strong>";
+    d.innerHTML = html + (asList
+      ? "<div class=\"sol-sammel\">" + head + sol.map(function (x) { return "<p>" + x + "</p>"; }).join("") + "</div>"
+      : "<p class=\"sol-sammel\">" + head + " " + sol.join(" · ") + "</p>");
+    after.insertAdjacentElement("afterend", d);
+  }
+  function printChoice(root, cats, shown) {
+    printBlock(root, "<p class=\"pex-hint\">Kreuze jeweils an.</p>" + shown.map(function (it, i) {
+      return "<div class=\"pex-item\"><p>" + abc(i) + ") " + it[0] + "</p><p class=\"pex-opts\">" +
+        cats.map(function (c) { return "<span>☐ " + c + "</span>"; }).join("") + "</p></div>";
+    }).join(""), shown.map(function (it, i) { return abc(i) + ") " + it[1] + " – " + it[2]; }), true);
+  }
+  function printOrder(after, ORDER) {
+    function txt(t) { return Array.isArray(t) ? t[0] : t; }
+    var mixed = pmix(ORDER, txt(ORDER[0]));
+    printBlock(after, "<p class=\"pex-hint\">Nummeriere von 1 (am frühesten) bis " + ORDER.length + " (am spätesten).</p><ul class=\"pex-list\">" +
+      mixed.map(function (t) { return "<li><span class=\"numbox\"></span>" + txt(t) + "</li>"; }).join("") + "</ul>",
+      [ORDER.map(function (t, i) { return (i + 1) + ". " + txt(t) + (Array.isArray(t) ? " (" + t[1] + ")" : ""); }).join(" → ")]);
+  }
+  function printMatch(root, pairs, L, R) {
+    printBlock(root, "<p class=\"pex-hint\">Schreibe hinter jeden Begriff den Buchstaben der passenden Erklärung.</p><div class=\"pex-match\"><ol>" +
+      L.map(function (i) { return "<li>" + pairs[i][0] + " <span class=\"blank short\"></span></li>"; }).join("") + "</ol><ul>" +
+      R.map(function (i, k) { return "<li><b>" + abc(k).toUpperCase() + "</b> " + pairs[i][1] + "</li>"; }).join("") + "</ul></div>",
+      L.map(function (i, n) { return (n + 1) + " " + pairs[i][0] + " → " + abc(R.indexOf(i)).toUpperCase(); }));
+  }
+  // gap text with dropdowns: copy with write-in line plus option list per gap
+  function printGaps(p, after) {
+    var c = p.cloneNode(true), sol = [];
+    c.removeAttribute("id"); c.className = "gap-text pex-gap";
+    $$("select", c).forEach(function (s, i) {
+      var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent.trim(); });
+      var sp = document.createElement("span");
+      sp.innerHTML = "(" + (i + 1) + ") <span class=\"blank\"></span> <span class=\"pex-choice\">(" + opts.join(" / ") + ")</span>";
+      sol.push("(" + (i + 1) + ") " + s.getAttribute("data-ok"));
+      s.parentNode.replaceChild(sp, s);
+    });
+    printBlock(after, "<p class=\"pex-hint\">Schreibe in jede Lücke das passende Wort aus der Klammer.</p>" + c.outerHTML, sol);
+  }
+  // questions in <details>: write-in lines instead of the solution; neighbouring questions form one exercise
+  function printDetails() {
+    var groups = [], cur = null;
+    $$("details").forEach(function (d) {
+      if (!$(".loesung", d)) return;
+      if (cur && d.previousElementSibling === cur[cur.length - 1]) cur.push(d); else { cur = [d]; groups.push(cur); }
+    });
+    groups.forEach(function (g) {
+      var html = "", sol = [];
+      g.forEach(function (d, i) {
+        var sum = $("summary", d), t = sum.textContent;
+        var m = t.match(/(?:^|\s)(\d+\.|[a-z]\))\s/), label = m ? m[1] : (g.length > 1 ? (i + 1) + "." : "");
+        var n = /Schreibaufgabe|Bewerte/.test(t) ? 9 : 4;
+        html += "<div class=\"pex-item\"><p class=\"pex-q\">" + sum.innerHTML + "</p><div class=\"pex-lines\">" + new Array(n).join("<span class=\"wline\"></span>") + "</div></div>";
+        sol.push((label ? label + " " : "") + $(".loesung", d).innerHTML);
+        d.classList.add("no-print");
+      });
+      printBlock(g[g.length - 1], html, sol, true);
+    });
   }
 
   // ---------- generic click figure: nodes with data-k -> text in an info box ----------
@@ -742,8 +846,9 @@
       col.appendChild(b);
     }
     var idx = pairs.map(function (p, i) { return i; });
-    shuffle(idx).forEach(function (i) { mk(cols[0], pairs[i][0], i, true); });
-    shuffle(idx).forEach(function (i) { mk(cols[1], pairs[i][1], i, false); });
+    var Lo = shuffle(idx); Lo.forEach(function (i) { mk(cols[0], pairs[i][0], i, true); });
+    var Ro = shuffle(idx); Ro.forEach(function (i) { mk(cols[1], pairs[i][1], i, false); });
+    printMatch(root, pairs, Lo, Ro);
     upd();
   }
   matching($("#m1"), $("#m1-score"), [
@@ -790,6 +895,7 @@
     }
     resetBtn.addEventListener("click", start);
     start();
+    printOrder(resetBtn.parentNode, ORDER);
   }
   ordering($("#o1-pool"), $("#o1-chain"), $("#o1-score"), $("#o1-reset"), [
     "Hitler wird Reichskanzler",
@@ -805,7 +911,8 @@
   function sorting(root, score, cats, items, neutral) {
     var right = 0, answered = 0;
     function upd() { score.textContent = right + " von " + items.length + " richtig" + (answered === items.length && right === items.length ? (neutral ? "." : " – super! 🎉") : ""); }
-    items.forEach(function (it) {
+    var shown = items;
+    shown.forEach(function (it) {
       var d = document.createElement("div"); d.className = "sort-item";
       d.innerHTML = "<p>" + it[0] + "</p><div class=\"sort-btns\"></div><div class=\"sol\"></div>";
       var bx = $(".sort-btns", d), first = true;
@@ -818,7 +925,7 @@
           var ok = c === it[1];
           b.classList.add(ok ? "ok" : "bad");
           if (first) { answered++; if (ok) right++; first = false; }
-          d.classList.add("done");
+          d.classList.add("done"); d.classList.toggle("wrong", !ok);
           $(".sol", d).textContent = (ok ? "✓ Richtig: " : "✗ Richtig ist „" + it[1] + "“: ") + it[2];
           upd();
         });
@@ -826,6 +933,7 @@
       });
       root.appendChild(d);
     });
+    printChoice(root, cats, pmix(shown, shown[0][0]));
     upd();
   }
   sorting($("#s1"), $("#s1-score"), ["typisch Propaganda", "keine Propaganda"], [
@@ -939,6 +1047,10 @@
   slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); btn.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
   show(0);
   btn.textContent = "▶ Start";
+
+  // ---------- print views: gap text, questions in <details> ----------
+  printGaps($("#gap1"), $("#gap1-check").parentNode);
+  printDetails();
 
   // ---------- checklist with progress ----------
   var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "geschichte9-ns-diktatur-check", saved = [];

@@ -195,7 +195,7 @@
   .kq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: .4rem .8rem; margin: .5rem 0; }
   .kq label { display: flex; align-items: center; gap: .5rem; min-width: 0; }
   .kq b { display: inline-flex; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid var(--accent); align-items: center; justify-content: center; flex: none; }
-  .kq select { font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--accent); border-radius: 6px; padding: .15rem .3rem; min-width: 0; width: 100%; flex: 1; }
+  .kq select { font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: 6px; padding: .15rem .3rem; min-width: 0; width: 100%; flex: 1; }
   .kq select.ok { border-color: var(--green); background: var(--green-soft); }
   .kq select.bad { border-color: var(--red); background: var(--red-soft); }
   @media (max-width: 600px) { .figwrap.wide > svg.km { min-width: 640px; } }
@@ -228,14 +228,15 @@
   .mcol { display: flex; flex-direction: column; gap: .4rem; }
   .match button { font: inherit; font-size: .92rem; text-align: left; cursor: pointer; border-radius: 8px; padding: .4rem .6rem;
                   border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-  .match .mcol:first-child button { font-weight: 700; border-color: var(--accent); color: var(--accent); }
-  .match button[aria-pressed="true"] { outline: 3px solid var(--accent); }
+  /* neutral rest and selection states: the subject colour is red, so red only means "wrong" */
+  .match .mcol:first-child button { font-weight: 700; border-color: var(--muted); color: var(--text); }
+  .match button[aria-pressed="true"] { outline: 3px solid var(--text); }
   .match button.ok { background: var(--green-soft); border-color: var(--green); color: var(--text); opacity: .85; cursor: default; }
   .match button .pairnum { display: inline-block; min-width: 1.4rem; font-weight: 700; color: var(--green); }
   .match button.bad, .termbank button.bad { background: var(--red); border-color: var(--red); color: #fff; }
   .termbank { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
   .termbank button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px; padding: .35rem .7rem;
-                     border: 1px solid var(--accent); background: var(--card); color: var(--accent); text-align: left; }
+                     border: 1px solid var(--muted); background: var(--card); color: var(--text); text-align: left; }
   .termbank button:disabled { opacity: .35; cursor: default; }
   .ord-chain { list-style: none; padding: 0; margin: .5rem 0; min-height: 2rem; counter-reset: oc; }
   .ord-chain li { counter-increment: oc; background: var(--green-soft); border: 1px solid var(--green); border-radius: 8px; padding: .25rem .6rem; font-weight: 600; margin-bottom: .3rem; }
@@ -244,14 +245,16 @@
   .sort-item p { margin: 0 0 .4rem; }
   .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
   .sort-btns button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
-    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+    padding: .35rem .8rem; border: 1px solid var(--muted); background: var(--card); color: var(--text); }
   .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
   .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
   @media (prefers-color-scheme: dark) { .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, .match button.bad, .termbank button.bad { color: #16151a; } }
-  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--accent-soft); }
+  /* explanation: green after a right answer, red after a wrong one */
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); border-left: 4px solid var(--green); }
+  .sort-item.wrong .sol { background: var(--red-soft); border-left-color: var(--red); }
   .sort-item.done .sol { display: block; }
   .gap-text { line-height: 2.3; }
-  .gap-text select, .fill input { font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--accent); border-radius: 6px; padding: .1rem .3rem; max-width: 100%; }
+  .gap-text select, .fill input { font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: 6px; padding: .1rem .3rem; max-width: 100%; }
   .fill input { width: 5.5rem; text-align: right; }
   .gap-text select.ok, .fill input.ok { border-color: var(--green); background: var(--green-soft); }
   .gap-text select.bad, .fill input.bad { border-color: var(--red); background: var(--red-soft); }
@@ -294,6 +297,34 @@
     #rt-table { font-size: 8.5pt; }
     #rt-table th, #rt-table td { padding: .25rem .3rem; }
     .vf.has-sel .part:not(.sel), .vs.has-sel .land:not(.sel), .km.has-sel .rg[data-part], .km.has-sel .rz { opacity: 1 !important; }
+    /* exercises on paper (blocks built by script): boxes or write-in lines, solutions collected at the end */
+    .pex { margin: .3rem 0 .9rem; }
+    .pex.keep { break-inside: avoid; }
+    .pex-hint { font-style: italic; margin: .2rem 0 .4rem; break-after: avoid; }
+    h2 { break-inside: avoid; }
+    .pex-item { break-inside: avoid; padding: .2rem 0; }
+    .pex-item p { margin: 0 0 .15rem; }
+    .pex-opts { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; }
+    .pex .blank { display: inline-block; min-width: 9em; border-bottom: 1px solid #000; }
+    .pex .blank.short { min-width: 3.5em; }
+    .pex .blank.long { min-width: 16em; }
+    .pex-choice { font-size: .9em; }
+    .pex-list { list-style: none; padding: 0; margin: .3rem 0; }
+    .pex-list li { margin: .35rem 0; }
+    .numbox { display: inline-block; width: 1.7em; height: 1.3em; border: 1px solid #000; vertical-align: middle; margin-right: .5rem; }
+    .pex-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .3rem 1.4rem; }
+    .pex-match ol, .pex-match ul { margin: 0; padding-left: 1.4rem; }
+    .pex-match ul { list-style: none; padding-left: 0; }
+    .pex-match li { margin: .3rem 0; }
+    .pex-lines .wline { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    .sol-sammel { margin: .5rem 0 0; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    /* short one-line solutions stay with their exercise, long solution lists may break */
+    p.sol-sammel { break-before: avoid; }
+    div.sol-sammel { break-inside: auto; }
+    .sol-sammel p { margin: .2rem 0; }
+    .kq-fig, .kq-q { break-after: avoid; }
+    .src { break-inside: auto; }
+    .src > blockquote { break-inside: avoid; break-after: avoid; }
   }
 </style>
 </head>
@@ -372,7 +403,7 @@
   <div class="legend no-print" id="tl-legend"></div>
   <div class="infobox" id="tl-info" aria-live="polite">Tippe auf eine Nummer in der Zeitleiste.</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Drei Phasen: <strong>Krisenjahre 1918–1923</strong> · <strong>„Goldene Zwanziger“ 1924–1929</strong> · <strong>Auflösung 1930–1933</strong>.</div>
-  <h3 class="no-print">🎯 Übung: Zu welcher Phase gehört das?</h3>
+  <h3>🎯 Übung: Zu welcher Phase gehört das?</h3>
   <p class="no-print"><span class="score" id="s0-score" aria-live="polite"></span></p>
   <div class="no-print" id="s0"></div>
 </section>
@@ -398,7 +429,7 @@
   </div>
   <p>Der Weg der Demokratie setzt sich durch. Im <strong>Januar 1919</strong> schlagen Regierungstruppen einen Aufstand der Linken in Berlin nieder. Am <strong>15.1.1919</strong> ermorden Soldaten Karl Liebknecht und Rosa Luxemburg. Die Nationalversammlung tagt ab dem <strong>6.2.1919</strong> in <strong>Weimar</strong>, weil es in Berlin zu unruhig ist – daher der Name „Weimarer Republik“. Am 11.2.1919 wählt sie Friedrich Ebert zum ersten Reichspräsidenten.</p>
   <div class="box merke"><strong class="label">✔ Merke</strong>Am <strong>9. November 1918</strong> wurde die Republik ausgerufen. Mit der Wahl zur Nationalversammlung am 19.1.1919 – erstmals mit Frauen – entschied sich Deutschland für die parlamentarische Demokratie.</div>
-  <h3 class="no-print">🎯 Übung: Demokratie oder Räterepublik?</h3>
+  <h3>🎯 Übung: Demokratie oder Räterepublik?</h3>
   <p class="no-print">Wohin gehört die Aussage? <span class="score" id="s1-score" aria-live="polite"></span></p>
   <div class="no-print" id="s1"></div>
 </section>
@@ -440,7 +471,7 @@
   </div>
   <div class="box tipp"><strong class="label">💡 Viele Parteien</strong>Gewählt wurde nach <strong>Verhältniswahl</strong>: Jede Partei bekam so viele Sitze, wie es ihrem Stimmenanteil entsprach. Eine Fünf-Prozent-Hürde wie heute gab es nicht. Deshalb saßen oft mehr als zehn Parteien im Reichstag – stabile Mehrheiten waren schwer.</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Die Verfassung brachte Demokratie, Grundrechte und das Frauenwahlrecht. Ihre Schwachstelle: Der <strong>Reichspräsident</strong> hatte sehr viel Macht (Art. 25, 48, 53) – man nannte ihn auch „Ersatzkaiser“.</div>
-  <h3 class="no-print">🎯 Übung: Lückentext zur Verfassung</h3>
+  <h3>🎯 Übung: Lückentext zur Verfassung</h3>
   <p class="gap-text no-print" id="gap">
     Der <select data-ok="Reichspräsident" aria-label="Lücke 1"><option value="">…</option><option>Reichstag</option><option>Reichspräsident</option><option>Reichsrat</option></select> wurde vom Volk für sieben Jahre gewählt.
     Er ernannte den <select data-ok="Reichskanzler" aria-label="Lücke 2"><option value="">…</option><option>Reichskanzler</option><option>Kaiser</option><option>Reichsrat</option></select>.
@@ -474,9 +505,9 @@
   <div class="legend no-print" id="km-legend23"></div>
   <div class="legend no-print" id="km-legend14" hidden></div>
   <div class="infobox" id="km-info" aria-live="polite">Tippe auf ein Gebiet oder einen Namen.</div>
-  <h3 class="no-print">🎯 Übung: Stumme Karte</h3>
-  <p class="no-print">Auf dieser Karte fehlen die Namen. Welche Gebiete sind mit A bis D markiert?</p>
-  <div class="figwrap wide no-print"><svg class="fig km" id="kq-svg" viewBox="0 0 660 610" role="img" aria-label="Stumme Karte Mitteleuropas nach 1919 mit den Buchstaben A bis D"></svg></div>
+  <h3>🎯 Übung: Stumme Karte</h3>
+  <p class="kq-q">Auf dieser Karte fehlen die Namen. Welche Gebiete sind mit A bis D markiert?</p>
+  <div class="figwrap wide kq-fig"><svg class="fig km" id="kq-svg" viewBox="0 0 660 610" role="img" aria-label="Stumme Karte Mitteleuropas nach 1919 mit den Buchstaben A bis D"></svg></div>
   <p class="swipe no-print">↔ Karte seitlich verschieben</p>
   <div class="kq no-print" id="kq"></div>
   <p class="no-print"><button type="button" class="btn primary" id="kq-check">Prüfen</button> <span class="score" id="kq-score" aria-live="polite"></span></p>
@@ -499,7 +530,7 @@
   </div>
   <div class="box achtung"><strong class="label">⚠ Die Dolchstoßlegende – eine Lüge</strong>Schon Anfang Oktober 1918 hatte die Oberste Heeresleitung selbst einen Waffenstillstand verlangt – das Heer konnte nicht mehr gewinnen. Trotzdem behauptete Paul von Hindenburg am 18.11.1919 vor einem Untersuchungsausschuss sinngemäß, das Heer sei im Feld unbesiegt gewesen und „von hinten erdolcht“ worden. Schuld seien Politiker der Demokratie in der Heimat. DNVP und NSDAP verbreiteten diese Legende und hetzten damit gegen die Republik.</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Versailles 1919: Gebietsverluste (1/7 der Fläche), Abrüstung, Reparationen und der Kriegsschuldartikel 231. Viele Deutsche lehnten den Vertrag als „Diktat“ ab – das belastete die junge Republik von Anfang an.</div>
-  <h3 class="no-print">🎯 Übung: Richtig oder falsch?</h3>
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
   <p class="no-print"><span class="score" id="s2-score" aria-live="polite"></span></p>
   <div class="no-print" id="s2"></div>
 </section>
@@ -543,7 +574,7 @@
   <h3>Das Ende der Inflation</h3>
   <p>Gustav <strong>Stresemann</strong> wird am 13.8.1923 Reichskanzler. Er bricht am 26.9.1923 den passiven Widerstand ab. Mitte November 1923 (15.11.) kommt eine neue Währung: die <strong>Rentenmark</strong>. <strong>1 Rentenmark = 1 Billion Papiermark</strong>.</p>
   <div class="box merke"><strong class="label">✔ Merke</strong>1923: Ruhrbesetzung → passiver Widerstand → Gelddrucken → Hyperinflation. Die Rentenmark beendete im November 1923 die Inflation. Viele Menschen aus dem Mittelstand verloren ihr Erspartes – und ihr Vertrauen in die Republik.</div>
-  <h3 class="no-print">🎯 Übung: Bring das Jahr 1923 in die richtige Reihenfolge</h3>
+  <h3>🎯 Übung: Bring das Jahr 1923 in die richtige Reihenfolge</h3>
   <p class="no-print">Tippe die Ereignisse nacheinander an – vom frühesten zum spätesten. <span class="score" id="o1-score" aria-live="polite"></span></p>
   <ol class="ord-chain no-print" id="o1-chain"></ol>
   <div class="termbank no-print" id="o1-pool"></div>
@@ -565,7 +596,7 @@
   </div>
   <div class="box achtung"><strong class="label">⚠ Golden – aber nicht für alle</strong>Der Aufschwung hing an Krediten aus dem Ausland, vor allem aus den USA. Wenn das Geld abgezogen wird, bricht alles zusammen. Genau das passiert 1929. Und die Gegner der Republik – NSDAP, KPD und Teile der DNVP – bleiben aktiv.</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Rentenmark, Dawes-Plan und Stresemanns Verständigungspolitik brachten ab 1924 ruhigere Jahre. Kultur und Alltag wurden moderner („Goldene Zwanziger“). Die Wirtschaft war aber abhängig von ausländischen Krediten.</div>
-  <h3 class="no-print">🎯 Übung: Was gehört zusammen?</h3>
+  <h3>🎯 Übung: Was gehört zusammen?</h3>
   <p class="no-print">Tippe links einen Begriff an und dann rechts die passende Erklärung. <span class="score" id="m1-score" aria-live="polite"></span></p>
   <div class="match no-print" id="m1"><div class="mcol"></div><div class="mcol"></div></div>
 </section>
@@ -591,7 +622,7 @@
     <tr><td><strong>Adolf Hitler</strong> (NSDAP)</td><td>ab 30.1.1933</td><td>Hindenburg ernennt ihn zum Reichskanzler. Im Kabinett sitzen nur zwei weitere NSDAP-Minister; Papen wird Vizekanzler.</td></tr>
   </table></div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Die Weltwirtschaftskrise brachte Massenarbeitslosigkeit. Ab 1930 regierten Kanzler ohne Reichstagsmehrheit mit Notverordnungen (Art. 48). Am <strong>30. Januar 1933</strong> ernannte Hindenburg Hitler zum Reichskanzler.</div>
-  <h3 class="no-print">🎯 Übung: Der Weg zum 30. Januar 1933</h3>
+  <h3>🎯 Übung: Der Weg zum 30. Januar 1933</h3>
   <p class="no-print">Tippe die Ereignisse nacheinander an – vom frühesten zum spätesten. <span class="score" id="o2-score" aria-live="polite"></span></p>
   <ol class="ord-chain no-print" id="o2-chain"></ol>
   <div class="termbank no-print" id="o2-pool"></div>
@@ -615,7 +646,7 @@
   <p class="quelle">Sitze nach: Gonschior, „Übersicht über die Reichstagswahlen 1919–1933“ (gonschior.de/weimar), abgerufen 2026-12-11. Für Mai 1924 bis November 1932 stimmen die Sitze der großen Parteien mit dem Statistischen Jahrbuch für das Deutsche Reich 1933 überein; für 1919 und 1920 weichen einzelne Werte um 1–2 Sitze ab. Zentrum und Bayerische Volkspartei (BVP) zusammengefasst (1919 traten sie gemeinsam an). 1919 = Wahl zur Nationalversammlung. 1924 trat die verbotene NSDAP unter anderem Namen an (Ersatzlisten). Kleine Parteien wechseln je nach Quelle um 1 Sitz.</p>
   <div class="box achtung"><strong class="label">⚠ März 1933</strong>Die Wahl am 5.3.1933 fand schon <strong>nach</strong> Hitlers Ernennung statt – unter Terror gegen KPD und SPD. Trotzdem bekam die NSDAP allein keine Mehrheit (43,9 % der Stimmen). <strong>KPD-Mandate wurden annulliert:</strong> Am 8.3.1933 wurden die 81 Sitze der KPD gestrichen – die gewählten Abgeordneten durften sie nicht einnehmen. Wie es weiterging, zeigt die Seite <a href="../ns-diktatur/">NS-Diktatur</a>.</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Die NSDAP wuchs von 12 Sitzen (1928) auf 107 (1930) und 230 (Juli 1932). Im Juli 1932 wurde sie mit rund 37 % stärkste Partei. NSDAP und KPD – beide gegen die Republik – hatten 1932 zusammen mehr als die Hälfte der Sitze. Eine Regierung mit Mehrheit war so unmöglich.</div>
-  <h3 class="no-print">🎯 Übung: Lies die Sitze der NSDAP ab</h3>
+  <h3>🎯 Übung: Lies die Sitze der NSDAP ab</h3>
   <div class="fill no-print table-wrap" id="fill"><table>
     <tr><th>Wahl</th><th class="n">Sitze der NSDAP</th><th class="n">Sitze insgesamt</th></tr>
     <tr><td>Mai 1928</td><td class="n"><input type="text" inputmode="numeric" data-ok="12" aria-label="NSDAP 1928"></td><td class="n">491</td></tr>
@@ -639,7 +670,7 @@
   <div class="causes-end">30. Januar 1933: Ende der Demokratie</div>
   <div class="box tipp"><strong class="label">💡 Wichtig</strong>Hitler kam nicht durch eine Mehrheit der Wähler an die Macht, sondern weil Hindenburg und seine Berater ihn zum Kanzler ernannten. Die Republik hatte zu wenige Verteidiger – man sagt auch: eine „Demokratie ohne Demokraten“.</div>
   <div class="box merke"><strong class="label">✔ Merke</strong>Die Republik scheiterte an politischen (Verfassung, Parteien, Gegner), wirtschaftlichen (Inflation, Weltwirtschaftskrise) und gesellschaftlichen Ursachen (Versailles, Dolchstoßlegende, fehlende Demokraten). Weiter geht es mit der <a href="../ns-diktatur/">NS-Diktatur</a>.</div>
-  <h3 class="no-print">🎯 Übung: Ursachen sortieren</h3>
+  <h3>🎯 Übung: Ursachen sortieren</h3>
   <p class="no-print">Welche Art von Ursache ist das? <span class="score" id="s3-score" aria-live="polite"></span></p>
   <div class="no-print" id="s3"></div>
 </section>
@@ -747,6 +778,82 @@
   function activate(node, fn) {
     node.addEventListener("click", fn);
     node.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+
+  // ---------- print view of the exercises: boxes or write-in lines, solutions collected at the end ----------
+  // (screen view unchanged: the blocks are .print-only; the interactive exercises stay .no-print)
+  function abc(i) { return "abcdefghijklmnopqrstuvwxyz".charAt(i); }
+  // fixed mixing for print (own generator, so the screen shuffles keep their random sequence)
+  function pmix(a, key) {
+    var s = 7, r = a.slice(), same = true;
+    for (var c = 0; c < key.length; c++) s = (s * 31 + key.charCodeAt(c)) % 2147483647;
+    for (var k = 0; k < 9 && same; k++) {
+      for (var i = r.length - 1; i > 0; i--) { s = (s * 16807) % 2147483647; var j = s % (i + 1), t = r[i]; r[i] = r[j]; r[j] = t; }
+      // neither the solution order nor its reverse
+      same = r.every(function (x, n) { return x === a[n]; }) || r.every(function (x, n) { return x === a[a.length - 1 - n]; });
+    }
+    return r;
+  }
+  function printBlock(after, html, sol, asList, keep) {
+    var d = document.createElement("div");
+    d.className = "print-only pex" + (keep ? " keep" : "");
+    var head = "<strong>" + (sol.length > 1 ? "Lösungen:" : "Lösung:") + "</strong>";
+    d.innerHTML = html + (asList
+      ? "<div class=\"sol-sammel\">" + head + sol.map(function (x) { return "<p>" + x + "</p>"; }).join("") + "</div>"
+      : "<p class=\"sol-sammel\">" + head + " " + sol.join(" · ") + "</p>");
+    after.insertAdjacentElement("afterend", d);
+  }
+  function printChoice(root, cats, shown) {
+    printBlock(root, "<p class=\"pex-hint\">Kreuze jeweils an.</p>" + shown.map(function (it, i) {
+      return "<div class=\"pex-item\"><p>" + abc(i) + ") " + it[0] + "</p><p class=\"pex-opts\">" +
+        cats.map(function (c) { return "<span>☐ " + c + "</span>"; }).join("") + "</p></div>";
+    }).join(""), shown.map(function (it, i) { return abc(i) + ") " + it[1] + " – " + it[2]; }), true);
+  }
+  function printOrder(after, ORDER) {
+    function txt(t) { return Array.isArray(t) ? t[0] : t; }
+    var mixed = pmix(ORDER, txt(ORDER[0]));
+    printBlock(after, "<p class=\"pex-hint\">Nummeriere von 1 (am frühesten) bis " + ORDER.length + " (am spätesten).</p><ul class=\"pex-list\">" +
+      mixed.map(function (t) { return "<li><span class=\"numbox\"></span>" + txt(t) + "</li>"; }).join("") + "</ul>",
+      [ORDER.map(function (t, i) { return (i + 1) + ". " + txt(t) + (Array.isArray(t) ? " (" + t[1] + ")" : ""); }).join(" → ")]);
+  }
+  function printMatch(root, pairs, L, R) {
+    printBlock(root, "<p class=\"pex-hint\">Schreibe hinter jeden Begriff den Buchstaben der passenden Erklärung.</p><div class=\"pex-match\"><ol>" +
+      L.map(function (i) { return "<li>" + pairs[i][0] + " <span class=\"blank short\"></span></li>"; }).join("") + "</ol><ul>" +
+      R.map(function (i, k) { return "<li><b>" + abc(k).toUpperCase() + "</b> " + pairs[i][1] + "</li>"; }).join("") + "</ul></div>",
+      L.map(function (i, n) { return (n + 1) + " " + pairs[i][0] + " → " + abc(R.indexOf(i)).toUpperCase(); }));
+  }
+  // gap text with dropdowns: copy with write-in line plus option list per gap
+  function printGaps(p, after) {
+    var c = p.cloneNode(true), sol = [];
+    c.removeAttribute("id"); c.className = "gap-text pex-gap";
+    $$("select", c).forEach(function (s, i) {
+      var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent.trim(); });
+      var sp = document.createElement("span");
+      sp.innerHTML = "(" + (i + 1) + ") <span class=\"blank\"></span> <span class=\"pex-choice\">(" + opts.join(" / ") + ")</span>";
+      sol.push("(" + (i + 1) + ") " + s.getAttribute("data-ok"));
+      s.parentNode.replaceChild(sp, s);
+    });
+    printBlock(after, "<p class=\"pex-hint\">Schreibe in jede Lücke das passende Wort aus der Klammer.</p>" + c.outerHTML, sol);
+  }
+  // questions in <details>: write-in lines instead of the solution; neighbouring questions form one exercise
+  function printDetails() {
+    var groups = [], cur = null;
+    $$("details").forEach(function (d) {
+      if (!$(".loesung", d)) return;
+      if (cur && d.previousElementSibling === cur[cur.length - 1]) cur.push(d); else { cur = [d]; groups.push(cur); }
+    });
+    groups.forEach(function (g) {
+      var html = "", sol = [];
+      g.forEach(function (d, i) {
+        var sum = $("summary", d), t = sum.textContent;
+        var m = t.match(/(?:^|\s)(\d+\.|[a-z]\))\s/), label = m ? m[1] : (g.length > 1 ? (i + 1) + "." : "");
+        var n = /Schreibaufgabe|Bewerte/.test(t) ? 9 : 4;
+        html += "<div class=\"pex-item\"><p class=\"pex-q\">" + sum.innerHTML + "</p><div class=\"pex-lines\">" + new Array(n).join("<span class=\"wline\"></span>") + "</div></div>";
+        sol.push((label ? label + " " : "") + $(".loesung", d).innerHTML);
+        d.classList.add("no-print");
+      });
+      printBlock(g[g.length - 1], html, sol, true);
+    });
   }
 
   // ---------- generic explorer: parts with data-part, legend buttons, info box ----------
@@ -1012,12 +1119,15 @@
     sels.forEach(function (s) { var ok = s.value === s.getAttribute("data-ok"); if (ok) n++; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok); });
     $("#kq-score").textContent = n + " von " + sels.length + " richtig" + (n === sels.length ? " – super! 🎉" : "");
   });
+  printBlock($("#kq-check").parentNode, "<div class=\"pex-kq\">" + KQ.map(function (q) { return "<p><b>" + q[0] + "</b> <span class=\"blank long\"></span></p>"; }).join("") +
+    "</div><p class=\"pex-choice\">Zur Auswahl: " + KQOPT.join(" · ") + "</p>", KQ.map(function (q) { return q[0] + " " + q[1]; }), false, true);
 
   // ---------- 4) sorting exercises ----------
   function sorting(root, score, cats, items) {
     var right = 0, answered = 0;
     function upd() { score.textContent = right + " von " + items.length + " richtig" + (answered === items.length && right === items.length ? " – super! 🎉" : ""); }
-    shuffle(items).forEach(function (it) {
+    var shown = shuffle(items);
+    shown.forEach(function (it) {
       var d = document.createElement("div"); d.className = "sort-item";
       d.innerHTML = "<p>" + it[0] + "</p><div class=\"sort-btns\"></div><div class=\"sol\"></div>";
       var bx = $(".sort-btns", d), first = true;
@@ -1030,7 +1140,7 @@
           var ok = c === it[1];
           b.classList.add(ok ? "ok" : "bad");
           if (first) { answered++; if (ok) right++; first = false; }
-          d.classList.add("done");
+          d.classList.add("done"); d.classList.toggle("wrong", !ok);
           $(".sol", d).textContent = (ok ? "✓ Richtig: " : "✗ Richtig ist „" + it[1] + "“: ") + it[2];
           upd();
         });
@@ -1038,6 +1148,7 @@
       });
       root.appendChild(d);
     });
+    printChoice(root, cats, shown);
     upd();
   }
   sorting($("#s0"), $("#s0-score"), ["Krisenjahre", "Goldene Zwanziger", "Auflösung"], [
@@ -1114,6 +1225,7 @@
     }
     resetBtn.addEventListener("click", start);
     start();
+    printOrder(resetBtn.parentNode, ORDER);
   }
   ordering($("#o1-pool"), $("#o1-chain"), $("#o1-score"), $("#o1-reset"), [
     ["Französische und belgische Truppen besetzen das Ruhrgebiet", "11.1.1923"],
@@ -1162,8 +1274,9 @@
       col.appendChild(b);
     }
     var idx = pairs.map(function (p, i) { return i; });
-    shuffle(idx).forEach(function (i) { mk(cols[0], pairs[i][0], i, true); });
-    shuffle(idx).forEach(function (i) { mk(cols[1], pairs[i][1], i, false); });
+    var Lo = shuffle(idx); Lo.forEach(function (i) { mk(cols[0], pairs[i][0], i, true); });
+    var Ro = shuffle(idx); Ro.forEach(function (i) { mk(cols[1], pairs[i][1], i, false); });
+    printMatch(root, pairs, Lo, Ro);
     upd();
   }
   matching($("#m1"), $("#m1-score"), [
@@ -1321,6 +1434,18 @@
   var tb = $("#rt-table"), hr = "<tr><th>Wahl</th>" + PARTIES.map(function (p) { return "<th class=\"n\">" + p[0] + "</th>"; }).join("") + "<th class=\"n\">gesamt</th></tr>";
   tb.innerHTML = hr + EL.map(function (e) { return "<tr><td>" + e[0] + "</td>" + e[2].map(function (v) { return "<td class=\"n\">" + v + "</td>"; }).join("") + "<td class=\"n\">" + e[1] + "</td></tr>"; }).join("");
   animation({ svg: rs, frame: rFrame, btn: $("#rt-play"), slider: $("#rt-t"), dur: 24000, steps: EL.length - 1 });
+
+  // ---------- print views: gap text, fill-in table, questions in <details> ----------
+  printGaps($("#gap"), $("#gap-check").parentNode);
+  (function () {
+    var t = $("#fill table").cloneNode(true), sol = [];
+    $$("input", t).forEach(function (x) {
+      sol.push(x.closest("tr").cells[0].textContent + ": " + x.getAttribute("data-ok"));
+      var s = document.createElement("span"); s.className = "blank short"; x.parentNode.replaceChild(s, x);
+    });
+    printBlock($("#fill-check").parentNode, "<p class=\"pex-hint\">Trage die Sitze der NSDAP ein.</p>" + t.outerHTML, sol);
+  })();
+  printDetails();
 
   // ---------- 11) checklist with progress (per-viewer convenience only) ----------
   var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "geschichte9-weimar-check", saved = [];
