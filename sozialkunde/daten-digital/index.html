@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daten in der digitalen Welt</title>
+<style>
+  :root {
+    --bg: #f4f8f8; --card: #ffffff; --text: #1f2430; --muted: #566170;
+    --accent: #0e7479; --accent-soft: #dff2f2;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #d9e2e3;
+    --line: #9fb3b5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121a1c; --card: #1b2427; --text: #e6eaec; --muted: #9fabb2;
+      --accent: #4fc4c4; --accent-soft: #16343a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2f3d41;
+      --line: #4d6266;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #0a4f54, #0e7479 60%, #23897a); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { section { padding: 1.1rem .9rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  q { font-style: italic; }
+  .goals li { margin: .35rem 0; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* choice exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1a1c; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* gap text */
+  .gaptext p { line-height: 2.3; margin: .4rem 0; }
+  .gaptext select { font: inherit; font-size: .95rem; max-width: 100%; padding: .1rem .3rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--card); color: var(--text); }
+  .gaptext select.ok { border-color: var(--green); background: var(--green-soft); }
+  .gaptext select.bad { border-color: var(--red); background: var(--red-soft); }
+
+  /* figures */
+  .figwrap { margin: .6rem 0; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .fig text { fill: var(--text); font: 600 14px system-ui, sans-serif; }
+  .fig .small { font: 500 12.5px system-ui, sans-serif; fill: var(--muted); }
+  .fig .mid { text-anchor: middle; }
+  .fig [role="button"] { cursor: pointer; outline: none; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .infobox p { margin: .2rem 0; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-ctl output { font-weight: 800; color: var(--accent); min-width: 3.2em; }
+  .print-only { display: none; }
+
+  /* data trail (timeline) */
+  .trail-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { .trail-layout { grid-template-columns: 1fr; } }
+  .trail svg { max-width: 430px; }
+  .trail .axis { stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+  .trail .axis-done { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+  .trail .ev circle { fill: var(--card); stroke: var(--line); stroke-width: 2.5; }
+  .trail .ev.on circle { fill: var(--accent-soft); stroke: var(--accent); }
+  .trail .ev.sel circle { stroke: var(--orange); stroke-width: 4; }
+  .trail .ev .emo { font: 15px system-ui, sans-serif; }
+  .trail .ev .t { fill: var(--muted); font: 600 12.5px system-ui, sans-serif; }
+  .trail .ev:not(.on) .ttl { fill: var(--muted); }
+  .trail .you { fill: var(--orange); stroke: var(--card); stroke-width: 3; }
+  .trail .you, .trail .axis, .trail .axis-done { pointer-events: none; }
+  .profile { border: 2px dashed var(--accent); border-radius: 12px; padding: .7rem 1rem; background: var(--accent-soft); }
+  .profile h4 { margin: 0 0 .3rem; }
+  .profile ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+  .profile li { margin: .15rem 0; }
+  .profile li.hidden { display: none; }
+  .profile .cnt { font-weight: 800; color: var(--accent); }
+
+  /* areas (chances and risks) */
+  .areas { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .areas button { font: inherit; font-size: .95rem; font-weight: 600; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--border);
+                  background: var(--bg); color: var(--text); cursor: pointer; }
+  .areas button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .cr { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; margin-top: .5rem; }
+  .cr > div { border-radius: 10px; padding: .6rem .8rem; }
+  .cr .ch { border-left: 5px solid var(--green); background: var(--green-soft); }
+  .cr .ri { border-left: 5px solid var(--orange); background: var(--orange-soft); }
+
+  /* business model cycle and actors */
+  .cycle svg, .actors svg { max-width: 460px; }
+  .cycle .node rect, .actors .node rect { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .actors .node.ns rect { stroke: var(--orange); stroke-dasharray: 6 4; }
+  .cycle .node.sel rect, .actors .node.sel rect { fill: var(--accent-soft); stroke-width: 4; }
+  .actors .node.ns.sel rect { fill: var(--orange-soft); }
+  .cycle .arr, .actors .arr { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+  .actors .arr.ns { stroke: var(--orange); stroke-dasharray: 5 4; }
+  .cycle .arrhead { fill: var(--accent); }
+  .actors .ah-s { fill: var(--accent); } .actors .ah-n { fill: var(--orange); }
+  .cycle .center, .actors .center { fill: var(--accent-soft); stroke: var(--line); stroke-width: 1.5; }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; justify-content: center; }
+  .legend span::before { content: ""; display: inline-block; width: 1.6rem; height: 0; margin-right: .4rem; vertical-align: middle; border-top: 3px solid var(--accent); }
+  .legend span.ns::before { border-top: 3px dashed var(--orange); }
+
+  /* likes feed */
+  .feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; margin: .6rem 0; }
+  .feed div { border: 1px solid var(--border); border-radius: 10px; padding: .5rem .7rem; background: var(--bg); font-size: .95rem; }
+  .feed div::after { content: " ❤️"; }
+
+  /* cookie banner */
+  .banner { max-width: 560px; margin: .6rem auto; border-radius: 14px; padding: 1rem 1.1rem; background: #fffdf7; color: #1f2430;
+            border: 1px solid #e2d6b8; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  .banner h4 { margin: 0 0 .4rem; font-size: 1.15rem; }
+  .banner p { margin: .3rem 0; font-size: .97rem; }
+  .banner .hl { font: inherit; text-align: left; display: inline; padding: 0 .15rem; cursor: pointer; color: inherit;
+                background: transparent; border: 0; border-bottom: 2px dashed #0e7479; border-radius: 0; }
+  .banner .hl[aria-expanded="true"] { background: #fcf0e1; border-bottom-color: #b8681a; }
+  .banner .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .7rem; }
+  .banner .hl.big { display: inline-block; border: 0; border-radius: 10px; padding: .6rem 1.2rem; font-weight: 800; font-size: 1.05rem;
+                    background: #0e7479; color: #fff; outline: 3px dashed transparent; outline-offset: 3px; }
+  .banner .hl.big[aria-expanded="true"] { outline-color: #b8681a; background: #0e7479; }
+  .banner .hl.tiny { font-size: .78rem; color: #8a929c; }
+  .notes { list-style: none; padding: 0; margin: .8rem 0 0; }
+  .notes li { display: none; padding: .45rem .7rem; margin: .35rem 0; border-left: 4px solid var(--orange); background: var(--orange-soft); border-radius: 6px; }
+  .notes li.show { display: block; }
+
+  /* app permissions */
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .phone { border: 3px solid var(--line); border-radius: 22px; padding: .8rem .9rem; background: var(--bg); }
+  .phone h4 { margin: 0; font-size: 1.1rem; }
+  .phone .what { margin: .1rem 0 .3rem; font-size: .9rem; color: var(--muted); }
+  .phone .sort-item p { font-weight: 600; }
+  .selfcheck { list-style: none; padding: 0; }
+  .selfcheck li { margin: .3rem 0; }
+  .selfcheck input { transform: scale(1.15); margin-right: .45rem; accent-color: var(--accent); }
+
+  /* rights */
+  .rights { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .rights div { border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: 10px; padding: .6rem .8rem; background: var(--bg); }
+  .rights b { display: block; color: var(--accent); }
+  .rights small { color: var(--muted); }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .card, .banner, .phone, .rights div { break-inside: avoid; }
+    .print-only { display: block !important; }
+    /* animation and click info: final state on paper */
+    .infobox, .anim-ctl, .notes { display: none !important; }
+    .trail .ev circle { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 2.5 !important; }
+    .trail .ev .ttl { fill: var(--text) !important; }
+    .trail .axis-done { display: none; }
+    .trail .axis { stroke: var(--accent); }
+    .trail .you { display: none; }
+    .profile li.hidden { display: list-item !important; }
+    .trail-layout { grid-template-columns: 1fr; }
+    .trail svg { max-width: 9cm; }
+    .cycle svg, .actors svg { max-width: 11cm; }
+    .banner { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .areas { display: none !important; }
+    /* druck-uebungen:start */
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only, small.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .gaptext select, .gaptext .score, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-sort { counter-reset: pr-item; }
+    .pr-sort .sort-item { counter-increment: pr-item; }
+    .pr-sort .sort-item > p::before { content: counter(pr-item) ". "; font-weight: 700; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    .banner .pr-num { font-weight: 800; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    /* druck-uebungen:end */
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Sozialkunde</a> › <span>Daten in der digitalen Welt</span></div>
+  <h1>📊 Daten in der digitalen Welt</h1>
+  <p>Sozialkunde · Klasse 9 · Datenspuren, Chancen und Risiken, Geschäftsmodelle, Datenschutz und DSGVO</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#spur">1 Datenspur</a>
+  <a href="#chancen">2 Chancen &amp; Risiken</a>
+  <a href="#geschaeft">3 Geschäftsmodelle</a>
+  <a href="#cookies">4 Cookies</a>
+  <a href="#apps">5 Apps</a>
+  <a href="#recht">6 Recht</a>
+  <a href="#akteure">7 Wer hat Einfluss?</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Lehrplan Sozialkunde für Sachsen-Anhalt sieht für Klasse 9/10 den verpflichtenden Schwerpunkt <strong>„Bedeutung von Daten in der digitalen Welt untersuchen“</strong> vor. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>👣 zeigen, wo im Alltag Daten entstehen und wofür man sie einsetzt (Werbung, Navigation, Gesundheitswesen, Fitness, Bildung) → <a href="#spur">Abschnitt 1</a></li>
+    <li>⚖️ <strong>Chancen und Risiken</strong> im Umgang mit datengestützten Informationen abwägen → <a href="#chancen">Abschnitt 2</a></li>
+    <li>💶 <strong>Absichten und Folgen datengestützter Geschäftsmodelle</strong> erklären → <a href="#geschaeft">Abschnitt 3</a> und <a href="#cookies">4</a></li>
+    <li>🛡️ eigene Schwächen beim Umgang mit Daten erkennen und Strategien anwenden → <a href="#apps">Abschnitt 5</a></li>
+    <li>📜 die <strong>rechtlichen Rahmenbedingungen</strong> aufzeigen (EU-DSGVO, informationelle Selbstbestimmung) → <a href="#recht">Abschnitt 6</a></li>
+    <li>🏛️ Einflussmöglichkeiten und -grenzen <strong>staatlicher und nichtstaatlicher Akteure</strong> bestimmen und beurteilen → <a href="#akteure">Abschnitt 7</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit der Seite</strong>Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Alle Apps, Personen und Fälle in den Übungen sind erfunden. Echte Firmen, Behörden und Studien kommen nur mit belegten Beispielen vor (siehe Quellen). Ganz unten prüfst du mit der Checkliste, was du schon kannst.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Fachbegriffe zuordnen, DSGVO-Rechte erkennen, richtig oder falsch, staatliche und nichtstaatliche Akteure, Geschäftsmodell erklären, App-Berechtigungen beurteilen (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 DATENSPUR ============ -->
+<section id="spur">
+  <h2><span class="num">1</span> Die Datenspur eines Schultags</h2>
+  <p><strong>Daten</strong> sind gespeicherte Angaben – Zahlen, Texte, Bilder, Orte, Zeiten. Lassen sie sich einer bestimmten Person zuordnen, heißen sie <strong>personenbezogene Daten</strong>. Dazu zählen nicht nur Name und Adresse, sondern auch eine Kennnummer, der Standort oder eine Online-Kennung deines Geräts.</p>
+
+  <h3>Ein Tag, viele Spuren</h3>
+  <p class="no-print">Starte die Animation oder zieh am Schieber: Der orange Punkt läuft durch den Tag. Jede Station hinterlässt Daten – im Kasten „Das Profil“ wächst die Liste. Tippe auf eine Station, um zu sehen, welche Daten entstehen, wer sie bekommt und wofür.</p>
+  <div class="trail-layout trail" id="trail">
+    <div>
+      <div class="figwrap">
+        <svg class="fig" id="trail-svg" viewBox="0 0 360 540" role="img" aria-labelledby="trail-title">
+          <title id="trail-title">Zeitleiste eines Schultags mit acht Stationen, an denen Daten entstehen</title>
+          <line class="axis" x1="78" y1="24" x2="78" y2="516"/>
+          <line class="axis-done" id="trail-done" x1="78" y1="24" x2="78" y2="24"/>
+          <g id="trail-evs"></g>
+          <circle class="you" id="trail-you" cx="78" cy="24" r="8"/>
+        </svg>
+      </div>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn primary" id="trail-play">▶ Start</button>
+        <input type="range" id="trail-t" min="0" max="1000" value="0" aria-label="Tageszeit">
+        <output id="trail-clock" for="trail-t">06:00</output>
+      </div>
+    </div>
+    <div>
+      <div class="profile" aria-live="polite">
+        <h4>🗂️ Das Profil, das entsteht</h4>
+        <p style="margin:0">Datenpunkte heute: <span class="cnt" id="trail-cnt">0</span> von 8</p>
+        <ul id="trail-prof"></ul>
+      </div>
+      <div class="infobox" id="trail-info" style="margin-top:.8rem" aria-live="polite"><p><em>Tippe auf eine Station in der Zeitleiste.</em></p></div>
+    </div>
+  </div>
+  <div class="print-only" id="trail-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Fast alles, was du digital tust, hinterlässt Daten. Einzeln wirken sie harmlos – zusammengesetzt ergeben sie ein genaues <strong>Profil</strong> von dir.</div>
+
+  <h3>🎯 Übung: Personenbezogen oder nicht?</h3>
+  <p class="no-print">Lässt sich die Angabe einer bestimmten Person zuordnen? Tippe auf die passende Antwort. <span class="score" id="pb-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="pb-score" data-opts="personenbezogen|nicht personenbezogen">
+    <div class="sort-item" data-answer="personenbezogen"><p>a) Vor- und Nachname mit Klasse, z. B. „Lena K., 9b“</p><div class="sort-btns no-print"></div><div class="sol">Personenbezogen – Name und Klasse führen direkt zu einer Person.</div></div>
+    <div class="sort-item" data-answer="personenbezogen"><p>b) der Standortverlauf deines Handys von gestern</p><div class="sort-btns no-print"></div><div class="sol">Personenbezogen – Standortdaten nennt die DSGVO ausdrücklich. Sie zeigen, wo du wohnst und wann du wo bist.</div></div>
+    <div class="sort-item" data-answer="nicht personenbezogen"><p>c) die Durchschnittstemperatur in Magdeburg im Mai</p><div class="sort-btns no-print"></div><div class="sol">Nicht personenbezogen – eine Wetterangabe gehört zu keiner bestimmten Person.</div></div>
+    <div class="sort-item" data-answer="personenbezogen"><p>d) die Gerätekennung deines Handys, die eine Werbefirma speichert</p><div class="sort-btns no-print"></div><div class="sol">Personenbezogen – eine Online-Kennung reicht, um dich wiederzuerkennen, auch ohne Namen.</div></div>
+    <div class="sort-item" data-answer="nicht personenbezogen"><p>e) die Gesamtzahl aller Schülerinnen und Schüler in Sachsen-Anhalt</p><div class="sort-btns no-print"></div><div class="sol">Nicht personenbezogen – eine Summe für das ganze Land verrät nichts über einzelne Menschen.</div></div>
+    <div class="sort-item" data-answer="personenbezogen"><p>f) die Schrittzahl, die deine Fitnessuhr für dein Konto speichert</p><div class="sort-btns no-print"></div><div class="sol">Personenbezogen – sie ist deinem Konto zugeordnet und sagt etwas über deine Gesundheit und Gewohnheiten.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 CHANCEN UND RISIKEN ============ -->
+<section id="chancen">
+  <h2><span class="num">2</span> Chancen und Risiken – wofür Daten gesammelt werden</h2>
+  <p>Datensammlungen werden in vielen Bereichen eingesetzt. Fast überall gibt es zwei Seiten: Daten können dein Leben leichter machen – und sie können gegen dich verwendet werden. Wähle einen Bereich:</p>
+  <div class="areas no-print" id="areas" role="group" aria-label="Einsatzbereich wählen"></div>
+  <div class="infobox" id="area-info" aria-live="polite"></div>
+  <div class="print-only" id="area-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Datengestützte Informationen bringen <strong>Chancen</strong> (schneller, passender, gesünder) und <strong>Risiken</strong> (Profilbildung, Datenlecks, Beeinflussung). Entscheidend ist, wer die Daten hat und wofür er sie nutzt.</div>
+
+  <h3>🎯 Übung: Chance oder Risiko?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe bei jedem Fall auf die passende Antwort. <span class="score" id="cr-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="cr-score" data-opts="Chance|Risiko">
+    <div class="sort-item" data-answer="Chance"><p>a) Eine Navi-App leitet dich um eine Unfallstelle herum, weil viele Handys dort im Stau stehen.</p><div class="sort-btns no-print"></div><div class="sol">Chance – aus den Standorten vieler Menschen entsteht eine nützliche Stau-Information.</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>b) Eine Lauf-App zeigt deine Joggingrunden öffentlich – jede beginnt an deiner Haustür.</p><div class="sort-btns no-print"></div><div class="sol">Risiko – Fremde erfahren, wo du wohnst und wann du unterwegs bist.</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>c) Nach einem Hackerangriff stehen Adressen und Passwörter der Kunden eines Shops im Netz.</p><div class="sort-btns no-print"></div><div class="sol">Risiko – ein Datenleck: Gespeicherte Daten geraten in falsche Hände.</div></div>
+    <div class="sort-item" data-answer="Chance"><p>d) Eine Lern-App merkt, dass du bei Brüchen Fehler machst, und schlägt dir passende Übungen vor.</p><div class="sort-btns no-print"></div><div class="sol">Chance – du übst genau das, was du brauchst. (Frag trotzdem: Wer sieht diese Daten?)</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>e) Eine App erkennt, dass du nachts lange scrollst, und zeigt dir genau dann Werbung für Spontankäufe.</p><div class="sort-btns no-print"></div><div class="sol">Risiko – das Profil wird genutzt, um dich in einem schwachen Moment zu beeinflussen.</div></div>
+    <div class="sort-item" data-answer="Chance"><p>f) Forschende werten Daten vieler Patientinnen und Patienten aus, ohne Namen, und finden eine bessere Behandlung.</p><div class="sort-btns no-print"></div><div class="sol">Chance – viele Daten zusammen helfen der Forschung im Gesundheitswesen.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 GESCHÄFTSMODELLE ============ -->
+<section id="geschaeft">
+  <h2><span class="num">3</span> Datengestützte Geschäftsmodelle</h2>
+  <div class="box tipp"><strong class="label">💬 „Wenn es nichts kostet, bist du das Produkt.“</strong>Eine bekannte Redewendung (ohne sicheren Urheber). Gemeint ist: Viele Apps und Netzwerke sind kostenlos, weil sie mit deinen Daten und deiner Aufmerksamkeit Geld verdienen.</div>
+
+  <h3>Der Kreislauf – tippe auf die Stationen</h3>
+  <div class="cycle">
+    <div class="figwrap">
+      <svg class="fig" id="cycle" viewBox="0 0 360 340" role="img" aria-labelledby="cycle-title">
+        <title id="cycle-title">Kreislauf eines datengestützten Geschäftsmodells mit fünf Stationen</title>
+        <defs><marker id="cyc-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <g id="cycle-arrows"></g>
+        <circle class="center" cx="180" cy="178" r="58"/>
+        <text class="mid" x="180" y="166">💶 Das Geld</text>
+        <text class="mid small" x="180" y="184">kommt von den</text>
+        <text class="mid small" x="180" y="200">Werbekunden</text>
+        <g id="cycle-nodes"></g>
+      </svg>
+    </div>
+    <div class="infobox" id="cycle-info" aria-live="polite"><p><em>Tippe auf eine Station im Kreislauf.</em></p></div>
+    <div class="print-only" id="cycle-print"></div>
+  </div>
+
+  <h3>Absichten und Folgen</h3>
+  <div class="grid">
+    <div class="card"><h4>🎯 Absichten der Firmen</h4><ul>
+      <li>Geld verdienen – vor allem mit Werbung, die genau zu dir passt</li>
+      <li>dich möglichst lange in der App halten (Aufmerksamkeit)</li>
+      <li>Angebote verbessern und neue Produkte entwickeln</li></ul></div>
+    <div class="card"><h4>➡️ Folgen für dich</h4><ul>
+      <li>Dienste sind kostenlos und oft wirklich praktisch</li>
+      <li>Firmen wissen viel über dich – mehr, als du denkst</li>
+      <li>Du siehst vor allem, was zu deinem Profil passt (Filterblase)</li>
+      <li>Werbung und Inhalte können dich gezielt beeinflussen</li></ul></div>
+  </div>
+
+  <h3>🎯 Übung: Profil aus Likes erraten</h3>
+  <p>Kim (erfunden) hat diese Beiträge geliked:</p>
+  <div class="feed">
+    <div>🛹 Skatepark-Tricks</div><div>📐 Mathe-Hilfe Klasse 9</div><div>🐶 Welpen-Videos</div>
+    <div>🎮 Rennspiel-Trailer</div><div>🥗 vegane Rezepte</div><div>🎤 Konzert in Halle (Saale)</div>
+  </div>
+  <p class="no-print">Was kann eine Plattform daraus ableiten? Tippe jeweils auf die wahrscheinlichste Antwort. <span class="score" id="kim-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="kim-score">
+    <div class="sort-item" data-opts="10 bis 12 Jahre|14 bis 16 Jahre|30 bis 40 Jahre" data-answer="14 bis 16 Jahre"><p>a) Wie alt ist Kim wahrscheinlich?</p><div class="sort-btns no-print"></div><div class="sol">14 bis 16 Jahre – „Mathe-Hilfe Klasse 9“ verrät das Alter ungefähr.</div></div>
+    <div class="sort-item" data-opts="wo Kim ungefähr wohnt|welche Noten Kim hat|wie Kims Eltern heißen" data-answer="wo Kim ungefähr wohnt"><p>b) Was verrät der Like für das Konzert zusätzlich?</p><div class="sort-btns no-print"></div><div class="sol">Wo Kim ungefähr wohnt – wer ein Konzert in einer Stadt liked, lebt oft in der Gegend. Mit Standortdaten wäre es noch genauer.</div></div>
+    <div class="sort-item" data-opts="Kredit für ein Haus|Reise für Rentner|Rabatt im Skate-Shop" data-answer="Rabatt im Skate-Shop"><p>c) Welche Werbung passt am besten zu Kims Profil?</p><div class="sort-btns no-print"></div><div class="sol">Rabatt im Skate-Shop – genau dafür wird das Profil gebaut: Werbung, die zu Kims Hobbys passt.</div></div>
+    <div class="sort-item" data-opts="Kim muss es unterschreiben|Kim kann das genau prüfen|Kim merkt davon meist nichts" data-answer="Kim merkt davon meist nichts"><p>d) Was weiß Kim über das eigene Profil?</p><div class="sort-btns no-print"></div><div class="sol">Kim merkt davon meist nichts – das Profil entsteht im Hintergrund. Mit dem Auskunftsrecht (Abschnitt 6) kann Kim nachfragen.</div></div>
+  </div>
+  <p class="gg">Kein Gedankenspiel: Forschende haben 2013 mit den Daten von über 58 000 Freiwilligen gezeigt, dass sich aus Facebook-Likes Merkmale wie Alter, Geschlecht, religiöse und politische Einstellung oft vorhersagen lassen (Kosinski u. a., siehe Quellen).</p>
+
+  <h3>🎯 Übung: Lückentext Geschäftsmodell</h3>
+  <p class="no-print">Wähle in jeder Lücke das passende Wort. Grün = richtig, rot = noch einmal versuchen. <span class="score" id="gm-score" aria-live="polite"></span></p>
+  <div class="gaptext" id="gm-gap" data-score="gm-score">
+    <p>Viele Apps sind für dich
+      <select data-ok="kostenlos" aria-label="Lücke 1"><option value="">…</option><option>teuer</option><option>verboten</option><option>kostenlos</option></select>.
+      Bezahlt wird trotzdem – mit deinen
+      <select data-ok="Daten" aria-label="Lücke 2"><option value="">…</option><option>Daten</option><option>Noten</option><option>Stimmen</option></select>.
+      Aus Likes, Klicks und Standorten bildet die Firma ein
+      <select data-ok="Profil" aria-label="Lücke 3"><option value="">…</option><option>Profil</option><option>Passwort</option><option>Konto</option></select>.
+      Ihr Geld verdient sie vor allem mit
+      <select data-ok="Werbung" aria-label="Lücke 4"><option value="">…</option><option>Spenden</option><option>Werbung</option><option>Steuern</option></select>.</p>
+    <p>Werbekunden zahlen mehr, wenn die Werbung genau zur
+      <select data-ok="Zielgruppe" aria-label="Lücke 5"><option value="">…</option><option>Jahreszeit</option><option>Uhrzeit</option><option>Zielgruppe</option></select>
+      passt. Deshalb soll die App dich möglichst
+      <select data-ok="lange" aria-label="Lücke 6"><option value="">…</option><option>kurz</option><option>lange</option><option>selten</option></select>
+      festhalten. Wer vor allem sieht, was zum eigenen Profil passt, landet leicht in einer
+      <select data-ok="Filterblase" aria-label="Lücke 7"><option value="">…</option><option>Filterblase</option><option>Warteschleife</option><option>Sackgasse</option></select>.</p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Bei vielen kostenlosen Diensten zahlst du mit <strong>Daten und Aufmerksamkeit</strong>. Die Firmen bilden Profile und verkaufen Werbeplätze an Werbekunden, die genau deine Zielgruppe erreichen wollen.</div>
+</section>
+
+<!-- ============ 4 COOKIES ============ -->
+<section id="cookies">
+  <h2><span class="num">4</span> Cookie-Banner entschlüsseln</h2>
+  <p><strong>Cookies</strong> sind kleine Dateien, die eine Website auf deinem Gerät speichert. Manche braucht die Seite zum Funktionieren (z. B. Warenkorb, Login). Andere verfolgen, was du anklickst – oft über viele Websites hinweg. Für alle Cookies, die nicht <strong>unbedingt nötig</strong> sind, braucht die Website deine <strong>Einwilligung</strong> (§ 25 TDDDG). Deshalb das Banner.</p>
+
+  <h3>🔍 Prüf das Banner!</h3>
+  <p class="no-print">Das Banner ist erfunden. Tippe auf die unterstrichenen Stellen – was steckt dahinter? <span class="score" id="ck-score" aria-live="polite"></span></p>
+  <div class="banner" id="banner">
+    <h4>🍪 Wir lieben Cookies!</h4>
+    <p><button type="button" class="hl" data-note="ck1" aria-expanded="false">Wir und unsere 186 Partner</button> speichern Informationen auf deinem Gerät, <button type="button" class="hl" data-note="ck2" aria-expanded="false">um Inhalte und Werbung zu personalisieren und die Nutzung zu messen</button>.
+      <button type="button" class="hl" data-note="ck3" aria-expanded="false">Notwendige Cookies sind immer aktiv.</button>
+      <button type="button" class="hl" data-note="ck4" aria-expanded="false">Du kannst deine Einwilligung jederzeit in den Einstellungen widerrufen.</button></p>
+    <div class="row">
+      <button type="button" class="hl tiny" data-note="ck5" aria-expanded="false">Einstellungen</button>
+      <button type="button" class="hl big" data-note="ck6" aria-expanded="false">Alle akzeptieren</button>
+    </div>
+  </div>
+  <ul class="notes" id="ck-notes">
+    <li id="ck1"><b>186 Partner:</b> Deine Daten gehen nicht nur an diese Website, sondern an viele Firmen, vor allem Werbenetzwerke. Je mehr Partner, desto mehr Stellen kennen dich.</li>
+    <li id="ck2"><b>Personalisieren und messen:</b> Das ist Profilbildung. Aus deinem Klickverhalten wird ein Profil für passende Werbung (vgl. Abschnitt 3).</li>
+    <li id="ck3"><b>Notwendige Cookies:</b> z. B. für Warenkorb oder Login. Sie sind ohne Einwilligung erlaubt, weil der Dienst sonst nicht funktioniert.</li>
+    <li id="ck4"><b>Widerrufen:</b> Das stimmt. Laut DSGVO muss der Widerruf so einfach sein wie die Zustimmung (Art. 7 Abs. 3). Merk dir, wo die Einstellungen sind.</li>
+    <li id="ck5"><b>Klein und grau:</b> Wer ablehnen will, muss erst suchen und dann viele Schalter umlegen. Die Gestaltung macht das Ablehnen mühsam.</li>
+    <li id="ck6"><b>Groß und bunt:</b> Der Zustimmen-Knopf springt ins Auge – ein Klick, und alles ist erlaubt. So lenkt das Design deine Entscheidung.</li>
+  </ul>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Eine Einwilligung muss <strong>freiwillig, für den bestimmten Fall, informiert und unmissverständlich</strong> sein. Du darfst sie jederzeit widerrufen. Nimm dir die zwei Sekunden für „Ablehnen“ oder „Nur notwendige“.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf „richtig“ oder „falsch“. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="rf-score" data-opts="richtig|falsch">
+    <div class="sort-item" data-answer="richtig"><p>a) Für einen Warenkorb-Cookie braucht ein Online-Shop keine Einwilligung.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – er ist unbedingt nötig, damit der gewünschte Dienst funktioniert (§ 25 Abs. 2 TDDDG).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Wer einmal „Alle akzeptieren“ geklickt hat, kann das nicht mehr zurücknehmen.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – eine Einwilligung kann man jederzeit widerrufen (Art. 7 Abs. 3 DSGVO).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Cookies, die dein Surfverhalten für Werbung auswerten, darf eine Website ohne Einwilligung setzen.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – sie sind nicht unbedingt nötig, also braucht es deine Einwilligung.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Die Gestaltung eines Banners kann beeinflussen, welchen Knopf man drückt.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – groß und bunt gegen klein und grau: Das Design lenkt die Entscheidung.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Eine Einwilligung zählt nur, wenn man vorher weiß, wofür die Daten genutzt werden.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – die DSGVO verlangt eine Einwilligung „in informierter Weise“ (Art. 4 Nr. 11).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Ein Cookie-Banner ist ein Werbeplakat und hat mit Datenschutz nichts zu tun.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – mit dem Banner holt die Website deine Einwilligung ein. Davon hängt ab, was mit deinen Daten passieren darf.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 APPS ============ -->
+<section id="apps">
+  <h2><span class="num">5</span> App-Berechtigungen bewerten – und dich schützen</h2>
+  <p>Apps fragen nach <strong>Berechtigungen</strong>: Zugriff auf Standort, Kamera, Mikrofon, Kontakte. Die Prüffrage lautet immer: <strong>Braucht die App das für ihre Aufgabe?</strong> Die DSGVO nennt das <strong>Datenminimierung</strong>: nur so viele Daten, wie für den Zweck nötig sind.</p>
+
+  <h3>🎯 Übung: Nötig oder nicht nötig?</h3>
+  <p class="no-print">Die Apps sind erfunden. Tippe bei jeder Berechtigung, ob die App sie für ihre Aufgabe braucht. <span class="score" id="app1-score" aria-live="polite"></span> <span class="score" id="app2-score" aria-live="polite"></span> <span class="score" id="app3-score" aria-live="polite"></span></p>
+  <div class="apps">
+    <div class="phone">
+      <h4>📄 ScanFix</h4><p class="what">Dokumenten-Scanner – fotografiert Arbeitsblätter ab</p>
+      <div class="sorter" data-score="app1-score" data-opts="nötig|nicht nötig">
+        <div class="sort-item" data-answer="nicht nötig"><p>📍 Standort</p><div class="sort-btns no-print"></div><div class="sol">Nicht nötig – ein Blatt sieht überall gleich aus.</div></div>
+        <div class="sort-item" data-answer="nötig"><p>📷 Kamera</p><div class="sort-btns no-print"></div><div class="sol">Nötig – ohne Kamera kann die App nichts abfotografieren.</div></div>
+        <div class="sort-item" data-answer="nicht nötig"><p>👥 Kontakte</p><div class="sort-btns no-print"></div><div class="sol">Nicht nötig – ein Scanner muss nicht wissen, wen du kennst.</div></div>
+        <div class="sort-item" data-answer="nicht nötig"><p>🎤 Mikrofon</p><div class="sort-btns no-print"></div><div class="sol">Nicht nötig – zum Scannen muss niemand zuhören.</div></div>
+      </div>
+    </div>
+    <div class="phone">
+      <h4>🦊 FitFuchs</h4><p class="what">Lauf-Tracker – zeichnet deine Laufstrecke auf und zählt deine Schritte</p>
+      <div class="sorter" data-score="app2-score" data-opts="nötig|nicht nötig">
+        <div class="sort-item" data-answer="nicht nötig"><p>👥 Kontakte</p><div class="sort-btns no-print"></div><div class="sol">Nicht nötig – Laufen geht ohne dein Adressbuch.</div></div>
+        <div class="sort-item" data-answer="nötig"><p>📍 Standort</p><div class="sort-btns no-print"></div><div class="sol">Nötig – ohne Standort keine Laufstrecke. Tipp: Start und Ziel nicht öffentlich teilen.</div></div>
+        <div class="sort-item" data-answer="nötig"><p>🏃 Körperliche Aktivität</p><div class="sort-btns no-print"></div><div class="sol">Nötig – damit zählt die App deine Schritte.</div></div>
+        <div class="sort-item" data-answer="nicht nötig"><p>🎤 Mikrofon</p><div class="sort-btns no-print"></div><div class="sol">Nicht nötig – für die Strecke muss die App nichts hören.</div></div>
+      </div>
+    </div>
+    <div class="phone">
+      <h4>📹 TalkCam</h4><p class="what">Videochat mit Freunden</p>
+      <div class="sorter" data-score="app3-score" data-opts="nötig|nicht nötig">
+        <div class="sort-item" data-answer="nötig"><p>🎤 Mikrofon</p><div class="sort-btns no-print"></div><div class="sol">Nötig – sonst hört dich niemand.</div></div>
+        <div class="sort-item" data-answer="nötig"><p>📷 Kamera</p><div class="sort-btns no-print"></div><div class="sol">Nötig – ohne Kamera kein Video.</div></div>
+        <div class="sort-item" data-answer="nicht nötig"><p>📅 Kalender</p><div class="sort-btns no-print"></div><div class="sol">Nicht nötig – für einen Anruf braucht die App deine Termine nicht.</div></div>
+        <div class="sort-item" data-answer="nicht nötig"><p>📍 Standort</p><div class="sort-btns no-print"></div><div class="sol">Nicht nötig – für ein Gespräch ist egal, wo du bist.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>🛡️ Selbstcheck: Wie gehst du mit deinen Daten um?</h3>
+  <p class="no-print">Kreuze an, was auf dich zutrifft. Nichts wird gespeichert.</p>
+  <ul class="selfcheck" id="selfcheck">
+    <li><label><input type="checkbox"> Ich habe in den letzten drei Monaten die Berechtigungen meiner Apps angesehen.</label></li>
+    <li><label><input type="checkbox"> Mein Profil in sozialen Netzwerken ist nur für Freunde sichtbar.</label></li>
+    <li><label><input type="checkbox"> Bei Cookie-Bannern wähle ich meistens „Ablehnen“ oder „Nur notwendige“.</label></li>
+    <li><label><input type="checkbox"> Ich nutze für wichtige Konten verschiedene, sichere Passwörter.</label></li>
+    <li><label><input type="checkbox"> Den Standort schalte ich nur ein, wenn eine App ihn wirklich braucht.</label></li>
+    <li><label><input type="checkbox"> Apps, die ich nicht mehr nutze, lösche ich.</label></li>
+  </ul>
+  <p class="infobox no-print" id="selfcheck-res" aria-live="polite"></p>
+  <div class="grid">
+    <div class="card"><h4>✅ Strategien für deinen Alltag</h4><ul>
+      <li>Berechtigungen prüfen: nur „beim Verwenden der App“ erlauben</li>
+      <li>Datensparsam sein: nicht jedes Formularfeld ausfüllen</li>
+      <li>Profile auf „privat“ stellen, Standort nicht öffentlich teilen</li>
+      <li>Cookie-Banner: „Ablehnen“ oder „Nur notwendige“</li>
+      <li>Starke Passwörter, wo möglich mit zweitem Faktor</li>
+      <li>Deine Rechte nutzen: Auskunft, Löschung, Widerspruch (Abschnitt 6)</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Frag bei jeder Berechtigung: <strong>Braucht die App das für ihre Aufgabe?</strong> Was nicht nötig ist, lehnst du ab – das ist Datenminimierung im Alltag.</div>
+</section>
+
+<!-- ============ 6 RECHT ============ -->
+<section id="recht">
+  <h2><span class="num">6</span> Rechtliche Rahmenbedingungen</h2>
+
+  <h3>Das Recht auf informationelle Selbstbestimmung (1983)</h3>
+  <p>1983 sollten alle Menschen in der Bundesrepublik bei einer Volkszählung viele Fragen beantworten. Dagegen klagten Bürgerinnen und Bürger. Das <strong>Bundesverfassungsgericht</strong> entschied im Dezember 1983 (Volkszählungsurteil): Jeder Mensch hat das Recht, selbst zu bestimmen, wer was über ihn weiß. Es leitete dieses Grundrecht aus dem allgemeinen Persönlichkeitsrecht ab – Art. 2 Abs. 1 in Verbindung mit Art. 1 Abs. 1 GG.</p>
+  <div class="box"><strong class="label">Aus dem Leitsatz des Urteils</strong>Das Grundrecht gewährleistet die <q>Befugnis des Einzelnen, grundsätzlich selbst über die Preisgabe und Verwendung seiner persönlichen Daten zu bestimmen</q>. <span class="gg">(BVerfG, 1 BvR 209/83)</span></div>
+
+  <h3>Die Datenschutz-Grundverordnung (DSGVO)</h3>
+  <div class="grid">
+    <div class="card"><h4>🇪🇺 Was ist sie?</h4><p>Ein EU-Gesetz, das <strong>seit Mai 2018</strong> in allen EU-Staaten gilt. Es gilt auch für Firmen außerhalb der EU, wenn sie Menschen in der EU Dienste anbieten.</p></div>
+    <div class="card"><h4>📏 Grundsätze (Art. 5)</h4><ul>
+      <li><strong>Zweckbindung:</strong> Daten nur für den genannten Zweck</li>
+      <li><strong>Datenminimierung:</strong> nur so viel wie nötig</li>
+      <li><strong>Speicherbegrenzung:</strong> nur so lange wie nötig</li></ul></div>
+    <div class="card"><h4>✋ Erlaubt nur mit Grund (Art. 6)</h4><p>Daten verarbeiten darf nur, wer eine Rechtsgrundlage hat – z. B. deine <strong>Einwilligung</strong> oder einen <strong>Vertrag</strong> (die Bestellung im Shop braucht deine Adresse).</p></div>
+    <div class="card"><h4>🎂 16 Jahre (Art. 8)</h4><p>Richtet sich ein Online-Dienst direkt an Kinder und Jugendliche und braucht er eine Einwilligung, zählt deine eigene erst ab <strong>16</strong>. Vorher müssen die Eltern einwilligen oder zustimmen. Die EU-Staaten dürfen die Grenze bis auf 13 senken – Deutschland hat das nicht getan.</p></div>
+    <div class="card"><h4>🩺 Besonders geschützt (Art. 9)</h4><p>Gesundheitsdaten, religiöse oder politische Überzeugungen und biometrische Daten sind besonders heikel. Sie zu verarbeiten ist grundsätzlich verboten – außer in Ausnahmefällen, etwa mit ausdrücklicher Einwilligung.</p></div>
+  </div>
+
+  <h3>Deine Rechte als betroffene Person (Art. 15–21)</h3>
+  <div class="rights">
+    <div><b>Auskunft</b><small>Art. 15</small><br>Du darfst fragen, ob und welche Daten über dich gespeichert sind, wofür und an wen sie gehen – und bekommst eine Kopie.</div>
+    <div><b>Berichtigung</b><small>Art. 16</small><br>Falsche Angaben über dich müssen korrigiert werden.</div>
+    <div><b>Löschung</b><small>Art. 17 – „Recht auf Vergessenwerden“</small><br>z. B. wenn die Daten nicht mehr nötig sind oder du deine Einwilligung widerrufst.</div>
+    <div><b>Einschränkung</b><small>Art. 18</small><br>Die Daten werden „eingefroren“: gespeichert, aber nicht weiter genutzt – z. B. solange geprüft wird, ob sie stimmen.</div>
+    <div><b>Datenübertragbarkeit</b><small>Art. 20</small><br>Du bekommst deine Daten in einem gängigen Format und kannst sie zu einem anderen Anbieter mitnehmen.</div>
+    <div><b>Widerspruch</b><small>Art. 21</small><br>Gegen die Nutzung für Werbung kannst du jederzeit widersprechen – auch gegen das Profiling dafür.</div>
+  </div>
+  <p class="gg">Art. 19 ist kein eigenes Recht, sondern eine <strong>Pflicht</strong> des Unternehmens: Hat es deine Daten weitergegeben, muss es auch den Empfängern Bescheid sagen, wenn es sie berichtigt, löscht oder einschränkt.</p>
+  <div class="grid">
+    <div class="card"><h4>📣 Beschwerde (Art. 77)</h4><p>Hält sich ein Unternehmen nicht an die Regeln, kannst du dich bei einer <strong>Datenschutz-Aufsichtsbehörde</strong> beschweren – in Sachsen-Anhalt bei der Landesbeauftragten für den Datenschutz.</p></div>
+    <div class="card"><h4>💶 Bußgeld (Art. 83)</h4><p>Bei schweren Verstößen drohen bis zu <strong>20 Millionen Euro</strong> oder bis zu <strong>4 % des weltweiten Jahresumsatzes</strong> – je nachdem, was höher ist.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Seit 1983 gilt: Du bestimmst selbst über deine Daten (<strong>informationelle Selbstbestimmung</strong>). Die <strong>DSGVO</strong> setzt das in der EU um – mit klaren Grundsätzen, Rechten für dich und hohen Strafen für Firmen.</div>
+
+  <h3>🎯 Übung: Welches Recht hilft?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe bei jedem Fall auf das passende Recht. Ein Recht bleibt übrig. <span class="score" id="dr-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="dr-score" data-opts="Auskunft|Berichtigung|Löschung|Einschränkung|Datenübertragbarkeit|Widerspruch|Beschwerde">
+    <div class="sort-item" data-answer="Löschung"><p>a) Lea hat ihr Konto bei einem Foto-Netzwerk gekündigt. Ihre Bilder sollen dort jetzt endgültig verschwinden.</p><div class="sort-btns no-print"></div><div class="sol">Löschung (Art. 17) – die Daten sind für den Zweck nicht mehr nötig.</div></div>
+    <div class="sort-item" data-answer="Auskunft"><p>b) Mia möchte wissen, was eine Spiele-App über sie gespeichert hat und an welche Firmen das gegangen ist.</p><div class="sort-btns no-print"></div><div class="sol">Auskunft (Art. 15) – dazu gehören die Daten selbst, die Zwecke und die Empfänger.</div></div>
+    <div class="sort-item" data-answer="Einschränkung"><p>c) Paul sagt, die Adresse in seinem Vereinsprofil stimmt nicht. Bis das geklärt ist, soll der Verein sie nur aufbewahren und nicht verwenden.</p><div class="sort-btns no-print"></div><div class="sol">Einschränkung (Art. 18) – während der Prüfung werden die Daten nicht genutzt.</div></div>
+    <div class="sort-item" data-answer="Widerspruch"><p>d) Emma will ihr Kundenkonto behalten. Ihre Daten sollen aber nicht mehr für persönlich zugeschnittene Werbung dienen.</p><div class="sort-btns no-print"></div><div class="sol">Widerspruch (Art. 21) – gegen Direktwerbung und das Profiling dafür geht das jederzeit.</div></div>
+    <div class="sort-item" data-answer="Berichtigung"><p>e) Im Konto von Jonas bei einem Online-Shop steht ein falsches Geburtsdatum.</p><div class="sort-btns no-print"></div><div class="sol">Berichtigung (Art. 16) – unrichtige Daten müssen korrigiert werden.</div></div>
+    <div class="sort-item" data-answer="Datenübertragbarkeit"><p>f) Ben wechselt zu einer anderen Lauf-App und will seine Strecken der letzten zwei Jahre mitnehmen.</p><div class="sort-btns no-print"></div><div class="sol">Datenübertragbarkeit (Art. 20) – Ben bekommt seine Daten in einem gängigen Format für den neuen Anbieter.</div></div>
+  </div>
+</section>
+
+<!-- ============ 7 AKTEURE ============ -->
+<section id="akteure">
+  <h2><span class="num">7</span> Wer hat Einfluss? Staatliche und nichtstaatliche Akteure</h2>
+  <p>Auf datengestützte Geschäftsmodelle wirken viele ein. <strong>Staatliche</strong> Akteure machen Gesetze und setzen sie durch. <strong>Nichtstaatliche</strong> Akteure sind Verbände, Medien, Unternehmen – und du selbst. Tippe auf einen Akteur:</p>
+  <div class="actors">
+    <div class="figwrap">
+      <svg class="fig" id="actors" viewBox="0 0 360 330" role="img" aria-labelledby="act-title">
+        <title id="act-title">Sechs Akteure rund um datengestützte Geschäftsmodelle: drei staatliche, drei nichtstaatliche</title>
+        <defs>
+          <marker id="ah-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-s" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="ah-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-n" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <g id="act-arrows"></g>
+        <ellipse class="center" cx="180" cy="165" rx="82" ry="38"/>
+        <text class="mid" x="180" y="160">Datengestützte</text>
+        <text class="mid" x="180" y="178">Geschäftsmodelle</text>
+        <g id="act-nodes"></g>
+      </svg>
+    </div>
+    <div class="legend"><span>staatlich</span><span class="ns">nichtstaatlich</span></div>
+    <div class="infobox" id="act-info" style="margin-top:.6rem" aria-live="polite"><p><em>Tippe auf einen Akteur.</em></p></div>
+    <div class="print-only" id="act-print"></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der Staat setzt Regeln und kann Strafen verhängen, Verbände und Medien üben Druck aus, und du entscheidest mit jedem Klick mit. Grenzen: Verfahren dauern lange, viele Firmen sitzen im Ausland, und ohne Alternativen wechselt kaum jemand die App.</div>
+
+  <h3>🎯 Übung: Möglichkeit oder Grenze?</h3>
+  <p class="no-print">Zeigt die Aussage eine Einflussmöglichkeit oder eine Grenze des Einflusses? <span class="score" id="mg-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="mg-score" data-opts="Möglichkeit|Grenze">
+    <div class="sort-item" data-answer="Möglichkeit"><p>a) Eine Aufsichtsbehörde kann ein Bußgeld von bis zu 4 % des weltweiten Jahresumsatzes verhängen.</p><div class="sort-btns no-print"></div><div class="sol">Möglichkeit – hohe Strafen sollen auch große Firmen abschrecken.</div></div>
+    <div class="sort-item" data-answer="Grenze"><p>b) Ein Gerichtsverfahren gegen ein großes Netzwerk zieht sich über viele Jahre.</p><div class="sort-btns no-print"></div><div class="sol">Grenze – bis zum Urteil läuft das Geschäftsmodell weiter.</div></div>
+    <div class="sort-item" data-answer="Grenze"><p>c) Alle Freunde sind in derselben App – deshalb wechselt niemand zu einer datensparsamen.</p><div class="sort-btns no-print"></div><div class="sol">Grenze – ohne echte Alternative bleibt die eigene Wahl klein.</div></div>
+    <div class="sort-item" data-answer="Möglichkeit"><p>d) Ein Verbraucherverband verklagt ein Unternehmen, ohne dass ein einzelner Betroffener ihn beauftragt.</p><div class="sort-btns no-print"></div><div class="sol">Möglichkeit – Verbände dürfen bei DSGVO-Verstößen klagen (EuGH 2022).</div></div>
+    <div class="sort-item" data-answer="Möglichkeit"><p>e) Die EU verbietet Online-Plattformen per Gesetz (DSA), Minderjährigen Werbung zu zeigen, die auf Profiling beruht.</p><div class="sort-btns no-print"></div><div class="sol">Möglichkeit – so nutzt die EU ihren Einfluss: Der Digital Services Act schützt Jugendliche seit 2024 besonders.</div></div>
+    <div class="sort-item" data-answer="Grenze"><p>f) Die meisten klicken „Alle akzeptieren“, ohne zu lesen.</p><div class="sort-btns no-print"></div><div class="sol">Grenze – die Rechte nützen nur, wenn man sie auch nutzt.</div></div>
+  </div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <details><summary>1. Erkläre, was personenbezogene Daten sind, und nenne drei Beispiele.</summary>
+    <div class="loesung">Alle Angaben, die sich einer bestimmten oder bestimmbaren Person zuordnen lassen. Beispiele: Name, Adresse, Geburtsdatum, Standort, Gerätekennung, Fotos, Schrittzahl im eigenen Konto.</div></details>
+
+  <details><summary>2. Nenne drei Einsatzbereiche von Datensammlungen und je eine Chance.</summary>
+    <div class="loesung">Z. B. Navigation (Stau umfahren), Gesundheitswesen (Forschung, bessere Behandlung), Fitness (Fortschritt sehen, Motivation), Bildung (passende Übungen), Werbung (passende Angebote, kostenlose Dienste).</div></details>
+
+  <details><summary>3. Erkläre die Redewendung „Wenn es nichts kostet, bist du das Produkt.“</summary>
+    <div class="loesung">Kostenlose Dienste verdienen ihr Geld mit Werbung. Sie sammeln Daten über die Nutzer, bilden Profile und verkaufen Werbeplätze an Werbekunden, die genau diese Zielgruppe erreichen wollen. Verkauft wird also der Zugang zu dir und deiner Aufmerksamkeit.</div></details>
+
+  <details><summary>4. Beschreibe, wie aus Likes ein Profil wird, und nenne eine mögliche Folge.</summary>
+    <div class="loesung">Die Plattform speichert jeden Like und wertet viele davon gemeinsam aus. Daraus schließt sie auf Alter, Wohnort, Hobbys oder Einstellungen (Profiling). Folgen: passende Werbung, Filterblase, gezielte Beeinflussung, Daten können weitergegeben werden.</div></details>
+
+  <details><summary>5. Nenne die vier Merkmale einer wirksamen Einwilligung nach der DSGVO.</summary>
+    <div class="loesung">Freiwillig, für den bestimmten Fall, informiert (man weiß, wofür), unmissverständlich (eindeutige Handlung, z. B. ein Klick). Widerruf jederzeit möglich, so einfach wie die Zustimmung.</div></details>
+
+  <details><summary>6. Ab welchem Alter zählt in Deutschland deine eigene Einwilligung bei Online-Diensten? Was gilt davor?</summary>
+    <div class="loesung">Ab 16 Jahren (Art. 8 DSGVO, Deutschland hat die Grenze nicht gesenkt). Davor müssen die Eltern einwilligen oder zustimmen.</div></details>
+
+  <details><summary>7. Nenne vier Rechte, die dir die DSGVO gibt, mit Artikel.</summary>
+    <div class="loesung">Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21), dazu Beschwerde bei der Aufsichtsbehörde (Art. 77).</div></details>
+
+  <details><summary>8. Was hat das Bundesverfassungsgericht 1983 entschieden?</summary>
+    <div class="loesung">Im Volkszählungsurteil leitete es das Recht auf informationelle Selbstbestimmung ab (Art. 2 Abs. 1 i. V. m. Art. 1 Abs. 1 GG): Jeder darf grundsätzlich selbst bestimmen, wer welche Daten über ihn erhält und wie sie verwendet werden.</div></details>
+
+  <details><summary>9. Nenne je einen staatlichen und einen nichtstaatlichen Akteur und seine Einflussmöglichkeit.</summary>
+    <div class="loesung">Staatlich: EU (Gesetze wie DSGVO, DSA), Datenschutz-Aufsichtsbehörde (prüft, verhängt Bußgelder), Gerichte (Urteile). Nichtstaatlich: Verbraucherverband (klagt), Medien (decken auf), Nutzerinnen und Nutzer (lehnen ab, nutzen ihre Rechte, wechseln die App).</div></details>
+
+  <details><summary>10. Beurteile: „Werbung auf Grundlage von Profilen sollte für alle verboten werden.“</summary>
+    <div class="loesung"><strong>Pro:</strong> schützt die Privatsphäre, weniger Beeinflussung, weniger Datensammeln. <strong>Contra:</strong> Viele kostenlose Dienste finanzieren sich so und müssten Geld kosten; manche finden passende Werbung nützlich; es gibt schon Regeln (Einwilligung, Widerspruch, Verbot bei Minderjährigen). Beide Urteile sind möglich, wenn sie begründet sind.</div></details>
+
+  <details><summary>11. Nenne drei Strategien, mit denen du deine Daten im Alltag schützt.</summary>
+    <div class="loesung">Z. B. App-Berechtigungen prüfen, Cookies ablehnen, Profile privat stellen, Standort aus, sichere Passwörter, unnötige Apps löschen, Rechte wie Auskunft oder Löschung nutzen.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, was personenbezogene Daten sind.</label></li>
+    <li><label><input type="checkbox"> Ich kann zeigen, wo an einem Tag Daten über mich entstehen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Einsatzbereiche von Datensammlungen (Werbung, Navigation, Gesundheit, Fitness, Bildung).</label></li>
+    <li><label><input type="checkbox"> Ich kann Chancen und Risiken an Beispielen abwägen.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Geschäftsmodell kostenloser Apps erklären (Daten → Profil → Werbung).</label></li>
+    <li><label><input type="checkbox"> Ich kann ein Cookie-Banner lesen und weiß, was eine wirksame Einwilligung ist.</label></li>
+    <li><label><input type="checkbox"> Ich kann App-Berechtigungen beurteilen und kenne Strategien, meine Daten zu schützen.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Recht auf informationelle Selbstbestimmung erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die DSGVO-Grundsätze und die 16-Jahre-Regel.</label></li>
+    <li><label><input type="checkbox"> Ich kann meine Rechte nach Art. 15–21 DSGVO an Fällen zuordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann staatliche und nichtstaatliche Akteure mit ihren Möglichkeiten und Grenzen nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann mir eine begründete Meinung zu personalisierter Werbung bilden.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Alle Seiten abgerufen am 12.12.2026. Gesetzestexte sind vereinfacht wiedergegeben; wörtliche Zitate stehen in Anführungszeichen.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Sozialkunde Sachsen-Anhalt, Stand 01.08.2019, Schuljahrgänge 9/10, Kompetenzschwerpunkt „Bedeutung von Daten in der digitalen Welt untersuchen“, S. 25: <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_sozi_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Datenschutz-Grundverordnung (EU) 2016/679, Wortlaut: <a href="https://dsgvo-gesetz.de/art-4-dsgvo/">Art. 4</a>, <a href="https://dsgvo-gesetz.de/art-5-dsgvo/">Art. 5</a>, <a href="https://dsgvo-gesetz.de/art-6-dsgvo/">Art. 6</a>, <a href="https://dsgvo-gesetz.de/art-7-dsgvo/">Art. 7</a>, <a href="https://dsgvo-gesetz.de/art-8-dsgvo/">Art. 8</a>, <a href="https://dsgvo-gesetz.de/art-9-dsgvo/">Art. 9</a>, <a href="https://dsgvo-gesetz.de/art-15-dsgvo/">Art. 15</a>–<a href="https://dsgvo-gesetz.de/art-21-dsgvo/">21</a>, <a href="https://dsgvo-gesetz.de/art-77-dsgvo/">Art. 77</a>, <a href="https://dsgvo-gesetz.de/art-83-dsgvo/">Art. 83</a>, <a href="https://dsgvo-gesetz.de/art-99-dsgvo/">Art. 99</a> (dsgvo-gesetz.de); amtlich: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679">EUR-Lex</a></li>
+    <li>Wissenschaftliche Dienste des Bundestages, WD 10-019-23 (Altersgrenze nach Art. 8 DSGVO in Deutschland): <a href="https://www.bundestag.de/resource/blob/959324/WD-10-019-23-pdf.pdf">bundestag.de</a></li>
+    <li>Bundesverfassungsgericht, Urteil vom 15.12.1983, 1 BvR 209/83 u. a. (Volkszählungsurteil): <a href="https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/1983/12/rs19831215_1bvr020983.html">bundesverfassungsgericht.de</a></li>
+    <li>§ 25 TDDDG (Cookies, Einwilligung): <a href="https://www.gesetze-im-internet.de/ttdsg/__25.html">gesetze-im-internet.de</a></li>
+    <li>Digital Services Act (EU) 2022/2065, Art. 28 (Schutz Minderjähriger) und Art. 93: <a href="https://dejure.org/gesetze/DSA/28.html">dejure.org/…/28</a>, <a href="https://dejure.org/gesetze/DSA/93.html">…/93</a></li>
+    <li>Landesbeauftragte für den Datenschutz Sachsen-Anhalt: <a href="https://datenschutz.sachsen-anhalt.de/">datenschutz.sachsen-anhalt.de</a></li>
+    <li>Irische Datenschutzbehörde (Data Protection Commission), Pressemitteilung vom 22.05.2023 (Bußgeld 1,2 Mrd. € gegen Meta): <a href="https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland">dataprotection.ie</a></li>
+    <li>Verbraucherzentrale Bundesverband zum EuGH-Urteil vom 28.04.2022, C-319/20 (Klagerecht von Verbänden): <a href="https://www.vzbv.de/urteile/datenschutzverstoesse-von-meta-und-co-eugh-bestaetigt-weitreichende-dsgvo-klagebefugnis-von">vzbv.de</a></li>
+    <li>Kosinski, Stillwell, Graepel (2013): Private traits and attributes are predictable from digital records of human behavior, PNAS 110 (15): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3625324">pmc.ncbi.nlm.nih.gov</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Sozialkunde</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(x, y, s, cls, parent) { var t = el("text", { x: x, y: y }, parent); if (cls) t.setAttribute("class", cls); t.textContent = s; return t; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  // two-line SVG label -> one name ("Datenschutz-" + "behörde" -> "Datenschutzbehörde")
+  function name(a) { return (/-$/.test(a[0]) ? a[0].slice(0, -1) + a[1] : (a[0] + " " + a[1]).trim()); }
+  // keyboard activation for SVG groups with role=button
+  function activate(g, fn) {
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+
+  // ---------- 1) data trail of a school day (animation: frame(t) is a pure function of t) ----------
+  var EVENTS = [
+    { h: 6.5, e: "⏰", ttl: "Schlaf-App weckt dich", sub: "Schlafdauer, Aufwachzeit", data: "wann du schläfst und aufwachst, wie unruhig du schläfst", who: "der App-Anbieter", use: "Gesundheit", prof: "schläft ca. 8 Stunden, steht um 6:30 auf" },
+    { h: 7.25, e: "🚌", ttl: "Bus-App auf dem Schulweg", sub: "Standort, Uhrzeit", data: "Standort und Weg von zu Hause zur Schule, jeden Schultag zur gleichen Zeit", who: "der App-Anbieter, oft auch Werbepartner", use: "Navigation", prof: "Wohnort und Schule bekannt" },
+    { h: 7.7, e: "💬", ttl: "Messenger vor der Schule", sub: "wer mit wem, wann", data: "wer mit wem wann und wie oft schreibt (Metadaten), Gruppen, Profilbild", who: "der Messenger-Anbieter", use: "Werbung und Freundesvorschläge", prof: "beste Freunde und Klassengruppe" },
+    { h: 9.0, e: "💻", ttl: "Lernplattform im Unterricht", sub: "Aufgaben, Ergebnisse", data: "gelöste Aufgaben, Fehler, wie lange du brauchst", who: "Schule und Plattform-Anbieter", use: "Bildung", prof: "Stärken und Schwächen in Mathe" },
+    { h: 13.2, e: "🛒", ttl: "Shop-App in der Pause", sub: "angesehene Produkte", data: "welche Produkte du ansiehst, wie lange, was im Warenkorb landet", who: "der Shop und Werbenetzwerke", use: "Werbung", prof: "interessiert sich für Sneaker" },
+    { h: 15.5, e: "🏃", ttl: "Fitnessuhr beim Training", sub: "Puls, Schritte, Strecke", data: "Puls, Schritte, Laufstrecke mit Start und Ziel", who: "der Hersteller der Uhr", use: "Fitness", prof: "trainiert dienstags, wie fit du bist" },
+    { h: 18.0, e: "📱", ttl: "Soziales Netzwerk", sub: "Likes, Verweildauer", data: "Likes, Kommentare, wie lange du bei einem Beitrag bleibst", who: "das Netzwerk und seine Werbekunden", use: "Werbung", prof: "Hobbys, Meinungen, Stimmung am Abend" },
+    { h: 20.5, e: "🎬", ttl: "Streaming am Abend", sub: "was, wie lange", data: "was du schaust, wann du abbrichst, wann du ins Bett gehst", who: "der Streaming-Dienst", use: "Empfehlungen und Werbung", prof: "Lieblingsserien, geht spät ins Bett" }
+  ];
+  var Y0 = 50, DY = 62, T_END = 22;
+  (function () {
+    var svg = $("#trail-svg"), gEv = $("#trail-evs"), you = $("#trail-you"), done = $("#trail-done");
+    var slider = $("#trail-t"), clock = $("#trail-clock"), btn = $("#trail-play"), cnt = $("#trail-cnt"), prof = $("#trail-prof"), info = $("#trail-info");
+    var groups = [], items = [];
+    EVENTS.forEach(function (ev, i) {
+      var y = Y0 + i * DY;
+      var g = el("g", { "class": "ev", tabindex: "0", role: "button", "aria-label": ev.ttl + ", " + fmt(ev.h) + " Uhr" }, gEv);
+      el("circle", { cx: 78, cy: y, r: 17 }, g);
+      txt(78, y + 5, ev.e, "emo mid", g);
+      txt(8, y + 5, fmt(ev.h), "t", g);
+      txt(104, y - 3, ev.ttl, "ttl", g);
+      txt(104, y + 15, ev.sub, "small", g);
+      activate(g, function () { select(i); });
+      groups.push(g);
+      var li = document.createElement("li"); li.className = "hidden"; li.textContent = ev.prof; prof.appendChild(li); items.push(li);
+    });
+    // round to whole minutes first, then split - rounding only the minutes would give "06:60"
+    function fmt(h) { var t = Math.round(h * 60), hh = Math.floor(t / 60), m = t % 60; return (hh < 10 ? "0" : "") + hh + ":" + (m < 10 ? "0" : "") + m; }
+    // t in [0,1000]: piecewise position between stations; clock interpolates between station times
+    function frame(t) {
+      var u = t / 1000 * (EVENTS.length + 1); // segments: start -> e0 -> ... -> e7 -> end
+      var k = clamp(Math.floor(u), 0, EVENTS.length), f = clamp(u - k, 0, 1);
+      var ys = [24].concat(EVENTS.map(function (e, i) { return Y0 + i * DY; })).concat([516]);
+      var hs = [6].concat(EVENTS.map(function (e) { return e.h; })).concat([T_END]);
+      var y = ys[k] + (ys[k + 1] - ys[k]) * f, h = hs[k] + (hs[k + 1] - hs[k]) * f;
+      if (t >= 1000) { y = 516; h = T_END; }
+      you.setAttribute("cy", y); done.setAttribute("y2", y);
+      var n = 0;
+      EVENTS.forEach(function (e, i) { var on = y >= Y0 + i * DY - 0.5; groups[i].classList.toggle("on", on); items[i].classList.toggle("hidden", !on); if (on) n++; });
+      cnt.textContent = n; clock.textContent = fmt(h);
+    }
+    function select(i) {
+      var ev = EVENTS[i];
+      groups.forEach(function (g, j) { g.classList.toggle("sel", j === i); });
+      info.innerHTML = "<p><strong>" + ev.e + " " + fmt(ev.h) + " – " + esc(ev.ttl) + "</strong></p><p><b>Welche Daten?</b> " + esc(ev.data) + "</p><p><b>Wer bekommt sie?</b> " + esc(ev.who) + "</p><p><b>Wofür?</b> " + esc(ev.use) + "</p>";
+    }
+    // pos holds the progress as a float; the slider (step 1) only displays it, otherwise
+    // small increments at high frame rates would be rounded away and the animation would stall
+    var playing = false, raf = 0, last = 0, pos = 0;
+    function show(t) { pos = t; slider.value = t; frame(t); }
+    function step(ts) {
+      if (!playing) return;
+      if (last) pos = Math.min(1000, pos + (ts - last) / 12); // about 12 s for the whole day
+      last = ts; show(pos);
+      if (pos >= 1000) { stop(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    function stop() { playing = false; cancelAnimationFrame(raf); btn.textContent = pos >= 1000 ? "↺ Nochmal" : "▶ Start"; }
+    btn.addEventListener("click", function () {
+      if (playing) { stop(); btn.textContent = "▶ Weiter"; return; }
+      if (pos >= 1000) show(0);
+      if (reduce) { show(1000); stop(); return; }
+      playing = true; last = 0; btn.textContent = "⏸ Pause"; raf = requestAnimationFrame(step);
+    });
+    slider.addEventListener("input", function () { if (playing) stop(); pos = +slider.value; frame(pos); });
+    frame(0);
+    // print: final picture; restore the previous state afterwards
+    var saved = null;
+    addEventListener("beforeprint", function () { saved = pos; frame(1000); });
+    addEventListener("afterprint", function () { if (saved !== null) { frame(saved); saved = null; } });
+    $("#trail-print").innerHTML = "<table><tr><th>Uhrzeit</th><th>Station</th><th>Welche Daten?</th><th>Wofür?</th></tr>" + EVENTS.map(function (e) {
+      return "<tr><td>" + fmt(e.h) + "</td><td>" + esc(e.ttl) + "</td><td>" + esc(e.data) + "</td><td>" + esc(e.use) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 2) areas: chance and risk ----------
+  var AREAS = [
+    ["📣 Werbung", "Ein Shop zeigt dir die Sneaker, die du gestern angesehen hast – auch auf anderen Websites.", "passende Angebote; kostenlose Dienste werden finanziert", "Profilbildung, Kaufdruck, gezielte Beeinflussung"],
+    ["🧭 Navigation", "Die Navi-App erkennt Staus, weil viele Handys ihren Standort melden.", "schnellere Wege, weniger Stau, Hilfe im Notfall", "Bewegungsprofil: wo du wohnst, wann du wo bist"],
+    ["🩺 Gesundheitswesen", "Befunde werden digital gespeichert, Forschende werten viele Fälle aus.", "bessere Diagnosen und Behandlungen, Forschung", "Gesundheitsdaten sind besonders heikel – ein Datenleck kann sehr schaden"],
+    ["🏃 Fitness", "Die Fitnessuhr misst Puls und Schritte und speichert Laufstrecken.", "Motivation, eigener Fortschritt wird sichtbar", "Strecken verraten Wohnort und Gewohnheiten; Daten gehen an den Hersteller"],
+    ["🎓 Bildung", "Eine Lernplattform merkt sich, welche Aufgaben dir schwerfallen.", "Üben im eigenen Tempo, passende Aufgaben", "Schwächen werden dauerhaft gespeichert – wer hat Zugriff?"]
+  ];
+  (function () {
+    var box = $("#areas"), info = $("#area-info");
+    function show(i) {
+      $$("button", box).forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+      var a = AREAS[i];
+      info.innerHTML = "<p><strong>" + a[0] + "</strong> – " + esc(a[1]) + "</p><div class=\"cr\"><div class=\"ch\"><b>Chance:</b> " + esc(a[2]) + "</div><div class=\"ri\"><b>Risiko:</b> " + esc(a[3]) + "</div></div>";
+    }
+    AREAS.forEach(function (a, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = a[0]; b.addEventListener("click", function () { show(i); }); box.appendChild(b); });
+    show(0);
+    $("#area-print").innerHTML = "<table><tr><th>Bereich</th><th>Beispiel</th><th>Chance</th><th>Risiko</th></tr>" + AREAS.map(function (a) {
+      return "<tr><td>" + a[0] + "</td><td>" + esc(a[1]) + "</td><td>" + esc(a[2]) + "</td><td>" + esc(a[3]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 3) business model cycle ----------
+  var CYCLE = [
+    ["① Du nutzt", "die App gratis", "Du lädst die App kostenlos herunter. Du zahlst kein Geld – aber du bringst Zeit und Aufmerksamkeit mit."],
+    ["② Du hinter-", "lässt Daten", "Jeder Like, jeder Klick, wie lange du bei einem Video bleibst, dein Standort: alles wird gespeichert."],
+    ["③ Ein Profil", "entsteht", "Die Firma wertet die Daten automatisch aus und schätzt Alter, Wohnort, Hobbys und Stimmungen. Das heißt Profiling."],
+    ["④ Werbekunden", "zahlen", "Firmen bezahlen dafür, dass ihre Werbung genau bei passenden Menschen landet. Hier verdient die App ihr Geld."],
+    ["⑤ Die App hält", "dich fest", "Je länger du bleibst, desto mehr Werbung siehst du und desto mehr Daten entstehen. Deshalb ist die App so gebaut, dass du schwer aufhörst."]
+  ];
+  (function () {
+    var nodes = $("#cycle-nodes"), arrows = $("#cycle-arrows"), info = $("#cycle-info"), groups = [];
+    var CX = 180, CY = 178, R = 125, W = 116, H = 46;
+    var pts = CYCLE.map(function (c, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [CX + R * Math.cos(a), CY + R * Math.sin(a)]; });
+    // straight arrows between neighbouring boxes, clipped at the box edges (centre of the clamped box)
+    var cen = pts.map(function (p) { return [clamp(p[0] - W / 2, 2, 358 - W) + W / 2, p[1]]; });
+    cen.forEach(function (a, i) {
+      var c = cen[(i + 1) % cen.length], dx = c[0] - a[0], dy = c[1] - a[1];
+      var t = Math.min((W / 2 + 6) / Math.abs(dx || 1e-9), (H / 2 + 6) / Math.abs(dy || 1e-9));
+      var t2 = Math.min((W / 2 + 9) / Math.abs(dx || 1e-9), (H / 2 + 9) / Math.abs(dy || 1e-9));
+      el("line", { "class": "arr", x1: (a[0] + dx * t).toFixed(1), y1: (a[1] + dy * t).toFixed(1), x2: (c[0] - dx * t2).toFixed(1), y2: (c[1] - dy * t2).toFixed(1), "marker-end": "url(#cyc-ah)" }, arrows);
+    });
+    CYCLE.forEach(function (c, i) {
+      var p = pts[i], g = el("g", { "class": "node", tabindex: "0", role: "button", "aria-label": name(c) }, nodes);
+      var x = clamp(p[0] - W / 2, 2, 358 - W);
+      el("rect", { x: x, y: p[1] - H / 2, width: W, height: H, rx: 10 }, g);
+      txt(x + W / 2, p[1] - 4, c[0], "mid", g);
+      txt(x + W / 2, p[1] + 14, c[1], "mid", g);
+      activate(g, function () {
+        groups.forEach(function (o, j) { o.classList.toggle("sel", j === i); });
+        info.innerHTML = "<p><strong>" + esc(name(c)) + "</strong></p><p>" + esc(c[2]) + "</p>";
+      });
+      groups.push(g);
+    });
+    $("#cycle-print").innerHTML = "<ol>" + CYCLE.map(function (c) { return "<li>" + esc(c[2]) + "</li>"; }).join("") + "</ol>";
+  })();
+
+  // ---------- 4) cookie banner phrases ----------
+  (function () {
+    var hls = $$("#banner .hl"), score = $("#ck-score");
+    function upd() { var n = $$("#banner .hl[aria-expanded='true']").length; score.textContent = n + " von " + hls.length + " Stellen entschlüsselt" + (n === hls.length ? " – gut geprüft! 🎉" : ""); }
+    hls.forEach(function (h) {
+      var note = document.getElementById(h.dataset.note);
+      h.setAttribute("aria-controls", h.dataset.note);
+      h.addEventListener("click", function () {
+        var open = h.getAttribute("aria-expanded") !== "true";
+        h.setAttribute("aria-expanded", open ? "true" : "false"); note.classList.toggle("show", open); upd();
+      });
+    });
+    upd();
+  })();
+
+  // ---------- 5) self-check (nothing stored) ----------
+  (function () {
+    var qs = $$("#selfcheck input"), res = $("#selfcheck-res");
+    function upd() {
+      var n = qs.filter(function (q) { return q.checked; }).length;
+      res.innerHTML = "<strong>" + n + " von " + qs.length + " angekreuzt.</strong> " + (n <= 2 ? "Da ist Luft nach oben – nimm dir heute eine Sache vor, z. B. die App-Berechtigungen." : n <= 4 ? "Guter Anfang. Welcher Punkt fehlt noch? Die Strategien unten helfen." : "Stark – du gehst bewusst mit deinen Daten um.");
+    }
+    qs.forEach(function (q) { q.addEventListener("change", upd); });
+    upd();
+  })();
+
+  // ---------- 6) actors ----------
+  var ACTORS = [
+    ["EU", "Gesetze", 1, "macht Gesetze für alle EU-Staaten: die DSGVO (seit 2018) und den Digital Services Act. Seit 2024 dürfen Online-Plattformen Minderjährigen keine Werbung auf Grundlage von Profiling zeigen.", "Gesetze brauchen Jahre, und die Technik ist oft schneller."],
+    ["Datenschutz-", "behörde", 1, "prüft Firmen, nimmt Beschwerden an und verhängt Bußgelder. Beispiel: 2023 verhängte die irische Datenschutzbehörde gegen Meta (Facebook) ein Bußgeld von 1,2 Milliarden Euro, weil Nutzerdaten unzulässig in die USA übermittelt wurden.", "Verfahren gegen große Firmen dauern lange; zuständig ist oft die Behörde im Land des EU-Firmensitzes."],
+    ["Gerichte", "", 1, "entscheiden Streitfälle. Das Bundesverfassungsgericht schuf 1983 das Recht auf informationelle Selbstbestimmung, der Europäische Gerichtshof legt die DSGVO aus.", "Gerichte werden nur tätig, wenn jemand klagt."],
+    ["Verbraucher-", "verband", 0, "darf bei DSGVO-Verstößen klagen, auch ohne Auftrag eines einzelnen Betroffenen (Europäischer Gerichtshof, 2022). Beispiel: der Verbraucherzentrale Bundesverband gegen Meta.", "Klagen kosten Geld und Zeit."],
+    ["Medien", "", 0, "decken Datenskandale auf und informieren die Öffentlichkeit. Das erzeugt Druck auf Firmen und Politik.", "Aufmerksamkeit ist oft schnell wieder vorbei."],
+    ["Du als", "Nutzer/in", 0, "entscheidest, welche Apps du nutzt, lehnst Cookies ab, prüfst Berechtigungen und nutzt deine Rechte (Auskunft, Löschung, Widerspruch, Beschwerde).", "Ohne Alternative und unter Gruppendruck („alle sind da“) ist die Wahl klein."]
+  ];
+  (function () {
+    var nodes = $("#act-nodes"), arrows = $("#act-arrows"), info = $("#act-info"), groups = [];
+    // state actors in the top row, non-state actors in the bottom row
+    var LAYOUT = [[60, 40], [180, 40], [300, 40], [60, 290], [180, 290], [300, 290]];
+    var W = 112, H = 46, RX = 82, RY = 38;
+    ACTORS.forEach(function (a, i) {
+      var p = LAYOUT[i], st = a[2] === 1;
+      // arrow from the box edge to the edge of the centre ellipse
+      var dx = 180 - p[0], dy = 165 - p[1], len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+      var t = Math.min((W / 2 + 4) / Math.abs(ux || 1e-9), (H / 2 + 4) / Math.abs(uy || 1e-9));
+      var e = 1 / Math.sqrt((ux / RX) * (ux / RX) + (uy / RY) * (uy / RY)) + 5;
+      el("line", { "class": "arr" + (st ? "" : " ns"), x1: (p[0] + ux * t).toFixed(1), y1: (p[1] + uy * t).toFixed(1), x2: (180 - ux * e).toFixed(1), y2: (165 - uy * e).toFixed(1), "marker-end": st ? "url(#ah-s)" : "url(#ah-n)" }, arrows);
+      var g = el("g", { "class": "node" + (st ? "" : " ns"), tabindex: "0", role: "button", "aria-label": name(a) + (st ? " (staatlich)" : " (nichtstaatlich)") }, nodes);
+      var x = clamp(p[0] - W / 2, 2, 358 - W);
+      el("rect", { x: x, y: p[1] - H / 2, width: W, height: H, rx: 10 }, g);
+      if (a[1]) { txt(x + W / 2, p[1] - 4, a[0], "mid", g); txt(x + W / 2, p[1] + 14, a[1], "mid", g); }
+      else txt(x + W / 2, p[1] + 5, a[0], "mid", g);
+      activate(g, function () {
+        groups.forEach(function (o, j) { o.classList.toggle("sel", j === i); });
+        info.innerHTML = "<p><strong>" + esc(name(a)) + "</strong> <span class=\"gg\">(" + (st ? "staatlich" : "nichtstaatlich") + ")</span></p><p><b>Möglichkeit:</b> " + esc(a[3]) + "</p><p><b>Grenze:</b> " + esc(a[4]) + "</p>";
+      });
+      groups.push(g);
+    });
+    $("#act-print").innerHTML = "<table><tr><th>Akteur</th><th>Möglichkeit</th><th>Grenze</th></tr>" + ACTORS.map(function (a) {
+      return "<tr><td>" + esc(name(a)) + " (" + (a[2] ? "staatlich" : "nichtstaatlich") + ")</td><td>" + esc(a[3]) + "</td><td>" + esc(a[4]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 7) choice exercises (sorters): labels per item (data-opts) or per container ----------
+  $$(".sorter").forEach(function (host) {
+    var items = $$(":scope > .sort-item", host), score = document.getElementById(host.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.first === "1") right++; } });
+      score.textContent = done ? right + " von " + items.length + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      (it.dataset.opts || host.dataset.opts).split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.first === undefined) it.dataset.first = ok ? "1" : "0"; // only the first attempt counts
+          it.classList.toggle("done", ok);
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- 8) gap text with dropdowns ----------
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), score = document.getElementById(g.dataset.score);
+    function upd() {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.dataset.ok; s.classList.toggle("ok", s.value !== "" && ok); s.classList.toggle("bad", s.value !== "" && !ok); if (ok) right++; });
+      score.textContent = right + " von " + sels.length + " Lücken richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- 9) print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+  function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+  function prSammel(ref, parts) {
+    return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(esc).join(" · ")));
+  }
+  // choice exercises: every option with a box; items without their own letter a), b) ... are numbered by print CSS
+  function prLabel(it, i) { var m = $("p", it).textContent.match(/^\s*([a-z])\)/); return m ? m[1] + ")" : (i + 1) + "."; }
+  $$(".sorter").forEach(function (s) {
+    var items = $$(":scope > .sort-item", s);
+    if (!items.every(function (it) { return /^\s*[a-z]\)/.test($("p", it).textContent); })) s.classList.add("pr-sort");
+    items.forEach(function (it) {
+      prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", (it.dataset.opts || s.dataset.opts).split("|").map(function (o) { return "<span>☐ " + esc(o) + "</span>"; }).join("")));
+    });
+    prHint(s, "Kreuze die passende Antwort an.");
+    prSammel(s, items.map(function (it, i) { return prLabel(it, i) + " " + it.dataset.answer; }));
+  });
+  // gap text: numbered write lines, the three choices of each gap in brackets
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), parts = [];
+    sels.forEach(function (s, i) {
+      var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; });
+      s.insertAdjacentHTML("beforebegin", "<span class=\"print-only\"><b>(" + (i + 1) + ")</b> <span class=\"pr-line\"></span> <small>(" + opts.map(esc).join(" · ") + ")</small></span>");
+      parts.push("(" + (i + 1) + ") " + s.dataset.ok);
+    });
+    prHint(g, "Schreibe in jede Lücke das passende Wort aus der Klammer.");
+    prSammel(g, parts);
+  });
+  // cookie banner: numbered phrases, write lines, explanations collected at the end
+  (function () {
+    var hls = $$("#banner .hl"), notes = $("#ck-notes");
+    hls.forEach(function (h, i) { h.insertAdjacentHTML("afterbegin", "<b class=\"print-only pr-num\">(" + (i + 1) + ") </b>"); });
+    prHint($("#banner"), "Erkläre bei jeder nummerierten Stelle des Banners, was dahintersteckt.");
+    var w = prAfter(notes, prEl("div", "print-only pr-write", hls.map(function (h, i) { return "<span>(" + (i + 1) + ")</span>"; }).join("")));
+    prAfter(w, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + hls.map(function (h, i) {
+      return "<p><b>(" + (i + 1) + ")</b> " + document.getElementById(h.dataset.note).innerHTML + "</p>"; }).join("")));
+  })();
+  // exercises with solutions: write lines under each question, solutions collected at the end of the section
+  (function () {
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (!last) return;
+    prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- 10) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "sozialkunde9-daten-digital-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+  function upd() {
+    var st = boxes.map(function (b) { return b.checked; }), n = st.filter(Boolean).length;
+    bar.style.width = (100 * n / boxes.length) + "%"; ptext.textContent = n + " von " + boxes.length + " geschafft" + (n === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  upd();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>
