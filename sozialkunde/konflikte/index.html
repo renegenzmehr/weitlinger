@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Politische Konflikte analysieren</title>
+<style>
+  :root {
+    --bg: #f4f8f8; --card: #ffffff; --text: #1f2430; --muted: #566170;
+    --accent: #0e7479; --accent-soft: #dff2f2;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #d9e2e3;
+    --line: #9fb3b5;
+    --sea: #cfe6ef; --ice: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121a1c; --card: #1b2427; --text: #e6eaec; --muted: #9fabb2;
+      --accent: #4fc4c4; --accent-soft: #16343a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2f3d41;
+      --line: #4d6266;
+      --sea: #173540; --ice: #24343a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #0a4f54, #0e7479 60%, #23897a); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { section { padding: 1.1rem .9rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .goals li { margin: .35rem 0; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .material { border: 2px dashed var(--line); border-radius: 12px; padding: .8rem 1rem; background: var(--bg); margin: .8rem 0; }
+  .material h4 { margin: 0 0 .4rem; }
+  .material p { margin: .35rem 0; }
+
+  /* choice exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1a1c; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* gap text and fill-in grid */
+  .gaptext p { line-height: 2.3; margin: .4rem 0; }
+  .gaptext select { font: inherit; font-size: .95rem; max-width: 100%; padding: .1rem .3rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--card); color: var(--text); }
+  .gaptext select.ok { border-color: var(--green); background: var(--green-soft); }
+  .gaptext select.bad { border-color: var(--red); background: var(--red-soft); }
+  .raster-fill .row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .3rem .8rem; align-items: center; padding: .45rem 0; border-top: 1px solid var(--border); }
+  .raster-fill .row b { color: var(--accent); }
+  .raster-fill select { width: 100%; }
+  @media (max-width: 520px) { .raster-fill .row { grid-template-columns: 1fr; } }
+
+  /* figures */
+  .figwrap { margin: .6rem 0; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .fig text { fill: var(--text); font: 600 14px system-ui, sans-serif; }
+  .fig .small { font: 500 12.5px system-ui, sans-serif; fill: var(--muted); }
+  .fig .mid { text-anchor: middle; }
+  .fig [role="button"] { cursor: pointer; outline: none; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .infobox p { margin: .2rem 0; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-ctl output { font-weight: 800; color: var(--accent); min-width: 6.5em; }
+  .print-only { display: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+
+  /* iceberg */
+  .ice svg { max-width: 380px; }
+  .ice .sea { fill: var(--sea); }
+  .ice .berg polygon { fill: var(--ice); stroke: var(--accent); stroke-width: 2.5; }
+  .ice .berg.sel polygon { fill: var(--accent-soft); stroke-width: 4; }
+  .ice .wl { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; }
+
+  /* policy cycle */
+  .cycle svg { max-width: 440px; }
+  .cycle .node rect { fill: var(--card); stroke: var(--line); stroke-width: 2.5; }
+  .cycle .node.on rect { fill: var(--accent-soft); stroke: var(--accent); }
+  .cycle .node.sel rect { stroke: var(--orange); stroke-width: 4; }
+  .cycle .node:not(.on) text { fill: var(--muted); }
+  .cycle .arr { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+  .cycle .arrhead { fill: var(--accent); }
+  .cycle .center { fill: var(--accent-soft); stroke: var(--line); stroke-width: 1.5; }
+  .cycle .dot { fill: var(--orange); stroke: var(--card); stroke-width: 3; pointer-events: none; }
+
+  /* analysis grid */
+  .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .raster button { font: inherit; text-align: left; cursor: pointer; border: 2px solid var(--border); border-radius: 12px; padding: .6rem .8rem;
+                   background: var(--bg); color: var(--text); }
+  .raster button b { display: block; color: var(--accent); font-size: 1.05rem; }
+  .raster button small { color: var(--muted); }
+  .raster button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+  /* international actors */
+  .intl svg { max-width: 460px; }
+  .intl .frame { fill: var(--accent-soft); stroke: var(--line); stroke-width: 1.5; }
+  .intl .node rect { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .intl .node.ns rect { stroke: var(--orange); stroke-dasharray: 6 4; }
+  .intl .node.sel rect { fill: var(--accent-soft); stroke-width: 4; }
+  .intl .node.ns.sel rect { fill: var(--orange-soft); }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; justify-content: center; }
+  .legend span::before { content: ""; display: inline-block; width: 1.6rem; height: 0; margin-right: .4rem; vertical-align: middle; border-top: 3px solid var(--accent); }
+  .legend span.ns::before { border-top: 3px dashed var(--orange); }
+
+  /* security council */
+  .council { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; margin: .6rem 0; }
+  .council button { font: inherit; font-size: .85rem; line-height: 1.25; cursor: pointer; border-radius: 10px; padding: .45rem .2rem; min-width: 0;
+                    border: 2px solid var(--accent); background: var(--accent); color: #fff; overflow-wrap: anywhere; }
+  .council button span { display: block; font-weight: 800; }
+  .council button.no { background: var(--card); color: var(--orange); border-color: var(--orange); border-style: dashed; }
+  .council button.p5 { box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); }
+  @media (max-width: 520px) { .council { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .council button.abst { background: var(--bg); color: var(--muted); border-color: var(--muted); border-style: dotted; }
+  @media (prefers-color-scheme: dark) { .council button:not(.no):not(.abst) { color: #0c1a1c; } }
+  .verdict { font-weight: 700; padding: .5rem .8rem; border-radius: 10px; background: var(--bg); border: 2px solid var(--border); }
+  .verdict.yes { border-color: var(--green); background: var(--green-soft); }
+  .verdict.nope { border-color: var(--orange); background: var(--orange-soft); }
+
+  /* ladder of solutions */
+  .ladder svg { max-width: 460px; }
+  .ladder .step rect { stroke: var(--accent); stroke-width: 2; fill: var(--card); }
+  .ladder .step.s4 rect, .ladder .step.s5 rect { stroke: var(--orange); }
+  .ladder .step.sel rect { stroke-width: 4; fill: var(--accent-soft); }
+  .ladder .step.s4.sel rect, .ladder .step.s5.sel rect { fill: var(--orange-soft); }
+  .ladder .shaft { stroke: var(--line); stroke-width: 4; }
+  .ladder .tip { fill: var(--line); }
+
+  /* order exercise */
+  .order { list-style: none; padding: 0; margin: .6rem 0; }
+  .order li { margin: .4rem 0; }
+  .order button { font: inherit; width: 100%; text-align: left; cursor: pointer; border-radius: 10px; padding: .5rem .8rem;
+                  border: 1px solid var(--accent); background: var(--card); color: var(--text); display: flex; gap: .6rem; align-items: flex-start; }
+  .order button .no { flex: 0 0 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px dashed var(--line); display: inline-flex;
+                      align-items: center; justify-content: center; font-weight: 800; }
+  .order button.ok { border-color: var(--green); background: var(--green-soft); cursor: default; }
+  .order button.ok .no { border: 0; background: var(--green); color: #fff; }
+  .order button.bad { border-color: var(--red); background: var(--red-soft); }
+  @media (prefers-color-scheme: dark) { .order button.ok .no { color: #0c1a1c; } }
+
+  /* timeline */
+  .tl { list-style: none; padding: 0 0 0 1.2rem; margin: .6rem 0; border-left: 4px solid var(--line); }
+  .tl li { margin: .5rem 0; position: relative; }
+  .tl li::before { content: ""; position: absolute; left: -1.75rem; top: .75rem; width: .9rem; height: .9rem; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+  .tl button { font: inherit; text-align: left; cursor: pointer; border: 1px solid var(--border); border-radius: 10px; padding: .45rem .8rem; background: var(--bg); color: var(--text); width: 100%; }
+  .tl button b { color: var(--accent); margin-right: .4rem; }
+  .tl button[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .tl .more { display: none; margin: .3rem 0 0 .2rem; font-size: .95rem; }
+  .tl .more.show { display: block; }
+
+  /* source check */
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .checks div { border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: 10px; padding: .6rem .8rem; background: var(--bg); }
+  .checks b { display: block; color: var(--accent); }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #444; --accent: #0e7479; --accent-soft: #dff2f2; --green: #1f8a57; --green-soft: #e3f4ea;
+            --orange: #b8681a; --orange-soft: #fcf0e1; --border: #bbb; --line: #9fb3b5; --sea: #e3f0f5; --ice: #fff; }
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .card, .material, .checks div, .raster-fill .row { break-inside: avoid; }
+    .print-only { display: block !important; }
+    /* animation and click info: final state on paper */
+    .infobox, .anim-ctl, .council, .verdict, .raster { display: none !important; }
+    .cycle .node rect { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 2.5 !important; }
+    .cycle .node text { fill: var(--text) !important; }
+    .cycle .dot { display: none; }
+    .cycle svg, .intl svg, .ladder svg { max-width: 11cm; }
+    .ice svg { max-width: 8cm; }
+    /* ladder table may continue on the next page row by row, otherwise it leaves half a page empty */
+    #lad-print table { break-inside: auto; }
+    #lad-print tr { break-inside: avoid; }
+    .two { grid-template-columns: 1fr; }
+    .tl .more { display: block !important; }
+    .tl button { border: 0; padding: .1rem 0; }
+    /* druck-uebungen:start */
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only, small.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .gaptext select, .gaptext .score, #uebungen details > .loesung, .order { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-sort { counter-reset: pr-item; }
+    .pr-sort .sort-item { counter-increment: pr-item; }
+    .pr-sort .sort-item > p::before { content: counter(pr-item) ". "; font-weight: 700; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    .pr-order p { margin: .35rem 0; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    /* druck-uebungen:end */
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Sozialkunde</a> › <span>Politische Konflikte analysieren</span></div>
+  <h1>⚖️ Politische Konflikte analysieren</h1>
+  <p>Sozialkunde · Klasse 9 · Interessen, Politikzyklus, Konfliktanalyse, internationale Akteure, Lösungswege, Quellen prüfen</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#interessen">1 Interessen</a>
+  <a href="#zyklus">2 Politikzyklus</a>
+  <a href="#analyse">3 Konfliktanalyse</a>
+  <a href="#anwenden">4 Anwenden</a>
+  <a href="#akteure">5 Internationale Akteure</a>
+  <a href="#loesungen">6 Lösungswege</a>
+  <a href="#namensstreit">7 Beispiel international</a>
+  <a href="#recherche">8 Quellen prüfen</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Lehrplan Sozialkunde für Sachsen-Anhalt sieht für Klasse 9/10 zwei Schwerpunkte vor: <strong>„Einen aktuellen bundespolitischen Konflikt untersuchen“</strong> und <strong>„Einen aktuellen internationalen Konflikt untersuchen“</strong>. Welchen Konflikt ihr im Unterricht nehmt, entscheidet eure Lehrkraft. Diese Seite gibt dir das <strong>Werkzeug</strong>, mit dem du jeden Konflikt untersuchen kannst. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🧊 <strong>Positionen</strong> und <strong>Interessen</strong> unterscheiden, <strong>Kompromiss</strong> und <strong>Konsens</strong> erklären → <a href="#interessen">Abschnitt 1</a></li>
+    <li>🔄 einen Konflikt mit dem <strong>Politikzyklus</strong> beschreiben → <a href="#zyklus">Abschnitt 2</a></li>
+    <li>🔍 <strong>Ursachen</strong>, staatliche und nichtstaatliche <strong>Akteure</strong>, ihre Interessen und Mittel erklären und <strong>Lösungsansätze</strong> bewerten (Konfliktanalyse) → <a href="#analyse">Abschnitt 3</a> und <a href="#anwenden">4</a></li>
+    <li>🌍 internationale Akteure kennen: UN mit Sicherheitsrat und Vetorecht, EU, NATO, NGOs → <a href="#akteure">Abschnitt 5</a></li>
+    <li>🪜 Wege zur Lösung internationaler Konflikte ordnen: von Verhandlung bis UN-Mandat → <a href="#loesungen">Abschnitt 6</a> und <a href="#namensstreit">7</a></li>
+    <li>🔎 in digitalen Umgebungen recherchieren und <strong>Quellen prüfen</strong> → <a href="#recherche">Abschnitt 8</a></li>
+  </ul>
+  <p>Zwei abgeschlossene Beispiele begleiten dich: der <strong>Atomausstieg</strong> in Deutschland (2011–2023) für die Bundespolitik und der <strong>Namensstreit um Mazedonien</strong> (1991–2019) für die internationale Ebene. Geübt wird an einem erfundenen Streit um eine Umgehungsstraße.</p>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit der Seite</strong>Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Die Seite bewertet keine Partei und keinen Staat. Sie zeigt dir, wie du selbst zu einem begründeten Urteil kommst. Ganz unten prüfst du mit der Checkliste, was du schon kannst.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Fachbegriffe zuordnen, Phasen des Politikzyklus, Sicherheitsrat und Bündnisse, staatliche und nichtstaatliche Akteure, Lösungswege ordnen, einen Konflikt analysieren (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 INTERESSEN ============ -->
+<section id="interessen">
+  <h2><span class="num">1</span> Was ist ein politischer Konflikt?</h2>
+  <p>Ein <strong>Konflikt</strong> ist ein Streit, bei dem Menschen oder Gruppen Unterschiedliches wollen. <strong>Politisch</strong> wird er, wenn es um Regeln für alle geht: um Gesetze, Geld, Bauprojekte oder das Verhältnis zwischen Staaten. In der Demokratie sind Konflikte normal – sie werden nach Regeln ausgetragen, ohne Gewalt.</p>
+
+  <h3>Das Eisberg-Modell – tippe auf die beiden Teile</h3>
+  <div class="two ice">
+    <div class="figwrap">
+      <svg class="fig" id="ice" viewBox="0 0 360 290" role="img" aria-labelledby="ice-title">
+        <title id="ice-title">Eisberg: Über Wasser steht die Position, unter Wasser liegen die Interessen</title>
+        <rect class="sea" x="0" y="110" width="360" height="180"/>
+        <line class="wl" x1="0" y1="110" x2="360" y2="110"/>
+        <text class="small" x="352" y="104" style="text-anchor:end">Wasseroberfläche</text>
+        <text class="small" x="10" y="36">sichtbar:</text>
+        <text class="small" x="10" y="52">was jemand fordert</text>
+        <g class="berg" id="ice-pos" tabindex="0" role="button" aria-label="Position">
+          <polygon points="180,22 238,110 122,110"/>
+          <text class="mid" x="180" y="96">Position</text>
+        </g>
+        <g class="berg" id="ice-int" tabindex="0" role="button" aria-label="Interessen">
+          <polygon points="122,113 238,113 300,190 262,280 98,280 60,190"/>
+          <text class="mid" x="180" y="182">Interessen</text>
+          <text class="mid small" x="180" y="202">Warum fordert jemand das?</text>
+          <text class="mid small" x="180" y="220">Bedürfnisse, Sorgen, Ziele</text>
+        </g>
+      </svg>
+    </div>
+    <div class="infobox" id="ice-info" aria-live="polite"><p><em>Tippe auf die Spitze oder auf den Teil unter Wasser.</em></p></div>
+  </div>
+  <div class="print-only" id="ice-print"></div>
+
+  <h3>Ein Lehrbeispiel: zwei Geschwister, eine Orange</h3>
+  <p>Beide rufen: „Ich will die Orange!“ – das ist ihre <strong>Position</strong>. Fragt man nach, kommt das <strong>Interesse</strong> heraus: Die eine will Saft trinken, der andere braucht die Schale für einen Kuchen.</p>
+  <div class="grid">
+    <div class="card"><h4>🔪 Kompromiss</h4><p>Die Orange wird halbiert. Jede Seite gibt etwas nach und bekommt einen Teil. Beide sind halb zufrieden.</p></div>
+    <div class="card"><h4>🤝 Konsens</h4><p>Eine bekommt den Saft, einer die ganze Schale. Alle stimmen voll zu, niemand muss verzichten. Möglich wurde das, weil man nach den Interessen gefragt hat.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>Position</strong> ist die Forderung, das <strong>Interesse</strong> der Grund dahinter. Beim <strong>Kompromiss</strong> gibt jede Seite etwas nach, beim <strong>Konsens</strong> stimmen alle voll zu.</div>
+
+  <h3>🎯 Übung: Position oder Interesse?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Ist das die Forderung oder der Grund dahinter? <span class="score" id="pi-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="pi-score" data-opts="Position|Interesse">
+    <div class="sort-item" data-answer="Interesse"><p>a) „Ich will nach der Nachtschicht tagsüber schlafen können.“</p><div class="sort-btns no-print"></div><div class="sol">Interesse – ein Bedürfnis, das hinter einer Forderung stecken kann.</div></div>
+    <div class="sort-item" data-answer="Position"><p>b) „Der Skatepark darf nicht neben unser Wohnhaus.“</p><div class="sort-btns no-print"></div><div class="sol">Position – das ist die Forderung. Der Grund (z. B. Lärm am Abend) steht noch nicht da.</div></div>
+    <div class="sort-item" data-answer="Position"><p>c) Die Schülervertretung fordert, dass Handys in den Pausen erlaubt bleiben.</p><div class="sort-btns no-print"></div><div class="sol">Position – eine konkrete Forderung. Das Interesse dahinter könnte Erreichbarkeit oder Freizeit in der Pause sein.</div></div>
+    <div class="sort-item" data-answer="Position"><p>d) „Der Jugendclub muss bis 22 Uhr geöffnet bleiben.“</p><div class="sort-btns no-print"></div><div class="sol">Position – die Forderung. Das Interesse könnte ein sicherer Treffpunkt am Abend sein.</div></div>
+    <div class="sort-item" data-answer="Interesse"><p>e) Eltern wollen, dass ihre Kinder sicher über die Straße zur Schule kommen.</p><div class="sort-btns no-print"></div><div class="sol">Interesse – Sicherheit ist das Ziel. Eine Position wäre z. B. „Ampel vor der Schule!“.</div></div>
+    <div class="sort-item" data-answer="Interesse"><p>f) „Uns ist wichtig, dass wir im Notfall unsere Eltern erreichen.“</p><div class="sort-btns no-print"></div><div class="sol">Interesse – der Grund, warum jemand z. B. gegen ein Handyverbot ist.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 POLITIKZYKLUS ============ -->
+<section id="zyklus">
+  <h2><span class="num">2</span> Der Politikzyklus</h2>
+  <p>Politik läuft oft im Kreis: Ein <strong>Problem</strong> taucht auf, Akteure streiten um die Lösung (<strong>Auseinandersetzung</strong>), dann fällt eine <strong>Entscheidung</strong>. Die Entscheidung wird <strong>bewertet</strong> – manche loben sie, andere wehren sich. Daraus entsteht oft ein <strong>neues Problem</strong>, und der Kreis beginnt von vorn. Dieses Modell heißt <strong>Politikzyklus</strong>. Es ist ein <strong>vereinfachtes Modell</strong> mit fünf Phasen. Ausführlichere Modelle zählen mehr Schritte, zum Beispiel die Umsetzung einer Entscheidung.</p>
+
+  <h3>Der Kreis am Beispiel Atomausstieg</h3>
+  <p class="no-print">Starte die Animation oder zieh am Schieber: Der orange Punkt läuft durch die Phasen. Tippe auf eine Phase, um zu sehen, was beim Atomausstieg passiert ist.</p>
+  <div class="two cycle">
+    <div>
+      <div class="figwrap">
+        <svg class="fig" id="cyc" viewBox="0 0 360 350" role="img" aria-labelledby="cyc-title">
+          <title id="cyc-title">Politikzyklus mit fünf Phasen im Kreis: Problem, Auseinandersetzung, Entscheidung, Bewertung, neues Problem</title>
+          <defs><marker id="cyc-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+          <g id="cyc-arrows"></g>
+          <circle class="center" cx="180" cy="180" r="54"/>
+          <text class="mid" x="180" y="170">🔄 Politik-</text>
+          <text class="mid" x="180" y="188">zyklus</text>
+          <text class="mid small" x="180" y="207" id="cyc-phase">Phase 1 von 5</text>
+          <g id="cyc-nodes"></g>
+          <circle class="dot" id="cyc-dot" cx="180" cy="55" r="9"/>
+        </svg>
+      </div>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn primary" id="cyc-play">▶ Start</button>
+        <input type="range" id="cyc-t" min="0" max="1000" value="0" aria-label="Fortschritt im Politikzyklus">
+        <output id="cyc-out" for="cyc-t">Problem</output>
+      </div>
+    </div>
+    <div class="infobox" id="cyc-info" aria-live="polite"><p><em>Starte die Animation oder tippe auf eine Phase.</em></p></div>
+  </div>
+  <div class="print-only" id="cyc-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der <strong>Politikzyklus</strong> hat im vereinfachten Modell fünf Phasen: Problem → Auseinandersetzung → Entscheidung → Bewertung → neues Problem. Politik ist selten „fertig“ – jede Entscheidung löst neue Fragen aus.</div>
+
+  <h3>🎯 Übung: Welche Phase ist das?</h3>
+  <p class="no-print">Der Fall ist erfunden: Eine Schule streitet über Handys in der Pause. Ordne jeden Schritt einer Phase zu. Eine Phase bleibt übrig. <span class="score" id="pz-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="pz-score" data-opts="Problem|Auseinandersetzung|Entscheidung|Bewertung|neues Problem">
+    <div class="sort-item" data-answer="Bewertung"><p>a) Nach drei Monaten loben viele die ruhigeren Pausen, einige vermissen die Erreichbarkeit.</p><div class="sort-btns no-print"></div><div class="sol">Bewertung – die Betroffenen beurteilen die Entscheidung und ihre Folgen.</div></div>
+    <div class="sort-item" data-answer="Problem"><p>b) Lehrkräfte melden: In den Pausen spielt kaum noch jemand, viele schauen nur auf ihr Handy.</p><div class="sort-btns no-print"></div><div class="sol">Problem – eine Lage, die viele als störend empfinden, kommt auf die Tagesordnung.</div></div>
+    <div class="sort-item" data-answer="Entscheidung"><p>c) Mit 9 zu 3 Stimmen beschließt die Schulkonferenz: Handys bleiben in den Pausen in der Tasche.</p><div class="sort-btns no-print"></div><div class="sol">Entscheidung – das zuständige Gremium stimmt ab, die Regel gilt jetzt.</div></div>
+    <div class="sort-item" data-answer="Auseinandersetzung"><p>d) In der Schulkonferenz streiten Schülervertretung, Eltern und Lehrkräfte über Vor- und Nachteile eines Verbots.</p><div class="sort-btns no-print"></div><div class="sol">Auseinandersetzung – die Beteiligten tragen ihre Positionen vor und streiten um die Lösung.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 KONFLIKTANALYSE ============ -->
+<section id="analyse">
+  <h2><span class="num">3</span> Die Konfliktanalyse – sechs Fragen für jeden Konflikt</h2>
+  <p>Mit der <strong>Konfliktanalyse</strong> nimmst du einen Konflikt Schritt für Schritt auseinander. Sie funktioniert für einen Streit im Bundestag genauso wie für einen Streit zwischen Staaten. Tippe auf eine Frage – du siehst die Antwort am Beispiel <strong>Atomausstieg</strong>.</p>
+  <div class="raster no-print" id="raster" role="group" aria-label="Fragen der Konfliktanalyse"></div>
+  <div class="infobox" id="raster-info" aria-live="polite"><p><em>Tippe auf eine der sechs Fragen.</em></p></div>
+  <div class="print-only" id="raster-print"></div>
+  <p class="gg">Unter Akteuren versteht man alle, die im Konflikt handeln. <strong>Staatliche</strong> Akteure gehören zum Staat (Regierung, Parlament, Gerichte, Behörden). <strong>Nichtstaatliche</strong> Akteure sind z. B. Unternehmen, Verbände, Bürgerinitiativen und Medien. Organisationen, in denen Staaten zusammenarbeiten (UN, EU, NATO), heißen <strong>zwischenstaatlich</strong>. Sie zählen zur staatlichen Seite.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Konfliktanalyse fragt nach <strong>Ursachen, Akteuren, Interessen, Mitteln, Lösungsansätzen</strong> und endet mit einer <strong>Bewertung</strong>. Für dein Urteil prüfst du: Löst die Lösung das Problem? Wurden alle Seiten fair beteiligt?</div>
+
+  <h3>🎯 Übung: Staatlich oder nichtstaatlich?</h3>
+  <p class="no-print">Diese Akteure kamen im Streit um den Atomausstieg vor. Tippe auf die passende Antwort. <span class="score" id="st-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="st-score" data-opts="staatlich|nichtstaatlich">
+    <div class="sort-item" data-answer="staatlich"><p>a) der Deutsche Bundestag</p><div class="sort-btns no-print"></div><div class="sol">Staatlich – das Parlament beschließt die Gesetze.</div></div>
+    <div class="sort-item" data-answer="staatlich"><p>b) das Bundesverfassungsgericht</p><div class="sort-btns no-print"></div><div class="sol">Staatlich – das oberste Gericht für Fragen des Grundgesetzes.</div></div>
+    <div class="sort-item" data-answer="nichtstaatlich"><p>c) ein Energiekonzern, der Atomkraftwerke betreibt</p><div class="sort-btns no-print"></div><div class="sol">Nichtstaatlich – ein Unternehmen. Es kann aber klagen und Einfluss nehmen.</div></div>
+    <div class="sort-item" data-answer="nichtstaatlich"><p>d) ein Umweltverband</p><div class="sort-btns no-print"></div><div class="sol">Nichtstaatlich – ein Verein von Bürgerinnen und Bürgern.</div></div>
+    <div class="sort-item" data-answer="nichtstaatlich"><p>e) eine Bürgerinitiative gegen ein Lager für Atommüll</p><div class="sort-btns no-print"></div><div class="sol">Nichtstaatlich – Menschen, die sich zu einem Ziel zusammenschließen.</div></div>
+    <div class="sort-item" data-answer="staatlich"><p>f) die Bundesregierung</p><div class="sort-btns no-print"></div><div class="sol">Staatlich – sie leitet die Politik des Bundes.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 ANWENDEN ============ -->
+<section id="anwenden">
+  <h2><span class="num">4</span> Werkzeug anwenden: Streit um die Umgehungsstraße</h2>
+  <p>Jetzt bist du dran. Lies den Bericht und analysiere den Konflikt. Stadt, Personen und Zahlen sind erfunden.</p>
+  <div class="material">
+    <h4>📰 Kleinbergen-Kurier (erfunden): „Straße spaltet die Stadt“</h4>
+    <p>Durch die enge Hauptstraße von Kleinbergen fahren jeden Tag rund 12 000 Autos und Lastwagen. Seit Jahren klagen Anwohnende über Lärm und Abgase, Eltern sorgen sich um den Schulweg. Das Land plant deshalb eine <strong>Umgehungsstraße</strong>. Sie soll durch den Auwald und über Felder führen.</p>
+    <p>Die <strong>Bürgerinitiative „Leise Hauptstraße“</strong> hat 2 000 Unterschriften für den Bau gesammelt. Der <strong>Naturschutzverband</strong> lehnt die Strecke ab: Im Auwald brüten seltene Vögel. Er kündigt an, notfalls zu klagen. <strong>Landwirtin Krüger</strong> soll Äcker abgeben und schreibt einen Leserbrief: „Ohne die Felder kann ich meinen Hof nicht halten.“ Die <strong>Geschäftsleute der Hauptstraße</strong> fürchten, dass Durchreisende künftig an ihren Läden vorbeifahren. Im Herbst entscheidet der <strong>Stadtrat</strong>, ob die Stadt dem Plan zustimmt.</p>
+  </div>
+
+  <h3>🎯 Übung: Wer hat welches Interesse?</h3>
+  <p class="no-print">Ordne jedem Akteur das passende Interesse zu. Ein Interesse bleibt übrig. <span class="score" id="ai-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="ai-score" data-opts="Ruhe und sichere Wege im Ort|Lebensraum seltener Tiere erhalten|genug Ackerland für den Betrieb|Kundschaft, die am Laden vorbeikommt|möglichst geringe Kosten für den Bau">
+    <div class="sort-item" data-answer="Lebensraum seltener Tiere erhalten"><p>a) der Naturschutzverband</p><div class="sort-btns no-print"></div><div class="sol">Lebensraum seltener Tiere erhalten – deshalb ist der Verband gegen die Strecke durch den Auwald.</div></div>
+    <div class="sort-item" data-answer="Kundschaft, die am Laden vorbeikommt"><p>b) die Geschäftsleute der Hauptstraße</p><div class="sort-btns no-print"></div><div class="sol">Kundschaft, die am Laden vorbeikommt – wer auf der Umgehung fährt, hält nicht mehr im Ort.</div></div>
+    <div class="sort-item" data-answer="genug Ackerland für den Betrieb"><p>c) Landwirtin Krüger</p><div class="sort-btns no-print"></div><div class="sol">Genug Ackerland für den Betrieb – ohne die Felder verdient der Hof zu wenig.</div></div>
+    <div class="sort-item" data-answer="Ruhe und sichere Wege im Ort"><p>d) die Bürgerinitiative „Leise Hauptstraße“</p><div class="sort-btns no-print"></div><div class="sol">Ruhe und sichere Wege im Ort – deshalb ist sie für die Umgehungsstraße. Übrig bleiben „möglichst geringe Kosten“: Das passt eher zum Land, das den Bau bezahlt.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Das Analyse-Raster ausfüllen</h3>
+  <p class="no-print">Wähle in jeder Zeile den Eintrag, der zur Frage passt. Grün = richtig, rot = noch einmal versuchen. <span class="score" id="kb-score" aria-live="polite"></span></p>
+  <div class="gaptext raster-fill" id="kb-raster" data-score="kb-score">
+    <div class="row"><b>Ursachen</b><span><select data-ok="viel Durchgangsverkehr in der engen Hauptstraße" aria-label="Ursachen"><option value="">…</option><option>2 000 Unterschriften und ein Leserbrief</option><option>viel Durchgangsverkehr in der engen Hauptstraße</option><option>eine kürzere Strecke entlang der Bahnlinie</option></select></span></div>
+    <div class="row"><b>Akteure (nichtstaatlich)</b><span><select data-ok="Bürgerinitiative, Naturschutzverband, Landwirtin" aria-label="Akteure"><option value="">…</option><option>Bürgerinitiative, Naturschutzverband, Landwirtin</option><option>Lärm, Abgase und ein gefährlicher Schulweg</option><option>Hilft das? Wurden alle Seiten gehört?</option></select></span></div>
+    <div class="row"><b>Interessen</b><span><select data-ok="ruhig wohnen, Felder behalten, Vögel schützen" aria-label="Interessen"><option value="">…</option><option>Stadtrat, Landesregierung, Gericht</option><option>Unterschriften sammeln, mit Klage drohen</option><option>ruhig wohnen, Felder behalten, Vögel schützen</option></select></span></div>
+    <div class="row"><b>Mittel</b><span><select data-ok="Unterschriften sammeln, mit Klage drohen" aria-label="Mittel"><option value="">…</option><option>Unterschriften sammeln, mit Klage drohen</option><option>ruhig wohnen, Felder behalten, Vögel schützen</option><option>viel Durchgangsverkehr in der engen Hauptstraße</option></select></span></div>
+    <div class="row"><b>Lösungsansatz</b><span><select data-ok="kürzere Strecke an der Bahnlinie mit Grünbrücke" aria-label="Lösungsansatz"><option value="">…</option><option>Leserbriefe in der Zeitung veröffentlichen</option><option>Anwohnende, Eltern und Geschäftsleute</option><option>kürzere Strecke an der Bahnlinie mit Grünbrücke</option></select></span></div>
+    <div class="row"><b>Bewertung</b><span><select data-ok="Hilft das? Wurden alle Seiten gehört?" aria-label="Bewertung"><option value="">…</option><option>Wann entscheidet der Stadtrat im Herbst?</option><option>Hilft das? Wurden alle Seiten gehört?</option><option>Wie viele Autos fahren jeden Tag?</option></select></span></div>
+  </div>
+
+  <h3>🎯 Übung: Kompromiss oder Konsens?</h3>
+  <p class="no-print">So könnte der Streit enden (erfunden). Muss jemand nachgeben – oder stimmen alle voll zu? <span class="score" id="kk-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="kk-score" data-opts="Kompromiss|Konsens">
+    <div class="sort-item" data-answer="Kompromiss"><p>a) Die Straße wird gebaut, aber kürzer und mit einer Grünbrücke für Tiere. Die Anwohnenden müssen dafür zwei Jahre länger warten.</p><div class="sort-btns no-print"></div><div class="sol">Kompromiss – Naturschutz und Anwohnende geben beide etwas nach.</div></div>
+    <div class="sort-item" data-answer="Kompromiss"><p>b) Landwirtin Krüger gibt weniger Fläche ab als geplant und bekommt dafür Ersatzäcker am Ortsrand.</p><div class="sort-btns no-print"></div><div class="sol">Kompromiss – sie verliert Fläche, wird aber entschädigt.</div></div>
+    <div class="sort-item" data-answer="Konsens"><p>c) Alle Gruppen stimmen zu, sofort Tempo 30 für Lastwagen in der Hauptstraße einzuführen. Keine Gruppe gibt dafür etwas auf.</p><div class="sort-btns no-print"></div><div class="sol">Konsens – alle sind voll einverstanden.</div></div>
+    <div class="sort-item" data-answer="Konsens"><p>d) Bürgerinitiative und Naturschutzverband wollen beide einen sicheren Radweg zur Schule und beantragen ihn gemeinsam.</p><div class="sort-btns no-print"></div><div class="sol">Konsens – hier haben beide dasselbe Interesse.</div></div>
+    <div class="sort-item" data-answer="Kompromiss"><p>e) Der Stadtrat wählt eine Strecke in der Mitte zwischen zwei Plänen. Keine Seite ist ganz zufrieden.</p><div class="sort-btns no-print"></div><div class="sol">Kompromiss – jede Seite bekommt nur einen Teil.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Hinter jeder Position stecken Interessen. Wer sie kennt, findet eher eine Lösung, mit der alle leben können – meist einen <strong>Kompromiss</strong>, manchmal sogar einen <strong>Konsens</strong>.</div>
+</section>
+
+<!-- ============ 5 INTERNATIONALE AKTEURE ============ -->
+<section id="akteure">
+  <h2><span class="num">5</span> Internationale Konflikte: Wer handelt?</h2>
+  <p>Zwischen Staaten gibt es kein Parlament, das für alle Gesetze macht, und keine Weltpolizei. Deshalb arbeiten Staaten in <strong>internationalen Organisationen</strong> zusammen. Dazu kommen nichtstaatliche Organisationen (<strong>NGOs</strong>, vom englischen „non-governmental organisations“). Tippe auf einen Akteur:</p>
+  <div class="intl">
+    <div class="figwrap">
+      <svg class="fig" id="intl" viewBox="0 0 360 320" role="img" aria-labelledby="intl-title">
+        <title id="intl-title">Internationale Akteure: Vereinte Nationen mit Generalversammlung und Sicherheitsrat in der Mitte, dazu EU, NATO, Staaten und NGOs</title>
+        <rect class="frame" x="60" y="95" width="240" height="130" rx="16"/>
+        <text class="mid" x="180" y="120">🌐 Vereinte Nationen (UN)</text>
+        <text class="mid small" x="180" y="138">193 Mitgliedstaaten</text>
+        <g id="intl-nodes"></g>
+      </svg>
+    </div>
+    <div class="legend"><span>staatlich bzw. zwischenstaatlich</span><span class="ns">nichtstaatlich</span></div>
+    <div class="infobox" id="intl-info" style="margin-top:.6rem" aria-live="polite"><p><em>Tippe auf einen Akteur.</em></p></div>
+    <div class="print-only" id="intl-print"></div>
+  </div>
+
+  <h3>🗳️ Probier es aus: Abstimmung im Sicherheitsrat</h3>
+  <p>Der Sicherheitsrat hat 15 Mitglieder: fünf <strong>ständige</strong> (★) und zehn, die für zwei Jahre <strong>gewählt</strong> werden. Für wichtige Beschlüsse (<strong>Sachfragen</strong>, z. B. Sanktionen oder ein UN-Mandat) gilt: mindestens <strong>9 Ja-Stimmen</strong> – und <strong>kein ständiges Mitglied darf mit Nein stimmen</strong>. Ein Nein eines ständigen Mitglieds heißt <strong>Veto</strong>. Enthält sich ein ständiges Mitglied, ist das <strong>kein Veto</strong>. Eine Enthaltung zählt aber auch nicht als Ja-Stimme. <span class="no-print">Tippe auf einen Sitz, um zu wechseln: Ja → Nein → Enthaltung → Ja.</span></p>
+  <p class="gg">In der Charta (Art. 27) steht, dass die ständigen Mitglieder „zustimmen“ müssen. In der Praxis gilt eine Enthaltung aber nicht als Veto: 2011 erlaubte der Sicherheitsrat einen Einsatz zum Schutz der Bevölkerung in Libyen mit 10 Ja, 0 Nein und 5 Enthaltungen – darunter China und Russland. Bei reinen Verfahrensfragen, etwa der Tagesordnung, reichen 9 Ja-Stimmen, dort gibt es kein Veto.</p>
+  <div class="council" id="council" role="group" aria-label="Sitze im Sicherheitsrat"></div>
+  <p class="verdict" id="council-res" aria-live="polite"></p>
+  <p class="no-print"><button type="button" class="btn" id="council-reset">Alle wieder auf Ja</button></p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>UN</strong> (193 Staaten) sollen den Frieden sichern. Der <strong>Sicherheitsrat</strong> kann verbindlich entscheiden – aber bei wichtigen Beschlüssen kann jedes der fünf ständigen Mitglieder mit seinem <strong>Veto</strong> (einem Nein) den Beschluss stoppen. Eine Enthaltung ist kein Veto. EU und NATO entscheiden in Außenpolitik und Sicherheit gemeinsam, NGOs helfen und üben Druck aus.</div>
+
+  <h3>🎯 Übung: Angenommen oder abgelehnt?</h3>
+  <p class="no-print">Alle Abstimmungen sind erfunden. Ist der Beschluss angenommen? <span class="score" id="sr-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="sr-score" data-opts="angenommen|abgelehnt">
+    <div class="sort-item" data-answer="abgelehnt"><p>a) 14 Ja, 1 Nein. Die Nein-Stimme kommt von den USA.</p><div class="sort-btns no-print"></div><div class="sol">Abgelehnt – die USA sind ständiges Mitglied. Ihr Nein ist ein Veto.</div></div>
+    <div class="sort-item" data-answer="angenommen"><p>b) 10 Ja, 0 Nein, 5 Enthaltungen. Unter den Enthaltungen sind China und Russland.</p><div class="sort-btns no-print"></div><div class="sol">Angenommen – 10 Ja reichen, und niemand stimmt mit Nein. Eine Enthaltung ist kein Veto.</div></div>
+    <div class="sort-item" data-answer="angenommen"><p>c) 9 Ja, 6 Nein. Alle Nein-Stimmen kommen von gewählten Mitgliedern.</p><div class="sort-btns no-print"></div><div class="sol">Angenommen – genau 9 Ja reichen, wenn kein ständiges Mitglied Nein sagt.</div></div>
+    <div class="sort-item" data-answer="angenommen"><p>d) 11 Ja, 2 Nein, 2 Enthaltungen. Die Nein-Stimmen kommen von gewählten Mitgliedern, Frankreich enthält sich.</p><div class="sort-btns no-print"></div><div class="sol">Angenommen – mehr als 9 Ja, und kein ständiges Mitglied stimmt mit Nein.</div></div>
+    <div class="sort-item" data-answer="angenommen"><p>e) 10 Ja, 5 Nein. Die fünf ständigen Mitglieder stimmen mit Ja.</p><div class="sort-btns no-print"></div><div class="sol">Angenommen – 10 Ja und kein Veto.</div></div>
+    <div class="sort-item" data-answer="abgelehnt"><p>f) 8 Ja, 0 Nein, 7 Enthaltungen. Die fünf ständigen Mitglieder stimmen mit Ja.</p><div class="sort-btns no-print"></div><div class="sol">Abgelehnt – es fehlt eine Stimme: Nötig sind mindestens 9 Ja, Enthaltungen zählen nicht als Ja.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 LÖSUNGSWEGE ============ -->
+<section id="loesungen">
+  <h2><span class="num">6</span> Lösungswege – von mild bis hart</h2>
+  <p>Die Charta der Vereinten Nationen verlangt: Streitende Staaten sollen ihren Streit <strong>zuerst friedlich</strong> lösen – durch Verhandlung, Vermittlung oder ein Gericht. Erst wenn das nicht reicht, kann der Sicherheitsrat <strong>Zwang</strong> beschließen. Je höher die Stufe, desto mehr Zwang. Tippe auf eine Stufe:</p>
+  <div class="two ladder">
+    <div class="figwrap">
+      <svg class="fig" id="lad" viewBox="0 0 360 300" role="img" aria-labelledby="lad-title">
+        <title id="lad-title">Leiter der Lösungswege von unten mild nach oben hart: Verhandeln, Vermitteln, Gericht, Sanktionen, Militäreinsatz mit UN-Mandat</title>
+        <defs><marker id="lad-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="tip" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <line class="shaft" x1="22" y1="285" x2="22" y2="22" marker-end="url(#lad-ah)"/>
+        <text class="small" x="34" y="296">mild</text>
+        <text class="small" x="34" y="14">hart</text>
+        <g id="lad-steps"></g>
+      </svg>
+    </div>
+    <div class="infobox" id="lad-info" aria-live="polite"><p><em>Tippe auf eine Stufe der Leiter.</em></p></div>
+  </div>
+  <div class="print-only" id="lad-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Friedliche Mittel kommen zuerst: <strong>Diplomatie</strong> (Verhandeln), <strong>Vermittlung</strong>, Gericht. Danach folgen <strong>Sanktionen</strong> (Druck ohne Waffen). Als letztes Mittel kann der Sicherheitsrat einen Militäreinsatz erlauben (<strong>UN-Mandat</strong>). Ohne Mandat ist militärische Gewalt nur zur <strong>Selbstverteidigung</strong> gegen einen bewaffneten Angriff erlaubt (Art. 51 der UN-Charta) – darauf beruht auch der Beistand in der NATO.</div>
+
+  <h3>🎯 Übung: Ordne von mild bis hart</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe die Maßnahmen der Reihe nach an – zuerst die mildeste, zuletzt die härteste. <span class="score" id="or-score" aria-live="polite"></span></p>
+  <ol class="order" id="order" data-score="or-score">
+    <li><button type="button" data-rank="3"><span class="no" aria-hidden="true">?</span><span>a) Beide Staaten lassen den Internationalen Gerichtshof entscheiden und versprechen, das Urteil zu befolgen.</span></button></li>
+    <li><button type="button" data-rank="5"><span class="no" aria-hidden="true">?</span><span>b) Der Sicherheitsrat erlaubt Staaten, mit Soldaten einzugreifen, um den Frieden wiederherzustellen.</span></button></li>
+    <li><button type="button" data-rank="1"><span class="no" aria-hidden="true">?</span><span>c) Die Außenministerinnen beider Staaten treffen sich zu Gesprächen.</span></button></li>
+    <li><button type="button" data-rank="4"><span class="no" aria-hidden="true">?</span><span>d) Der Sicherheitsrat verbietet allen Staaten, Waffen an die Streitparteien zu liefern.</span></button></li>
+    <li><button type="button" data-rank="2"><span class="no" aria-hidden="true">?</span><span>e) Ein Gesandter der UN reist zwischen beiden Hauptstädten hin und her und macht Vorschläge.</span></button></li>
+  </ol>
+  <p class="no-print"><button type="button" class="btn" id="order-reset">Neu ordnen</button></p>
+</section>
+
+<!-- ============ 7 NAMENSSTREIT ============ -->
+<section id="namensstreit">
+  <h2><span class="num">7</span> Beispiel international: der Namensstreit um Mazedonien</h2>
+  <p>1991 wurde eine Teilrepublik Jugoslawiens unabhängig und nannte sich „Republik Mazedonien“. Das Nachbarland Griechenland hat im Norden eine eigene Region namens Makedonien. In Griechenland befürchteten viele, der Name könne Ansprüche auf diese Region begründen. Fast drei Jahrzehnte stritten beide Staaten – ohne Waffen. Tippe auf die Stationen:</p>
+  <ul class="tl" id="tl">
+    <li><button type="button" aria-expanded="false"><b>1991</b>Unabhängigkeit – und Streit um den Namen</button><div class="more">Der neue Staat nennt sich „Republik Mazedonien“. Griechenland verlangt einen anderen Namen. <em>Phase: Problem.</em></div></li>
+    <li><button type="button" aria-expanded="false"><b>1993</b>Aufnahme in die UN – mit vorläufigem Namen</button><div class="more">Der Sicherheitsrat empfiehlt die Aufnahme unter dem vorläufigen Namen „ehemalige jugoslawische Republik Mazedonien“, bis der Streit beigelegt ist. Die UN vermitteln von nun an zwischen beiden Staaten.</div></li>
+    <li><button type="button" aria-expanded="false"><b>bis 2018</b>Verhandlungen und Blockade</button><div class="more">Unter Vermittlung der UN verhandeln beide Regierungen viele Jahre. Griechenland nutzt sein Veto: Es blockiert den Beitritt des Nachbarlandes zur NATO und den Beginn von Beitrittsgesprächen mit der EU. <em>Phase: Auseinandersetzung.</em></div></li>
+    <li><button type="button" aria-expanded="false"><b>Juni 2018</b>Das Prespa-Abkommen</button><div class="more">Beide Regierungen unterzeichnen einen Vertrag: Das Land heißt künftig <strong>Republik Nordmazedonien</strong>. Griechenland gibt dafür seine Blockade gegen NATO- und EU-Beitritt auf. <em>Phase: Entscheidung – ein Kompromiss.</em></div></li>
+    <li><button type="button" aria-expanded="false"><b>2018/2019</b>Volksabstimmung und Parlamente</button><div class="more">In Mazedonien gibt es 2018 eine Volksabstimmung – mit geringer Beteiligung von rund 37 %. Im Januar 2019 stimmen beide Parlamente zu, danach gilt der neue Name. In beiden Ländern bleibt das Abkommen umstritten. <em>Phase: Bewertung.</em></div></li>
+    <li><button type="button" aria-expanded="false"><b>März 2020</b>NATO-Mitglied Nummer 30</button><div class="more">Ohne griechisches Veto wird Nordmazedonien Mitglied der NATO.</div></li>
+    <li><button type="button" aria-expanded="false"><b>danach</b>Ein neuer Streit</button><div class="more">Nun hält Bulgarien den Beginn der EU-Beitrittsverhandlungen auf – es geht um Sprache und Identität. <em>Phase: neues Problem.</em></div></li>
+  </ul>
+
+  <div class="table-wrap"><table>
+    <tr><th>Frage</th><th>Namensstreit – kurz analysiert</th></tr>
+    <tr><td>Ursachen</td><td>gleicher Name für Staat und griechische Region; Streit um Geschichte und Identität</td></tr>
+    <tr><td>Akteure</td><td><strong>staatlich:</strong> Regierungen und Parlamente beider Länder · <strong>zwischenstaatlich:</strong> UN (Vermittlung, Sicherheitsrat), NATO, EU · <strong>nichtstaatlich:</strong> Bürgerinnen und Bürger, die gegen das Abkommen demonstrieren</td></tr>
+    <tr><td>Interessen</td><td>Griechenland: eigene Region und Geschichte schützen · Mazedonien: eigene Identität wahren, Mitglied in NATO und EU werden</td></tr>
+    <tr><td>Mittel</td><td>Verhandlungen, Vermittlung der UN, Veto gegen Beitritte, Volksabstimmung</td></tr>
+    <tr><td>Lösung</td><td>Kompromiss: neuer Name mit Zusatz „Nord“ – dafür Ende der Blockade</td></tr>
+  </table></div>
+  <div class="box tipp"><strong class="label">⚖️ Jetzt du: Bewerte selbst</strong>Wirksam? Der Streit mit Griechenland ist vertraglich beendet, der NATO-Beitritt gelang. Gerecht? Beide Seiten mussten nachgeben, und viele Menschen in beiden Ländern waren dagegen. Ein Urteil ist begründet, wenn es beide Seiten abwägt.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Auch zwischen Staaten helfen <strong>Verhandlung</strong> und <strong>Vermittlung</strong>. Im Namensstreit führte erst ein <strong>Kompromiss</strong> zum Ziel. Er löste ein Problem – und ein neues kam hinzu.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf „richtig“ oder „falsch“. <span class="score" id="ns-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="ns-score" data-opts="richtig|falsch">
+    <div class="sort-item" data-answer="richtig"><p>a) Ein Grund für den Streit: Griechenland hat selbst eine Region mit fast demselben Namen.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – die Region Makedonien im Norden Griechenlands. Viele befürchteten Ansprüche auf sie.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Die UN nahmen das Land 1993 unter seinem gewünschten Namen „Republik Mazedonien“ auf.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – die Aufnahme erfolgte unter einem vorläufigen Namen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Vor der Einigung blockierte Griechenland den Beitritt des Nachbarlandes zur NATO.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – in der NATO muss jedes Mitglied einem Beitritt zustimmen.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Im Prespa-Abkommen verzichtete Mazedonien darauf, seinen Namen zu ändern.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – das Land heißt seitdem Republik Nordmazedonien.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) Bulgarien setzte sich dafür ein, dass Nordmazedonien rasch mit der EU verhandeln kann.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – Bulgarien hielt die Verhandlungen wegen eines Streits um Sprache und Identität auf.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) Nach der Einigung wurde Nordmazedonien Mitglied der NATO.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – im März 2020 als 30. Mitglied.</div></div>
+  </div>
+</section>
+
+<!-- ============ 8 RECHERCHE ============ -->
+<section id="recherche">
+  <h2><span class="num">8</span> Recherche: Quellen prüfen</h2>
+  <p>Wer einen aktuellen Konflikt untersucht, sucht im Internet. Dort steht Wahres neben Falschem, Information neben Werbung und Meinung. Prüfe deshalb jede Quelle, bevor du ihr glaubst oder sie teilst.</p>
+  <div class="checks">
+    <div><b>👤 Wer steckt dahinter?</b>Gibt es ein Impressum? Wer schreibt – und mit welchem Ziel? Eine Seite ohne Impressum ist ein Warnsignal.</div>
+    <div><b>📅 Wann erschien es?</b>Wie alt ist die Meldung? Bei aktuellen Konflikten ändert sich die Lage schnell.</div>
+    <div><b>📎 Wo ist der Beleg?</b>Werden Quellen genannt – eine Studie, ein Gesetz, ein Dokument? „Experten sagen“ ohne Namen reicht nicht.</div>
+    <div><b>🔁 Was melden andere?</b>Berichten auch Zeitungen, Sender oder Faktenchecker darüber? Eine einzige Quelle ist zu wenig.</div>
+    <div><b>💬 Fakt oder Meinung?</b>Wird berichtet, was geschah – oder bewertet? Beides ist erlaubt, du musst es aber auseinanderhalten.</div>
+  </div>
+  <p class="gg">Gute Startpunkte: Angebote der Bundeszentrale für politische Bildung (bpb.de), die Seiten des Bundestages (bundestag.de) und der Vereinten Nationen (un.org) – und immer mehrere Quellen vergleichen.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Prüfe jede Quelle mit fünf Fragen: <strong>Wer? Wann? Welcher Beleg? Was melden andere? Fakt oder Meinung?</strong> Vergleiche immer mehrere Quellen.</div>
+
+  <h3>🎯 Übung: Welche Prüffrage hilft?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Welche der fünf Fragen deckt hier das Problem auf? Eine Frage bleibt übrig. <span class="score" id="qp-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="qp-score" data-opts="Wer steckt dahinter?|Wann erschien es?|Wo ist der Beleg?|Was melden andere?|Fakt oder Meinung?">
+    <div class="sort-item" data-answer="Was melden andere?"><p>a) Eine Meldung klingt unglaublich. Du suchst, ob Zeitungen, Sender oder Faktenchecker dasselbe berichten.</p><div class="sort-btns no-print"></div><div class="sol">Was melden andere? – du vergleichst mit weiteren Quellen.</div></div>
+    <div class="sort-item" data-answer="Wann erschien es?"><p>b) Für dein Referat über den Streit im Stadtrat findest du einen Artikel. Er ist acht Jahre alt.</p><div class="sort-btns no-print"></div><div class="sol">Wann erschien es? – der Stand kann längst überholt sein.</div></div>
+    <div class="sort-item" data-answer="Wer steckt dahinter?"><p>c) Eine Website ohne Impressum veröffentlicht Zahlen über Unfälle in der Hauptstraße.</p><div class="sort-btns no-print"></div><div class="sol">Wer steckt dahinter? – ohne Impressum weißt du nicht, wer verantwortlich ist.</div></div>
+    <div class="sort-item" data-answer="Wo ist der Beleg?"><p>d) Ein Beitrag schreibt „Fachleute warnen …“, nennt aber weder Namen noch Studie.</p><div class="sort-btns no-print"></div><div class="sol">Wo ist der Beleg? – eine Behauptung ohne nachprüfbare Quelle.</div></div>
+  </div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <details><summary>1. Erkläre den Unterschied zwischen Position und Interesse an einem eigenen Beispiel.</summary>
+    <div class="loesung">Die Position ist die Forderung („Der Jugendclub muss länger öffnen“), das Interesse der Grund dafür („Wir brauchen abends einen sicheren Treffpunkt“). Interessen lassen sich oft auf mehreren Wegen erfüllen, Positionen nicht.</div></details>
+
+  <details><summary>2. Nenne die fünf Phasen des vereinfachten Politikzyklus in der richtigen Reihenfolge.</summary>
+    <div class="loesung">Problem → Auseinandersetzung → Entscheidung → Bewertung (und Reaktionen) → neues Problem.</div></details>
+
+  <details><summary>3. Beschreibe den Atomausstieg mit dem Politikzyklus – ein Satz je Phase.</summary>
+    <div class="loesung">Problem: Nach Fukushima 2011 wird die Sicherheit der Atomkraftwerke infrage gestellt. Auseinandersetzung: Die Regierung lässt alle Kraftwerke prüfen, Parteien, Konzerne und Verbände streiten über das Tempo. Entscheidung: Der Bundestag beschließt im Juni 2011 den Ausstieg bis Ende 2022. Bewertung: Konzerne klagen, das Bundesverfassungsgericht hält den Ausstieg 2016 im Wesentlichen für verfassungsgemäß. Neues Problem: In der Energiekrise 2022 laufen drei Kraftwerke länger, bis April 2023; die Endlagerfrage ist ungelöst.</div></details>
+
+  <details><summary>4. Nenne die sechs Fragen der Konfliktanalyse.</summary>
+    <div class="loesung">Ursachen (Worum geht der Streit, wie entstand er?) · Akteure (Wer ist beteiligt – staatlich, nichtstaatlich?) · Interessen (Was wollen sie und warum?) · Mittel (Wie setzen sie sich durch?) · Lösungsansätze (Welche Lösungen gibt es?) · Bewertung (Wirksam? Gerecht?).</div></details>
+
+  <details><summary>5. Stelle die Interessen der Bürgerinitiative und des Naturschutzverbands in Kleinbergen vergleichend dar.</summary>
+    <div class="loesung">Gemeinsam: Beide wollen eine lebenswerte Umgebung. Unterschied: Die Bürgerinitiative will Ruhe und sichere Wege im Ort und ist deshalb für die Umgehungsstraße. Der Naturschutzverband will den Lebensraum der Vögel im Auwald erhalten und ist gegen diese Strecke. Möglicher Kompromiss: eine andere Trasse mit Schutz für die Tiere.</div></details>
+
+  <details><summary>6. Erkläre, warum ein einziges Nein im Sicherheitsrat einen Beschluss stoppen kann.</summary>
+    <div class="loesung">Die fünf ständigen Mitglieder (China, Frankreich, Russland, Vereinigtes Königreich, USA) haben ein Vetorecht: Ein wichtiger Beschluss (Sachfrage) braucht mindestens 9 Ja-Stimmen, und kein ständiges Mitglied darf mit Nein stimmen. Stimmt eines mit Nein, ist der Beschluss abgelehnt – auch bei 14 Ja-Stimmen. Enthält es sich nur, ist das kein Veto.</div></details>
+
+  <details><summary>7. Nenne zwei friedliche Lösungswege und zwei Zwangsmittel für internationale Konflikte.</summary>
+    <div class="loesung">Friedlich: Verhandlung (Diplomatie), Vermittlung durch Dritte, Entscheidung durch ein Gericht. Zwang: Sanktionen (z. B. Waffenembargo, Handel stoppen), Militäreinsatz mit UN-Mandat des Sicherheitsrats. Ohne Mandat ist Gewalt nur zur Selbstverteidigung gegen einen bewaffneten Angriff erlaubt (Art. 51).</div></details>
+
+  <details><summary>8. Beurteile den Kompromiss im Namensstreit.</summary>
+    <div class="loesung">Pro: Ein jahrzehntelanger Streit endete friedlich; Nordmazedonien konnte der NATO beitreten. Contra: Beide Seiten mussten nachgeben, viele Menschen in beiden Ländern waren unzufrieden, und ein neuer Streit mit Bulgarien folgte. Beide Urteile sind möglich, wenn sie begründet sind.</div></details>
+
+  <details><summary>9. Nenne vier Prüffragen für Quellen im Internet.</summary>
+    <div class="loesung">Wer steckt dahinter (Impressum)? Wann erschien es? Wo ist der Beleg? Was melden andere? Fakt oder Meinung?</div></details>
+
+  <details><summary>10. Nenne zwei Unterschiede zwischen einem bundespolitischen und einem internationalen Konflikt.</summary>
+    <div class="loesung">Im Bund entscheiden Bundestag und Bundesrat verbindlich, Gerichte setzen das Recht durch. Zwischen Staaten gibt es kein gemeinsames Parlament und keine Weltpolizei: Staaten müssen sich einigen, der Sicherheitsrat kann durch ein Veto blockiert werden.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, was einen Konflikt politisch macht.</label></li>
+    <li><label><input type="checkbox"> Ich kann Position und Interesse unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann Kompromiss und Konsens an Beispielen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die fünf Phasen des vereinfachten Politikzyklus und kann einen Fall zuordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die sechs Fragen der Konfliktanalyse an einem Fall beantworten.</label></li>
+    <li><label><input type="checkbox"> Ich kann staatliche und nichtstaatliche Akteure unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Interessen von Akteuren vergleichend darstellen.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wie der Sicherheitsrat abstimmt und was ein Veto ist.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Aufgaben von UN, EU, NATO und NGOs.</label></li>
+    <li><label><input type="checkbox"> Ich kann Lösungswege von Verhandlung bis UN-Mandat ordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Quellen im Internet mit Prüffragen beurteilen.</label></li>
+    <li><label><input type="checkbox"> Ich kann eine Konfliktlösung begründet bewerten.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Alle Seiten abgerufen am 12.12.2026. Gesetzes- und Vertragstexte sind vereinfacht wiedergegeben.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Sozialkunde Sachsen-Anhalt, Stand 01.08.2019, Schuljahrgänge 9/10, Kompetenzschwerpunkte „Einen aktuellen bundespolitischen Konflikt untersuchen“ (S. 20) und „Einen aktuellen internationalen Konflikt untersuchen“ (S. 24): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_sozi_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>bpb: Politik als Kern der politischen Bildung (Politikzyklus): <a href="https://www.bpb.de/lernen/inklusiv-politisch-bilden/505260/politik-als-kern-der-politischen-bildung/">bpb.de</a></li>
+    <li>bpb: Atomausstieg – Deutschland verabschiedet sich endgültig von der Kernkraft: <a href="https://www.bpb.de/kurz-knapp/hintergrund-aktuell/520059/atomausstieg-deutschland-verabschiedet-sich-endgueltig-von-der-kernkraft/">bpb.de</a></li>
+    <li>bpb: War der Atomausstieg die richtige Entscheidung? (Pro und Contra): <a href="https://www.bpb.de/themen/klimawandel/dossier-klimawandel/559536/war-der-atomausstieg-die-richtige-entscheidung/">bpb.de</a></li>
+    <li>Deutscher Bundestag, Textarchiv 2012, Kalenderblatt zum Atomausstieg 2002 (Gesetz im Dezember 2001 beschlossen, im April 2002 in Kraft): <a href="https://www.bundestag.de/dokumente/textarchiv/2012/38640342_kw16_kalender_atomaustieg-208324">bundestag.de</a></li>
+    <li>Deutscher Bundestag, Textarchiv 2011, Abstimmung über den Atomausstieg am 30.06.2011: <a href="https://www.bundestag.de/dokumente/textarchiv/2011/34915890_kw26_angenommen_abgelehnt-205788">bundestag.de</a></li>
+    <li>Bundesumweltministerium: Urteil zum Atomausstieg (Moratorium 2011, BVerfG 2016, Neuregelung 2021): <a href="https://www.bundesumweltministerium.de/faqs/urteil-zum-atomausstieg/">bundesumweltministerium.de</a></li>
+    <li>Charta der Vereinten Nationen, Art. 23, 25, 27, 33, 41, 42, 51: <a href="https://www.un.org/en/about-us/un-charter/chapter-5">un.org (Kapitel V)</a>, <a href="https://www.un.org/en/about-us/un-charter/chapter-6">Kapitel VI</a>, <a href="https://www.un.org/en/about-us/un-charter/chapter-7">Kapitel VII</a>; deutsch: <a href="https://unric.org/de/charta/">unric.org</a></li>
+    <li>Vereinte Nationen: About us (193 Mitgliedstaaten) und Member States (Aufnahme 8. April 1993): <a href="https://www.un.org/en/about-us">un.org/about-us</a>, <a href="https://www.un.org/en/about-us/member-states">un.org/member-states</a></li>
+    <li>UN Press SC/10200: Sicherheitsrat, Resolution 1973 (2011) zu Libyen, 10 Ja, 0 Nein, 5 Enthaltungen: <a href="https://press.un.org/en/2011/sc10200.doc.htm">press.un.org</a></li>
+    <li>Sicherheitsrat, Resolution 817 (1993): <a href="https://digitallibrary.un.org/record/164660">digitallibrary.un.org</a></li>
+    <li>NATO: Member countries (32 Mitglieder, Entscheidungen im Konsens) und Nordatlantikvertrag, Art. 5: <a href="https://www.nato.int/cps/en/natohq/topics_52044.htm">nato.int</a>, <a href="https://www.nato.int/cps/en/natolive/official_texts_17120.htm">nato.int (Vertrag)</a></li>
+    <li>Europäische Union: EU-Länder (27 Mitgliedstaaten): <a href="https://european-union.europa.eu/principles-countries-history/eu-countries_de">european-union.europa.eu</a></li>
+    <li>bpb, Das Europalexikon: Sanktionspolitik der EU (Einstimmigkeit): <a href="https://www.bpb.de/kurz-knapp/lexika/das-europalexikon/177246/sanktionspolitik-der-eu/">bpb.de</a></li>
+    <li>Auswärtiges Amt: Namensvereinbarung Skopje–Athen (Prespa-Abkommen): <a href="https://www.auswaertiges-amt.de/de/newsroom/namensvereinbarung-skopje-athen/2181974">auswaertiges-amt.de</a></li>
+    <li>bpb, Dossier Kriege und Konflikte: Nordmazedonien (Lutz Schrader): <a href="https://www.bpb.de/themen/kriege-konflikte/dossier-kriege-konflikte/54789/nordmazedonien/">bpb.de</a></li>
+    <li>Konrad-Adenauer-Stiftung, Länderbericht: Griechenland und Nordmazedonien auf dem Weg zur Normalisierung (Volksabstimmung 2018, Beteiligung 36,91 %): <a href="https://www.kas.de/de/laenderberichte/detail/-/content/griechenland-und-nordmazedonien-auf-dem-weg-zur-normalisierung">kas.de</a></li>
+    <li>bpb: Den Durchblick behalten. So lassen sich Fake News enttarnen (Prüffragen): <a href="https://www.bpb.de/themen/medien-journalismus/stopfakenews/246807/den-durchblick-behalten-so-lassen-sich-fake-news-enttarnen/">bpb.de</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Sozialkunde</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(x, y, s, cls, parent) { var t = el("text", { x: x, y: y }, parent); if (cls) t.setAttribute("class", cls); t.textContent = s; return t; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  // two-line SVG label -> one name ("Auseinander-" + "setzung" -> "Auseinandersetzung")
+  function name(a) { return (/-$/.test(a[0]) ? a[0].slice(0, -1) + a[1] : (a[0] + " " + a[1]).trim()); }
+  // keyboard activation for SVG groups with role=button
+  function activate(g, fn) {
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+  function selectOnly(list, i) { list.forEach(function (o, j) { o.classList.toggle("sel", j === i); }); }
+
+  // ---------- 1) iceberg ----------
+  var ICE = {
+    "ice-pos": ["🧊 Position (über Wasser)", "Das, was jemand öffentlich fordert – oft als kurzer Satz: „Ich will die Orange!“ oder „Keine Straße durch unseren Wald!“. Positionen sind sichtbar, lassen aber wenig Spielraum."],
+    "ice-int": ["🌊 Interessen (unter Wasser)", "Die Gründe hinter der Forderung: Bedürfnisse, Sorgen, Ziele. Die eine will Saft, der andere die Schale. Wer nach Interessen fragt, findet oft Lösungen, an die vorher keiner gedacht hat."]
+  };
+  (function () {
+    var parts = [$("#ice-pos"), $("#ice-int")], info = $("#ice-info");
+    parts.forEach(function (g, i) {
+      activate(g, function () { selectOnly(parts, i); var d = ICE[g.id]; info.innerHTML = "<p><strong>" + d[0] + "</strong></p><p>" + esc(d[1]) + "</p>"; });
+    });
+    $("#ice-print").innerHTML = "<table><tr><th>Teil</th><th>Bedeutung</th></tr>" + Object.keys(ICE).map(function (k) { return "<tr><td>" + ICE[k][0] + "</td><td>" + esc(ICE[k][1]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 2) policy cycle (animation: frame(t) is a pure function of t) ----------
+  var CYCLE = [
+    ["① Problem", "taucht auf", "Ein Problem kommt auf die politische Tagesordnung.", "März 2011: Nach dem Reaktorunglück im japanischen Fukushima fragen viele: Wie sicher sind die Atomkraftwerke in Deutschland?"],
+    ["② Auseinander-", "setzung", "Akteure streiten mit ihren Positionen und Interessen um die Lösung.", "Die Bundesregierung lässt alle 17 Kraftwerke prüfen und nimmt acht vorübergehend vom Netz (Moratorium). Parteien, Energiekonzerne und Umweltverbände streiten: Wie schnell soll Deutschland aussteigen?"],
+    ["③ Entschei-", "dung", "Das zuständige Organ entscheidet verbindlich, z. B. der Bundestag mit einem Gesetz.", "30. Juni 2011: Der Bundestag beschließt mit 513 von 600 Stimmen den Ausstieg bis Ende 2022. Acht Kraftwerke verlieren ihre Betriebserlaubnis, die übrigen neun bekommen feste Enddaten."],
+    ["④ Bewertung", "und Reaktion", "Betroffene bewerten die Entscheidung, loben sie oder wehren sich.", "Die Energiekonzerne E.ON, RWE und Vattenfall klagen. Das Bundesverfassungsgericht entscheidet 2016: Der Ausstieg ist im Wesentlichen mit dem Grundgesetz vereinbar, in zwei Punkten muss der Staat die Konzerne entschädigen. 2021 wird das neu geregelt."],
+    ["⑤ Neues", "Problem", "Aus Entscheidung und Reaktionen entsteht ein neues Problem – ein neuer Kreis beginnt.", "Nach dem russischen Angriff auf die Ukraine wird Energie 2022 knapp und teuer. Neuer Streit: Sollen die letzten Kraftwerke länger laufen? Der Bundestag erlaubt den Betrieb bis 15. April 2023 – dann gehen Isar 2, Emsland und Neckarwestheim 2 vom Netz. Ungelöst bleibt: Wohin mit dem Atommüll (Endlager)?"]
+  ];
+  (function () {
+    var nodes = $("#cyc-nodes"), arrows = $("#cyc-arrows"), info = $("#cyc-info"), dot = $("#cyc-dot"), phase = $("#cyc-phase");
+    var slider = $("#cyc-t"), out = $("#cyc-out"), btn = $("#cyc-play"), groups = [];
+    var CX = 180, CY = 180, R = 125, W = 118, H = 46;
+    var pts = CYCLE.map(function (c, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [CX + R * Math.cos(a), CY + R * Math.sin(a)]; });
+    var cen = pts.map(function (p) { return [clamp(p[0] - W / 2, 2, 358 - W) + W / 2, p[1]]; });
+    // straight arrows between neighbouring boxes, clipped at the box edges
+    cen.forEach(function (a, i) {
+      var c = cen[(i + 1) % cen.length], dx = c[0] - a[0], dy = c[1] - a[1];
+      var t = Math.min((W / 2 + 6) / Math.abs(dx || 1e-9), (H / 2 + 6) / Math.abs(dy || 1e-9));
+      var t2 = Math.min((W / 2 + 9) / Math.abs(dx || 1e-9), (H / 2 + 9) / Math.abs(dy || 1e-9));
+      el("line", { "class": "arr", x1: (a[0] + dx * t).toFixed(1), y1: (a[1] + dy * t).toFixed(1), x2: (c[0] - dx * t2).toFixed(1), y2: (c[1] - dy * t2).toFixed(1), "marker-end": "url(#cyc-ah)" }, arrows);
+    });
+    function show(i) {
+      var c = CYCLE[i]; selectOnly(groups, i);
+      info.innerHTML = "<p><strong>" + esc(name(c)) + "</strong> – " + esc(c[2]) + "</p><p><b>Beim Atomausstieg:</b> " + esc(c[3]) + "</p>";
+    }
+    CYCLE.forEach(function (c, i) {
+      var p = pts[i], g = el("g", { "class": "node", tabindex: "0", role: "button", "aria-label": name(c) }, nodes);
+      var x = clamp(p[0] - W / 2, 2, 358 - W);
+      el("rect", { x: x, y: p[1] - H / 2, width: W, height: H, rx: 10 }, g);
+      txt(x + W / 2, p[1] - 4, c[0], "mid", g);
+      txt(x + W / 2, p[1] + 14, c[1], "mid", g);
+      activate(g, function () { show(i); });
+      groups.push(g);
+    });
+    // t in [0,1000]: the dot runs once around the circle and returns to the start (new cycle)
+    var NAMES = ["Problem", "Auseinandersetzung", "Entscheidung", "Bewertung", "neues Problem"];
+    var lastShown = -1;
+    function frame(t, auto) {
+      var a = -Math.PI / 2 + t / 1000 * 2 * Math.PI;
+      dot.setAttribute("cx", (CX + R * Math.cos(a)).toFixed(1)); dot.setAttribute("cy", (CY + R * Math.sin(a)).toFixed(1));
+      // clamp: float progress just below 1000 plus the epsilon would give phase index 5
+      var k = Math.min(4, Math.floor(t / 200 + 1e-9));
+      groups.forEach(function (g, i) { g.classList.toggle("on", t >= 1000 || i <= k); });
+      phase.textContent = t >= 1000 ? "neuer Kreis beginnt" : "Phase " + (k + 1) + " von 5";
+      out.textContent = t >= 1000 ? "neuer Kreis" : NAMES[k];
+      if (auto && k !== lastShown && t < 1000) { lastShown = k; show(k); }
+    }
+    // pos holds the progress as a float; the slider (step 1) only displays it, otherwise
+    // small increments at high frame rates would be rounded away and the animation would stall
+    var playing = false, raf = 0, last = 0, pos = 0;
+    function set(t, auto) { pos = t; slider.value = t; frame(t, auto); }
+    function step(ts) {
+      if (!playing) return;
+      if (last) pos = Math.min(1000, pos + (ts - last) / 15); // about 15 s for one round
+      last = ts; set(pos, true);
+      if (pos >= 1000) { stop(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    function stop() { playing = false; cancelAnimationFrame(raf); btn.textContent = pos >= 1000 ? "↺ Nochmal" : "▶ Start"; }
+    btn.addEventListener("click", function () {
+      if (playing) { stop(); btn.textContent = "▶ Weiter"; return; }
+      if (pos >= 1000) { lastShown = -1; set(0, true); }
+      if (reduce) { set(1000, false); stop(); return; }
+      playing = true; last = 0; btn.textContent = "⏸ Pause"; raf = requestAnimationFrame(step);
+    });
+    slider.addEventListener("input", function () { if (playing) stop(); pos = +slider.value; frame(pos, true); });
+    frame(0, false);
+    var saved = null;
+    addEventListener("beforeprint", function () { saved = pos; frame(1000, false); });
+    addEventListener("afterprint", function () { if (saved !== null) { frame(saved, false); saved = null; } });
+    $("#cyc-print").innerHTML = "<table><tr><th>Phase</th><th>Was passiert?</th><th>Beim Atomausstieg</th></tr>" + CYCLE.map(function (c) {
+      return "<tr><td>" + esc(name(c)) + "</td><td>" + esc(c[2]) + "</td><td>" + esc(c[3]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 3) conflict analysis grid ----------
+  var RASTER = [
+    ["🌱", "Ursachen", "Worum geht der Streit? Wie ist er entstanden?", "Atomkraft hat Risiken: Unfälle wie in Tschernobyl (1986) und Fukushima (2011) und Atommüll, für den es bis heute kein Endlager gibt. Seit den 1970er-Jahren wuchs mit der Umweltbewegung der Widerstand. Ein erstes Ausstiegsgesetz beschloss der Bundestag im Dezember 2001, es trat im April 2002 in Kraft. 2010 wurden die Laufzeiten wieder verlängert."],
+    ["👥", "Akteure", "Wer ist beteiligt – staatlich und nichtstaatlich?", "Staatlich: Bundesregierung, Bundestag, Bundesverfassungsgericht. Nichtstaatlich: Energiekonzerne (z. B. E.ON, RWE, Vattenfall), Umweltverbände und Anti-Atom-Bewegung, Bürgerinnen und Bürger."],
+    ["🎯", "Interessen", "Was wollen die Akteure – und warum?", "Konzerne: mit ihren Kraftwerken weiter Geld verdienen oder einen Ausgleich bekommen. Umweltverbände: Schutz vor Unfällen, kein neuer Atommüll. Regierung und Parteien: Sicherheit, sichere und bezahlbare Stromversorgung, Zustimmung der Wählerinnen und Wähler."],
+    ["🛠️", "Mittel", "Wie versuchen sie, sich durchzusetzen?", "Regierung: Moratorium und Gesetzentwurf. Bundestag: Gesetz. Konzerne: Klagen vor Gericht. Verbände: Demonstrationen, Öffentlichkeitsarbeit, Gutachten."],
+    ["🧩", "Lösungsansätze", "Welche Lösungen gibt es?", "Ausstieg in Schritten mit festen Enddaten statt sofort, Ausgleich für die Konzerne, Ausbau erneuerbarer Energien, Suche nach einem Endlager."],
+    ["⚖️", "Bewertung", "Ist die Lösung wirksam? Ist sie gerecht?", "Die Debatte geht weiter. Dafür: Die Risiken der Atomkraft überwiegen, die Endlagerfrage ist ungelöst. Dagegen: Atomkraft liefert verlässlich Strom mit wenig CO₂, der Ausstieg schwächt die Wirtschaft. Dein Urteil: Wäge beide Seiten ab und begründe."]
+  ];
+  (function () {
+    var box = $("#raster"), info = $("#raster-info");
+    RASTER.forEach(function (r, i) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = "<b>" + r[0] + " " + esc(r[1]) + "</b><small>" + esc(r[2]) + "</small>";
+      b.addEventListener("click", function () {
+        $$("button", box).forEach(function (o, j) { o.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        info.innerHTML = "<p><strong>" + r[0] + " " + esc(r[1]) + ":</strong> " + esc(r[2]) + "</p><p><b>Beim Atomausstieg:</b> " + esc(r[3]) + "</p>";
+      });
+      box.appendChild(b);
+    });
+    $("#raster-print").innerHTML = "<table><tr><th>Frage</th><th>Beim Atomausstieg</th></tr>" + RASTER.map(function (r) {
+      return "<tr><td><b>" + esc(r[1]) + "</b><br>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 4) international actors ----------
+  var INTL = [
+    ["Europäische", "Union (EU)", [60, 40], 1, "27 Staaten arbeiten in der Außenpolitik zusammen. Die EU vermittelt, verhandelt und kann Sanktionen beschließen – das muss einstimmig geschehen.", "Ein einziger Mitgliedstaat kann einen Beschluss blockieren."],
+    ["NATO", "", [300, 40], 1, "Verteidigungsbündnis von 32 Staaten in Europa und Nordamerika. Ein bewaffneter Angriff auf ein Mitglied gilt als Angriff auf alle (Art. 5). Dieser Beistand ist Selbstverteidigung nach Art. 51 der UN-Charta und braucht kein UN-Mandat. Entscheidungen fallen im Konsens.", "Jedes Mitglied muss zustimmen – auch bei der Aufnahme neuer Staaten."],
+    ["General-", "versammlung", [125, 182], 1, "Alle 193 Mitgliedstaaten der UN, jeder Staat hat eine Stimme. Sie berät über Weltprobleme und gibt Empfehlungen.", "Ihre Beschlüsse sind meist nur Empfehlungen."],
+    ["Sicher-", "heitsrat", [235, 182], 1, "15 Mitglieder, davon 5 ständige mit Vetorecht. Er kann verbindlich entscheiden: Vermittlung anordnen, Sanktionen verhängen oder einen Militäreinsatz erlauben (UN-Mandat).", "Bei wichtigen Beschlüssen stoppt das Nein (Veto) eines ständigen Mitglieds den Beschluss, eine Enthaltung nicht. Die UN haben keine eigene Armee."],
+    ["NGOs", "", [60, 285], 0, "Nichtstaatliche Organisationen wie Amnesty International oder Ärzte ohne Grenzen. Sie helfen vor Ort, dokumentieren Unrecht und machen Druck über die Öffentlichkeit.", "Sie können nichts verbindlich beschließen oder erzwingen."],
+    ["Staaten und", "Regierungen", [300, 285], 1, "Die wichtigsten Akteure: Sie verhandeln, schließen Verträge, verhängen Sanktionen und entscheiden über Krieg und Frieden.", "Kein Staat steht über dem anderen – Einigungen brauchen die Zustimmung der Beteiligten."]
+  ];
+  (function () {
+    var nodes = $("#intl-nodes"), info = $("#intl-info"), groups = [];
+    INTL.forEach(function (a, i) {
+      var p = a[2], st = a[3] === 1, inner = i === 2 || i === 3, W = inner ? 104 : 112, H = 46;
+      var g = el("g", { "class": "node" + (st ? "" : " ns"), tabindex: "0", role: "button", "aria-label": name(a) + (st ? " (staatlich bzw. zwischenstaatlich)" : " (nichtstaatlich)") }, nodes);
+      var x = clamp(p[0] - W / 2, 2, 358 - W);
+      el("rect", { x: x, y: p[1] - H / 2, width: W, height: H, rx: 10 }, g);
+      if (a[1]) { txt(x + W / 2, p[1] - 4, a[0], "mid", g); txt(x + W / 2, p[1] + 14, a[1], "mid", g); }
+      else txt(x + W / 2, p[1] + 5, a[0], "mid", g);
+      activate(g, function () {
+        selectOnly(groups, i);
+        info.innerHTML = "<p><strong>" + esc(name(a)) + "</strong> <span class=\"gg\">(" + (st ? "staatlich bzw. zwischenstaatlich" : "nichtstaatlich") + ")</span></p><p><b>Möglichkeiten:</b> " + esc(a[4]) + "</p><p><b>Grenze:</b> " + esc(a[5]) + "</p>";
+      });
+      groups.push(g);
+    });
+    $("#intl-print").innerHTML = "<table><tr><th>Akteur</th><th>Möglichkeiten</th><th>Grenze</th></tr>" + INTL.map(function (a) {
+      return "<tr><td>" + esc(name(a)) + " (" + (a[3] ? "staatlich bzw. zwischenstaatlich" : "nichtstaatlich") + ")</td><td>" + esc(a[4]) + "</td><td>" + esc(a[5]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 5) security council vote ----------
+  (function () {
+    var P5 = ["China", "Frankreich", "Russland", "Vereinigtes Königreich", "USA"];
+    // a seat cycles yes -> no -> abstention; only a "no" of a permanent member is a veto (established practice, e.g. Res. 1973/2011)
+    var CYCLE = { "Ja": "Nein", "Nein": "Enthaltung", "Enthaltung": "Ja" };
+    var box = $("#council"), res = $("#council-res"), seats = [];
+    P5.forEach(function (n) { seats.push({ n: "★ " + n, p5: true }); });
+    for (var i = 1; i <= 10; i++) seats.push({ n: "Gewählt " + i, p5: false });
+    seats.forEach(function (s) {
+      var b = document.createElement("button"); b.type = "button"; s.b = b; s.v = "Ja";
+      if (s.p5) b.classList.add("p5");
+      b.addEventListener("click", function () { s.v = CYCLE[s.v]; upd(); });
+      box.appendChild(b);
+    });
+    function upd() {
+      var n = { "Ja": 0, "Nein": 0, "Enthaltung": 0 }, veto = [];
+      seats.forEach(function (s) {
+        s.b.classList.toggle("no", s.v === "Nein");
+        s.b.classList.toggle("abst", s.v === "Enthaltung");
+        s.b.innerHTML = esc(s.n) + "<span>" + s.v + "</span>";
+        s.b.setAttribute("aria-label", s.n.replace("★ ", "") + (s.p5 ? " (ständig)" : "") + ": " + s.v);
+        n[s.v]++;
+        if (s.v === "Nein" && s.p5) veto.push(s.n.replace("★ ", ""));
+      });
+      var ok = n.Ja >= 9 && !veto.length;
+      res.className = "verdict " + (ok ? "yes" : "nope");
+      res.textContent = "Ja: " + n.Ja + " · Nein: " + n.Nein + " · Enthaltung: " + n.Enthaltung + " → " + (ok ? "angenommen" : "abgelehnt – " + (veto.length ? "Veto von " + veto.join(", ") : "weniger als 9 Ja-Stimmen"));
+    }
+    $("#council-reset").addEventListener("click", function () { seats.forEach(function (s) { s.v = "Ja"; }); upd(); });
+    upd();
+  })();
+
+  // ---------- 6) ladder of solutions ----------
+  var LADDER = [
+    ["1 Verhandeln", "die Streitparteien reden direkt", "Diplomatie: Regierungen oder ihre Gesandten verhandeln und schließen einen Vertrag. Die UN-Charta nennt die Verhandlung zuerst (Art. 33)."],
+    ["2 Vermitteln", "ein Dritter hilft und schlägt vor", "Ein unparteiischer Dritter – z. B. ein Gesandter der UN oder ein anderer Staat – bringt die Seiten an einen Tisch und macht Vorschläge. Entscheiden müssen die Streitparteien selbst."],
+    ["3 Gericht", "ein Dritter entscheidet verbindlich", "Ein Schiedsgericht oder der Internationale Gerichtshof in Den Haag fällt ein Urteil. Das geht meist nur, wenn die Staaten zugestimmt haben, sich dem Gericht zu unterwerfen."],
+    ["4 Sanktionen", "Druck ohne Waffen", "Strafmaßnahmen ohne Gewalt, z. B. Waffenembargo, Handel stoppen, Konten sperren, Einreiseverbote (Art. 41). Beschließen können sie der Sicherheitsrat, die EU (einstimmig) oder einzelne Staaten."],
+    ["5 UN-Mandat", "Militäreinsatz als letztes Mittel", "Reicht das nicht, kann der Sicherheitsrat erlauben, mit Streitkräften den Frieden wiederherzustellen (Art. 42). Stimmt ein ständiges Mitglied mit Nein (Veto), gibt es kein Mandat. Ohne Mandat ist Gewalt nur zur Selbstverteidigung gegen einen bewaffneten Angriff erlaubt (Art. 51)."]
+  ];
+  (function () {
+    var g0 = $("#lad-steps"), info = $("#lad-info"), groups = [];
+    LADDER.forEach(function (s, i) {
+      var y = 238 - i * 54;
+      var g = el("g", { "class": "step s" + (i + 1), tabindex: "0", role: "button", "aria-label": s[0] + ": " + s[1] }, g0);
+      el("rect", { x: 46 + i * 10, y: y, width: 304 - i * 10, height: 44, rx: 9 }, g);
+      txt(58 + i * 10, y + 19, s[0], "", g);
+      txt(58 + i * 10, y + 36, s[1], "small", g);
+      activate(g, function () { selectOnly(groups, i); info.innerHTML = "<p><strong>" + esc(s[0]) + "</strong> – " + esc(s[1]) + "</p><p>" + esc(s[2]) + "</p>"; });
+      groups.push(g);
+    });
+    $("#lad-print").innerHTML = "<table><tr><th>Stufe</th><th>Erklärung</th></tr>" + LADDER.map(function (s) { return "<tr><td><b>" + esc(s[0]) + "</b><br>" + esc(s[1]) + "</td><td>" + esc(s[2]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 7) order exercise: tap from mild to hard ----------
+  (function () {
+    var list = $("#order"), btns = $$("button", list), score = document.getElementById(list.dataset.score), next = 1, misses = 0;
+    function upd() { score.textContent = next > btns.length ? "geschafft mit " + misses + " Fehlversuch" + (misses === 1 ? "" : "en") + (misses ? "" : " – perfekt! 🎉") : misses ? misses + " Fehlversuch" + (misses === 1 ? "" : "e") : ""; }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.classList.contains("ok") || next > btns.length) return;
+        if (+b.dataset.rank === next) { b.classList.remove("bad"); b.classList.add("ok"); $(".no", b).textContent = next; next++; }
+        else { misses++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 900); }
+        upd();
+      });
+    });
+    $("#order-reset").addEventListener("click", function () { next = 1; misses = 0; btns.forEach(function (b) { b.classList.remove("ok", "bad"); $(".no", b).textContent = "?"; }); upd(); });
+    upd();
+  })();
+
+  // ---------- 8) timeline of the name dispute ----------
+  $$("#tl button").forEach(function (b) {
+    b.addEventListener("click", function () { var open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open ? "true" : "false"); b.nextElementSibling.classList.toggle("show", open); });
+  });
+
+  // ---------- 9) choice exercises (sorters): labels per item (data-opts) or per container ----------
+  $$(".sorter").forEach(function (host) {
+    var items = $$(":scope > .sort-item", host), score = document.getElementById(host.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.first === "1") right++; } });
+      score.textContent = done ? right + " von " + items.length + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      (it.dataset.opts || host.dataset.opts).split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.first === undefined) it.dataset.first = ok ? "1" : "0"; // only the first attempt counts
+          it.classList.toggle("done", ok);
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- 10) gap text / fill-in grid with dropdowns ----------
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), score = document.getElementById(g.dataset.score);
+    function upd() {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.dataset.ok; s.classList.toggle("ok", s.value !== "" && ok); s.classList.toggle("bad", s.value !== "" && !ok); if (ok) right++; });
+      score.textContent = right + " von " + sels.length + " Zeilen richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- 11) print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+  function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+  function prSammel(ref, parts) {
+    return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(esc).join(" · ")));
+  }
+  // choice exercises: every option with a box; items without their own letter a), b) ... are numbered by print CSS
+  function prLabel(it, i) { var m = $("p", it).textContent.match(/^\s*([a-z])\)/); return m ? m[1] + ")" : (i + 1) + "."; }
+  $$(".sorter").forEach(function (s) {
+    var items = $$(":scope > .sort-item", s);
+    if (!items.every(function (it) { return /^\s*[a-z]\)/.test($("p", it).textContent); })) s.classList.add("pr-sort");
+    items.forEach(function (it) {
+      prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", (it.dataset.opts || s.dataset.opts).split("|").map(function (o) { return "<span>☐ " + esc(o) + "</span>"; }).join("")));
+    });
+    prHint(s, "Kreuze die passende Antwort an.");
+    prSammel(s, items.map(function (it, i) { return prLabel(it, i) + " " + it.dataset.answer; }));
+  });
+  // fill-in grid: write line per row, the three choices in brackets
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), parts = [];
+    sels.forEach(function (s, i) {
+      var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; });
+      s.insertAdjacentHTML("beforebegin", "<span class=\"print-only\"><span class=\"pr-line\"></span><br><small>(" + opts.map(esc).join(" · ") + ")</small></span>");
+      parts.push(s.getAttribute("aria-label") + ": " + s.dataset.ok);
+    });
+    prHint(g, "Schreibe in jede Zeile den passenden Eintrag aus der Klammer.");
+    prSammel(g, parts);
+  });
+  // order exercise: number boxes, solution sequence collected
+  (function () {
+    var list = $("#order"), btns = $$("button", list);
+    var lines = btns.map(function (b) { return "<p>Nr. <span class=\"pr-line\" style=\"min-width:2.5em\"></span> " + esc(b.lastElementChild.textContent) + "</p>"; }).join("");
+    var pr = prAfter(list, prEl("div", "print-only pr-order", lines));
+    prHint(list, "Nummeriere von 1 (mildeste Maßnahme) bis 5 (härteste Maßnahme).");
+    var seq = btns.slice().sort(function (a, b) { return a.dataset.rank - b.dataset.rank; }).map(function (b) { return b.lastElementChild.textContent.slice(0, 2); });
+    prSammel(pr, ["Reihenfolge von mild bis hart: " + seq.join(" – ")]);
+  })();
+  // exercises with solutions: write lines under each question, solutions collected at the end of the section
+  (function () {
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (!last) return;
+    prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- 12) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "sozialkunde9-konflikte-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+  function upd() {
+    var st = boxes.map(function (b) { return b.checked; }), n = st.filter(Boolean).length;
+    bar.style.width = (100 * n / boxes.length) + "%"; ptext.textContent = n + " von " + boxes.length + " geschafft" + (n === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  upd();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>
