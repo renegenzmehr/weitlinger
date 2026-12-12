@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprache in Verwendungszusammenhängen – Lernzettel Kl. 9</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1f2430;
+    --muted: #5b6475;
+    --accent: #2f6fdf;
+    --accent-soft: #e6eefc;
+    --green: #1f9d63;
+    --green-soft: #e3f6ed;
+    --orange: #b8681a;
+    --orange-soft: #fdf0e1;
+    --red: #c94040;
+    --red-soft: #fbe6e6;
+    --border: #dde1ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f;
+      --card: #1d212b;
+      --text: #e6e8ee;
+      --muted: #9aa3b5;
+      --accent: #6b9cff;
+      --accent-soft: #222d45;
+      --green: #4cc58c;
+      --green-soft: #1b3329;
+      --orange: #f0a557;
+      --orange-soft: #3a2c1b;
+      --red: #ef7b7b;
+      --red-soft: #3b1f22;
+      --border: #2e3442;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #1f4fae, #2f6fdf);
+    color: #fff;
+    padding: 2rem 1rem 1.5rem;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; }
+  header p { margin: 0; opacity: .9; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem;
+    padding: .6rem .5rem;
+  }
+  nav a {
+    text-decoration: none; color: var(--accent);
+    background: var(--accent-soft);
+    padding: .35rem .75rem; border-radius: 999px;
+    font-size: .9rem; font-weight: 600;
+  }
+  nav a:hover { filter: brightness(.95); }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.6rem;
+    scroll-margin-top: 110px;
+  }
+  h2 {
+    margin-top: 0; font-size: 1.5rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  h2 .num {
+    background: var(--accent); color: #fff;
+    width: 2rem; height: 2rem; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+    margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  ul.goals { padding-left: 1.2rem; }
+  ul.goals li { margin: .3rem 0; }
+  .wdh { display: inline-block; font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); vertical-align: middle; }
+  .box {
+    border-left: 5px solid var(--accent);
+    background: var(--accent-soft);
+    padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0;
+  }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.fehler { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap.scrollt::before { content: "↔ Tabelle seitlich wischen"; display: block; font-size: .8rem; color: var(--muted); margin-bottom: .2rem; position: sticky; left: 0; }
+  @media print { .table-wrap.scrollt::before { content: none; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .9rem; margin: 1rem 0; }
+  .card {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: .8rem 1rem; background: var(--bg);
+  }
+  .card h4 { margin: 0 0 .3rem; }
+  .bsp { background: var(--bg); border: 1px solid var(--border); padding: .05rem .35rem; border-radius: 5px; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin: 1rem 0; }
+  @media (max-width: 640px) { .zwei { grid-template-columns: 1fr; } }
+  .pos { border: 1px solid var(--border); border-radius: 10px; padding: .7rem 1rem; background: var(--bg); }
+  .pos h4 { margin: 0 0 .3rem; }
+  .pos ul { margin: .2rem 0; padding-left: 1.1rem; }
+
+  /* figures with click infos */
+  .figwrap { margin: .8rem 0; }
+  .figwrap svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .figcap { font-size: .85rem; color: var(--muted); margin: .3rem 0 0; text-align: center; }
+  .info { min-height: 3.2em; margin: .5rem 0; padding: .6rem .9rem; border-radius: 8px; background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  svg .hot { cursor: pointer; }
+  svg .hot:focus { outline: none; }
+  svg .hot:focus-visible .hl, svg .hot.on .hl { stroke: #1f4fae; stroke-width: 4; }
+  /* the transition band keeps its pattern when selected, it only gets darker */
+  #karte .hot.on .hl:not(.band) { filter: saturate(1.8) brightness(.88); stroke-width: 7; }
+  svg .hot:focus-visible .hl.band, svg .hot.on .hl.band { stroke: url(#ueb-muster); stroke-width: 40; filter: brightness(.85); }
+  .karte-wrap { max-width: 460px; margin: .6rem auto; }
+  .chooser { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .chooser button, .anim-ctl button, .tool-btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .chooser button[aria-pressed="true"], .tool-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .chooser button[aria-pressed="true"], .tool-btn[aria-pressed="true"] { color: #0d1a33; } }
+  .headline { max-width: 560px; margin: .6rem auto; border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: .7rem 1rem; }
+  .headline .zeitung { font-size: .75rem; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+  .headline .titel { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 700; line-height: 1.25; min-height: 2.5em; }
+
+  /* chat with hotspots (section 5) */
+  .chat { max-width: 420px; margin: .8rem auto; border: 1px solid var(--border); border-radius: 16px; background: #e9eef6; padding: .7rem; color: #1f2430; }
+  .chat .kopf { font-weight: 700; font-size: .9rem; margin-bottom: .4rem; }
+  .chat .msg { max-width: 85%; margin: .35rem 0; padding: .4rem .7rem; border-radius: 14px; background: #fff; position: relative; }
+  .chat .msg.ich { margin-left: auto; background: #cfe3ff; }
+  .chat .zeit { font-size: .7rem; color: #4a5568; }
+  .hs { font: 700 .8rem system-ui, sans-serif; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid #1f4fae; background: #ffd23f; color: #222;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: .3rem; padding: 0; }
+  .hs[aria-pressed="true"] { background: #fff; outline: 3px solid #1f4fae; }
+
+  /* anglicism switch (section 6) */
+  .aushang { max-width: 560px; margin: .8rem auto; border: 2px solid var(--border); border-radius: 10px; padding: .8rem 1rem; background: var(--card); }
+  .aushang h4 { margin: 0 0 .4rem; }
+  .aushang .w { border-bottom: 2px solid var(--accent); padding: 0 .1rem; font-weight: 600; }
+
+  /* animation (section 4) */
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .5rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3.2em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  .reg-live { max-width: 680px; margin: .4rem auto; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .reg-live svg { display: block; width: 100%; height: auto; }
+  .reg-steps { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+  .reg-steps button { font: inherit; font-size: .82rem; cursor: pointer; padding: .1rem .6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .reg-steps button.now { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .reg-steps button.now { color: #0d1a33; } }
+  .reg-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; }
+  .reg-grid div { border: 1px solid #999; border-radius: 6px; padding: .3rem .4rem; font-size: .8rem; }
+  .reg-grid b { display: block; }
+
+  /* section exercises: choice buttons, cloze (pattern from deutsch/medien) */
+  .ueb { margin-top: 1.4rem; padding-top: .4rem; border-top: 2px dashed var(--border); }
+  .ueb h3 { margin-top: .6rem; }
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--muted); background: var(--card); color: var(--text); }
+  .btn { margin-top: .5rem; }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  /* neutral rest state, red only for wrong; explanation after a right answer in green */
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); border-left: 4px solid var(--green); }
+  .print-only, .print-inline, .gap-opts { display: none; }
+  .sort-item.done .sol, .cloze.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  .cloze p { margin: .5rem 0; line-height: 2.1; }
+  .cloze select { font: inherit; font-size: .92rem; max-width: 100%; padding: .15rem .3rem; border-radius: 6px;
+    border: 1px solid var(--muted); background: var(--card); color: var(--text); }
+  .cloze select.ok { border-color: var(--green); background: var(--green-soft); }
+  .cloze select.bad { border-color: var(--red); background: var(--red-soft); }
+  .gap-line { display: none; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad { color: #101414; }
+  }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .gg { font-size: .9rem; color: var(--muted); }
+  .quelle { font-size: .8rem; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  /* the wrapped sticky nav is several rows high on phones */
+  @media (max-width: 700px) { section { scroll-margin-top: 240px; } }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 .6rem; }
+    header .crumbs { display: none; }
+    section { break-inside: auto; border-color: #ccc; }
+    h2, h3 { break-after: avoid; }
+    tr, svg, .box, .card, .pos, .chat, .aushang, .headline, .vorgriff, figure, .reg-grid { break-inside: avoid; }
+    .vorgriff { border-width: 2px; }
+    /* exercises: options with boxes, gap lines instead of dropdowns, solutions collected at the end of each exercise */
+    .print-only { display: block !important; }
+    .print-inline, .gap-opts { display: inline !important; }
+    .score { display: none !important; }
+    .gap-opts { font-size: .9rem; margin: 0 .3rem; }
+    .sol { display: none !important; }
+    .sol-sammel { display: block !important; margin-top: .6rem; font-size: .92rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sort-item { break-inside: avoid; }
+    .ueb .anweisung { break-after: avoid; }
+    .sort-btns { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+    .sort-btns button { border: 0; padding: 0; background: none !important; color: #000 !important; font-weight: 400; }
+    .sort-btns button::before { content: "☐ "; }
+    .cloze select { display: none; }
+    .gap-line { display: inline-block; min-width: 7em; border-bottom: 1px solid #000; }
+    .anim-live, .chooser, .info, .reg-steps { display: none !important; }
+    .hs { display: none !important; }
+    .chat { background: #fff; }
+    .chat, .aushang, .headline { max-width: 12cm; }
+    .karte-wrap { max-width: 9.5cm; }
+    .reg-grid div { font-size: 9pt; }
+    .print-infos { font-size: 9.5pt; margin: .3rem 0 .6rem; }
+    .print-infos p { margin: .15rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Deutsch</a> › <span>Sprache im Gebrauch</span></div>
+  <h1>🗣️ Sprache in Verwendungs&shy;zusammenhängen</h1>
+  <p>Gemeinschaftsschule · Klasse 9 · Sachsen-Anhalt</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#varietaeten">1 Varietäten</a>
+  <a href="#dialekte">2 Dialekte</a>
+  <a href="#gruppen">3 Jugend &amp; Fach</a>
+  <a href="#register">4 Angemessen</a>
+  <a href="#digital">5 Chat</a>
+  <a href="#wandel">6 Anglizismen</a>
+  <a href="#wirkung">7 Wirkung</a>
+  <a href="#gender">8 Gendern</a>
+  <a href="#check">✅ Check</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Mit deinen Freunden sprichst du anders als mit deiner Lehrerin. Im Chat schreibst du anders als in einer Bewerbung. Deine Großeltern kennen vielleicht noch Platt. Auf dieser Seite untersuchst du, <strong>wie</strong> Menschen Sprache verwenden – und <strong>wann</strong> welche Sprache passt.</p>
+  <p>Laut Fachlehrplan Deutsch Sachsen-Anhalt (Sekundarschule, Schuljahrgänge 9/10) gehört das zum Kompetenzschwerpunkt <strong>„Sprache in Verwendungszusammenhängen reflektieren und gestalten“</strong>. Dort stehen: gesprochenes und geschriebenes Deutsch in Form und Funktion, Mehrsprachigkeit, Folgen unangemessenen Sprachverwendens, Sondersprachen und Gruppensprachen sowie Besonderheiten der digitalen Kommunikation. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🧭 die <strong>Sprachvarietäten</strong> des Deutschen unterscheiden → <a href="#varietaeten">Abschnitt 1</a></li>
+    <li>🗺️ die <strong>Dialekte in Sachsen-Anhalt</strong> grob einordnen: Platt im Norden, Ostmitteldeutsch im Süden → <a href="#dialekte">Abschnitt 2</a></li>
+    <li>🛹 <strong>Gruppensprachen</strong> wie die Jugendsprache und <strong>Fachsprachen</strong> erkennen und ihre Funktion erklären → <a href="#gruppen">Abschnitt 3</a></li>
+    <li>🎚️ je nach Situation <strong>angemessen</strong> formulieren und die Folgen unangemessener Sprache kennen → <a href="#register">Abschnitt 4</a></li>
+    <li>💬 <strong>gesprochene, geschriebene und digitale</strong> Sprache vergleichen → <a href="#digital">Abschnitt 5</a></li>
+    <li>🌍 <strong>Sprachwandel, Anglizismen und Mehrsprachigkeit</strong> beurteilen → <a href="#wandel">Abschnitt 6</a></li>
+    <li>🎭 erkennen, wie <strong>Wörter lenken</strong>: beschönigen, abwerten, zuspitzen → <a href="#wirkung">Abschnitt 7</a></li>
+    <li>⚖️ <strong>geschlechtergerechte Sprache</strong> sachlich erklären – mit beiden Sichtweisen → <a href="#gender">Abschnitt 8</a></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    <span class="no-print">Tippe auf die Grafiken – dann erscheinen Infos. </span>Jede Übung zeigt dir sofort, ob du richtig liegst. Abschnitte mit <span class="wdh">Wiederholung</span> kennst du schon aus Klasse 5–8. Wortbildung, Fremdwörter und Bedeutungswandel findest du auf der Seite <a href="../wortschatz/">Wörter und ihre Bedeutung</a>, Grammatik und Rechtschreibung auf <a href="../grammatik/">Grammatik</a>. Alle Beispielsätze, Chats und Schlagzeilen sind erfunden.
+  </div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Sprachvarietäten, Dialekte in Sachsen-Anhalt, angemessen formulieren, Chat und Anglizismen, Wirkung von Wörtern, geschlechtergerechte Sprache (15 P.)</li>
+  </ul>
+  <p class="gg">Hinweis: Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff der Lernseite (Vorgriff nach Lehrplan).</p>
+</section>
+
+<!-- ============ 1 VARIETÄTEN ============ -->
+<section id="varietaeten">
+  <h2><span class="num">1</span> Ein Deutsch – viele Varietäten</h2>
+  <p>„Deutsch“ ist nicht nur eine Sprache, sondern ein ganzes Bündel. Die verschiedenen Formen heißen <strong>Sprachvarietäten</strong>. Standardsprache, Umgangssprache und Dialekt kennst du schon <span class="wdh">Wiederholung</span>. Neu in Klasse 9/10 sind die <strong>Sondersprachen</strong>: Sprachen bestimmter Gruppen. Oft unterscheidet man <strong>Fachsprachen</strong> (Beruf, Fachgebiet) und <strong>Gruppensprachen</strong> (z. B. Jugendliche, Fans, Gamer).</p>
+
+  <h3>🧭 Die Varietäten im Überblick</h3>
+  <div class="figwrap" id="var-fig"></div>
+  <p class="info" id="var-info" aria-live="polite">Tippe auf eine Blase.</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Varietät</th><th>Wer, wo?</th><th>Beispiel</th></tr>
+    <tr><td><strong>Standardsprache</strong></td><td>überall verständlich: Schule, Nachrichten, Behörden, Bücher</td><td>„Ich habe keine Zeit.“</td></tr>
+    <tr><td><strong>Umgangssprache</strong></td><td>locker im Alltag, vor allem mündlich</td><td>„Hab keine Zeit.“</td></tr>
+    <tr><td><strong>Dialekt (Mundart)</strong></td><td>an eine Region gebunden</td><td>Platt: „Ik heff keen Tied.“</td></tr>
+    <tr><td><strong>Fachsprache</strong></td><td>Fachleute in Beruf und Wissenschaft</td><td>„Die Fraktur ist verheilt.“</td></tr>
+    <tr><td><strong>Gruppensprache</strong></td><td>Gruppen, die zusammengehören wollen, z. B. Jugendliche</td><td>„Das war so cringe.“</td></tr>
+  </table>
+  </div>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Sprachvarietäten sind verschiedene Formen des Deutschen. Keine ist „falsch“ – jede hat ihren Platz. Fach- und Gruppensprachen fasst man oft als Sondersprachen zusammen.
+  </div>
+
+  <div class="ueb">
+    <h3>🎯 Übung: Welche Varietät ist das?</h3>
+    <p class="anweisung">Ordne jede Äußerung einer Varietät zu. <span class="score" id="var-score" aria-live="polite"></span></p>
+    <div id="var-ex" data-labels="Fachsprache|Standardsprache|Jugendsprache|Dialekt|Umgangssprache">
+      <div class="sort-item" data-answer="Dialekt"><p>a) „Ik weet dat nich.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Dialekt:</strong> Plattdeutsch (Niederdeutsch) – „ik“ statt „ich“, „dat“ statt „das“.</div></div>
+      <div class="sort-item" data-answer="Fachsprache"><p>b) „Der Patient klagt über Schmerzen im Abdomen.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Fachsprache:</strong> „Abdomen“ ist das medizinische Wort für den Bauch.</div></div>
+      <div class="sort-item" data-answer="Umgangssprache"><p>c) „Haste mal 'n Stift für mich?“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Umgangssprache:</strong> verschliffene Formen wie „haste“ und „'n“.</div></div>
+      <div class="sort-item" data-answer="Jugendsprache"><p>d) „Ich war in Mathe komplett lost.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Jugendsprache:</strong> „lost“ (ahnungslos) war Jugendwort des Jahres 2020.</div></div>
+      <div class="sort-item" data-answer="Fachsprache"><p>e) „Zieh die Radschrauben mit dem vorgeschriebenen Drehmoment an.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Fachsprache:</strong> „Drehmoment“ gehört zur Sprache der Kfz-Werkstatt.</div></div>
+      <div class="sort-item" data-answer="Standardsprache"><p>f) „Der Zug hat heute etwa zehn Minuten Verspätung.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Standardsprache:</strong> vollständiger Satz, überall verständlich.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 DIALEKTE ============ -->
+<section id="dialekte">
+  <h2><span class="num">2</span> Dialekte in Sachsen-Anhalt</h2>
+  <p>Sachsen-Anhalt liegt genau dort, wo zwei große Dialektgebiete aufeinandertreffen <span class="wdh">Wiederholung Kl. 7/8: Niederdeutsch</span>. Im <strong>Norden</strong> sprach man traditionell <strong>Niederdeutsch</strong>, auch <strong>Plattdeutsch</strong> genannt. Im <strong>Süden</strong> spricht man <strong>ostmitteldeutsche</strong> Mundarten, vor allem <strong>Thüringisch-Obersächsisch</strong>.</p>
+
+  <h3>🗺️ Dialektkarte von Sachsen-Anhalt</h3>
+  <div class="karte-wrap"><div class="figwrap" id="karte"></div>
+  <p class="figcap">Schematische Karte, nicht maßstabsgetreu. Die Grenzen sind in Wirklichkeit fließend.</p></div>
+  <p class="info" id="karte-info" aria-live="polite">Tippe auf eine Region oder die Übergangszone.</p>
+
+  <h3>🔤 Woran erkennt man Platt?</h3>
+  <p>Das Niederdeutsche hat alte Laute behalten, die sich im Süden im frühen Mittelalter verändert haben (zweite Lautverschiebung). Darum klingt Platt ähnlich wie Englisch oder Niederländisch:</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Niederdeutsch (Platt)</th><th>Hochdeutsch</th><th>Englisch zum Vergleich</th></tr>
+    <tr><td>maken</td><td>machen</td><td>make</td></tr>
+    <tr><td>Water</td><td>Wasser</td><td>water</td></tr>
+    <tr><td>Dorp</td><td>Dorf</td><td>–</td></tr>
+    <tr><td>eten</td><td>essen</td><td>eat</td></tr>
+    <tr><td>ik</td><td>ich</td><td>I</td></tr>
+  </table>
+  </div>
+  <p><strong>Faustregel:</strong> Wo Platt <strong>p, t, k</strong> hat, steht im Hochdeutschen oft <strong>pf/f, z/s, ch</strong>.</p>
+  <p class="gg">„Hochdeutsch“ meint hier nicht „besonders schönes Deutsch“, sondern die Mundarten im höher gelegenen Süden – dazu gehören das Mitteldeutsche und das Oberdeutsche. Auch die Standardsprache hat die hochdeutschen Laute.</p>
+  <div class="box tipp">
+    <strong class="label">💡 Platt heute</strong>
+    Platt war jahrhundertelang die Alltagssprache in den Dörfern. Die Universität Magdeburg untersucht heute, wer noch wann und warum Niederdeutsch spricht – zum Beispiel rund um ein plattdeutsches Dorftheater in der Altmark – und ob sich junge Menschen wieder dafür begeistern.
+  </div>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Norden: Niederdeutsch (Altmärker Platt, Bördeplatt, Harzer Platt). Süden: Ostmitteldeutsch (Thüringisch-Obersächsisch). Platt sagt „maken“, Hochdeutsch „machen“.
+  </div>
+
+  <div class="ueb">
+    <h3>✔✘ Übung: Richtig oder falsch?</h3>
+    <p class="anweisung">Prüfe die Aussagen mit der Karte. <span class="score" id="dia-score" aria-live="polite"></span></p>
+    <div id="dia-ex" data-labels="richtig|falsch">
+      <div class="sort-item" data-answer="richtig"><p>a) Im Norden Sachsen-Anhalts sprach man traditionell Niederdeutsch.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Altmark, Börde und Harz sind Platt-Gebiete.</div></div>
+      <div class="sort-item" data-answer="richtig"><p>b) Das Bördeplatt ist eine Variante des Niederdeutschen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Es ist eine der drei großen Varianten im Land.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>c) Um Halle und Naumburg spricht man traditionell Plattdeutsch.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Dort spricht man ostmitteldeutsche Mundarten (Thüringisch-Obersächsisch).</div></div>
+      <div class="sort-item" data-answer="richtig"><p>d) Thüringisch-Obersächsisch gehört zum Ostmitteldeutschen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Ostmitteldeutsch ist der Oberbegriff.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>e) Die Grenze zwischen Platt und Mitteldeutsch ist ein scharfer Strich auf der Landkarte.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Die Grenze ist eine Übergangszone, die von Wort zu Wort etwas anders verläuft.</div></div>
+      <div class="sort-item" data-answer="richtig"><p>f) „maken“ statt „machen“ ist typisch für das Plattdeutsche.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Platt hat das alte k behalten.</div></div>
+    </div>
+
+    <h3>🔤 Übung: Platt oder Hochdeutsch?</h3>
+    <p class="anweisung">Gehört das Wort zum Niederdeutschen oder zum Hochdeutschen? <span class="score" id="nh-score" aria-live="polite"></span></p>
+    <div id="nh-ex" data-labels="niederdeutsch|hochdeutsch">
+      <div class="sort-item" data-answer="niederdeutsch"><p>a) Schipp</p>
+        <div class="sort-btns"></div><div class="sol"><strong>niederdeutsch:</strong> altes p, hochdeutsch „Schiff“.</div></div>
+      <div class="sort-item" data-answer="hochdeutsch"><p>b) Zeit</p>
+        <div class="sort-btns"></div><div class="sol"><strong>hochdeutsch:</strong> aus t wurde z, Platt sagt „Tied“.</div></div>
+      <div class="sort-item" data-answer="niederdeutsch"><p>c) ok</p>
+        <div class="sort-btns"></div><div class="sol"><strong>niederdeutsch:</strong> altes k, hochdeutsch „auch“.</div></div>
+      <div class="sort-item" data-answer="niederdeutsch"><p>d) Tung</p>
+        <div class="sort-btns"></div><div class="sol"><strong>niederdeutsch:</strong> altes t, hochdeutsch „Zunge“.</div></div>
+      <div class="sort-item" data-answer="hochdeutsch"><p>e) Pfeffer</p>
+        <div class="sort-btns"></div><div class="sol"><strong>hochdeutsch:</strong> aus p wurde pf, Platt sagt „Peper“.</div></div>
+      <div class="sort-item" data-answer="niederdeutsch"><p>f) Pund</p>
+        <div class="sort-btns"></div><div class="sol"><strong>niederdeutsch:</strong> hochdeutsch „Pfund“ – aus p wurde pf.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 JUGEND- UND FACHSPRACHE ============ -->
+<section id="gruppen">
+  <h2><span class="num">3</span> Gruppensprachen und Fachsprachen</h2>
+  <p><strong>Gruppensprachen</strong> zeigen: Wir gehören zusammen – und grenzen sich von anderen ab. Die bekannteste ist die <strong>Jugendsprache</strong>. Sie ändert sich schnell, oft stammen neue Wörter aus dem Englischen oder aus sozialen Medien.</p>
+
+  <h3>🛹 Jugendwörter des Jahres</h3>
+  <p>Der Verlag Langenscheidt kürt seit 2008 das „Jugendwort des Jahres“. Jugendliche stimmen online ab. Eine Auswahl:</p>
+  <div class="figwrap" id="jw-fig"></div>
+  <p class="info" id="jw-info" aria-live="polite">Tippe auf ein Jahr.</p>
+  <p class="gg">Die Wahl ist eine Abstimmung, keine wissenschaftliche Zählung. Ob ein Jugendwort in deiner Klasse wirklich jemand sagt, ist eine andere Frage – wenn Erwachsene es benutzen, ist es oft schon wieder out.</p>
+
+  <h3>🔧 Fachsprachen – genau und kurz</h3>
+  <p>Fachleute brauchen Wörter, die <strong>genau eine Sache</strong> bezeichnen. Das spart Zeit und verhindert Fehler. Für Laien sind Fachwörter aber oft unverständlich. Für deine Berufsorientierung lohnt es sich, die Fachwörter deines Wunschberufs zu kennen.</p>
+  <div class="grid">
+    <div class="card"><h4>🏥 Medizin</h4>Fraktur = Knochenbruch · Abdomen = Bauch</div>
+    <div class="card"><h4>🚗 Kfz-Werkstatt</h4>Drehmoment · Bremsbelag · Zylinderkopf</div>
+    <div class="card"><h4>🍳 Küche</h4>blanchieren = kurz in kochendes Wasser geben · abschrecken</div>
+    <div class="card"><h4>🦌 Jägersprache</h4>eine alte Sondersprache: Die <em>Löffel</em> sind die Ohren des Hasen.</div>
+  </div>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Gruppensprachen stiften Zusammengehörigkeit und grenzen ab. Fachsprachen sind genau und knapp – für Laien musst du Fachwörter erklären.
+  </div>
+
+  <div class="ueb">
+    <h3>🔧 Übung: Aus welchem Fachgebiet?</h3>
+    <p class="anweisung">Ordne jedes Fachwort seinem Fachgebiet zu. <span class="score" id="fach-score" aria-live="polite"></span></p>
+    <div id="fach-ex" data-labels="Medizin|Fußball|Kfz-Werkstatt|Computer|Küche">
+      <div class="sort-item" data-answer="Fußball"><p>a) Abseits</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Fußball:</strong> eine Spielregel.</div></div>
+      <div class="sort-item" data-answer="Kfz-Werkstatt"><p>b) Zündkerze</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Kfz-Werkstatt:</strong> Sie zündet das Gemisch im Benzinmotor.</div></div>
+      <div class="sort-item" data-answer="Medizin"><p>c) Stethoskop</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Medizin:</strong> das Hörrohr der Ärztin zum Abhören von Herz und Lunge.</div></div>
+      <div class="sort-item" data-answer="Küche"><p>d) pochieren</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Küche:</strong> in heißem, nicht kochendem Wasser gar ziehen lassen.</div></div>
+      <div class="sort-item" data-answer="Computer"><p>e) Arbeitsspeicher</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Computer:</strong> der Speicher für laufende Programme.</div></div>
+      <div class="sort-item" data-answer="Fußball"><p>f) Flanke</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Fußball:</strong> ein hoher Pass von der Seite vor das Tor.</div></div>
+    </div>
+
+    <h3>🛹 Übung: Was bedeutet das Jugendwort?</h3>
+    <p class="anweisung">Ordne jedem Satz die Bedeutung des Jugendworts zu. <span class="score" id="jw-score" aria-live="polite"></span></p>
+    <div id="jw-ex" data-labels="peinlich|ahnungslos|Ausstrahlung|Wut-Köder|langweilig|albern">
+      <div class="sort-item" data-answer="ahnungslos"><p>a) „Ich war bei der Aufgabe komplett lost.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>ahnungslos:</strong> „lost“ heißt ahnungslos, verwirrt (2020).</div></div>
+      <div class="sort-item" data-answer="Wut-Köder"><p>b) „Der Post ist reiner Ragebait.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Wut-Köder:</strong> Inhalte, die wütend machen sollen, um Aufmerksamkeit zu bekommen (2026).</div></div>
+      <div class="sort-item" data-answer="peinlich"><p>c) „Mein Tanz auf der Feier war so cringe.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>peinlich:</strong> „cringe“ heißt peinlich, zum Fremdschämen (2021).</div></div>
+      <div class="sort-item" data-answer="albern"><p>d) „Das Video mit dem Hund ist so goofy.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>albern:</strong> „goofy“ heißt tollpatschig, albern (2023).</div></div>
+      <div class="sort-item" data-answer="Ausstrahlung"><p>e) „Die neue Trainerin hat richtig Aura.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Ausstrahlung:</strong> „Aura“ meint die persönliche Ausstrahlung (2024).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 REGISTER ============ -->
+<section id="register">
+  <h2><span class="num">4</span> Angemessen sprechen und schreiben</h2>
+  <p>Ob ein Satz „gut“ ist, hängt von der <strong>Situation</strong> ab: Wer spricht mit wem? Wo? Mündlich oder schriftlich? Wie gut kennt man sich? Die Sprache stellt dafür verschiedene <strong>Stilschichten</strong> bereit – von derb bis gehoben.</p>
+
+  <h3>🎚️ Ein Satz – fünf Stilschichten (Animation)</h3>
+  <p>Leon hat den Bus verpasst. <span class="no-print">Starte die Animation oder zieh am Schieber: </span>Je weiter rechts, desto höher die Stilschicht. Welche passt, hängt von Situation und Gegenüber ab – meist brauchst du die Mitte.</p>
+  <div class="anim" id="reg-anim">
+    <div class="anim-live">
+      <div class="reg-live" id="reg-svg-host"></div>
+      <ol class="reg-steps no-print" id="reg-steps"></ol>
+    </div>
+    <div class="anim-ctl no-print">
+      <button type="button" id="reg-play">▶ Start</button>
+      <input type="range" id="reg-t" min="0" max="1000" value="0" aria-label="Stilschicht von derb bis gehoben">
+    </div>
+    <p class="anim-cap no-print" id="reg-cap" aria-live="polite"></p>
+    <div class="print-only"><div class="reg-grid" id="reg-grid"></div></div>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Stilschicht</th><th>Wirkung</th><th>passt z. B. zu</th></tr>
+    <tr><td><strong>gehoben</strong></td><td>feierlich, gewählt</td><td>feierliche Anlässe, Literatur</td></tr>
+    <tr><td><strong>normalsprachlich</strong> (neutral)</td><td>sachlich, höflich</td><td>Schule, Beruf, Behörden</td></tr>
+    <tr><td><strong>umgangssprachlich</strong></td><td>locker, vertraut</td><td>Familie, Freundeskreis</td></tr>
+    <tr><td><strong>salopp</strong></td><td>sehr lässig, nachlässig</td><td>nur unter guten Freunden</td></tr>
+    <tr><td><strong>derb</strong></td><td>grob, verletzend</td><td>fast nie angemessen</td></tr>
+  </table>
+  </div>
+  <div class="box fehler">
+    <strong class="label">⚠️ Folgen unangemessener Sprache</strong>
+    Wer den falschen Ton trifft, wird missverstanden, wirkt respektlos oder verspielt eine Chance – etwa bei einer Bewerbung. Wörter können andere verletzen und ausgrenzen. Eine Beleidigung kann sogar strafbar sein (§ 185 Strafgesetzbuch). Auch zu gehoben kann unpassend sein: Im Klassenchat wirkt „Zu meinem Bedauern vermochte ich …“ steif oder ironisch.
+  </div>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Angemessen ist, was zur Situation und zum Gegenüber passt. Je fremder und offizieller, desto sachlicher und höflicher formulierst du.
+  </div>
+
+  <div class="ueb">
+    <h3>🎯 Übung: Welche Stilschicht passt?</h3>
+    <p class="anweisung">Welche Stilschicht ist in der Situation angemessen? <span class="score" id="reg-score" aria-live="polite"></span></p>
+    <div id="reg-ex" data-labels="umgangssprachlich|gehoben|normalsprachlich">
+      <div class="sort-item" data-answer="gehoben"><p>a) eine Trauerkarte an die Nachbarn</p>
+        <div class="sort-btns"></div><div class="sol"><strong>gehoben:</strong> Ein feierlicher, gewählter Ton zeigt Anteilnahme.</div></div>
+      <div class="sort-item" data-answer="gehoben"><p>b) die Rede der Schülersprecherin zur Abschlussfeier</p>
+        <div class="sort-btns"></div><div class="sol"><strong>gehoben:</strong> ein festlicher Anlass vor vielen Gästen.</div></div>
+      <div class="sort-item" data-answer="normalsprachlich"><p>c) die Bewerbung um einen Praktikumsplatz</p>
+        <div class="sort-btns"></div><div class="sol"><strong>normalsprachlich:</strong> sachlich und höflich, ohne Floskeln.</div></div>
+      <div class="sort-item" data-answer="umgangssprachlich"><p>d) eine Sprachnachricht an deinen besten Freund</p>
+        <div class="sort-btns"></div><div class="sol"><strong>umgangssprachlich:</strong> Ihr kennt euch gut, der Ton darf locker sein.</div></div>
+      <div class="sort-item" data-answer="normalsprachlich"><p>e) ein Referat im Geschichtsunterricht</p>
+        <div class="sort-btns"></div><div class="sol"><strong>normalsprachlich:</strong> sachlich, verständlich, in ganzen Sätzen.</div></div>
+      <div class="sort-item" data-answer="umgangssprachlich"><p>f) ein Gespräch mit Freunden auf dem Pausenhof</p>
+        <div class="sort-btns"></div><div class="sol"><strong>umgangssprachlich:</strong> Alltag unter Freunden.</div></div>
+    </div>
+
+    <h3>⚖️ Übung: Angemessen oder nicht?</h3>
+    <p class="anweisung">Passt die Äußerung zur Situation? <span class="score" id="ang-score" aria-live="polite"></span></p>
+    <div id="ang-ex" data-labels="angemessen|unangemessen">
+      <div class="sort-item" data-answer="unangemessen"><p>a) E-Mail an die Ausbildungsleiterin: „Hey, was geht? Brauch noch nen Praktikumsplatz.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>unangemessen:</strong> zu locker – besser: „Sehr geehrte Frau …, ich bewerbe mich um …“</div></div>
+      <div class="sort-item" data-answer="angemessen"><p>b) Chat mit dem besten Freund: „Bin gleich da, wart kurz!“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>angemessen:</strong> locker unter Freunden.</div></div>
+      <div class="sort-item" data-answer="angemessen"><p>c) Vorstellungsgespräch: „Guten Tag, vielen Dank für die Einladung.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>angemessen:</strong> höflich und sachlich.</div></div>
+      <div class="sort-item" data-answer="unangemessen"><p>d) Klassenchat über einen Mitschüler: „Der ist so ein Opfer.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>unangemessen:</strong> Das Wort beleidigt und grenzt aus.</div></div>
+      <div class="sort-item" data-answer="angemessen"><p>e) Anruf bei der Oma: „Hallo Oma, wie geht's dir?“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>angemessen:</strong> vertraut in der Familie.</div></div>
+      <div class="sort-item" data-answer="unangemessen"><p>f) Deutscharbeit: „Romeo ist voll lost und macht nur Stress.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>unangemessen:</strong> In einer schriftlichen Arbeit gilt die Standardsprache.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 DIGITAL ============ -->
+<section id="digital">
+  <h2><span class="num">5</span> Gesprochen, geschrieben, gechattet</h2>
+  <p>Gesprochene und geschriebene Sprache haben verschiedene Aufgaben. Beim <strong>Sprechen</strong> helfen Betonung, Pausen, Mimik und Gestik – und du kannst sofort nachfragen. Beim <strong>Schreiben</strong> fehlt das: Der Text muss allein verständlich sein, dafür kannst du ihn überarbeiten. Der <strong>Chat</strong> liegt dazwischen: geschrieben, aber schnell und locker wie ein Gespräch.</p>
+
+  <h3>💬 Ein Chat unter der Lupe</h3>
+  <div class="chat" id="chat">
+    <div class="kopf">👥 Klasse 9b</div>
+    <div class="msg">hat wer die ha in mathe?? <button type="button" class="hs" aria-pressed="false" data-k="klein" aria-label="Punkt 1">1</button><div class="zeit">18:02</div></div>
+    <div class="msg ich">S. 54 Nr 3 + 4 😅 <button type="button" class="hs" aria-pressed="false" data-k="emoji" aria-label="Punkt 2">2</button><div class="zeit">18:03</div></div>
+    <div class="msg">danke!!! vllt bis morgen <button type="button" class="hs" aria-pressed="false" data-k="abk" aria-label="Punkt 3">3</button><div class="zeit">18:03</div></div>
+    <div class="msg ich">kein ding 👍 <button type="button" class="hs" aria-pressed="false" data-k="kurz" aria-label="Punkt 4">4</button><div class="zeit">18:04</div></div>
+  </div>
+  <p class="info" id="chat-info" aria-live="polite">Tippe einen Punkt an.</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th></th><th>gesprochen</th><th>geschrieben (Standard)</th><th>Chat</th></tr>
+    <tr><td>Tempo</td><td>sofort, nicht rücknehmbar</td><td>langsam, überarbeitet</td><td>schnell, kaum überarbeitet</td></tr>
+    <tr><td>Gefühle zeigen</td><td>Stimme, Mimik, Gestik</td><td>Wortwahl</td><td>Emojis, !!!, GROSSBUCHSTABEN</td></tr>
+    <tr><td>Sätze</td><td>abgebrochen, „äh“, Nachträge</td><td>vollständig</td><td>kurz, oft ohne Verb</td></tr>
+    <tr><td>Rechtschreibung</td><td>–</td><td>Normen gelten</td><td>oft klein, Abkürzungen</td></tr>
+  </table>
+  </div>
+  <div class="box tipp">
+    <strong class="label">💡 Chat ist nicht privat wie ein Gespräch</strong>
+    Gesagtes ist weg, Geschriebenes bleibt: Ein Screenshot reicht, und deine Nachricht landet bei Leuten, für die sie nicht gedacht war. Ironie ohne Stimme wird leicht missverstanden.
+  </div>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Sprechen nutzt Stimme und Körper, Schreiben muss allein verständlich sein. Der Chat ist geschrieben, aber nah am Gespräch – Emojis ersetzen die Mimik.
+  </div>
+
+  <div class="ueb">
+    <h3>💬 Übung: Typisch für …?</h3>
+    <p class="anweisung">Wofür ist das Merkmal am typischsten? <span class="score" id="dig-score" aria-live="polite"></span></p>
+    <div id="dig-ex" data-labels="Chat|gesprochen|geschrieben">
+      <div class="sort-item" data-answer="gesprochen"><p>a) Betonung und Gesten zeigen, wie etwas gemeint ist.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>gesprochen:</strong> Stimme und Körper helfen beim Verstehen.</div></div>
+      <div class="sort-item" data-answer="geschrieben"><p>b) Sätze sind vollständig und mehrfach überarbeitet.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>geschrieben:</strong> Beim Schreiben hast du Zeit zum Überarbeiten.</div></div>
+      <div class="sort-item" data-answer="Chat"><p>c) Ein Zwinker-Smiley zeigt, dass es ein Witz war.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Chat:</strong> Emojis ersetzen Mimik.</div></div>
+      <div class="sort-item" data-answer="Chat"><p>d) Abkürzungen wie „vllt“ und „kp“ sparen Zeit.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Chat:</strong> schnell getippt, kaum überarbeitet.</div></div>
+      <div class="sort-item" data-answer="geschrieben"><p>e) Der Leser kann nicht nachfragen, also muss alles im Text stehen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>geschrieben:</strong> etwa im Brief oder Sachtext.</div></div>
+      <div class="sort-item" data-answer="gesprochen"><p>f) Man bricht Sätze ab und setzt mit „äh“ neu an.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>gesprochen:</strong> Gesagtes lässt sich nicht löschen, nur verbessern.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 SPRACHWANDEL, ANGLIZISMEN ============ -->
+<section id="wandel">
+  <h2><span class="num">6</span> Sprachwandel, Anglizismen und Mehrsprachigkeit</h2>
+  <p>Sprache verändert sich ständig: Neue Dinge brauchen neue Wörter, andere Wörter benutzt kaum noch jemand. Heute kommen viele neue Wörter aus dem Englischen. Solche Wörter heißen <strong>Anglizismen</strong> – etwa <em>Meeting, Feedback, downloaden</em>. Wie Wörter aus anderen Sprachen ins Deutsche kommen und sich dabei verändern, lernst du auf der Seite <a href="../wortschatz/">Wörter und ihre Bedeutung</a>. Hier geht es darum, <strong>wann</strong> ein Anglizismus passt.</p>
+
+  <h3>🔄 Der Anglizismen-Schalter</h3>
+  <div class="aushang" id="aushang">
+    <h4>📌 Aushang: Schulfest der Klassen 9</h4>
+    <p style="margin:0">Am Freitag steigt unser großes <span class="w" data-en="Event" data-de="Fest">Event</span>! <span class="w" data-en="Die Location" data-de="Der Veranstaltungsort">Die Location</span> ist die Aula. <span class="w" data-en="Tickets" data-de="Eintrittskarten">Tickets</span> gibt es im Sekretariat. Einen <span class="w" data-en="Dresscode" data-de="Kleiderordnung">Dresscode</span> gibt es nicht. Fotos bitte nur mit Erlaubnis <span class="w" data-en="posten" data-de="veröffentlichen">posten</span>.</p>
+  </div>
+  <div class="chooser" id="ang-chooser">
+    <button type="button" class="tool-btn" aria-pressed="true" data-v="en">mit Anglizismen</button>
+    <button type="button" class="tool-btn" aria-pressed="false" data-v="de">auf Deutsch</button>
+  </div>
+  <p class="print-only print-infos">Auf Deutsch: Event → Fest, Location → Veranstaltungsort, Tickets → Eintrittskarten, Dresscode → Kleiderordnung, posten → veröffentlichen.</p>
+  <p class="info" id="ang-info" aria-live="polite">Schalte um und vergleiche: Welche Fassung passt besser zu einem Aushang für alle – auch für Großeltern?</p>
+  <div class="zwei">
+    <div class="pos"><h4>👍 Was für Anglizismen spricht</h4><ul><li>oft kürzer oder genauer</li><li>international verständlich</li><li>für manche Dinge gibt es kein gängiges deutsches Wort</li></ul></div>
+    <div class="pos"><h4>👎 Was gegen zu viele spricht</h4><ul><li>nicht alle verstehen sie, z. B. ältere Menschen</li><li>wirken manchmal angeberisch</li><li>ein deutsches Wort ist oft genauso klar</li></ul></div>
+  </div>
+  <div class="box tipp">
+    <strong class="label">💡 Falsche Freunde: das „Handy“</strong>
+    Nicht alles, was englisch klingt, ist Englisch. Im Englischen ist <em>handy</em> ein Adjektiv und heißt „griffbereit, praktisch“. Das Mobiltelefon heißt dort anders. Wer auf Englisch „my handy“ sagt, wird nicht verstanden.
+  </div>
+  <h3>🌍 Mehrsprachigkeit macht sprachbewusst</h3>
+  <p>Wer mehrere Sprachen spricht – Englisch aus der Schule oder eine Familiensprache wie Russisch, Arabisch oder Polnisch –, entdeckt Unterschiede: Im Deutschen schreibt man Nomen groß, im Englischen klein. Manche Sprachen haben keine Artikel. Solche Vergleiche helfen, die eigene Sprache genauer zu verstehen. Mehrsprachigkeit ist ein Gewinn, kein Fehler.</p>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Sprache wandelt sich ständig, Anglizismen gehören dazu. Ob sie passen, entscheiden Situation und Publikum. Sprachvergleiche machen dich sprachbewusst.
+  </div>
+
+  <div class="ueb">
+    <h3>🔁 Übung: Ersetze den Anglizismus</h3>
+    <p class="anweisung">Wähle das passende deutsche Wort für das Wort in Klammern. <span class="score" id="angl-score" aria-live="polite"></span></p>
+    <div class="cloze" id="angl-cloze">
+      <p>Die
+        <select data-answer="Besprechung" aria-label="Lücke 1"><option value="">…</option><option>Bestellung</option><option>Besprechung</option><option>Bescheinigung</option></select><span class="gap-line"></span>
+        (Meeting) beginnt um acht. Die
+        <select data-answer="Abgabefrist" aria-label="Lücke 2"><option value="">…</option><option>Abgabefrist</option><option>Abfahrtszeit</option><option>Anmeldung</option></select><span class="gap-line"></span>
+        (Deadline) für das Referat ist Freitag. Bitte
+        <select data-answer="lade" aria-label="Lücke 3"><option value="">…</option><option>sende</option><option>lösche</option><option>lade</option></select><span class="gap-line"></span>
+        die Vorlage herunter (downloaden).</p>
+      <p>Eure
+        <select data-answer="Rückmeldung" aria-label="Lücke 4"><option value="">…</option><option>Rückmeldung</option><option>Rückfahrt</option><option>Rücksicht</option></select><span class="gap-line"></span>
+        (Feedback) hilft uns. Der
+        <select data-answer="Höhepunkt" aria-label="Lücke 5"><option value="">…</option><option>Tiefpunkt</option><option>Mittelpunkt</option><option>Höhepunkt</option></select><span class="gap-line"></span>
+        (Highlight) war das Feuerwerk. Im
+        <select data-answer="Ausverkauf" aria-label="Lücke 6"><option value="">…</option><option>Vorverkauf</option><option>Ausverkauf</option><option>Einkauf</option></select><span class="gap-line"></span>
+        (Sale) ist alles billiger.</p>
+      <div class="sol"><strong>Lösung:</strong> Besprechung · Abgabefrist · lade · Rückmeldung · Höhepunkt · Ausverkauf</div>
+    </div>
+
+    <h3>✔✘ Übung: Richtig oder falsch?</h3>
+    <p class="anweisung">Prüfe die Aussagen mit dem Abschnitt oben. <span class="score" id="wandel-score" aria-live="polite"></span></p>
+    <div id="wandel-ex" data-labels="richtig|falsch">
+      <div class="sort-item" data-answer="richtig"><p>a) Sprache verändert sich: Neue Wörter kommen hinzu, andere verschwinden.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Sprachwandel ist normal.</div></div>
+      <div class="sort-item" data-answer="richtig"><p>b) Wer mehrere Sprachen spricht, kann Unterschiede zwischen ihnen entdecken.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> zum Beispiel die Großschreibung der Nomen.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>c) Anglizismen sind Fehler und sollten in Texten ersetzt werden.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Ob ein Anglizismus passt, hängt von der Situation ab.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>d) „Handy“ bedeutet im Englischen dasselbe wie im Deutschen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Englisch <em>handy</em> heißt „griffbereit, praktisch“.</div></div>
+      <div class="sort-item" data-answer="richtig"><p>e) Für einen Aushang an die Eltern ist ein deutsches Wort oft verständlicher.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Nicht alle Leser kennen die englischen Wörter.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>f) Eine Familiensprache neben Deutsch ist beim Deutschlernen ein Fehler.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Mehrsprachigkeit hilft, Sprache bewusster zu sehen.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 WIRKUNG ============ -->
+<section id="wirkung">
+  <h2><span class="num">7</span> Sprache und Wirkung: Wie Wörter lenken</h2>
+  <p>Dieselbe Sache kann man mit ganz verschiedenen Wörtern bezeichnen. Die Wortwahl lenkt, was wir denken und fühlen – manchmal unbemerkt. Wie Werbung und Fake News manipulieren, steht auf der Seite <a href="../medien/#manipulation">Medien</a>. Hier geht es um die <strong>Wörter selbst</strong>.</p>
+
+  <h3>📰 Eine Nachricht – drei Schlagzeilen</h3>
+  <p>Die Stadt macht das Hallenbad zu. Wähle eine Schlagzeile:</p>
+  <div class="headline"><div class="zeitung">STADTBOTE</div><div class="titel" id="hl-titel" aria-live="polite">Stadt schließt das Hallenbad</div></div>
+  <div class="chooser" id="hl-chooser">
+    <button type="button" aria-pressed="false" data-t="Stadt optimiert ihr Bäderangebot" data-info="<strong>beschönigend (Euphemismus):</strong> „optimiert“ klingt nach Verbesserung. Dass ein Bad schließt, steht nicht da.">Schlagzeile A</button>
+    <button type="button" aria-pressed="true" data-t="Stadt schließt das Hallenbad" data-info="<strong>sachlich:</strong> Die Schlagzeile sagt, was passiert – ohne Wertung.">Schlagzeile B</button>
+    <button type="button" aria-pressed="false" data-t="Bad-Kahlschlag: Stadt lässt Schwimmer im Stich" data-info="<strong>abwertend und zugespitzt:</strong> „Kahlschlag“ ist ein Schlagwort, „im Stich lassen“ macht die Stadt zum Bösewicht.">Schlagzeile C</button>
+  </div>
+  <p class="info" id="hl-info" aria-live="polite"><strong>sachlich:</strong> Die Schlagzeile sagt, was passiert – ohne Wertung.</p>
+  <div class="print-only print-infos" id="hl-print"></div>
+  <div class="grid">
+    <div class="card"><h4>🌸 Euphemismus</h4>ein beschönigendes Wort: <em>Preisanpassung</em> statt Preiserhöhung, <em>Freisetzung</em> statt Entlassung.</div>
+    <div class="card"><h4>🗡️ abwertendes Wort</h4>macht Menschen oder Dinge schlecht: <em>Chaoten</em> statt Demonstrierende.</div>
+    <div class="card"><h4>📢 Schlagwort</h4>ein kurzes Wort mit starker Wertung, das hängen bleibt: <em>Kahlschlag</em>.</div>
+    <div class="card"><h4>😡 Ragebait</h4>Inhalte, die gezielt wütend machen sollen, damit viele klicken und teilen – Jugendwort 2026.</div>
+  </div>
+  <h3>🚫 Das „Unwort des Jahres“</h3>
+  <p>Seit 1991 wählt eine unabhängige Jury aus Sprachwissenschaft und Journalismus das „Unwort des Jahres“. Sie rügt Wörter, die diskriminieren, beschönigen oder in die Irre führen. 1999 war es <strong>„Kollateralschaden“</strong> – ein Militärbegriff, der die Tötung unschuldiger Menschen als Nebensache erscheinen lässt. 1995 traf es <strong>„Diätenanpassung“</strong> – gemeint war eine Erhöhung der Bezüge von Abgeordneten.</p>
+  <div class="box fehler">
+    <strong class="label">⚠️ Abwertung von Menschengruppen</strong>
+    Extremisten nutzen gezielt abwertende Wörter, um Menschen herabzusetzen und Hass zu schüren. Wer solche Wörter erkennt, kann widersprechen. Mehr dazu auf der Lernseite <a href="../../sozialkunde/extremismus/">Extremismus</a>.
+  </div>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Euphemismen beschönigen, abwertende Wörter machen schlecht, Schlagwörter spitzen zu. Frag immer: Welches Wort wäre sachlich?
+  </div>
+
+  <div class="ueb">
+    <h3>🎭 Übung: Wie wirkt die Formulierung?</h3>
+    <p class="anweisung">Bestimme die Wirkung der Formulierung. <span class="score" id="wirk-score" aria-live="polite"></span></p>
+    <div id="wirk-ex" data-labels="sachlich|beschönigend|abwertend">
+      <div class="sort-item" data-answer="beschönigend"><p>a) „Ab Mai gibt es eine Tarifoptimierung: Das Abo kostet fünf Euro mehr.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>beschönigend:</strong> „Optimierung“ klingt nach Vorteil, gemeint ist eine Preiserhöhung.</div></div>
+      <div class="sort-item" data-answer="abwertend"><p>b) „Diese Krawallmacher blockieren schon wieder die Straße.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>abwertend:</strong> „Krawallmacher“ macht die Demonstrierenden schlecht.</div></div>
+      <div class="sort-item" data-answer="sachlich"><p>c) „Die Firma entlässt 200 Beschäftigte.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>sachlich:</strong> Was passiert, steht klar da.</div></div>
+      <div class="sort-item" data-answer="abwertend"><p>d) „Die Faulenzer aus der 9b haben wieder nichts geschafft.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>abwertend:</strong> „Faulenzer“ wertet eine ganze Klasse ab.</div></div>
+      <div class="sort-item" data-answer="sachlich"><p>e) „Rund 300 Menschen demonstrieren auf dem Marktplatz.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>sachlich:</strong> Zahl, Ort, Handlung – ohne Wertung.</div></div>
+      <div class="sort-item" data-answer="beschönigend"><p>f) „Das Unternehmen trennt sich von 50 Mitarbeitern.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>beschönigend:</strong> „sich trennen“ klingt einvernehmlich, gemeint ist Entlassung.</div></div>
+      <div class="sort-item" data-answer="beschönigend"><p>g) „Das Spiel wird nicht teurer – du bekommst nur etwas weniger Inhalt.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>beschönigend:</strong> Weniger für den gleichen Preis ist eine versteckte Preiserhöhung.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 GENDER ============ -->
+<section id="gender">
+  <h2><span class="num">8</span> Geschlechtergerechte Sprache</h2>
+  <p>Wie spricht man eine gemischte Gruppe an? Darüber wird in Deutschland viel gestritten. Hier lernst du die Formen kennen, die Argumente beider Seiten – und was die offiziellen Regeln sagen. Eine Meinung bildest du dir selbst.</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Form</th><th>Beispiel</th><th>Amtliche Rechtschreibung</th></tr>
+    <tr><td><strong>generisches Maskulinum</strong></td><td>„die Lehrer“ (gemeint sind alle)</td><td>korrekt</td></tr>
+    <tr><td><strong>Paarform</strong></td><td>„Lehrerinnen und Lehrer“</td><td>korrekt</td></tr>
+    <tr><td><strong>neutrale Form</strong></td><td>„Lehrkräfte“, „Studierende“</td><td>korrekt</td></tr>
+    <tr><td><strong>Sonderzeichen im Wort</strong></td><td>„Lehrer*innen“, „Lehrer:innen“</td><td>nicht im Amtlichen Regelwerk</td></tr>
+  </table>
+  </div>
+  <div class="zwei">
+    <div class="pos"><h4>Befürworter sagen …</h4><ul><li>Frauen und Menschen, die sich keinem Geschlecht zuordnen, sollen sichtbar und mitgemeint sein.</li><li>Beim Wort „Lehrer“ denken viele zuerst an Männer.</li><li>Sprache verändert sich – auch hier.</li></ul></div>
+    <div class="pos"><h4>Kritiker sagen …</h4><ul><li>Sonderzeichen erschweren das Lesen und Vorlesen.</li><li>Das generische Maskulinum meint schon alle.</li><li>Die Zeichen gehören nicht zur amtlichen Rechtschreibung.</li></ul></div>
+  </div>
+  <h3>📜 Was sagt der Rat für deutsche Rechtschreibung?</h3>
+  <p>Der Rat soll die Einheitlichkeit der Rechtschreibung im deutschen Sprachraum bewahren. Verbindlich für Schulen werden seine Vorschläge, wenn die staatlichen Stellen zustimmen. Er sagt: Allen Menschen soll mit geschlechtergerechter Sprache begegnet werden. Das sei aber eine gesellschaftliche Aufgabe, die sich nicht mit Rechtschreibregeln lösen lasse. 2023 hat er empfohlen, Genderstern, Unterstrich, Doppelpunkt und andere Sonderzeichen im Wortinnern <strong>nicht</strong> in das Amtliche Regelwerk aufzunehmen. Sie gehören nach seiner Ansicht nicht zum Kernbestand der deutschen Rechtschreibung. Geschlechtergerechte Texte sollen unter anderem sachlich korrekt, verständlich, lesbar und vorlesbar sein. Wie Schulen Sonderzeichen bewerten, entscheidet laut Rat die Schulpolitik.</p>
+  <p class="gg">In Sachsen-Anhalt gilt nach Auskunft des Bildungsministeriums (2024): Wer in einer benoteten Arbeit durchgehend mit Sonderzeichen gendert, bekommt das als einen Rechtschreibfehler angestrichen. Ob die Note dadurch schlechter wird, entscheidet die Lehrkraft. Paarformen und neutrale Formen sind korrekt.</p>
+  <div class="box merke">
+    <strong class="label">✔ Merke</strong>
+    Paarform und neutrale Form sind korrekte Rechtschreibung, Sonderzeichen wie der Genderstern gehören nicht zum Amtlichen Regelwerk. Über gendergerechte Sprache gibt es verschiedene Meinungen – begründe deine sachlich.
+  </div>
+
+  <div class="ueb">
+    <h3>🎯 Übung: Welche Form ist das?</h3>
+    <p class="anweisung">Bestimme die Form. <span class="score" id="gen-score" aria-live="polite"></span></p>
+    <div id="gen-ex" data-labels="Sonderzeichen|generisches Maskulinum|Paarform|neutrale Form">
+      <div class="sort-item" data-answer="neutrale Form"><p>a) „Die Mitarbeitenden der Bibliothek helfen gern.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>neutrale Form:</strong> „Mitarbeitende“ nennt kein Geschlecht.</div></div>
+      <div class="sort-item" data-answer="Sonderzeichen"><p>b) „Liebe Schüler:innen, morgen fällt Sport aus.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Sonderzeichen:</strong> der Doppelpunkt im Wort.</div></div>
+      <div class="sort-item" data-answer="Paarform"><p>c) „Liebe Kolleginnen und Kollegen!“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Paarform:</strong> beide Formen werden genannt.</div></div>
+      <div class="sort-item" data-answer="generisches Maskulinum"><p>d) „Alle Teilnehmer bekommen eine Urkunde.“ (gemeint sind Mädchen und Jungen)</p>
+        <div class="sort-btns"></div><div class="sol"><strong>generisches Maskulinum:</strong> die männliche Form für alle.</div></div>
+      <div class="sort-item" data-answer="Paarform"><p>e) „Die Bürgerinnen und Bürger wählen am Sonntag.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Paarform.</strong></div></div>
+      <div class="sort-item" data-answer="Sonderzeichen"><p>f) „Wir suchen Trainer*innen für die Jugend.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>Sonderzeichen:</strong> der Genderstern.</div></div>
+      <div class="sort-item" data-answer="neutrale Form"><p>g) „Das Lehrpersonal trifft sich um 14 Uhr.“</p>
+        <div class="sort-btns"></div><div class="sol"><strong>neutrale Form:</strong> „Lehrpersonal“ gilt für alle.</div></div>
+    </div>
+
+    <h3>✔✘ Übung: Was sagen die Regeln?</h3>
+    <p class="anweisung">Prüfe die Aussagen mit dem Abschnitt oben. <span class="score" id="rat-score" aria-live="polite"></span></p>
+    <div id="rat-ex" data-labels="richtig|falsch">
+      <div class="sort-item" data-answer="richtig"><p>a) Der Rat für deutsche Rechtschreibung hat 2023 empfohlen, den Genderstern nicht ins Amtliche Regelwerk aufzunehmen.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Das gilt auch für Unterstrich und Doppelpunkt.</div></div>
+      <div class="sort-item" data-answer="richtig"><p>b) Laut Rat soll allen Menschen mit geschlechtergerechter Sprache begegnet werden.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> Er hält das aber für eine gesellschaftliche, keine Rechtschreibfrage.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>c) Paarformen wie „Schülerinnen und Schüler“ verstoßen gegen die Rechtschreibung.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Paarformen sind korrekt.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>d) Der Rat legt fest, wie Lehrkräfte Sonderzeichen in Arbeiten bewerten.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Das entscheidet die Schulpolitik der Länder.</div></div>
+      <div class="sort-item" data-answer="richtig"><p>e) Geschlechtergerechte Texte sollen laut Rat auch vorlesbar sein.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>richtig:</strong> zum Beispiel für blinde Menschen.</div></div>
+      <div class="sort-item" data-answer="falsch"><p>f) Über geschlechtergerechte Sprache wird in Deutschland kaum gestritten.</p>
+        <div class="sort-btns"></div><div class="sol"><strong>falsch:</strong> Es gibt Befürworter und Kritiker.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)">0 von 0 erledigt</p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich unterscheide Standardsprache, Umgangssprache, Dialekt, Fachsprache und Gruppensprache.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, dass man Fach- und Gruppensprachen oft Sondersprachen nennt.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Dialekte in Sachsen-Anhalt grob einordnen: Platt im Norden, Ostmitteldeutsch im Süden.</label></li>
+    <li><label><input type="checkbox"> Ich erkenne Platt an Wörtern wie maken, Water, Dorp, ik.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, wozu Jugendsprache und Fachsprache dienen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Stilschichten von derb bis gehoben und wähle die passende.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Folgen unangemessener Sprache.</label></li>
+    <li><label><input type="checkbox"> Ich vergleiche gesprochene, geschriebene und Chat-Sprache.</label></li>
+    <li><label><input type="checkbox"> Ich kann Anglizismen ersetzen und beurteilen, wann sie passen.</label></li>
+    <li><label><input type="checkbox"> Ich erkenne beschönigende, abwertende und sachliche Formulierungen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Formen geschlechtergerechter Sprache, die Argumente beider Seiten und die Haltung des Rechtschreibrats.</label></li>
+  </ul>
+  <p class="quelle">Quellen (abgerufen 2026-12-12): Fachlehrplan Deutsch Sekundarschule Sachsen-Anhalt (2019), S. 25 und S. 42 · Universität Magdeburg, Pressemitteilung 94/2023 · Mittelelbisches Wörterbuch, Universität Halle · Langenscheidt, Jugendwort des Jahres · Duden online („Handy“, „Löffel“) · unwortdesjahres.net · Rat für deutsche Rechtschreibung, Pressemitteilung vom 15.12.2023 · KMK, Meldung vom 12.07.2024 · CORRECTIV, 18.09.2024 · § 185 StGB.</p>
+</section>
+
+</main>
+
+<footer>Viel Erfolg beim Üben! 🍀<br><a href="../" style="color:inherit">← zurück zu Deutsch</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function svgEl(vb, inner, label) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '"' +
+      (label ? ' role="img" aria-label="' + label + '"' : ' aria-hidden="true"') + ">" + inner + "</svg>";
+  }
+  var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // tables wider than their box get a swipe hint (phones)
+  function markScrollTables() {
+    document.querySelectorAll(".table-wrap").forEach(function (w) { w.classList.toggle("scrollt", w.scrollWidth > w.clientWidth + 1); });
+  }
+  window.addEventListener("resize", markScrollTables);
+  window.addEventListener("load", markScrollTables);
+
+  // clickable SVG hotspots: .hot groups with data-k, info text from T, keyboard support
+  function hotspots(host, infoEl, T) {
+    printInfos(infoEl, $$(".hot", host).map(function (h) { return T[h.dataset.k]; }));
+    $$(".hot", host).forEach(function (h) {
+      function pick() {
+        $$(".hot", host).forEach(function (o) { o.classList.toggle("on", o === h); o.setAttribute("aria-pressed", String(o === h)); });
+        infoEl.innerHTML = T[h.dataset.k];
+      }
+      h.addEventListener("click", pick);
+      h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+  // print: the click infos of a figure as a static list below it
+  function printInfos(infoEl, texts) {
+    var d = document.createElement("div"); d.className = "print-only print-infos";
+    d.innerHTML = texts.map(function (t) { return "<p>" + t + "</p>"; }).join("");
+    infoEl.after(d);
+  }
+  function hot(k, label, inner) {
+    return '<g class="hot" data-k="' + k + '" tabindex="0" role="button" aria-pressed="false" aria-label="' + label + '">' + inner + "</g>";
+  }
+
+  // ---------- section 1: varieties ----------
+  (function () {
+    var B = [
+      ["standard", "Standardsprache", 320, 46, "#d7e6ff"],
+      ["umgang", "Umgangssprache", 118, 112, "#d7e6ff"],
+      ["dialekt", "Dialekt", 118, 252, "#d7e6ff"],
+      ["fach", "Fachsprache", 528, 112, "#ffe8c7"],
+      ["jugend", "Jugendsprache", 528, 252, "#ffe8c7"]
+    ];
+    var g = '<rect x="0" y="0" width="640" height="310" fill="none"/>';
+    // frame around the special languages
+    g += '<rect x="420" y="58" width="216" height="248" rx="18" fill="none" stroke="#b8681a" stroke-width="2.5" stroke-dasharray="8 6"/>';
+    g += '<text x="528" y="298" text-anchor="middle" font-size="17" font-weight="700" fill="#b8681a">Sondersprachen</text>';
+    B.forEach(function (b) { g += '<path d="M320,170 L' + b[2] + "," + b[3] + '" stroke="#8a94a8" stroke-width="3"/>'; });
+    g += '<circle cx="320" cy="170" r="54" fill="#2f6fdf"/><text x="320" y="178" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">Deutsch</text>';
+    B.forEach(function (b) {
+      g += hot(b[0], b[1], '<ellipse class="hl" cx="' + b[2] + '" cy="' + b[3] + '" rx="98" ry="30" fill="' + b[4] + '" stroke="#5b6475" stroke-width="1.5"/>' +
+        '<text x="' + b[2] + '" y="' + (b[3] + 7) + '" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2430">' + b[1] + "</text>");
+    });
+    $("#var-fig").innerHTML = svgEl("0 0 640 310", g, "Schaubild: Deutsch in der Mitte, darum Standardsprache, Umgangssprache, Dialekt, Fachsprache und Jugendsprache; Fach- und Jugendsprache sind als Sondersprachen umrahmt");
+    hotspots($("#var-fig"), $("#var-info"), {
+      standard: "<strong>Standardsprache:</strong> die Form, die überall im deutschen Sprachraum verstanden wird. Sie gilt in Schule, Behörden, Nachrichten und Büchern. Früher sagte man oft „Hochsprache“.",
+      umgang: "<strong>Umgangssprache:</strong> die lockere Alltagssprache, vor allem mündlich: „Haste Zeit?“, „Ich hab's gleich.“",
+      dialekt: "<strong>Dialekt (Mundart):</strong> an eine Region gebunden. In Sachsen-Anhalt sind das Platt im Norden und Thüringisch-Obersächsisch im Süden – siehe Abschnitt 2.",
+      fach: "<strong>Fachsprache:</strong> die Sprache von Fachleuten, genau und knapp: Medizin, Handwerk, Technik, Sport. Sie gehört zu den Sondersprachen.",
+      jugend: "<strong>Jugendsprache:</strong> eine Gruppensprache. Sie zeigt Zugehörigkeit, grenzt von Erwachsenen ab und ändert sich schnell. Auch Fans oder Gamer haben eigene Gruppensprachen."
+    });
+  })();
+
+  // ---------- section 2: schematic dialect map of Saxony-Anhalt ----------
+  (function () {
+    // simple equirectangular projection: x = (lon - 10.45) * 0.616 * 300, y = (53.1 - lat) * 300
+    function P(lon, lat) { return [((lon - 10.45) * 0.616 * 300).toFixed(1), ((53.1 - lat) * 300).toFixed(1)]; }
+    function pts(a) { return a.map(function (p) { return P(p[0], p[1]).join(","); }).join(" "); }
+    // rough outline of the state (schematic)
+    var OUT = [[10.77, 52.84], [11.0, 52.98], [11.3, 53.03], [11.6, 52.98], [11.85, 52.92], [12.1, 52.86], [12.25, 52.76], [12.2, 52.6], [12.3, 52.45], [12.25, 52.3], [12.45, 52.2],
+      [12.75, 52.08], [13.05, 51.98], [13.18, 51.85], [13.1, 51.7], [12.85, 51.65], [12.55, 51.6], [12.3, 51.6], [12.2, 51.45], [12.25, 51.3], [12.35, 51.15], [12.25, 51.0],
+      [12.05, 50.94], [11.85, 51.02], [11.6, 51.1], [11.45, 51.2], [11.35, 51.3], [11.0, 51.4], [10.85, 51.45], [10.7, 51.55], [10.6, 51.65], [10.6, 51.8], [10.75, 51.9],
+      [10.9, 52.0], [11.05, 52.1], [10.95, 52.25], [11.0, 52.4], [10.85, 52.55], [10.75, 52.7]];
+    // transition line between Low German (north) and East Central German (south), drawn as a broad band
+    var LINE = [[10.4, 51.68], [11.1, 51.70], [11.45, 51.80], [11.8, 51.90], [12.1, 51.88], [12.4, 51.92], [13.4, 51.95]];
+    var north = LINE.concat([[13.4, 53.2], [10.4, 53.2]]), south = LINE.concat([[13.4, 50.8], [10.4, 50.8]]);
+    var g = '<defs><clipPath id="lsa-clip"><polygon points="' + pts(OUT) + '"/></clipPath>' +
+      '<pattern id="ueb-muster" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#e8dcc0"/><rect width="5" height="10" fill="#cfe7c6"/></pattern></defs>';
+    g += '<rect x="0" y="0" width="530" height="670" rx="14" fill="#f7f9fc"/>';
+    g += '<g clip-path="url(#lsa-clip)">';
+    g += hot("sued", "Region Süden: Ostmitteldeutsch", '<polygon class="hl" points="' + pts(south) + '" fill="#ffd9a8"/>');
+    g += hot("nord", "Region Norden: Niederdeutsch", '<polygon class="hl" points="' + pts(north) + '" fill="#cfe7c6"/>');
+    g += hot("ueber", "Übergangszone", '<polyline class="hl band" points="' + pts(LINE) + '" fill="none" stroke="url(#ueb-muster)" stroke-width="34"/>' +
+      '<polyline points="' + pts(LINE) + '" fill="none" stroke="#7a5a1e" stroke-width="2.5" stroke-dasharray="9 6"/>');
+    g += "</g>";
+    g += '<polygon points="' + pts(OUT) + '" fill="none" stroke="#1f2430" stroke-width="3" stroke-linejoin="round"/>';
+    // the three big Low German varieties (approximate spots)
+    function spot(k, label, lon, lat, rx, ry, l1, l2) {
+      var c = P(lon, lat);
+      return hot(k, label, '<ellipse class="hl" cx="' + c[0] + '" cy="' + c[1] + '" rx="' + rx + '" ry="' + ry + '" fill="#8cc47e" fill-opacity=".55" stroke="#2f6b2a" stroke-width="2" stroke-dasharray="6 4"/>' +
+        '<text x="' + c[0] + '" y="' + (c[1] - 4) + '" text-anchor="middle" font-size="19" font-weight="800" fill="#173d14">' + l1 + "</text>" +
+        '<text x="' + c[0] + '" y="' + (+c[1] + 17) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#173d14">' + l2 + "</text>");
+    }
+    g += spot("altmark", "Altmärker Platt", 11.55, 52.68, 92, 58, "Altmärker", "Platt");
+    g += spot("boerde", "Bördeplatt", 11.41, 52.17, 58, 42, "Börde-", "platt");
+    g += spot("harz", "Harzer Platt", 10.86, 51.8, 46, 30, "Harzer", "Platt");
+    // towns for orientation
+    [["Salzwedel", 11.15, 52.85, 1], ["Stendal", 11.86, 52.61, 1], ["Magdeburg", 11.63, 52.13, 1], ["Halberstadt", 11.05, 51.9, 1], ["Dessau", 12.24, 51.84, -1],
+      ["Wittenberg", 12.65, 51.87, 1], ["Halle", 11.97, 51.48, 1], ["Naumburg", 11.81, 51.15, 1]].forEach(function (t) {
+      var c = P(t[1], t[2]), dx = t[3] > 0 ? 9 : -9;
+      g += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="5" fill="#1f2430"/>' +
+        '<text x="' + (+c[0] + dx) + '" y="' + (+c[1] + 5) + '" text-anchor="' + (t[3] > 0 ? "start" : "end") + '" font-size="15" fill="#1f2430" style="paint-order:stroke" stroke="#fff" stroke-width="4">' + t[0] + "</text>";
+    });
+    g += '<text x="250" y="430" text-anchor="middle" font-size="19" font-weight="800" fill="#7a4a0e" pointer-events="none">Ostmittel-</text><text x="250" y="452" text-anchor="middle" font-size="19" font-weight="800" fill="#7a4a0e" pointer-events="none">deutsch</text>';
+    g += '<text x="330" y="315" text-anchor="middle" font-size="19" font-weight="800" fill="#2f6b2a" pointer-events="none">Nieder-</text><text x="330" y="337" text-anchor="middle" font-size="19" font-weight="800" fill="#2f6b2a" pointer-events="none">deutsch</text>';
+    // legend
+    g += '<rect x="10" y="586" width="22" height="16" fill="#cfe7c6" stroke="#555"/><text x="40" y="600" font-size="15" fill="#1f2430">Niederdeutsch (Platt)</text>';
+    g += '<rect x="10" y="612" width="22" height="16" fill="url(#ueb-muster)" stroke="#555"/><text x="40" y="626" font-size="15" fill="#1f2430">Übergangszone</text>';
+    g += '<rect x="10" y="638" width="22" height="16" fill="#ffd9a8" stroke="#555"/><text x="40" y="652" font-size="15" fill="#1f2430">Ostmitteldeutsch</text>';
+    $("#karte").innerHTML = svgEl("0 0 530 670", g, "Schematische Karte von Sachsen-Anhalt: im Norden Niederdeutsch mit Altmärker Platt, Bördeplatt und Harzer Platt, im Süden Ostmitteldeutsch, dazwischen eine Übergangszone");
+    hotspots($("#karte"), $("#karte-info"), {
+      nord: "<strong>Niederdeutsch (Plattdeutsch):</strong> Im Norden und in der Mitte des Landes sprach man traditionell Platt. Es hat alte Laute behalten: maken, Water, Dorp, ik.",
+      altmark: "<strong>Altmärker Platt:</strong> eine der drei großen Varianten des Niederdeutschen in Sachsen-Anhalt, gesprochen in der Altmark rund um Salzwedel und Stendal.",
+      boerde: "<strong>Bördeplatt:</strong> das Plattdeutsch der Magdeburger Börde, westlich von Magdeburg.",
+      harz: "<strong>Harzer Platt:</strong> das Plattdeutsch im nördlichen Harz und Harzvorland, zum Beispiel um Halberstadt.",
+      ueber: "<strong>Übergangszone:</strong> Hier treffen Niederdeutsch und Mitteldeutsch aufeinander. Die Grenze ist kein scharfer Strich – sie verläuft von Wort zu Wort etwas anders. Eine bekannte Grenzlinie trennt „maken“ im Norden von „machen“ im Süden.",
+      sued: "<strong>Ostmitteldeutsch:</strong> Im Süden spricht man thüringisch-obersächsische Mundarten, etwa um Halle, Merseburg, Naumburg, Weißenfels und Zeitz. Hier heißt es wie in der Standardsprache „machen“, „Wasser“, „ich“."
+    });
+  })();
+
+  // ---------- section 3: youth words timeline ----------
+  (function () {
+    var W = [
+      ["2020", "lost", "ahnungslos, verwirrt"],
+      ["2021", "cringe", "peinlich, zum Fremdschämen"],
+      ["2023", "goofy", "tollpatschig, albern"],
+      ["2024", "Aura", "persönliche Ausstrahlung, oft scherzhaft"],
+      ["2025", "das crazy", "Allzweck-Antwort, wenn einem nichts Passendes einfällt"],
+      ["2026", "Ragebait", "Inhalte, die gezielt Wut auslösen sollen, um Aufmerksamkeit zu bekommen"]
+    ];
+    var g = '<rect x="0" y="0" width="640" height="150" fill="none"/><path d="M30,70 H615" stroke="#8a94a8" stroke-width="4"/><polygon points="615,62 632,70 615,78" fill="#8a94a8"/>';
+    var T = {};
+    W.forEach(function (w, i) {
+      var x = 70 + i * 100;
+      T[w[0]] = "<strong>" + w[0] + ": „" + w[1] + "“</strong> – " + w[2] + ".";
+      g += hot(w[0], "Jugendwort " + w[0], '<circle class="hl" cx="' + x + '" cy="70" r="20" fill="#ffd23f" stroke="#5b6475" stroke-width="1.5"/>' +
+        '<text x="' + x + '" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#2f6fdf">' + w[0] + "</text>" +
+        '<text x="' + x + '" y="122" text-anchor="middle" font-size="19" font-weight="800" fill="#1f2430" style="paint-order:stroke" stroke="#fff" stroke-width="4">' + w[1] + "</text>");
+    });
+    $("#jw-fig").innerHTML = svgEl("0 0 640 150", g, "Zeitstrahl Jugendwörter des Jahres: 2020 lost, 2021 cringe, 2023 goofy, 2024 Aura, 2025 das crazy, 2026 Ragebait");
+    hotspots($("#jw-fig"), $("#jw-info"), T);
+  })();
+
+  // ---------- section 4: one sentence, five style levels; frame(t) is a pure function of t in [0,1] ----------
+  (function () {
+    // [style level, addressee, line 1, line 2, caption]
+    var F = [
+      ["derb", "fast niemand – grob", "So'n Sch…!", "Bus weg, ey.", "derb: grob und verletzend. Selbst unter Freunden wirkt das schnell rüde – fast nie angemessen."],
+      ["salopp", "beste Freundin", "Mist, Bus verpennt –", "bin gleich da!", "salopp: sehr lässig. Passt nur unter guten Freunden."],
+      ["umgangssprachlich", "Klassenchat", "Hab den Bus verpasst,", "komm 'n bisschen später.", "umgangssprachlich: locker und vertraut – Familie und Freundeskreis."],
+      ["normalsprachlich", "Klassenlehrerin (E-Mail)", "Ich habe den Bus verpasst und", "komme etwa zehn Minuten später.", "normalsprachlich: sachlich und höflich, ganze Sätze – Schule, Beruf, Behörden. Auch eine Bewerbung schreibst du so."],
+      ["gehoben", "Festrede, Literatur – hier übertrieben", "Zu meinem Bedauern vermochte ich", "den Bus nicht mehr zu erreichen.", "gehoben: gewählt und feierlich („vermögen“ statt „können“) – für Festreden und Literatur. In einer Nachricht wirkt es übertrieben, fast komisch."]
+    ];
+    var HOLD = 1, MOVE = 0.8, TOTAL = F.length * HOLD + (F.length - 1) * MOVE, DUR = 15000;
+    var X0 = 70, X1 = 570;
+    var g = '<rect width="640" height="320" fill="#f4f7fc"/>';
+    // addressee
+    g += '<circle cx="70" cy="78" r="34" fill="#cfe3ff" stroke="#2f6fdf" stroke-width="3"/><circle cx="70" cy="68" r="12" fill="#2f6fdf"/><path d="M48,100 Q70,76 92,100" fill="#2f6fdf"/>';
+    g += '<text id="reg-an" x="390" y="170" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2430"></text>';
+    // bubble
+    g += '<path d="M160,24 H620 Q630,24 630,34 V126 Q630,136 620,136 H160 Q150,136 150,126 V92 L124,80 L150,70 V34 Q150,24 160,24 Z" fill="#fff" stroke="#5b6475" stroke-width="2"/>';
+    g += '<g id="reg-txt-a"><text x="390" y="70" text-anchor="middle" font-size="25" fill="#1f2430"></text><text x="390" y="108" text-anchor="middle" font-size="25" fill="#1f2430"></text></g>';
+    g += '<g id="reg-txt-b"><text x="390" y="70" text-anchor="middle" font-size="25" fill="#1f2430"></text><text x="390" y="108" text-anchor="middle" font-size="25" fill="#1f2430"></text></g>';
+    // scale
+    g += '<path d="M' + X0 + ',212 H' + X1 + '" stroke="#8a94a8" stroke-width="6" stroke-linecap="round"/>';
+    F.forEach(function (f, i) {
+      var x = X0 + (X1 - X0) * i / (F.length - 1);
+      // labels alternate between two rows so they can be large enough for phone screens
+      g += '<circle cx="' + x + '" cy="212" r="7" fill="#8a94a8"/><text x="' + x + '" y="' + (i % 2 ? 274 : 248) + '" text-anchor="middle" font-size="20" fill="#1f2430">' + f[0] + "</text>";
+    });
+    g += '<text x="' + X0 + '" y="304" font-size="18" font-weight="700" fill="#b8681a">◀ niedrig</text><text x="320" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#b8681a">Stilhöhe</text><text x="' + X1 + '" y="304" text-anchor="end" font-size="18" font-weight="700" fill="#b8681a">hoch ▶</text>';
+    g += '<polygon id="reg-mark" points="-12,-26 12,-26 0,-6" fill="#c94040"/>';
+    $("#reg-svg-host").innerHTML = svgEl("0 0 640 320", g, "Animation: derselbe Satz in fünf Stilschichten von derb bis gehoben; ein Zeiger wandert auf einer Skala der Stilhöhe von niedrig nach hoch");
+    var mark = $("#reg-mark"), an = $("#reg-an"), A = $("#reg-txt-a"), Bg = $("#reg-txt-b"), cap = $("#reg-cap"), slider = $("#reg-t"), btn = $("#reg-play"), steps = $("#reg-steps");
+    function setTxt(grp, f, op) { var t = $$("text", grp); t[0].textContent = f[2]; t[1].textContent = f[3]; grp.setAttribute("opacity", op.toFixed(2)); }
+    F.forEach(function (f, i) {
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.textContent = f[0];
+      b.addEventListener("click", function () { stop(); T = i * (HOLD + MOVE) / TOTAL; show(T); });
+      li.appendChild(b); steps.appendChild(li);
+    });
+    var stepBtns = $$("button", steps);
+    function frame(t) {
+      var u = Math.max(0, Math.min(1, t)) * TOTAL, i = 0;
+      while (i < F.length - 1 && u > HOLD + MOVE) { u -= HOLD + MOVE; i++; }
+      var k = 0;
+      if (u > HOLD && i < F.length - 1) { k = (u - HOLD) / MOVE; k = k * k * (3 - 2 * k); }
+      var pos = (i + k) / (F.length - 1);
+      mark.setAttribute("transform", "translate(" + (X0 + (X1 - X0) * pos).toFixed(1) + " 212)");
+      setTxt(A, F[i], 1 - k);
+      setTxt(Bg, F[Math.min(i + 1, F.length - 1)], k);
+      return k > 0.5 ? i + 1 : i;
+    }
+    var shown = -1;
+    function show(t) {
+      var s = frame(t);
+      if (s !== shown) {
+        shown = s; an.textContent = "passt zu: " + F[s][1];
+        stepBtns.forEach(function (b, j) { b.classList.toggle("now", j === s); });
+        cap.textContent = (s + 1) + " von " + F.length + " · „" + F[s][2] + " " + F[s][3] + "“ – " + F[s][4];
+      }
+      slider.value = Math.round(t * 1000);
+    }
+    // print: all five versions side by side (static end image)
+    var grid = $("#reg-grid");
+    F.forEach(function (f) {
+      var d = document.createElement("div");
+      d.innerHTML = "<b>" + f[0] + "</b>passt zu: " + f[1] + "<br>„" + f[2] + " " + f[3] + "“";
+      grid.appendChild(d);
+    });
+    var T = 0, playing = false, last = 0;
+    function stop() { playing = false; btn.textContent = T > 0 && T < 1 ? "▶ Weiter" : "▶ Start"; }
+    function tick(now) {
+      if (!playing) return;
+      var dt = now - last; last = now;
+      T = Math.min(1, T + dt / DUR);
+      show(T);
+      if (T >= 1) { playing = false; btn.textContent = "▶ Start"; return; }
+      requestAnimationFrame(tick);
+    }
+    btn.addEventListener("click", function () {
+      if (playing) { playing = false; btn.textContent = "▶ Weiter"; return; }
+      if (T >= 1) T = 0;
+      if (REDUCE) {
+        // reduced motion: jump to the next style level instead of fading
+        var next = shown >= F.length - 1 ? 0 : shown + 1;
+        T = next * (HOLD + MOVE) / TOTAL; show(T); return;
+      }
+      playing = true; btn.textContent = "⏸ Pause"; last = performance.now(); requestAnimationFrame(tick);
+    });
+    slider.addEventListener("input", function () { playing = false; btn.textContent = "▶ Weiter"; T = slider.value / 1000; show(T); });
+    show(0);
+  })();
+
+  // ---------- section 5: chat hotspots ----------
+  (function () {
+    var T = {
+      klein: "<strong>1 · Kleinschreibung und Abkürzung:</strong> „ha“ für Hausaufgaben, alles klein – schnell getippt. „??“ verstärkt die Frage wie eine fragende Stimme.",
+      emoji: "<strong>2 · Emoji:</strong> Das verlegene Lachen ersetzt Mimik. Ohne Gesicht und Stimme zeigt es, wie die Nachricht gemeint ist.",
+      abk: "<strong>3 · Mehrfachzeichen und Abkürzung:</strong> „!!!“ zeigt Begeisterung, „vllt“ steht für „vielleicht“.",
+      kurz: "<strong>4 · Kurze Sätze ohne Verb:</strong> „kein ding“ ist wie gesprochen – ein Gespräch in Schriftform."
+    };
+    var info = $("#chat-info");
+    printInfos(info, ["klein", "emoji", "abk", "kurz"].map(function (k) { return T[k]; }));
+    $$("#chat .hs").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#chat .hs").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        info.innerHTML = T[b.dataset.k];
+      });
+    });
+  })();
+
+  // ---------- section 6: anglicism switch ----------
+  (function () {
+    var info = $("#ang-info");
+    $$("#ang-chooser button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#ang-chooser button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        $$("#aushang .w").forEach(function (w) { w.textContent = w.dataset[b.dataset.v]; });
+        info.textContent = b.dataset.v === "de"
+          ? "Auf Deutsch: Event → Fest, Location → Veranstaltungsort, Tickets → Eintrittskarten, Dresscode → Kleiderordnung, posten → veröffentlichen. Verständlich für alle – aber auch etwas länger."
+          : "Mit Anglizismen: kurz und modern. Jugendliche verstehen das sofort, manche Großeltern vielleicht nicht.";
+      });
+    });
+  })();
+
+  // ---------- section 7: three headlines ----------
+  (function () {
+    var titel = $("#hl-titel"), info = $("#hl-info");
+    $$("#hl-chooser button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#hl-chooser button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        titel.textContent = b.dataset.t; info.innerHTML = b.dataset.info;
+      });
+      // print: all three headlines with their effect
+      var p = document.createElement("p"); p.innerHTML = b.textContent + ": „" + b.dataset.t + "“ – " + b.dataset.info; $("#hl-print").appendChild(p);
+    });
+  })();
+
+  // ---------- checklist ----------
+  (function () {
+    var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "sprachgebrauch-check-kl9", saved = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+    boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+    function update() {
+      var state = [], done = 0;
+      boxes.forEach(function (b) { state.push(b.checked); if (b.checked) done++; });
+      bar.style.width = (done / boxes.length * 100) + "%";
+      ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super, du bist bereit! 🎉" : "");
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    update();
+  })();
+})();
+</script>
+<script>
+  // section exercises with instant feedback (pattern from deutsch/medien)
+  (function () {
+    // Choice exercises: labels per container (data-labels, split at "|"); answer is data-answer (label text). First attempt counts.
+    function choiceExercise(rootId, scoreId) {
+      var root = document.getElementById(rootId);
+      var items = root.querySelectorAll(".sort-item");
+      var score = document.getElementById(scoreId);
+      function updateScore() {
+        var done = 0, right = 0;
+        items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+        score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+      }
+      items.forEach(function (it) {
+        var box = it.querySelector(".sort-btns");
+        var labels = (it.dataset.labels || root.dataset.labels).split("|");
+        labels.forEach(function (l) {
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () {
+            var ok = l === it.dataset.answer;
+            box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+            b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+            if (it.dataset.ok === undefined) { it.dataset.ok = ok ? "1" : "0"; }
+            if (ok) it.classList.add("done");
+            updateScore();
+          });
+          box.appendChild(b);
+        });
+      });
+      // print: solutions collected at the end of the exercise (not under the item)
+      var sammel = document.createElement("p");
+      sammel.className = "print-only sol-sammel";
+      var parts = [];
+      items.forEach(function (it) {
+        var m = it.querySelector("p").textContent.match(/^([a-z])\)/);
+        parts.push((m ? m[1] + ") " : "") + it.dataset.answer);
+      });
+      sammel.innerHTML = "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> ";
+      sammel.appendChild(document.createTextNode(parts.join(" · ")));
+      root.appendChild(sammel);
+      addReset(root, function () {
+        items.forEach(function (it) {
+          it.classList.remove("done"); delete it.dataset.ok;
+          it.querySelectorAll(".sort-btns button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+        });
+        updateScore();
+      });
+    }
+    function addReset(root, fn) {
+      var r = document.createElement("button");
+      r.type = "button"; r.className = "btn no-print reset"; r.textContent = "Von vorn beginnen";
+      r.addEventListener("click", fn);
+      root.appendChild(r);
+    }
+    ["var", "dia", "nh", "fach", "jw", "reg", "ang", "dig", "wandel", "wirk", "gen", "rat"]
+      .forEach(function (n) { choiceExercise(n + "-ex", n + "-score"); });
+
+    // Cloze with dropdown gaps: green/red per gap, empty gap stays neutral, solution once all gaps are right
+    function clozeExercise(rootId, scoreId) {
+      var root = document.getElementById(rootId);
+      var sels = root.querySelectorAll("select");
+      var score = document.getElementById(scoreId);
+      function update() {
+        var right = 0;
+        sels.forEach(function (s) {
+          var ok = s.value === s.dataset.answer;
+          s.classList.toggle("ok", s.value !== "" && ok);
+          s.classList.toggle("bad", s.value !== "" && !ok);
+          if (ok) right++;
+        });
+        root.classList.toggle("done", right === sels.length);
+        score.textContent = right + " von " + sels.length + " Lücken richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+      }
+      sels.forEach(function (s) {
+        s.addEventListener("change", update);
+        // print: the options of each gap as boxes, so the gap has exactly one right answer on paper too
+        var o = document.createElement("span");
+        o.className = "gap-opts";
+        o.textContent = "(" + [].slice.call(s.options).filter(function (x) { return x.value !== ""; }).map(function (x) { return "☐ " + x.text; }).join("  ") + ")";
+        s.nextElementSibling.after(o);
+      });
+      var sol = root.querySelector(".sol");
+      var sammel = document.createElement("p");
+      sammel.className = "print-only sol-sammel";
+      sammel.innerHTML = sol.innerHTML;
+      root.appendChild(sammel);
+      addReset(root, function () { sels.forEach(function (s) { s.value = ""; }); update(); });
+      update();
+    }
+    clozeExercise("angl-cloze", "angl-score");
+  })();
+</script>
+</body>
+</html>
