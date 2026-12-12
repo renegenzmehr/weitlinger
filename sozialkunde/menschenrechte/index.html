@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menschenrechte</title>
+<style>
+  :root {
+    --bg: #f4f8f8; --card: #ffffff; --text: #1f2430; --muted: #566170;
+    --accent: #0e7479; --accent-soft: #dff2f2;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --violet: #6b4fa3; --violet-soft: #eee8f7;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #d9e2e3;
+    --line: #9fb3b5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121a1c; --card: #1b2427; --text: #e6eaec; --muted: #9fabb2;
+      --accent: #4fc4c4; --accent-soft: #16343a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --violet: #b9a2ec; --violet-soft: #2a2340;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2f3d41;
+      --line: #4d6266;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #0a4f54, #0e7479 60%, #23897a); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { section { padding: 1.1rem .9rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  q { font-style: italic; }
+  blockquote { margin: .8rem 0; padding: .7rem 1rem; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 8px; }
+  blockquote p { margin: .2rem 0; }
+  .goals li { margin: .35rem 0; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* choice exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1a1c; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* gap text */
+  .gaptext p { line-height: 2.3; margin: .4rem 0; }
+  .gaptext select { font: inherit; font-size: .95rem; max-width: 100%; padding: .1rem .3rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--card); color: var(--text); }
+  .gaptext select.ok { border-color: var(--green); background: var(--green-soft); }
+  .gaptext select.bad { border-color: var(--red); background: var(--red-soft); }
+
+  /* figures */
+  .figwrap { margin: .6rem 0; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .fig text { fill: var(--text); font: 600 14px system-ui, sans-serif; }
+  .fig .small { font: 500 12.5px system-ui, sans-serif; fill: var(--muted); }
+  .fig .mid { text-anchor: middle; }
+  .fig [role="button"] { cursor: pointer; outline: none; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .infobox p { margin: .2rem 0; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-ctl output { font-weight: 800; color: var(--accent); min-width: 3.2em; }
+  .print-only { display: none; }
+
+  /* democracy cards (flip on tap) */
+  .demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .7rem; margin: .8rem 0; }
+  .demo button { font: inherit; text-align: left; cursor: pointer; color: var(--text); background: var(--bg); border: 2px solid var(--border);
+                 border-top: 5px solid var(--accent); border-radius: 12px; padding: .7rem .9rem; }
+  .demo button b { display: block; color: var(--accent); }
+  .demo button small { color: var(--muted); }
+  .demo button .ohne { display: none; margin-top: .4rem; padding-top: .4rem; border-top: 1px dashed var(--line); }
+  .demo button[aria-expanded="true"] { border-color: var(--orange); background: var(--orange-soft); }
+  .demo button[aria-expanded="true"] .ohne { display: block; }
+  .demo button[aria-expanded="true"] .hint { display: none; }
+  .demo .hint { display: block; margin-top: .3rem; font-size: .85rem; color: var(--muted); }
+
+  /* timeline */
+  .tl-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { .tl-layout { grid-template-columns: 1fr; } }
+  .tl svg { max-width: 430px; }
+  .tl .axis { stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+  .tl .axis-done { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+  .tl .ev circle { fill: var(--card); stroke: var(--line); stroke-width: 2.5; }
+  .tl .ev.on circle { fill: var(--accent-soft); stroke: var(--accent); }
+  .tl .ev.sel circle { stroke: var(--orange); stroke-width: 4; }
+  .tl .ev .emo { font: 14px system-ui, sans-serif; }
+  .tl .ev .t { fill: var(--muted); font: 700 13px system-ui, sans-serif; }
+  .tl .ev:not(.on) .ttl { fill: var(--muted); }
+  .tl .you { fill: var(--orange); stroke: var(--card); stroke-width: 3; }
+  .tl .you, .tl .axis, .tl .axis-done { pointer-events: none; }
+  .tl .era { fill: var(--muted); font: 600 11px system-ui, sans-serif; }
+
+  /* AEMR article cards */
+  .arts { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .arts button { font: inherit; font-size: .92rem; font-weight: 700; padding: .35rem .7rem; border-radius: 10px; cursor: pointer;
+                 border: 2px solid var(--border); background: var(--bg); color: var(--text); }
+  .arts button.g1 { border-left: 6px solid var(--accent); }
+  .arts button.g2 { border-left: 6px solid var(--orange); }
+  .arts button.g0 { border-left: 6px solid var(--violet); }
+  .arts button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; }
+  .legend span::before { content: ""; display: inline-block; width: 1.2rem; height: .8rem; margin-right: .4rem; vertical-align: middle; border-radius: 3px; }
+  .legend .l0::before { background: var(--violet); } .legend .l1::before { background: var(--accent); } .legend .l2::before { background: var(--orange); }
+
+  /* generations */
+  .gen svg { max-width: 520px; }
+  .gen .step rect { stroke-width: 2.5; }
+  .gen .step.s1 rect { fill: var(--accent-soft); stroke: var(--accent); }
+  .gen .step.s2 rect { fill: var(--orange-soft); stroke: var(--orange); }
+  .gen .step.s3 rect { fill: var(--violet-soft); stroke: var(--violet); }
+  .gen .step.sel rect { stroke-width: 5; }
+
+  /* violations */
+  .viol { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .9rem; margin: .9rem 0; }
+  .viol .card { border-top: 5px solid var(--orange); }
+  .viol .zahl { font-size: 1.5rem; font-weight: 800; color: var(--orange); line-height: 1.2; }
+  .viol .recht { font-size: .9rem; margin-top: .4rem; padding-top: .4rem; border-top: 1px dashed var(--border); }
+
+  /* protection system */
+  .schutz svg { max-width: 560px; }
+  .schutz .band { stroke: var(--line); stroke-width: 1.5; }
+  .schutz .band.un { fill: var(--accent-soft); }
+  .schutz .band.eu { fill: var(--violet-soft); }
+  .schutz .band.de { fill: var(--green-soft); }
+  .schutz .band.ngo { fill: var(--orange-soft); stroke: var(--orange); stroke-dasharray: 6 4; }
+  .schutz .sm { font: 600 12.5px system-ui, sans-serif; }
+  .schutz .lvl { font: 800 13px system-ui, sans-serif; fill: var(--muted); }
+  .schutz .node rect { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .schutz .node.n rect { stroke: var(--orange); }
+  .schutz .node.sel rect { stroke-width: 5; fill: var(--bg); }
+  .schutz .arr { stroke: var(--text); stroke-width: 2; fill: none; stroke-dasharray: 5 4; }
+  .schutz .ah { fill: var(--text); }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    nav, footer, .no-print { display: none !important; }
+    main { padding-bottom: 0; }
+    #quellen { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    #quellen ul { margin-bottom: 0; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .card, blockquote, .demo button { break-inside: avoid; }
+    .print-only { display: block !important; }
+    /* animation and click info: final state on paper */
+    .infobox, .anim-ctl, .arts { display: none !important; }
+    .tl .ev circle { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 2.5 !important; }
+    .tl .ev .ttl { fill: var(--text) !important; }
+    .tl .axis-done { display: none; }
+    .tl .axis { stroke: var(--accent); }
+    .tl .you { display: none; }
+    .tl-layout { grid-template-columns: 1fr; }
+    .tl svg { max-width: 10cm; }
+    .gen svg, .schutz svg { max-width: 12cm; }
+    .demo button .ohne { display: block !important; }
+    .demo .hint { display: none !important; }
+    /* long print tables and the two argument cards may split between rows instead of leaving half-empty pages */
+    #tl-print table, #art-print table, #schutz-print table, #universell .card { break-inside: auto; }
+    #tl-print tr, #art-print tr, #schutz-print tr, #universell li { break-inside: avoid; }
+    /* druck-uebungen:start */
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only, small.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .gaptext select, .gaptext .score, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-sort { counter-reset: pr-item; }
+    .pr-sort .sort-item { counter-increment: pr-item; }
+    .pr-sort .sort-item > p::before { content: counter(pr-item) ". "; font-weight: 700; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    /* druck-uebungen:end */
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Sozialkunde</a> › <span>Menschenrechte</span></div>
+  <h1>🕊️ Menschenrechte</h1>
+  <p>Sozialkunde · Klasse 9 · Allgemeine Erklärung, Generationen, Kinderrechte, universeller Anspruch, Verletzungen weltweit, Schutz</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#idee">1 Idee</a>
+  <a href="#zeitleiste">2 Zeitleiste</a>
+  <a href="#aemr">3 AEMR</a>
+  <a href="#generationen">4 Generationen</a>
+  <a href="#kinder">5 Kinderrechte</a>
+  <a href="#universell">6 Für alle?</a>
+  <a href="#verletzungen">7 Verletzungen</a>
+  <a href="#schutz">8 Schutz</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Lehrplan Sozialkunde für Sachsen-Anhalt sieht für Klasse 9/10 den Schwerpunkt <strong>„Verletzungen von Menschenrechten untersuchen“</strong> vor. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>⚖️ die <strong>Bedeutung der Menschen- und Grundrechte für die Demokratie</strong> herausarbeiten → <a href="#idee">Abschnitt 1</a></li>
+    <li>📜 erklären, woher die Menschenrechte kommen und was in der <strong>Allgemeinen Erklärung der Menschenrechte</strong> steht → <a href="#zeitleiste">Abschnitt 2</a>, <a href="#aemr">3</a>, <a href="#generationen">4</a> und <a href="#kinder">5</a></li>
+    <li>🌍 den <strong>universellen Geltungsanspruch</strong> der Menschenrechte und die Kritik daran darstellen → <a href="#universell">Abschnitt 6</a></li>
+    <li>🔎 <strong>Menschenrechtsverletzungen weltweit</strong> an Beispielen erschließen → <a href="#verletzungen">Abschnitt 7</a></li>
+    <li>🛡️ <strong>Möglichkeiten und Grenzen nationaler und internationaler Organisationen</strong> beurteilen und das Wirken von Menschenrechtsorganisationen an Fällen darstellen → <a href="#schutz">Abschnitt 8</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit der Seite</strong>Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Personen in den Übungsfällen sind erfunden. Echte Zahlen stammen aus Berichten der Vereinten Nationen und von Amnesty International (siehe Quellen) und tragen immer ihren Stand. Ganz unten prüfst du mit der Checkliste, was du schon kannst.</div>
+  <div class="box"><strong class="label">🔗 Schon auf anderen Lernseiten</strong>Die Grundrechte des Grundgesetzes (Art. 1–19) und den Unterschied zwischen Menschenrechten und Bürgerrechten findest du auf der Seite <a href="../wahlen/#grundgesetz">Wahlen und Grundgesetz, Abschnitt 7</a>. Warum jeder Mensch eine Würde hat, fragt die <strong>Ethik</strong> philosophisch: Kants Pflichtethik auf <a href="../../ethik/verantwortung/#modelle">Verantwortung und Gewissen, Abschnitt 2</a> und Nussbaums „menschenwürdiges Leben“ auf <a href="../../ethik/glueck-freundschaft/#nussbaum">Glück, Freundschaft und Beziehungen</a>. Hier geht es um die <strong>politische</strong> Seite: Wer garantiert die Rechte, wo werden sie verletzt, wer schützt sie?</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Fachbegriffe zuordnen, Fälle einem Artikel der AEMR zuordnen, richtig oder falsch, wer schützt die Menschenrechte, Bedeutung für die Demokratie erklären, universellen Anspruch beurteilen (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 IDEE ============ -->
+<section id="idee">
+  <h2><span class="num">1</span> Was sind Menschenrechte – und was haben sie mit Demokratie zu tun?</h2>
+  <p><strong>Menschenrechte</strong> sind Rechte, die jeder Mensch hat – einfach, weil er ein Mensch ist. Niemand muss sie sich verdienen, kein Staat verleiht sie. Die Allgemeine Erklärung der Menschenrechte beginnt so:</p>
+  <blockquote><p><q>Alle Menschen sind frei und gleich an Würde und Rechten geboren. Sie sind mit Vernunft und Gewissen begabt und sollen einander im Geiste der Brüderlichkeit begegnen.</q></p><p class="gg">Allgemeine Erklärung der Menschenrechte (AEMR), Artikel 1</p></blockquote>
+  <p>Das Grundgesetz stellt denselben Gedanken an seinen Anfang:</p>
+  <blockquote><p><q>Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.</q></p><p><q>Das Deutsche Volk bekennt sich darum zu unverletzlichen und unveräußerlichen Menschenrechten als Grundlage jeder menschlichen Gemeinschaft, des Friedens und der Gerechtigkeit in der Welt.</q></p><p class="gg">Grundgesetz, Art. 1 Abs. 1 und 2</p></blockquote>
+
+  <h3>Vier Merkmale</h3>
+  <div class="grid">
+    <div class="card"><h4>👶 angeboren</h4><p>Man hat sie von Geburt an („frei und gleich an Würde und Rechten <em>geboren</em>“).</p></div>
+    <div class="card"><h4>🌍 universell</h4><p>Sie gelten für <strong>alle</strong> Menschen, überall auf der Welt – egal, wo jemand lebt, woher er kommt oder woran er glaubt.</p></div>
+    <div class="card"><h4>🔒 unveräußerlich</h4><p>Man kann sie nicht verkaufen, verschenken oder aufgeben, und niemand darf sie einem ganz wegnehmen.</p></div>
+    <div class="card"><h4>🧩 unteilbar</h4><p>Die Rechte gehören zusammen. Ein Staat darf sich nicht nur die Rechte heraussuchen, die ihm passen.</p></div>
+  </div>
+  <p><strong>Menschenrechte und Grundrechte:</strong> Menschenrechte stehen in internationalen Erklärungen und Verträgen. Schreibt ein Staat sie in seine Verfassung, heißen sie dort <strong>Grundrechte</strong> – in Deutschland Art. 1–19 GG. Grundrechte kannst du vor deutschen Gerichten einklagen. Mehr dazu: <a href="../wahlen/#grundgesetz">Wahlen und Grundgesetz, Abschnitt 7</a>.</p>
+
+  <h3>Ohne diese Rechte keine Demokratie</h3>
+  <p class="no-print">Tippe auf eine Karte: Was wäre, wenn es dieses Recht nicht gäbe?</p>
+  <div class="demo" id="demo">
+    <button type="button" aria-expanded="false"><b>🗣️ Meinungs- und Pressefreiheit</b><small>AEMR Art. 19 · GG Art. 5</small><span class="hint">Was wäre ohne? Antippen</span><span class="ohne">Ohne sie dürfte niemand die Regierung kritisieren. Vor einer Wahl wüsstest du nicht, was wirklich passiert.</span></button>
+    <button type="button" aria-expanded="false"><b>✊ Versammlungsfreiheit</b><small>AEMR Art. 20 · GG Art. 8</small><span class="hint">Was wäre ohne? Antippen</span><span class="ohne">Ohne sie könnten Bürgerinnen und Bürger nicht gemeinsam und friedlich für ihre Anliegen auf die Straße gehen.</span></button>
+    <button type="button" aria-expanded="false"><b>🗳️ Wahlrecht</b><small>AEMR Art. 21 · GG Art. 38</small><span class="hint">Was wäre ohne? Antippen</span><span class="ohne">Ohne freie und geheime Wahlen könnte das Volk eine Regierung nicht abwählen. Die Macht ginge nicht mehr vom Volk aus.</span></button>
+    <button type="button" aria-expanded="false"><b>⚖️ Gleichheit vor dem Gesetz</b><small>AEMR Art. 7 · GG Art. 3</small><span class="hint">Was wäre ohne? Antippen</span><span class="ohne">Ohne sie könnten Gesetze einzelne Gruppen benachteiligen, und Minderheiten hätten keinen Schutz.</span></button>
+    <button type="button" aria-expanded="false"><b>🏛️ Weg zu einem unabhängigen Gericht</b><small>AEMR Art. 8 und 10 · GG Art. 19</small><span class="hint">Was wäre ohne? Antippen</span><span class="ohne">Ohne ihn könnte der Staat Rechte verletzen, und niemand könnte ihn stoppen. Gerichte kontrollieren die Macht.</span></button>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Menschenrechte sind <strong>angeboren, universell, unveräußerlich und unteilbar</strong>. Sie sind die Grundlage der Demokratie: Ohne freie Meinung, freie Versammlung, freie Wahlen und unabhängige Gerichte kann das Volk nicht mitbestimmen und die Macht nicht kontrollieren.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf „richtig“ oder „falsch“. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="rf-score" data-opts="richtig|falsch">
+    <div class="sort-item" data-answer="richtig"><p>a) Menschenrechte hat jeder Mensch, weil er ein Mensch ist.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – man muss sie sich nicht verdienen; sie sind angeboren.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Menschenrechte bekommt man erst, wenn man volljährig ist.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – sie gelten von Geburt an. Für Kinder gibt es sogar zusätzlich eine eigene Konvention (Abschnitt 5).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Menschenrechte gelten nur für die Staatsangehörigen des eigenen Landes.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – sie sind universell und gelten für alle Menschen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Ohne Meinungs- und Versammlungsfreiheit könnten Bürger die Regierung kaum kritisieren.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – genau deshalb sind diese Rechte für die Demokratie so wichtig.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Im Grundgesetz heißen die festgeschriebenen Menschenrechte Grundrechte.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – Art. 1–19 GG. Sie binden Gesetzgebung, Regierung und Gerichte.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Wer eine Straftat begeht, verliert damit alle Menschenrechte.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – auch Gefangene haben Menschenrechte. Zum Beispiel darf niemand gefoltert werden (AEMR Art. 5).</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 ZEITLEISTE ============ -->
+<section id="zeitleiste">
+  <h2><span class="num">2</span> Der lange Weg der Menschenrechte</h2>
+  <p>Die Idee ist alt, aber erst nach dem Zweiten Weltkrieg haben sich fast alle Staaten der Welt auf gemeinsame Menschenrechte geeinigt. Die AEMR nennt den Grund schon in ihrer Einleitung: <q>da die Nichtanerkennung und Verachtung der Menschenrechte zu Akten der Barbarei geführt haben, die das Gewissen der Menschheit mit Empörung erfüllen</q>.</p>
+  <p class="no-print">Starte die Animation oder zieh am Schieber: Der orange Punkt wandert durch die Geschichte, die Meilensteine leuchten auf. Tippe auf einen Meilenstein für mehr Infos.</p>
+  <div class="tl-layout tl" id="tl">
+    <div>
+      <div class="figwrap">
+        <svg class="fig" id="tl-svg" viewBox="0 0 360 620" role="img" aria-labelledby="tl-title">
+          <title id="tl-title">Zeitleiste der Menschenrechte von 1776 bis 2006 mit dreizehn Meilensteinen</title>
+          <line class="axis" x1="70" y1="20" x2="70" y2="600"/>
+          <line class="axis-done" id="tl-done" x1="70" y1="20" x2="70" y2="20"/>
+          <g id="tl-evs"></g>
+          <circle class="you" id="tl-you" cx="70" cy="20" r="8"/>
+        </svg>
+      </div>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn primary" id="tl-play">▶ Start</button>
+        <input type="range" id="tl-t" min="0" max="1000" value="0" aria-label="Zeit">
+        <output id="tl-year" for="tl-t">1776</output>
+      </div>
+    </div>
+    <div>
+      <div class="infobox" id="tl-count" aria-live="polite"><p><strong>Meilensteine erreicht: <span id="tl-cnt">0</span> von 13</strong></p><p id="tl-last" class="gg">Starte die Zeitreise.</p></div>
+      <div class="infobox" id="tl-info" style="margin-top:.8rem" aria-live="polite"><p><em>Tippe auf einen Meilenstein.</em></p></div>
+    </div>
+  </div>
+  <div class="print-only" id="tl-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Erste Menschenrechtserklärungen gab es <strong>1776</strong> (Virginia) und <strong>1789</strong> (Frankreich). Weltweit vereinbart wurden die Menschenrechte erst nach dem Zweiten Weltkrieg: UN-Charta <strong>1945</strong>, Allgemeine Erklärung der Menschenrechte <strong>1948</strong>.</div>
+
+  <h3>🎯 Übung: Wann war das?</h3>
+  <p class="no-print">Tippe bei jedem Ereignis auf das richtige Jahr. <span class="score" id="zl-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="zl-score">
+    <div class="sort-item" data-opts="1945|1948|1966" data-answer="1945"><p>a) Die Vereinten Nationen werden gegründet (UN-Charta).</p><div class="sort-btns no-print"></div><div class="sol">1945 – kurz nach dem Ende des Zweiten Weltkriegs.</div></div>
+    <div class="sort-item" data-opts="1979|1989|1999" data-answer="1989"><p>b) Die UN-Generalversammlung beschließt die Kinderrechtskonvention.</p><div class="sort-btns no-print"></div><div class="sol">1989 – am 20. November. Deutschland ratifizierte sie 1992.</div></div>
+    <div class="sort-item" data-opts="1689|1789|1889" data-answer="1789"><p>c) In Frankreich wird die Erklärung der Menschen- und Bürgerrechte verkündet.</p><div class="sort-btns no-print"></div><div class="sol">1789 – im Jahr der Französischen Revolution.</div></div>
+    <div class="sort-item" data-opts="1993|2006|2016" data-answer="2006"><p>d) Der UN-Menschenrechtsrat in Genf wird gegründet.</p><div class="sort-btns no-print"></div><div class="sol">2006 – er löste die frühere UN-Menschenrechtskommission ab.</div></div>
+    <div class="sort-item" data-opts="1950|1957|1990" data-answer="1950"><p>e) Die Staaten des Europarats unterzeichnen in Rom die Europäische Menschenrechtskonvention.</p><div class="sort-btns no-print"></div><div class="sol">1950 – sie trat 1953 in Kraft.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 AEMR ============ -->
+<section id="aemr">
+  <h2><span class="num">3</span> Die Allgemeine Erklärung der Menschenrechte (AEMR)</h2>
+  <div class="grid">
+    <div class="card"><h4>📅 Wann und wo?</h4><p>Am <strong>10. Dezember 1948</strong> in Paris, verkündet von der Generalversammlung der Vereinten Nationen. Deshalb ist der 10. Dezember der <strong>Tag der Menschenrechte</strong>.</p></div>
+    <div class="card"><h4>🗳️ Wer stimmte zu?</h4><p><strong>48 Staaten</strong> stimmten mit Ja, <strong>8</strong> enthielten sich, kein Staat stimmte dagegen. Den Text hatte die UN-Menschenrechtskommission unter Vorsitz von <strong>Eleanor Roosevelt</strong> erarbeitet.</p></div>
+    <div class="card"><h4>📏 Wie verbindlich?</h4><p>Die AEMR ist eine <strong>Erklärung</strong>, kein Vertrag. Sie ist rechtlich nicht bindend, man kann sich vor Gericht nicht direkt auf sie berufen. Aber viele Verfassungen und Verträge bauen auf ihr auf – zum Beispiel die beiden <strong>UN-Pakte von 1966</strong> und die Europäische Menschenrechtskonvention.</p></div>
+  </div>
+
+  <h3>17 der 30 Artikel – tippe auf einen Artikel</h3>
+  <div class="legend"><span class="l0">Grundsätze</span><span class="l1">Freiheits- und Beteiligungsrechte</span><span class="l2">wirtschaftliche, soziale und kulturelle Rechte</span></div>
+  <div class="arts no-print" id="arts" role="group" aria-label="Artikel der AEMR"></div>
+  <div class="infobox" id="art-info" aria-live="polite"><p><em>Tippe auf einen Artikel – dann erscheint sein Wortlaut.</em></p></div>
+  <div class="print-only" id="art-print"></div>
+  <p class="gg">Wortlaut nach der deutschen Übersetzung der Vereinten Nationen (Deutscher Übersetzungsdienst, New York), in der Rechtschreibung von damals. „…“ = gekürzt.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die AEMR vom <strong>10. Dezember 1948</strong> hat 30 Artikel. Sie ist das gemeinsame Ideal aller Staaten, aber rechtlich nicht bindend. Verbindlich wurden viele Rechte erst durch Verträge wie die UN-Pakte von 1966.</div>
+
+  <h3>🎯 Übung: Welcher Artikel passt?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe bei jedem Fall auf den Artikel der AEMR, um den es geht. Ein Artikel bleibt übrig. <span class="score" id="ae-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="ae-score" data-opts="Art. 9 Festnahme|Art. 12 Privatleben|Art. 18 Religion|Art. 19 Meinung|Art. 20 Versammlung|Art. 24 Freizeit|Art. 26 Bildung">
+    <div class="sort-item" data-answer="Art. 19 Meinung"><p>a) Jonas schreibt im Schülerblog, dass er die neue Handyregel seiner Schule schlecht findet.</p><div class="sort-btns no-print"></div><div class="sol">Art. 19 – Meinungsfreiheit und freie Meinungsäußerung, auch über Medien.</div></div>
+    <div class="sort-item" data-answer="Art. 20 Versammlung"><p>b) Lea geht jeden Freitag mit anderen friedlich für mehr Radwege auf die Straße.</p><div class="sort-btns no-print"></div><div class="sol">Art. 20 – das Recht, sich friedlich zu versammeln.</div></div>
+    <div class="sort-item" data-answer="Art. 26 Bildung"><p>c) In einem Land dürfen Mädchen nach der 6. Klasse nicht mehr zur Schule gehen.</p><div class="sort-btns no-print"></div><div class="sol">Art. 26 – <q>Jeder hat das Recht auf Bildung.</q> Zusätzlich verbietet Art. 2 Unterschiede nach dem Geschlecht.</div></div>
+    <div class="sort-item" data-answer="Art. 12 Privatleben"><p>d) Ein Vermieter öffnet heimlich die Briefe seiner Mieterin.</p><div class="sort-btns no-print"></div><div class="sol">Art. 12 – Schutz vor Eingriffen in Privatleben, Wohnung und Schriftverkehr.</div></div>
+    <div class="sort-item" data-answer="Art. 18 Religion"><p>e) Familie Yilmaz feiert das Zuckerfest, Familie Krause geht sonntags zum Gottesdienst.</p><div class="sort-btns no-print"></div><div class="sol">Art. 18 – Gedanken-, Gewissens- und Religionsfreiheit.</div></div>
+    <div class="sort-item" data-answer="Art. 24 Freizeit"><p>f) Ein Betrieb verlangt, dass seine Azubis ohne Urlaub durcharbeiten.</p><div class="sort-btns no-print"></div><div class="sol">Art. 24 – Recht auf Erholung und Freizeit, Begrenzung der Arbeitszeit, bezahlter Urlaub.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Lückentext zur AEMR</h3>
+  <p class="no-print">Wähle in jeder Lücke das passende Wort. Grün = richtig, rot = noch einmal versuchen. <span class="score" id="ag-score" aria-live="polite"></span></p>
+  <div class="gaptext" id="ag-gap" data-score="ag-score">
+    <p>Die Allgemeine Erklärung der Menschenrechte wurde am 10. Dezember 1948 in
+      <select data-ok="Paris" aria-label="Lücke 1"><option value="">…</option><option>Genf</option><option>Paris</option><option>Rom</option></select>
+      verkündet. Den Text hatte eine Kommission unter Vorsitz von
+      <select data-ok="Eleanor Roosevelt" aria-label="Lücke 2"><option value="">…</option><option>Eleanor Roosevelt</option><option>Olympe de Gouges</option><option>Peter Benenson</option></select>
+      erarbeitet. 48 Staaten stimmten zu, acht enthielten sich. Gegenstimmen gab es
+      <select data-ok="keine" aria-label="Lücke 3"><option value="">…</option><option>zehn</option><option>eine</option><option>keine</option></select>.</p>
+    <p>Die Erklärung ist kein Vertrag. Sie ist deshalb rechtlich
+      <select data-ok="nicht bindend" aria-label="Lücke 4"><option value="">…</option><option>nicht bindend</option><option>überall einklagbar</option><option>nur in Europa gültig</option></select>.
+      Verbindlich wurden viele Rechte erst durch die beiden UN-Pakte von
+      <select data-ok="1966" aria-label="Lücke 5"><option value="">…</option><option>1949</option><option>1989</option><option>1966</option></select>.
+      Artikel 1 beginnt: „Alle Menschen sind frei und gleich an
+      <select data-ok="Würde" aria-label="Lücke 6"><option value="">…</option><option>Macht</option><option>Würde</option><option>Besitz</option></select>
+      und Rechten geboren.“</p>
+  </div>
+</section>
+
+<!-- ============ 4 GENERATIONEN ============ -->
+<section id="generationen">
+  <h2><span class="num">4</span> Drei Generationen der Menschenrechte</h2>
+  <p>Fachleute teilen die Menschenrechte oft in drei „Generationen“ ein – je nachdem, wann sie sich durchgesetzt haben und was sie vom Staat verlangen. Tippe auf eine Stufe:</p>
+  <div class="gen">
+    <div class="figwrap">
+      <svg class="fig" id="gen" viewBox="0 0 520 250" role="img" aria-labelledby="gen-title">
+        <title id="gen-title">Treppe mit drei Stufen: erste, zweite und dritte Generation der Menschenrechte</title>
+        <g id="gen-steps"></g>
+      </svg>
+    </div>
+    <div class="infobox" id="gen-info" aria-live="polite"><p><em>Tippe auf eine Stufe der Treppe.</em></p></div>
+    <div class="print-only" id="gen-print"></div>
+  </div>
+  <p class="gg">Die Einteilung stammt vom Juristen Karel Vasak (1977/1979) und ist umstritten: Alle Menschenrechte hängen zusammen, und die „ältere“ Generation ist nicht wichtiger als die jüngere.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>1. Generation:</strong> Freiheits- und Beteiligungsrechte (Staat soll sich heraushalten). <strong>2. Generation:</strong> wirtschaftliche, soziale und kulturelle Rechte (Staat soll handeln). <strong>3. Generation:</strong> Solidaritätsrechte wie Entwicklung, Frieden, saubere Umwelt – kaum in Verträgen festgeschrieben.</div>
+
+  <h3>🎯 Übung: Welche Generation?</h3>
+  <p class="no-print">Tippe bei jedem Recht auf die passende Generation. <span class="score" id="gen-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="gen-score" data-kind="klassen" data-opts="1. Generation|2. Generation|3. Generation">
+    <div class="sort-item" data-answer="3. Generation"><p>a) Recht auf eine saubere Umwelt</p><div class="sort-btns no-print"></div><div class="sol">3. Generation – ein Solidaritätsrecht. Kein Staat schafft das allein.</div></div>
+    <div class="sort-item" data-answer="1. Generation"><p>b) Recht, seine Meinung frei zu sagen</p><div class="sort-btns no-print"></div><div class="sol">1. Generation – ein klassisches Freiheitsrecht (AEMR Art. 19).</div></div>
+    <div class="sort-item" data-answer="2. Generation"><p>c) Recht auf soziale Sicherheit, z. B. bei Krankheit</p><div class="sort-btns no-print"></div><div class="sol">2. Generation – ein soziales Recht (AEMR Art. 22 und 25). Der Staat muss etwas leisten.</div></div>
+    <div class="sort-item" data-answer="1. Generation"><p>d) Recht, an freien Wahlen teilzunehmen</p><div class="sort-btns no-print"></div><div class="sol">1. Generation – ein politisches Beteiligungsrecht (AEMR Art. 21).</div></div>
+    <div class="sort-item" data-answer="3. Generation"><p>e) Recht armer Länder auf Entwicklung</p><div class="sort-btns no-print"></div><div class="sol">3. Generation – es verlangt Zusammenarbeit zwischen den Staaten.</div></div>
+    <div class="sort-item" data-answer="2. Generation"><p>f) Recht auf kostenlosen Grundschulunterricht</p><div class="sort-btns no-print"></div><div class="sol">2. Generation – ein kulturelles bzw. soziales Recht (AEMR Art. 26). Der Staat muss Schulen bezahlen.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 KINDERRECHTE ============ -->
+<section id="kinder">
+  <h2><span class="num">5</span> Die UN-Kinderrechtskonvention</h2>
+  <p>Kinder haben alle Menschenrechte – und dazu eigene Rechte, weil sie besonders schutzbedürftig sind. Am <strong>20. November 1989</strong> beschloss die UN-Generalversammlung das <strong>Übereinkommen über die Rechte des Kindes</strong>. <strong>196</strong> Staaten haben die Konvention ratifiziert: alle Mitgliedstaaten der Vereinten Nationen außer den USA und dazu einige Staaten, die nicht Mitglied der UN sind (Stand 2019). Deutschland ratifizierte sie <strong>1992</strong>; seine Vorbehalte, etwa für ausländische Kinder, nahm es <strong>2010</strong> zurück. Anders als die AEMR ist die Konvention ein <strong>Vertrag</strong> – in Deutschland gilt sie wie ein Bundesgesetz.</p>
+  <div class="grid">
+    <div class="card"><h4>🧒 Wer ist ein Kind?</h4><p>Jeder Mensch, der noch nicht 18 Jahre alt ist. Die Konvention gilt also auch für dich.</p></div>
+    <div class="card"><h4>🧭 Vier Grundprinzipien</h4><ul><li>Diskriminierungsverbot</li><li>Recht auf Leben und persönliche Entwicklung</li><li>Vorrang des Kindeswohls</li><li>Recht auf Beteiligung</li></ul></div>
+  </div>
+  <h3>Drei Gruppen von Kinderrechten</h3>
+  <div class="grid">
+    <div class="card" style="border-top:5px solid var(--accent)"><h4>🛡️ Schutzrechte</h4><p>Schutz vor körperlicher und seelischer Gewalt, vor Ausbeutung und Vernachlässigung.</p></div>
+    <div class="card" style="border-top:5px solid var(--orange)"><h4>🌱 Förderrechte</h4><p>Grundbedürfnisse und Entwicklung: Gesundheit, Bildung, Freizeit, ein angemessener Lebensstandard.</p></div>
+    <div class="card" style="border-top:5px solid var(--violet)"><h4>🙋 Beteiligungsrechte</h4><p>Kinder dürfen ihre Meinung sagen, sie wird berücksichtigt. Sie dürfen sich informieren und sich zusammenschließen.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>UN-Kinderrechtskonvention</strong> (1989, in Deutschland seit 1992) gilt für alle unter 18. Sie ist verbindlich und enthält <strong>Schutz-, Förder- und Beteiligungsrechte</strong>.</div>
+
+  <h3>🎯 Übung: Schutz, Förderung oder Beteiligung?</h3>
+  <p class="no-print">Tippe bei jedem Kinderrecht auf die passende Gruppe. <span class="score" id="kr-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="kr-score" data-kind="klassen" data-opts="Schutzrecht|Förderrecht|Beteiligungsrecht">
+    <div class="sort-item" data-answer="Beteiligungsrecht"><p>a) Bei Entscheidungen, die ein Kind betreffen, darf es seine Meinung sagen, und sie wird berücksichtigt.</p><div class="sort-btns no-print"></div><div class="sol">Beteiligungsrecht – Kinder reden mit, z. B. vor Gericht oder in der Schule.</div></div>
+    <div class="sort-item" data-answer="Schutzrecht"><p>b) Kinder dürfen nicht zu Arbeit gezwungen werden, die ihrer Gesundheit schadet oder sie vom Lernen abhält.</p><div class="sort-btns no-print"></div><div class="sol">Schutzrecht – Schutz vor wirtschaftlicher Ausbeutung.</div></div>
+    <div class="sort-item" data-answer="Förderrecht"><p>c) Jedes Kind hat ein Recht auf ärztliche Versorgung.</p><div class="sort-btns no-print"></div><div class="sol">Förderrecht – Gesundheit ist ein Grundbedürfnis.</div></div>
+    <div class="sort-item" data-answer="Schutzrecht"><p>d) Niemand darf ein Kind schlagen oder seelisch quälen – auch nicht die eigenen Eltern.</p><div class="sort-btns no-print"></div><div class="sol">Schutzrecht – Schutz vor körperlicher und seelischer Gewalt.</div></div>
+    <div class="sort-item" data-answer="Förderrecht"><p>e) Jedes Kind hat ein Recht, kostenlos die Grundschule zu besuchen.</p><div class="sort-btns no-print"></div><div class="sol">Förderrecht – Bildung fördert die Entwicklung.</div></div>
+    <div class="sort-item" data-answer="Beteiligungsrecht"><p>f) Schülerinnen und Schüler dürfen sich in einem Schülerrat zusammenschließen.</p><div class="sort-btns no-print"></div><div class="sol">Beteiligungsrecht – Kinder dürfen sich zusammenschließen und mitbestimmen.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 UNIVERSELL ============ -->
+<section id="universell">
+  <h2><span class="num">6</span> Für alle Menschen? Der universelle Anspruch und die Kritik daran</h2>
+  <p>Die Menschenrechte erheben einen <strong>universellen Geltungsanspruch</strong>: Sie sollen für jeden Menschen gelten – über alle Grenzen, Kulturen und Religionen hinweg. Diesen Anspruch kritisieren manche Staaten und Fachleute. Die Gegenposition heißt <strong>Kulturrelativismus</strong>: Was als richtig und gerecht gilt, hängt von der jeweiligen Kultur, Religion und Geschichte ab.</p>
+  <div class="grid">
+    <div class="card" style="border-top:5px solid var(--accent)"><h4>🌍 Für die universelle Geltung</h4><ul>
+      <li>Jeder Mensch kann leiden, Angst haben, Hunger spüren – das ist überall gleich.</li>
+      <li>Menschenrechtliche Forderungen kommen nicht nur aus dem „Westen“. Menschen in allen Weltregionen kämpfen für ihre Rechte.</li>
+      <li>1993 haben sich auf der Weltkonferenz in Wien Staaten aus allen Weltregionen gemeinsam zur Universalität bekannt.</li>
+      <li>Mit „Kultur“ kann eine Regierung auch Unrecht rechtfertigen wollen.</li></ul></div>
+    <div class="card" style="border-top:5px solid var(--orange)"><h4>🧭 Kritik: Kulturrelativismus</h4><ul>
+      <li>Die AEMR sei zu sehr von westlichen Werten geprägt. 1948 stimmten nur 56 Staaten ab – heute haben die Vereinten Nationen 193 Mitglieder.</li>
+      <li>In manchen Gesellschaften zählen Familie und Gemeinschaft mehr als der einzelne Mensch.</li>
+      <li>Mächtige Staaten könnten Menschenrechte als Vorwand nutzen, um eigene Interessen durchzusetzen.</li>
+      <li>1990 beschlossen die Staaten der Organisation für Islamische Zusammenarbeit eine eigene Erklärung (Kairo), die stark von der AEMR abweicht.</li></ul></div>
+  </div>
+  <blockquote><p><q>All human rights are universal, indivisible and interdependent and interrelated.</q></p><p>Übersetzung: „Alle Menschenrechte sind allgemeingültig, unteilbar, bedingen einander und hängen miteinander zusammen.“ (eigene Übersetzung)</p><p class="gg">Wiener Erklärung der UN-Weltkonferenz über Menschenrechte, Juni 1993, Teil I, Nr. 5. Der Absatz sagt weiter sinngemäß: Nationale und regionale Besonderheiten, Geschichte, Kultur und Religion muss man berücksichtigen – trotzdem haben alle Staaten die Pflicht, alle Menschenrechte zu fördern und zu schützen.</p></blockquote>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der <strong>Universalismus</strong> sagt: Menschenrechte gelten für alle Menschen überall. Der <strong>Kulturrelativismus</strong> sagt: Rechte hängen von der Kultur ab. Die Staatengemeinschaft hat sich 1993 in Wien auf einen Mittelweg geeinigt: Besonderheiten berücksichtigen – aber die Menschenrechte gelten für alle.</div>
+
+  <h3>🎯 Übung: Welche Position steckt dahinter?</h3>
+  <p class="no-print">Spricht die Aussage eher für die universelle Geltung oder für den Kulturrelativismus? <span class="score" id="un-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="un-score" data-opts="universelle Geltung|Kulturrelativismus">
+    <div class="sort-item" data-answer="universelle Geltung"><p>a) „Folter tut einem Menschen in Berlin genauso weh wie einem Menschen in Bangkok.“</p><div class="sort-btns no-print"></div><div class="sol">Universelle Geltung – das Leid ist überall gleich, also auch das Recht.</div></div>
+    <div class="sort-item" data-answer="Kulturrelativismus"><p>b) „Was gerecht ist, hängt von Religion, Tradition und Geschichte einer Gesellschaft ab.“</p><div class="sort-btns no-print"></div><div class="sol">Kulturrelativismus – Werte seien von der Kultur abhängig.</div></div>
+    <div class="sort-item" data-answer="Kulturrelativismus"><p>c) „Die Erklärung von 1948 ist von westlichen Werten geprägt. Viele heutige Staaten gab es damals noch gar nicht.“</p><div class="sort-btns no-print"></div><div class="sol">Kulturrelativismus – die Kritik an der westlichen Prägung der AEMR.</div></div>
+    <div class="sort-item" data-answer="universelle Geltung"><p>d) „1993 haben sich in Wien Staaten aus Afrika, Asien, Amerika und Europa zur Allgemeingültigkeit bekannt.“</p><div class="sort-btns no-print"></div><div class="sol">Universelle Geltung – die Wiener Erklärung bestätigt den Anspruch.</div></div>
+    <div class="sort-item" data-answer="Kulturrelativismus"><p>e) „In unserer Gesellschaft ist die Gemeinschaft wichtiger als der einzelne Mensch.“</p><div class="sort-btns no-print"></div><div class="sol">Kulturrelativismus – die Gemeinschaft wird über die Rechte des Einzelnen gestellt.</div></div>
+    <div class="sort-item" data-answer="universelle Geltung"><p>f) „Auch in Asien, Afrika und Lateinamerika setzen sich viele Menschen für ihre Rechte ein.“</p><div class="sort-btns no-print"></div><div class="sol">Universelle Geltung – Menschenrechte sind kein reines „Westprodukt“.</div></div>
+  </div>
+</section>
+
+<!-- ============ 7 VERLETZUNGEN ============ -->
+<section id="verletzungen">
+  <h2><span class="num">7</span> Menschen&shy;rechts&shy;verletzungen weltweit – Beispiele aus Berichten</h2>
+  <p>Fast alle Staaten haben sich zu den Menschenrechten bekannt. Trotzdem werden sie jeden Tag verletzt – in Diktaturen, aber auch in Demokratien. Die vier Beispiele stammen aus Berichten von UN-Organisationen, Amnesty International und dem Europarat. Alle Zahlen sind gerundet und tragen ihren Stand.</p>
+  <div class="viol">
+    <div class="card"><h4>⛏️ Kinderarbeit</h4><p class="zahl">fast 138 Millionen</p><p>Kinder arbeiteten 2024 weltweit, rund 54 Millionen davon unter gefährlichen Bedingungen. Die meisten arbeiten in der Landwirtschaft (61 %). Seit 2000 hat sich die Zahl fast halbiert (damals 246 Millionen).</p><p class="recht"><b>Betroffen:</b> Schutz vor Ausbeutung (Kinderrechtskonvention), Recht auf Bildung (AEMR Art. 26)<br><span class="gg">Quelle: ILO und UNICEF, Bericht vom Juni 2025, Stand 2024</span></p></div>
+    <div class="card"><h4>🏫 Schulverbot für Mädchen</h4><p class="zahl">mindestens 1,4 Millionen</p><p>Mädchen in Afghanistan wurden laut UNESCO gezielt vom Besuch weiterführender Schulen ausgeschlossen. Seit der Machtübernahme der Taliban 2021 dürfen Mädchen und Frauen über 12 Jahren keine weiterführenden Schulen und Hochschulen besuchen.</p><p class="recht"><b>Betroffen:</b> Recht auf Bildung (AEMR Art. 26), Verbot der Benachteiligung nach dem Geschlecht (Art. 2)<br><span class="gg">Quelle: UNESCO, August 2024</span></p></div>
+    <div class="card"><h4>⚖️ Todesstrafe</h4><p class="zahl">mindestens 2707</p><p>Hinrichtungen in 17 Staaten hat Amnesty International für 2025 gezählt. Viele Staaten veröffentlichen keine Zahlen. Gleichzeitig hatten Ende 2025 schon 145 Staaten die Todesstrafe im Gesetz oder in der Praxis abgeschafft.</p><p class="recht"><b>Betroffen nach Ansicht von Amnesty:</b> Recht auf Leben (AEMR Art. 3). <span class="gg">Die AEMR verbietet die Todesstrafe nicht ausdrücklich – ob sie eine Menschenrechtsverletzung ist, ist zwischen den Staaten umstritten.</span><br><span class="gg">Quelle: Amnesty International, Bericht vom Mai 2026, Stand 2025</span></p></div>
+    <div class="card"><h4>⏳ Auch in Deutschland: zu lange Gerichtsverfahren</h4><p class="zahl">über 13 Jahre</p><p>wartete der Betreiber eines Sicherheitsdienstes auf eine Gerichtsentscheidung. 2010 entschied der Europäische Gerichtshof für Menschenrechte im Fall <em>Rumpf gegen Deutschland</em>: Das verletzt das Recht auf eine Entscheidung in angemessener Zeit. Deutschland fehlte ein Rechtsmittel gegen solche Verzögerungen – im Dezember 2011 kam ein neues Gesetz.</p><p class="recht"><b>Betroffen:</b> Recht auf ein faires Verfahren (AEMR Art. 10, Europäische Menschenrechtskonvention)<br><span class="gg">Quelle: Europarat, Wirkung der EMRK: Rumpf gegen Deutschland (2010)</span></p></div>
+  </div>
+  <div class="box tipp"><strong class="label">💬 Kein Ranking</strong>Die Beispiele zeigen keine Rangliste „schlimmster Staaten“. Viele Verletzungen werden gar nicht gezählt, weil Staaten Informationen zurückhalten. Organisationen wie Amnesty International und Human Rights Watch veröffentlichen jedes Jahr Berichte zu sehr vielen Ländern der Welt – auch zu Deutschland.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Menschenrechte werden <strong>weltweit</strong> verletzt – etwa durch Kinderarbeit, Bildungsverbote, Haft ohne Verfahren oder unterdrückte Meinungsfreiheit. Auch Demokratien wie Deutschland werden verurteilt. Belege liefern UN-Organisationen, Gerichte und Menschenrechtsorganisationen.</div>
+
+  <h3>🎯 Übung: Welches Recht ist verletzt?</h3>
+  <p class="no-print">Tippe bei jedem Fall auf das Menschenrecht, das verletzt wird. <span class="score" id="vr-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="vr-score">
+    <div class="sort-item" data-opts="Recht auf Asyl|Recht auf Bildung|Recht auf Eigentum" data-answer="Recht auf Bildung"><p>a) Mädchen dürfen nach der Grundschule keine Schule mehr besuchen.</p><div class="sort-btns no-print"></div><div class="sol">Recht auf Bildung (AEMR Art. 26) – und das Verbot, Menschen nach ihrem Geschlecht zu benachteiligen (Art. 2).</div></div>
+    <div class="sort-item" data-opts="Meinungsfreiheit|Recht auf Arbeit|Recht auf Freizeit" data-answer="Meinungsfreiheit"><p>b) Eine Journalistin kommt ins Gefängnis, weil sie über Fehler der Regierung berichtet hat. (erfunden)</p><div class="sort-btns no-print"></div><div class="sol">Meinungsfreiheit (AEMR Art. 19) – dazu gehört, Informationen über Medien zu verbreiten.</div></div>
+    <div class="sort-item" data-opts="Recht auf Heirat|Recht auf Erholung|faires Verfahren" data-answer="faires Verfahren"><p>c) Ein Mann wartet über 13 Jahre auf die Entscheidung eines Gerichts.</p><div class="sort-btns no-print"></div><div class="sol">Faires Verfahren in angemessener Zeit (AEMR Art. 10, EMRK) – so entschied der EGMR 2010 im Fall Rumpf.</div></div>
+    <div class="sort-item" data-opts="Schutz vor Willkürhaft|Recht auf Eigentum|Recht auf Asyl" data-answer="Schutz vor Willkürhaft"><p>d) Polizisten nehmen Demonstrierende fest und halten sie monatelang ohne Gerichtsbeschluss fest. (erfunden)</p><div class="sort-btns no-print"></div><div class="sol">Schutz vor willkürlicher Festnahme und Haft (AEMR Art. 9) – und die Versammlungsfreiheit (Art. 20).</div></div>
+    <div class="sort-item" data-opts="Recht auf Asyl|Recht auf Bildung|Recht auf Heirat" data-answer="Recht auf Bildung"><p>e) Ein zehnjähriges Kind arbeitet jeden Tag auf einer Plantage, statt zur Schule zu gehen.</p><div class="sort-btns no-print"></div><div class="sol">Recht auf Bildung (AEMR Art. 26) – und der Schutz vor Ausbeutung nach der Kinderrechtskonvention.</div></div>
+  </div>
+</section>
+
+<!-- ============ 8 SCHUTZ ============ -->
+<section id="schutz">
+  <h2><span class="num">8</span> Wer schützt die Menschenrechte?</h2>
+  <p>Der Schutz läuft auf mehreren Ebenen: weltweit (Vereinte Nationen), in Europa (Europarat) und im eigenen Staat. Dazu kommen <strong>Nichtregierungsorganisationen</strong> (NGOs): unabhängige Vereine, die nicht vom Staat gelenkt werden. Tippe auf ein Kästchen – du siehst, was es kann und wo seine <strong>Grenzen</strong> liegen.</p>
+  <div class="schutz">
+    <div class="figwrap">
+      <svg class="fig" id="schutz-svg" viewBox="0 0 360 470" role="img" aria-labelledby="schutz-title">
+        <title id="schutz-title">Schutzsystem der Menschenrechte auf drei Ebenen – Vereinte Nationen, Europarat, Deutschland – und Nichtregierungsorganisationen</title>
+        <defs><marker id="sz-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="band un" x="2" y="4" width="356" height="100" rx="12"/>
+        <text class="lvl" x="14" y="24">🌍 WELTWEIT · Vereinte Nationen</text>
+        <rect class="band eu" x="2" y="114" width="356" height="100" rx="12"/>
+        <text class="lvl" x="14" y="134">🏰 EUROPA · Europarat (46 Staaten)</text>
+        <rect class="band de" x="2" y="224" width="356" height="130" rx="12"/>
+        <text class="lvl" x="14" y="244">🏛️ NATIONAL · Deutschland</text>
+        <rect class="band ngo" x="2" y="364" width="356" height="100" rx="12"/>
+        <text class="lvl" x="14" y="384">🤝 NICHTSTAATLICH · NGOs</text>
+        <g id="schutz-arrows"></g>
+        <g id="schutz-nodes"></g>
+      </svg>
+    </div>
+    <div class="infobox" id="schutz-info" aria-live="polite"><p><em>Tippe auf ein Kästchen im Schaubild.</em></p></div>
+    <div class="print-only" id="schutz-print"></div>
+  </div>
+  <div class="box tipp"><strong class="label">⚠️ Nicht verwechseln</strong>Der <strong>Europäische Gerichtshof für Menschenrechte (EGMR)</strong> in Straßburg gehört zum <strong>Europarat</strong> (46 Staaten). Der <strong>Europäische Gerichtshof (EuGH)</strong> in Luxemburg ist das Gericht der <strong>Europäischen Union</strong> (27 Staaten). Alle EU-Staaten sind auch im Europarat.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Den stärksten Schutz bieten <strong>Gerichte</strong>: das Bundesverfassungsgericht und danach der EGMR in Straßburg, dessen Urteile bindend sind. Der <strong>UN-Menschenrechtsrat</strong> prüft alle Staaten, kann aber niemanden zwingen. <strong>NGOs</strong> wie Amnesty International und Human Rights Watch decken Verletzungen auf und machen Druck – Macht über Staaten haben sie nicht.</div>
+
+  <h3>🎯 Übung: Wer kann helfen?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe bei jedem Fall auf die Stelle, die zuständig ist oder am ehesten helfen kann. Eine Stelle bleibt übrig. <span class="score" id="wh-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="wh-score" data-opts="Bundesverfassungsgericht|EGMR in Straßburg|EuGH in Luxemburg|UN-Menschenrechtsrat|Amnesty International|Institut für Menschenrechte">
+    <div class="sort-item" data-answer="EGMR in Straßburg"><p>a) Frau K. hat in Deutschland alle Gerichte durchlaufen, zuletzt Karlsruhe. Sie meint weiter, Deutschland habe gegen die Konvention verstoßen, die alle 46 Staaten des Europarats unterschrieben haben.</p><div class="sort-btns no-print"></div><div class="sol">EGMR in Straßburg – Individualbeschwerde, wenn der innerstaatliche Rechtsweg erschöpft ist. Sein Urteil ist für Deutschland bindend.</div></div>
+    <div class="sort-item" data-answer="Amnesty International"><p>b) Eine Klasse will sich mit Briefen für eine Bloggerin einsetzen, die in einem anderen Land wegen ihrer Texte im Gefängnis sitzt.</p><div class="sort-btns no-print"></div><div class="sol">Amnesty International – die Organisation entstand 1961 aus einem Aufruf für vergessene Gefangene; Briefaktionen gehören bis heute zu ihrer Arbeit.</div></div>
+    <div class="sort-item" data-answer="Bundesverfassungsgericht"><p>c) Herr B. meint, ein Urteil verletze sein Grundrecht auf Meinungsfreiheit. Die anderen deutschen Gerichte haben ihm nicht recht gegeben.</p><div class="sort-btns no-print"></div><div class="sol">Bundesverfassungsgericht in Karlsruhe – mit einer Verfassungsbeschwerde. Erst danach ist der Weg nach Straßburg offen.</div></div>
+    <div class="sort-item" data-answer="Institut für Menschenrechte"><p>d) Eine Reporterin sucht einen unabhängigen Bericht darüber, wie Deutschland die Kinderrechtskonvention umsetzt.</p><div class="sort-btns no-print"></div><div class="sol">Deutsches Institut für Menschenrechte – die unabhängige nationale Menschenrechtsinstitution; es überwacht unter anderem die Umsetzung der UN-Kinderrechtskonvention in Deutschland.</div></div>
+    <div class="sort-item" data-answer="UN-Menschenrechtsrat"><p>e) Bei einer regelmäßigen Überprüfung in Genf stellen andere Staaten Fragen an Deutschland und geben Empfehlungen.</p><div class="sort-btns no-print"></div><div class="sol">UN-Menschenrechtsrat – im Verfahren „Universal Periodic Review“ prüfen sich die Staaten gegenseitig. Deutschland war 2009, 2013, 2018 und 2023 an der Reihe.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Möglichkeit oder Grenze?</h3>
+  <p class="no-print">Zeigt die Aussage eine Möglichkeit oder eine Grenze des Menschenrechtsschutzes? <span class="score" id="mg-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="mg-score" data-opts="Möglichkeit|Grenze">
+    <div class="sort-item" data-answer="Möglichkeit"><p>a) Die Urteile des EGMR sind für den betroffenen Staat bindend.</p><div class="sort-btns no-print"></div><div class="sol">Möglichkeit – Deutschland musste nach dem Fall Rumpf ein neues Gesetz machen.</div></div>
+    <div class="sort-item" data-answer="Grenze"><p>b) Der UN-Menschenrechtsrat gibt Empfehlungen. Ob ein Staat sie umsetzt, entscheidet er selbst.</p><div class="sort-btns no-print"></div><div class="sol">Grenze – es gibt keine Weltpolizei, die Empfehlungen durchsetzt.</div></div>
+    <div class="sort-item" data-answer="Grenze"><p>c) Russland wurde im März 2022 aus dem Europarat ausgeschlossen. Die Zuständigkeit des Gerichtshofs in Straßburg endet dort für Taten nach dem 16. September 2022.</p><div class="sort-btns no-print"></div><div class="sol">Grenze – der EGMR ist nur für die Mitgliedstaaten des Europarats zuständig.</div></div>
+    <div class="sort-item" data-answer="Möglichkeit"><p>d) NGOs veröffentlichen Berichte, die Medien weltweit aufgreifen.</p><div class="sort-btns no-print"></div><div class="sol">Möglichkeit – öffentlicher Druck kann Regierungen zum Handeln bringen („naming and shaming“).</div></div>
+    <div class="sort-item" data-answer="Grenze"><p>e) Viele Staaten halten Zahlen geheim und verweigern Beobachtern die Einreise.</p><div class="sort-btns no-print"></div><div class="sol">Grenze – was niemand belegen kann, ist schwer anzuprangern.</div></div>
+    <div class="sort-item" data-answer="Möglichkeit"><p>f) Im Menschenrechtsrat stellen sich die UN-Staaten regelmäßig den Fragen der anderen Staaten.</p><div class="sort-btns no-print"></div><div class="sol">Möglichkeit – auch mächtige Staaten müssen sich der Überprüfung stellen.</div></div>
+  </div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <details><summary>1. Nenne vier Merkmale der Menschenrechte und erkläre eines davon.</summary>
+    <div class="loesung">Angeboren, universell, unveräußerlich, unteilbar. Z. B. universell: Sie gelten für alle Menschen überall auf der Welt, unabhängig von Herkunft, Geschlecht oder Religion.</div></details>
+
+  <details><summary>2. Erkläre den Unterschied zwischen Menschenrechten und Grundrechten.</summary>
+    <div class="loesung">Menschenrechte stehen in internationalen Erklärungen und Verträgen und gelten für jeden Menschen. Grundrechte sind die Rechte, die ein Staat in seine Verfassung geschrieben hat (in Deutschland Art. 1–19 GG); man kann sie vor den Gerichten des Staates einklagen.</div></details>
+
+  <details><summary>3. Erkläre an zwei Beispielen, warum Menschenrechte für die Demokratie wichtig sind.</summary>
+    <div class="loesung">Z. B. Meinungs- und Pressefreiheit: Nur wer frei informiert ist und Kritik äußern darf, kann sich vor Wahlen eine Meinung bilden. Wahlrecht: Das Volk kann die Regierung abwählen. Versammlungsfreiheit: Bürger können gemeinsam protestieren. Unabhängige Gerichte: Sie kontrollieren den Staat.</div></details>
+
+  <details><summary>4. Wann und wo wurde die AEMR verkündet, und warum ist sie rechtlich nicht bindend?</summary>
+    <div class="loesung">Am 10. Dezember 1948 in Paris von der UN-Generalversammlung. Sie ist eine Erklärung und kein Vertrag; die Staaten haben sich nicht rechtlich verpflichtet. Verbindlich wurden viele Rechte durch die UN-Pakte von 1966 und Verträge wie die EMRK.</div></details>
+
+  <details><summary>5. Beschreibe die drei Generationen der Menschenrechte mit je einem Beispiel.</summary>
+    <div class="loesung">1. Generation: Freiheits- und Beteiligungsrechte, z. B. Meinungsfreiheit, Wahlrecht. 2. Generation: wirtschaftliche, soziale und kulturelle Rechte, z. B. Recht auf Bildung, soziale Sicherheit. 3. Generation: Solidaritätsrechte, z. B. Recht auf Entwicklung, Frieden, saubere Umwelt.</div></details>
+
+  <details><summary>6. Nenne die drei Gruppen der Kinderrechte mit je einem Beispiel.</summary>
+    <div class="loesung">Schutzrechte (Schutz vor Gewalt, vor Ausbeutung), Förderrechte (Gesundheit, Bildung), Beteiligungsrechte (Meinung sagen, sich zusammenschließen).</div></details>
+
+  <details><summary>7. Erkläre, was Kulturrelativismus bedeutet, und nenne ein Gegenargument.</summary>
+    <div class="loesung">Kulturrelativismus: Was als richtig und gerecht gilt, hängt von Kultur, Religion und Geschichte ab; Menschenrechte seien westlich geprägt. Gegenargumente: Leid ist überall gleich; Menschen in allen Weltregionen fordern Menschenrechte; 1993 haben sich in Wien Staaten aus allen Weltregionen zur Universalität bekannt; Kultur kann als Vorwand für Unrecht dienen.</div></details>
+
+  <details><summary>8. Nenne zwei Beispiele für Menschenrechtsverletzungen weltweit und das verletzte Recht.</summary>
+    <div class="loesung">Z. B. Kinderarbeit (fast 138 Millionen Kinder 2024, ILO/UNICEF) – Schutz vor Ausbeutung, Recht auf Bildung; Schulverbot für Mädchen in Afghanistan (mind. 1,4 Millionen, UNESCO 2024) – Recht auf Bildung, Diskriminierungsverbot; überlange Gerichtsverfahren in Deutschland (Rumpf, 2010) – faires Verfahren.</div></details>
+
+  <details><summary>9. Beschreibe den Weg einer Beschwerde vom deutschen Gericht bis nach Straßburg.</summary>
+    <div class="loesung">Zuerst durch die deutschen Gerichte, dann Verfassungsbeschwerde beim Bundesverfassungsgericht. Ist der innerstaatliche Rechtsweg erschöpft, kann man Individualbeschwerde beim EGMR in Straßburg einlegen. Dessen Urteil ist für den Staat bindend; das Ministerkomitee des Europarats überwacht die Umsetzung.</div></details>
+
+  <details><summary>10. Beurteile die Möglichkeiten und Grenzen von NGOs wie Amnesty International.</summary>
+    <div class="loesung"><strong>Möglichkeiten:</strong> unabhängig vom Staat, recherchieren und veröffentlichen Berichte, schaffen Öffentlichkeit, setzen sich mit Briefaktionen für Einzelne ein, beraten Politik. <strong>Grenzen:</strong> keine Macht, Staaten zu zwingen; manche Staaten lassen sie nicht ins Land; abhängig von Spenden und Aufmerksamkeit. Ein begründetes Urteil mit Abwägung ist gefragt.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann die vier Merkmale der Menschenrechte nennen und erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Menschenrechte und Grundrechte unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, warum Menschenrechte für die Demokratie wichtig sind.</label></li>
+    <li><label><input type="checkbox"> Ich kenne wichtige Meilensteine von 1776 bis 2006.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wann, wo und wie die AEMR beschlossen wurde und wie verbindlich sie ist.</label></li>
+    <li><label><input type="checkbox"> Ich kann Alltagssituationen einem Artikel der AEMR zuordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die drei Generationen der Menschenrechte beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die UN-Kinderrechtskonvention und ihre drei Gruppen von Rechten.</label></li>
+    <li><label><input type="checkbox"> Ich kann den universellen Anspruch und die Kritik daran (Kulturrelativismus) darstellen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Menschenrechtsverletzungen an belegten Beispielen beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Schutzsystem (UN, Europarat, national, NGOs) erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Möglichkeiten und Grenzen der Organisationen beurteilen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Alle Seiten abgerufen am 12.12.2026. Wörtliche Zitate stehen in Anführungszeichen; die übrigen Inhalte sind vereinfacht wiedergegeben.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Sozialkunde Sachsen-Anhalt, Stand 01.08.2019, Schuljahrgänge 9/10, Kompetenzschwerpunkt „Verletzungen von Menschenrechten untersuchen“, S. 22: <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_sozi_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Allgemeine Erklärung der Menschenrechte, Resolution 217 A (III) vom 10.12.1948, deutsche Übersetzung des Deutschen Übersetzungsdienstes der Vereinten Nationen: <a href="https://unric.org/de/allgemeine-erklaerung-menschenrechte/">unric.org</a> (Regionales Informationszentrum der Vereinten Nationen)</li>
+    <li>Grundgesetz, Art. 1: <a href="https://www.gesetze-im-internet.de/gg/art_1.html">gesetze-im-internet.de</a></li>
+    <li>bpb: Vor 75 Jahren – Allgemeine Erklärung der Menschenrechte (Abstimmung, Eleanor Roosevelt, Rechtsstatus, Kritik, Kairoer Erklärung): <a href="https://www.bpb.de/kurz-knapp/hintergrund-aktuell/543084/vor-75-jahren-allgemeine-erklaerung-der-menschenrechte">bpb.de</a></li>
+    <li>bpb: Zehn Fragen zu Menschenrechten (Generationen, Universalität, Durchsetzung): <a href="https://www.bpb.de/themen/recht-justiz/dossier-menschenrechte/38627/zehn-fragen-zu-menschenrechten/">bpb.de</a></li>
+    <li>Landeszentrale für politische Bildung Baden-Württemberg: Chronik – der lange Weg der Menschenrechte (1776, 1789, 1966): <a href="https://www.lpb-bw.de/menschenrechte-chronik">lpb-bw.de</a></li>
+    <li>bpb: 30 Jahre UN-Kinderrechtskonvention (20.11.1989, 196 Staaten, Deutschland 1992, Vorbehalte 2010): <a href="https://www.bpb.de/kurz-knapp/hintergrund-aktuell/195229/30-jahre-un-kinderrechtskonvention/">bpb.de</a></li>
+    <li>Bundesfamilienministerium: UN-Kinderrechtskonvention (Grundprinzipien, Schutz-, Förder- und Beteiligungsrechte): <a href="https://www.bmbfsfj.bund.de/bmbfsfj/themen/kinder-und-jugend/kinderrechte/vn-kinderrechtskonvention">bmbfsfj.bund.de</a></li>
+    <li>Wiener Erklärung und Aktionsprogramm, UN-Weltkonferenz über Menschenrechte, 25.06.1993, Teil I Nr. 5 (englischer Wortlaut): <a href="https://hrlibrary.umn.edu/instree/l1viedec.html">hrlibrary.umn.edu</a></li>
+    <li>ILO: Despite progress, child labour still affects 138 million children globally (11.06.2025): <a href="https://www.ilo.org/resource/news/despite-progress-child-labour-still-affects-138-million-children-globally">ilo.org</a></li>
+    <li>UN News: Afghanistan – 20 years of steady education progress „almost wiped out“ (UNESCO, 14.08.2024): <a href="https://news.un.org/en/node/1153191">news.un.org</a></li>
+    <li>Amnesty International: Death penalty in 2025 – Facts and figures (Mai 2026): <a href="https://www.amnesty.org/en/latest/news/2026/05/death-penalty-in-2025-facts-and-figures/">amnesty.org</a></li>
+    <li>Europarat: Impact of the European Convention on Human Rights – Rumpf v. Germany (2010): <a href="https://www.coe.int/en/web/impact-convention-human-rights/-/reforms-to-address-unreasonable-legal-delays">coe.int</a></li>
+    <li>Europarat: 75 Jahre Europäische Menschenrechtskonvention (1950, 1953, 46 Staaten): <a href="https://www.coe.int/de/web/portal/-/75-years-of-the-european-convention-on-human-rights">coe.int</a></li>
+    <li>Bundesregierung: Der Europarat – das Gewissen Europas (46 Staaten, Ausschluss Russlands im März 2022)</li>
+    <li>Europarat: Russia ceases to be a party to the European Convention of Human Rights on 16 September 2022: <a href="https://www.coe.int/en/web/portal/-/russia-ceases-to-be-a-party-to-the-european-convention-of-human-rights-on-16-september-2022">coe.int</a>: <a href="https://www.bundesregierung.de/breg-de/schwerpunkte/europa/was-macht-der-europarat-1812004">bundesregierung.de</a></li>
+    <li>Auswärtiges Amt: Europäischer Gerichtshof für Menschenrechte (1959, Individualbeschwerde, bindende Urteile, Ministerkomitee): <a href="https://www.auswaertiges-amt.de/de/aussenpolitik/europa/europarat/europaeischer-gerichtshof-menschenrechte/205346">auswaertiges-amt.de</a></li>
+    <li>Auswärtiges Amt: UPR-Verfahren (Überprüfung aller UN-Staaten, Deutschland 2013, 2018, 2023)</li>
+    <li>Auswärtiges Amt: Pressemitteilung vom 02.02.2009 zur ersten Überprüfung Deutschlands im UPR: <a href="https://www.auswaertiges-amt.de/en/newsroom/news/090202-mrr-233770">auswaertiges-amt.de</a>: <a href="https://www.auswaertiges-amt.de/de/aussenpolitik/menschenrechte/upr-verfahren/2629416">auswaertiges-amt.de</a></li>
+    <li>Vereinte Nationen: Human Rights Council – Elections (47 Mitgliedstaaten, Resolution 60/251, drei Jahre Amtszeit): <a href="https://www.un.org/en/ga/80/meetings/elections/hrc.shtml">un.org</a></li>
+    <li>Deutsches Institut für Menschenrechte: Das Institut: <a href="https://www.institut-fuer-menschenrechte.de/das-institut">institut-fuer-menschenrechte.de</a></li>
+    <li>Amnesty International UK: History (Gründung 1961, Friedensnobelpreis 1977): <a href="https://www.amnesty.org.uk/about/who-we-are/history/">amnesty.org.uk</a></li>
+    <li>Human Rights Watch: Our History (1978 Helsinki Watch, Name seit 1988): <a href="https://www.hrw.org/our-history">hrw.org</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Sozialkunde</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(x, y, s, cls, parent) { var t = el("text", { x: x, y: y }, parent); if (cls) t.setAttribute("class", cls); t.textContent = s; return t; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  // keyboard activation for SVG groups with role=button
+  function activate(g, fn) {
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+
+  // ---------- 1) democracy cards ----------
+  $$("#demo button").forEach(function (b) {
+    b.addEventListener("click", function () { b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "true" ? "false" : "true"); });
+  });
+
+  // ---------- 2) timeline (animation: frame(t) is a pure function of t) ----------
+  var EVENTS = [
+    { y: 1776, e: "📜", ttl: "Virginia Declaration of Rights", sub: "USA", info: "Der Staat Virginia schreibt Rechte wie Presse- und Religionsfreiheit fest. Die Erklärung beeinflusst viele spätere Erklärungen weltweit." },
+    { y: 1789, e: "✒️", ttl: "Menschen- und Bürgerrechte", sub: "Frankreich", info: "Die französische Nationalversammlung verkündet am 26. August 1789 die Erklärung der Menschen- und Bürgerrechte." },
+    { y: 1945, e: "🕊️", ttl: "UN-Charta", sub: "Gründung der UN", info: "Nach dem Zweiten Weltkrieg gründen die Staaten die Vereinten Nationen. In der Charta bekennen sie sich zu den grundlegenden Menschenrechten." },
+    { y: 1948, e: "📘", ttl: "AEMR", sub: "10. Dezember, Paris", info: "Die UN-Generalversammlung verkündet die Allgemeine Erklärung der Menschenrechte: 48 Ja-Stimmen, keine Gegenstimme, 8 Enthaltungen." },
+    { y: 1949, e: "📕", ttl: "Grundgesetz", sub: "Art. 1: Menschenwürde", info: "Das Grundgesetz beginnt mit der Menschenwürde und den Grundrechten – als Antwort auf die NS-Diktatur." },
+    { y: 1950, e: "🏰", ttl: "Europäische Konvention", sub: "EMRK, Rom", info: "Die Staaten des Europarats unterzeichnen in Rom die Europäische Menschenrechtskonvention. Sie tritt 1953 in Kraft." },
+    { y: 1959, e: "⚖️", ttl: "Gerichtshof in Straßburg", sub: "EGMR", info: "Der Europarat errichtet den Europäischen Gerichtshof für Menschenrechte. Heute kann sich jeder Mensch dort beschweren, wenn der Rechtsweg im eigenen Staat erschöpft ist." },
+    { y: 1961, e: "🕯️", ttl: "Amnesty International", sub: "London", info: "Der Anwalt Peter Benenson ruft zur Hilfe für „vergessene Gefangene“ auf. Daraus entsteht Amnesty International. 1977 erhält die Organisation den Friedensnobelpreis." },
+    { y: 1966, e: "📑", ttl: "Zwei UN-Pakte", sub: "Zivilpakt, Sozialpakt", info: "Die UN beschließen den Pakt über bürgerliche und politische Rechte und den Pakt über wirtschaftliche, soziale und kulturelle Rechte. Sie sind Verträge und binden die Staaten, die sie ratifizieren (in Kraft 1976)." },
+    { y: 1978, e: "🔍", ttl: "Helsinki Watch", sub: "heute Human Rights Watch", info: "In den USA entsteht Helsinki Watch. Seit 1988 heißt die Organisation Human Rights Watch und berichtet über Menschenrechte in sehr vielen Ländern." },
+    { y: 1989, e: "🧒", ttl: "Kinderrechtskonvention", sub: "20. November", info: "Die UN-Generalversammlung beschließt das Übereinkommen über die Rechte des Kindes. Deutschland ratifiziert sie 1992." },
+    { y: 1993, e: "🌐", ttl: "Weltkonferenz in Wien", sub: "Wiener Erklärung", info: "Die Staaten bekräftigen: Alle Menschenrechte sind allgemeingültig und unteilbar." },
+    { y: 2006, e: "🏛️", ttl: "UN-Menschenrechtsrat", sub: "Genf, 47 Staaten", info: "Der Menschenrechtsrat ersetzt die frühere UN-Menschenrechtskommission. Er überprüft regelmäßig alle UN-Staaten." }
+  ];
+  var Y0 = 40, DY = 44, YEND = 600;
+  (function () {
+    var gEv = $("#tl-evs"), you = $("#tl-you"), done = $("#tl-done");
+    var slider = $("#tl-t"), year = $("#tl-year"), btn = $("#tl-play"), cnt = $("#tl-cnt"), last = $("#tl-last"), info = $("#tl-info");
+    var groups = [];
+    EVENTS.forEach(function (ev, i) {
+      var y = Y0 + i * DY;
+      var g = el("g", { "class": "ev", tabindex: "0", role: "button", "aria-label": ev.y + ": " + ev.ttl }, gEv);
+      el("circle", { cx: 70, cy: y, r: 16 }, g);
+      txt(70, y + 5, ev.e, "emo mid", g);
+      txt(6, y + 5, String(ev.y), "t", g);
+      txt(96, y - 3, ev.ttl, "ttl", g);
+      txt(96, y + 14, ev.sub, "small", g);
+      activate(g, function () { select(i); });
+      groups.push(g);
+    });
+    // t in [0,1000]: piecewise position between milestones; the year interpolates between milestone years
+    function frame(t) {
+      var n = EVENTS.length, u = t / 1000 * (n - 1);
+      var k = clamp(Math.floor(u), 0, n - 2), f = clamp(u - k, 0, 1);
+      var y = Y0 + (k + f) * DY, yr = EVENTS[k].y + (EVENTS[k + 1].y - EVENTS[k].y) * f;
+      if (t >= 1000) { y = Y0 + (n - 1) * DY; yr = EVENTS[n - 1].y; }
+      you.setAttribute("cy", y); done.setAttribute("y2", y);
+      var c = 0;
+      EVENTS.forEach(function (e, i) { var on = y >= Y0 + i * DY - 0.5; groups[i].classList.toggle("on", on); if (on) c = i + 1; });
+      cnt.textContent = c; year.textContent = Math.floor(yr + 1e-9);
+      last.textContent = c ? "Zuletzt: " + EVENTS[c - 1].y + " – " + EVENTS[c - 1].ttl : "Starte die Zeitreise.";
+    }
+    function select(i) {
+      var ev = EVENTS[i];
+      groups.forEach(function (g, j) { g.classList.toggle("sel", j === i); });
+      info.innerHTML = "<p><strong>" + ev.e + " " + ev.y + " – " + esc(ev.ttl) + "</strong></p><p>" + esc(ev.info) + "</p>";
+    }
+    // pos holds the progress as a float; the slider (step 1) only displays it, otherwise
+    // small increments at high frame rates would be rounded away and the animation would stall
+    var playing = false, raf = 0, lastTs = 0, pos = 0;
+    function show(t) { pos = t; slider.value = t; frame(t); }
+    function step(ts) {
+      if (!playing) return;
+      if (lastTs) pos = Math.min(1000, pos + (ts - lastTs) / 14); // about 14 s for the whole timeline
+      lastTs = ts; show(pos);
+      if (pos >= 1000) { stop(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    function stop() { playing = false; cancelAnimationFrame(raf); btn.textContent = pos >= 1000 ? "↺ Nochmal" : "▶ Start"; }
+    btn.addEventListener("click", function () {
+      if (playing) { stop(); btn.textContent = "▶ Weiter"; return; }
+      if (pos >= 1000) show(0);
+      if (reduce) { show(1000); stop(); return; }
+      playing = true; lastTs = 0; btn.textContent = "⏸ Pause"; raf = requestAnimationFrame(step);
+    });
+    slider.addEventListener("input", function () { if (playing) stop(); pos = +slider.value; frame(pos); });
+    frame(0);
+    // print: final picture; restore the previous state afterwards
+    var saved = null;
+    addEventListener("beforeprint", function () { saved = pos; frame(1000); });
+    addEventListener("afterprint", function () { if (saved !== null) { frame(saved); saved = null; } });
+    $("#tl-print").innerHTML = "<table><tr><th>Jahr</th><th>Meilenstein</th><th>Worum geht es?</th></tr>" + EVENTS.map(function (e) {
+      return "<tr><td>" + e.y + "</td><td>" + esc(e.ttl) + "</td><td>" + esc(e.info) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 3) AEMR articles (wording: UN German translation, see sources) ----------
+  var ARTS = [
+    [1, 0, "Freiheit und Gleichheit", "Alle Menschen sind frei und gleich an Würde und Rechten geboren. Sie sind mit Vernunft und Gewissen begabt und sollen einander im Geiste der Brüderlichkeit begegnen."],
+    [2, 0, "Verbot der Diskriminierung", "Jeder hat Anspruch auf alle in dieser Erklärung verkündeten Rechte und Freiheiten, ohne irgendeinen Unterschied, etwa nach Rasse, Hautfarbe, Geschlecht, Sprache, Religion, politischer oder sonstiger Anschauung, nationaler oder sozialer Herkunft, Vermögen, Geburt oder sonstigem Stand. …"],
+    [3, 1, "Leben, Freiheit, Sicherheit", "Jeder hat das Recht auf Leben, Freiheit und Sicherheit der Person."],
+    [4, 1, "Verbot der Sklaverei", "Niemand darf in Sklaverei oder Leibeigenschaft gehalten werden; Sklaverei und Sklavenhandel in allen ihren Formen sind verboten."],
+    [5, 1, "Verbot der Folter", "Niemand darf der Folter oder grausamer, unmenschlicher oder erniedrigender Behandlung oder Strafe unterworfen werden."],
+    [9, 1, "Schutz vor Willkürhaft", "Niemand darf willkürlich festgenommen, in Haft gehalten oder des Landes verwiesen werden."],
+    [10, 1, "Faires Gerichtsverfahren", "Jeder hat bei der Feststellung seiner Rechte und Pflichten sowie bei einer gegen ihn erhobenen strafrechtlichen Beschuldigung in voller Gleichheit Anspruch auf ein gerechtes und öffentliches Verfahren vor einem unabhängigen und unparteiischen Gericht."],
+    [12, 1, "Privatleben", "Niemand darf willkürlichen Eingriffen in sein Privatleben, seine Familie, seine Wohnung und seinen Schriftverkehr oder Beeinträchtigungen seiner Ehre und seines Rufes ausgesetzt werden. …"],
+    [14, 1, "Asyl", "(1) Jeder hat das Recht, in anderen Ländern vor Verfolgung Asyl zu suchen und zu genießen."],
+    [18, 1, "Religionsfreiheit", "Jeder hat das Recht auf Gedanken-, Gewissens- und Religionsfreiheit; dieses Recht schließt die Freiheit ein, seine Religion oder seine Weltanschauung zu wechseln, …"],
+    [19, 1, "Meinungsfreiheit", "Jeder hat das Recht auf Meinungsfreiheit und freie Meinungsäußerung; dieses Recht schließt die Freiheit ein, Meinungen ungehindert anzuhängen sowie über Medien jeder Art und ohne Rücksicht auf Grenzen Informationen und Gedankengut zu suchen, zu empfangen und zu verbreiten."],
+    [20, 1, "Versammlungsfreiheit", "(1) Alle Menschen haben das Recht, sich friedlich zu versammeln und zu Vereinigungen zusammenzuschließen."],
+    [21, 1, "Wahlen und Mitbestimmung", "(1) Jeder hat das Recht, an der Gestaltung der öffentlichen Angelegenheiten seines Landes unmittelbar oder durch frei gewählte Vertreter mitzuwirken."],
+    [23, 2, "Arbeit", "(1) Jeder hat das Recht auf Arbeit, auf freie Berufswahl, auf gerechte und befriedigende Arbeitsbedingungen sowie auf Schutz vor Arbeitslosigkeit."],
+    [24, 2, "Erholung und Freizeit", "Jeder hat das Recht auf Erholung und Freizeit und insbesondere auf eine vernünftige Begrenzung der Arbeitszeit und regelmäßigen bezahlten Urlaub."],
+    [25, 2, "Lebensstandard", "(1) Jeder hat das Recht auf einen Lebensstandard, der seine und seiner Familie Gesundheit und Wohl gewährleistet, einschließlich Nahrung, Kleidung, Wohnung, ärztliche Versorgung und notwendige soziale Leistungen, …"],
+    [26, 2, "Bildung", "(1) Jeder hat das Recht auf Bildung. Die Bildung ist unentgeltlich, zum mindesten der Grundschulunterricht und die grundlegende Bildung. Der Grundschulunterricht ist obligatorisch. …"]
+  ];
+  var GROUP = ["Grundsatz", "Freiheits- und Beteiligungsrecht", "wirtschaftliches, soziales oder kulturelles Recht"];
+  (function () {
+    var box = $("#arts"), info = $("#art-info");
+    ARTS.forEach(function (a, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "g" + a[1]; b.textContent = "Art. " + a[0];
+      b.setAttribute("aria-pressed", "false"); b.title = a[2];
+      b.addEventListener("click", function () {
+        $$("button", box).forEach(function (o, j) { o.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        info.innerHTML = "<p><strong>Artikel " + a[0] + " – " + esc(a[2]) + "</strong> <span class=\"gg\">(" + GROUP[a[1]] + ")</span></p><p><q>" + esc(a[3]) + "</q></p>";
+      });
+      box.appendChild(b);
+    });
+    $("#art-print").innerHTML = "<table><tr><th>Art.</th><th>Thema</th><th>Wortlaut (Auszug)</th></tr>" + ARTS.map(function (a) {
+      return "<tr><td>" + a[0] + "</td><td>" + esc(a[2]) + "</td><td>„" + esc(a[3]) + "“</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 4) generations staircase ----------
+  var GENS = [
+    ["1. Generation", "Freiheit", "Freiheits- und Beteiligungsrechte", "Die klassischen bürgerlichen und politischen Rechte: Leben, Freiheit, Meinungs- und Religionsfreiheit, Versammlungsfreiheit, Wahlrecht, faire Gerichtsverfahren.", "Der Staat soll sich heraushalten und nicht in die Freiheit eingreifen (Abwehrrechte).", "18. Jahrhundert: Virginia 1776, Frankreich 1789"],
+    ["2. Generation", "Gleichheit", "wirtschaftliche, soziale und kulturelle Rechte", "Recht auf Arbeit, soziale Sicherheit, Ernährung, Wohnen, Gesundheit und Bildung.", "Der Staat soll handeln und etwas leisten, z. B. Schulen und Krankenversorgung bereitstellen (Anspruchsrechte).", "19. und 20. Jahrhundert; verbindlich im UN-Sozialpakt von 1966"],
+    ["3. Generation", "Solidarität", "Solidaritäts- oder Kollektivrechte", "Recht auf Entwicklung, auf Frieden und auf eine saubere Umwelt.", "Ein Staat allein kann sie nicht sichern – die Staaten müssen zusammenarbeiten. Sie sind kaum in Verträgen festgeschrieben.", "seit den 1970er-Jahren (Begriff von Karel Vasak, 1977)"]
+  ];
+  (function () {
+    var host = $("#gen-steps"), info = $("#gen-info"), groups = [];
+    GENS.forEach(function (gn, i) {
+      var x = 10 + i * 170, h = 90 + i * 60, w = 160, y = 240 - h;
+      var g = el("g", { "class": "step s" + (i + 1), tabindex: "0", role: "button", "aria-label": gn[0] + ": " + gn[2] }, host);
+      el("rect", { x: x, y: y, width: w, height: h, rx: 10 }, g);
+      txt(x + w / 2, y + 26, gn[0], "mid", g);
+      txt(x + w / 2, y + 48, gn[1], "mid small", g);
+      activate(g, function () {
+        groups.forEach(function (o, j) { o.classList.toggle("sel", j === i); });
+        info.innerHTML = "<p><strong>" + gn[0] + " – " + esc(gn[2]) + "</strong></p><p><b>Beispiele:</b> " + esc(gn[3]) + "</p><p><b>Was soll der Staat tun?</b> " + esc(gn[4]) + "</p><p class=\"gg\">" + esc(gn[5]) + "</p>";
+      });
+      groups.push(g);
+    });
+    $("#gen-print").innerHTML = "<table><tr><th>Generation</th><th>Beispiele</th><th>Was soll der Staat tun?</th></tr>" + GENS.map(function (gn) {
+      return "<tr><td>" + gn[0] + " (" + esc(gn[2]) + ")</td><td>" + esc(gn[3]) + "</td><td>" + esc(gn[4]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 5) protection system ----------
+  // [line1, line2, x, y, ngo?, what, possibility, limit]
+  var ORGS = [
+    ["UN-Menschen-", "rechtsrat", 110, 66, 0, "Gremium der Vereinten Nationen in Genf, gegründet 2006. 47 Staaten, gewählt von der UN-Generalversammlung für drei Jahre.", "Im Verfahren „Universal Periodic Review“ überprüfen sich alle 193 UN-Staaten regelmäßig gegenseitig und geben Empfehlungen. Maßstab sind die UN-Charta, die AEMR und die Verträge, die ein Staat unterschrieben hat.", "Er kann keinen Staat zwingen. Die Staaten verpflichten sich nur selbst, Empfehlungen umzusetzen."],
+    ["UN-Pakte und", "Konventionen", 268, 66, 0, "Verträge der Vereinten Nationen, z. B. die beiden Pakte von 1966 und die Kinderrechtskonvention von 1989.", "Anders als die AEMR sind sie verbindlich für alle Staaten, die sie ratifiziert haben.", "Es gibt keine Weltpolizei: Hält sich ein Staat nicht daran, kann man ihn kaum dazu zwingen."],
+    ["Menschenrechts-", "konvention (EMRK)", 110, 176, 0, "Vertrag des Europarats, 1950 in Rom unterzeichnet, seit 1953 in Kraft. Jeder Mitgliedstaat des Europarats muss sie unterschreiben.", "Sie gilt als geltendes Recht in allen 46 Mitgliedstaaten – vom Recht auf Leben bis zur Meinungsfreiheit.", "Sie gilt nur in den Staaten des Europarats. Russland wurde im März 2022 ausgeschlossen; für Taten bis zum 16. September 2022 bleibt der Gerichtshof zuständig."],
+    ["Gerichtshof für", "Menschenrechte", 268, 176, 0, "Der Europäische Gerichtshof für Menschenrechte (EGMR) in Straßburg, 1959 errichtet. Er gehört zum Europarat, nicht zur EU.", "Jeder Mensch kann Individualbeschwerde einlegen, wenn der Rechtsweg im eigenen Staat erschöpft ist. Die Urteile sind für den Staat bindend; das Ministerkomitee des Europarats überwacht die Umsetzung.", "Der Gerichtshof kann seine Urteile nicht selbst durchsetzen. Er ist nur für die Mitgliedstaaten des Europarats zuständig."],
+    ["Grundgesetz", "und Gerichte", 66, 290, 0, "Die Grundrechte (Art. 1–19 GG) binden Gesetzgebung, Regierung und Gerichte als unmittelbar geltendes Recht.", "Wer seine Rechte verletzt sieht, kann vor deutsche Gerichte ziehen.", "Man muss selbst klagen; das kostet Zeit und manchmal Geld."],
+    ["Bundesverfas-", "sungsgericht", 180, 290, 0, "Das oberste Gericht für die Verfassung, in Karlsruhe.", "Mit einer Verfassungsbeschwerde kann sich jeder wehren, der sich vom Staat in seinen Grundrechten verletzt sieht – meist nachdem die anderen Gerichte entschieden haben.", "Es entscheidet nur über deutsches Recht und den deutschen Staat."],
+    ["Institut für", "Menschenrechte", 294, 290, 0, "Das Deutsche Institut für Menschenrechte ist die unabhängige nationale Menschenrechtsinstitution Deutschlands, finanziert vom Bundestag.", "Es berät Politik, informiert, forscht und überwacht zum Beispiel, wie Deutschland die UN-Kinderrechtskonvention umsetzt.", "Es ist kein Gericht: Es kann empfehlen und berichten, aber nichts anordnen."],
+    ["Amnesty", "International", 110, 420, 1, "Nichtregierungsorganisation, 1961 in London gegründet, Friedensnobelpreis 1977.", "Sie recherchiert, veröffentlicht Berichte, sammelt Unterschriften und schreibt Briefe für einzelne Gefangene. So entsteht öffentlicher Druck.", "Sie hat keine Macht, Staaten zu zwingen. Manche Staaten lassen ihre Leute nicht ins Land."],
+    ["Human Rights", "Watch", 268, 420, 1, "Nichtregierungsorganisation, 1978 als Helsinki Watch gegründet, seit 1988 Human Rights Watch.", "Sie untersucht Fälle vor Ort, veröffentlicht Berichte und spricht direkt mit Regierungen („naming and shaming“).", "Auch sie kann nur Druck machen und ist auf Aufmerksamkeit von Medien und Politik angewiesen."]
+  ];
+  (function () {
+    var nodes = $("#schutz-nodes"), arrows = $("#schutz-arrows"), info = $("#schutz-info"), groups = [];
+    var W = 140, H = 46;
+    // dashed arrow: individual complaint from the Federal Constitutional Court up to Strasbourg
+    el("path", { "class": "arr", d: "M 214 267 C 230 240, 250 230, 262 202", "marker-end": "url(#sz-ah)" }, arrows);
+    ORGS.forEach(function (o, i) {
+      var w = o[3] > 280 && o[3] < 300 ? 108 : W;
+      var x = clamp(o[2] - w / 2, 6, 354 - w);
+      var g = el("g", { "class": "node" + (o[4] ? " n" : ""), tabindex: "0", role: "button", "aria-label": (o[0].replace(/-$/, "") + (/-$/.test(o[0]) ? "" : " ") + o[1]) }, nodes);
+      el("rect", { x: x, y: o[3] - H / 2, width: w, height: H, rx: 10 }, g);
+      txt(x + w / 2, o[3] - 4, o[0], w < W ? "mid sm" : "mid", g);
+      txt(x + w / 2, o[3] + 14, o[1], w < W ? "mid sm" : "mid", g);
+      activate(g, function () {
+        groups.forEach(function (q, j) { q.classList.toggle("sel", j === i); });
+        info.innerHTML = "<p><strong>" + esc(label(o)) + "</strong> – " + esc(o[5]) + "</p><p><b>Möglichkeit:</b> " + esc(o[6]) + "</p><p><b>Grenze:</b> " + esc(o[7]) + "</p>";
+      });
+      groups.push(g);
+    });
+    function label(o) { return /-$/.test(o[0]) ? o[0].slice(0, -1) + o[1] : o[0] + " " + o[1]; }
+    $("#schutz-print").innerHTML = "<table><tr><th>Stelle</th><th>Möglichkeit</th><th>Grenze</th></tr>" + ORGS.map(function (o) {
+      return "<tr><td>" + esc(label(o)) + "</td><td>" + esc(o[6]) + "</td><td>" + esc(o[7]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 6) choice exercises (sorters): labels per item (data-opts) or per container ----------
+  $$(".sorter").forEach(function (host) {
+    var items = $$(":scope > .sort-item", host), score = document.getElementById(host.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.first === "1") right++; } });
+      score.textContent = done ? right + " von " + items.length + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      (it.dataset.opts || host.dataset.opts).split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.first === undefined) it.dataset.first = ok ? "1" : "0"; // only the first attempt counts
+          it.classList.toggle("done", ok);
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- 7) gap text with dropdowns ----------
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), score = document.getElementById(g.dataset.score);
+    function upd() {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.dataset.ok; s.classList.toggle("ok", s.value !== "" && ok); s.classList.toggle("bad", s.value !== "" && !ok); if (ok) right++; });
+      score.textContent = right + " von " + sels.length + " Lücken richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- 8) print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+  function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+  function prSammel(ref, parts) {
+    return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(esc).join(" · ")));
+  }
+  // choice exercises: every option with a box; items without their own letter a), b) ... are numbered by print CSS
+  function prLabel(it, i) { var m = $("p", it).textContent.match(/^\s*([a-z])\)/); return m ? m[1] + ")" : (i + 1) + "."; }
+  $$(".sorter").forEach(function (s) {
+    var items = $$(":scope > .sort-item", s);
+    if (!items.every(function (it) { return /^\s*[a-z]\)/.test($("p", it).textContent); })) s.classList.add("pr-sort");
+    items.forEach(function (it) {
+      prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", (it.dataset.opts || s.dataset.opts).split("|").map(function (o) { return "<span>☐ " + esc(o) + "</span>"; }).join("")));
+    });
+    prHint(s, "Kreuze die passende Antwort an.");
+    prSammel(s, items.map(function (it, i) { return prLabel(it, i) + " " + it.dataset.answer; }));
+  });
+  // gap text: numbered write lines, the three choices of each gap in brackets
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), parts = [];
+    sels.forEach(function (s, i) {
+      var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; });
+      s.insertAdjacentHTML("beforebegin", "<span class=\"print-only\"><b>(" + (i + 1) + ")</b> <span class=\"pr-line\"></span> <small>(" + opts.map(esc).join(" · ") + ")</small></span>");
+      parts.push("(" + (i + 1) + ") " + s.dataset.ok);
+    });
+    prHint(g, "Schreibe in jede Lücke das passende Wort aus der Klammer.");
+    prSammel(g, parts);
+  });
+  // exercises with solutions: write lines under each question, solutions collected at the end of the section
+  (function () {
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (!last) return;
+    prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- 9) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "sozialkunde9-menschenrechte-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+  function upd() {
+    var st = boxes.map(function (b) { return b.checked; }), n = st.filter(Boolean).length;
+    bar.style.width = (100 * n / boxes.length) + "%"; ptext.textContent = n + " von " + boxes.length + " geschafft" + (n === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  upd();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>
