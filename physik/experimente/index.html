@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experimente planen und auswerten – Methode, Protokoll, Messreihen, Messabweichungen, digitale Messwerterfassung</title>
+<style>
+  :root {
+    --bg: #f8f6f4; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #c2410c; --accent-soft: #fdece3;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --blue: #2563a8; --blue-soft: #e4eefa;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --violet: #6d28d9; --violet-soft: #efe7fd;
+    --grey: #8a8f99; --border: #e4dcd6;
+    --wire: #3b4252; --core: #8a8f99;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #fb9a62; --accent-soft: #3a241a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --blue: #7fb0f0; --blue-soft: #1b2a40;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --violet: #b794f4; --violet-soft: #2a2140;
+      --grey: #6b7280; --border: #2e3442;
+      --wire: #c9cfdb; --core: #6b7280;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #7c2d12, #c2410c 60%, #ea580c); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--blue); background: var(--blue-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box.ausblick { border-color: var(--violet); background: var(--violet-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .f { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 1.08em; }
+  .big { font-size: 1.25rem; font-weight: 700; text-align: center; margin: .6rem 0; }
+  .nuk { white-space: nowrap; }
+
+  /* Figures and SVG */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg .mut { fill: var(--muted); }
+  svg .acc { fill: var(--accent); }
+  svg [data-part] { cursor: pointer; }
+  .info { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; background: var(--bg); min-height: 3em; margin-top: .4rem; }
+  .info b { color: var(--accent); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 40rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+
+  /* Sliders and readouts */
+  .ctl { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem .7rem; align-items: center; margin: .6rem 0; }
+  .ctl label { font-weight: 600; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctl output { font-weight: 700; min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .readout { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .readout span { background: var(--accent-soft); border-radius: 8px; padding: .3rem .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+  .sp-out { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; background: var(--bg); }
+  .sp-out p { margin: .2rem 0; }
+  .sp-out .sp-name { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+
+  /* Buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns, .btnrow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #1a0f08; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select, input[type=number], input[type=text] { font: inherit; font-size: .92rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .35rem; max-width: 100%; }
+  .ok > select, .ok > input, select.ok, input.ok { border-color: var(--green); background: var(--green-soft); }
+  .bad > select, .bad > input, select.bad, input.bad { border-color: var(--red); background: var(--red-soft); }
+  .ans { display: none; font-weight: 600; font-size: .88rem; }
+  .print-only, .gap-line, .ord-box { display: none; }
+  .gap-opts { font-size: .85rem; }
+  .solved .ans { display: inline; margin-left: .3rem; }
+  .gap { line-height: 2.3; }
+  .fill input[type=text] { width: 5.5rem; text-align: center; }
+
+  /* Order exercise */
+  .order { list-style: none; padding: 0; margin: .6rem 0; }
+  .order li { display: flex; gap: .5rem; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; margin: .35rem 0; background: var(--bg); }
+  .order li span { flex: 1; }
+  .order li.ok { border-color: var(--green); background: var(--green-soft); }
+  .order li.bad { border-color: var(--red); background: var(--red-soft); }
+  .order button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; width: 2rem; height: 2rem; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (max-width: 560px) { table.fill.narrow { table-layout: fixed; font-size: .85rem; } table.fill.narrow select { width: 100%; font-size: .8rem; padding: .15rem .1rem; } table.fill.narrow td, table.fill.narrow th { padding: .35rem .3rem; overflow-wrap: anywhere; } }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  .tbl-small { font-size: .9rem; margin: .4rem 0; }
+  .tbl-small td, .tbl-small th { padding: .3rem .5rem; }
+  .messreihe { font-variant-numeric: tabular-nums; }
+
+  /* Probe-LK list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* Pre-emptive topic banner (as on physik/bewegungen) */
+  :root { --orange: #b8681a; --orange-soft: #fcf0e1; }
+  @media (prefers-color-scheme: dark) { :root { --orange: #f0a557; --orange-soft: #3a2c1b; } }
+  /* signs on accent/blue fills: white in light mode, dark in dark mode (contrast >= 3:1) */
+  text.on-acc { fill: #fff; }
+  @media (prefers-color-scheme: dark) { text.on-acc { fill: #1a0f08; } }
+  /* graded buttons carry a sign, so "wrong" never relies on colour alone (dark accent and red are close) */
+  .sort-btns button.ok[aria-pressed="true"]::after { content: " ✓"; }
+  .sort-btns button.bad[aria-pressed="true"]::after { content: " ✗"; }
+  /* method cycle, protocol sheet, targets, EVA chain */
+  .steps-tag { font-size: .8rem; color: var(--muted); }
+  svg .node rect { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+  svg .node.sel rect { fill: var(--blue-soft); stroke: var(--blue); }
+  svg .ok-t { fill: var(--green); } svg .bad-t { fill: var(--red); }
+  /* pendulum lab */
+  .lab { border: 1px solid var(--border); border-radius: 12px; padding: .8rem .9rem; background: var(--bg); margin: 1rem 0; }
+  .lab h4 { margin: 0 0 .4rem; }
+  table.reihe { max-width: 26rem; font-variant-numeric: tabular-nums; }
+  table.reihe td, table.reihe th { padding: .3rem .5rem; }
+  table.reihe tr.mess { cursor: pointer; }
+  table.reihe tr.mess.mark td { background: var(--blue-soft); text-decoration: line-through; }
+  table.reihe tr.mess:focus-visible { outline: 2px solid var(--blue); }
+  table.dia td.aktiv { outline: 2px solid var(--blue); outline-offset: -2px; background: var(--blue-soft); }
+  .hint-ok { color: var(--green); font-weight: 700; }
+  .hint-bad { color: var(--red); font-weight: 700; }
+  #dl-svg { cursor: crosshair; touch-action: manipulation; }
+  #kreis-svg { max-width: 30rem; } #ziel-svg { max-width: 28rem; } #prot-svg { max-width: 22rem; } #par-svg { max-width: 34rem; }
+  .mini { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; }
+  .goals li { margin: .3rem 0; }
+  .timeline { list-style: none; padding: 0; margin: .8rem 0; border-left: 3px solid var(--accent); }
+  .timeline li { padding: .2rem 0 .5rem .9rem; position: relative; }
+  .timeline li b { color: var(--accent); }
+
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .sp-out { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    .ans, .sort-item .sol, #uebungen details .loesung { display: none !important; }
+    .print-only { display: block !important; }
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .sort-item { break-inside: avoid; }
+    [data-a] select { display: none !important; }
+    h2, h3, p.print-only, .opt-liste { break-after: avoid; }
+    .table-wrap { break-inside: avoid; overflow: visible; }
+    .gap-line { display: inline-block !important; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .fill td .gap-line { width: 100%; min-width: 6em; }
+    .fill input { border: 1px solid #000 !important; background: #fff !important; }
+    .order li { background: none; }
+    .order li.ok, .order li.bad { border-color: #999; }
+    .ord-box { display: inline-block !important; width: 1.6em; height: 1.6em; border: 1px solid #000; flex: none; }
+    /* keep the collected solution line on the same page as the last item */
+    [data-ue="choice"] > .sort-item:last-child { break-after: avoid; page-break-after: avoid; }
+    .sol-sammel:not(.lang) { break-before: avoid; page-break-before: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .opt-liste { margin: .3rem 0 .5rem; font-size: .92rem; }
+    .opt-liste ul { margin: .2rem 0; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel.lang > div { margin: .15rem 0; break-inside: avoid; }
+    .sol-sammel.lang > strong { display: block; break-after: avoid; }
+    #uebungen > p { break-after: avoid; }
+    #uebungen { break-before: page; }
+    .anim { border: none; padding: 0; }
+    /* empty click-info boxes and the footer links are useless on paper */
+    .info:has(> .no-print:only-child), footer { display: none !important; }
+    .sort-btns button::after { content: none !important; }
+    table.reihe tr.mess.mark td { background: none; }
+    .lab { break-inside: avoid; }
+    .card { break-inside: avoid; }
+    #prot-ord { break-inside: avoid; }
+    /* the sensor table may break between rows; the head repeats and never stays alone at a page end */
+    #sensoren, .table-wrap:has(> #sensoren) { break-inside: auto; }
+    #sensoren tr { break-inside: avoid; }
+    #sensoren thead { display: table-header-group; }
+    #sensoren tbody tr:first-child { break-before: avoid; }
+    /* figures at reading size on paper, not page width */
+    figure svg { max-width: 11cm; }
+    #kreis-svg { max-width: 9cm; } #ziel-svg { max-width: 8.5cm; } #prot-svg { max-width: 6.5cm; }
+    .anim svg { max-width: 11cm; } #anim-eva svg { max-width: 10cm; }
+    figure, .anim { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Physik</a> › <span>Experimente planen und auswerten</span></div>
+  <h1>🔬 Experimente planen und auswerten</h1>
+  <p>Experimentelle Methode · Protokoll · eine Größe bestimmen · einen Zusammenhang finden · Messabweichungen · digital messen – Physik Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#methode">1 Methode</a>
+  <a href="#protokoll">2 Protokoll</a>
+  <a href="#groesse">3 Eine Größe</a>
+  <a href="#zusammenhang">4 Zusammenhang</a>
+  <a href="#abweichungen">5 Abweichungen</a>
+  <a href="#digital">6 Digital messen</a>
+  <a href="#uebungen">✎ Test-Training</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>In Physik beantwortest du Fragen nicht durch Raten, sondern durch <strong>Experimente</strong>. Ein gutes Experiment beginnt mit einer klaren Frage, wird sauber geplant und genau gemessen. Am Ende steht ein Ergebnis, dem du trauen kannst – oder eine neue Frage.</p>
+  <p>Laut Lehrplan Physik Sachsen-Anhalt (Realschulabschluss, Klasse 9/10) gehört das Thema zu den Kompetenzschwerpunkten <strong>„Experimente planen, durchführen und auswerten“</strong> und <strong>„Experimente mit digitalen Werkzeugen planen, durchführen und auswerten“</strong>. Einer der beiden ist verbindlich – diese Seite verbindet beide. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🔁 die <strong>experimentelle Methode</strong> beschreiben und unabhängige, abhängige und konstante Größen unterscheiden → <a href="#methode">Abschnitt 1</a></li>
+    <li>📝 ein Experiment <strong>planen</strong> und ein <strong>Protokoll</strong> schreiben → <a href="#protokoll">Abschnitt 2</a></li>
+    <li>⏱️ eine Größe durch <strong>Mehrfachmessung</strong> bestimmen: Mittelwert, Ausreißer → <a href="#groesse">Abschnitt 3</a></li>
+    <li>📈 einen <strong>Zusammenhang</strong> zwischen zwei Größen finden: Messreihe, Diagramm, Proportionalität, vom Ergebnis zum Gesetz → <a href="#zusammenhang">Abschnitt 4</a></li>
+    <li>🎯 <strong>Messabweichungen</strong> erkennen und verkleinern: zufällig, systematisch, Ablesen, Messunsicherheit → <a href="#abweichungen">Abschnitt 5</a></li>
+    <li>📱 <strong>digital messen</strong>: EVA-Prinzip, Sensoren als Wandler, Smartphone, Videoanalyse, Kalibrieren → <a href="#digital">Abschnitt 6</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">🔗 Experimente, die du schon kennst</strong>Diese Seite ist eine <strong>Methodenseite</strong>. Die Beispiele stammen aus deinen anderen Physik-Seiten:
+    <ul style="margin:.4rem 0 0">
+      <li><a href="../bewegungen/#experiment">Bewegungen: Bestimmung der Bewegungsart</a> (Messtabelle, s-t-Diagramm, Videoanalyse)</li>
+      <li><a href="../bewegungen/#reibung">Bewegungen: Untersuchung von Reibungskräften</a></li>
+      <li><a href="../elektrizitaet/#widerstand">Elektrizität: Widerstand bestimmen</a> und <a href="../elektrizitaet/#iu">Stromstärke und Spannung</a> (I-U-Diagramm)</li>
+      <li><a href="../elektrizitaet/#trafo-exp">Elektrizität: Experiment Transformator</a></li>
+    </ul>
+  </div>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit dieser Seite</strong>Starte das virtuelle Pendel, trage Messpunkte ins Diagramm ein und tippe auf die Grafiken. Jede Übung zeigt dir sofort, ob du richtig liegst. Am Ende jedes Abschnitts fasst ein Merkkasten das Wichtigste zusammen.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Größen im Experiment zuordnen, digital messen, Messreihe mit Ausreißer auswerten, zufällig oder systematisch, Diagramm prüfen (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 METHODE ============ -->
+<section id="methode">
+  <h2><span class="num">1</span> Die experimentelle Methode</h2>
+  <p>Physikerinnen und Physiker gehen bei Experimenten immer nach demselben Plan vor. Er heißt <strong>experimentelle Methode</strong>. Am Ende steht oft eine neue Frage – der Kreis beginnt von vorn.</p>
+  <figure>
+    <svg viewBox="0 0 420 300" id="kreis-svg" role="img" aria-label="Kreislauf der experimentellen Methode: Frage, Hypothese, Planung, Durchführung, Auswertung, Ergebnis und wieder neue Frage"></svg>
+    <figcaption>Der Kreislauf der experimentellen Methode. Tippe auf einen Schritt.</figcaption>
+  </figure>
+  <div class="info" id="kreis-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf einen Schritt.</span></div>
+
+  <h3>Die Hypothese: eine prüfbare Vermutung</h3>
+  <p>Eine <strong>Hypothese</strong> ist eine begründete Vermutung, die du mit einem Experiment prüfen kannst. Gute Hypothesen haben oft die Form <strong>„Je …, desto …“</strong>: <em>„Je länger der Faden eines Pendels, desto länger dauert eine Schwingung.“</em></p>
+
+  <h3>Drei Sorten von Größen</h3>
+  <div class="grid">
+    <div class="card"><h4>🎛️ Unabhängige Größe</h4><p>Die Größe, die <strong>du gezielt veränderst</strong>. Beim Pendel: die Fadenlänge.</p></div>
+    <div class="card"><h4>📏 Abhängige Größe</h4><p>Die Größe, die du <strong>misst</strong>, um zu sehen, ob sie sich ändert. Beim Pendel: die Dauer einer Schwingung.</p></div>
+    <div class="card"><h4>🔒 Konstante Größen</h4><p>Alles andere, was das Ergebnis beeinflussen könnte, <strong>hältst du gleich</strong>. Beim Pendel: Masse des Pendelkörpers, Startauslenkung.</p></div>
+  </div>
+  <p>Verändere <strong>immer nur eine Größe</strong> auf einmal. Änderst du zwei gleichzeitig, weißt du nicht, welche das Ergebnis verursacht hat. Beim <a href="../elektrizitaet/#iu">I-U-Experiment</a> veränderst du die Spannung, misst die Stromstärke und lässt den Draht gleich. Bei den <a href="../bewegungen/#reibung">Reibungskräften</a> wechselst du die Unterlage und misst die Kraft – die Last bleibt gleich.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Frage → Hypothese → Planung → Durchführung → Auswertung → Ergebnis. Du veränderst <strong>eine unabhängige Größe</strong>, misst die <strong>abhängige Größe</strong> und hältst alle anderen Größen <strong>konstant</strong>.</div>
+
+  <h3>🎯 Übung: Hypothese und Größen zuordnen</h3>
+  <p class="no-print">Wähle für jede Größe ihre Rolle im Experiment. <span class="score" id="var-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="var" data-ue="table">
+    <tr><th colspan="2">Hypothese A: „Je wärmer das Wasser, desto schneller löst sich ein Zuckerwürfel auf.“</th></tr>
+    <tr><td>Temperatur des Wassers</td><td data-a="unabhängige Größe"></td></tr>
+    <tr><td>Wassermenge im Glas</td><td data-a="konstante Größe"></td></tr>
+    <tr><td>Zeit, bis der Würfel aufgelöst ist</td><td data-a="abhängige Größe"></td></tr>
+    <tr><td>Sorte des Zuckerwürfels</td><td data-a="konstante Größe"></td></tr>
+    <tr><th colspan="2">Hypothese B: „Je weiter die Lampe entfernt ist, desto kleiner ist die Spannung an der Solarzelle.“</th></tr>
+    <tr><td>Spannung an der Solarzelle</td><td data-a="abhängige Größe"></td></tr>
+    <tr><td>Art der Lampe</td><td data-a="konstante Größe"></td></tr>
+    <tr><td>Abstand der Lampe</td><td data-a="unabhängige Größe"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="var-check">Prüfen</button><button type="button" class="btn" id="var-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 2 PROTOKOLL ============ -->
+<section id="protokoll">
+  <h2><span class="num">2</span> Planen, durchführen, protokollieren</h2>
+  <p>Ein <strong>Protokoll</strong> hält fest, was du gefragt, getan und herausgefunden hast. Jemand anderes soll dein Experiment damit <strong>nachmachen</strong> und dein Ergebnis <strong>überprüfen</strong> können.</p>
+  <div class="two">
+    <figure style="margin:0">
+      <svg viewBox="0 0 300 330" id="prot-svg" role="img" aria-label="Protokollblatt mit sieben Teilen: Frage, Vermutung, Geräte und Skizze, Durchführung, Messwerte, Auswertung, Ergebnis"></svg>
+      <figcaption>Aufbau eines Protokolls. Tippe auf einen Teil.</figcaption>
+    </figure>
+    <div>
+      <div class="info" id="prot-info" aria-live="polite"><span class="no-print">👆 Tippe links auf einen Teil des Protokolls.</span></div>
+      <h3>Beim Planen klärst du</h3>
+      <ul>
+        <li>Welche Größe verändere ich, welche messe ich, was halte ich konstant?</li>
+        <li>Welche <strong>Messgeräte</strong> passen (Messbereich, Genauigkeit)?</li>
+        <li>Wie viele Messwerte brauche ich, in welchen Schritten?</li>
+        <li>Welche <strong>Gefahren</strong> gibt es, wie schütze ich mich?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box achtung"><strong class="label">⚠ Sicherheit gehört zur Planung</strong>Elektrische Schaltungen baust du nur bei ausgeschaltetem Netzgerät auf oder um. Den Strommesser schließt du nie direkt an die Quelle an – Kurzschluss (siehe <a href="../elektrizitaet/#widerstand">Widerstand bestimmen</a>). Heiße Geräte und Flüssigkeiten lässt du abkühlen, bevor du sie anfasst.</div>
+  <p>Ein Beispiel für einen vollständigen Ablauf mit Planung, Durchführung und Auswertung findest du bei der <a href="../bewegungen/#experiment">Bestimmung der Bewegungsart</a>.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Protokoll hat die Teile <strong>Frage, Vermutung, Geräte und Skizze, Durchführung, Messwerte, Auswertung, Ergebnis</strong>. Das Ergebnis beantwortet die Frage und sagt, ob die Vermutung bestätigt oder widerlegt ist.</div>
+
+  <h3>🎯 Übung: Protokoll in die richtige Reihenfolge bringen</h3>
+  <p class="no-print">Lea hat ihr Protokoll zum Fadenpendel zerschnitten. Bringe die Schnipsel mit ↑ und ↓ in die Reihenfolge eines Protokolls. <span class="score" id="prot-ord-score" aria-live="polite"></span></p>
+  <ol class="order" id="prot-ord" data-ue="order" data-start="4,1,6,0,5,2,3" data-hint="Nummeriere die Schnipsel in der Reihenfolge eines Protokolls von 1 bis 7.">
+    <li data-pos="1"><span>Hängt die Dauer einer Schwingung von der Fadenlänge ab?</span></li>
+    <li data-pos="2"><span>Ein Pendel mit längerem Faden braucht für eine Schwingung mehr Zeit.</span></li>
+    <li data-pos="3"><span>Stativ, Faden, Wägestück, Maßband, Stoppuhr; dazu eine beschriftete Skizze</span></li>
+    <li data-pos="4"><span>Faden auf 25 cm, 50 cm und 100 cm einstellen und jeweils 10 Schwingungen stoppen</span></li>
+    <li data-pos="5"><span>25 cm: 10,0 s · 50 cm: 14,2 s · 100 cm: 20,1 s (Zeit für 10 Schwingungen)</span></li>
+    <li data-pos="6"><span>Zeiten durch 10 teilen und die Werte in ein Diagramm eintragen</span></li>
+    <li data-pos="7"><span>Je länger der Faden, desto länger dauert eine Schwingung. Die Vermutung ist bestätigt.</span></li>
+  </ol>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="prot-ord-check">Prüfen</button></div>
+</section>
+
+<!-- ============ 3 EINE GROESSE ============ -->
+<section id="groesse">
+  <h2><span class="num">3</span> Eine Größe bestimmen: mehrmals messen</h2>
+  <p>Willst du den Wert <strong>einer</strong> Größe bestimmen – etwa die Dauer einer Pendelschwingung –, reicht eine Messung nicht. Jede Messung weicht ein wenig ab. Darum misst du <strong>mehrmals</strong> und bildest den <strong>Mittelwert</strong>:</p>
+  <p class="big">Mittelwert = Summe aller Messwerte : Anzahl der Messwerte</p>
+  <p>Ein Trick für kurze Zeiten: Stoppe nicht eine, sondern <strong>10 Schwingungen</strong> und teile durch 10. Deine Reaktionszeit beim Starten und Stoppen verteilt sich dann auf 10 Schwingungen – ihr Einfluss wird 10-mal kleiner.</p>
+
+  <figure class="anim" id="anim-pendel">
+    <div class="a-title">Virtuelles Experiment: 10 Schwingungen stoppen</div>
+    <svg viewBox="0 0 420 230" role="img" aria-label="Fadenpendel an einem Stativ, daneben eine Stoppuhr und ein Zähler für die Schwingungen"></svg>
+    <div class="btnrow no-print" style="margin:.3rem 0">
+      <label for="pe-l" style="font-weight:600">Fadenlänge:</label>
+      <select id="pe-l"><option value="0.25">25 cm</option><option value="0.5">50 cm</option><option value="1" selected>100 cm</option></select>
+    </div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <p class="a-cap"></p>
+  </figure>
+  <div class="lab" id="pe-lab">
+    <h4>📋 Messreihe</h4>
+    <p class="no-print" style="margin:.2rem 0 .5rem">Tippe auf „Messen“: Die Simulation stoppt 10 Schwingungen – mit zufälligen Abweichungen wie bei einer echten Hand-Stoppuhr. Bei einer Messung hat sich die „Messperson“ verzählt. Findest du den Ausreißer? Tippe auf seine Zeile.</p>
+    <div class="btnrow no-print"><button type="button" class="btn primary" id="pe-mess">⏱️ Messen</button><button type="button" class="btn" id="pe-neu">Neue Messreihe</button></div>
+    <div class="table-wrap"><table class="reihe" id="pe-tab"><thead><tr><th>Nr.</th><th>Zeit für 10 Schwingungen</th></tr></thead><tbody></tbody></table></div>
+    <div class="sp-out" id="pe-out" aria-live="polite"></div>
+  </div>
+  <p class="gg">Simulation mit Beispielwerten. Die Abweichungen sind zufällig, aber bei derselben Messreihe immer gleich – so kannst du nachrechnen.</p>
+  <div class="grid">
+    <div class="card"><h4>🔎 Ausreißer</h4><p>Ein Wert, der <strong>weit weg von allen anderen</strong> liegt, ist ein Ausreißer – oft ein Fehler wie Verzählen oder Verrutschen. Suche nach der Ursache und lass ihn dann beim Mittelwert weg. Notiere im Protokoll, warum.</p></div>
+    <div class="card"><h4>↔️ Spannweite</h4><p>Größter minus kleinster Messwert. Je <strong>kleiner</strong> die Spannweite, desto enger liegen die Werte zusammen und desto <strong>vertrauenswürdiger</strong> ist das Ergebnis.</p></div>
+    <div class="card"><h4>➗ Erst mitteln, dann teilen</h4><p>Mittelwert der Zeiten für 10 Schwingungen bilden, dann durch 10 teilen. Das ist die Dauer <span class="f">T</span> einer Schwingung.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Eine Größe bestimmst du durch <strong>Mehrfachmessung</strong>. Ausreißer erkennst du daran, dass sie weit von den anderen Werten entfernt liegen. Aus den übrigen Werten bildest du den <strong>Mittelwert</strong>.</div>
+
+  <h3>🎯 Übung: Lenas Messreihe auswerten</h3>
+  <p>Lena stoppt fünfmal die Zeit für 10 Schwingungen eines anderen Pendels: <strong>14,25 s · 14,11 s · 14,34 s · 12,88 s · 14,22 s</strong>. <span class="pill">Beispielwerte</span></p>
+  <p class="no-print">Trage die Ergebnisse ein (Komma erlaubt). <span class="score" id="lena-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="lena" data-ue="num">
+    <tr><th>Frage</th><th>Ergebnis</th></tr>
+    <tr><td>Die wievielte Messung ist der Ausreißer?</td><td data-num="4"><input type="text" inputmode="decimal" aria-label="Nummer des Ausreißers"></td></tr>
+    <tr><td>Mittelwert ohne Ausreißer in s</td><td data-num="14.23"><input type="text" inputmode="decimal" aria-label="Mittelwert ohne Ausreißer"></td></tr>
+    <tr><td>Dauer einer Schwingung in s (auf zwei Nachkommastellen)</td><td data-num="1.42"><input type="text" inputmode="decimal" aria-label="Dauer einer Schwingung"></td></tr>
+    <tr><td>Spannweite der Messwerte ohne Ausreißer in s</td><td data-num="0.23"><input type="text" inputmode="decimal" aria-label="Spannweite ohne Ausreißer"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="lena-check">Prüfen</button><button type="button" class="btn" id="lena-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 4 ZUSAMMENHANG ============ -->
+<section id="zusammenhang">
+  <h2><span class="num">4</span> Einen Zusammenhang bestimmen: Messreihe und Diagramm</h2>
+  <p>Willst du wissen, wie <strong>zwei Größen zusammenhängen</strong>, nimmst du eine <strong>Messreihe</strong> auf: Du veränderst die unabhängige Größe in Schritten und misst jedes Mal die abhängige Größe. Die Werte kommen in eine <strong>Wertetabelle</strong> und dann in ein <strong>Diagramm</strong>.</p>
+  <div class="grid">
+    <div class="card"><h4>📐 Achsen</h4><p>Die <strong>unabhängige</strong> Größe kommt nach rechts (x-Achse), die <strong>abhängige</strong> nach oben (y-Achse). Achsen mit Größe und Einheit beschriften.</p></div>
+    <div class="card"><h4>✏️ Ausgleichslinie</h4><p>Punkte <strong>nicht</strong> mit Zickzack verbinden. Zeichne eine glatte Linie, die möglichst nah an allen Punkten vorbeiläuft – oberhalb und unterhalb ungefähr gleich viele.</p></div>
+    <div class="card"><h4>➗ Proportional?</h4><p>Zwei Größen sind <strong>proportional</strong>, wenn die Punkte auf einer <strong>Geraden durch den Ursprung</strong> liegen. Dann ist der <strong>Quotient</strong> y : x bei allen Wertepaaren etwa gleich.</p></div>
+  </div>
+
+  <div class="lab" id="dl-lab">
+    <h4>📈 Diagramm-Labor: Wie weit dehnt sich eine Feder?</h4>
+    <p style="margin:.2rem 0 .5rem">An eine Feder werden Wägestücke gehängt. Gemessen wird, um wie viel sie länger wird. <span class="pill">Beispielwerte</span></p>
+    <div class="two">
+      <div>
+        <div class="table-wrap"><table class="tbl-small dia" id="dl-tab">
+          <tr><th>Masse <span class="f">m</span> in g</th><th>Verlängerung <span class="f">s</span> in cm</th><th><span class="f">s</span> : <span class="f">m</span> in cm/g</th></tr>
+        </table></div>
+        <p class="no-print" style="font-size:.92rem">Die blau umrandete Zeile ist dran: Tippe ins Diagramm, wo ihr Punkt hingehört.</p>
+        <div class="btnrow no-print"><button type="button" class="btn" id="dl-alle">Alle Punkte eintragen</button><button type="button" class="btn" id="dl-neu">Neu beginnen</button></div>
+      </div>
+      <figure style="margin:0">
+        <svg viewBox="0 0 400 290" id="dl-svg" role="img" aria-label="Diagramm: Masse in Gramm nach rechts, Verlängerung in Zentimetern nach oben, mit eingetragenen Messpunkten und einer Ausgleichsgeraden durch den Ursprung"></svg>
+      </figure>
+    </div>
+    <div class="ctl no-print"><label for="dl-k">Steigung der Geraden</label><input type="range" id="dl-k" min="2" max="6" step="0.05" value="3"><output id="dl-k-o"></output></div>
+    <p class="info" id="dl-out" aria-live="polite"></p>
+  </div>
+
+  <h3>Nicht alles ist proportional</h3>
+  <p>Bei der <a href="../elektrizitaet/#iu">echten Glühlampe</a> wird die I-U-Kurve immer flacher – Stromstärke und Spannung sind nicht proportional. Bei der <a href="../bewegungen/#experiment">beschleunigten Fahrt</a> wächst der Weg schneller als die Zeit; erst der Quotient <span class="f">s</span> : <span class="f">t</span>² ist konstant.</p>
+  <h3>Vom Messergebnis zum Gesetz</h3>
+  <p>Bei der Feder liegen alle fünf Punkte nahe einer Ursprungsgeraden, und s : m ist jedes Mal etwa 0,04 cm/g. Aus diesen vielen Einzelmessungen ziehst du einen allgemeinen Schluss – eine <strong>Verallgemeinerung</strong>: „Die Verlängerung der Feder ist proportional zur Masse.“ Bestätigen viele Messungen, auch von anderen Menschen und mit anderen Geräten, so einen Zusammenhang, nennt man ihn ein physikalisches <strong>Gesetz</strong>.</p>
+  <p>Jedes Gesetz hat einen <strong>Gültigkeitsbereich</strong>. Gemessen hast du nur zwischen 50 g und 250 g. Hängst du viel mehr an, wird die Feder überdehnt – dann stimmt die Proportionalität nicht mehr. Schreib deshalb im Ergebnis dazu, für welchen Bereich deine Aussage gilt.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Einen Zusammenhang findest du mit einer <strong>Messreihe</strong>, einer <strong>Wertetabelle</strong> und einem <strong>Diagramm</strong> mit Ausgleichslinie. Liegen die Punkte auf einer Ursprungsgeraden und ist der Quotient konstant, sind die Größen <strong>proportional</strong>. Bestätigen viele Messreihen den Zusammenhang, wird er zum <strong>Gesetz</strong> – gültig im untersuchten Bereich.</div>
+
+  <h3>🎯 Übung: Proportional oder nicht?</h3>
+  <p class="no-print">Berechne in Gedanken den Quotienten oder prüfe „doppelt → doppelt“. <span class="score" id="prop-score" aria-live="polite"></span></p>
+  <div id="prop" data-ue="choice">
+    <div class="sort-item" data-answer="proportional" data-labels="proportional|nicht proportional"><p>Draht: <span class="mini">2 V → 0,1 A</span> · <span class="mini">4 V → 0,2 A</span> · <span class="mini">6 V → 0,3 A</span></p><div class="sort-btns no-print"></div><div class="sol">U : I = 20 Ω in jeder Zeile – der Quotient ist konstant.</div></div>
+    <div class="sort-item" data-answer="nicht proportional" data-labels="proportional|nicht proportional"><p>Pendel: <span class="mini">25 cm → 1,0 s</span> · <span class="mini">100 cm → 2,0 s</span></p><div class="sort-btns no-print"></div><div class="sol">Vierfache Länge, aber nur doppelte Dauer – nicht proportional.</div></div>
+    <div class="sort-item" data-answer="nicht proportional" data-labels="proportional|nicht proportional"><p>Brennende Kerze: <span class="mini">0 min → 12 cm</span> · <span class="mini">10 min → 10 cm</span> · <span class="mini">20 min → 8 cm</span></p><div class="sort-btns no-print"></div><div class="sol">Die Länge nimmt ab, und bei 0 min ist sie nicht 0 cm. Die Gerade geht nicht durch den Ursprung.</div></div>
+    <div class="sort-item" data-answer="proportional" data-labels="proportional|nicht proportional"><p>Wägestücke: <span class="mini">100 g → 1 N</span> · <span class="mini">200 g → 2 N</span> · <span class="mini">300 g → 3 N</span></p><div class="sort-btns no-print"></div><div class="sol">Doppelte Masse, doppelte Gewichtskraft: F : m ist konstant.</div></div>
+    <div class="sort-item" data-answer="proportional" data-labels="proportional|nicht proportional"><p>Radfahrerin mit gleicher Geschwindigkeit: <span class="mini">1 s → 4,5 m</span> · <span class="mini">2 s → 9,0 m</span> · <span class="mini">4 s → 18,0 m</span></p><div class="sort-btns no-print"></div><div class="sol">s : t = 4,5 m/s in jeder Zeile – proportional.</div></div>
+    <div class="sort-item" data-answer="nicht proportional" data-labels="proportional|nicht proportional"><p>Wasser wird erwärmt: <span class="mini">0 min → 20 °C</span> · <span class="mini">2 min → 30 °C</span> · <span class="mini">4 min → 40 °C</span></p><div class="sort-btns no-print"></div><div class="sol">Die Temperatur steigt gleichmäßig, beginnt aber bei 20 °C statt bei 0 °C. Doppelte Zeit gibt nicht doppelte Temperatur.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Darf man das verallgemeinern?</h3>
+  <p class="no-print">Ist der Schluss aus den Messungen zulässig? <span class="score" id="gesetz-score" aria-live="polite"></span></p>
+  <div id="gesetz" data-ue="choice">
+    <div class="sort-item" data-answer="nicht zulässig" data-labels="zulässig|nicht zulässig"><p>Die Feder dehnt sich zwischen 50 g und 250 g gleichmäßig. Daraus folgt: Auch mit 5 kg dehnt sie sich proportional zur Masse.</p><div class="sort-btns no-print"></div><div class="sol">5 kg liegt weit außerhalb des gemessenen Bereichs. Die Feder kann überdehnt werden – dort gilt die Proportionalität nicht mehr.</div></div>
+    <div class="sort-item" data-answer="zulässig" data-labels="zulässig|nicht zulässig"><p>Die Feder dehnt sich zwischen 50 g und 250 g gleichmäßig. Daraus folgt: Bis 250 g ist ihre Verlängerung proportional zur Masse.</p><div class="sort-btns no-print"></div><div class="sol">Die Aussage bleibt im gemessenen Bereich und stützt sich auf fünf Messpunkte.</div></div>
+    <div class="sort-item" data-answer="zulässig" data-labels="zulässig|nicht zulässig"><p>Bei vier Drähten ist U : I in jeder Messreihe von 2 V bis 10 V konstant. Daraus folgt: Für diese Drähte gilt bis 10 V I ~ U.</p><div class="sort-btns no-print"></div><div class="sol">Viele Messreihen, konstanter Quotient, und die Aussage nennt den Bereich – eine zulässige Verallgemeinerung.</div></div>
+    <div class="sort-item" data-answer="nicht zulässig" data-labels="zulässig|nicht zulässig"><p>Eine einzige Messung ergibt 100 g → 3,9 cm. Daraus folgt: Die Verlängerung ist proportional zur Masse.</p><div class="sort-btns no-print"></div><div class="sol">Aus einem einzigen Wertepaar kannst du keinen Zusammenhang ablesen. Du brauchst eine Messreihe.</div></div>
+    <div class="sort-item" data-answer="zulässig" data-labels="zulässig|nicht zulässig"><p>Pendel mit 50 g, 100 g und 200 g brauchen gleich lang für 10 Schwingungen. Daraus folgt: Im untersuchten Bereich hängt die Dauer nicht von der Masse ab.</p><div class="sort-btns no-print"></div><div class="sol">Mehrere Messungen mit gleichem Ergebnis, und die Aussage beschränkt sich auf den untersuchten Bereich.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 MESSABWEICHUNGEN ============ -->
+<section id="abweichungen">
+  <h2><span class="num">5</span> Messabweichungen</h2>
+  <p>Kein Messwert ist exakt. Der Unterschied zwischen gemessenem und wahrem Wert heißt <strong>Messabweichung</strong> (im Alltag sagt man oft „Messfehler“). Es gibt zwei Arten:</p>
+  <div class="grid">
+    <div class="card"><h4>🎲 Zufällige Messabweichung</h4><p>Die Werte <strong>streuen</strong> mal nach oben, mal nach unten. Ursache z. B.: Reaktionszeit beim Stoppen, Luftzug, schwankende Anzeige. <strong>Verkleinern:</strong> mehrmals messen und den Mittelwert bilden.</p></div>
+    <div class="card"><h4>➡️ Systematische Messabweichung</h4><p>Alle Werte sind <strong>in dieselbe Richtung verschoben</strong>. Ursache z. B.: falsch eingestelltes Messgerät, Wagen wird beim Start angeschoben. Mehrmals messen hilft <strong>nicht</strong>. <strong>Verkleinern:</strong> Gerät prüfen und kalibrieren, Aufbau verbessern.</p></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 420 300" id="ziel-svg" role="img" aria-label="Vier Zielscheiben als Bild für Messwerte: wenig Streuung in der Mitte, starke Streuung um die Mitte, wenig Streuung aber verschoben, starke Streuung und verschoben"></svg>
+    <figcaption>Die Mitte der Scheibe ist der wahre Wert, jeder Punkt ein Messwert. Tippe auf eine Scheibe.</figcaption>
+  </figure>
+  <div class="info" id="ziel-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf eine Zielscheibe.</span></div>
+
+  <h3>Richtig ablesen</h3>
+  <div class="two">
+    <figure style="margin:0">
+      <svg viewBox="0 0 420 200" id="par-svg" role="img" aria-label="Zeiger über einer Skala. Ein Auge blickt senkrecht von oben und liest 5,0 ab. Ein zweites Auge blickt schräg und liest 6,0 ab."></svg>
+      <figcaption>Ablesefehler durch schrägen Blick (Parallaxe). Tippe auf ein Auge.</figcaption>
+    </figure>
+    <div>
+      <div class="info" id="par-info" aria-live="polite"><span class="no-print">👆 Tippe links auf eines der Augen.</span></div>
+      <p>Der Zeiger liegt etwas über der Skala. Schaust du schräg darauf, scheint er über einem anderen Skalenwert zu stehen. Deshalb liest du <strong>immer senkrecht</strong> ab.</p>
+    </div>
+  </div>
+
+  <h3>Messunsicherheit – einfach abgeschätzt</h3>
+  <div class="grid">
+    <div class="card"><h4>📏 Ein einzelner Messwert</h4><p>Beim Ablesen einer Skala beträgt die Unsicherheit etwa einen <strong>halben Skalenteil</strong>. Liegen die Striche eines Messbechers 2 ml auseinander, schreibst du: ± 1 ml.</p></div>
+    <div class="card"><h4>📋 Eine Messreihe</h4><p>Am einfachsten beschreibt die <strong>Spannweite</strong> die Unsicherheit: Je kleiner sie ist, desto vertrauenswürdiger ist der Mittelwert.</p></div>
+    <div class="card"><h4>✅ Vollständiges Ergebnis</h4><p>Ein Messergebnis besteht immer aus einem <strong>Messwert oder Mittelwert</strong> und einer Angabe, wie <strong>unsicher</strong> er ist.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Zufällige</strong> Messabweichungen streuen in beide Richtungen und werden durch Mittelwertbildung kleiner. <strong>Systematische</strong> Messabweichungen verschieben alle Werte in eine Richtung; dagegen helfen nur Kalibrieren und ein besserer Aufbau. Skalen liest du senkrecht ab.</div>
+
+  <h3>🎯 Übung: Zufällig oder systematisch?</h3>
+  <p class="no-print">Welche Art von Messabweichung entsteht? <span class="score" id="zs-score" aria-live="polite"></span></p>
+  <div id="zs" data-ue="choice">
+    <div class="sort-item" data-answer="zufällig" data-labels="zufällig|systematisch"><p>Beim Stoppen von Hand drückst du mal etwas zu früh, mal etwas zu spät.</p><div class="sort-btns no-print"></div><div class="sol">Die Reaktionszeit schwankt in beide Richtungen.</div></div>
+    <div class="sort-item" data-answer="systematisch" data-labels="zufällig|systematisch"><p>Die Küchenwaage zeigt ohne Last schon 3 g an. Damit wiegst du Mehl ab.</p><div class="sort-btns no-print"></div><div class="sol">Zu jedem Messwert kommen 3 g dazu – alle Werte sind in dieselbe Richtung verschoben.</div></div>
+    <div class="sort-item" data-answer="systematisch" data-labels="zufällig|systematisch"><p>Beim Maßband fehlt das Anfangsstück, die Skala beginnt erst bei 2 cm. Du legst das Ende an und misst die Fadenlänge.</p><div class="sort-btns no-print"></div><div class="sol">Jeder abgelesene Wert ist um 2 cm zu groß.</div></div>
+    <div class="sort-item" data-answer="systematisch" data-labels="zufällig|systematisch"><p>Das Thermometer zeigt in Eiswasser 1,5 °C. Damit misst du die Temperatur im Klassenraum.</p><div class="sort-btns no-print"></div><div class="sol">Das Thermometer zeigt um 1,5 °C zu viel an – eine Kalibrierung deckt das auf.</div></div>
+    <div class="sort-item" data-answer="zufällig" data-labels="zufällig|systematisch"><p>Ein Luftzug aus dem offenen Fenster schubst das Pendel bei einigen Messungen an.</p><div class="sort-btns no-print"></div><div class="sol">Der Luftzug wirkt unregelmäßig – mal stärker, mal gar nicht.</div></div>
+    <div class="sort-item" data-answer="zufällig" data-labels="zufällig|systematisch"><p>Die Anzeige des Messgeräts springt zwischen 4,51 V und 4,53 V hin und her. Du schreibst einen der beiden Werte auf.</p><div class="sort-btns no-print"></div><div class="sol">Die letzte Stelle schwankt – mal nach oben, mal nach unten.</div></div>
+    <div class="sort-item" data-answer="systematisch" data-labels="zufällig|systematisch"><p>Das Messgerät steht links neben dir, deshalb liest du alle Werte von schräg rechts ab.</p><div class="sort-btns no-print"></div><div class="sol">Der Blickwinkel ist bei allen Werten gleich – die Ablesung ist in dieselbe Richtung verschoben.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Lückentext Messabweichungen</h3>
+  <p class="no-print">Wähle die passenden Wörter. <span class="score" id="ma-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="ma" data-ue="gap">
+    Zufällige Messabweichungen streuen <span data-a="in beide Richtungen" data-opts="in beide Richtungen|nur nach oben|nur nach unten"></span>.
+    Den Mittelwert aus vielen Messungen zu bilden, verkleinert <span data-a="zufällige" data-opts="zufällige|systematische|alle"></span> Abweichungen.
+    Eine systematische Abweichung deckst du auf, indem du mit einem <span data-a="bekannten Wert" data-opts="bekannten Wert|zweiten Messwert|größeren Messwert"></span> vergleichst.
+    Hat ein Lineal Millimeterstriche, beträgt die Ableseunsicherheit etwa <span data-a="0,5 mm" data-opts="0,5 mm|1 mm|2 mm"></span>.
+    Je kleiner die Spannweite einer Messreihe, desto <span data-a="vertrauenswürdiger" data-opts="vertrauenswürdiger|unsicherer|ungenauer"></span> ist das Ergebnis.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ma-check">Prüfen</button><button type="button" class="btn" id="ma-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 6 DIGITAL ============ -->
+<section id="digital">
+  <h2><span class="num">6</span> Digital messen: Sensoren, Smartphone, Videoanalyse</h2>
+  <p>Digitale Messgeräte nehmen viele Messwerte in kurzer Zeit auf und zeichnen sofort Tabellen und Diagramme. Jedes digitale Messsystem arbeitet nach dem <strong>EVA-Prinzip</strong>: <strong>E</strong>ingabe – <strong>V</strong>erarbeitung – <strong>A</strong>usgabe. Der Lehrplan nennt das Signalaufnahme, Signalübertragung und Signalausgabe.</p>
+  <figure class="anim" id="anim-eva">
+    <div class="a-title">Animation: Ein Temperaturverlauf wird digital gemessen</div>
+    <svg viewBox="0 0 420 250" role="img" aria-label="Wasser wird erwärmt. Ein Temperatursensor (Eingabe) gibt ein elektrisches Signal an einen Mikrocontroller (Verarbeitung). Das Display (Ausgabe) zeigt den Messwert und zeichnet ein Diagramm."></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <div class="readout" aria-live="polite"><span id="eva-t"></span><span id="eva-n"></span></div>
+    <p class="a-cap"></p>
+  </figure>
+  <div class="info" id="eva-info" aria-live="polite"><span class="no-print">👆 Tippe in der Animation auf Eingabe, Verarbeitung oder Ausgabe.</span></div>
+  <p class="gg">Beispielwerte: Das Wasser erwärmt sich gleichmäßig von 20 °C auf 50 °C, der Sensor misst alle 5 s.</p>
+
+  <h3>Sensoren sind Wandler</h3>
+  <p>Ein <strong>Sensor</strong> wandelt eine physikalische Größe in ein <strong>elektrisches Signal</strong> um, das ein Gerät weiterverarbeiten kann.</p>
+  <div class="table-wrap">
+  <table class="tbl-small" id="sensoren">
+    <thead><tr><th>Sensor und Messgröße</th><th>So funktioniert er</th></tr></thead>
+    <tbody>
+    <tr><td><b>Heißleiter</b> (NTC, Thermistor)<br>Temperatur</td><td>Je wärmer, desto kleiner sein Widerstand.</td></tr>
+    <tr><td><b>Fotowiderstand</b><br>Helligkeit</td><td>Je mehr Licht, desto kleiner sein Widerstand.</td></tr>
+    <tr><td><b>Dehnungsmessstreifen</b><br>Verformung, Kraft</td><td>Wird er gedehnt, steigt sein Widerstand.</td></tr>
+    <tr><td><b>Mikrofon</b><br>Schall</td><td>Schwankender Luftdruck wird zu schwankender Spannung.</td></tr>
+    <tr><td><b>Hall-Sensor</b><br>Magnetfeld</td><td>Liefert eine Spannung, die vom Magnetfeld abhängt.</td></tr>
+    <tr><td><b>Beschleunigungssensor</b><br>Beschleunigung, Lage</td><td>Merkt, wie das Gerät bewegt oder gekippt wird.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Das Smartphone als Messlabor</h3>
+  <div class="grid">
+    <div class="card"><h4>📱 phyphox</h4><p>Die kostenlose App <strong>phyphox</strong> der RWTH Aachen liest die Sensoren deines Handys aus: Beschleunigung, Magnetfeld, Drehrate, Helligkeit, Luftdruck, Mikrofon, Annäherung, GPS. Nicht jedes Handy hat alle Sensoren. Die App zeigt die Messwerte sofort als Diagramm.</p></div>
+    <div class="card"><h4>🎥 Videoanalyse</h4><p>Du filmst eine Bewegung neben einem <strong>Maßstab</strong>. Eine App liest Bild für Bild den Ort ab. Bei 30 Bildern pro Sekunde liegt zwischen zwei Bildern 1/30 s. So entstehen viele Messpunkte – wie bei der <a href="../bewegungen/#experiment">Bestimmung der Bewegungsart</a>.</p></div>
+  </div>
+
+  <h3>Kalibrieren</h3>
+  <p>Ein Sensor kann falsch anzeigen. Beim <strong>Kalibrieren</strong> vergleichst du seine Anzeige mit einem <strong>bekannten Wert</strong> und stellst die Abweichung fest. Danach korrigierst du die Messwerte oder stellst das Gerät richtig ein (das heißt <strong>Justieren</strong>).</p>
+  <div class="box tipp"><strong class="label">🧊 Beispiel: Temperatursensor</strong>In Eiswasser ist die Temperatur 0 °C, in kochendem Wasser bei normalem Luftdruck 100 °C. Zeigt der Sensor in Eiswasser 1,5 °C und in kochendem Wasser 101,5 °C, misst er überall 1,5 °C zu viel. Von jedem Messwert ziehst du 1,5 °C ab. Das ist eine <strong>systematische</strong> Abweichung – Kalibrieren deckt sie auf.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Digitale Messsysteme arbeiten nach dem <strong>EVA-Prinzip</strong>: Ein <strong>Sensor</strong> wandelt die Messgröße in ein elektrisches Signal (Eingabe), ein Computer verarbeitet es (Verarbeitung), Anzeige oder Diagramm geben es aus (Ausgabe). Vor dem Messen wird der Sensor <strong>kalibriert</strong>.</div>
+
+  <h3>🎯 Übung: Welcher Sensor steckt darin?</h3>
+  <p class="no-print">Wähle für jedes Gerät den passenden Sensor. Nicht jeder Sensor kommt vor. <span class="score" id="sen-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="sen" data-ue="table">
+    <tr><th>Gerät</th><th>Sensor</th></tr>
+    <tr><td>Eine Straßenlampe schaltet sich in der Dämmerung von selbst ein.</td><td data-a="Fotowiderstand"></td></tr>
+    <tr><td>Ein Messgerät zeigt, ob du Fieber hast.</td><td data-a="Heißleiter (NTC)"></td></tr>
+    <tr><td>Eine Küchenwaage zeigt das Gewicht des Mehls an.</td><td data-a="Dehnungsmessstreifen"></td></tr>
+    <tr><td>Das Handy dreht das Foto, wenn du es quer hältst.</td><td data-a="Beschleunigungssensor"></td></tr>
+    <tr><td>Du nimmst eine Sprachnachricht auf.</td><td data-a="Mikrofon"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="sen-check">Prüfen</button><button type="button" class="btn" id="sen-solve">Lösung zeigen</button></div>
+
+  <h3>🎯 Übung: Kalibrieren und Videoanalyse</h3>
+  <p class="no-print">Trage das Ergebnis ein (Komma erlaubt). <span class="score" id="kal-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="kal" data-ue="num">
+    <tr><th>Aufgabe</th><th>Ergebnis</th></tr>
+    <tr><td>Ein Sensor zeigt in Eiswasser 2,0 °C und in kochendem Wasser 102,0 °C. Im Klassenraum zeigt er 23,4 °C. Wie warm ist es wirklich (in °C)?</td><td data-num="21.4"><input type="text" inputmode="decimal" aria-label="wahre Temperatur"></td></tr>
+    <tr><td>Ein Video hat 50 Bilder pro Sekunde. Wie viele Sekunden liegen zwischen zwei Bildern?</td><td data-num="0.02"><input type="text" inputmode="decimal" aria-label="Zeit zwischen zwei Bildern"></td></tr>
+    <tr><td>Ein Ball fliegt 1,2 s lang durchs Bild, das Video hat 30 Bilder pro Sekunde. Auf wie vielen Bildern ist er zu sehen?</td><td data-num="36"><input type="text" inputmode="decimal" aria-label="Anzahl der Bilder"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="kal-check">Prüfen</button><button type="button" class="btn" id="kal-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ TEST-TRAINING ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Test-Training: Experimente</h2>
+  <p>Antworte erst selbst auf Papier, dann klappe die Lösung auf.</p>
+
+  <details><summary>1. Plane ein Experiment zur Frage: „Hängt die Schwingungsdauer eines Pendels von der Masse des Pendelkörpers ab?“ Nenne die unabhängige, die abhängige und zwei konstante Größen.</summary>
+    <div class="loesung">Unabhängige Größe: <strong>Masse</strong> des Pendelkörpers (verschiedene Wägestücke). Abhängige Größe: <strong>Schwingungsdauer</strong> (10 Schwingungen stoppen, durch 10 teilen). Konstant: <strong>Fadenlänge</strong> und <strong>Startauslenkung</strong>. Ergebnis eines solchen Experiments: Die Schwingungsdauer hängt nicht von der Masse ab.</div></details>
+
+  <details><summary>2. Begründe, warum man beim Pendel 10 Schwingungen stoppt und nicht nur eine.</summary>
+    <div class="loesung">Die Reaktionszeit beim Starten und Stoppen ist ungefähr gleich groß, egal wie lange du misst. Bei 10 Schwingungen verteilt sie sich auf 10 Schwingungen – die Abweichung pro Schwingung wird <strong>10-mal kleiner</strong>.</div></details>
+
+  <details><summary>3. Ein Spielzeugauto fährt fünfmal dieselbe 2-m-Strecke. Gestoppte Zeiten: 3,2 s · 3,4 s · 3,3 s · 4,6 s · 3,1 s. Nenne den Ausreißer und berechne den Mittelwert ohne ihn.</summary>
+    <div class="loesung">Der Ausreißer ist <strong>4,6 s</strong> – er liegt weit von allen anderen Werten entfernt. Mittelwert: (3,2 + 3,4 + 3,3 + 3,1) s : 4 = 13,0 s : 4 = <strong>3,25 s</strong>. Spannweite der übrigen Werte: 0,3 s.</div></details>
+
+  <details><summary>4. Beschreibe zwei Wege, wie du prüfst, ob zwei Größen proportional sind.</summary>
+    <div class="loesung">1. <strong>Diagramm:</strong> Die Messpunkte liegen auf einer Geraden durch den Ursprung. 2. <strong>Tabelle:</strong> Der Quotient y : x ist bei allen Wertepaaren etwa gleich (doppelter x-Wert → doppelter y-Wert).</div></details>
+
+  <details><summary>5. Ein Temperatursensor zeigt in Eiswasser 2,0 °C und in kochendem Wasser 102,0 °C an. Um welche Art von Messabweichung handelt es sich? Wie korrigierst du deine Messwerte?</summary>
+    <div class="loesung">Eine <strong>systematische</strong> Messabweichung: Alle Werte sind um 2,0 °C zu hoch. Das zeigen die beiden Kalibrierpunkte: Eiswasser (0 °C) und kochendes Wasser (100 °C) – an beiden zeigt der Sensor 2,0 °C zu viel. Von jedem Messwert ziehst du <strong>2,0 °C ab</strong> oder du justierst den Sensor. Mehrmals messen hilft hier nicht.</div></details>
+
+  <details><summary>6. Ordne die Messung mit dem Smartphone nach dem EVA-Prinzip: Was ist Eingabe, Verarbeitung, Ausgabe?</summary>
+    <div class="loesung"><strong>Eingabe:</strong> Der Sensor (z. B. Beschleunigungssensor) nimmt die Messgröße auf und wandelt sie in ein elektrisches Signal. <strong>Verarbeitung:</strong> Der Prozessor des Handys bzw. die App rechnet die Signale in Messwerte um. <strong>Ausgabe:</strong> Bildschirm mit Zahlen, Tabelle oder Diagramm.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann die Schritte der experimentellen Methode in der richtigen Reihenfolge nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann eine Hypothese in der Form „Je …, desto …“ formulieren.</label></li>
+    <li><label><input type="checkbox"> Ich unterscheide unabhängige, abhängige und konstante Größen.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein vollständiges Protokoll schreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann aus einer Messreihe den Mittelwert bilden und Ausreißer erkennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann eine Messreihe in ein Diagramm eintragen und eine Ausgleichslinie zeichnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit Diagramm und Quotient prüfen, ob zwei Größen proportional sind.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wann aus Messungen eine Verallgemeinerung oder ein Gesetz wird und dass es nur in seinem Gültigkeitsbereich gilt.</label></li>
+    <li><label><input type="checkbox"> Ich unterscheide zufällige und systematische Messabweichungen und weiß, wie ich sie verkleinere.</label></li>
+    <li><label><input type="checkbox"> Ich lese Skalen senkrecht ab und kann die Messunsicherheit einfach abschätzen.</label></li>
+    <li><label><input type="checkbox"> Ich kann das EVA-Prinzip an einem Messgerät erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Sensoren als Wandler und kann Beispiele nennen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, was beim Kalibrieren passiert.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 12.12.2026. Erklärungen vereinfacht formuliert. Messwerte in Übungen und Simulationen sind Beispielwerte.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Physik Sachsen-Anhalt, Stand 01.08.2019, Kompetenzschwerpunkte „Experimente planen, durchführen und auswerten“ (S. 24) und „Experimente mit digitalen Werkzeugen planen, durchführen und auswerten“ (S. 25): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_physik_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Wikipedia: <a href="https://de.wikipedia.org/wiki/Messabweichung">Messabweichung</a> (zufällige und systematische Messabweichung), <a href="https://de.wikipedia.org/wiki/Parallaxe">Parallaxe</a> (senkrecht ablesen), <a href="https://de.wikipedia.org/wiki/Kalibrierung">Kalibrierung</a> (Kalibrieren und Justieren), <a href="https://de.wikipedia.org/wiki/EVA-Prinzip">EVA-Prinzip</a>, <a href="https://de.wikipedia.org/wiki/Sensor">Sensor</a>, <a href="https://de.wikipedia.org/wiki/Heißleiter">Heißleiter</a>, <a href="https://de.wikipedia.org/wiki/Fotowiderstand">Fotowiderstand</a>, <a href="https://de.wikipedia.org/wiki/Dehnungsmessstreifen">Dehnungsmessstreifen</a>, <a href="https://de.wikipedia.org/wiki/Beschleunigungssensor">Beschleunigungssensor</a>, <a href="https://de.wikipedia.org/wiki/Mathematisches_Pendel">Mathematisches Pendel</a> (Schwingungsdauer, unabhängig von der Masse)</li>
+    <li>Universität Wien, AECC Physik: Unterrichtskonzeption Messunsicherheiten Sek I (Spannweite, Mittelwert, halber Skalenteil): <a href="https://aeccp.univie.ac.at/fileadmin/user_upload/z_didaktik/AECC_Physik/Lehrer_innen/Fuer_den_Unterricht/Unterrichtskonzeption_Messunsicherheiten_SEK_I.pdf">aeccp.univie.ac.at</a></li>
+    <li>phyphox, RWTH Aachen: <a href="https://phyphox.org/de/home-de/">phyphox.org</a>, unterstützte Sensoren: <a href="https://phyphox.org/sensors/">phyphox.org/sensors</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Physik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function de(x, d) { // number -> German string with up to d decimals
+    var s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s.replace(".", ",");
+  }
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var x = parseFloat(String(v).trim().replace(",", ".")); return isFinite(x) ? x : NaN; }
+  // seeded PRNG so that animation frames are a pure function of (t, seed)
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  // ---------- Generic: choice buttons (sort / true-false) ----------
+  function choice(container, scoreEl) {
+    var items = container.querySelectorAll(".sort-item");
+    function upd() {
+      if (!scoreEl) return;
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      scoreEl.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = it.querySelector(".sort-btns");
+      it.dataset.labels.split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  // ---------- Generic: select fill-in (table cells, inline gaps) ----------
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function selectFill(root, optsFor, scoreEl, checkBtn, solveBtn) {
+    var cells = Array.prototype.slice.call(root.querySelectorAll("[data-a]"));
+    cells.forEach(function (c) {
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Auswahl");
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "– wählen –"; sel.appendChild(o0);
+      optsFor(c).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.a;
+      c.appendChild(sel); c.appendChild(ans);
+      sel.addEventListener("change", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) { var ok = c.querySelector("select").value === c.dataset.a; c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++; });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+
+  // ---------- Generic: numeric fill-in ----------
+  function numFill(root, scoreEl, checkBtn, solveBtn) {
+    var cells = root.querySelectorAll("td[data-num]");
+    cells.forEach(function (c) {
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.num.replace(".", ",");
+      c.appendChild(ans);
+      c.querySelector("input").addEventListener("input", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) {
+        var v = num(c.querySelector("input").value), a = parseFloat(c.dataset.num);
+        var ok = isFinite(v) && Math.abs(v - a) <= Math.abs(a) * 0.01;
+        c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++;
+      });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+
+  // shared option lists of the table exercises
+  var TABLE_OPTS = {
+    var: ["unabhängige Größe", "abhängige Größe", "konstante Größe"],
+    sen: ["Beschleunigungssensor", "Dehnungsmessstreifen", "Drucksensor", "Fotowiderstand", "Hall-Sensor", "Heißleiter (NTC)", "Mikrofon"]
+  };
+  var EX = Array.prototype.slice.call(document.querySelectorAll("[data-ue]"));
+  EX.forEach(function (root) {
+    var id = root.id, k = root.dataset.ue;
+    if (k === "choice") choice(root, $(id + "-score"));
+    else if (k === "gap") selectFill(root, function (c) { return shuffle(c.dataset.opts.split("|")); }, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "table") selectFill(root, function () { return TABLE_OPTS[id].slice(); }, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "num") numFill(root, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+  });
+
+  // ---------- Order exercises: fixed scrambled start (data-start) so print and screen agree ----------
+  EX.filter(function (r) { return r.dataset.ue === "order"; }).forEach(function (list) {
+    var id = list.id, lis = Array.prototype.slice.call(list.children), n = lis.length;
+    list.dataset.start.split(",").forEach(function (i) { list.appendChild(lis[+i]); });
+    lis.forEach(function (li) {
+      var up = document.createElement("button"); up.type = "button"; up.textContent = "↑"; up.className = "no-print"; up.setAttribute("aria-label", "nach oben");
+      var dn = document.createElement("button"); dn.type = "button"; dn.textContent = "↓"; dn.className = "no-print"; dn.setAttribute("aria-label", "nach unten");
+      up.addEventListener("click", function () { if (li.previousElementSibling) list.insertBefore(li, li.previousElementSibling); clear(); });
+      dn.addEventListener("click", function () { if (li.nextElementSibling) list.insertBefore(li.nextElementSibling, li); clear(); });
+      li.appendChild(up); li.appendChild(dn);
+    });
+    function clear() { Array.prototype.forEach.call(list.children, function (li) { li.classList.remove("ok", "bad"); }); }
+    $(id + "-check").addEventListener("click", function () {
+      var r = 0;
+      Array.prototype.forEach.call(list.children, function (li, i) { var ok = +li.dataset.pos === i + 1; li.classList.toggle("ok", ok); li.classList.toggle("bad", !ok); if (ok) r++; });
+      $(id + "-score").textContent = r + " von " + n + " an der richtigen Stelle" + (r === n ? " 🎉" : "");
+    });
+  });
+
+  // ---------- Print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  (function () {
+    var byNum = function (a, b) { return a.localeCompare(b, "de", { numeric: true }); };
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function host(root) { return root.parentNode.classList.contains("table-wrap") ? root.parentNode : root; }
+    // in front of the exercise; inside .table-wrap so that hint, options and table stay on one printed page
+    function lead(root, node) { var h = host(root); if (h !== root) h.insertBefore(node, root); else h.parentNode.insertBefore(node, h); }
+    function hint(root, text) { lead(root, mk("p", "print-only", "<em>" + text + "</em>")); }
+    function sammel(root, parts, id) {
+      var h = host(root), p = mk("p", "print-only sol-sammel", "<strong>Lösungen:</strong> " + parts.map(esc).join("; "));
+      if (id) p.id = id;
+      var anchor = h.nextElementSibling && h.nextElementSibling.classList.contains("btnrow") ? h.nextElementSibling : h;
+      anchor.parentNode.insertBefore(p, anchor.nextSibling);
+      return p;
+    }
+    EX.forEach(function (root) {
+      var id = root.id, k = root.dataset.ue, parts = [];
+      if (k === "choice") {
+        root.querySelectorAll(".sort-item").forEach(function (it, i) {
+          it.querySelector("p").insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + it.dataset.answer);
+        });
+        hint(root, root.querySelector(".sort-item").dataset.labels === "richtig|falsch" ? "Richtig oder falsch? Kreuze an." : "Kreuze die passende Antwort an.");
+      } else if (k === "gap") {
+        root.querySelectorAll("[data-a]").forEach(function (c, i) {
+          c.insertAdjacentHTML("afterbegin", '<b class="print-only">(' + (i + 1) + ') </b><span class="gap-line"></span>' +
+            '<span class="print-only gap-opts"> (' + c.dataset.opts.split("|").sort(byNum).map(esc).join(" / ") + ')</span>');
+          parts.push("(" + (i + 1) + ") " + c.dataset.a);
+        });
+        hint(root, "Schreibe in jede Lücke eines der Wörter in Klammern.");
+      } else if (k === "table") {
+        root.querySelectorAll("[data-a]").forEach(function (c, i) {
+          c.insertAdjacentHTML("beforeend", '<span class="gap-line"></span>');
+          c.parentNode.firstElementChild.insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + c.dataset.a);
+        });
+        lead(root, mk("div", "print-only opt-liste", "<em>Schreibe die passende Antwort auf die Linie. Zur Auswahl:</em><ul>" +
+          TABLE_OPTS[id].map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>"));
+      } else if (k === "num") {
+        Array.prototype.slice.call(root.querySelectorAll("tr")).filter(function (r) { return r.querySelector("td[data-num]"); }).forEach(function (r, i) {
+          r.firstElementChild.insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + r.querySelector("td[data-num]").dataset.num.replace(".", ","));
+        });
+        hint(root, "Trage die Ergebnisse in die Kästchen ein.");
+      } else if (k === "order") {
+        Array.prototype.forEach.call(root.children, function (li) { li.insertAdjacentHTML("afterbegin", '<b class="ord-box" aria-hidden="true"></b>'); });
+        hint(root, root.dataset.hint);
+        var ordSol = sammel(root, [], id + "-loes"), prev = window.ordPrintSol;
+        window.ordPrintSol = function () {
+          if (prev) prev();
+          ordSol.innerHTML = "<strong>Lösung</strong> (von oben nach unten): " + Array.prototype.map.call(root.children, function (li) { return li.dataset.pos; }).join(" – ");
+        };
+        window.ordPrintSol();
+        return;
+      }
+      sammel(root, parts, id + "-loes");
+    });
+    // test training: write lines under each question, all worked solutions at the end of the section
+    var dets = Array.prototype.slice.call(document.querySelectorAll("#uebungen details")), lines = [];
+    dets.forEach(function (d, i) {
+      var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+      for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+      d.appendChild(w);
+      var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+      lines.push("<div><b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML + "</div>");
+    });
+    dets[0].parentNode.insertBefore(mk("p", "print-only", "<em>Antworte auf den Linien. Die Lösungen stehen am Ende des Abschnitts.</em>"), dets[0]);
+    var last = dets[dets.length - 1];
+    var ueSol = mk("div", "print-only sol-sammel lang", "<strong>Lösungen:</strong>" + lines.join("")); ueSol.id = "uebungen-loes";
+    last.parentNode.insertBefore(ueSol, last.nextSibling);
+  })();
+
+  // ---------- Click infos on SVG parts ----------
+  function partInfo(svg, out, texts) {
+    function h(e) {
+      var g = e.target.closest("[data-part]");
+      while (g && !texts[g.dataset.part]) g = g.parentElement && g.parentElement.closest("[data-part]");
+      if (!g) return;
+      out.innerHTML = texts[g.dataset.part];
+    }
+    svg.addEventListener("click", h);
+  }
+  // ---------- Checklist ----------
+  (function () {
+    var boxes = document.querySelectorAll("#checklist input");
+    function upd() {
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      $("bar").style.width = Math.round(n / boxes.length * 100) + "%";
+      $("ptext").textContent = n + " von " + boxes.length + " Punkten geschafft" + (n === boxes.length ? " – stark!" : "");
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", upd); }); upd();
+  })();
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = $(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    allAnims.push(function () { running = false; started = true; t = 1; show(); setBtn(); }); // no auto-restart after print
+    return { redraw: show, restart: function () { stop(); t = 0; show(); start(); } };
+  }
+  // print: end frames and open worked solutions (closed <details> print only their summary)
+  function toEnd() { if (window.ordPrintSol) window.ordPrintSol(); allAnims.forEach(function (f) { f(); }); document.querySelectorAll("#uebungen details").forEach(function (d) { d.open = true; }); }
+  window.addEventListener("beforeprint", toEnd);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+
+  // ---------- Figure: cycle of the experimental method ----------
+  (function () {
+    var STEPS = [["frage", "Frage"], ["hyp", "Hypothese"], ["plan", "Planung"], ["durch", "Durchführung"], ["ausw", "Auswertung"], ["erg", "Ergebnis"]];
+    var cx = 210, cy = 150, R = 105, s = '<defs><marker id="kp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--accent)"/></marker></defs>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5"/>';
+    // arrow heads half way between two steps, pointing clockwise
+    for (var i = 0; i < 6; i++) {
+      var a = (-60 + 60 * i) * Math.PI / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      s += '<line x1="' + (x + 6 * Math.sin(a)).toFixed(1) + '" y1="' + (y - 6 * Math.cos(a)).toFixed(1) + '" x2="' + (x - 2 * Math.sin(a)).toFixed(1) + '" y2="' + (y + 2 * Math.cos(a)).toFixed(1) + '" stroke="var(--accent)" stroke-width="2" marker-end="url(#kp)"/>';
+    }
+    STEPS.forEach(function (st, i) {
+      var a = (-90 + 60 * i) * Math.PI / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      s += '<g class="node" data-part="' + st[0] + '"><rect x="' + (x - 54).toFixed(1) + '" y="' + (y - 17).toFixed(1) + '" width="108" height="34" rx="9"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700">' + (i + 1) + ". " + st[1] + "</text></g>";
+    });
+    s += '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" font-size="12" class="mut">experimentelle</text><text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" font-size="12" class="mut">Methode</text>';
+    $("kreis-svg").innerHTML = s;
+    partInfo($("kreis-svg"), $("kreis-info"), {
+      frage: "<b>1. Frage:</b> Was willst du herausfinden? Formuliere die Frage so, dass ein Experiment sie beantworten kann – z. B. „Hängt die Schwingungsdauer eines Pendels von der Fadenlänge ab?“",
+      hyp: "<b>2. Hypothese:</b> deine begründete Vermutung, z. B. „Je länger der Faden, desto länger dauert eine Schwingung.“ Das Experiment kann sie bestätigen oder widerlegen.",
+      plan: "<b>3. Planung:</b> Welche Größe veränderst du, welche misst du, welche hältst du konstant? Geräte, Skizze des Aufbaus, Messtabelle, Sicherheit.",
+      durch: "<b>4. Durchführung:</b> Aufbauen, messen und jeden Wert sofort in die Tabelle schreiben – auch Werte, die seltsam aussehen.",
+      ausw: "<b>5. Auswertung:</b> Mittelwerte bilden, Diagramm zeichnen, Quotienten berechnen, Messabweichungen bedenken.",
+      erg: "<b>6. Ergebnis:</b> die Antwort auf die Frage. Ist die Hypothese bestätigt oder widerlegt? Oft entsteht daraus eine neue Frage."
+    });
+  })();
+
+  // ---------- Figure: protocol sheet ----------
+  (function () {
+    var P = ["Frage", "Vermutung", "Geräte und Skizze", "Durchführung", "Messwerte", "Auswertung", "Ergebnis"];
+    var s = '<rect x="10" y="6" width="280" height="318" rx="6" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/>';
+    P.forEach(function (name, i) {
+      var y = 14 + i * 44;
+      s += '<g data-part="p' + i + '"><rect x="18" y="' + y + '" width="264" height="38" rx="5" fill="var(--accent-soft)"/>' +
+        '<text x="28" y="' + (y + 16) + '" font-size="13" font-weight="700" class="acc">' + name + '</text>' +
+        '<line x1="28" y1="' + (y + 29) + '" x2="' + ([2, 4, 5].indexOf(i) >= 0 ? 185 : 150 + (i * 37) % 110) + '" y2="' + (y + 29) + '" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>';
+      if (i === 2) s += '<g stroke="var(--text)" fill="none" stroke-width="1.5"><line x1="240" y1="' + (y + 4) + '" x2="240" y2="' + (y + 34) + '"/><line x1="232" y1="' + (y + 4) + '" x2="262" y2="' + (y + 4) + '"/><line x1="252" y1="' + (y + 4) + '" x2="258" y2="' + (y + 26) + '"/><circle cx="258" cy="' + (y + 29) + '" r="4" fill="var(--accent)"/></g>';
+      if (i === 4) s += '<g stroke="var(--text)" fill="none" stroke-width="1"><rect x="200" y="' + (y + 5) + '" width="70" height="28"/><line x1="235" y1="' + (y + 5) + '" x2="235" y2="' + (y + 33) + '"/><line x1="200" y1="' + (y + 14) + '" x2="270" y2="' + (y + 14) + '"/><line x1="200" y1="' + (y + 23) + '" x2="270" y2="' + (y + 23) + '"/></g>';
+      if (i === 5) s += '<g stroke="var(--text)" fill="none" stroke-width="1.5"><path d="M210 ' + (y + 34) + ' V' + (y + 4) + ' M210 ' + (y + 34) + ' H272"/><path d="M212 ' + (y + 32) + ' L268 ' + (y + 8) + '" stroke="var(--accent)"/></g>';
+      s += '</g>';
+    });
+    $("prot-svg").innerHTML = s;
+    partInfo($("prot-svg"), $("prot-info"), {
+      p0: "<b>Frage:</b> Was wird untersucht? Eine klare Frage, die das Experiment beantworten kann.",
+      p1: "<b>Vermutung:</b> deine Hypothese – aufgeschrieben, bevor du misst.",
+      p2: "<b>Geräte und Skizze:</b> Liste aller Geräte und eine beschriftete Skizze des Aufbaus.",
+      p3: "<b>Durchführung:</b> Was hast du nacheinander gemacht? So genau, dass jemand anderes es nachmachen kann.",
+      p4: "<b>Messwerte:</b> Wertetabelle mit Größe und Einheit im Tabellenkopf. Rohwerte nie wegradieren – auch Ausreißer bleiben stehen.",
+      p5: "<b>Auswertung:</b> Rechnungen, Mittelwerte, Diagramm, Quotienten.",
+      p6: "<b>Ergebnis:</b> Antwortsatz auf die Frage. Ist die Vermutung bestätigt oder widerlegt? Welche Messabweichungen gab es?"
+    });
+  })();
+
+  // ---------- Figure: four targets (random vs systematic) ----------
+  (function () {
+    var small = [[2, -3], [-4, 1], [3, 4], [-1, -5], [5, 0], [-3, 3]];
+    var wide = [[14, -20], [-22, 6], [18, 15], [-8, -24], [25, -2], [-15, 19]];
+    var T = [{ c: 105, y: 62, p: small, o: [0, 0], l: ["wenig Streuung", "um die Mitte"] },
+      { c: 315, y: 62, p: wide, o: [0, 0], l: ["starke Streuung", "um die Mitte"] },
+      { c: 105, y: 212, p: small, o: [20, -16], l: ["wenig Streuung", "verschoben"] },
+      { c: 315, y: 212, p: wide.map(function (q) { return [q[0] * 0.7, q[1] * 0.7]; }), o: [18, -14], l: ["starke Streuung", "verschoben"] }];
+    var s = "";
+    T.forEach(function (t, i) {
+      s += '<g data-part="z' + i + '"><circle cx="' + t.c + '" cy="' + t.y + '" r="52" fill="var(--card)" stroke="var(--border)"/>';
+      [48, 32, 16].forEach(function (r) { s += '<circle cx="' + t.c + '" cy="' + t.y + '" r="' + r + '" fill="none" stroke="var(--muted)" stroke-width="1"/>'; });
+      s += '<circle cx="' + t.c + '" cy="' + t.y + '" r="3" fill="var(--text)"/>';
+      t.p.forEach(function (q) { s += '<circle cx="' + (t.c + t.o[0] + q[0]).toFixed(1) + '" cy="' + (t.y + t.o[1] + q[1]).toFixed(1) + '" r="4.5" fill="var(--accent)"/>'; });
+      s += '<text x="' + t.c + '" y="' + (t.y + 72) + '" text-anchor="middle" font-size="15"><tspan font-weight="700">' + t.l[0] + "</tspan> " + t.l[1] + "</text></g>";
+    });
+    $("ziel-svg").innerHTML = s;
+    partInfo($("ziel-svg"), $("ziel-info"), {
+      z0: "<b>Wenig Streuung, um die Mitte:</b> kleine zufällige und keine systematische Abweichung – so soll es sein.",
+      z1: "<b>Starke Streuung um die Mitte:</b> große zufällige Abweichungen. Der Mittelwert liegt trotzdem nahe der Mitte – mehrmals messen hilft.",
+      z2: "<b>Wenig Streuung, aber verschoben:</b> eine systematische Abweichung. Alle Werte liegen auf derselben Seite. Mittelwertbildung hilft nicht – Gerät prüfen und kalibrieren.",
+      z3: "<b>Starke Streuung und verschoben:</b> zufällige und systematische Abweichungen zugleich."
+    });
+  })();
+
+  // ---------- Figure: parallax when reading a scale ----------
+  (function () {
+    var s = '<line x1="60" y1="160" x2="360" y2="160" stroke="var(--text)" stroke-width="2"/>';
+    for (var k = 0; k <= 10; k++) s += '<line x1="' + (60 + 30 * k) + '" y1="160" x2="' + (60 + 30 * k) + '" y2="' + (k % 5 ? 152 : 146) + '" stroke="var(--text)" stroke-width="1.5"/><text x="' + (60 + 30 * k) + '" y="180" text-anchor="middle" font-size="14">' + k + "</text>";
+    s += '<line x1="210" y1="70" x2="210" y2="130" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><text x="218" y="92" font-size="14" class="acc">Zeiger</text>';
+    s += '<g data-part="e1"><rect x="190" y="4" width="40" height="34" fill="transparent"/><ellipse cx="210" cy="22" rx="14" ry="8" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/><circle cx="210" cy="24" r="4" fill="var(--text)"/>' +
+      '<line x1="210" y1="32" x2="210" y2="160" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="232" y="28" font-size="16" font-weight="700" class="ok-t">✓ senkrecht: 5,0</text></g>';
+    s += '<g data-part="e2"><rect x="80" y="4" width="50" height="44" fill="transparent"/><ellipse cx="104" cy="26" rx="14" ry="8" fill="var(--card)" stroke="var(--text)" stroke-width="1.5" transform="rotate(45 104 26)"/><circle cx="106" cy="28" r="4" fill="var(--text)"/>' +
+      '<line x1="110" y1="34" x2="240" y2="160" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="4" y="84" font-size="16" font-weight="700" class="bad-t">✗ schräg: 6,0</text></g>';
+    s += '<text x="414" y="196" text-anchor="end" font-size="13" class="mut">Skala</text>';
+    $("par-svg").innerHTML = s;
+    partInfo($("par-svg"), $("par-info"), {
+      e1: "<b>Senkrecht von oben:</b> Blick, Zeiger und Skala liegen auf einer Linie. Du liest den richtigen Wert 5,0 ab.",
+      e2: "<b>Schräg von der Seite:</b> Die Blicklinie läuft über die Zeigerspitze hinaus und trifft die Skala erst bei 6,0. Der Fehler entsteht, weil der Zeiger über der Skala liegt (Parallaxe). Bleibst du an derselben Stelle stehen, ist jeder Wert in dieselbe Richtung verschoben."
+    });
+  })();
+
+  // ---------- Virtual pendulum: animation and seeded measurement series ----------
+  var PE = { g: 9.81, seed: 1, n: 6, vals: [], mark: -1 };
+  function peLen() { return parseFloat($("pe-l").value); }
+  function peT(l) { return 2 * Math.PI * Math.sqrt(l / PE.g); }
+  var PE_OUT = [3, 2, 0, 4, 1, 5]; // index (0-based) of the miscounted measurement, changes with every new series (also no. 1)
+  function peOut(seed) { return PE_OUT[seed % 6]; }
+  function peValue(seed, l, k) {
+    var r = rng(Math.imul(seed, 2654435761) ^ Math.imul(Math.round(l * 100) + 1, 40503) ^ Math.imul(k + 1, 69069));
+    r(); // skip the first draw after seeding
+    var noise = (r() + r() + r() - 1.5) * 0.16; // reaction time at start and stop, at most 0.24 s
+    var periods = k === peOut(seed) ? 9 : 10;   // one person miscounted: only 9 swings
+    return Math.round((periods * peT(l) + noise) * 100) / 100;
+  }
+  var peAnim = anim("anim-pendel", {
+    dauer: 20000,
+    frame: function (t) {
+      var l = peLen(), T = peT(l), Lp = 60 + 120 * l, th0 = 12 * Math.PI / 180, th = th0 * Math.cos(2 * Math.PI * 10 * t);
+      var px = 150, py = 22, bx = px + Lp * Math.sin(th), by = py + Lp * Math.cos(th), s = "";
+      s += '<rect x="40" y="14" width="8" height="206" fill="var(--grey)"/><rect x="40" y="14" width="140" height="8" fill="var(--grey)"/><rect x="24" y="216" width="60" height="8" rx="2" fill="var(--grey)"/>';
+      var ax = Lp * Math.sin(th0), ay = Lp * Math.cos(th0);
+      s += '<path d="M' + (px - ax).toFixed(1) + " " + (py + ay).toFixed(1) + " A" + Lp + " " + Lp + " 0 0 0 " + (px + ax).toFixed(1) + " " + (py + ay).toFixed(1) + '" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/>';
+      s += '<line x1="' + px + '" y1="' + py + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="var(--text)" stroke-width="1.5"/><circle data-k="bob" cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="10" fill="var(--accent)"/>';
+      s += '<text x="58" y="44" font-size="14" class="mut">Faden: ' + Math.round(l * 100) + " cm</text>";
+      // stopwatch
+      s += '<rect x="258" y="40" width="156" height="108" rx="12" fill="var(--card)" stroke="var(--text)" stroke-width="2"/><rect x="326" y="30" width="20" height="12" rx="3" fill="var(--text)"/>';
+      s += '<text x="336" y="66" text-anchor="middle" font-size="14">Stoppuhr</text><text data-k="zeit" x="336" y="100" text-anchor="middle" font-size="26" font-weight="700" class="acc">' + (10 * T * t).toFixed(2).replace(".", ",") + " s</text>";
+      s += '<text x="336" y="132" text-anchor="middle" font-size="14">Schwingungen: <tspan data-k="zahl" font-weight="700">' + Math.floor(10 * t + 1e-9) + "</tspan></text>";
+      return s;
+    },
+    text: function (t) {
+      var T = peT(peLen());
+      if (t >= 1) return "Nach 10 Schwingungen zeigt die Uhr " + (10 * T).toFixed(2).replace(".", ",") + " s. Eine Schwingung (hin und zurück) dauert also etwa " + de(T, 2) + " s.";
+      return "Eine Schwingung ist einmal hin und zurück. Die Stoppuhr läuft, bis 10 Schwingungen geschafft sind.";
+    }
+  });
+  function peRender() {
+    var tb = $("pe-tab").tBodies[0], l = peLen(), out = PE.vals.length ? peOut(PE.seed) : -1;
+    tb.innerHTML = "";
+    if (!PE.vals.length) tb.innerHTML = '<tr><td colspan="2" class="gg">Noch keine Messung – tippe auf „Messen“.</td></tr>';
+    PE.vals.forEach(function (v, i) {
+      var tr = document.createElement("tr"); tr.className = "mess" + (i === PE.mark ? " mark" : ""); tr.tabIndex = 0;
+      tr.setAttribute("aria-label", "Messung " + (i + 1) + ", als Ausreißer markieren");
+      tr.innerHTML = "<td>" + (i + 1) + '</td><td data-k="wert">' + v.toFixed(2).replace(".", ",") + " s</td>";
+      function pick() { PE.mark = PE.mark === i ? -1 : i; peRender(); }
+      tr.addEventListener("click", pick);
+      tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      tb.appendChild(tr);
+    });
+    var o = $("pe-out"), n = PE.vals.length;
+    $("pe-mess").disabled = n >= PE.n;
+    if (!n) { o.innerHTML = "<p>Fadenlänge " + Math.round(l * 100) + " cm. Miss sechsmal.</p>"; return; }
+    var sum = PE.vals.reduce(function (a, b) { return a + b; }, 0), h = '<p><b>Mittelwert aller ' + n + ' Werte:</b> <span data-k="mw-alle">' + (sum / n).toFixed(2).replace(".", ",") + "</span> s</p>";
+    if (PE.mark >= 0 && n > 1) {
+      var rest = PE.vals.filter(function (_, i) { return i !== PE.mark; }), m = rest.reduce(function (a, b) { return a + b; }, 0) / rest.length;
+      var sw = Math.max.apply(null, rest) - Math.min.apply(null, rest);
+      h += '<p><b>Ohne Messung ' + (PE.mark + 1) + ':</b> Mittelwert <span data-k="mw-ohne">' + m.toFixed(2).replace(".", ",") + '</span> s → eine Schwingung dauert <span data-k="T">' + (m / 10).toFixed(3).replace(".", ",") + '</span> s. Spannweite <span data-k="sw">' + sw.toFixed(2).replace(".", ",") + "</span> s.</p>";
+      h += PE.mark === out ? '<p class="hint-ok" data-k="fb">✓ Richtig erkannt: Bei dieser Messung wurden nur 9 Schwingungen gestoppt.</p>'
+        : '<p class="hint-bad" data-k="fb">✗ Dieser Wert passt zu den anderen. Suche einen Wert, der weit von allen anderen entfernt liegt.</p>';
+    } else if (n >= PE.n) h += "<p>Einer der Werte ist ein Ausreißer. Tippe auf seine Zeile.</p>";
+    else h += "<p>Miss weiter – insgesamt " + PE.n + " Messungen.</p>";
+    o.innerHTML = h;
+  }
+  $("pe-mess").addEventListener("click", function () { if (PE.vals.length < PE.n) { PE.vals.push(peValue(PE.seed, peLen(), PE.vals.length)); peRender(); } });
+  $("pe-neu").addEventListener("click", function () { PE.seed++; PE.vals = []; PE.mark = -1; peRender(); });
+  $("pe-l").addEventListener("change", function () { PE.vals = []; PE.mark = -1; peRender(); peAnim.restart(); });
+  peRender();
+  // print: complete series with the outlier marked
+  allAnims.push(function () { while (PE.vals.length < PE.n) PE.vals.push(peValue(PE.seed, peLen(), PE.vals.length)); PE.mark = peOut(PE.seed); peRender(); });
+
+  // ---------- Diagram lab: spring extension, points by tapping, line through the origin ----------
+  var DL = { m: [50, 100, 150, 200, 250], s: [2.1, 3.9, 6.2, 7.9, 10.1], ok: [false, false, false, false, false], miss: null };
+  function dlX(m) { return 50 + m * 1.1; }
+  function dlY(s) { return 250 - s * 19; }
+  function dlBest() { var a = 0, b = 0; DL.m.forEach(function (m, i) { a += m * DL.s[i]; b += m * m; }); return a / b * 100; } // cm per 100 g
+  function dlAct() { return DL.ok.indexOf(false); }
+  function dlDraw() {
+    var s = "", k = +$("dl-k").value;
+    for (var m = 0; m <= 300; m += 50) s += '<line x1="' + dlX(m) + '" y1="' + dlY(0) + '" x2="' + dlX(m) + '" y2="' + dlY(12) + '" stroke="var(--border)"/><text x="' + dlX(m) + '" y="' + (dlY(0) + 18) + '" text-anchor="middle" font-size="15">' + m + "</text>";
+    for (var c = 0; c <= 12; c += 2) s += '<line x1="' + dlX(0) + '" y1="' + dlY(c) + '" x2="' + dlX(300) + '" y2="' + dlY(c) + '" stroke="var(--border)"/><text x="' + (dlX(0) - 6) + '" y="' + (dlY(c) + 5) + '" text-anchor="end" font-size="15">' + c + "</text>";
+    s += '<line x1="' + dlX(0) + '" y1="' + dlY(0) + '" x2="' + (dlX(300) + 8) + '" y2="' + dlY(0) + '" stroke="var(--text)" stroke-width="1.5"/><line x1="' + dlX(0) + '" y1="' + dlY(0) + '" x2="' + dlX(0) + '" y2="' + (dlY(12) - 8) + '" stroke="var(--text)" stroke-width="1.5"/>';
+    s += '<text x="' + dlX(300) + '" y="' + (dlY(0) + 36) + '" text-anchor="end" font-size="15" font-weight="700">Masse m in g</text><text x="' + (dlX(0) + 6) + '" y="' + (dlY(12) - 8) + '" font-size="15" font-weight="700">Verlängerung s in cm</text>';
+    var allIn = DL.ok.every(Boolean);
+    if (allIn) { var mEnd = Math.min(300, 12 / k * 100); s += '<line data-k="gerade" x1="' + dlX(0) + '" y1="' + dlY(0) + '" x2="' + dlX(mEnd).toFixed(1) + '" y2="' + dlY(k * mEnd / 100).toFixed(1) + '" stroke="var(--blue)" stroke-width="2.5"/>'; }
+    DL.m.forEach(function (m, i) { if (DL.ok[i]) s += '<circle data-k="pt" data-m="' + m + '" data-s="' + DL.s[i] + '" cx="' + dlX(m).toFixed(1) + '" cy="' + dlY(DL.s[i]).toFixed(1) + '" r="5" fill="var(--accent)"/>'; });
+    if (DL.miss) s += '<g data-k="miss" stroke="var(--red)" stroke-width="2.5"><line x1="' + (DL.miss[0] - 6) + '" y1="' + (DL.miss[1] - 6) + '" x2="' + (DL.miss[0] + 6) + '" y2="' + (DL.miss[1] + 6) + '"/><line x1="' + (DL.miss[0] - 6) + '" y1="' + (DL.miss[1] + 6) + '" x2="' + (DL.miss[0] + 6) + '" y2="' + (DL.miss[1] - 6) + '"/></g>';
+    $("dl-svg").innerHTML = s;
+    // table with quotient once the point is in the diagram
+    var tab = $("dl-tab"), act = dlAct();
+    while (tab.rows.length > 1) tab.deleteRow(1);
+    DL.m.forEach(function (m, i) {
+      var r = tab.insertRow(); r.innerHTML = "<td>" + m + "</td><td>" + de(DL.s[i], 1) + '</td><td data-k="q">' + (DL.ok[i] ? (DL.s[i] / m).toFixed(3).replace(".", ",") : "?") + "</td>";
+      if (i === act) Array.prototype.forEach.call(r.cells, function (td) { td.classList.add("aktiv"); });
+    });
+    $("dl-k-o").textContent = de(k, 2) + " cm pro 100 g";
+    var out = $("dl-out");
+    if (!allIn) { out.innerHTML = DL.miss ? '<span class="hint-bad">✗ Noch nicht.</span> Gesucht: m = ' + DL.m[act] + " g nach rechts, s = " + de(DL.s[act], 1) + " cm nach oben. Lies an den Achsen ab." : "Trage zuerst alle Punkte ein. Dann legst du mit dem Schieber eine Gerade durch den Ursprung."; return; }
+    var ab = 0, be = 0; DL.m.forEach(function (m, i) { var d = DL.s[i] - k * m / 100; if (d > 0.05) ab++; else if (d < -0.05) be++; });
+    var best = dlBest();
+    // praise only if the line is close to the best line AND points above/below are balanced (rule stated on the page)
+    var fit = Math.abs(k - best) <= 0.15 && Math.abs(ab - be) <= 1;
+    function lage(n, wo) { return '<span data-k="' + (wo === "darüber" ? "ab" : "be") + '">' + n + "</span> " + (n === 1 ? "Punkt liegt " : "Punkte liegen ") + wo; }
+    var vert = lage(ab, "darüber") + ", " + lage(be, "darunter");
+    out.innerHTML = fit
+      ? '<span class="hint-ok" data-k="fit">✓ Die Gerade passt gut</span>: ' + vert + ". Alle Punkte liegen nahe einer Geraden durch den Ursprung und s : m ist etwa gleich (rund 0,04 cm/g): Die Verlängerung ist <b>proportional</b> zur Masse."
+      : '<span data-k="fit">Die Gerade ist zu ' + (ab > be ? "flach" : ab < be ? "steil" : k > best ? "steil" : "flach") + "</span>: " + vert + ". Ober- und unterhalb sollten ungefähr gleich viele liegen.";
+  }
+  $("dl-svg").addEventListener("click", function (e) {
+    var act = dlAct(); if (act < 0) return;
+    var svg = $("dl-svg"), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    var p = pt.matrixTransform(svg.getScreenCTM().inverse()), m = (p.x - 50) / 1.1, sv = (250 - p.y) / 19;
+    if (Math.abs(m - DL.m[act]) <= 15 && Math.abs(sv - DL.s[act]) <= 0.6) { DL.ok[act] = true; DL.miss = null; }
+    else DL.miss = [Math.round(p.x), Math.round(p.y)];
+    dlDraw();
+  });
+  $("dl-k").addEventListener("input", dlDraw);
+  $("dl-alle").addEventListener("click", function () { DL.ok = DL.ok.map(function () { return true; }); DL.miss = null; dlDraw(); });
+  $("dl-neu").addEventListener("click", function () { DL.ok = DL.ok.map(function () { return false; }); DL.miss = null; $("dl-k").value = 3; dlDraw(); });
+  dlDraw();
+  allAnims.push(function () { DL.ok = DL.ok.map(function () { return true; }); DL.miss = null; $("dl-k").value = 4; dlDraw(); });
+
+  // ---------- Animation: EVA chain, temperature sampled every 5 s ----------
+  var EVA = { end: 63, dt: 5, travel: 3, n: 13 };
+  function evaTemp(sec) { return 20 + 0.5 * sec; }
+  function evaArrived(sec) { var c = 0; for (var k = 0; k < EVA.n; k++) if (sec >= k * EVA.dt + EVA.travel) c++; return c; }
+  anim("anim-eva", {
+    dauer: 12000,
+    frame: function (t) {
+      var sec = EVA.end * t, s = "";
+      // beaker with water and sensor
+      s += '<rect x="4" y="30" width="48" height="50" rx="4" fill="var(--blue-soft)" stroke="var(--text)"/><text x="28" y="98" text-anchor="middle" font-size="13">Wasser</text>';
+      s += '<path d="M12 80 q4 8 8 0 q4 8 8 0 q4 8 8 0" fill="none" stroke="var(--accent)" stroke-width="2"/>';
+      s += '<g data-part="ein"><rect x="62" y="14" width="92" height="72" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="108" y="38" text-anchor="middle" font-size="15" font-weight="700">Eingabe</text><text x="108" y="60" text-anchor="middle" font-size="14">Sensor</text>' +
+        '<line x1="72" y1="56" x2="38" y2="70" stroke="var(--text)" stroke-width="3"/></g>';
+      s += '<g data-part="ver"><rect x="164" y="14" width="114" height="72" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="221" y="38" text-anchor="middle" font-size="15" font-weight="700">Verarbeitung</text><text x="221" y="60" text-anchor="middle" font-size="13">Mikrocontroller</text></g>';
+      s += '<g data-part="aus"><rect x="288" y="14" width="128" height="72" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="352" y="38" text-anchor="middle" font-size="15" font-weight="700">Ausgabe</text>';
+      var got = evaArrived(sec), last = got ? evaTemp((got - 1) * EVA.dt) : null;
+      s += '<text data-k="anz" x="352" y="70" text-anchor="middle" font-size="20" font-weight="700" class="acc">' + (last === null ? "– °C" : de(last, 1) + " °C") + "</text></g>";
+      s += '<path d="M154 50 H164 M278 50 H288" stroke="var(--text)" stroke-width="2"/>';
+      // signal packets on their way
+      s += '<path d="M108 86 V98 H352 V86" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/>';
+      for (var k = 0; k < EVA.n; k++) {
+        var f = (sec - k * EVA.dt) / EVA.travel;
+        if (f >= 0 && f < 1) s += '<circle data-k="paket" cx="' + (108 + f * 244).toFixed(1) + '" cy="98" r="5" fill="var(--blue)" opacity=".85"/>';
+      }
+      // diagram on the display
+      var GX = function (x) { return 50 + x * 5.8; }, GY = function (v) { return 228 - (v - 20) * 3.6; };
+      for (var x = 0; x <= 60; x += 10) s += '<line x1="' + GX(x) + '" y1="' + GY(20) + '" x2="' + GX(x) + '" y2="' + GY(50) + '" stroke="var(--border)"/><text x="' + GX(x) + '" y="' + (GY(20) + 13) + '" text-anchor="middle" font-size="13">' + x + "</text>";
+      for (var v = 20; v <= 50; v += 10) s += '<line x1="' + GX(0) + '" y1="' + GY(v) + '" x2="' + GX(60) + '" y2="' + GY(v) + '" stroke="var(--border)"/><text x="' + (GX(0) - 4) + '" y="' + (GY(v) + 4) + '" text-anchor="end" font-size="13">' + v + "</text>";
+      s += '<text x="' + GX(60) + '" y="' + (GY(20) - 4) + '" text-anchor="end" font-size="13" class="mut">Zeit in s</text><text x="' + (GX(0) + 4) + '" y="' + (GY(50) - 6) + '" font-size="13" class="mut">Temperatur in °C</text>';
+      for (var j = 0; j < got; j++) s += '<circle data-k="dp" cx="' + GX(j * EVA.dt) + '" cy="' + GY(evaTemp(j * EVA.dt)).toFixed(1) + '" r="3.5" fill="var(--accent)"/>';
+      return s;
+    },
+    text: function (t) {
+      var sec = EVA.end * t, got = evaArrived(sec);
+      $("eva-t").textContent = "Zeit: " + Math.min(60, Math.floor(sec)) + " s"; // last sample at 60 s, the rest is only its travel time
+      $("eva-n").textContent = "Messwerte im Diagramm: " + got;
+      if (t >= 1) return "Fertig: " + got + " Messwerte in 60 s, von 20 °C auf 50 °C. Das Diagramm zeigt: Die Temperatur steigt gleichmäßig.";
+      return "Alle 5 s wandelt der Sensor die Temperatur in ein Signal (Eingabe). Der Mikrocontroller macht daraus eine Zahl (Verarbeitung), das Display zeigt sie und trägt einen Punkt ein (Ausgabe).";
+    }
+  });
+  partInfo($("anim-eva").querySelector("svg"), $("eva-info"), {
+    ein: "<b>Eingabe (Signalaufnahme):</b> Der Sensor steckt im Wasser. Er wandelt die Temperatur in ein elektrisches Signal um – ein Heißleiter zum Beispiel ändert dabei seinen Widerstand.",
+    ver: "<b>Verarbeitung (Signalübertragung und -verarbeitung):</b> Ein Mikrocontroller oder Computer misst das elektrische Signal, rechnet es in einen Temperaturwert um und speichert ihn mit der Uhrzeit.",
+    aus: "<b>Ausgabe (Signalausgabe):</b> Das Display zeigt den Messwert als Zahl und zeichnet daraus ein Diagramm. Auch eine Tabelle oder eine Datei ist eine Ausgabe."
+  });
+})();
+</script>
+</body>
+</html>
