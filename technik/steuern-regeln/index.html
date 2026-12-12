@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technische Prozesse steuern – Technik Klasse 9</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #475569; --accent-soft: #e9edf2;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --blue: #2563a8; --blue-soft: #e4eefa;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #dde1ea;
+    --line: #334155; --box: #ffffff; --heat: #dc6b19; --cool: #2563a8;
+    --lamp-off: #cbd5e1; --lamp-red: #dc2626; --lamp-yel: #f59e0b; --lamp-grn: #16a34a; --housing: #334155;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #a5b4c8; --accent-soft: #262d38;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --blue: #7fb0f0; --blue-soft: #1b2a40;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2e3442;
+      --line: #cbd5e1; --box: #1d212b; --heat: #f59e5b; --cool: #7fb0f0;
+      --lamp-off: #3b4252; --housing: #0b0e14;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #1e293b, #475569 60%, #64748b); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--blue); background: var(--blue-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; align-items: start; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .goals li { margin: .35rem 0; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* choice exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #111827; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* order exercise with dropdowns */
+  .order { list-style: none; padding: 0; margin: .6rem 0; }
+  .order li { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; margin: .35rem 0; background: var(--bg); }
+  .order li span.txt { flex: 1 1 200px; }
+  .order select { font: inherit; font-size: .95rem; padding: .15rem .3rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--card); color: var(--text); }
+  .order li.ok { border-color: var(--green); background: var(--green-soft); }
+  .order li.bad { border-color: var(--red); background: var(--red-soft); }
+
+  /* figures and click infos */
+  .figwrap { margin: .6rem 0; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; max-width: 600px; }
+  .fig text { fill: var(--text); font: 600 13px system-ui, sans-serif; }
+  .fig .small { font: 500 11.5px system-ui, sans-serif; fill: var(--muted); }
+  .fig .mid { text-anchor: middle; }
+  .fig .blk rect, .fig .blk circle { fill: var(--box); stroke: var(--line); stroke-width: 2; }
+  .fig .wire { stroke: var(--line); stroke-width: 2; fill: none; }
+  .fig .wire.fb { stroke: var(--accent); stroke-dasharray: 6 4; }
+  .fig .wire.dist { stroke: var(--orange); }
+  .fig .ah { fill: var(--line); }
+  .fig .ah-o { fill: var(--orange); }
+  .fig .ah-a { fill: var(--accent); }
+  .fig .ttl { font: 700 13px system-ui, sans-serif; fill: var(--accent); }
+  .fig .warn { fill: var(--orange); font: 600 11.5px system-ui, sans-serif; }
+  .fig [role="button"] { cursor: pointer; outline: none; }
+  .fig [role="button"]:focus-visible rect, .fig [role="button"]:focus-visible circle { stroke: var(--accent); stroke-width: 3.5; }
+  .fig [role="button"].sel rect, .fig [role="button"].sel circle { stroke: var(--orange); stroke-width: 3.5; fill: var(--orange-soft); }
+  .fig .qty { cursor: pointer; }
+  .fig .qty.sel text { fill: var(--orange); }
+  .fig .qty rect { fill: var(--card); stroke: none; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; margin-top: .5rem; }
+  .infobox p { margin: .2rem 0; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-ctl output { font-weight: 800; color: var(--accent); min-width: 4.2em; }
+  .ctl { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto; gap: .3rem .7rem; align-items: center; margin: .5rem 0; }
+  .ctl label { font-weight: 600; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctl output { font-weight: 700; min-width: 4.6rem; text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .ctl { grid-template-columns: 1fr auto; } .ctl input[type=range] { grid-column: 1 / -1; grid-row: 2; } }
+  .modes { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+  .readout { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .readout span { background: var(--accent-soft); border-radius: 8px; padding: .3rem .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .readout span.dist { background: var(--orange-soft); }
+  .print-only { display: none; }
+
+  /* simulation chart */
+  .chart .axis { stroke: var(--line); stroke-width: 1.3; }
+  .chart .grid line { stroke: var(--border); stroke-dasharray: 3 3; }
+  .chart .soll { stroke: var(--green); stroke-width: 2; stroke-dasharray: 7 5; }
+  .chart .band { fill: var(--green-soft); }
+  .chart .ist { fill: none; stroke: var(--heat); stroke-width: 2.6; stroke-linejoin: round; }
+  .chart .on { fill: var(--heat); opacity: .55; }
+  .chart .dot { fill: var(--heat); stroke: var(--card); stroke-width: 2; }
+  .chart text { font: 500 11px system-ui, sans-serif; fill: var(--muted); }
+  .chart .lab { font: 700 11.5px system-ui, sans-serif; }
+
+  /* traffic light */
+  .ampel .housing { fill: var(--housing); }
+  .ampel .lamp { fill: var(--lamp-off); stroke: #0f172a; stroke-width: 1.5; }
+  .ampel .lamp.r.on { fill: var(--lamp-red); }
+  .ampel .lamp.y.on { fill: var(--lamp-yel); }
+  .ampel .lamp.g.on { fill: var(--lamp-grn); }
+  .ampel .pole { fill: var(--muted); }
+  .phases { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; padding: 0; list-style: none; }
+  .phases li { border: 2px solid var(--border); border-radius: 10px; padding: .3rem .6rem; font-size: .92rem; background: var(--bg); }
+  .phases li.now { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+
+  /* program listing */
+  .code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .95rem; background: var(--bg); border: 1px solid var(--border);
+          border-radius: 10px; padding: .6rem .8rem; margin: .6rem 0; overflow-x: auto; line-height: 1.7; }
+  @media (max-width: 480px) { .code { font-size: .85rem; } }
+  .code span { display: block; white-space: pre; padding: 0 .3rem; border-radius: 4px; }
+  .code span.run { background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); }
+  .code span.skip { opacity: .45; }
+  .code .kw { display: inline; font-weight: 700; color: var(--accent); padding: 0; }
+  .fan .blade { fill: var(--accent); }
+  .fan .hub { fill: var(--line); }
+  .fan.on .rotor { animation: spin 1s linear infinite; transform-origin: 60px 60px; transform-box: view-box; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .fan.on .rotor { animation: none; } }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    footer { display: none; } /* navigation links are useless on paper */
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .card, .figwrap, .code { break-inside: avoid; }
+    .print-only { display: block !important; }
+    /* animations and click infos: final state on paper */
+    .infobox, .anim-ctl, .modes { display: none !important; }
+    .fig [role="button"].sel rect, .fig [role="button"].sel circle { stroke: var(--line); stroke-width: 2; fill: var(--box); }
+    .fan.on .rotor { animation: none; }
+    .figwrap > svg { max-width: 15cm; }
+    .chart, .ampel { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* druck-uebungen:start */
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only, small.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .order select, .order-score, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-sort { counter-reset: pr-item; }
+    .pr-sort .sort-item { counter-increment: pr-item; }
+    .pr-sort .sort-item > p::before { content: counter(pr-item) ". "; font-weight: 700; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 3em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .order li { background: none !important; border-color: #999 !important; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    /* druck-uebungen:end */
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Technik</a> › <span>Technische Prozesse steuern</span></div>
+  <h1>🎛️ Technische Prozesse steuern</h1>
+  <p>Technik · Klasse 9 · Steuern und Regeln, Signale, Sensoren und Aktoren, Regelkreis, Abläufe und Programme</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#steuern">1 Steuern &amp; Regeln</a>
+  <a href="#signale">2 Signale</a>
+  <a href="#sensoren">3 Sensoren &amp; Aktoren</a>
+  <a href="#regelkreis">4 Regelkreis</a>
+  <a href="#ablauf">5 Abläufe</a>
+  <a href="#programm">6 Programme</a>
+  <a href="#automatisierung">7 Automatisierung</a>
+  <a href="#uebungen">✎ Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Lehrplan Technik für Sachsen-Anhalt nennt für die Klassen 9/10 den Schwerpunkt <strong>„Technische Prozesse steuern“</strong>. Er ist nicht an Klasse 9 gebunden – vielleicht kommt er erst in Klasse 10. Darum geht es:</p>
+  <ul class="goals">
+    <li>🎛️ warum man Steuerungen braucht und wie sich eine <strong>offene Steuerung</strong> von einer <strong>geschlossenen Steuerung (Regelung)</strong> unterscheidet → <a href="#steuern">Abschnitt 1</a></li>
+    <li>📶 <strong>Signal und Information</strong>: Signaleingabe, -übertragung, -wandlung und -ausgabe, mechanisch und elektrisch, analog und digital → <a href="#signale">Abschnitt 2</a></li>
+    <li>🔌 <strong>Sensoren und Aktoren</strong> erkennen und zuordnen → <a href="#sensoren">Abschnitt 3</a></li>
+    <li>🌡️ den <strong>Regelkreis</strong> mit seinen Größen an einer Heizung und am Kühlschrank erklären → <a href="#regelkreis">Abschnitt 4</a></li>
+    <li>🚦 Abläufe mit dem <strong>Programmablaufplan</strong> darstellen (Ampel, Waschmaschine) → <a href="#ablauf">Abschnitt 5</a></li>
+    <li>💻 <strong>algorithmische Strukturen</strong> (Sequenz, Wiederholung, Alternative) und die <strong>frei programmierbare Steuerung</strong> → <a href="#programm">Abschnitt 6</a></li>
+    <li>🏭 <strong>Wirkungen der Automatisierung</strong> abwägen → <a href="#automatisierung">Abschnitt 7</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit der Seite</strong>Tippe auf die Grafiken – dann erscheinen Infos. Starte die Animationen und bewege die Schieber. Jede Übung zeigt dir sofort, ob du richtig liegst. Alle Zahlen in den Simulationen sind ausgedachte Beispielwerte. Den Programmablaufplan und Struktogramme lernst du ausführlich in Informatik: <a href="../../informatik/python-pap/">Python und PAP</a> und <a href="../../informatik/struktogramme-scratch/">Struktogramme und Scratch</a>.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Steuern oder Regeln, Sensor oder Aktor, Größen im Regelkreis, ein Steuerprogramm lesen, Steuerung und Regelung erklären, Signalweg beschreiben, Automatisierung beurteilen (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 STEUERN UND REGELN ============ -->
+<section id="steuern">
+  <h2><span class="num">1</span> Steuern und Regeln</h2>
+  <p>Viele Geräte arbeiten von selbst: Die Heizung hält den Raum warm, die Ampel schaltet um, die Waschmaschine wäscht. Dafür braucht man <strong>Steuerungen</strong>. Sie sind notwendig, weil sie dem Menschen Arbeit abnehmen, genau und gleichbleibend arbeiten und auch nachts oder an gefährlichen Orten schalten.</p>
+  <p>Es gibt zwei Grundformen. Bei der <strong>offenen Steuerung</strong> laufen die Signale nur in eine Richtung – vom Eingang zum Ausgang. Das nennt man <strong>Steuerkette</strong>. Bei der <strong>geschlossenen Steuerung</strong> wird das Ergebnis laufend gemessen und zurückgemeldet. Das heißt <strong>Regelung</strong>, der Wirkungsweg ist ein <strong>Regelkreis</strong>.</p>
+  <div class="two">
+    <div class="figwrap">
+      <svg class="fig" id="kette-svg" viewBox="0 0 380 175" role="img" aria-labelledby="kette-title">
+        <title id="kette-title">Steuerkette einer Heizung: Außenfühler, Steuergerät, Heizventil, Raum – ohne Rückmeldung aus dem Raum</title>
+        <defs>
+          <marker id="m-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m-ah-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-o" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m-ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-a" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <text class="ttl mid" x="190" y="16">Steuerkette – offener Wirkungsweg</text>
+        <text class="warn" x="376" y="40" text-anchor="end">Störung: Fenster auf</text>
+        <line class="wire dist" x1="332" y1="46" x2="332" y2="68" marker-end="url(#m-ah-o)"/>
+        <g class="blk"><rect x="4" y="70" width="80" height="42" rx="8"/><text class="mid" x="44" y="87">Außen-</text><text class="mid" x="44" y="103">fühler</text></g>
+        <g class="blk"><rect x="100" y="70" width="80" height="42" rx="8"/><text class="mid" x="140" y="87">Steuer-</text><text class="mid" x="140" y="103">gerät</text></g>
+        <g class="blk"><rect x="196" y="70" width="80" height="42" rx="8"/><text class="mid" x="236" y="87">Heiz-</text><text class="mid" x="236" y="103">ventil</text></g>
+        <g class="blk"><rect x="292" y="70" width="80" height="42" rx="8"/><text class="mid" x="332" y="96">Raum</text></g>
+        <line class="wire" x1="84" y1="91" x2="98" y2="91" marker-end="url(#m-ah)"/>
+        <line class="wire" x1="180" y1="91" x2="194" y2="91" marker-end="url(#m-ah)"/>
+        <line class="wire" x1="276" y1="91" x2="290" y2="91" marker-end="url(#m-ah)"/>
+        <line class="wire" x1="332" y1="112" x2="332" y2="140" marker-end="url(#m-ah)"/>
+        <text class="small mid" x="332" y="158">Raumtemperatur</text>
+        <text class="warn mid" x="150" y="142">Ob es im Raum warm genug ist,</text>
+        <text class="warn mid" x="150" y="158">misst niemand.</text>
+      </svg>
+    </div>
+    <div class="figwrap">
+      <svg class="fig" id="kreis-svg" viewBox="0 0 380 190" role="img" aria-labelledby="kreis-title">
+        <title id="kreis-title">Regelkreis einer Heizung: Sollwert, Vergleich, Regler, Heizventil, Raum, Raumfühler meldet den Istwert zurück</title>
+        <text class="ttl mid" x="190" y="16">Regelkreis – geschlossener Wirkungsweg</text>
+        <text class="small mid" x="30" y="40">Sollwert</text>
+        <line class="wire" x1="30" y1="46" x2="30" y2="77" marker-end="url(#m-ah)"/>
+        <g class="blk"><circle cx="30" cy="91" r="12"/></g>
+        <text class="mid" x="30" y="96">–</text>
+        <text class="warn mid" x="289" y="40">Störung: Fenster auf</text>
+        <line class="wire dist" x1="289" y1="46" x2="289" y2="68" marker-end="url(#m-ah-o)"/>
+        <g class="blk"><rect x="54" y="70" width="80" height="42" rx="8"/><text class="mid" x="94" y="87">Regler</text><text class="small mid" x="94" y="103">Thermostat</text></g>
+        <g class="blk"><rect x="150" y="70" width="80" height="42" rx="8"/><text class="mid" x="190" y="87">Heiz-</text><text class="mid" x="190" y="103">ventil</text></g>
+        <g class="blk"><rect x="248" y="70" width="82" height="42" rx="8"/><text class="mid" x="289" y="96">Raum</text></g>
+        <line class="wire" x1="42" y1="91" x2="52" y2="91" marker-end="url(#m-ah)"/>
+        <line class="wire" x1="134" y1="91" x2="148" y2="91" marker-end="url(#m-ah)"/>
+        <line class="wire" x1="230" y1="91" x2="246" y2="91" marker-end="url(#m-ah)"/>
+        <polyline class="wire fb" points="330,91 362,91 362,160 272,160" marker-end="url(#m-ah-a)"/>
+        <g class="blk"><rect x="190" y="143" width="80" height="34" rx="8"/><text class="mid" x="230" y="165">Raumfühler</text></g>
+        <polyline class="wire fb" points="190,160 30,160 30,105" marker-end="url(#m-ah-a)"/>
+        <text class="small mid" x="110" y="152">Istwert wird zurückgemeldet</text>
+      </svg>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>➡️ Steuerung (offen)</h4><p>Eingangsgrößen beeinflussen Ausgangsgrößen – das Ergebnis wird <strong>nicht</strong> überprüft. Eine Störung (Fenster auf) gleicht die Steuerung nicht aus.</p><p class="gg">Vorteil: einfach und billig. Nachteil: ungenau, wenn sich etwas ändert.</p></div>
+    <div class="card"><h4>🔁 Regelung (geschlossen)</h4><p>Die Regelgröße wird <strong>laufend gemessen</strong>, mit dem Sollwert verglichen und angeglichen. Störungen werden ausgeglichen.</p><p class="gg">Vorteil: genau trotz Störungen. Nachteil: braucht Messfühler und Regler, ist teurer.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Steuern: offener Wirkungsweg, keine Rückmeldung. Regeln: Das Ergebnis wird gemessen, verglichen und zurückgemeldet – ein geschlossener Kreis.</div>
+
+  <h3>🎯 Übung: Steuern oder Regeln?</h3>
+  <p class="no-print">Wird das Ergebnis gemessen und zurückgemeldet? Tippe auf die passende Antwort. <span class="score" id="sr-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="sr-score" data-opts="Steuern|Regeln">
+    <div class="sort-item" data-answer="Regeln"><p>a) Ein Bügeleisen misst laufend die Temperatur seiner Sohle und schaltet die Heizung ab, sobald die eingestellte Temperatur erreicht ist.</p><div class="sort-btns no-print"></div><div class="sol">Regeln – die Temperatur wird gemessen und zurückgemeldet.</div></div>
+    <div class="sort-item" data-answer="Steuern"><p>b) Ein Rasensprenger läuft jeden Abend 20 Minuten lang – auch wenn es vorher geregnet hat.</p><div class="sort-btns no-print"></div><div class="sol">Steuern – die Bodenfeuchte wird nicht gemessen, nur die Zeit zählt.</div></div>
+    <div class="sort-item" data-answer="Steuern"><p>c) Eine Heizung stellt ihre Leistung nur nach der Außentemperatur ein. Im Raum misst niemand.</p><div class="sort-btns no-print"></div><div class="sol">Steuern – das Ergebnis (Raumtemperatur) wird nicht zurückgemeldet.</div></div>
+    <div class="sort-item" data-answer="Regeln"><p>d) Ein Tempomat misst die Geschwindigkeit des Autos und gibt am Berg automatisch mehr Gas.</p><div class="sort-btns no-print"></div><div class="sol">Regeln – die Geschwindigkeit wird gemessen und mit dem Sollwert verglichen.</div></div>
+    <div class="sort-item" data-answer="Steuern"><p>e) Ein Rollladen fährt per Zeitschaltuhr um 7 Uhr hoch.</p><div class="sort-btns no-print"></div><div class="sol">Steuern – die Uhrzeit löst den Vorgang aus, nichts wird zurückgemeldet.</div></div>
+    <div class="sort-item" data-answer="Steuern"><p>f) Ein Toaster bräunt das Brot nach der eingestellten Zeit. Ob es schon braun ist, prüft er nicht.</p><div class="sort-btns no-print"></div><div class="sol">Steuern – die Bräune wird nicht gemessen.</div></div>
+    <div class="sort-item" data-answer="Regeln"><p>g) Ein Kühlschrank misst die Temperatur im Innenraum und schaltet den Kompressor ein, wenn es zu warm wird.</p><div class="sort-btns no-print"></div><div class="sol">Regeln – Messen, Vergleichen, Eingreifen im Kreis.</div></div>
+    <div class="sort-item" data-answer="Regeln"><p>h) Eine Aquariumheizung misst die Wassertemperatur und heizt nach, wenn das Wasser abkühlt.</p><div class="sort-btns no-print"></div><div class="sol">Regeln – die Wassertemperatur wird laufend gemessen.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 SIGNALE ============ -->
+<section id="signale">
+  <h2><span class="num">2</span> Signal und Information – das EVA-Prinzip</h2>
+  <p>Jede Steuerung verarbeitet <strong>Signale</strong>. Ein Signal trägt eine <strong>Information</strong>, zum Beispiel „Da steht jemand vor der Tür“. Der Lehrplan nennt vier Stationen des Signalwegs: Signal<strong>eingabe</strong> – Signal<strong>übertragung</strong> – Signal<strong>wandlung</strong> – Signal<strong>ausgabe</strong>. Die Wandlung im Steuergerät heißt auch <strong>Verarbeitung</strong>: Aus der Information „Da steht jemand“ wird der Befehl „Tür auf“. Kurz: <strong>E</strong>ingabe – <strong>V</strong>erarbeitung – <strong>A</strong>usgabe (EVA-Prinzip).</p>
+  <p class="no-print">Tippe auf eine Station der automatischen Schiebetür.</p>
+  <div class="figwrap">
+    <svg class="fig" id="eva-svg" viewBox="0 0 380 190" role="img" aria-labelledby="eva-title">
+      <title id="eva-title">Signalweg einer automatischen Schiebetür: Eingabe, Übertragung, Wandlung (Verarbeitung), Ausgabe</title>
+      <text class="ttl mid" x="190" y="18">Automatische Schiebetür: der Signalweg</text>
+      <g id="eva-nodes"></g>
+      <line class="wire" x1="88" y1="75" x2="96" y2="75" marker-end="url(#m-ah)"/>
+      <line class="wire" x1="182" y1="75" x2="190" y2="75" marker-end="url(#m-ah)"/>
+      <line class="wire" x1="276" y1="75" x2="284" y2="75" marker-end="url(#m-ah)"/>
+      <text class="small mid" x="48" y="128">Sensor:</text>
+      <text class="small mid" x="48" y="144">Bewegung →</text>
+      <text class="small mid" x="48" y="160">elektr. Signal</text>
+      <text class="small mid" x="328" y="128">Aktor:</text>
+      <text class="small mid" x="330" y="144">elektr. Signal →</text>
+      <text class="small mid" x="330" y="160">Bewegung</text>
+      <text class="small mid" x="190" y="136">mechanisch: Hebel, Seilzug</text>
+      <text class="small mid" x="190" y="152">elektrisch: Kabel, Funk</text>
+    </svg>
+  </div>
+  <div class="infobox no-print" id="eva-info" aria-live="polite"><p><em>Tippe auf eine Station im Bild.</em></p></div>
+  <div class="print-only" id="eva-print"></div>
+  <div class="box tipp"><strong class="label">💡 Mechanisch oder elektrisch?</strong>Signale lassen sich <strong>mechanisch</strong> übertragen – mit Hebel, Seilzug oder Gestänge, wie bei der Fahrradbremse. Heute laufen sie meist <strong>elektrisch</strong> über Kabel oder per Funk. Das geht schneller und über weite Strecken.</div>
+
+  <h3>Analog oder digital?</h3>
+  <p>Ein <strong>analoges</strong> Signal kann stufenlos jeden Wert annehmen, zum Beispiel jede Helligkeit zwischen ganz dunkel und ganz hell. Ein <strong>digitales</strong> Signal kennt nur feste Stufen. In Steuerungen hat es meist nur zwei Zustände (binär): <strong>1</strong> (an, ja) oder <strong>0</strong> (aus, nein).</p>
+  <div class="figwrap">
+    <svg class="fig" id="ad-svg" viewBox="0 0 380 130" role="img" aria-labelledby="ad-title">
+      <title id="ad-title">Links ein analoges Signal als stufenlose Kurve, rechts ein digitales Signal, das nur zwischen 0 und 1 springt</title>
+      <text class="ttl mid" x="95" y="16">analog</text>
+      <line class="wire" x1="15" y1="110" x2="180" y2="110"/><line class="wire" x1="15" y1="110" x2="15" y2="28"/>
+      <path d="M15,90 C40,40 60,40 80,70 S120,105 140,60 S170,45 178,55" fill="none" stroke="var(--blue)" stroke-width="3"/>
+      <text class="small" x="120" y="126">Zeit</text>
+      <text class="ttl mid" x="285" y="16">digital</text>
+      <line class="wire" x1="205" y1="110" x2="370" y2="110"/><line class="wire" x1="205" y1="110" x2="205" y2="28"/>
+      <polyline points="205,100 230,100 230,45 270,45 270,100 300,100 300,45 345,45 345,100 368,100" fill="none" stroke="var(--blue)" stroke-width="3"/>
+      <text class="small" x="190" y="49">1</text><text class="small" x="190" y="104">0</text>
+      <text class="small" x="310" y="126">Zeit</text>
+    </svg>
+  </div>
+  <p class="no-print">Probiere es am <strong>Dämmerungsschalter</strong> einer Straßenlaterne aus: Der Lichtsensor misst die Helligkeit analog. Das Steuergerät macht daraus ein digitales Signal: Unter 30 % gilt „dunkel“ (1), sonst „hell“ (0).</p>
+  <div class="ctl no-print"><label for="ds-h">Helligkeit draußen</label><input type="range" id="ds-h" min="0" max="100" step="1" value="70"><output id="ds-h-out" for="ds-h">70 %</output></div>
+  <div class="figwrap">
+    <svg class="fig" id="ds-svg" viewBox="0 0 380 150" role="img" aria-labelledby="ds-title">
+      <title id="ds-title">Dämmerungsschalter: analoger Messwert, Vergleich mit 30 Prozent, digitales Signal, Lampe</title>
+      <rect x="20" y="20" width="34" height="110" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+      <rect id="ds-bar" x="22" y="57" width="30" height="71" rx="4" fill="var(--blue)"/>
+      <line x1="16" y1="97" x2="58" y2="97" stroke="var(--orange)" stroke-width="2" stroke-dasharray="4 3"/>
+      <text class="warn" x="62" y="101">30 %</text>
+      <text class="small mid" x="37" y="146">analog</text>
+      <line class="wire" x1="100" y1="75" x2="128" y2="75" marker-end="url(#m-ah)"/>
+      <g class="blk"><rect x="130" y="50" width="100" height="50" rx="8"/></g>
+      <text class="mid" x="180" y="71">kleiner</text><text class="mid" x="180" y="89">als 30 %?</text>
+      <line class="wire" x1="230" y1="75" x2="258" y2="75" marker-end="url(#m-ah)"/>
+      <text class="mid" id="ds-bit" x="276" y="84" style="font-size:26px">0</text>
+      <text class="small mid" x="276" y="146">digital</text>
+      <line class="wire" x1="294" y1="75" x2="318" y2="75" marker-end="url(#m-ah)"/>
+      <circle id="ds-lamp" cx="345" cy="75" r="22" fill="var(--lamp-off)" stroke="var(--line)" stroke-width="2"/>
+      <text class="small mid" x="345" y="146">Lampe</text>
+    </svg>
+  </div>
+  <div class="readout no-print" aria-live="polite"><span id="ds-read">70 % → digital 0 (hell) → Lampe aus</span></div>
+  <p>Der Dämmerungsschalter ist eine <strong>Steuerung</strong>, obwohl er misst: Er misst die Helligkeit draußen, nicht die Wirkung seiner Lampe. Eine Rückmeldung gibt es nicht.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Signalweg: Eingabe (Sensor) – Übertragung – Wandlung bzw. Verarbeitung (Steuergerät) – Ausgabe (Aktor), kurz EVA. Analog = stufenlos jeder Wert, digital = feste Stufen, in Steuerungen meist nur 0 oder 1.</div>
+
+  <h3>🎯 Übung: Eingabe, Verarbeitung oder Ausgabe?</h3>
+  <p class="no-print">Straßenlaterne und Parkhausschranke: Wohin gehört der Schritt? <span class="score" id="eva-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="eva-score" data-opts="Eingabe|Verarbeitung|Ausgabe">
+    <div class="sort-item" data-answer="Eingabe"><p>a) Der Lichtsensor misst, wie hell es draußen ist.</p><div class="sort-btns no-print"></div><div class="sol">Eingabe – ein Sensor erfasst eine Größe.</div></div>
+    <div class="sort-item" data-answer="Verarbeitung"><p>b) Das Steuergerät vergleicht den Messwert mit dem eingestellten Grenzwert.</p><div class="sort-btns no-print"></div><div class="sol">Verarbeitung – hier wird entschieden.</div></div>
+    <div class="sort-item" data-answer="Ausgabe"><p>c) Die Lampe der Laterne leuchtet.</p><div class="sort-btns no-print"></div><div class="sol">Ausgabe – die Lampe ist der Aktor.</div></div>
+    <div class="sort-item" data-answer="Ausgabe"><p>d) Ein Motor hebt die Schranke an.</p><div class="sort-btns no-print"></div><div class="sol">Ausgabe – der Motor bewirkt eine Bewegung.</div></div>
+    <div class="sort-item" data-answer="Eingabe"><p>e) Eine Schleife im Boden meldet: Ein Auto steht vor der Schranke.</p><div class="sort-btns no-print"></div><div class="sol">Eingabe – die Schleife ist ein Sensor.</div></div>
+    <div class="sort-item" data-answer="Verarbeitung"><p>f) Das Programm prüft, ob das Ticket gültig ist.</p><div class="sort-btns no-print"></div><div class="sol">Verarbeitung – das Programm entscheidet.</div></div>
+  </div>
+
+  <h3>🎯 Übung: analog oder digital?</h3>
+  <p class="no-print">Kann das Signal stufenlos jeden Wert annehmen oder nur feste Zustände? <span class="score" id="ad-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="ad-score" data-opts="analog|digital">
+    <div class="sort-item" data-answer="digital"><p>a) das Signal eines Klingeltasters an der Haustür</p><div class="sort-btns no-print"></div><div class="sol">Digital – gedrückt (1) oder nicht gedrückt (0).</div></div>
+    <div class="sort-item" data-answer="analog"><p>b) die Spannung, die ein Temperaturfühler an das Steuergerät meldet</p><div class="sort-btns no-print"></div><div class="sol">Analog – sie ändert sich stufenlos mit der Temperatur.</div></div>
+    <div class="sort-item" data-answer="analog"><p>c) die Stellung des Zeigers einer Tankanzeige im Auto</p><div class="sort-btns no-print"></div><div class="sol">Analog – der Zeiger kann jede Stellung zwischen leer und voll haben.</div></div>
+    <div class="sort-item" data-answer="digital"><p>d) die Meldung einer Lichtschranke an der Aufzugtür</p><div class="sort-btns no-print"></div><div class="sol">Digital – „frei“ oder „unterbrochen“ (0 oder 1).</div></div>
+    <div class="sort-item" data-answer="digital"><p>e) die Meldung eines Fensterkontakts an die Alarmanlage</p><div class="sort-btns no-print"></div><div class="sol">Digital – „offen“ oder „zu“.</div></div>
+    <div class="sort-item" data-answer="analog"><p>f) die Spannung an einem Drehregler, mit dem man die Lautstärke einstellt</p><div class="sort-btns no-print"></div><div class="sol">Analog – je nach Drehstellung stufenlos jeder Wert.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 SENSOREN UND AKTOREN ============ -->
+<section id="sensoren">
+  <h2><span class="num">3</span> Sensoren und Aktoren</h2>
+  <p><strong>Sensoren</strong> sind die „Sinnesorgane“ einer Steuerung. Sie erfassen eine Größe – Temperatur, Licht, Druck, Bewegung – und wandeln sie in ein Signal um. <strong>Aktoren</strong> sind die „Muskeln“. Sie wandeln ein Signal in eine Wirkung um: Bewegung, Wärme, Licht oder Ton.</p>
+  <div class="two">
+    <div class="card"><h4>👁️ Sensoren (Eingabe)</h4>
+      <ul>
+        <li><strong>Taster, Schalter, Endschalter</strong> – mechanisch: Druck oder Berührung</li>
+        <li><strong>Temperaturfühler</strong> – Temperatur (Heizung, Kühlschrank)</li>
+        <li><strong>Lichtsensor</strong> – Helligkeit (Straßenlaterne, Handy-Display)</li>
+        <li><strong>Lichtschranke</strong> – „Ist der Strahl unterbrochen?“ (Aufzugtür)</li>
+        <li><strong>Bewegungsmelder</strong> – Wärmestrahlung bewegter Körper (Flurlicht)</li>
+        <li><strong>Feuchtefühler</strong> – Feuchte von Boden oder Luft</li>
+      </ul></div>
+    <div class="card"><h4>💪 Aktoren (Ausgabe)</h4>
+      <ul>
+        <li><strong>Elektromotor</strong> – Drehbewegung (Schiebetür, Lüfter)</li>
+        <li><strong>Heizelement, Heizstab</strong> – Wärme (Wasserkocher, Waschmaschine)</li>
+        <li><strong>Lampe, LED</strong> – Licht (Ampel, Anzeige)</li>
+        <li><strong>Summer, Lautsprecher</strong> – Ton (Rauchmelder, Wecker)</li>
+        <li><strong>Magnetventil</strong> – öffnet oder sperrt Wasser (Waschmaschine)</li>
+        <li><strong>Pumpe</strong> – fördert Wasser (Geschirrspüler, Heizung)</li>
+      </ul></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Merkhilfe</strong>Fragst du „Was misst das Bauteil?“, ist es ein Sensor. Fragst du „Was bewegt oder bewirkt es?“, ist es ein Aktor. Dazwischen sitzt das Steuergerät, das entscheidet.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Sensoren erfassen und melden (Eingabe). Aktoren führen aus und bewirken etwas (Ausgabe).</div>
+
+  <h3>🎯 Übung: Sensor oder Aktor?</h3>
+  <p class="no-print">Misst das Bauteil etwas oder bewirkt es etwas? <span class="score" id="sa-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="sa-score" data-opts="Sensor|Aktor">
+    <div class="sort-item" data-answer="Sensor"><p>a) Mikrofon am Babyphone</p><div class="sort-btns no-print"></div><div class="sol">Sensor – wandelt Schall in ein elektrisches Signal.</div></div>
+    <div class="sort-item" data-answer="Sensor"><p>b) Wasserstandsmelder in der Spülmaschine</p><div class="sort-btns no-print"></div><div class="sol">Sensor – meldet, ob genug Wasser drin ist.</div></div>
+    <div class="sort-item" data-answer="Aktor"><p>c) Vibrationsmotor im Handy</p><div class="sort-btns no-print"></div><div class="sol">Aktor – erzeugt eine Bewegung (Vibration).</div></div>
+    <div class="sort-item" data-answer="Aktor"><p>d) Kompressor im Kühlschrank</p><div class="sort-btns no-print"></div><div class="sol">Aktor – sorgt für Kühlung.</div></div>
+    <div class="sort-item" data-answer="Sensor"><p>e) Kontakt im Türrahmen, der meldet, ob die Kühlschranktür offen ist</p><div class="sort-btns no-print"></div><div class="sol">Sensor – mechanischer Schalter, meldet „offen“ oder „zu“.</div></div>
+    <div class="sort-item" data-answer="Aktor"><p>f) Elektromagnet im Türöffner an der Haustür</p><div class="sort-btns no-print"></div><div class="sol">Aktor – gibt den Riegel frei (Bewegung).</div></div>
+    <div class="sort-item" data-answer="Aktor"><p>g) Heizdraht im Föhn</p><div class="sort-btns no-print"></div><div class="sol">Aktor – erzeugt Wärme.</div></div>
+    <div class="sort-item" data-answer="Sensor"><p>h) Scanner an der Kasse, der den Strichcode erfasst</p><div class="sort-btns no-print"></div><div class="sol">Sensor – erfasst Licht und wandelt es in ein Signal.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 REGELKREIS ============ -->
+<section id="regelkreis">
+  <h2><span class="num">4</span> Der Regelkreis</h2>
+  <p>Jeder Regelkreis hat dieselben Bausteine. Am Beispiel einer Raumheizung mit Raumthermostat: Der <strong>Messfühler</strong> misst die Raumtemperatur. Der <strong>Regler</strong> vergleicht sie mit der eingestellten Temperatur. Ist es zu kalt, öffnet das <strong>Heizventil</strong>. Der Raum wird wärmer – und das misst der Fühler wieder. Der Kreis ist geschlossen.</p>
+  <p class="no-print">Tippe auf einen Baustein im Bild oder auf eine der fünf Größen darunter.</p>
+  <div class="figwrap">
+    <svg class="fig" id="rk-svg" viewBox="0 0 380 210" role="img" aria-labelledby="rk-title">
+      <title id="rk-title">Regelkreis einer Raumheizung mit Vergleicher, Regler, Stellglied, Regelstrecke und Messglied sowie den fünf Größen</title>
+      <text class="small mid" x="30" y="20">Sollwert</text>
+      <line class="wire" x1="30" y1="26" x2="30" y2="86" marker-end="url(#m-ah)"/>
+      <line class="wire" x1="42" y1="100" x2="66" y2="100" marker-end="url(#m-ah)"/>
+      <line class="wire" x1="144" y1="100" x2="164" y2="100" marker-end="url(#m-ah)"/>
+      <line class="wire" x1="242" y1="100" x2="262" y2="100" marker-end="url(#m-ah)"/>
+      <line class="wire dist" x1="304" y1="26" x2="304" y2="78" marker-end="url(#m-ah-o)"/>
+      <polyline class="wire fb" points="344,100 368,100 368,175 252,175" marker-end="url(#m-ah-a)"/>
+      <polyline class="wire fb" points="170,175 30,175 30,114" marker-end="url(#m-ah-a)"/>
+      <text class="small mid" x="100" y="168">Istwert</text>
+      <text class="mid" x="45" y="128">–</text>
+      <g class="blk" data-k="vergleich" role="button" tabindex="0" aria-label="Vergleicher"><circle cx="30" cy="100" r="12"/></g>
+      <g class="blk" data-k="regler" role="button" tabindex="0" aria-label="Regler"><rect x="68" y="80" width="76" height="40" rx="8"/><text class="mid" x="106" y="97">Regler</text><text class="small mid" x="106" y="112">Thermostat</text></g>
+      <g class="blk" data-k="stellglied" role="button" tabindex="0" aria-label="Stellglied"><rect x="166" y="80" width="76" height="40" rx="8"/><text class="mid" x="204" y="97">Stellglied</text><text class="small mid" x="204" y="112">Heizventil</text></g>
+      <g class="blk" data-k="strecke" role="button" tabindex="0" aria-label="Regelstrecke"><rect x="264" y="80" width="80" height="40" rx="8"/><text class="mid" x="304" y="97">Strecke</text><text class="small mid" x="304" y="112">Raum</text></g>
+      <g class="blk" data-k="mess" role="button" tabindex="0" aria-label="Messglied"><rect x="172" y="158" width="78" height="36" rx="8"/><text class="mid" x="211" y="174">Messglied</text><text class="small mid" x="211" y="188">Raumfühler</text></g>
+      <g id="rk-badges"></g>
+    </svg>
+  </div>
+  <div class="modes no-print" id="rk-qty" role="group" aria-label="Größe im Regelkreis wählen"></div>
+  <div class="infobox no-print" id="rk-info" aria-live="polite"><p><em>Tippe auf einen Baustein oder eine Größe.</em></p></div>
+  <div class="print-only" id="rk-print"></div>
+
+  <h3>🔬 Simulation: Raumheizung – gesteuert oder geregelt?</h3>
+  <p class="no-print">Wähle eine Betriebsart, stelle Sollwert und Außentemperatur (die <strong>Störgröße</strong>) ein und starte die Simulation. Sie zeigt 4 Stunden in wenigen Sekunden. Der Raum ist am Anfang 15 °C warm.</p>
+  <div class="modes no-print" id="sim-mode" role="group" aria-label="Betriebsart">
+    <button type="button" class="btn" data-mode="regel" aria-pressed="true">🔁 Regelung mit Raumfühler</button>
+    <button type="button" class="btn" data-mode="steuer" aria-pressed="false">➡️ Steuerung: Ventil fest halb offen</button>
+  </div>
+  <div class="ctl no-print"><label for="sim-w">Sollwert (Führungsgröße)</label><input type="range" id="sim-w" min="18" max="24" step="1" value="21"><output id="sim-w-out" for="sim-w">21 °C</output></div>
+  <div class="ctl no-print"><label for="sim-z">Außentemperatur (Störgröße)</label><input type="range" id="sim-z" min="-10" max="15" step="1" value="0"><output id="sim-z-out" for="sim-z">0 °C</output></div>
+  <div class="figwrap">
+    <svg class="chart" id="sim-svg" viewBox="0 0 380 220" role="img" aria-labelledby="sim-title">
+      <title id="sim-title">Verlauf der Raumtemperatur über 4 Stunden mit Sollwert und Heizphasen</title>
+      <g class="grid" id="sim-grid"></g>
+      <rect class="band" id="sim-band" x="40" y="0" width="330" height="0"/>
+      <line class="soll" id="sim-soll" x1="40" x2="370" y1="0" y2="0"/>
+      <g id="sim-on"></g>
+      <path class="ist" id="sim-path" d=""/>
+      <circle class="dot" id="sim-dot" r="4.5" cx="40" cy="0"/>
+      <line class="axis" x1="40" y1="10" x2="40" y2="180"/>
+      <line class="axis" x1="40" y1="180" x2="370" y2="180"/>
+      <text class="lab" x="44" y="14">°C</text>
+      <text x="368" y="216" text-anchor="end">Zeit in min</text>
+      <text class="lab" x="368" y="14" text-anchor="end" style="fill:var(--green)">– – Sollwert</text>
+      <text class="lab" x="80" y="14" style="fill:var(--heat)">▮ Heizung an (Streifen unten)</text>
+    </svg>
+  </div>
+  <div class="anim-ctl no-print">
+    <button type="button" class="btn primary" id="sim-play">▶ Start</button>
+    <input type="range" id="sim-t" min="0" max="240" step="1" value="0" aria-label="Zeit in Minuten">
+    <output id="sim-t-out" for="sim-t">0 min</output>
+  </div>
+  <div class="readout" aria-live="polite">
+    <span id="sim-x">Istwert: 15,0 °C</span><span id="sim-e">Regeldifferenz: 6,0 K</span><span id="sim-y">Stellgröße: Ventil auf</span><span class="dist" id="sim-zr">Störgröße: 0 °C draußen</span>
+  </div>
+  <p class="print-only" id="sim-print"></p>
+  <div class="box tipp"><strong class="label">💡 Probier das aus</strong>Die Simulation zeigt eine Steuerung <strong>ohne</strong> Außenfühler: Das Ventil bleibt fest halb offen, die Außentemperatur ist nur Störgröße. Die Heizung in Abschnitt 1 steuerte dagegen nach einem Außenfühler – auch dort misst niemand die Raumtemperatur. Stelle bei der <strong>Steuerung</strong> die Außentemperatur auf −10 °C: Der Raum bleibt viel zu kalt, weil niemand die Raumtemperatur misst. Bei 10 °C draußen wird er zu warm. Die <strong>Regelung</strong> hält den Sollwert bei jeder Außentemperatur – das Ventil geht mal auf, mal zu. Weil der Raumthermostat in diesem Modell nur „an“ oder „aus“ kennt, pendelt die Temperatur knapp um den Sollwert (Zweipunktregler).</div>
+
+  <h3>Noch ein Regelkreis: der Kühlschrank</h3>
+  <div class="grid">
+    <div class="card"><h4>🎯 Sollwert</h4><p>Die Temperatur, die du am Drehknopf oder Display einstellst.</p></div>
+    <div class="card"><h4>🌡️ Messen</h4><p>Ein Fühler im Innenraum misst laufend die Temperatur.</p></div>
+    <div class="card"><h4>🔁 Eingreifen</h4><p>Ist es zu warm, startet der Kompressor und kühlt. Ist es kalt genug, schaltet er ab.</p></div>
+    <div class="card"><h4>🚪 Störungen</h4><p>Tür auf, warmer Einkauf, heißer Sommertag – der Regler gleicht sie aus.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Führungsgröße = Sollwert, Regelgröße = Istwert, Stellgröße = Befehl des Reglers an das Stellglied, Störgröße = ungewollter Einfluss von außen. Regeldifferenz = Sollwert − Istwert.</div>
+
+  <h3>🎯 Übung: Welche Größe im Regelkreis des Kühlschranks?</h3>
+  <p class="no-print">Ordne zu. Eine Größe bleibt übrig. <span class="score" id="rk-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="rk-score" data-opts="Führungsgröße|Regelgröße|Stellgröße|Störgröße|Regeldifferenz">
+    <div class="sort-item" data-answer="Störgröße"><p>a) Jemand stellt einen warmen Topf Suppe hinein.</p><div class="sort-btns no-print"></div><div class="sol">Störgröße – sie verändert die Innentemperatur ungewollt.</div></div>
+    <div class="sort-item" data-answer="Führungsgröße"><p>b) die Temperatur, die du am Display einstellst</p><div class="sort-btns no-print"></div><div class="sol">Führungsgröße (Sollwert) – ihr soll die Innentemperatur folgen.</div></div>
+    <div class="sort-item" data-answer="Stellgröße"><p>c) das Signal „Kompressor ein“ oder „Kompressor aus“</p><div class="sort-btns no-print"></div><div class="sol">Stellgröße – damit greift der Regler ein.</div></div>
+    <div class="sort-item" data-answer="Regelgröße"><p>d) die Temperatur, die der Fühler im Innenraum misst</p><div class="sort-btns no-print"></div><div class="sol">Regelgröße (Istwert) – sie wird geregelt. (Übrig bleibt die Regeldifferenz.)</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 ABLAUFSTEUERUNG ============ -->
+<section id="ablauf">
+  <h2><span class="num">5</span> Abläufe steuern: Ampel und Waschmaschine</h2>
+  <p>Eine <strong>Ablaufsteuerung</strong> arbeitet Schritt für Schritt. Der nächste Schritt beginnt, wenn eine Zeit abgelaufen ist (Ampel) oder wenn ein Sensor meldet, dass der Schritt fertig ist (Waschmaschine: „Wasserstand erreicht“). Die Folge der Schritte nennt man auch <strong>Zustandsfolge</strong>.</p>
+  <p>Für Autos schreibt die Straßenverkehrs-Ordnung die Farbfolge vor: <strong>Grün – Gelb – Rot – Rot und Gelb (gleichzeitig) – Grün</strong> (§ 37 StVO). Die Zeiten in der Animation sind Beispielwerte. Vereinfacht: Echte Ampeln haben zusätzlich Räumzeiten, in denen alle Rot sehen, damit die Kreuzung frei wird.</p>
+  <div class="two">
+    <div>
+      <div class="figwrap">
+        <svg class="fig ampel" id="amp-svg" viewBox="0 0 300 200" role="img" aria-labelledby="amp-title">
+          <title id="amp-title">Ampel für Autos mit drei Lampen und Ampel für Fußgänger mit zwei Lampen</title>
+          <rect class="pole" x="66" y="170" width="8" height="28"/>
+          <rect class="housing" x="40" y="10" width="60" height="164" rx="12"/>
+          <circle class="lamp r" id="amp-r" cx="70" cy="40" r="20"/>
+          <circle class="lamp y" id="amp-y" cx="70" cy="92" r="20"/>
+          <circle class="lamp g" id="amp-g" cx="70" cy="144" r="20"/>
+          <rect class="pole" x="221" y="160" width="8" height="38"/>
+          <rect class="housing" x="196" y="50" width="58" height="112" rx="10"/>
+          <circle class="lamp r" id="amp-fr" cx="225" cy="80" r="18"/>
+          <circle class="lamp g" id="amp-fg" cx="225" cy="132" r="18"/>
+          <text class="mid" x="132" y="30">Autos</text>
+          <text class="mid" x="225" y="38">Fußgänger</text>
+        </svg>
+      </div>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn primary" id="amp-play">▶ Start</button>
+        <input type="range" id="amp-t" min="0" max="25" step="0.1" value="0" aria-label="Zeit in Sekunden">
+        <output id="amp-t-out" for="amp-t">0,0 s</output>
+      </div>
+      <ol class="phases" id="amp-phases"></ol>
+    </div>
+    <div>
+      <div class="figwrap">
+        <svg class="fig" id="pap-svg" viewBox="0 0 320 320" role="img" aria-labelledby="pap-title">
+          <title id="pap-title">Programmablaufplan der Ampel: Start, vier Schritte mit Wartezeit, Pfeil zurück zum ersten Schritt</title>
+          <g class="blk"><rect x="110" y="6" width="100" height="32" rx="16"/></g><text class="mid" x="160" y="27">Start</text>
+          <line class="wire" x1="160" y1="38" x2="160" y2="58" marker-end="url(#m-ah)"/>
+          <g class="blk"><rect x="50" y="60" width="220" height="44"/></g><text class="mid" x="160" y="78">Autos Grün, Fußgänger Rot</text><text class="small mid" x="160" y="96">warte 10 s</text>
+          <line class="wire" x1="160" y1="104" x2="160" y2="120" marker-end="url(#m-ah)"/>
+          <g class="blk"><rect x="50" y="122" width="220" height="44"/></g><text class="mid" x="160" y="140">Autos Gelb</text><text class="small mid" x="160" y="158">warte 3 s</text>
+          <line class="wire" x1="160" y1="166" x2="160" y2="182" marker-end="url(#m-ah)"/>
+          <g class="blk"><rect x="50" y="184" width="220" height="44"/></g><text class="mid" x="160" y="202">Autos Rot, Fußgänger Grün</text><text class="small mid" x="160" y="220">warte 10 s</text>
+          <line class="wire" x1="160" y1="228" x2="160" y2="244" marker-end="url(#m-ah)"/>
+          <g class="blk"><rect x="50" y="246" width="220" height="44"/></g><text class="mid" x="160" y="264">Fußgänger Rot, Autos Rot+Gelb</text><text class="small mid" x="160" y="282">warte 2 s</text>
+          <polyline class="wire fb" points="160,290 160,308 22,308 22,49 158,49" marker-end="url(#m-ah-a)"/>
+          <text class="small" x="40" y="200" transform="rotate(-90 40 200)" style="fill:var(--accent)">Wiederholung</text>
+        </svg>
+      </div>
+      <p class="gg">Rechtecke = Schritte (Operationen), abgerundet = Start. Vereinfacht: Die Lampenbefehle stehen hier im Rechteck, nicht als Ausgabe-Parallelogramm. Der Pfeil zurück nach oben macht daraus eine Wiederholung ohne Ende – die Ampel läuft immer weiter. Alle PAP-Symbole erklärt die Seite <a href="../../informatik/python-pap/#pap">Python und PAP</a>.</p>
+    </div>
+  </div>
+  <div class="print-only" id="amp-print"></div>
+  <div class="box tipp"><strong class="label">💡 Steuerung mit Regelung darin</strong>Eine Waschmaschine ist eine Ablaufsteuerung: Sie arbeitet ihr Programm Schritt für Schritt ab. Beim Waschen heizt sie das Wasser auf die gewählte Temperatur – und das ist eine Regelung, denn ein Fühler misst die Wassertemperatur.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Eine Ablaufsteuerung arbeitet Schritte in fester Reihenfolge ab. Man stellt sie als Programmablaufplan (PAP) oder als <a href="../../informatik/struktogramme-scratch/">Struktogramm</a> dar.</div>
+
+  <h3>🎯 Übung: Das Programm der Waschmaschine</h3>
+  <p class="no-print">Wähle für jeden Schritt die richtige Platznummer. <span class="score order-score" id="wm-score" aria-live="polite"></span></p>
+  <ul class="order" id="wm" data-score="wm-score">
+    <li data-pos="4"><span class="txt">Mit klarem Wasser spülen</span></li>
+    <li data-pos="1"><span class="txt">Magnetventil öffnet: Wasser läuft ein, bis der Wasserstand erreicht ist</span></li>
+    <li data-pos="5"><span class="txt">Schleudern: Die Trommel dreht sich sehr schnell</span></li>
+    <li data-pos="3"><span class="txt">Pumpe pumpt die Waschlauge ab</span></li>
+    <li data-pos="6"><span class="txt">Türverriegelung lösen</span></li>
+    <li data-pos="2"><span class="txt">Wasser aufheizen und Trommel hin und her drehen (Waschen)</span></li>
+  </ul>
+</section>
+
+<!-- ============ 6 PROGRAMME ============ -->
+<section id="programm">
+  <h2><span class="num">6</span> Frei programmierbare Steuerung</h2>
+  <p>Früher wurden Steuerungen fest verdrahtet: Für jeden Ablauf gab es eigene Schalter, Relais und Kabel. Wollte man etwas ändern, musste man neu verdrahten. Eine <strong>frei programmierbare Steuerung</strong> ist ein kleiner Computer – in der Industrie eine SPS (speicherprogrammierbare Steuerung), in der Schule oft ein Mikrocontroller-Lernboard. Sensoren und Aktoren werden einmal angeschlossen. Was passieren soll, legt das <strong>Programm</strong> fest. Für eine Änderung schreibt man nur das Programm um.</p>
+  <h3>Drei Bausteine für jedes Programm</h3>
+  <div class="grid">
+    <div class="card"><h4>➡️ Sequenz</h4><p>Anweisungen laufen nacheinander ab, eine nach der anderen.</p></div>
+    <div class="card"><h4>🔁 Wiederholung</h4><p>Anweisungen laufen mehrmals oder immer wieder (Schleife).</p></div>
+    <div class="card"><h4>🔀 Alternative</h4><p>Eine Bedingung entscheidet: wenn … dann …, sonst … (Verzweigung).</p></div>
+  </div>
+  <p>Das Programm eines Lüfters in einfachem <strong>Pseudocode</strong> (Programm in Alltagssprache). Bewege den Schieber: Hell markiert sind die Zeilen, die gerade ausgeführt werden.</p>
+  <div class="two">
+    <div>
+      <div class="code" id="lf-code" aria-label="Pseudocode des Lüfters"><span><b class="kw">wiederhole immer</b></span><span>  lies Temperatur T vom Fühler</span><span>  <b class="kw">wenn</b> T &gt; 25 °C</span><span>    <b class="kw">dann</b> schalte Lüfter an</span><span>    <b class="kw">sonst</b> schalte Lüfter aus</span><span>  warte 1 Sekunde</span><span><b class="kw">ende wiederhole</b></span></div>
+      <div class="ctl no-print"><label for="lf-t">Temperatur am Fühler</label><input type="range" id="lf-t" min="15" max="35" step="1" value="22"><output id="lf-t-out" for="lf-t">22 °C</output></div>
+    </div>
+    <div>
+      <div class="figwrap">
+        <svg class="fig fan" id="lf-svg" viewBox="0 0 120 136" role="img" aria-labelledby="lf-title" style="max-width:170px">
+          <title id="lf-title">Lüfter, der sich dreht, wenn er eingeschaltet ist</title>
+          <circle cx="60" cy="60" r="54" fill="var(--bg)" stroke="var(--line)" stroke-width="3"/>
+          <g class="rotor">
+            <ellipse class="blade" cx="60" cy="33" rx="11" ry="24"/>
+            <ellipse class="blade" cx="60" cy="33" rx="11" ry="24" transform="rotate(120 60 60)"/>
+            <ellipse class="blade" cx="60" cy="33" rx="11" ry="24" transform="rotate(240 60 60)"/>
+          </g>
+          <circle class="hub" cx="60" cy="60" r="8"/>
+          <text class="mid" id="lf-state" x="60" y="127">Lüfter aus</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Steuern oder Regeln?</strong>Misst der Fühler die Temperatur in dem Raum, den der Lüfter kühlt, entsteht ein Regelkreis: Der Lüfter kühlt, der Fühler merkt es, der Lüfter geht aus. Ein Regler, der nur „an“ oder „aus“ kennt, heißt <strong>Zweipunktregler</strong> – wie der Raumthermostat in Abschnitt 4.</div>
+  <p>Das Ampelprogramm aus Abschnitt 5 besteht nur aus einer <strong>Sequenz</strong> in einer <strong>Wiederholung</strong>:</p>
+  <div class="code" aria-label="Pseudocode der Ampel"><span><b class="kw">wiederhole immer</b></span><span>  Autos Grün, Fußgänger Rot</span><span>  warte 10 s</span><span>  Autos Gelb</span><span>  warte 3 s</span><span>  Autos Rot, Fußgänger Grün</span><span>  warte 10 s</span><span>  Fußgänger Rot, Autos Rot+Gelb</span><span>  warte 2 s</span><span><b class="kw">ende wiederhole</b></span></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Bei einer frei programmierbaren Steuerung bestimmt das Programm den Ablauf. Jedes Programm ist aus Sequenz, Wiederholung und Alternative gebaut. Dieselben Strukturen zeichnest du in Informatik als <a href="../../informatik/struktogramme-scratch/">Struktogramm</a>.</div>
+
+  <h3>🎯 Übung: Welche Struktur steckt darin?</h3>
+  <p class="no-print">Sequenz, Wiederholung oder Alternative? <span class="score" id="st-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="st-score" data-opts="Sequenz|Wiederholung|Alternative">
+    <div class="sort-item" data-answer="Alternative"><p>a) Ist der Taster gedrückt, fährt das Garagentor auf, sonst bleibt es zu.</p><div class="sort-btns no-print"></div><div class="sol">Alternative – eine Bedingung entscheidet zwischen zwei Wegen.</div></div>
+    <div class="sort-item" data-answer="Sequenz"><p>b) Der Roboterarm greift das Werkstück, dreht sich und legt es ab.</p><div class="sort-btns no-print"></div><div class="sol">Sequenz – drei Schritte nacheinander, ohne Bedingung.</div></div>
+    <div class="sort-item" data-answer="Wiederholung"><p>c) Solange die Anlage läuft, misst ein Fühler alle 10 Sekunden den Wasserstand im Tank.</p><div class="sort-btns no-print"></div><div class="sol">Wiederholung – das Messen läuft in einer Schleife.</div></div>
+    <div class="sort-item" data-answer="Sequenz"><p>d) Der Drucker zieht ein Blatt ein, bedruckt es und schiebt es aus.</p><div class="sort-btns no-print"></div><div class="sol">Sequenz – Schritte in fester Reihenfolge.</div></div>
+    <div class="sort-item" data-answer="Alternative"><p>e) Ist es dunkel, geht das Licht an. Ist es hell, bleibt es aus.</p><div class="sort-btns no-print"></div><div class="sol">Alternative – wenn … dann …, sonst ….</div></div>
+    <div class="sort-item" data-answer="Wiederholung"><p>f) Die Waschtrommel dreht sich 30-mal hin und her.</p><div class="sort-btns no-print"></div><div class="sol">Wiederholung – dieselbe Bewegung mehrmals (Zählschleife).</div></div>
+  </div>
+</section>
+
+<!-- ============ 7 AUTOMATISIERUNG ============ -->
+<section id="automatisierung">
+  <h2><span class="num">7</span> Wirkungen der Automatisierung</h2>
+  <p><strong>Automatisierung</strong> heißt: Maschinen mit Steuerungen und Regelungen übernehmen Arbeit, die vorher Menschen erledigt haben. Das verändert Arbeit, Wirtschaft und Alltag – mit Vor- und Nachteilen.</p>
+  <div class="grid">
+    <div class="card"><h4>🏭 Industrie</h4><p>Roboter schweißen und lackieren Autos, Förderbänder und Lagerroboter bewegen Teile.</p></div>
+    <div class="card"><h4>🚜 Landwirtschaft</h4><p>Melkroboter, Fütterungsanlagen, Bewässerung nach Bodenfeuchte.</p></div>
+    <div class="card"><h4>🏠 Alltag</h4><p>Saugroboter, smarte Heizung, Selbstbedienungskasse, Paketautomat.</p></div>
+  </div>
+  <div class="two">
+    <div class="card"><h4>👍 Mögliche Vorteile</h4><ul><li>Menschen werden von schwerer, gefährlicher oder eintöniger Arbeit entlastet.</li><li>Gleichbleibende Qualität, Arbeit rund um die Uhr.</li><li>Energie und Material lassen sich sparen.</li><li>Neue Berufe entstehen, z. B. in Mechatronik und Automatisierungstechnik.</li></ul></div>
+    <div class="card"><h4>👎 Mögliche Nachteile</h4><ul><li>Arbeitsplätze mit einfachen Tätigkeiten fallen weg.</li><li>Anschaffung und Wartung sind teuer.</li><li>Fällt die Technik aus, steht alles still.</li><li>Vernetzte Geräte sammeln Daten.</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Automatisierung entlastet Menschen und macht Abläufe genauer. Sie verändert aber Arbeitsplätze und macht abhängig von Technik. Ein Urteil wägt beide Seiten ab.</div>
+
+  <h3>🎯 Übung: Vorteil oder Nachteil?</h3>
+  <p class="no-print">Aus Sicht der Menschen, die damit leben und arbeiten: Ist das ein Vorteil oder ein Nachteil der Automatisierung? <span class="score" id="vn-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="vn-score" data-opts="Vorteil|Nachteil">
+    <div class="sort-item" data-answer="Vorteil"><p>a) Ein Schweißroboter arbeitet in Rauch und Hitze, wo es für Menschen ungesund wäre.</p><div class="sort-btns no-print"></div><div class="sol">Vorteil – Menschen werden vor einer gesundheitsschädlichen Arbeit geschützt.</div></div>
+    <div class="sort-item" data-answer="Vorteil"><p>b) Eine Bewässerungsanlage gibt den Pflanzen genau so viel Wasser, wie der Boden braucht.</p><div class="sort-btns no-print"></div><div class="sol">Vorteil – spart Wasser.</div></div>
+    <div class="sort-item" data-answer="Nachteil"><p>c) Nach einem Stromausfall steht das ganze automatische Lager still.</p><div class="sort-btns no-print"></div><div class="sol">Nachteil – Abhängigkeit von der Technik.</div></div>
+    <div class="sort-item" data-answer="Nachteil"><p>d) Kassiererinnen und Kassierer verlieren ihre Stelle, weil Selbstbedienungskassen aufgestellt werden.</p><div class="sort-btns no-print"></div><div class="sol">Nachteil – Arbeitsplätze fallen weg.</div></div>
+    <div class="sort-item" data-answer="Vorteil"><p>e) Der Melkroboter melkt die Kühe auch nachts, wenn sie zum Melken kommen.</p><div class="sort-btns no-print"></div><div class="sol">Vorteil – Arbeit rund um die Uhr, die Landwirte werden entlastet.</div></div>
+    <div class="sort-item" data-answer="Nachteil"><p>f) Die Anlage kostet viel Geld und muss von Fachleuten gewartet werden.</p><div class="sort-btns no-print"></div><div class="sol">Nachteil – hohe Kosten.</div></div>
+  </div>
+</section>
+
+<!-- ============ UEBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <details><summary>1. Erkläre den Unterschied zwischen einer Steuerung und einer Regelung.</summary>
+    <div class="loesung">Bei einer Steuerung (offener Wirkungsweg, Steuerkette) beeinflussen Eingangsgrößen die Ausgangsgrößen, das Ergebnis wird aber nicht gemessen. Bei einer Regelung (geschlossener Wirkungsweg, Regelkreis) wird die Regelgröße fortlaufend gemessen, mit dem Sollwert verglichen und angeglichen. Nur die Regelung gleicht Störungen aus.</div></details>
+
+  <details><summary>2. Nenne die vier Stationen des Signalwegs und ordne sie an einer automatischen Schiebetür zu.</summary>
+    <div class="loesung">Signaleingabe (Bewegungsmelder erfasst eine Person) – Signalübertragung (Kabel zum Steuergerät) – Signalwandlung, auch Verarbeitung genannt (Steuergerät macht aus „Person erkannt“ den Befehl „Tür auf“) – Signalausgabe (Motor öffnet die Tür).</div></details>
+
+  <details><summary>3. Erkläre den Unterschied zwischen einem analogen und einem digitalen Signal. Nenne je ein Beispiel.</summary>
+    <div class="loesung">Analog: stufenlos jeder Wert möglich, z. B. Spannung am Temperaturfühler, Zeiger einer Tankanzeige. Digital: nur feste Stufen, in Steuerungen meist zwei Zustände (0 oder 1), z. B. Taster gedrückt / nicht gedrückt, Lichtschranke frei / unterbrochen.</div></details>
+
+  <details><summary>4. Benenne im Regelkreis einer Raumheizung Führungsgröße, Regelgröße, Stellgröße und eine Störgröße.</summary>
+    <div class="loesung">Führungsgröße: eingestellte Raumtemperatur (Sollwert). Regelgröße: gemessene Raumtemperatur (Istwert). Stellgröße: Signal an das Heizventil (auf/zu). Störgröße: z. B. offenes Fenster, Kälte draußen, Sonne, viele Menschen im Raum.</div></details>
+
+  <details><summary>5. Eine Heizung wird nur nach der Außentemperatur gesteuert. Jemand lässt das Fenster offen. Was passiert, und warum?</summary>
+    <div class="loesung">Der Raum kühlt aus. Die Steuerung merkt das nicht, weil niemand die Raumtemperatur misst – es fehlt die Rückmeldung. Sie heizt weiter so wie vorher und gleicht die Störung nicht aus.</div></details>
+
+  <details><summary>6. Nenne die Farbfolge einer Ampel für Autos nach der Straßenverkehrs-Ordnung.</summary>
+    <div class="loesung">Grün – Gelb – Rot – Rot und Gelb (gleichzeitig) – Grün (§ 37 Abs. 2 StVO).</div></details>
+
+  <details><summary>7. Schreibe ein Programm in Pseudocode für ein Nachtlicht: Es soll angehen, wenn es dunkel ist, und sonst aus sein. Nenne die Strukturen, die du verwendest.</summary>
+    <div class="loesung"><code>wiederhole immer: lies Helligkeit H; wenn H &lt; 30 % dann Licht an, sonst Licht aus; ende wiederhole</code>. Strukturen: Wiederholung (immer wieder messen), Alternative (wenn … dann … sonst), Sequenz (erst messen, dann entscheiden).</div></details>
+
+  <details><summary>8. Was bedeutet „frei programmierbare Steuerung“? Nenne einen Vorteil.</summary>
+    <div class="loesung">Der Ablauf steht in einem Programm, nicht in der Verdrahtung. Vorteil: Änderungen gehen schnell, man schreibt nur das Programm um und muss nichts neu verdrahten. Dieselbe Hardware kann viele Aufgaben erfüllen.</div></details>
+
+  <details><summary>9. Beurteile: „Ein Paketautomat ist besser als eine Postfiliale.“</summary>
+    <div class="loesung"><strong>Dafür:</strong> rund um die Uhr nutzbar, keine Wartezeit, weniger Personalkosten. <strong>Dagegen:</strong> keine Beratung, schwierig für Menschen ohne Handy oder mit Einschränkungen, Arbeitsplätze fallen weg, bei Störung kommt man nicht an sein Paket. Beide Urteile sind möglich, wenn sie begründet sind.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, wozu man Steuerungen braucht.</label></li>
+    <li><label><input type="checkbox"> Ich kann Steuerung (offen) und Regelung (geschlossen) unterscheiden und an Beispielen erkennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Signalweg nach dem EVA-Prinzip beschreiben (Eingabe, Übertragung, Wandlung bzw. Verarbeitung, Ausgabe).</label></li>
+    <li><label><input type="checkbox"> Ich kann analoge und digitale Signale unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann Bauteile als Sensor oder Aktor einordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Regelkreis zeichnen und Führungs-, Regel-, Stell- und Störgröße benennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann eine Ablaufsteuerung (Ampel, Waschmaschine) als Zustandsfolge und als PAP darstellen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Sequenz, Wiederholung und Alternative in einem Programm erkennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein einfaches Steuerprogramm in Pseudocode lesen und schreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Vor- und Nachteile der Automatisierung abwägen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Alle Seiten abgerufen am 12.12.2026. Fachbegriffe sind vereinfacht wiedergegeben; wörtliche Zitate stehen in Anführungszeichen.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Technik Sachsen-Anhalt, Stand 01.08.2019, Schuljahrgänge 9/10, Kompetenzschwerpunkt „Technische Prozesse steuern“, S. 20: <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_tech_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Straßenverkehrs-Ordnung, § 37 Wechsellichtzeichen: „Wechsellichtzeichen haben die Farbfolge Grün – Gelb – Rot – Rot und Gelb (gleichzeitig) – Grün.“ <a href="https://www.gesetze-im-internet.de/stvo_2013/__37.html">gesetze-im-internet.de</a></li>
+    <li>D. Söffker, F. Bakhshande: Vorlesung Systemdynamik, VE-1 „Formales, Begriffe, Prinzipien“, Universität Duisburg-Essen, WiSe 2019/20, Folien 21 und 23 (Begriffe Steuerung, Regelung, Führungsgröße, Stellgröße, Störgröße): <a href="https://www.uni-due.de/imperia/md/content/srs/lehrangebot/akt-veranstaltungen/v-sd/skript/forfree-v-sd-wise1920_v1.pdf">uni-due.de</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Technik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(x, y, s, cls, parent) { var t = el("text", { x: x, y: y }, parent); if (cls) t.setAttribute("class", cls); t.textContent = s; return t; }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function de(x, d) { return x.toFixed(d).replace(".", ",").replace(/^-(0,0+)$/, "$1"); }
+  // keyboard activation for SVG groups with role=button
+  function activate(g, fn) {
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+  // play/pause helper: pos is a float in [0,max]; the slider only displays it
+  function player(btn, slider, max, unitsPerMs, show) {
+    var playing = false, raf = 0, last = 0, pos = +slider.value;
+    function set(t) { pos = t; slider.value = t; show(t); }
+    function step(ts) {
+      if (!playing) return;
+      if (last) pos = Math.min(max, pos + (ts - last) * unitsPerMs);
+      last = ts; set(pos);
+      if (pos >= max) { stop(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    function stop() { playing = false; cancelAnimationFrame(raf); btn.textContent = pos >= max ? "↺ Nochmal" : "▶ Start"; }
+    btn.addEventListener("click", function () {
+      if (playing) { stop(); btn.textContent = "▶ Weiter"; return; }
+      if (pos >= max) set(0);
+      if (reduce) { set(max); stop(); return; }
+      playing = true; last = 0; btn.textContent = "⏸ Pause"; raf = requestAnimationFrame(step);
+    });
+    slider.addEventListener("input", function () { if (playing) stop(); pos = +slider.value; show(pos); });
+    return { pos: function () { return pos; }, show: function (t) { show(t); }, set: set, stop: stop };
+  }
+
+  // ---------- 1) signal path of an automatic sliding door ----------
+  var EVA = [
+    ["Eingabe", "Sensor", "Signaleingabe: Ein Bewegungsmelder erfasst eine Person vor der Tür. Er wandelt die Bewegung in ein elektrisches Signal um."],
+    ["Übertragung", "Kabel", "Signalübertragung: Das Signal läuft über ein Kabel zum Steuergerät. Mechanisch ginge das mit Hebel oder Seilzug – elektrisch ist es schneller."],
+    ["Wandlung", "Steuergerät", "Signalwandlung (Verarbeitung): Das Steuergerät macht aus „Person erkannt“ den Befehl „Tür öffnen“. Nach einer Wartezeit ohne Bewegung schließt es die Tür wieder."],
+    ["Ausgabe", "Motor", "Signalausgabe: Der Motor (Aktor) wandelt das elektrische Signal in eine Bewegung um und schiebt die Türflügel auf."]
+  ];
+  (function () {
+    var g0 = $("#eva-nodes"), info = $("#eva-info"), groups = [];
+    EVA.forEach(function (s, i) {
+      var x = 4 + i * 94, g = el("g", { "class": "blk", role: "button", tabindex: "0", "aria-label": s[0] + ": " + s[1] }, g0);
+      el("rect", { x: x, y: 52, width: 84, height: 46, rx: 8 }, g);
+      txt(x + 42, 72, s[0], "mid", g).setAttribute("style", "font-size:11.5px");
+      txt(x + 42, 89, s[1], "small mid", g);
+      activate(g, function () {
+        groups.forEach(function (o, j) { o.classList.toggle("sel", j === i); });
+        info.innerHTML = "<p><strong>" + esc(s[0]) + " – " + esc(s[1]) + "</strong></p><p>" + esc(s[2]) + "</p>";
+      });
+      groups.push(g);
+    });
+    $("#eva-print").innerHTML = "<ol>" + EVA.map(function (s) { return "<li>" + esc(s[2]) + "</li>"; }).join("") + "</ol>";
+  })();
+
+  // ---------- 2) twilight switch: analog value -> digital bit (threshold 30 %) ----------
+  (function () {
+    var s = $("#ds-h"), out = $("#ds-h-out"), bar = $("#ds-bar"), bit = $("#ds-bit"), lamp = $("#ds-lamp"), read = $("#ds-read");
+    function upd() {
+      var h = +s.value, dark = h < 30, px = h * 1.06; // inner height 106 px for 100 %
+      out.textContent = h + " %";
+      bar.setAttribute("y", (128 - px).toFixed(1)); bar.setAttribute("height", px.toFixed(1));
+      bit.textContent = dark ? "1" : "0";
+      lamp.setAttribute("fill", dark ? "var(--lamp-yel)" : "var(--lamp-off)");
+      read.textContent = h + " % → digital " + (dark ? "1 (dunkel) → Lampe an" : "0 (hell) → Lampe aus");
+    }
+    s.addEventListener("input", upd); upd();
+  })();
+
+  // ---------- 3) control loop: parts and quantities with click info ----------
+  var RK = {
+    vergleich: ["Vergleicher", "Bildet die Regeldifferenz: Sollwert minus Istwert. Ist sie positiv, ist es im Raum zu kalt."],
+    regler: ["Regler (Raumthermostat)", "Entscheidet aus der Regeldifferenz, wie eingegriffen wird, und gibt die Stellgröße aus – hier nur „Ventil auf“ oder „Ventil zu“."],
+    stellglied: ["Stellglied (Aktor): Heizventil", "Setzt die Stellgröße um: Es lässt heißes Wasser in den Heizkörper oder sperrt es – so greift es in die Regelstrecke ein."],
+    strecke: ["Regelstrecke: der Raum", "Der Teil der Anlage, der beeinflusst werden soll – der Raum mit Heizkörper, Wänden und Fenstern."],
+    mess: ["Messglied (Sensor): Raumfühler", "Misst die Raumtemperatur fortlaufend und meldet sie zurück. Ohne ihn gäbe es keinen Kreis."]
+  };
+  var QTY = [
+    ["w", "① Führungsgröße", "Sollwert: der Wert, den du einstellst, z. B. 21 °C. Ihm soll die Regelgröße folgen.", 30, 58],
+    ["x", "② Regelgröße", "Istwert: die Größe, die geregelt wird – hier die gemessene Raumtemperatur.", 368, 138],
+    ["y", "③ Stellgröße", "Der Befehl des Reglers an das Stellglied – hier: „Ventil auf“ oder „Ventil zu“. Das Stellglied setzt ihn um und greift in die Regelstrecke ein.", 155, 86],
+    ["z", "④ Störgröße", "Wirkt von außen und verändert die Regelgröße ungewollt – z. B. offenes Fenster, Kälte draußen, Sonne, viele Menschen im Raum.", 304, 52],
+    ["e", "⑤ Regeldifferenz", "Unterschied zwischen Sollwert und Istwert (Sollwert − Istwert). Aus ihr bestimmt der Regler den Eingriff.", 54, 86]
+  ];
+  (function () {
+    var svg = $("#rk-svg"), info = $("#rk-info"), badges = $("#rk-badges"), qbox = $("#rk-qty"), parts = [], btns = [];
+    function clear() { parts.forEach(function (p) { p.classList.remove("sel"); }); btns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); }
+    $$("[data-k]", svg).forEach(function (g) {
+      var k = g.getAttribute("data-k"); parts.push(g);
+      activate(g, function () { clear(); g.classList.add("sel"); info.innerHTML = "<p><strong>" + esc(RK[k][0]) + "</strong></p><p>" + esc(RK[k][1]) + "</p>"; });
+    });
+    QTY.forEach(function (q, i) {
+      var g = el("g", { "class": "blk", role: "button", tabindex: "0", "aria-label": q[1].slice(2) }, badges);
+      el("circle", { cx: q[3], cy: q[4], r: 9 }, g);
+      txt(q[3], q[4] + 4.5, String(i + 1), "mid", g).setAttribute("style", "font-size:12px");
+      parts.push(g);
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = q[1]; b.setAttribute("aria-pressed", "false"); qbox.appendChild(b); btns.push(b);
+      function show() { clear(); g.classList.add("sel"); b.setAttribute("aria-pressed", "true"); info.innerHTML = "<p><strong>" + esc(q[1]) + "</strong></p><p>" + esc(q[2]) + "</p>"; }
+      activate(g, show); b.addEventListener("click", show);
+    });
+    $("#rk-print").innerHTML = "<table><tr><th>Baustein / Größe</th><th>Bedeutung</th></tr>" +
+      Object.keys(RK).map(function (k) { return "<tr><td>" + esc(RK[k][0]) + "</td><td>" + esc(RK[k][1]) + "</td></tr>"; }).join("") +
+      QTY.map(function (q) { return "<tr><td>" + esc(q[1]) + "</td><td>" + esc(q[2]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 4) room heating simulation: two-point controller vs. fixed valve ----------
+  // model (invented example values): dT/dt = H*u - K*(T - Ta), Euler step DT minutes
+  var SIM = { T0: 15, H: 0.8, K: 0.02, DT: 0.5, TEND: 240, HYST: 0.5, U_FIX: 0.5 };
+  function simulate(mode, w, ta) {
+    var n = SIM.TEND / SIM.DT, T = [SIM.T0], U = [], on = SIM.T0 < w ? 1 : 0;
+    for (var i = 0; i < n; i++) {
+      var u = mode === "regel" ? on : SIM.U_FIX;
+      U.push(u);
+      var t1 = T[i] + (SIM.H * u - SIM.K * (T[i] - ta)) * SIM.DT;
+      T.push(t1);
+      if (mode === "regel") { if (t1 < w - SIM.HYST) on = 1; else if (t1 > w + SIM.HYST) on = 0; }
+    }
+    U.push(U[U.length - 1]);
+    return { T: T, U: U };
+  }
+  (function () {
+    var X0 = 40, X1 = 370, Y0 = 180, YMIN = 5, YMAX = 35;
+    function sx(t) { return X0 + (X1 - X0) * t / SIM.TEND; }
+    function sy(T) { return Y0 - (Y0 - 10) * (Math.max(YMIN, Math.min(YMAX, T)) - YMIN) / (YMAX - YMIN); }
+    var grid = $("#sim-grid"), path = $("#sim-path"), dot = $("#sim-dot"), onG = $("#sim-on"), soll = $("#sim-soll"), band = $("#sim-band");
+    for (var T = 10; T <= 30; T += 5) { el("line", { x1: X0, x2: X1, y1: sy(T), y2: sy(T) }, grid); txt(X0 - 6, sy(T) + 4, String(T), null, grid).setAttribute("text-anchor", "end"); }
+    for (var t = 0; t <= 240; t += 60) txt(sx(t), Y0 + 23, String(t), null, grid).setAttribute("text-anchor", "middle");
+    var mode = "regel", wIn = $("#sim-w"), zIn = $("#sim-z"), data = null;
+    function recompute() {
+      var w = +wIn.value, z = +zIn.value;
+      $("#sim-w-out").textContent = w + " °C"; $("#sim-z-out").textContent = z + " °C";
+      data = simulate(mode, w, z);
+      soll.setAttribute("y1", sy(w)); soll.setAttribute("y2", sy(w));
+      band.setAttribute("y", sy(w + SIM.HYST)); band.setAttribute("height", mode === "regel" ? sy(w - SIM.HYST) - sy(w + SIM.HYST) : 0);
+      frame(pl ? pl.pos() : 0);
+    }
+    function frame(t) {
+      var n = Math.round(t / SIM.DT), w = +wIn.value, z = +zIn.value, d = "", segs = "", start = -1;
+      for (var i = 0; i <= n; i++) d += (i ? "L" : "M") + sx(i * SIM.DT).toFixed(1) + "," + sy(data.T[i]).toFixed(1);
+      // heater strip: full height when on, half height for the fixed half-open valve
+      for (i = 0; i <= n; i++) {
+        var u = i < n ? data.U[i] : 0;
+        if (u > 0 && start < 0) start = i;
+        if ((u === 0 || i === n) && start >= 0) { var h = data.U[start] >= 1 ? 8 : 4; segs += '<rect class="on" x="' + sx(start * SIM.DT).toFixed(1) + '" y="' + (Y0 + 2 + 8 - h) + '" width="' + Math.max(0.8, sx(i * SIM.DT) - sx(start * SIM.DT)).toFixed(1) + '" height="' + h + '"/>'; start = -1; }
+      }
+      path.setAttribute("d", d); onG.innerHTML = segs;
+      var x = data.T[n];
+      dot.setAttribute("cx", sx(n * SIM.DT)); dot.setAttribute("cy", sy(x));
+      $("#sim-t-out").textContent = Math.round(t) + " min";
+      $("#sim-x").textContent = "Istwert: " + de(x, 1) + " °C";
+      $("#sim-e").textContent = mode === "regel" ? "Regeldifferenz: " + de(w - x, 1) + " K" : "Regeldifferenz: wird nicht gemessen";
+      $("#sim-y").textContent = mode === "regel" ? "Stellgröße: Ventil " + (data.U[Math.min(n, data.U.length - 1)] ? "auf" : "zu") : "Stellgröße: Ventil fest halb offen";
+      $("#sim-zr").textContent = "Störgröße: " + z + " °C draußen";
+      $("#sim-print").textContent = "Endbild nach " + Math.round(t) + " min (" + (mode === "regel" ? "Regelung" : "Steuerung") + ", Sollwert " + w + " °C, außen " + z + " °C): Istwert " + de(x, 1) + " °C.";
+    }
+    var pl = null;
+    data = simulate(mode, +wIn.value, +zIn.value);
+    pl = player($("#sim-play"), $("#sim-t"), SIM.TEND, 0.024, frame); // 240 min in 10 s
+    $$("#sim-mode button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mode = b.getAttribute("data-mode");
+        $$("#sim-mode button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        recompute();
+      });
+    });
+    wIn.addEventListener("input", recompute); zIn.addEventListener("input", recompute);
+    recompute();
+    var saved = null;
+    addEventListener("beforeprint", function () { saved = pl.pos(); frame(SIM.TEND); });
+    addEventListener("afterprint", function () { if (saved !== null) { frame(saved); saved = null; } });
+  })();
+
+  // ---------- 5) traffic light: state sequence (example times) ----------
+  var PH = [
+    { n: "Grün", t0: 0, t1: 10, car: "g", ped: "r", fuss: "Rot" },
+    { n: "Gelb", t0: 10, t1: 13, car: "y", ped: "r", fuss: "Rot" },
+    { n: "Rot", t0: 13, t1: 23, car: "r", ped: "g", fuss: "Grün" },
+    { n: "Rot und Gelb", t0: 23, t1: 25, car: "ry", ped: "r", fuss: "Rot" }
+  ];
+  function phaseAt(t) { for (var i = 0; i < PH.length; i++) if (t < PH[i].t1) return i; return PH.length - 1; }
+  (function () {
+    var list = $("#amp-phases"), lis = [];
+    PH.forEach(function (p, i) { var li = document.createElement("li"); li.textContent = (i + 1) + ". " + p.n + " · " + (p.t1 - p.t0) + " s"; list.appendChild(li); lis.push(li); });
+    function frame(t) {
+      var i = phaseAt(t), p = PH[i];
+      $("#amp-r").classList.toggle("on", p.car.indexOf("r") >= 0);
+      $("#amp-y").classList.toggle("on", p.car.indexOf("y") >= 0);
+      $("#amp-g").classList.toggle("on", p.car === "g");
+      $("#amp-fr").classList.toggle("on", p.ped === "r");
+      $("#amp-fg").classList.toggle("on", p.ped === "g");
+      lis.forEach(function (li, j) { li.classList.toggle("now", j === i); });
+      $("#amp-t-out").textContent = de(t, 1) + " s";
+    }
+    var pl = player($("#amp-play"), $("#amp-t"), 25, 0.002, frame); // 25 s in 12.5 s
+    frame(0);
+    var saved = null;
+    addEventListener("beforeprint", function () { saved = pl.pos(); frame(25); });
+    addEventListener("afterprint", function () { if (saved !== null) { frame(saved); saved = null; } });
+    $("#amp-print").innerHTML = "<table><tr><th>Schritt</th><th>Autos</th><th>Fußgänger</th><th>Dauer (Beispiel)</th></tr>" + PH.map(function (p, i) {
+      return "<tr><td>" + (i + 1) + "</td><td>" + p.n + "</td><td>" + p.fuss + "</td><td>" + (p.t1 - p.t0) + " s</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 6) fan program: highlight the executed lines ----------
+  (function () {
+    var s = $("#lf-t"), lines = $$("#lf-code > span"), fan = $("#lf-svg");
+    function upd() {
+      var T = +s.value, on = T > 25;
+      $("#lf-t-out").textContent = T + " °C";
+      lines.forEach(function (l, i) { var skip = on ? i === 4 : i === 3; l.classList.toggle("skip", skip); l.classList.toggle("run", !skip); });
+      fan.classList.toggle("on", on);
+      $("#lf-state").textContent = on ? "Lüfter an" : "Lüfter aus";
+    }
+    s.addEventListener("input", upd); upd();
+  })();
+
+  // ---------- 7) choice exercises (sorters) ----------
+  $$(".sorter").forEach(function (host) {
+    var items = $$(":scope > .sort-item", host), score = document.getElementById(host.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.first === "1") right++; } });
+      score.textContent = done ? right + " von " + items.length + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      (it.dataset.opts || host.dataset.opts).split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.first === undefined) it.dataset.first = ok ? "1" : "0"; // only the first attempt counts
+          it.classList.toggle("done", ok);
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- 8) order exercise with dropdowns ----------
+  $$(".order").forEach(function (ul) {
+    var lis = $$("li", ul), score = document.getElementById(ul.dataset.score), n = lis.length;
+    lis.forEach(function (li) {
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Platz für: " + $(".txt", li).textContent);
+      sel.innerHTML = '<option value="">Platz …</option>' + lis.map(function (x, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + "</option>"; }).join("");
+      li.insertBefore(sel, li.firstChild);
+      sel.addEventListener("change", upd);
+    });
+    function upd() {
+      var right = 0, filled = 0;
+      lis.forEach(function (li) { var v = $("select", li).value, ok = v === li.dataset.pos; if (v) filled++; if (ok) right++; li.classList.toggle("ok", !!v && ok); li.classList.toggle("bad", !!v && !ok); });
+      score.textContent = filled ? right + " von " + n + " Plätzen richtig" + (right === n ? " – alles richtig! 🎉" : "") : "";
+    }
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- 9) print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+  function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+  function prSammel(ref, parts) {
+    return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(esc).join(" · ")));
+  }
+  function prLabel(it, i) { var m = $("p", it).textContent.match(/^\s*([a-z])\)/); return m ? m[1] + ")" : (i + 1) + "."; }
+  $$(".sorter").forEach(function (s) {
+    var items = $$(":scope > .sort-item", s);
+    if (!items.every(function (it) { return /^\s*[a-z]\)/.test($("p", it).textContent); })) s.classList.add("pr-sort");
+    items.forEach(function (it) {
+      prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", (it.dataset.opts || s.dataset.opts).split("|").map(function (o) { return "<span>☐ " + esc(o) + "</span>"; }).join("")));
+    });
+    prHint(s, "Kreuze die passende Antwort an.");
+    prSammel(s, items.map(function (it, i) { return prLabel(it, i) + " " + it.dataset.answer; }));
+  });
+  // order exercise: write-in place number before each step, correct order at the end
+  $$(".order").forEach(function (ul) {
+    var lis = $$("li", ul);
+    lis.forEach(function (li) { li.insertAdjacentHTML("afterbegin", '<span class="print-only">Platz <span class="pr-line"></span></span>'); });
+    prHint(ul, "Schreibe vor jeden Schritt die Platznummer (1 = zuerst).");
+    var sorted = lis.slice().sort(function (a, b) { return a.dataset.pos - b.dataset.pos; });
+    prSammel(ul, sorted.map(function (li) { return li.dataset.pos + ". " + $(".txt", li).textContent; }));
+  });
+  // exercises with solutions: write lines under each question, solutions collected at the end of the section
+  (function () {
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (!last) return;
+    prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- 10) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "technik9-steuern-regeln-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+  function upd() {
+    var st = boxes.map(function (b) { return b.checked; }), n = st.filter(Boolean).length;
+    bar.style.width = (100 * n / boxes.length) + "%"; ptext.textContent = n + " von " + boxes.length + " geschafft" + (n === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  upd();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>
