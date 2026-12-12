@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Endlichkeit des Lebens · Ethik 9</title>
+<style>
+  :root {
+    --bg: #faf5f7; --card: #ffffff; --text: #22191e; --muted: #6a5a63;
+    --accent: #be185d; --accent-soft: #fbe7f0;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --neutral: #5d6470; --neutral-soft: #eef0f3;
+    --border: #ead8e1;
+    --g1: #b45309; --g1-soft: #fdf0dc;
+    --g2: #1d4ed8; --g2-soft: #e3ebfd;
+    --g3: #7c3aed; --g3-soft: #efe7fd;
+    --g4: #0f766e; --g4-soft: #dcf3f0;
+    --on-accent: #ffffff;
+    --pick: #be185d; --on-pick: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1418; --card: #261c22; --text: #ede6ea; --muted: #b3a3ad;
+      --accent: #f38bb9; --accent-soft: #3a1d2b;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --neutral: #b9bec8; --neutral-soft: #2c2b31;
+      --border: #45313c;
+      --g1: #f5a524; --g1-soft: #3a2a14;
+      --g2: #7aa7ff; --g2-soft: #1c2742;
+      --g3: #b69cff; --g3-soft: #2a2142;
+      --g4: #4fd1c5; --g4-soft: #15302d;
+      --on-accent: #1b1418;
+      /* selection state must not look like the red 'wrong' state in dark mode */
+      --pick: #f2eef0; --on-pick: #1b1418;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #831843, #be185d 60%, #db2777); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 500px) { section { padding: 1.1rem 1rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: var(--on-accent); width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; }
+  .goals li { margin: .45rem 0; }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--neutral); background: var(--neutral-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  /* help box: calm teal, always printed */
+  .hilfe { border: 2px solid var(--g4); background: var(--g4-soft); border-radius: 12px; padding: .9rem 1.1rem; margin: 1rem 0; }
+  .hilfe strong.label { display: block; color: var(--g4); font-size: 1.08rem; margin-bottom: .3rem; }
+  .hilfe ul { margin: .4rem 0; padding-left: 1.2rem; }
+  .hilfe li { margin: .3rem 0; }
+  .hilfe .nr { font-weight: 700; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .card.g1 { border-top: 5px solid var(--g1); } .card.g1 h4 { color: var(--g1); }
+  .card.g2 { border-top: 5px solid var(--g2); } .card.g2 h4 { color: var(--g2); }
+  .card.g3 { border-top: 5px solid var(--g3); } .card.g3 h4 { color: var(--g3); }
+  .card.g4 { border-top: 5px solid var(--g4); } .card.g4 h4 { color: var(--g4); }
+  blockquote { margin: .5rem 0; padding: .45rem .8rem; border-left: 4px solid var(--border); background: var(--card); border-radius: 6px; font-style: italic; }
+  blockquote cite { display: block; font-style: normal; font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+  .gg { font-size: .85rem; color: var(--muted); }
+
+  /* Test list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* Buttons and sorting exercises; neutral state grey, red only for "wrong" */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--neutral); background: var(--card); color: var(--text); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad { color: #1b1418; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Select exercises */
+  .selrow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .5rem 0; border-top: 1px solid var(--border); }
+  .selrow .q { flex: 1 1 240px; min-width: 0; }
+  select { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--neutral); border-radius: 6px; padding: .25rem .4rem; max-width: 100%; }
+  select.ok { border-color: var(--green); background: var(--green-soft); }
+  select.bad { border-color: var(--red); background: var(--red-soft); }
+  .check-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .6rem; }
+
+  /* Open judgement tasks: no right/wrong, self-check against criteria */
+  .offen { border-left: 5px solid var(--neutral); margin: 1rem 0; }
+  .tag-offen, .tag-frei { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--neutral-soft); color: var(--neutral); white-space: nowrap; border: 1px solid var(--neutral); }
+  .offen textarea, .reflexion textarea { width: 100%; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--neutral); border-radius: 8px; padding: .5rem; margin: .4rem 0; resize: vertical; }
+  .krit { list-style: none; padding-left: 0; margin: .3rem 0; }
+  .krit li { margin: .25rem 0; }
+  .krit input { transform: scale(1.15); margin-right: .45rem; accent-color: var(--green); }
+  .offen-eh { display: none; margin-top: .6rem; padding: .6rem .8rem; border-radius: 8px; background: var(--neutral-soft); border: 1px dashed var(--neutral); font-size: .94rem; }
+  .offen.eh-open .offen-eh { display: block; }
+  /* Voluntary personal reflection: no score, no solution, nothing stored */
+  .reflexion { border: 1px dashed var(--g4); border-left: 5px solid var(--g4); margin: 1rem 0; }
+  .reflexion .rf-task { margin: .3rem 0; }
+
+  /* Clickable figures */
+  .figwrap { margin: .8rem auto; max-width: 100%; }
+  .figwrap svg { display: block; width: 100%; height: auto; }
+  .fig-narrow { max-width: 400px; }
+  .hot { cursor: pointer; }
+  .hot:focus { outline: none; }
+  .hot:focus-visible .hl, .hot:hover .hl { stroke: var(--accent); stroke-width: 3; }
+  .hot.on .hl { fill: var(--pick); }
+  .hot.on .tl { fill: var(--on-pick); }
+  .panel { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 10px; padding: .7rem 1rem; background: var(--bg); min-height: 4.5em; }
+  .panel h4 { margin: 0 0 .3rem; color: var(--accent); }
+  .panel p { margin: .25rem 0; }
+  .fig-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+  @media (max-width: 700px) { .fig-row { grid-template-columns: minmax(0, 1fr); } }
+  .print-list { display: none; }
+  .hinweis-klick { font-size: .88rem; color: var(--muted); margin: .2rem 0; }
+  svg text { fill: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  svg .muted { fill: var(--muted); }
+
+  /* Religion cards: tap to open */
+  .rk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .9rem; margin: 1rem 0; align-items: start; }
+  .rk { padding: 0; overflow: hidden; }
+  .rk-btn { all: unset; box-sizing: border-box; display: flex; gap: .7rem; align-items: center; width: 100%; padding: .8rem 1rem; cursor: pointer; }
+  .rk-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .rk-btn .ic { font-size: 1.7rem; line-height: 1; }
+  .rk-btn b { display: block; font-size: 1.08rem; }
+  .rk-btn .kurz { display: block; font-size: .88rem; color: var(--muted); }
+  .rk-btn .pfeil { margin-left: auto; color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .rk[aria-expanded="true"] .rk-btn, .rk.open .rk-btn { background: var(--accent-soft); }
+  .rk-more { display: none; padding: .2rem 1rem .9rem; font-size: .95rem; }
+  .rk.open .rk-more { display: block; }
+  .rk-more p { margin: .35rem 0; }
+  .rk.r1 { border-top: 5px solid var(--g2); } .rk.r2 { border-top: 5px solid var(--g4); } .rk.r3 { border-top: 5px solid var(--g3); }
+  .rk.r4 { border-top: 5px solid var(--g1); } .rk.r5 { border-top: 5px solid var(--orange); } .rk.r6 { border-top: 5px solid var(--neutral); }
+
+  /* Grief path animation */
+  .anim .figwrap { max-width: 680px; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3.2em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  #weg .stn { transition: opacity .3s; }
+  #weg .stn.off { opacity: .3; }
+  /* narrow screens: the grief path keeps a readable size and scrolls sideways */
+  .wisch { display: none; }
+  @media (max-width: 600px) { .scrollx { overflow-x: auto; } .scrollx svg { min-width: 560px; } .wisch { display: block; } }
+  @media print { .scrollx { overflow: visible; } .scrollx svg { min-width: 0; } }
+  .treppe-weg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 1rem; align-items: center; }
+  @media (max-width: 700px) { .treppe-weg { grid-template-columns: minmax(0, 1fr); } .treppe-weg .klein { max-width: 260px; margin: 0 auto; } }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  .quellen li { margin: .3rem 0; font-size: .88rem; overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) {
+    #weg .stn, .progress > div { transition: none; }
+  }
+  @media print {
+    nav, .no-print, .anim-ctl, .anim-cap { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    .card, .panel, .figwrap, details, .box, .vorgriff, .hilfe { break-inside: avoid; }
+    h2, h3, .hinweis-klick { break-after: avoid; }
+    h2 { display: block; break-inside: avoid; } h2 .num { display: inline-flex; vertical-align: middle; margin-right: .5rem; }
+    .panel { display: none; }
+    .print-list { display: block !important; }
+    #weg .stn { transition: none !important; }
+    #weg .stn.off { opacity: 1 !important; }
+    .rk-more { display: block !important; }
+    .rk-btn .pfeil { display: none; }
+    .reflexion textarea { display: none !important; }
+    thead { display: table-header-group; }
+  }
+  /* druck-uebungen:start */
+  /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+  .print-only { display: none; }
+  @media print {
+    .print-only { display: block !important; }
+    span.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .selcheck select, #uebungen details > .loesung, .offen .offen-eh, .offen textarea, .offen .krit { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-words { border: 1px solid #999; border-radius: 6px; padding: .3rem .6rem; margin: .3rem 0 .5rem; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    div.sol-sammel > strong { display: block; break-after: avoid; }
+    .offen, .reflexion { break-inside: auto; }
+  }
+  /* druck-uebungen:end */
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Ethik</a> › <span>Die Endlichkeit des Lebens</span></div>
+  <h1>🕯️ Die Endlichkeit des Lebens</h1>
+  <p>Ethik · Klasse 9 · Lebensgestaltung: Sterben, Tod und Trauer</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#hilfe">💬 Hilfe</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#endlich">1 Endlich leben</a>
+  <a href="#tod">2 Was ist Tod?</a>
+  <a href="#digital">3 Digitaler Nachlass</a>
+  <a href="#vorstellungen">4 Ende oder Übergang?</a>
+  <a href="#sterben">5 Sterben</a>
+  <a href="#trauer">6 Trauer</a>
+  <a href="#troesten">7 Trauernden begegnen</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Fachlehrplan Ethik für Sachsen-Anhalt sieht in Klasse 9 den Schwerpunkt <strong>„Lebensgestaltung: Die Endlichkeit des Lebens“</strong> vor. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🕊️ dich mit <strong>Formen des Umgangs mit Sterben und Tod</strong> auseinandersetzen → <a href="#tod">Abschnitte 2</a>, <a href="#vorstellungen">4</a> und <a href="#sterben">5</a></li>
+    <li>⏳ Tod und Sterblichkeit als <strong>Aufforderung zu bewusster Lebensgestaltung</strong> begreifen → <a href="#endlich">Abschnitt 1</a></li>
+    <li>🤝 eigener <strong>Trauer Ausdruck verleihen</strong> und <strong>fremder Trauer begegnen</strong> → <a href="#trauer">Abschnitte 6</a> und <a href="#troesten">7</a></li>
+  </ul>
+  <p>Dazu gehören auch die Fragen, was mit unseren <strong>Daten im Netz</strong> geschieht (<a href="#digital">Abschnitt 3</a>) und wie Religionen und Philosophie den Tod deuten (<a href="#vorstellungen">Abschnitt 4</a>).</p>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit der Seite</strong>Tippe auf die Grafiken und Karten – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Aufgaben mit <strong>„Zum Nachdenken“</strong> sind <strong>freiwillig</strong>: Sie werden nicht bewertet, nicht gespeichert und kommen nicht in der Probe-LK vor.</div>
+</section>
+
+<!-- ============ HILFE ============ -->
+<section id="hilfe">
+  <h2><span class="num">💬</span> Wenn dich das Thema belastet</h2>
+  <div class="hilfe" role="note">
+    <strong class="label">Du bist nicht allein</strong>
+    <p style="margin:.2rem 0">Über Tod und Trauer nachzudenken, kann traurig machen – besonders, wenn du selbst jemanden verloren hast. Das ist normal. Du musst auf dieser Seite nichts von dir erzählen. Sprich mit jemandem, dem du vertraust: Eltern, Freunde, Vertrauenslehrkraft oder Schulsozialarbeit. Kostenlos und vertraulich helfen auch:</p>
+    <ul>
+      <li><strong>Nummer gegen Kummer</strong> – Kinder- und Jugendtelefon: <span class="nr">116 111</span> (Montag bis Samstag 14–20 Uhr), Online-Beratung über nummergegenkummer.de</li>
+      <li><strong>TelefonSeelsorge</strong>: <span class="nr">0800 111 0 111</span>, <span class="nr">0800 111 0 222</span> oder <span class="nr">116 123</span> – rund um die Uhr, auch per Chat und Mail über online.telefonseelsorge.de</li>
+      <li>Wenn jemand in akuter Gefahr ist: <strong>Notruf <span class="nr">112</span></strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien. Sie prüft nur Wissen und Argumente, nichts Persönliches.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Vorstellungen vom Tod zuordnen, Aussagen zu Tod und digitalem Nachlass prüfen, Sterbephasen, Hospiz und Palliativstation, Trauernden begegnen, ein Argument aus der Antike (13 P.)</li>
+  </ul>
+  <p class="gg">Hinweis: Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff dieser Seite (Vorgriff nach Lehrplan).</p>
+</section>
+
+<!-- ============ 1 ENDLICH LEBEN ============ -->
+<section id="endlich">
+  <h2><span class="num">1</span> Endlich leben – was gibt dem Leben Sinn?</h2>
+  <p>Jedes Leben hat einen Anfang und ein Ende. Gerade weil unsere Zeit <strong>begrenzt</strong> ist, ist sie kostbar. Zwei alte lateinische Sätze erinnern daran:</p>
+  <div class="grid">
+    <div class="card"><h4>⏳ memento mori</h4><p>„Bedenke, dass du sterben musst.“ Ein Mahnspruch aus dem Mittelalter. Er will nicht Angst machen, sondern daran erinnern, das Wichtige nicht aufzuschieben.</p></div>
+    <div class="card"><h4>🌅 carpe diem</h4><p>„Pflücke den Tag“, meist übersetzt mit „Nutze den Tag“. Der römische Dichter Horaz schrieb das vor über 2000 Jahren in einem Gedicht.</p></div>
+  </div>
+  <p><strong>Sinn in der digitalen Welt:</strong> Ein Handy kann verbinden, informieren und Freude machen. Es kann aber auch viele Stunden füllen, ohne dass etwas davon bleibt. Likes zeigen kurz Anerkennung – doch was macht ein Leben auf Dauer sinnvoll? Der Wiener Arzt und Psychologe <strong>Viktor Frankl</strong> (1905–1997) nannte drei Wege, auf denen Menschen Sinn finden.</p>
+  <p class="hinweis-klick no-print">Tippe auf einen der drei Wege.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="s-panel">
+      <svg viewBox="0 0 320 290" role="img" aria-label="Drei Wege zum Sinn nach Viktor Frankl um den Begriff Sinn">
+        <g stroke="var(--border)" stroke-width="3"><line x1="160" y1="160" x2="160" y2="58"/><line x1="160" y1="160" x2="68" y2="226"/><line x1="160" y1="160" x2="252" y2="226"/></g>
+        <circle cx="160" cy="160" r="40" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="160" y="166" text-anchor="middle" font-size="16" font-weight="700">Sinn</text>
+        <g class="hot" tabindex="0" role="button" data-info="tun" aria-label="Etwas tun oder schaffen"><circle class="hl" cx="160" cy="58" r="50" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="160" y="52" text-anchor="middle" font-size="24">🛠️</text><text class="tl" x="160" y="76" text-anchor="middle" font-size="12.5" font-weight="700">etwas schaffen</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="erleben" aria-label="Etwas oder jemanden erleben"><circle class="hl" cx="68" cy="226" r="56" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/><text class="tl" x="68" y="220" text-anchor="middle" font-size="24">🌄</text><text class="tl" x="68" y="244" text-anchor="middle" font-size="12.5" font-weight="700">etwas erleben</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="haltung" aria-label="Eine Haltung finden"><circle class="hl" cx="252" cy="226" r="56" fill="var(--g3-soft)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="252" y="220" text-anchor="middle" font-size="24">🧭</text><text class="tl" x="252" y="244" text-anchor="middle" font-size="12.5" font-weight="700">Haltung finden</text></g>
+      </svg>
+    </div>
+    <div class="panel" id="s-panel" aria-live="polite"><p>Wähle einen Weg.</p></div>
+  </div>
+  <ul class="print-list" data-for="sinn"></ul>
+
+  <h3>🎯 Übung: Welcher Weg zum Sinn?</h3>
+  <p class="no-print">Lies das Beispiel und tippe auf den passenden Weg nach Frankl. <span class="score" id="s-sinn" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="etwas schaffen|etwas erleben|Haltung finden" data-score="s-sinn">
+    <div class="sort-item" data-answer="etwas erleben"><p>a) Tom sitzt mit seinem besten Freund am See und schaut dem Sonnenuntergang zu.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Etwas erleben:</strong> Freundschaft und Natur werden erlebt.</div></div>
+    <div class="sort-item" data-answer="etwas schaffen"><p>b) Eine Schülerin programmiert eine App, mit der ältere Menschen Busfahrpläne leichter lesen können.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Etwas schaffen:</strong> Sie stellt etwas her, das anderen nützt.</div></div>
+    <div class="sort-item" data-answer="Haltung finden"><p>c) Frau Berg kann nach einem Schlaganfall nicht mehr Klavier spielen. Sie sagt: „Ich will zeigen, dass man auch so ein gutes Leben führen kann.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Haltung finden:</strong> Sie kann ihre Lage nicht ändern, aber ihre Einstellung dazu.</div></div>
+    <div class="sort-item" data-answer="etwas schaffen"><p>d) Lina übt seit Monaten für ihr erstes Konzert mit der Schulband.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Etwas schaffen:</strong> Sie arbeitet an einem eigenen Werk, dem Konzert.</div></div>
+    <div class="sort-item" data-answer="Haltung finden"><p>e) Ein Großvater weiß, dass seine Krankheit nicht heilbar ist. Er nimmt das an und bleibt freundlich und zugewandt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Haltung finden:</strong> Er findet eine Einstellung zu dem, was unabänderlich ist.</div></div>
+    <div class="sort-item" data-answer="etwas erleben"><p>f) Mia steht im Konzert ihrer Lieblingsband in der ersten Reihe und vergisst die Zeit.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Etwas erleben:</strong> Musik und Gemeinschaft werden erlebt.</div></div>
+  </div>
+
+  <div class="reflexion card">
+    <p><strong>💭 Zum Nachdenken</strong> <span class="tag-frei">freiwillig · wird nicht bewertet</span></p>
+    <p class="rf-task">Stell dir vor, du bist 80 Jahre alt und schaust auf dein Leben zurück. Was soll darin vorgekommen sein?</p>
+    <textarea rows="3" aria-label="Deine Gedanken – freiwillig, wird nicht gespeichert"></textarea>
+    <p class="gg">Nur für dich: Der Text wird nicht gespeichert. Du musst nichts aufschreiben.</p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Weil das Leben <strong>endlich</strong> ist, ist Lebenszeit kostbar („memento mori“, „carpe diem“). Nach <strong>Viktor Frankl</strong> finden Menschen Sinn, indem sie <strong>etwas schaffen</strong>, <strong>etwas oder jemanden erleben</strong> und eine <strong>Haltung</strong> zu dem finden, was sie nicht ändern können.</div>
+</section>
+
+<!-- ============ 2 WAS IST TOD ============ -->
+<section id="tod">
+  <h2><span class="num">2</span> Was ist Tod? Biologisch und sozial</h2>
+  <p>Wann ist ein Mensch tot? Die Medizin beschreibt den <strong>biologischen Tod</strong>. Die Gesellschaftswissenschaften sprechen außerdem vom <strong>sozialen Tod</strong>.</p>
+  <div class="grid">
+    <div class="card g2"><h4>🫀 Biologischer Tod</h4><p>Der Körper stirbt: Am Ende haben alle Organe und Zellen <strong>endgültig</strong> aufgehört zu arbeiten. Das lässt sich nicht mehr umkehren.</p><p>Die Medizin unterscheidet auf dem Weg dorthin noch zwei Begriffe – siehe unten: <strong>klinischer Tod</strong> und <strong>Hirntod</strong>.</p></div>
+    <div class="card g3"><h4>🫂 Sozialer Tod</h4><p>Ein Mensch fällt aus allen Beziehungen und Aufgaben heraus: Niemand besucht ihn, niemand rechnet mehr mit ihm. Er wird behandelt, als wäre er schon nicht mehr da.</p><p>Der soziale Tod kann <strong>vor</strong> dem biologischen Tod eintreten, etwa bei großer Einsamkeit im Alter. Umgekehrt lebt ein Verstorbener in Erinnerungen <strong>weiter</strong>.</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">🩺 Drei Begriffe der Medizin – in dieser Reihenfolge</strong>
+    <ol style="margin:.3rem 0 0 1.2rem;padding:0">
+      <li><strong>Klinischer Tod:</strong> Herz und Atmung stehen still. In den ersten Minuten kann eine <strong>Wiederbelebung</strong> das noch umkehren.</li>
+      <li><strong>Hirntod:</strong> Die Gesamtfunktion des Gehirns ist endgültig ausgefallen. Mit Beatmung können Herz und Kreislauf noch eine Zeit lang weiterarbeiten. Nach dem Transplantationsgesetz gilt der Mensch damit in Deutschland als tot.</li>
+      <li><strong>Biologischer Tod:</strong> Schließlich haben alle Organe und Zellen ihre Arbeit endgültig eingestellt.</li>
+    </ol></div>
+  <p class="hinweis-klick no-print">Tippe auf einen Kreis: Was endet mit dem Tod – und was bleibt?</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="k-panel">
+      <svg viewBox="0 0 340 340" role="img" aria-label="Vier Kreise: Körper, Beziehungen, Erinnerungen, digitale Spuren">
+        <g class="hot" tabindex="0" role="button" data-info="digital" aria-label="Digitale Spuren"><circle class="hl" cx="170" cy="170" r="164" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="170" y="30" text-anchor="middle" font-size="13" font-weight="700">💻 digitale Spuren</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="erinnerung" aria-label="Erinnerungen"><circle class="hl" cx="170" cy="170" r="126" fill="var(--g4-soft)" stroke="var(--g4)" stroke-width="2"/><text class="tl" x="170" y="68" text-anchor="middle" font-size="13" font-weight="700">📷 Erinnerungen</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="beziehung" aria-label="Beziehungen und Rollen"><circle class="hl" cx="170" cy="170" r="88" fill="var(--g3-soft)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="170" y="106" text-anchor="middle" font-size="13" font-weight="700">🫂 Beziehungen</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="koerper" aria-label="Körper"><circle class="hl" cx="170" cy="170" r="48" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/><text class="tl" x="170" y="166" text-anchor="middle" font-size="20">🫀</text><text class="tl" x="170" y="188" text-anchor="middle" font-size="13" font-weight="700">Körper</text></g>
+      </svg>
+    </div>
+    <div class="panel" id="k-panel" aria-live="polite"><p>Wähle einen Kreis.</p></div>
+  </div>
+  <ul class="print-list" data-for="kreise"></ul>
+
+  <h3>Zwei Lebenslinien</h3>
+  <div class="figwrap" style="max-width:560px">
+    <svg viewBox="0 0 460 176" role="img" aria-label="Zwei Lebenslinien: Bei Frau A. kommt der soziale Tod vor dem biologischen, Herr B. lebt nach dem biologischen Tod in Erinnerungen weiter">
+      <text x="4" y="47" font-size="15" font-weight="700">Frau A.</text>
+      <line x1="70" y1="42" x2="250" y2="42" stroke="var(--g2)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="250" y1="42" x2="370" y2="42" stroke="var(--g2)" stroke-width="6" stroke-dasharray="3 7" stroke-linecap="round"/>
+      <circle cx="250" cy="42" r="8" fill="var(--g3)"/><text x="250" y="24" text-anchor="middle" font-size="14" font-weight="700">sozialer Tod</text>
+      <text x="250" y="68" text-anchor="middle" font-size="14" class="muted">keine Besuche mehr</text>
+      <circle cx="370" cy="42" r="8" fill="var(--g2)"/><text x="385" y="24" text-anchor="middle" font-size="14" font-weight="700">biologischer Tod</text>
+      <text x="4" y="127" font-size="15" font-weight="700">Herr B.</text>
+      <line x1="70" y1="122" x2="250" y2="122" stroke="var(--g2)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="250" cy="122" r="8" fill="var(--g2)"/><text x="250" y="104" text-anchor="middle" font-size="14" font-weight="700">biologischer Tod</text>
+      <line x1="258" y1="122" x2="450" y2="122" stroke="var(--g4)" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+      <text x="355" y="150" text-anchor="middle" font-size="14" font-weight="700">lebt in Erinnerungen weiter</text>
+      <text x="70" y="150" font-size="14" class="muted">Geburt</text>
+    </svg>
+  </div>
+
+  <h3>🎯 Übung: Biologischer oder sozialer Tod?</h3>
+  <p class="no-print">Tippe: Um welche Art von Tod geht es? <span class="score" id="s-tod" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="biologischer Tod|sozialer Tod" data-score="s-tod">
+    <div class="sort-item" data-answer="biologischer Tod"><p>a) Das Herz einer Patientin bleibt stehen, und die Wiederbelebung gelingt nicht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Biologischer Tod:</strong> Herz und Kreislauf hören endgültig auf.</div></div>
+    <div class="sort-item" data-answer="sozialer Tod"><p>b) Herr Lenz lebt seit Jahren im Pflegeheim. Niemand besucht ihn mehr, keiner fragt nach ihm.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Sozialer Tod:</strong> Er ist aus allen Beziehungen herausgefallen, obwohl er lebt.</div></div>
+    <div class="sort-item" data-answer="sozialer Tod"><p>c) Eine alte Frau sagt: „Seit meine Freundinnen gestorben sind, gibt es keinen mehr, für den ich wichtig bin.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Sozialer Tod:</strong> Ihr fehlen Beziehungen und Aufgaben.</div></div>
+    <div class="sort-item" data-answer="biologischer Tod"><p>d) Nach einem schweren Herzinfarkt kann der Notarzt einen Mann nicht mehr retten. Herz, Gehirn und alle anderen Organe versagen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Biologischer Tod:</strong> Der Körper ist gestorben.</div></div>
+    <div class="sort-item" data-answer="sozialer Tod"><p>e) Nach dem Umzug in eine fremde Stadt hat ein Rentner keinen Kontakt mehr zu irgendwem.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Sozialer Tod:</strong> Er ist sozial isoliert.</div></div>
+    <div class="sort-item" data-answer="biologischer Tod"><p>f) Eine Ärztin stellt den Totenschein aus, weil sichere Todeszeichen vorliegen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Biologischer Tod:</strong> Der Körper ist gestorben.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Biologischer Tod:</strong> Der Körper stirbt endgültig, alle Organe hören auf zu arbeiten. Vorher kommen der klinische Tod (noch umkehrbar) und der Hirntod (in Deutschland der Tod des Menschen). <strong>Sozialer Tod:</strong> Ein Mensch fällt aus allen Beziehungen heraus – das kann schon vor dem biologischen Tod geschehen. Umgekehrt leben Verstorbene in Erinnerungen weiter.</div>
+</section>
+
+<!-- ============ 3 DIGITALER NACHLASS ============ -->
+<section id="digital">
+  <h2><span class="num">3</span> Digitaler Nachlass: Was bleibt im Netz?</h2>
+  <p>Fotos in der Cloud, Chats, Profile, Spielkonten: Fast jeder hinterlässt heute Spuren im Netz. Alles, was nach dem Tod an Daten und Konten übrig bleibt, heißt <strong>digitaler Nachlass</strong>.</p>
+  <div class="card g1">
+    <h4>⚖️ Ein Urteil des Bundesgerichtshofs (2018)</h4>
+    <p>Ein Mädchen war mit 15 Jahren gestorben. Ihre Eltern wollten ihr Facebook-Konto lesen, doch Facebook hatte es in den <strong>Gedenkzustand</strong> versetzt – niemand konnte sich mehr anmelden. Die <strong>Mutter</strong> klagte. Sie und der Vater waren gemeinsam die Erben der Tochter (Erbengemeinschaft).</p>
+    <p>Der <strong>Bundesgerichtshof</strong> entschied am 12. Juli 2018 (Aktenzeichen III ZR 183/17): Das Konto wird <strong>vererbt</strong>. Die Erben treten in den Vertrag mit Facebook ein und dürfen auf das Konto und die Nachrichten zugreifen. Begründung: Auch Tagebücher und persönliche Briefe werden vererbt – für digitale Inhalte gilt nichts anderes.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>🤖 Neu: Chatbots von Verstorbenen</h4><p>Manche Firmen bauen aus alten Nachrichten eines Verstorbenen einen KI-Chatbot, der so schreibt wie er (<em>Deadbot</em> oder Trauerbot). Für die einen ist das Trost. Forschende der Universität Cambridge warnten 2024 vor seelischen Schäden und Abhängigkeit. Und: Hat der Verstorbene das gewollt?</p></div>
+    <div class="card"><h4>🔑 Vorsorgen</h4><p>Wer vorsorgt, erspart der Familie Ärger. Viele Dienste bieten dafür Einstellungen an: Apple und Facebook einen <strong>Nachlasskontakt</strong>, Google den <strong>Kontoinaktivität-Manager</strong>, Facebook und Instagram den <strong>Gedenkzustand</strong> für ein Profil. Die Checkliste unten zeigt, was man tun kann – mit Eltern oder einer Vertrauensperson.</p></div>
+  </div>
+
+  <h3>📋 Checkliste digitaler Nachlass</h3>
+  <p class="gg">Für dich oder deine Familie. Hake ab, was schon erledigt ist (wird nicht gespeichert).</p>
+  <div class="progress no-print"><div id="nl-bar"></div></div>
+  <p id="nl-text" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="nl-list">
+    <li><label><input type="checkbox"> Ich habe eine Liste meiner Konten (Mail, Messenger, soziale Netzwerke, Spiele, Cloud).</label></li>
+    <li><label><input type="checkbox"> Ich habe mit meinen Eltern oder einer Vertrauensperson über das Thema gesprochen.</label></li>
+    <li><label><input type="checkbox"> Meine Zugangsdaten liegen sicher verwahrt an einem Ort, den eine Vertrauensperson im Notfall findet – nie bei einer fremden Firma.</label></li>
+    <li><label><input type="checkbox"> Ich habe überlegt, was mit Fotos und Chats passieren soll: löschen, aufbewahren oder an jemanden weitergeben.</label></li>
+    <li><label><input type="checkbox"> Wo ein Dienst das anbietet, ist ein Nachlasskontakt oder eine Regel für inaktive Konten eingestellt.</label></li>
+    <li><label><input type="checkbox"> Ich weiß: Erwachsene können eine Vertrauensperson mit einer Vollmacht beauftragen, die „über den Tod hinaus“ gilt.</label></li>
+  </ul>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf richtig oder falsch. <span class="score" id="s-digital" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="richtig|falsch" data-score="s-digital">
+    <div class="sort-item" data-answer="richtig"><p>a) Nach dem Urteil des Bundesgerichtshofs können Erben Zugang zum Konto eines Verstorbenen bekommen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Der Vertrag mit dem Netzwerk geht auf die Erben über.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Ein Konto in einem sozialen Netzwerk wird nach dem Tod immer sofort gelöscht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Ohne Vorsorge bleibt es oft bestehen – manche Netzwerke versetzen es in den Gedenkzustand.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Das Gericht verglich das Konto mit Briefen und Tagebüchern, die ebenfalls vererbt werden.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Digitale Inhalte werden wie Briefe behandelt.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Ohne das Passwort der Verstorbenen hatten die Erben nach dem Urteil kein Recht auf das Konto.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Das Recht folgt aus dem Erbe, nicht aus dem Passwort.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) Wer seine Zugangsdaten nirgends hinterlegt, macht es den Erben besonders leicht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Dann wissen die Erben oft nicht einmal, welche Konten es gibt.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) Ein Chatbot, der wie ein Verstorbener schreibt, ahmt ihn immer nur nach – er ist nicht die Person selbst.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Das Programm setzt nur alte Nachrichten neu zusammen.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der <strong>digitale Nachlass</strong> umfasst alle Daten und Konten eines Verstorbenen. Nach dem Urteil des Bundesgerichtshofs von 2018 wird ein Konto <strong>vererbt wie Briefe und Tagebücher</strong>. Vorsorge hilft: Konten auflisten, Vertrauensperson bestimmen, Nachlass-Einstellungen nutzen.</div>
+</section>
+
+<!-- ============ 4 ENDE ODER UEBERGANG ============ -->
+<section id="vorstellungen">
+  <h2><span class="num">4</span> Tod: Ende oder Übergang?</h2>
+  <p>Was kommt nach dem Tod? Darauf geben Religionen und Philosophie unterschiedliche Antworten. Grob gibt es drei Bilder: eine <strong>Linie</strong> (das Leben läuft auf ein Ziel zu, nach dem Tod folgen Gericht und Auferstehung – so lehren es Christentum und Islam und das traditionelle Judentum), einen <strong>Kreis</strong> (Geburt, Tod und Wiedergeburt wiederholen sich) und ein <strong>Ende</strong> (mit dem Tod hört alles auf).</p>
+  <div class="figwrap scrollx" style="max-width:640px">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Drei Bilder vom Tod: Linie mit Gericht und Auferstehung, Kreis der Wiedergeburten mit Ausweg, Ende">
+      <defs><marker id="pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="95" y="22" text-anchor="middle" font-size="16" font-weight="700">Linie</text>
+      <line x1="12" y1="95" x2="168" y2="95" stroke="var(--g2)" stroke-width="4" marker-end="url(#pf)"/>
+      <circle cx="25" cy="95" r="6" fill="var(--g2)"/><text x="25" y="78" text-anchor="middle" font-size="13">Leben</text>
+      <circle cx="72" cy="95" r="6" fill="var(--g2)"/><text x="72" y="78" text-anchor="middle" font-size="13">Tod</text>
+      <circle cx="122" cy="95" r="6" fill="var(--g2)"/><text x="122" y="120" text-anchor="middle" font-size="13">Gericht,</text><text x="122" y="136" text-anchor="middle" font-size="13">Auferstehung</text>
+      <text x="176" y="91" font-size="13" font-weight="700">ewiges</text><text x="176" y="107" font-size="13" font-weight="700">Leben</text>
+      <text x="105" y="172" text-anchor="middle" font-size="13" class="muted">Christentum, Islam,</text><text x="105" y="189" text-anchor="middle" font-size="13" class="muted">traditionelles Judentum</text>
+      <text x="320" y="22" text-anchor="middle" font-size="16" font-weight="700">Kreis</text>
+      <circle cx="320" cy="95" r="52" fill="none" stroke="var(--g1)" stroke-width="4"/>
+      <path d="M320 43 A52 52 0 0 1 362 64" fill="none" stroke="var(--g1)" stroke-width="4" marker-end="url(#pf)"/>
+      <text x="320" y="66" text-anchor="middle" font-size="13">Geburt</text>
+      <text x="320" y="98" text-anchor="middle" font-size="13">Leben, Tod,</text><text x="320" y="114" text-anchor="middle" font-size="13">Wiedergeburt</text>
+      <line x1="372" y1="95" x2="428" y2="95" stroke="var(--g1)" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#pf)"/>
+      <text x="400" y="84" text-anchor="middle" font-size="13">Erlösung</text>
+      <text x="320" y="172" text-anchor="middle" font-size="13" class="muted">Hinduismus,</text><text x="320" y="189" text-anchor="middle" font-size="13" class="muted">Buddhismus</text>
+      <text x="540" y="22" text-anchor="middle" font-size="16" font-weight="700">Ende</text>
+      <line x1="470" y1="95" x2="585" y2="95" stroke="var(--neutral)" stroke-width="4"/>
+      <line x1="585" y1="78" x2="585" y2="112" stroke="var(--neutral)" stroke-width="5"/>
+      <text x="478" y="80" font-size="13">Leben</text><text x="585" y="132" text-anchor="middle" font-size="13">Tod</text>
+      <text x="540" y="172" text-anchor="middle" font-size="13" class="muted">säkulare Sicht,</text><text x="540" y="189" text-anchor="middle" font-size="13" class="muted">z. B. Epikur</text>
+    </svg>
+  </div>
+  <p class="wisch no-print">↔ Die Grafik lässt sich seitlich wischen.</p>
+  <p class="hinweis-klick no-print">Tippe auf eine Karte, um sie aufzuklappen.</p>
+  <div class="rk-grid" id="rk-grid">
+    <div class="card rk r1"><button type="button" class="rk-btn" aria-expanded="false"><span class="ic" aria-hidden="true">✡️</span><span><b>Judentum</b><span class="kurz">Linie</span></span><span class="pfeil" aria-hidden="true">▼ mehr</span></button>
+      <div class="rk-more"><p><strong>Vorstellung:</strong> Im Mittelpunkt steht das Leben vor dem Tod: nach Gottes Geboten gut leben. Im traditionellen Judentum erwartet man am Ende der Zeit die Auferstehung der Toten. Andere Strömungen sprechen von der Unsterblichkeit der Seele. Die jüdischen Schriften geben keine einheitliche Antwort.</p><p><strong>Brauch:</strong> Erdbestattung, möglichst innerhalb von 24 Stunden. Danach sitzen die Angehörigen sieben Tage zu Hause und werden besucht (<em>Schiwa</em>).</p></div></div>
+    <div class="card rk r2"><button type="button" class="rk-btn" aria-expanded="false"><span class="ic" aria-hidden="true">✝️</span><span><b>Christentum</b><span class="kurz">Linie</span></span><span class="pfeil" aria-hidden="true">▼ mehr</span></button>
+      <div class="rk-more"><p><strong>Vorstellung:</strong> Jesus ist nach seinem Tod von Gott auferweckt worden (Ostern). Christen hoffen deshalb auf die eigene Auferstehung, auf Gottes Gericht und auf ein ewiges Leben bei Gott.</p><p><strong>Brauch:</strong> Trauerfeier und Beerdigung auf dem Friedhof, traditionell als Erdbestattung. Am Grab wird gebetet.</p></div></div>
+    <div class="card rk r3"><button type="button" class="rk-btn" aria-expanded="false"><span class="ic" aria-hidden="true">☪️</span><span><b>Islam</b><span class="kurz">Linie</span></span><span class="pfeil" aria-hidden="true">▼ mehr</span></button>
+      <div class="rk-more"><p><strong>Vorstellung:</strong> Nach dem Tod wartet der Mensch in einem Zwischenzustand (<em>Barzach</em>) auf den Jüngsten Tag. Dann werden alle auferweckt und von Gott gerichtet. Danach kommen die Menschen ins Paradies oder in die Hölle.</p><p><strong>Brauch:</strong> Der Leichnam wird gewaschen, in Tücher gehüllt und möglichst noch am Todestag in der Erde bestattet. Eine Verbrennung ist nicht erlaubt.</p></div></div>
+    <div class="card rk r4"><button type="button" class="rk-btn" aria-expanded="false"><span class="ic" aria-hidden="true">🕉️</span><span><b>Hinduismus</b><span class="kurz">Kreis</span></span><span class="pfeil" aria-hidden="true">▼ mehr</span></button>
+      <div class="rk-more"><p><strong>Vorstellung:</strong> Die unsterbliche Seele (<em>Atman</em>) wird nach dem Tod in einem neuen Körper wiedergeboren. Wie, hängt von den Taten ab (<em>Karma</em>). Ziel ist die Erlösung aus dem Kreislauf der Wiedergeburten (<em>Moksha</em>).</p><p><strong>Brauch:</strong> Feuerbestattung, meist am Todestag. Die Asche wird ins Wasser oder in die Natur gestreut.</p></div></div>
+    <div class="card rk r5"><button type="button" class="rk-btn" aria-expanded="false"><span class="ic" aria-hidden="true">☸️</span><span><b>Buddhismus</b><span class="kurz">Kreis</span></span><span class="pfeil" aria-hidden="true">▼ mehr</span></button>
+      <div class="rk-more"><p><strong>Vorstellung:</strong> Auch hier gibt es Wiedergeburt und Karma – aber <strong>keine</strong> unvergängliche Seele, die wandert. Weiter wirkt nur der Strom der Taten. Ziel ist das <em>Nirwana</em> (wörtlich „Erlöschen“): Unwissenheit, Gier und Hass erlöschen, und die Wiedergeburten enden.</p><p><strong>Brauch:</strong> Die Bräuche sind je nach Land sehr verschieden, etwa in Japan oder Tibet.</p></div></div>
+    <div class="card rk r6"><button type="button" class="rk-btn" aria-expanded="false"><span class="ic" aria-hidden="true">🏛️</span><span><b>Säkulare Sicht: Epikur</b><span class="kurz">Ende</span></span><span class="pfeil" aria-hidden="true">▼ mehr</span></button>
+      <div class="rk-more"><p><strong>Vorstellung:</strong> Der griechische Philosoph Epikur (ca. 341–270 v. Chr.) sah den Tod als <strong>Ende</strong>: Mit dem Tod hört alles Empfinden auf. Darum geht uns der Tod nichts an, und wir müssen ihn nicht fürchten:</p><blockquote>„solange wir existieren, ist der Tod nicht da, und wenn der Tod da ist, existieren wir nicht mehr.“<cite>Epikur, Brief an Menoikeus, bei Diogenes Laertius X,125 – Übersetzung Olof Gigon</cite></blockquote><p><strong>Folge:</strong> Das Leben vor dem Tod zählt – man soll es klug und freundschaftlich genießen.</p></div></div>
+  </div>
+  <ul class="print-list" data-for="karten"></ul>
+  <p class="gg">Die Karten zeigen Grundzüge. In jeder Religion gibt es verschiedene Richtungen, und Gläubige sehen manches unterschiedlich. Mehr zu Religionen: Lernseite <a href="../glaube/">Glaube</a>.</p>
+
+  <div class="selcheck card" data-id="sel-rel">
+    <p><strong>🎯 Übung:</strong> Wer denkt so über den Tod? Wähle jeweils die passende Religion oder Sicht. Eine Auswahl bleibt übrig.</p>
+    <div class="selrow"><span class="q">a) „Die Seele wird in einem neuen Körper geboren – so lange, bis sie aus dem Kreislauf erlöst ist.“</span><select data-answer="Hinduismus" aria-label="Auswahl zu a"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Epikur</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option></select></div>
+    <div class="selrow"><span class="q">b) „Wo der Tod ist, bin ich nicht. Warum sollte ich ihn fürchten?“</span><select data-answer="Epikur" aria-label="Auswahl zu b"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Epikur</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option></select></div>
+    <div class="selrow"><span class="q">c) „Bis zum Tag des Gerichts warten die Toten im Barzach.“</span><select data-answer="Islam" aria-label="Auswahl zu c"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Epikur</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option></select></div>
+    <div class="selrow"><span class="q">d) „Es gibt kein bleibendes Ich. Wer das Nirwana erreicht, wird nicht mehr wiedergeboren.“</span><select data-answer="Buddhismus" aria-label="Auswahl zu d"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Epikur</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option></select></div>
+    <div class="selrow"><span class="q">e) „Nach der Beerdigung bleiben wir sieben Tage zu Hause, und Freunde kommen zu Besuch.“</span><select data-answer="Judentum" aria-label="Auswahl zu e"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Epikur</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option></select></div>
+    <div class="check-row no-print"><button type="button" class="btn primary check-btn">Prüfen</button><span class="score" aria-live="polite"></span></div>
+  </div>
+
+  <div class="offen card" id="of-epikur">
+    <p><strong>✍️ Urteilsaufgabe</strong> <span class="tag-offen">kein Richtig oder Falsch</span></p>
+    <p class="of-task">Prüfe, ob das Argument von Epikur (Karte oben) einem Menschen die Angst vor dem Tod nehmen kann (4–6 Sätze).</p>
+    <textarea rows="5" aria-label="Dein Urteil zu Epikur"></textarea>
+    <p class="gg no-print">Prüfe deinen Text: Was ist schon drin?</p>
+    <ul class="krit no-print">
+      <li><label><input type="checkbox"> Ich gebe Epikurs Argument in eigenen Worten wieder.</label></li>
+      <li><label><input type="checkbox"> Ich nenne mindestens einen Einwand.</label></li>
+      <li><label><input type="checkbox"> Ich unterscheide die Angst vor dem Tod von der Angst vor dem Sterben oder vor dem Verlust anderer.</label></li>
+      <li><label><input type="checkbox"> Mein Urteil am Ende passt zu meinen Gründen.</label></li>
+    </ul>
+    <div class="check-row no-print"><span class="score" aria-live="polite"></span><button type="button" class="btn eh-btn">Erwartungshorizont zeigen</button></div>
+    <div class="offen-eh"><strong>Erwartungshorizont:</strong> Argument: Gut und schlecht gibt es nur, solange man empfindet. Mit dem Tod endet das Empfinden. Also kann der Tod selbst nicht schlimm für mich sein – solange ich lebe, ist er nicht da, und wenn er da ist, bin ich nicht mehr. Einwände: Viele fürchten nicht den Zustand des Totseins, sondern das <em>Sterben</em> (Schmerzen, Abhängigkeit) oder den <em>Verlust</em> geliebter Menschen; der Tod nimmt uns die Zukunft, die wir noch hätten erleben können; das Argument tröstet nicht die Hinterbliebenen. Urteil: Das Argument kann die Angst vor dem Totsein verringern, aber nicht jede Angst – vertretbar sind verschiedene Urteile, wenn sie begründet sind.</div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der Tod gilt als <strong>Übergang</strong> oder als <strong>Ende</strong>. Christentum und Islam erwarten eine <strong>Auferstehung</strong> (Linie), ebenso das traditionelle Judentum; andere jüdische Strömungen sprechen von der Unsterblichkeit der Seele. Hinduismus und Buddhismus lehren <strong>Wiedergeburt</strong> (Kreis) – der Hinduismus mit wandernder Seele (Atman), der Buddhismus ohne bleibendes Ich. Für <strong>Epikur</strong> ist der Tod das Ende allen Empfindens.</div>
+</section>
+
+<!-- ============ 5 STERBEN ============ -->
+<section id="sterben">
+  <h2><span class="num">5</span> Sterben: Phasen und Begleitung</h2>
+  <p>Die Ärztin <strong>Elisabeth Kübler-Ross</strong> sprach mit vielen schwerkranken Menschen. Daraus beschrieb sie 1969 fünf <strong>Sterbephasen</strong> – Gefühle, die viele erleben, wenn sie erfahren, dass sie bald sterben werden.</p>
+  <p class="hinweis-klick no-print">Tippe auf ein Gefühl. Die Linien zeigen: Man kann zwischen allen hin und her springen.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="p-panel">
+      <svg viewBox="0 0 340 320" role="img" aria-label="Fünf Sterbephasen nach Kübler-Ross als verbundenes Netz ohne feste Reihenfolge">
+        <g stroke="var(--border)" stroke-width="2">
+          <line x1="170" y1="52" x2="292" y2="140"/><line x1="170" y1="52" x2="246" y2="268"/><line x1="170" y1="52" x2="94" y2="268"/><line x1="170" y1="52" x2="48" y2="140"/>
+          <line x1="292" y1="140" x2="246" y2="268"/><line x1="292" y1="140" x2="94" y2="268"/><line x1="292" y1="140" x2="48" y2="140"/>
+          <line x1="246" y1="268" x2="94" y2="268"/><line x1="246" y1="268" x2="48" y2="140"/><line x1="94" y1="268" x2="48" y2="140"/>
+        </g>
+        <g class="hot" tabindex="0" role="button" data-info="leugnen" aria-label="Nicht-wahrhaben-Wollen"><rect class="hl" x="95" y="30" width="150" height="44" rx="22" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/><text class="tl" x="170" y="57" text-anchor="middle" font-size="12" font-weight="700">Nicht-wahrhaben-Wollen</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="zorn" aria-label="Zorn"><rect class="hl" x="240" y="118" width="96" height="44" rx="22" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="288" y="145" text-anchor="middle" font-size="13" font-weight="700">Zorn</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="verhandeln" aria-label="Verhandeln"><rect class="hl" x="190" y="246" width="112" height="44" rx="22" fill="var(--g3-soft)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="246" y="273" text-anchor="middle" font-size="13" font-weight="700">Verhandeln</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="depression" aria-label="Depression"><rect class="hl" x="36" y="246" width="116" height="44" rx="22" fill="var(--neutral-soft)" stroke="var(--neutral)" stroke-width="2"/><text class="tl" x="94" y="273" text-anchor="middle" font-size="13" font-weight="700">Depression</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="zustimmung" aria-label="Zustimmung"><rect class="hl" x="4" y="118" width="100" height="44" rx="22" fill="var(--g4-soft)" stroke="var(--g4)" stroke-width="2"/><text class="tl" x="54" y="145" text-anchor="middle" font-size="13" font-weight="700">Zustimmung</text></g>
+        <text x="170" y="188" text-anchor="middle" font-size="12" class="muted">Gefühle kommen</text>
+        <text x="170" y="204" text-anchor="middle" font-size="12" class="muted">und gehen</text>
+      </svg>
+    </div>
+    <div class="panel" id="p-panel" aria-live="polite"><p>Wähle ein Gefühl.</p></div>
+  </div>
+  <ul class="print-list" data-for="phasen"></ul>
+  <div class="box achtung"><strong class="label">⚠ Kein fester Ablauf</strong>Das Modell wird kritisiert: Es beruht auf Gesprächen, nicht auf einer genauen Untersuchung. Nicht jeder erlebt alle fünf Phasen, und nicht in dieser Reihenfolge. Kübler-Ross schrieb später selbst, dass viele ihrer Patienten zwei oder drei Phasen gleichzeitig zeigten. Das Modell hilft, Gefühle zu verstehen – es ist kein Fahrplan.</div>
+
+  <h3>🎯 Übung: Welche Phase passt?</h3>
+  <p class="no-print">Ein schwerkranker Mensch sagt … Tippe auf die passende Phase nach Kübler-Ross. <span class="score" id="s-phase" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="Nicht-wahrhaben-Wollen|Zorn|Verhandeln|Depression|Zustimmung" data-score="s-phase">
+    <div class="sort-item" data-answer="Verhandeln"><p>a) „Lieber Gott, lass mich noch die Hochzeit meiner Enkelin erleben – mehr verlange ich nicht.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Verhandeln:</strong> Er versucht, Zeit „auszuhandeln“.</div></div>
+    <div class="sort-item" data-answer="Nicht-wahrhaben-Wollen"><p>b) „Das muss eine Verwechslung sein. Die sollen die Untersuchung wiederholen.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Nicht-wahrhaben-Wollen:</strong> Die Nachricht wird nicht angenommen.</div></div>
+    <div class="sort-item" data-answer="Zorn"><p>c) „Ausgerechnet jetzt, wo ich endlich Zeit für meine Familie hätte! Das ist so ungerecht!“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Zorn:</strong> Die Wut richtet sich gegen das Schicksal.</div></div>
+    <div class="sort-item" data-answer="Zustimmung"><p>d) „Ich habe alles geregelt. Ich bin müde und habe meinen Frieden gefunden.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Zustimmung:</strong> Er nimmt den nahen Tod an.</div></div>
+    <div class="sort-item" data-answer="Depression"><p>e) „Ich mag heute keinen sehen. Es ist alles so traurig.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Depression:</strong> Trauer über alles, was verloren geht.</div></div>
+    <div class="sort-item" data-answer="Zorn"><p>f) „Ich bin so wütend auf die Ärzte, weil sie es nicht früher gemerkt haben.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Zorn:</strong> Die Wut richtet sich gegen die Ärzte.</div></div>
+  </div>
+
+  <h3>Begleitung am Lebensende: Hospiz und Palliativ</h3>
+  <div class="grid">
+    <div class="card g4"><h4>🏠 Hospiz</h4><p>„Hospiz“ heißt ursprünglich Herberge. Ein Hospiz begleitet Menschen in ihrer <strong>letzten Lebensphase</strong>, wenn keine Heilung mehr möglich ist. Ziel ist nicht, das Leben zu verlängern, sondern dass die letzte Zeit <strong>möglichst gut</strong> ist: ohne starke Schmerzen, nicht allein, mit Würde. Auch die Angehörigen werden begleitet.</p><p>Es gibt stationäre Hospize und <strong>ambulante Hospizdienste</strong>, die zu den Menschen nach Hause kommen – oft mit Ehrenamtlichen.</p></div>
+    <div class="card g2"><h4>🩺 Palliativ</h4><p>Von lateinisch <em>pallium</em> = Mantel: Beschwerden werden <strong>umhüllt und gelindert</strong>, nicht geheilt. Palliativmedizin lindert Schmerzen, Atemnot oder Angst.</p><p>Eine <strong>Palliativstation</strong> gehört zum Krankenhaus. Sie behandelt starke Beschwerden – danach können viele Patienten wieder nach Hause oder in ein Hospiz.</p></div>
+  </div>
+  <p>Die moderne Hospizbewegung begann 1967 in London: Die Ärztin <strong>Cicely Saunders</strong> gründete dort das erste moderne Hospiz. In Deutschland entstanden die ersten Hospize Mitte der 1980er-Jahre, z. B. in Aachen.</p>
+  <div class="box tipp"><strong class="label">🔗 Sterbebegleitung ist nicht Sterbehilfe</strong><strong>Sterbebegleitung</strong> heißt: einen sterbenden Menschen begleiten, ihm beistehen und seine Beschwerden lindern. Die Frage, ob und wie man einem Menschen beim Sterben helfen darf (<strong>Sterbehilfe</strong>), behandelt die Lernseite <a href="../medizinethik/">Medizinethik</a>.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf richtig oder falsch. <span class="score" id="s-hospiz" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="richtig|falsch" data-score="s-hospiz">
+    <div class="sort-item" data-answer="richtig"><p>a) Im Hospiz geht es immer darum, Schmerzen und Beschwerden zu lindern – nicht darum, die Krankheit zu heilen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Ziel ist eine gute letzte Lebenszeit, nicht die Heilung.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) „Palliativ“ bedeutet, dass eine Krankheit geheilt wird.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Palliativ heißt lindern (pallium = Mantel).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Im Hospiz werden nicht nur die Kranken, sondern auch ihre Angehörigen begleitet.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Die Begleitung schließt die Familie ein.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Sterbebegleitung kann auch zu Hause stattfinden, zum Beispiel durch einen ambulanten Hospizdienst.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Ambulante Dienste kommen nach Hause.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) In ein Hospiz kommen nur sehr alte Menschen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Entscheidend ist die Krankheit, nicht das Alter. Es gibt auch Kinder- und Jugendhospize.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Nach Kübler-Ross durchläuft jeder Sterbende alle fünf Phasen in derselben Reihenfolge.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Die Phasen sind kein fester Ablauf.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Kübler-Ross</strong> beschrieb fünf Sterbephasen: Nicht-wahrhaben-Wollen, Zorn, Verhandeln, Depression, Zustimmung – <strong>kein fester Ablauf</strong>. <strong>Hospiz</strong> und <strong>Palliativversorgung</strong> lindern Beschwerden und begleiten Sterbende und Angehörige, statt um jeden Preis zu heilen.</div>
+</section>
+
+<!-- ============ 6 TRAUER ============ -->
+<section id="trauer">
+  <h2><span class="num">6</span> Trauer: ein Weg mit Umwegen</h2>
+  <p><strong>Trauer</strong> ist die natürliche Antwort auf einen Verlust – auf den Tod eines Menschen oder Haustiers, aber auch auf eine Trennung. Trauer zeigt, wie wichtig uns jemand war. Dabei kommen viele Gefühle: Traurigkeit, Wut, Angst, Schuldgefühle, Leere – manchmal auch Erleichterung oder Lachen. <strong>Alles darf sein.</strong></p>
+  <p>Die Psychologin <strong>Verena Kast</strong> beschrieb 1982 vier Trauerphasen. Wichtig: Trauer ist <strong>keine Treppe</strong>, die man Stufe für Stufe hinaufsteigt, sondern eher ein <strong>Weg mit Umwegen</strong>. Starte die Animation.</p>
+  <div class="treppe-weg">
+    <div class="figwrap klein">
+      <svg viewBox="0 0 200 170" role="img" aria-label="Eine Treppe, durchgestrichen: So verläuft Trauer meist nicht">
+        <path d="M20 140 H60 V110 H100 V80 H140 V50 H180" fill="none" stroke="var(--neutral)" stroke-width="5" stroke-dasharray="7 5"/>
+        <line x1="40" y1="40" x2="170" y2="150" stroke="var(--neutral)" stroke-width="4"/>
+        <text x="100" y="22" text-anchor="middle" font-size="13" font-weight="700">So meist nicht:</text>
+        <text x="100" y="166" text-anchor="middle" font-size="12" class="muted">Stufe für Stufe nach oben</text>
+      </svg>
+    </div>
+    <div class="anim">
+      <p class="hinweis-klick no-print wisch">Tipp: Die Grafik lässt sich seitlich wischen.</p>
+      <div class="figwrap scrollx">
+        <svg id="weg" viewBox="0 0 640 300" role="img" aria-label="Trauerweg mit vier Phasen nach Verena Kast und zwei Umwegen zurück">
+          <text x="12" y="22" text-anchor="start" font-size="13" font-weight="700">Eher so: ein Weg mit Umwegen</text>
+          <path id="weg-pfad" d="" fill="none" stroke="var(--border)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="weg-spur" d="" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="weg-st"></g>
+          <g id="wanderer"><circle r="10" fill="var(--accent)" stroke="var(--card)" stroke-width="3"/></g>
+        </svg>
+      </div>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn primary" id="an-play">▶ Start</button>
+        <input type="range" id="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+      </div>
+      <p class="anim-cap no-print" id="an-cap" aria-live="polite"></p>
+    </div>
+  </div>
+  <ol class="print-list" data-for="weg"></ol>
+
+  <h3>Traueraufgaben nach Worden</h3>
+  <p>Der Psychologe <strong>J. William Worden</strong> spricht nicht von Phasen, sondern von vier <strong>Aufgaben</strong>. Damit betont er: Trauernde sind nicht nur Gefühlen ausgeliefert, sie können selbst etwas tun. Die Aufgaben können nebeneinander anstehen und wiederkommen.</p>
+  <div class="grid">
+    <div class="card g2"><h4>1 · Den Verlust als Wirklichkeit annehmen</h4><p>Begreifen: Die Person kommt nicht zurück. Abschiedsrituale wie die Beerdigung helfen dabei.</p></div>
+    <div class="card g1"><h4>2 · Den Schmerz durchleben</h4><p>Die Gefühle zulassen, statt sie wegzuschieben.</p></div>
+    <div class="card g3"><h4>3 · Sich an ein Leben ohne die Person anpassen</h4><p>Den Alltag neu ordnen, Aufgaben übernehmen, die früher die verstorbene Person hatte.</p></div>
+    <div class="card g4"><h4>4 · Eine bleibende Verbindung finden und weiterleben</h4><p>Die Erinnerung bekommt einen festen Platz – und trotzdem geht das eigene Leben weiter.</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">🧒 Kinder trauern oft in Sprüngen</strong>Besonders Kinder springen oft in die Trauer hinein und wieder heraus – wie in eine Pfütze (<em>Pfützentrauer</em>): Gerade noch tieftraurig, im nächsten Moment beim Fußball. Das ist normal und kein Zeichen, dass jemand nicht richtig trauert.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf richtig oder falsch. <span class="score" id="s-trauer" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="richtig|falsch" data-score="s-trauer">
+    <div class="sort-item" data-answer="falsch"><p>a) Alle Menschen trauern gleich, und nach einem Jahr ist die Trauer vorbei.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Trauer ist sehr verschieden und hat keine feste Dauer.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) An Geburts- oder Jahrestagen können Trauergefühle immer wieder stärker werden.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Solche Umwege sind normal.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Verena Kast beschreibt Trauer in vier Phasen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Nicht-wahrhaben-Wollen, aufbrechende Emotionen, Suchen und Sich-Trennen, neuer Selbst- und Weltbezug.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Nach Worden müssen Trauernde die verstorbene Person vergessen, um weiterleben zu können.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Ziel ist eine bleibende Verbindung, die das Weiterleben erlaubt.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Auch Lachen kann zur Trauer gehören.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Gefühle wechseln, besonders bei Kindern.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Wer bei der Beerdigung nicht weint, trauert nicht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Trauer zeigt sich ganz unterschiedlich.</div></div>
+  </div>
+
+  <div class="selcheck card" data-id="sel-worden">
+    <p><strong>🎯 Übung:</strong> Welche Traueraufgabe nach Worden zeigt sich hier? Eine Auswahl bleibt übrig.</p>
+    <div class="selrow"><span class="q">a) Ben fährt zum ersten Mal allein zum Training. Früher hat ihn sein Vater gefahren.</span><select data-answer="sich an ein Leben ohne die Person anpassen" aria-label="Auswahl zu a"><option value="">–</option><option>den Schmerz durchleben</option><option>den Verlust als Wirklichkeit annehmen</option><option>die Erinnerung ganz loslassen</option><option>eine bleibende Verbindung finden</option><option>sich an ein Leben ohne die Person anpassen</option></select></div>
+    <div class="selrow"><span class="q">b) Lea weint viel und lässt die Traurigkeit zu, statt sie wegzuschieben.</span><select data-answer="den Schmerz durchleben" aria-label="Auswahl zu b"><option value="">–</option><option>den Schmerz durchleben</option><option>den Verlust als Wirklichkeit annehmen</option><option>die Erinnerung ganz loslassen</option><option>eine bleibende Verbindung finden</option><option>sich an ein Leben ohne die Person anpassen</option></select></div>
+    <div class="selrow"><span class="q">c) Am Grab begreift Can: Seine Oma kommt wirklich nicht wieder.</span><select data-answer="den Verlust als Wirklichkeit annehmen" aria-label="Auswahl zu c"><option value="">–</option><option>den Schmerz durchleben</option><option>den Verlust als Wirklichkeit annehmen</option><option>die Erinnerung ganz loslassen</option><option>eine bleibende Verbindung finden</option><option>sich an ein Leben ohne die Person anpassen</option></select></div>
+    <div class="selrow"><span class="q">d) Mia hat ein Foto ihrer Freundin im Zimmer und denkt oft an sie – und plant trotzdem ihre Zukunft.</span><select data-answer="eine bleibende Verbindung finden" aria-label="Auswahl zu d"><option value="">–</option><option>den Schmerz durchleben</option><option>den Verlust als Wirklichkeit annehmen</option><option>die Erinnerung ganz loslassen</option><option>eine bleibende Verbindung finden</option><option>sich an ein Leben ohne die Person anpassen</option></select></div>
+    <div class="check-row no-print"><button type="button" class="btn primary check-btn">Prüfen</button><span class="score" aria-live="polite"></span></div>
+  </div>
+
+  <h3>Der eigenen Trauer Ausdruck geben</h3>
+  <p>Es gibt nicht <em>die</em> richtige Art zu trauern. Manchen hilft es, zu reden oder zu weinen. Andere schreiben einen Brief an die verstorbene Person, legen eine Erinnerungskiste an, hören Musik, machen Sport, zünden eine Kerze an oder besuchen das Grab. Rituale wie die Beerdigung geben Halt, weil sie dem Abschied eine Form geben.</p>
+  <div class="reflexion card">
+    <p><strong>💭 Zum Nachdenken</strong> <span class="tag-frei">freiwillig · wird nicht bewertet</span></p>
+    <p class="rf-task">Was hat dir oder anderen in einer traurigen Zeit gutgetan? Das kann auch ein ganz kleiner Verlust gewesen sein.</p>
+    <textarea rows="3" aria-label="Deine Gedanken – freiwillig, wird nicht gespeichert"></textarea>
+    <p class="gg">Nur für dich: Der Text wird nicht gespeichert. Du musst nichts aufschreiben.</p>
+  </div>
+  <div class="hilfe" role="note"><strong class="label">💬 Hilfe für Trauernde</strong>Trauer ist keine Krankheit – aber manchmal ist sie zu schwer, um sie allein zu tragen. Sprich mit Menschen, denen du vertraust. Kostenlos und vertraulich: <strong>Nummer gegen Kummer <span class="nr">116 111</span></strong> (Montag bis Samstag 14–20 Uhr) und <strong>TelefonSeelsorge <span class="nr">0800 111 0 111</span></strong> oder <span class="nr">0800 111 0 222</span> (rund um die Uhr).</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Trauer ist die natürliche Antwort auf einen Verlust. <strong>Kast</strong> beschreibt vier Phasen (Nicht-wahrhaben-Wollen, aufbrechende Emotionen, Suchen und Sich-Trennen, neuer Selbst- und Weltbezug), <strong>Worden</strong> vier Aufgaben. Trauer verläuft <strong>nicht wie eine Treppe</strong>, sondern mit Umwegen und Rückschritten.</div>
+</section>
+
+<!-- ============ 7 TRAUERNDEN BEGEGNEN ============ -->
+<section id="troesten">
+  <h2><span class="num">7</span> Trauernden begegnen: Was tröstet, was nicht?</h2>
+  <p>Wenn eine Freundin oder ein Mitschüler trauert, sind viele unsicher und sagen lieber nichts. Dabei gilt: <strong>Da sein ist wichtiger als die perfekten Worte.</strong> Trauernde fühlen sich oft allein, wenn alle das Thema meiden.</p>
+  <div class="grid">
+    <div class="card g4"><h4>🤝 Das hilft oft</h4><ul><li>ehrlich sagen: „Es tut mir leid.“</li><li>zuhören, auch wenn jemand dasselbe mehrmals erzählt</li><li>den Namen der verstorbenen Person aussprechen</li><li>konkrete Hilfe anbieten (Hausaufgaben, Spaziergang)</li><li>sich auch nach Wochen noch melden</li></ul></div>
+    <div class="card"><h4>🙊 Das hilft meist nicht</h4><ul><li>Floskeln wie „Kopf hoch!“ oder „Das wird schon wieder“</li><li>„Ich weiß genau, wie du dich fühlst“ – jede Trauer ist anders</li><li>den Verlust kleinreden („Sie war ja schon alt“)</li><li>so tun, als wäre nichts passiert</li><li>Ratschläge, wie man „richtig“ trauert</li></ul></div>
+  </div>
+
+  <h3>🎯 Übung: Hilft das eher – oder eher nicht?</h3>
+  <p class="no-print">Dein Freund Paul hat seinen Vater verloren. Tippe: Hilft diese Reaktion eher oder eher nicht? <span class="score" id="s-trost" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="hilft eher|hilft eher nicht" data-score="s-trost">
+    <div class="sort-item" data-answer="hilft eher"><p>a) „Es tut mir so leid. Ich weiß gar nicht, was ich sagen soll.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Hilft eher:</strong> Ehrlich und mitfühlend – perfekte Worte braucht es nicht.</div></div>
+    <div class="sort-item" data-answer="hilft eher nicht"><p>b) „Kopf hoch, das wird schon wieder!“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Hilft eher nicht:</strong> Die Floskel übergeht Pauls Schmerz.</div></div>
+    <div class="sort-item" data-answer="hilft eher nicht"><p>c) „Ich weiß genau, wie du dich fühlst.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Hilft eher nicht:</strong> Jede Trauer ist anders; besser nachfragen.</div></div>
+    <div class="sort-item" data-answer="hilft eher"><p>d) Einfach zuhören, wenn Paul von seinem Vater erzählen will.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Hilft eher:</strong> Erzählen hilft beim Verarbeiten.</div></div>
+    <div class="sort-item" data-answer="hilft eher nicht"><p>e) Das Thema meiden und so tun, als wäre nichts passiert.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Hilft eher nicht:</strong> Paul fühlt sich dann allein gelassen.</div></div>
+    <div class="sort-item" data-answer="hilft eher"><p>f) „Soll ich dir die Hausaufgaben mitbringen?“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Hilft eher:</strong> Konkrete Hilfe entlastet im Alltag.</div></div>
+    <div class="sort-item" data-answer="hilft eher nicht"><p>g) „Er hat doch schon lange gelebt.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Hilft eher nicht:</strong> Das redet den Verlust klein.</div></div>
+  </div>
+  <p class="gg">„Eher“, weil Menschen verschieden sind: Was einem hilft, passt für einen anderen nicht. Im Zweifel fragen: „Was brauchst du gerade?“</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Trauernden begegnet man am besten <strong>ehrlich, zugewandt und konkret</strong>: Mitgefühl zeigen, zuhören, Hilfe anbieten, sich auch später noch melden. <strong>Floskeln</strong>, Kleinreden und Schweigen helfen meist nicht.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <p class="gg">Aufgaben mit dem Zusatz <strong>Urteilsaufgabe</strong> haben kein Richtig oder Falsch – die Lösung ist ein Erwartungshorizont. Persönliche Fragen gibt es hier nicht.</p>
+  <details><summary>1. Erkläre, warum die Endlichkeit des Lebens eine Aufforderung zu bewusster Lebensgestaltung sein kann.</summary>
+    <div class="loesung">Weil die Lebenszeit begrenzt ist, lässt sich nicht alles aufschieben. „Memento mori“ und „carpe diem“ erinnern daran, das Wichtige jetzt zu tun. Nach Viktor Frankl findet man Sinn, indem man etwas schafft, etwas oder jemanden erlebt und eine Haltung zu Unabänderlichem findet. Wer sich seiner Endlichkeit bewusst ist, fragt eher: Wofür will ich meine Zeit nutzen?</div></details>
+  <details><summary>2. Erkläre den Unterschied zwischen biologischem und sozialem Tod an je einem Beispiel.</summary>
+    <div class="loesung">Biologischer Tod: Der Körper stirbt endgültig, alle Organe hören auf zu arbeiten, z. B. wenn nach einem Herzstillstand die Wiederbelebung nicht gelingt. Sozialer Tod: Ein Mensch fällt aus allen Beziehungen heraus, z. B. ein alter Mensch im Heim, den niemand mehr besucht. Der soziale Tod kann vor dem biologischen eintreten; nach dem biologischen Tod lebt ein Mensch in Erinnerungen weiter.</div></details>
+  <details><summary>3. Erkläre den Unterschied zwischen klinischem Tod und Hirntod.</summary>
+    <div class="loesung">Klinischer Tod: Herz und Atmung stehen still; in den ersten Minuten kann eine Wiederbelebung das umkehren. Hirntod: Die Gesamtfunktion des Gehirns ist endgültig ausgefallen; das ist nicht umkehrbar, auch wenn Herz und Kreislauf mit Beatmung noch weiterarbeiten. Nach dem Transplantationsgesetz ist der Mensch damit tot. Der klinische Tod kommt zuerst, der Hirntod danach.</div></details>
+  <details><summary>4. Beschreibe das Urteil des Bundesgerichtshofs von 2018 zum digitalen Nachlass.</summary>
+    <div class="loesung">Die Mutter einer verstorbenen 15-Jährigen klagte für die Erben (sie und den Vater) auf Zugang zum Facebook-Konto der Tochter, das im Gedenkzustand gesperrt war. Der BGH entschied (III ZR 183/17): Der Nutzungsvertrag geht auf die Erben über, sie dürfen auf Konto und Nachrichten zugreifen. Begründung: Briefe und Tagebücher werden auch vererbt; digitale Inhalte sind nicht anders zu behandeln.</div></details>
+  <details><summary>5. Vergleiche die Vorstellungen vom Tod im Christentum und im Hinduismus.</summary>
+    <div class="loesung">Christentum: Bild der Linie – ein einziges Leben, nach dem Tod Auferstehung, Gericht und ewiges Leben bei Gott (Hoffnung wegen der Auferstehung Jesu). Hinduismus: Bild des Kreises – die unsterbliche Seele (Atman) wird nach dem Karma immer wieder geboren (Samsara), Ziel ist die Erlösung aus dem Kreislauf (Moksha). Gemeinsam: Der Tod ist nicht das Ende, sondern ein Übergang.</div></details>
+  <details><summary>6. Erkläre, worin sich Hinduismus und Buddhismus bei der Wiedergeburt unterscheiden.</summary>
+    <div class="loesung">Beide lehren Wiedergeburt und Karma. Im Hinduismus wandert eine unvergängliche Seele (Atman) in einen neuen Körper. Der Buddhismus lehnt eine solche bleibende Seele ab (kein bleibendes Ich); weiter wirken nur die Folgen der Taten. Ziel ist im Hinduismus Moksha, im Buddhismus das Nirwana.</div></details>
+  <details><summary>7. Nenne die fünf Sterbephasen nach Kübler-Ross und zwei Kritikpunkte am Modell.</summary>
+    <div class="loesung">Nicht-wahrhaben-Wollen, Zorn, Verhandeln, Depression, Zustimmung. Kritik: Das Modell beruht auf Gesprächen, nicht auf einer genauen Untersuchung; nicht jeder erlebt alle Phasen; die Reihenfolge ist nicht fest, Phasen wiederholen sich oder treten gleichzeitig auf.</div></details>
+  <details><summary>8. Erkläre den Unterschied zwischen einem Hospiz und einer Palliativstation.</summary>
+    <div class="loesung">Beide lindern Beschwerden statt zu heilen. Ein Hospiz begleitet Menschen in ihrer letzten Lebensphase bis zum Tod, mit Angehörigen, stationär oder ambulant zu Hause. Eine Palliativstation ist Teil eines Krankenhauses; sie behandelt starke Beschwerden, danach können Patienten oft nach Hause oder in ein Hospiz.</div></details>
+  <details><summary>9. Vergleiche die Trauerphasen nach Kast mit den Traueraufgaben nach Worden.</summary>
+    <div class="loesung">Kast: vier Phasen – Nicht-wahrhaben-Wollen, aufbrechende Emotionen, Suchen und Sich-Trennen, neuer Selbst- und Weltbezug. Worden: vier Aufgaben – den Verlust als Wirklichkeit annehmen, den Schmerz durchleben, sich an ein Leben ohne die Person anpassen, eine bleibende Verbindung finden und weiterleben. Unterschied: Phasen beschreiben, was Trauernde erleben; Aufgaben betonen, was sie aktiv tun können. Gemeinsam: Beide sind kein starrer Ablauf.</div></details>
+  <details><summary>10. Urteilsaufgabe: Sollte es erlaubt sein, aus den Nachrichten eines Verstorbenen einen KI-Chatbot zu bauen?</summary>
+    <div class="loesung">Erwartungshorizont: Frage nennen; Pro: Trost für Angehörige, Erinnerung bleibt lebendig; Contra: Abschiednehmen kann schwerer werden, der Verstorbene konnte nicht zustimmen, Nachrichten anderer Menschen werden verwendet, der Bot ist nicht die Person; abwägen (z. B. nur mit Zustimmung zu Lebzeiten); begründetes Urteil.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, warum die Endlichkeit des Lebens zu bewusster Lebensgestaltung auffordert („memento mori“, „carpe diem“).</label></li>
+    <li><label><input type="checkbox"> Ich kann Frankls drei Wege zum Sinn nennen und Beispielen zuordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann biologischen und sozialen Tod unterscheiden und klinischen Tod und Hirntod erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, was digitaler Nachlass ist, und das Urteil des Bundesgerichtshofs von 2018 wiedergeben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Vorstellungen vom Tod in Judentum, Christentum, Islam, Hinduismus und Buddhismus beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Unterschied zwischen Hinduismus und Buddhismus bei der Wiedergeburt erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Epikurs Argument wiedergeben und einen Einwand nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Sterbephasen nach Kübler-Ross nennen und erklären, warum sie kein fester Ablauf sind.</label></li>
+    <li><label><input type="checkbox"> Ich kann Hospiz und Palliativstation unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Trauerphasen nach Kast und die Traueraufgaben nach Worden vergleichen.</label></li>
+    <li><label><input type="checkbox"> Ich kann begründen, welche Reaktionen Trauernden eher helfen und welche eher nicht.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <ul class="quellen">
+    <li>Fachlehrplan Ethikunterricht Sekundarschule Sachsen-Anhalt (Stand 2019), Kompetenzschwerpunkt „Lebensgestaltung: Die Endlichkeit des Lebens“, S. 23.</li>
+    <li>Hilfsangebote: nummergegenkummer.de und telefonseelsorge.de (abgerufen 2026-12-12).</li>
+    <li>Bundesgerichtshof, Urteil vom 12.07.2018, III ZR 183/17, Pressemitteilung Nr. 115/2018 (abgerufen 2026-12-12).</li>
+    <li>Religionen: Planet Wissen (WDR), „Leben nach dem Tod“ und „Bestattungsrituale“; zeitspRUng 1/2024, S. 30–32 („Anātman und die Seele“). Epikur: Brief an Menoikeus (Diogenes Laertius X,124–125), Übersetzung Olof Gigon. Kübler-Ross: On Death and Dying (1969), dt. Interviews mit Sterbenden (1971). Verena Kast: Trauern. Phasen und Chancen des psychischen Prozesses (1982). J. W. Worden: Grief Counseling and Grief Therapy (4. Aufl. 2009). Hirntod: § 3 Transplantationsgesetz, organspende-info.de. Hospiz: bpb, APuZ 2008 (Dreßke); WHO. Trauernden begegnen: betanet.de, caritas.de. Digitale Vorsorge: verbraucherzentrale.de. Deadbots: CORDIS 2024 (Universität Cambridge). Alle abgerufen 2026-12-12; Frankl, Horaz und das Modell der Traueraufgaben sind sinngemäß wiedergegeben.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Ethik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- info texts for the clickable figures ----------
+  var INFO = {
+    sinn: {
+      tun: ["🛠️ Etwas schaffen", "<p>Sinn entsteht, wenn ich etwas <strong>tue oder herstelle</strong>: ein Bild malen, eine Aufgabe erfüllen, anderen helfen, einen Beruf ausüben. Frankl nannte das schöpferische Werte.</p>"],
+      erleben: ["🌄 Etwas erleben", "<p>Sinn entsteht, wenn ich etwas <strong>erlebe</strong> oder <strong>jemanden liebe</strong>: Musik, Natur, Freundschaft, Liebe. Frankl nannte das Erlebniswerte.</p>"],
+      haltung: ["🧭 Haltung finden", "<p>Auch wenn ich etwas <strong>nicht ändern</strong> kann – eine Krankheit, einen Verlust –, kann ich entscheiden, wie ich dazu stehe. Frankl nannte das Einstellungswerte.</p>"]
+    },
+    kreise: {
+      koerper: ["🫀 Körper", "<p><strong>Biologischer Tod:</strong> Alle Organe und Zellen hören endgültig auf zu arbeiten. Der Körper stirbt.</p>"],
+      beziehung: ["🫂 Beziehungen und Rollen", "<p><strong>Sozialer Tod:</strong> Ein Mensch fällt aus allen Beziehungen und Aufgaben heraus – niemand rechnet mehr mit ihm. Das kann schon vor dem biologischen Tod geschehen.</p>"],
+      erinnerung: ["📷 Erinnerungen", "<p>Angehörige und Freunde erzählen von der Person, bewahren Fotos und Briefe auf. So lebt sie in der Gemeinschaft weiter.</p>"],
+      digital: ["💻 Digitale Spuren", "<p>Profile, Fotos, Chats und Konten bleiben oft lange im Netz. Das ist der <strong>digitale Nachlass</strong> (Abschnitt 3).</p>"]
+    },
+    phasen: {
+      leugnen: ["Nicht-wahrhaben-Wollen", "<p>„Nein, nicht ich!“ Die schlimme Nachricht wird zuerst nicht angenommen. Das schützt vor dem ersten Schock.</p>"],
+      zorn: ["Zorn", "<p>„Warum ich?“ Wut, Neid und Ärger richten sich gegen Ärzte, Angehörige oder das Schicksal.</p>"],
+      verhandeln: ["Verhandeln", "<p>„Wenn ich …, dann vielleicht …“ Man versucht, Aufschub zu bekommen – mit Versprechen an Ärzte oder an Gott.</p>"],
+      depression: ["Depression", "<p>Tiefe Traurigkeit über alles, was verloren geht: Gesundheit, Pläne, geliebte Menschen.</p>"],
+      zustimmung: ["Zustimmung", "<p>Der nahe Tod wird angenommen. Oft ist das keine Freude, sondern Ruhe und Müdigkeit.</p>"]
+    }
+  };
+  // religion cards: print the opened text for every card
+  function fillPrint(key, entries) {
+    var ul = $('.print-list[data-for="' + key + '"]');
+    if (!ul) return;
+    entries.forEach(function (e) { var li = document.createElement("li"); li.innerHTML = "<strong>" + e[0] + ":</strong> " + e[1]; ul.appendChild(li); });
+  }
+  function strip(html) { return html.replace(/<p[^>]*>/g, " ").replace(/<\/p>/g, " ").trim(); }
+  ["sinn", "kreise", "phasen"].forEach(function (k) {
+    fillPrint(k, Object.keys(INFO[k]).map(function (i) { return [INFO[k][i][0], strip(INFO[k][i][1])]; }));
+  });
+
+  // ---------- clickable figures: one active element, text in the side panel ----------
+  var PANEL_DATA = { "s-panel": INFO.sinn, "k-panel": INFO.kreise, "p-panel": INFO.phasen };
+  $$(".infofig").forEach(function (fig) {
+    var panel = document.getElementById(fig.dataset.panel), data = PANEL_DATA[fig.dataset.panel];
+    $$(".hot", fig).forEach(function (h) {
+      function act(e) {
+        if (e) e.stopPropagation();
+        $$(".hot", fig).forEach(function (o) { o.classList.toggle("on", o === h); o.setAttribute("aria-pressed", o === h ? "true" : "false"); });
+        var d = data[h.getAttribute("data-info")];
+        panel.innerHTML = "<h4>" + d[0] + "</h4>" + d[1];
+      }
+      h.setAttribute("aria-pressed", "false");
+      h.addEventListener("click", act);
+      h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(e); } });
+    });
+  });
+
+  // ---------- religion cards: tap to open, all open in print ----------
+  $$(".rk").forEach(function (card) {
+    var btn = $(".rk-btn", card), arrow = $(".pfeil", card);
+    btn.addEventListener("click", function () {
+      var open = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      arrow.textContent = open ? "▲ weniger" : "▼ mehr";
+    });
+  });
+
+  // ---------- button sorting exercises ----------
+  $$(".sorter").forEach(function (sorter) {
+    var labels = sorter.dataset.labels.split("|"), items = $$(".sort-item", sorter), score = document.getElementById(sorter.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet." : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- select exercises with a check button ----------
+  $$(".selcheck").forEach(function (box) {
+    var sels = $$("select", box), out = $(".check-row .score", box);
+    $(".check-btn", box).addEventListener("click", function () {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.dataset.answer; if (ok) right++; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok); });
+      out.textContent = right + " von " + sels.length + " richtig" + (right === sels.length ? " – alles stimmt." : " – rot markierte bitte noch einmal prüfen.");
+    });
+    sels.forEach(function (s) { s.addEventListener("change", function () { s.classList.remove("ok", "bad"); }); });
+  });
+
+  // ---------- open judgement tasks: criteria self-check, expectation on demand ----------
+  $$(".offen").forEach(function (of) {
+    var boxes = $$(".krit input", of), out = $(".check-row .score", of), btn = $(".eh-btn", of);
+    function upd() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      out.textContent = n ? n + " von " + boxes.length + " Bausteinen in deinem Text" + (n === boxes.length ? " – vollständig." : "") : "";
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", upd); });
+    btn.addEventListener("click", function () {
+      var open = of.classList.toggle("eh-open");
+      btn.textContent = open ? "Erwartungshorizont ausblenden" : "Erwartungshorizont zeigen";
+    });
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  (function () {
+    function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function prEsc(t) { return String(t).replace(/­/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+    function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+    function prSammel(ref, parts) {
+      return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(prEsc).join(" · ")));
+    }
+    function letter(el) { var m = el ? el.textContent.match(/^\s*([a-z])\)/) : null; return m ? m[1] + ") " : ""; }
+    function opts(s) { return $$("option", s).filter(function (o) { return o.textContent !== "–"; }).map(function (o) { return o.textContent; }); }
+    // choice buttons: labels as boxes, solutions by item letter
+    $$(".sorter").forEach(function (sorter) {
+      var labels = sorter.dataset.labels.split("|"), items = $$(".sort-item", sorter);
+      items.forEach(function (it) {
+        prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", labels.map(function (l) { return "<span>☐ " + prEsc(l) + "</span>"; }).join("")));
+      });
+      prHint(sorter, "Kreuze bei jedem Beispiel die passende Antwort an.");
+      prSammel(sorter, items.map(function (it, i) { return (letter($("p", it)) || (i + 1) + ". ") + it.dataset.answer; }));
+    });
+    // dropdown exercises: shared word list and a write line per row
+    $$(".selcheck").forEach(function (box) {
+      var sels = $$("select", box), first = opts(sels[0]);
+      sels.forEach(function (s) { s.insertAdjacentHTML("beforebegin", "<span class=\"print-only pr-field\"><span class=\"pr-line\"></span></span>"); });
+      prHint(sels[0].closest(".selrow"), "Schreibe die passende Lösung aus der Auswahl auf die Linie. Eine Auswahl bleibt übrig.");
+      box.insertBefore(prEl("p", "print-only pr-words", "<b>Auswahl:</b> " + first.map(prEsc).join(" · ")), sels[0].closest(".selrow"));
+      prSammel($(".check-row", box), sels.map(function (s, i) { return (letter(s.closest(".selrow")) || "(" + (i + 1) + ") ") + s.dataset.answer; }));
+    });
+    // open judgement tasks: write lines, expectation horizon collected below
+    $$(".offen").forEach(function (of) {
+      prAfter($(".of-task", of), prEl("div", "print-only pr-write", new Array(7).join("<span></span>")));
+      var eh = $(".offen-eh", of).innerHTML.replace(/^\s*<strong>[^<]*<\/strong>\s*/, "");
+      prAfter($(".offen-eh", of), prEl("div", "print-only sol-sammel", "<strong>Erwartungshorizont (kein Richtig oder Falsch):</strong> <p>" + eh + "</p>"));
+    });
+    // voluntary reflection: write lines only, never a solution
+    $$(".reflexion").forEach(function (rf) {
+      prAfter($(".rf-task", rf), prEl("div", "print-only pr-write", new Array(4).join("<span></span>")));
+    });
+    // exercises with solutions: write lines under each question, solutions collected at the end of the section
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (last) prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- grief path animation: frame(t) is a pure function of t in [0,1] ----------
+  // path with two loops (detours back); stations = Kast's four phases, placed at the path point nearest to a target
+  var WEG_D = "M40 252 C70 252 95 240 120 234 C160 224 200 200 232 190 C262 181 330 172 322 128 C316 96 266 100 268 130 C270 160 330 166 380 142 C420 124 470 130 488 106 C504 84 470 62 450 84 C432 104 470 126 520 100 C545 88 575 76 610 62";
+  var STN = [ // target x, y, label lines, label x, y, info
+    [120, 234, ["Nicht-wahrhaben-Wollen"], 130, 272, "Schock und Starre: „Das kann nicht sein.“ Man fühlt sich wie betäubt. Das kann Stunden oder Wochen dauern."],
+    [232, 190, ["Aufbrechende Emotionen"], 175, 165, "Traurigkeit, Wut, Angst, Schuldgefühle – manchmal auch Erleichterung. Alle Gefühle dürfen sein."],
+    [380, 142, ["Suchen und Sich-Trennen"], 400, 180, "Man sucht die Person in Erinnerungen, Orten und Gesprächen – und lernt Schritt für Schritt, sich zu trennen."],
+    [560, 82, ["Neuer Selbst-", "und Weltbezug"], 590, 110, "Das Leben geht anders weiter. Die verstorbene Person bekommt einen festen Platz in der Erinnerung."]
+  ];
+  var UMWEG = [ // target x, y on the loop, label x, y, title, info
+    [295, 101, 295, 88, "Umweg: ein Lied im Radio", "Ein Lied, ein Geruch, ein Ort – und plötzlich ist alles wieder ganz frisch. Solche Rückschritte sind normal."],
+    [470, 69, 470, 56, "Umweg: der Jahrestag", "Am Geburtstag oder Todestag kommt die Trauer zurück. Auch das gehört dazu."]
+  ];
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
+  var pfad = $("#weg-pfad"), spur = $("#weg-spur"), stG = $("#weg-st"), wand = $("#wanderer");
+  pfad.setAttribute("d", WEG_D); spur.setAttribute("d", WEG_D);
+  var L = pfad.getTotalLength();
+  spur.setAttribute("stroke-dasharray", L.toFixed(1) + " " + L.toFixed(1));
+  function at(f) { var p = pfad.getPointAtLength(f * L); return [p.x, p.y]; }
+  // path fraction nearest to a target point (the loops cross themselves, so search only after the previous fraction)
+  function frac(x, y, from) { var best = from, bd = 1e9; for (var f = from; f <= 1; f += 0.0005) { var p = at(f), d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = f; } } return best; }
+  var fPrev = 0;
+  STN.forEach(function (s) { s.f = frac(s[0], s[1], fPrev); fPrev = s.f; });
+  UMWEG.forEach(function (u) { u.f = frac(u[0], u[1], 0); });
+  var stEls = STN.map(function (s, i) {
+    var g = mk("g", { "class": "stn", "data-i": String(i) }, stG), p = at(s.f);
+    mk("circle", { cx: p[0], cy: p[1], r: 13, fill: "var(--card)", stroke: "var(--accent)", "stroke-width": 3 }, g);
+    mk("text", { x: p[0], y: p[1] + 5, "text-anchor": "middle", "font-size": 13, "font-weight": 700 }, g).textContent = String(i + 1);
+    s[2].forEach(function (line, k) { mk("text", { x: s[3], y: s[4] + k * 15, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700 }, g).textContent = line; });
+    return g;
+  });
+  var umEls = UMWEG.map(function (u) {
+    var g = mk("g", { "class": "stn" }, stG);
+    mk("text", { x: u[2], y: u[3], "text-anchor": "middle", "font-size": 12, "font-weight": 700, "class": "muted" }, g).textContent = "↺ Umweg";
+    return g;
+  });
+  var st0 = at(0), st1 = at(1);
+  mk("text", { x: st0[0] - 6, y: st0[1] - 14, "text-anchor": "start", "font-size": 12, "font-weight": 700 }, stG).textContent = "Verlust";
+  mk("text", { x: 632, y: 36, "text-anchor": "end", "font-size": 12, "font-weight": 700 }, stG).textContent = "Weiterleben mit Erinnerung";
+  fillPrint("weg", STN.map(function (s, i) { return ["Phase " + (i + 1) + " – " + s[2].join(" ").replace("- und", "- und"), s[5]]; }).concat(UMWEG.map(function (u) { return [u[4], u[5]]; })));
+  // caption timeline: [start fraction, text]
+  var CAPS = [[0, "Ein Mensch ist gestorben. Der Weg der Trauer beginnt."]];
+  var EVENTS = STN.map(function (s, i) { return [s.f - 0.03, "Phase " + (i + 1) + " – " + s[2].join(" ") + ": " + s[5]]; })
+    .concat(UMWEG.map(function (u) { return [u.f - 0.05, u[4] + ". " + u[5]]; }))
+    .sort(function (a, b) { return a[0] - b[0]; });
+  CAPS = CAPS.concat(EVENTS);
+
+  var cap = $("#an-cap"), slider = $("#an-t"), play = $("#an-play"), svgW = $("#weg");
+  function frame(t) {
+    var p = at(t), c = 0, s = -1;
+    CAPS.forEach(function (k, i) { if (t >= k[0]) c = i; });
+    STN.forEach(function (k, i) { if (t >= k.f - 0.03) s = i; });
+    return { x: p[0], y: p[1], cap: c, stn: s, umweg: UMWEG.map(function (u) { return t >= u.f - 0.05; }) };
+  }
+  var T = 0, playing = false, last = 0, shownCap = -1, DUR = 20000;
+  function show(t) {
+    var f = frame(t);
+    wand.setAttribute("transform", "translate(" + f.x.toFixed(1) + " " + f.y.toFixed(1) + ")");
+    spur.setAttribute("stroke-dashoffset", (L * (1 - t)).toFixed(1));
+    stEls.forEach(function (g, i) { g.classList.toggle("off", i > f.stn); });
+    umEls.forEach(function (g, i) { g.classList.toggle("off", !f.umweg[i]); });
+    if (f.cap !== shownCap) { shownCap = f.cap; cap.textContent = CAPS[f.cap][1]; }
+    svgW.dataset.phase = String(f.stn + 1);
+    slider.value = Math.round(t * 1000);
+  }
+  function stop() { playing = false; play.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  function tick(now) {
+    if (!playing) return;
+    T = Math.min(1, T + (now - last) / DUR); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  play.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) T = 0;
+    if (reduce) { T = 1; show(T); stop(); return; }
+    playing = true; play.textContent = "❚❚ Pause"; last = performance.now();
+    requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); play.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  show(0);
+  play.textContent = "▶ Start";
+  // print shows the end frame
+  window.addEventListener("beforeprint", function () { if (playing) stop(); T = 1; show(1); });
+
+  // ---------- digital legacy checklist: progress only, nothing stored ----------
+  var nl = $$("#nl-list input"), nlBar = $("#nl-bar"), nlText = $("#nl-text");
+  function nlUpd() {
+    var n = nl.filter(function (b) { return b.checked; }).length;
+    nlBar.style.width = (n / nl.length * 100) + "%";
+    nlText.textContent = n + " von " + nl.length + " Punkten erledigt";
+  }
+  nl.forEach(function (b) { b.addEventListener("change", nlUpd); });
+  nlUpd();
+
+  // ---------- checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "ethik9-endlichkeit-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt";
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  update();
+})();
+</script>
+</body>
+</html>

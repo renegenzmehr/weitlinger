@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medizinethik · Ethik 9</title>
+<style>
+  :root {
+    --bg: #faf5f7; --card: #ffffff; --text: #22191e; --muted: #6a5a63;
+    --accent: #be185d; --accent-soft: #fbe7f0;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --neutral: #5d6470; --neutral-soft: #eef0f3;
+    --border: #ead8e1;
+    --g1: #b45309; --g1-soft: #fdf0dc;
+    --g2: #1d4ed8; --g2-soft: #e3ebfd;
+    --g3: #7c3aed; --g3-soft: #efe7fd;
+    --g4: #0f766e; --g4-soft: #dcf3f0;
+    --on-accent: #ffffff;
+    --pick: #be185d; --on-pick: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1418; --card: #261c22; --text: #ede6ea; --muted: #b3a3ad;
+      --accent: #f38bb9; --accent-soft: #3a1d2b;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --neutral: #b9bec8; --neutral-soft: #2c2b31;
+      --border: #45313c;
+      --g1: #f5a524; --g1-soft: #3a2a14;
+      --g2: #7aa7ff; --g2-soft: #1c2742;
+      --g3: #b69cff; --g3-soft: #2a2142;
+      --g4: #4fd1c5; --g4-soft: #15302d;
+      --on-accent: #1b1418;
+      /* selection state must not look like the red 'wrong' state in dark mode */
+      --pick: #f2eef0; --on-pick: #1b1418;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #831843, #be185d 60%, #db2777); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 500px) { section { padding: 1.1rem 1rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: var(--on-accent); width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; }
+  .goals li { margin: .45rem 0; }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.hilfe { border-color: var(--g2); background: var(--g2-soft); }
+  .box.recht { border-color: var(--neutral); background: var(--neutral-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .card.g1 { border-top: 5px solid var(--g1); } .card.g1 h4 { color: var(--g1); }
+  .card.g2 { border-top: 5px solid var(--g2); } .card.g2 h4 { color: var(--g2); }
+  .card.g3 { border-top: 5px solid var(--g3); } .card.g3 h4 { color: var(--g3); }
+  .card.g4 { border-top: 5px solid var(--g4); } .card.g4 h4 { color: var(--g4); }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap td, .table-wrap th { hyphens: auto; overflow-wrap: break-word; }
+  @media (max-width: 500px) { .table-wrap table { font-size: .82rem; hyphens: auto; } .table-wrap th, .table-wrap td { padding: .35rem .3rem; } }
+  .gg { font-size: .85rem; color: var(--muted); }
+
+  /* Test list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* Buttons and sorting exercises; neutral state grey, red only for "wrong" */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--neutral); background: var(--card); color: var(--text); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad { color: #1b1418; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Select exercises */
+  .selrow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .5rem 0; border-top: 1px solid var(--border); }
+  .selrow .q { flex: 1 1 240px; min-width: 0; }
+  select { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--neutral); border-radius: 6px; padding: .25rem .4rem; max-width: 100%; }
+  select.ok { border-color: var(--green); background: var(--green-soft); }
+  select.bad { border-color: var(--red); background: var(--red-soft); }
+  .check-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .6rem; }
+
+  /* Open judgement tasks: no right/wrong, self-check against criteria */
+  .offen { border-left: 5px solid var(--neutral); margin: 1rem 0; }
+  .tag-offen { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--neutral-soft); color: var(--neutral); white-space: nowrap; border: 1px solid var(--neutral); }
+  .offen textarea { width: 100%; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--neutral); border-radius: 8px; padding: .5rem; margin: .4rem 0; resize: vertical; }
+  .krit { list-style: none; padding-left: 0; margin: .3rem 0; }
+  .krit li { margin: .25rem 0; }
+  .krit input { transform: scale(1.15); margin-right: .45rem; accent-color: var(--green); }
+  .offen-eh { display: none; margin-top: .6rem; padding: .6rem .8rem; border-radius: 8px; background: var(--neutral-soft); border: 1px dashed var(--neutral); font-size: .94rem; }
+  .offen.eh-open .offen-eh { display: block; }
+
+  /* Clickable figures */
+  .figwrap { margin: .8rem auto; max-width: 100%; }
+  .figwrap svg { display: block; width: 100%; height: auto; }
+  .fig-narrow { max-width: 400px; }
+  .hot { cursor: pointer; }
+  .hot:focus { outline: none; }
+  .hot:focus-visible .hl, .hot:hover .hl { stroke: var(--accent); stroke-width: 3; }
+  .hot.on .hl { fill: var(--pick); }
+  .hot.on .tl { fill: var(--on-pick); }
+  .panel { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 10px; padding: .7rem 1rem; background: var(--bg); min-height: 4.5em; }
+  .panel h4 { margin: 0 0 .3rem; color: var(--accent); }
+  .panel p { margin: .25rem 0; }
+  .fig-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+  @media (max-width: 700px) { .fig-row { grid-template-columns: minmax(0, 1fr); } }
+  .print-list { display: none; }
+  .hinweis-klick { font-size: .88rem; color: var(--muted); margin: .2rem 0; }
+  svg text { fill: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  svg .muted { fill: var(--muted); }
+
+  /* Case cards with the four principles */
+  .dilemmas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .dl h4 { margin: 0 0 .3rem; font-size: 1.1rem; color: var(--accent); }
+  .dl .ic { font-size: 1.8rem; }
+  .dl-tabs { display: flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0; }
+  .dl-tabs button, .end-btns button { font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; border-radius: 999px; padding: .2rem .65rem; border: 1px solid var(--neutral); background: var(--card); color: var(--text); }
+  .dl-tabs button[aria-pressed="true"], .end-btns button[aria-pressed="true"] { background: var(--pick); border-color: var(--pick); color: var(--on-pick); }
+  .dl-out { font-size: .94rem; min-height: 5.5em; padding: .5rem .7rem; border-radius: 8px; background: var(--card); border: 1px solid var(--border); }
+  .dl-out > b:first-child { display: block; }
+  .end-btns { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .4rem 0; }
+
+  /* Decision tree animation */
+  .anim .figwrap { max-width: 620px; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3.2em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  #baum .nd rect { fill: var(--card); stroke: var(--neutral); stroke-width: 2; transition: opacity .3s; }
+  #baum .nd.on rect { stroke: var(--accent); stroke-width: 3; fill: var(--accent-soft); }
+  /* not reached: dimmed outline and text, but the box stays opaque so no edge shines through */
+  #baum .nd.off rect { stroke: var(--border); }
+  #baum .nd.off text { fill: var(--muted); opacity: .6; }
+  #baum .ed { stroke: var(--border); stroke-width: 4; fill: none; }
+  #baum .ed.on { stroke: var(--accent); }
+  #baum .el { font-size: 11px; fill: var(--muted); }
+  @media (max-width: 500px) { #baum .el { font-size: 13px; } }
+
+  /* Age slider */
+  .rechner { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .rechner input[type=range] { width: 100%; accent-color: var(--accent); }
+  .rech-out { font-weight: 600; min-height: 3em; }
+
+  /* Balance */
+  #waage-svg .beam { transition: transform .4s; }
+  .waage-out { font-weight: 700; text-align: center; margin: .2rem 0 .6rem; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  .quellen li { margin: .3rem 0; font-size: .88rem; overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) {
+    #baum .nd rect, .progress > div, #waage-svg .beam { transition: none; }
+  }
+  @media print {
+    nav, .no-print, .anim-ctl, .anim-cap, .end-btns { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    .card, .panel, .figwrap, details, .box, .vorgriff { break-inside: avoid; }
+    .panel { display: none; }
+    .print-list { display: block !important; }
+    #baum .nd rect { transition: none !important; }
+    #baum .nd.off rect { stroke: #555 !important; }
+    #baum .nd.off text { fill: #000 !important; opacity: 1 !important; }
+    .dl-tabs, .dl-out { display: none !important; }
+    .card.dl { break-inside: auto; }
+    .rechner input[type=range], .rech-out { display: none !important; }
+    .table-wrap table { break-inside: avoid; }
+    thead { display: table-header-group; }
+  }
+  /* druck-uebungen:start */
+  /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+  .print-only { display: none; }
+  @media print {
+    .print-only { display: block !important; }
+    span.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .selcheck select, #uebungen details > .loesung, .offen .offen-eh, .offen textarea, .offen .krit { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-words { border: 1px solid #999; border-radius: 6px; padding: .3rem .6rem; margin: .3rem 0 .5rem; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    div.sol-sammel > strong { display: block; break-after: avoid; }
+    .offen { break-inside: auto; }
+  }
+  /* druck-uebungen:end */
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Ethik</a> › <span>Medizinethik</span></div>
+  <h1>🩺 Medizinethik</h1>
+  <p>Ethik · Klasse 9 · Natur – Mensch – Technik: Veränderungen der menschlichen Natur am Beispiel medizinischer Entwicklungen</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#prinzipien">1 Prinzipien</a>
+  <a href="#organspende">2 Organspende</a>
+  <a href="#verfuegung">3 Patientenverfügung</a>
+  <a href="#sterbehilfe">4 Sterbehilfe</a>
+  <a href="#abbruch">5 Schwangerschafts&shy;abbruch</a>
+  <a href="#kuenstlich">6 Künstlicher Mensch?</a>
+  <a href="#digital">7 Digitaler Patient</a>
+  <a href="#entscheiden">8 Entscheiden</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Fachlehrplan Ethik für Sachsen-Anhalt sieht in Klasse 9 den Schwerpunkt <strong>„Natur – Mensch – Technik: Veränderungen der menschlichen Natur am Beispiel medizinischer Entwicklungen“</strong> vor. Die Medizin kann heute Organe verpflanzen, Leben künstlich verlängern, Kinder im Labor zeugen und Gesundheitsdaten digital speichern. Was davon <em>dürfen</em> wir – und wer entscheidet? Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🔍 <strong>Problemfelder der Medizinethik</strong> einführend beschreiben → <a href="#organspende">Abschnitte 2</a> bis <a href="#digital">7</a></li>
+    <li>🌐 <strong>Positionen</strong> zu einem medizinethischen Problem im Internet <strong>recherchieren</strong> und differenziert darstellen → <a href="#entscheiden">Abschnitt 8</a></li>
+    <li>⚖️ an einem konkreten Problem mit Argumenten <strong>begründet entscheiden</strong> → <a href="#prinzipien">Abschnitt 1</a> (Werkzeug) und <a href="#entscheiden">Abschnitt 8</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit der Seite</strong>Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Bei <strong>Urteilsaufgaben</strong> gibt es kein Richtig oder Falsch: Bewertet wird deine Begründung. Du prüfst deinen Text mit einer Checkliste und vergleichst mit dem Erwartungshorizont.</div>
+  <div class="box recht"><strong class="label">🤝 Ein Wort vorab</strong>Bei diesen Themen haben Menschen aus guten Gründen verschiedene Überzeugungen – religiöse und nichtreligiöse. Die Seite stellt Positionen vor und erklärt die Rechtslage. Sie sagt dir nicht, was du denken sollst. Manche Themen können dich auch persönlich berühren. Du musst deine eigene Meinung im Unterricht nicht preisgeben.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Prinzipien erkennen, Aussagen zur Organspende prüfen, Regeln der Patientenverfügung, Formen der Sterbehilfe zuordnen, einen Fall mit Prinzipien deuten, kurzes Urteil (14 P.)</li>
+  </ul>
+  <p class="gg">Hinweis: Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff dieser Seite (Vorgriff nach Lehrplan).</p>
+</section>
+
+<!-- ============ 1 PRINZIPIEN ============ -->
+<section id="prinzipien">
+  <h2><span class="num">1</span> Vier Prinzipien der Medizinethik</h2>
+  <p>Ärztinnen und Ärzte müssen oft schwierige Entscheidungen treffen. Die US-Ethiker <strong>Tom Beauchamp</strong> und <strong>James Childress</strong> haben 1979 vier Prinzipien beschrieben, die dabei helfen. Sie sind heute weltweit ein Standard in der Medizinethik. Keines steht automatisch über den anderen: Im Einzelfall muss man <strong>abwägen</strong>.</p>
+  <p class="hinweis-klick no-print">Tippe auf ein Prinzip.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="p-panel">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Vier Felder: die vier Prinzipien der Medizinethik nach Beauchamp und Childress">
+        <g class="hot" tabindex="0" role="button" data-info="autonomie" aria-label="Autonomie"><rect class="hl" x="8" y="8" width="148" height="148" rx="14" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="82" y="62" text-anchor="middle" font-size="30">✋</text><text class="tl" x="82" y="98" text-anchor="middle" font-size="14" font-weight="700">Autonomie</text><text class="tl" x="82" y="120" text-anchor="middle" font-size="11.5">Selbstbestimmung</text><text class="tl" x="82" y="136" text-anchor="middle" font-size="11.5">achten</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="nichtschaden" aria-label="Nichtschaden"><rect class="hl" x="164" y="8" width="148" height="148" rx="14" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/><text class="tl" x="238" y="62" text-anchor="middle" font-size="30">🛡️</text><text class="tl" x="238" y="98" text-anchor="middle" font-size="14" font-weight="700">Nichtschaden</text><text class="tl" x="238" y="120" text-anchor="middle" font-size="11.5">nicht schaden,</text><text class="tl" x="238" y="136" text-anchor="middle" font-size="11.5">Risiken abwägen</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="fuersorge" aria-label="Fürsorge"><rect class="hl" x="8" y="164" width="148" height="148" rx="14" fill="var(--g3-soft)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="82" y="218" text-anchor="middle" font-size="30">🤲</text><text class="tl" x="82" y="254" text-anchor="middle" font-size="14" font-weight="700">Fürsorge</text><text class="tl" x="82" y="276" text-anchor="middle" font-size="11.5">Wohl des Patienten</text><text class="tl" x="82" y="292" text-anchor="middle" font-size="11.5">fördern</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="gerechtigkeit" aria-label="Gerechtigkeit"><rect class="hl" x="164" y="164" width="148" height="148" rx="14" fill="var(--g4-soft)" stroke="var(--g4)" stroke-width="2"/><text class="tl" x="238" y="218" text-anchor="middle" font-size="30">⚖️</text><text class="tl" x="238" y="254" text-anchor="middle" font-size="14" font-weight="700">Gerechtigkeit</text><text class="tl" x="238" y="276" text-anchor="middle" font-size="11.5">fair verteilen,</text><text class="tl" x="238" y="292" text-anchor="middle" font-size="11.5">gleich behandeln</text></g>
+      </svg>
+    </div>
+    <div class="panel" id="p-panel" aria-live="polite"><p>Wähle ein Prinzip.</p></div>
+  </div>
+  <ul class="print-list" data-for="prinzipien"></ul>
+
+  <h3>Fallkarten: ein Fall, vier Prinzipien</h3>
+  <p class="hinweis-klick no-print">Lies den Fall und überlege: Was würdest du entscheiden? Tippe dann auf ein Prinzip.</p>
+  <div class="dilemmas" id="dl-grid">
+    <div class="card dl" data-dl="chemo"><span class="ic" aria-hidden="true">🏠</span><h4>Lieber nach Hause</h4><p>Herr Krause (78) ist schwer an Krebs erkrankt. Eine weitere Behandlung könnte sein Leben vielleicht um einige Monate verlängern, hat aber starke Nebenwirkungen. Er sagt: „Ich will die Zeit lieber zu Hause verbringen.“ Seine Tochter bittet die Ärztin, ihn umzustimmen.</p><div class="dl-tabs no-print"></div><div class="dl-out no-print" aria-live="polite"></div><ul class="print-list" data-for="dl-chemo"></ul></div>
+    <div class="card dl" data-dl="herz"><span class="ic" aria-hidden="true">🫀</span><h4>Ein Herz, zwei Kranke</h4><p>Ein Spenderherz ist verfügbar. Es passt zu zwei Menschen auf der Warteliste: einer 55-jährigen Lehrerin, die nur noch wenige Tage zu leben hat, und einem 30-jährigen Fußballprofi, dem es etwas besser geht. Wer bekommt das Herz?</p><div class="dl-tabs no-print"></div><div class="dl-out no-print" aria-live="polite"></div><ul class="print-list" data-for="dl-herz"></ul></div>
+    <div class="card dl" data-dl="naht"><span class="ic" aria-hidden="true">🩹</span><h4>Mia will nicht</h4><p>Mia (8) ist beim Spielen gestürzt, die Wunde am Knie muss genäht werden. Dafür braucht sie eine Betäubungsspritze. Mia weint und ruft: „Nein, keine Spritze!“ Ihre Mutter ist einverstanden mit der Behandlung.</p><div class="dl-tabs no-print"></div><div class="dl-out no-print" aria-live="polite"></div><ul class="print-list" data-for="dl-naht"></ul></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Vergleiche selbst</strong>Bei welchem Fall ist ein Prinzip besonders wichtig? Wo geraten zwei Prinzipien in Konflikt? Genau dort beginnt die ethische Abwägung.</div>
+
+  <h3>🎯 Übung: Welches Prinzip steht im Vordergrund?</h3>
+  <p class="no-print">Lies die Situation und tippe auf das Prinzip, das hier vor allem beachtet wird. <span class="score" id="s-prinzip" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="Autonomie|Nichtschaden|Fürsorge|Gerechtigkeit" data-score="s-prinzip">
+    <div class="sort-item" data-answer="Nichtschaden"><p>a) Eine Ärztin verschreibt ein Medikament nicht, weil seine Nebenwirkungen größer wären als sein Nutzen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Nichtschaden:</strong> Eine Behandlung soll nicht mehr Leid bringen als sie hilft.</div></div>
+    <div class="sort-item" data-answer="Gerechtigkeit"><p>b) Spenderorgane werden nach Dringlichkeit und Erfolgsaussicht vergeben – nicht nach Geld oder Berühmtheit.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Gerechtigkeit:</strong> Knappe Güter werden nach fairen Regeln verteilt.</div></div>
+    <div class="sort-item" data-answer="Autonomie"><p>c) Eine Patientin lehnt nach ausführlicher Aufklärung eine Operation ab. Das Team respektiert ihr Nein.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Autonomie:</strong> Die informierte Entscheidung der Patientin zählt.</div></div>
+    <div class="sort-item" data-answer="Fürsorge"><p>d) Ein Pfleger merkt, dass ein Patient Schmerzen hat, und holt sofort Hilfe, damit es ihm besser geht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Fürsorge:</strong> Er handelt aktiv zum Wohl des Patienten.</div></div>
+    <div class="sort-item" data-answer="Gerechtigkeit"><p>e) In der Notaufnahme gilt für alle dieselbe Regel: Wer schwerer verletzt ist, kommt zuerst dran – egal, ob er reich, arm oder berühmt ist.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Gerechtigkeit:</strong> Gleiche Regeln für alle, Vorrang nach Bedarf.</div></div>
+    <div class="sort-item" data-answer="Autonomie"><p>f) Ein Arzt erklärt einem Jugendlichen die Behandlung so genau, dass er mitentscheiden kann.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Autonomie:</strong> Wer gut informiert ist, kann selbst mitbestimmen.</div></div>
+    <div class="sort-item" data-answer="Nichtschaden"><p>g) Ein Chirurg rät von einer Operation ab, weil das Risiko für die sehr alte Patientin zu hoch wäre.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Nichtschaden:</strong> Das Risiko eines Eingriffs wird gegen seinen Nutzen abgewogen.</div></div>
+    <div class="sort-item" data-answer="Fürsorge"><p>h) Eine Hausärztin unterstützt einen Raucher mit einem Programm, damit er aufhören kann.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Fürsorge:</strong> Sie fördert seine Gesundheit.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die vier Prinzipien nach Beauchamp und Childress: <strong>Autonomie</strong> (Selbstbestimmung achten), <strong>Nichtschaden</strong>, <strong>Fürsorge</strong> (Wohl fördern) und <strong>Gerechtigkeit</strong> (fair verteilen). Geraten sie in Konflikt, muss man im Einzelfall abwägen.</div>
+</section>
+
+<!-- ============ 2 ORGANSPENDE ============ -->
+<section id="organspende">
+  <h2><span class="num">2</span> Organspende</h2>
+  <p>Wenn ein Herz, eine Lunge, eine Leber oder die Nieren versagen, kann ein <strong>Spenderorgan</strong> das Leben retten. In Deutschland warten viele Tausend Menschen darauf. Organe von Verstorbenen dürfen nur entnommen werden, wenn vorher der <strong>Hirntod</strong> festgestellt wurde: Die gesamte Hirnfunktion ist endgültig und nicht behebbar ausgefallen. Herz und Kreislauf werden dann nur noch durch Geräte aufrechterhalten. Zwei dafür qualifizierte Ärztinnen oder Ärzte müssen den Hirntod unabhängig voneinander feststellen.</p>
+  <div class="grid">
+    <div class="card g4"><h4>🗳️ Die Entscheidungslösung</h4><p>In Deutschland gilt zurzeit die <strong>Entscheidungslösung</strong>: Organe dürfen nur entnommen werden, wenn eine <strong>Zustimmung</strong> vorliegt. Niemand muss sich entscheiden – aber jeder soll sich informieren und eine Entscheidung treffen. Dazu schicken die Krankenkassen ab 16 Infomaterial und einen Organspendeausweis.</p><p class="gg">Neu: Der Bundestag hat im Dezember 2026 die Widerspruchslösung beschlossen. Sie soll ab 2030 gelten – mehr dazu in <a href="#entscheiden">Abschnitt 8</a>.</p></div>
+    <div class="card g2"><h4>✍️ So hält man die Entscheidung fest</h4><ul><li><strong>Organspendeausweis</strong> (Papier, im Portemonnaie)</li><li><strong>Organspende-Register</strong> (online, seit 2024, nutzbar ab 16)</li><li>in einer <strong>Patientenverfügung</strong></li></ul><p>Man kann <strong>Ja</strong> sagen, <strong>Nein</strong> sagen, nur bestimmte Organe erlauben oder eine Vertrauensperson entscheiden lassen. Die Entscheidung lässt sich jederzeit ändern.</p></div>
+  </div>
+
+  <h3>Der Entscheidungsbaum</h3>
+  <p>Wählt einen Fall und startet die Animation: <strong>Wer entscheidet, ob Organe gespendet werden?</strong></p>
+  <div class="anim">
+    <div class="end-btns no-print" id="faelle"><span>Fall:</span></div>
+    <div class="figwrap">
+      <svg id="baum" viewBox="0 0 460 330" role="img" aria-label="Entscheidungsbaum Organspende vom festgestellten Hirntod bis zur Entscheidung">
+        <g id="baum-ed"></g>
+        <circle id="baum-dot" r="8" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>
+        <g id="baum-nd"></g>
+      </svg>
+    </div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="an-play">▶ Start</button>
+      <input type="range" id="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="an-cap" aria-live="polite"></p>
+  </div>
+  <ul class="print-list" data-for="baum"></ul>
+
+  <h3>🎂 Ab wann kann ich selbst entscheiden?</h3>
+  <div class="card rechner" id="alter">
+    <label for="al">Alter: <strong id="al-out">13 Jahre</strong></label>
+    <input type="range" id="al" min="12" max="18" step="1" value="13" aria-label="Alter in Jahren">
+    <p class="rech-out" id="al-res" aria-live="polite"></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Alter</th><th>Was kann ich selbst erklären?</th></tr></thead>
+      <tr><td>unter 14</td><td>noch keine wirksame Erklärung – aber mit der Familie darüber sprechen</td></tr>
+      <tr><td>ab 14</td><td><strong>Widerspruch</strong>: „Ich will nicht spenden.“ – zum Beispiel im Organspendeausweis</td></tr>
+      <tr><td>ab 16</td><td><strong>Zustimmung</strong> oder Widerspruch, auch für einzelne Organe</td></tr>
+    </table></div>
+  </div>
+
+  <div class="box"><strong class="label">🧬 Lebendspende</strong>Eine Niere oder ein Teil der Leber kann auch zu Lebzeiten gespendet werden. Das erlaubt das Gesetz nur unter engen Bedingungen, meist an nahestehende Menschen: Verwandte, Ehe- oder Lebenspartner, Verlobte oder Menschen, die dem Spender offenkundig besonders nahestehen. Seit Juni 2026 sind bei Nieren zwei weitere Wege erlaubt: die <strong>Überkreuzspende</strong> zwischen zwei Paaren, bei denen die Niere des eigenen Partners nicht passt, und die <strong>anonyme Spende</strong> an einen unbekannten Kranken.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf richtig oder falsch. <span class="score" id="s-organ" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="richtig|falsch" data-score="s-organ">
+    <div class="sort-item" data-answer="falsch"><p>a) Mit 15 Jahren kann man einer Organspende schon wirksam zustimmen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Zustimmen kann man ab 16 Jahren, widersprechen schon ab 14.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Nach der heute geltenden Regel gilt: Gibt es keine eigene Erklärung, entscheiden die nächsten Angehörigen nach dem mutmaßlichen Willen der verstorbenen Person.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Sie sollen überlegen, was die Person gewollt hätte.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Mit 14 Jahren kann man einer Organspende bereits wirksam widersprechen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Der Widerspruch ist ab 14 möglich.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) In Deutschland werden Organe entnommen, sobald das Herz eines Menschen aufgehört hat zu schlagen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Voraussetzung ist der festgestellte Hirntod.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) Wer einen Organspendeausweis hat, muss ihn immer zusätzlich bei einer Behörde anmelden.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Der Ausweis gilt für sich allein. Das Register ist eine freiwillige weitere Möglichkeit.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) Niemand ist in Deutschland verpflichtet, sich für oder gegen eine Organspende zu entscheiden.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Man soll sich entscheiden, muss es aber nicht.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>In Deutschland gilt zurzeit die <strong>Entscheidungslösung</strong>: Organe werden nur mit Zustimmung entnommen – der eigenen oder, wenn keine Erklärung vorliegt, der Angehörigen nach dem mutmaßlichen Willen. Voraussetzung ist der festgestellte <strong>Hirntod</strong>. Zustimmen kann man ab 16, widersprechen ab 14.</div>
+</section>
+
+<!-- ============ 3 PATIENTENVERFÜGUNG ============ -->
+<section id="verfuegung">
+  <h2><span class="num">3</span> Patientenverfügung</h2>
+  <p>Nach einem schweren Unfall oder bei einer Krankheit kann ein Mensch manchmal nicht mehr sagen, was er will. Wer entscheidet dann, ob er künstlich beatmet oder ernährt wird? Mit einer <strong>Patientenverfügung</strong> legt man <strong>vorher</strong> fest, welche Behandlungen man in bestimmten Situationen will oder ablehnt. So bleibt die Selbstbestimmung erhalten – auch wenn man sich nicht mehr äußern kann.</p>
+  <div class="grid">
+    <div class="card g1"><h4>📄 Die Regeln</h4><ul><li>Verfassen kann sie, wer <strong>volljährig</strong> ist und die Tragweite versteht (einwilligungsfähig).</li><li>Sie muss <strong>schriftlich</strong> sein und unterschrieben werden.</li><li>Sie muss <strong>konkret</strong> sein: welche Situation, welche Behandlung.</li><li>Man kann sie <strong>jederzeit formlos widerrufen</strong>.</li><li>Ärztinnen, Ärzte und Betreuer müssen sich an eine passende Verfügung <strong>halten</strong>.</li></ul></div>
+    <div class="card g2"><h4>✍️ Beispiel (sinngemäß)</h4><p><em>„Wenn ich unheilbar krank im Sterben liege und mich nicht mehr äußern kann, möchte ich keine künstliche Beatmung und keine Wiederbelebung. Ich möchte aber alle Mittel gegen Schmerzen und Angst bekommen.“</em></p><p class="gg">Zwei Ergänzungen: Mit einer <strong>Vorsorgevollmacht</strong> bestimmt man eine Person, die für einen entscheiden darf. Mit einer <strong>Betreuungsverfügung</strong> schlägt man vor, wen das Gericht als Betreuer bestellen soll.</p></div>
+  </div>
+  <div class="box"><strong class="label">🤔 Für und Wider</strong><strong>Dafür:</strong> Der eigene Wille gilt auch dann, wenn man nicht mehr sprechen kann. Angehörige müssen nicht raten. <strong>Bedenken:</strong> Kann man heute wirklich wissen, was man in einer Lage will, die man noch nie erlebt hat? Und ist die Verfügung zu ungenau, hilft sie im Ernstfall wenig.</div>
+
+  <div class="selcheck card">
+    <p><strong>🎯 Übung:</strong> Welches Dokument passt? Wähle jeweils das passende Dokument. Eine Auswahl bleibt übrig.</p>
+    <div class="selrow"><span class="q">a) legt fest, welche Behandlungen ich will oder ablehne, wenn ich mich nicht mehr äußern kann</span><select data-answer="Patientenverfügung" aria-label="Dokument zu a"><option value="">–</option><option>Betreuungsverfügung</option><option>Impfpass</option><option>Organspendeausweis</option><option>Patientenverfügung</option><option>Testament</option><option>Vorsorgevollmacht</option></select></div>
+    <div class="selrow"><span class="q">b) bestimmt eine Person meines Vertrauens, die für mich entscheiden darf</span><select data-answer="Vorsorgevollmacht" aria-label="Dokument zu b"><option value="">–</option><option>Betreuungsverfügung</option><option>Impfpass</option><option>Organspendeausweis</option><option>Patientenverfügung</option><option>Testament</option><option>Vorsorgevollmacht</option></select></div>
+    <div class="selrow"><span class="q">c) schlägt dem Gericht vor, wer mein rechtlicher Betreuer werden soll</span><select data-answer="Betreuungsverfügung" aria-label="Dokument zu c"><option value="">–</option><option>Betreuungsverfügung</option><option>Impfpass</option><option>Organspendeausweis</option><option>Patientenverfügung</option><option>Testament</option><option>Vorsorgevollmacht</option></select></div>
+    <div class="selrow"><span class="q">d) regelt, wer nach meinem Tod mein Geld und meine Sachen erbt</span><select data-answer="Testament" aria-label="Dokument zu d"><option value="">–</option><option>Betreuungsverfügung</option><option>Impfpass</option><option>Organspendeausweis</option><option>Patientenverfügung</option><option>Testament</option><option>Vorsorgevollmacht</option></select></div>
+    <div class="selrow"><span class="q">e) kleine Karte für das Portemonnaie, auf der ich Ja oder Nein zur Organspende ankreuze</span><select data-answer="Organspendeausweis" aria-label="Dokument zu e"><option value="">–</option><option>Betreuungsverfügung</option><option>Impfpass</option><option>Organspendeausweis</option><option>Patientenverfügung</option><option>Testament</option><option>Vorsorgevollmacht</option></select></div>
+    <div class="check-row no-print"><button type="button" class="btn primary check-btn">Prüfen</button><span class="score" aria-live="polite"></span></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>In einer <strong>Patientenverfügung</strong> legen Volljährige schriftlich fest, welche Behandlungen sie in bestimmten Situationen wollen oder ablehnen. Sie ist jederzeit widerrufbar und für Ärzte und Betreuer verbindlich – ein Werkzeug der <strong>Autonomie</strong>.</div>
+</section>
+
+<!-- ============ 4 STERBEHILFE ============ -->
+<section id="sterbehilfe">
+  <h2><span class="num">4</span> Sterbehilfe: Begriffe und Rechtslage</h2>
+  <p>Die Medizin kann Leben heute sehr lange verlängern – manchmal auch dann, wenn ein Mensch das nicht mehr will. Darf man beim Sterben helfen? Hier geht es um die <strong>Begriffe</strong> und die <strong>Rechtslage</strong>. Wie Menschen Abschied nehmen, trauern und Sterbende begleiten, erfährst du auf der Seite <a href="../endlichkeit/">Die Endlichkeit des Lebens</a>.</p>
+  <p class="hinweis-klick no-print">Tippe auf eine der vier Formen.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="s-panel">
+      <svg viewBox="0 0 320 300" role="img" aria-label="Vier Formen der Sterbehilfe, geordnet nach der Frage, wer handelt">
+        <text x="160" y="16" text-anchor="middle" font-size="12" class="muted">Wer handelt zuletzt?</text>
+        <text x="84" y="36" text-anchor="middle" font-size="12" font-weight="700">Ärztin / Arzt / andere</text>
+        <text x="240" y="36" text-anchor="middle" font-size="12" font-weight="700">der kranke Mensch</text>
+        <line x1="162" y1="44" x2="162" y2="292" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 4"/>
+        <g class="hot" tabindex="0" role="button" data-info="passiv" aria-label="Passive Sterbehilfe"><rect class="hl" x="8" y="48" width="148" height="76" rx="12" fill="var(--g4-soft)" stroke="var(--g4)" stroke-width="2"/><text class="tl" x="82" y="80" text-anchor="middle" font-size="13" font-weight="700">passive Sterbehilfe</text><text class="tl" x="82" y="100" text-anchor="middle" font-size="11">Sterbenlassen</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="indirekt" aria-label="Indirekte Sterbehilfe"><rect class="hl" x="8" y="132" width="148" height="76" rx="12" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/><text class="tl" x="82" y="164" text-anchor="middle" font-size="13" font-weight="700">indirekte Sterbehilfe</text><text class="tl" x="82" y="184" text-anchor="middle" font-size="11">Leiden lindern</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="aktiv" aria-label="Aktive Sterbehilfe"><rect class="hl" x="8" y="216" width="148" height="76" rx="12" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="82" y="248" text-anchor="middle" font-size="13" font-weight="700">aktive Sterbehilfe</text><text class="tl" x="82" y="268" text-anchor="middle" font-size="11">Tötung auf Verlangen</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="suizid" aria-label="Assistierter Suizid"><rect class="hl" x="168" y="132" width="146" height="76" rx="12" fill="var(--g3-soft)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="241" y="164" text-anchor="middle" font-size="13" font-weight="700">assistierter Suizid</text><text class="tl" x="241" y="184" text-anchor="middle" font-size="11">Hilfe zur Selbsttötung</text></g>
+      </svg>
+    </div>
+    <div class="panel" id="s-panel" aria-live="polite"><p>Wähle eine Form.</p></div>
+  </div>
+  <ul class="print-list" data-for="sterbehilfe"></ul>
+
+  <div class="box recht"><strong class="label">📖 Rechtslage in Deutschland (Stand: Dezember 2026)</strong>
+    <strong>Tötung auf Verlangen</strong> (aktive Sterbehilfe) ist strafbar (§ 216 Strafgesetzbuch). <strong>Passive</strong> und <strong>indirekte</strong> Sterbehilfe sind erlaubt, wenn sie dem Willen des Patienten entsprechen. Das gilt nach einem Urteil des Bundesgerichtshofs von 2010 auch dann, wenn eine laufende Behandlung aktiv beendet wird, etwa durch Abschalten eines Beatmungsgeräts (Behandlungsabbruch). Die <strong>Hilfe zur Selbsttötung</strong> ist nicht strafbar. 2020 entschied das Bundesverfassungsgericht: Jeder Mensch hat ein Recht auf selbstbestimmtes Sterben; dazu gehört auch die Freiheit, Hilfe von anderen anzunehmen. Ein Verbot der „geschäftsmäßigen“ Suizidhilfe (§ 217 StGB) erklärte es deshalb für nichtig. Eine neue gesetzliche Regelung der Suizidhilfe gibt es bisher nicht: 2023 lehnte der Bundestag zwei Gesetzentwürfe dazu ab. Seitdem wird weiter über eine Neuregelung diskutiert.</div>
+
+  <div class="grid">
+    <div class="card g1"><h4>👍 Positionen für mehr Freiheit</h4><ul><li>Selbstbestimmung: Mein Leben gehört mir – auch sein Ende.</li><li>Niemand soll unerträgliches Leiden aushalten müssen.</li><li>Klare Regeln sind besser als Hilfe im Verborgenen.</li></ul></div>
+    <div class="card g2"><h4>✋ Positionen für Zurückhaltung</h4><ul><li>Schutz des Lebens: Das Leben ist ein hohes Gut, für manche heilig.</li><li>Kranke oder Alte könnten sich unter Druck gesetzt fühlen, „niemandem zur Last zu fallen“.</li><li>Gute Schmerz- und Palliativmedizin kann Leiden oft lindern.</li></ul></div>
+  </div>
+  <div class="box hilfe" role="note"><strong class="label">💬 Hilfe, wenn es dir nicht gut geht</strong>Wenn du traurig bist, nicht weiterweißt oder daran denkst, dir das Leben zu nehmen: Sprich mit jemandem. Die <strong>TelefonSeelsorge</strong> ist kostenlos, anonym und rund um die Uhr erreichbar: <strong>0800 111 0 111</strong> oder <strong>0800 111 0 222</strong>. Für Kinder und Jugendliche gibt es die <strong>Nummer gegen Kummer</strong>: <strong>116 111</strong> (Montag bis Samstag, 14 bis 20 Uhr, kostenlos). Auch Eltern, Lehrkräfte oder die Schulsozialarbeit helfen dir.</div>
+
+  <h3>🎯 Übung: Welche Form ist das?</h3>
+  <p class="no-print">Ordne jede Situation einer Form zu. <span class="score" id="s-sterbe" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="aktive Sterbehilfe|passive Sterbehilfe|indirekte Sterbehilfe|assistierter Suizid" data-score="s-sterbe">
+    <div class="sort-item" data-answer="passive Sterbehilfe"><p>a) Auf Wunsch eines schwerkranken Patienten wird die künstliche Beatmung beendet. Er stirbt an seiner Krankheit.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Passive Sterbehilfe:</strong> Eine lebensverlängernde Behandlung wird beendet – erlaubt, wenn es sein Wille ist.</div></div>
+    <div class="sort-item" data-answer="aktive Sterbehilfe"><p>b) Eine Ärztin beendet das Leben einer schwerkranken Frau mit einem Medikament, weil diese sie ausdrücklich darum gebeten hat.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Aktive Sterbehilfe:</strong> Tötung auf Verlangen – in Deutschland strafbar.</div></div>
+    <div class="sort-item" data-answer="indirekte Sterbehilfe"><p>c) Ein Krebspatient bekommt hoch dosierte Schmerzmittel. Die Ärzte nehmen in Kauf, dass sein Leben dadurch etwas kürzer sein könnte.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Indirekte Sterbehilfe:</strong> Ziel ist die Linderung; die mögliche Lebensverkürzung ist eine Nebenwirkung.</div></div>
+    <div class="sort-item" data-answer="assistierter Suizid"><p>d) Ein Verein besorgt einem schwerkranken Mann ein tödliches Mittel. Er nimmt es selbst ein.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Assistierter Suizid:</strong> Der Kranke handelt zuletzt selbst, andere helfen nur.</div></div>
+    <div class="sort-item" data-answer="passive Sterbehilfe"><p>e) Eine Patientin hat in ihrer Patientenverfügung festgelegt, dass sie keine Wiederbelebung möchte. Die Ärzte halten sich daran.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Passive Sterbehilfe:</strong> Auf eine lebensverlängernde Maßnahme wird verzichtet.</div></div>
+    <div class="sort-item" data-answer="aktive Sterbehilfe"><p>f) Ein Sohn tötet seinen todkranken Vater, weil dieser ihn ernsthaft darum gebeten hat.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Aktive Sterbehilfe:</strong> Ein anderer führt den Tod herbei – strafbar, auch wenn der Vater es wollte.</div></div>
+    <div class="sort-item" data-answer="assistierter Suizid"><p>g) Eine Ärztin stellt einer todkranken Patientin auf deren Bitte ein Medikament bereit. Die Patientin entscheidet allein, ob und wann sie es nimmt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Assistierter Suizid:</strong> Die letzte Handlung liegt bei der Patientin.</div></div>
+    <div class="sort-item" data-answer="indirekte Sterbehilfe"><p>h) Gegen starke Atemnot erhält eine Sterbende ein Beruhigungsmittel, das als Nebenwirkung ihr Leben verkürzen kann.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Indirekte Sterbehilfe:</strong> Das Leiden wird gelindert, die Verkürzung ist nicht das Ziel.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Passive</strong> Sterbehilfe (Behandlung beenden oder unterlassen) und <strong>indirekte</strong> Sterbehilfe (Leiden lindern mit möglicher Lebensverkürzung) sind erlaubt, wenn der Patient es will. Beim <strong>assistierten Suizid</strong> handelt der Mensch zuletzt selbst – das ist nicht strafbar. <strong>Aktive</strong> Sterbehilfe (Tötung auf Verlangen) ist strafbar.</div>
+</section>
+
+<!-- ============ 5 SCHWANGERSCHAFTSABBRUCH ============ -->
+<section id="abbruch">
+  <h2><span class="num">5</span> Schwangerschaftsabbruch</h2>
+  <p>Kaum ein Thema wird so ernsthaft und so lange diskutiert. Im Kern stehen sich zwei Werte gegenüber: der <strong>Schutz des ungeborenen Lebens</strong> und die <strong>Selbstbestimmung der Frau</strong> über ihren Körper und ihr Leben. Das deutsche Recht versucht, beides zu verbinden.</p>
+  <div class="figwrap">
+    <svg viewBox="0 0 400 200" role="img" aria-label="Zeitleiste der Schwangerschaft mit den Fristen nach § 218a Strafgesetzbuch">
+      <!-- 0 weeks at x=20, 38 weeks at x=376: 9.37 px per week -->
+      <text x="20" y="18" font-size="13" class="muted">Wochen nach der Empfängnis</text>
+      <line x1="20" y1="42" x2="376" y2="42" stroke="var(--neutral)" stroke-width="2"/>
+      <g font-size="13" class="muted" text-anchor="middle">
+        <line x1="20" y1="36" x2="20" y2="48" stroke="var(--neutral)"/><text x="20" y="64">0</text>
+        <line x1="132" y1="36" x2="132" y2="48" stroke="var(--neutral)"/><text x="132" y="64">12</text>
+        <line x1="376" y1="36" x2="376" y2="48" stroke="var(--neutral)"/><text x="376" y="64" text-anchor="end">38: Geburt</text>
+      </g>
+      <rect x="20" y="76" width="112" height="46" rx="6" fill="var(--g4-soft)" stroke="var(--g4)" stroke-width="2"/>
+      <text x="76" y="95" text-anchor="middle" font-size="13" font-weight="700">nach Beratung</text>
+      <text x="76" y="112" text-anchor="middle" font-size="12">oder Sexualstraftat</text>
+      <rect x="20" y="134" width="356" height="50" rx="6" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/>
+      <text x="198" y="155" text-anchor="middle" font-size="13" font-weight="700">bei ernster Gefahr für Leben oder Gesundheit</text>
+      <text x="198" y="173" text-anchor="middle" font-size="12">der Frau (medizinische Indikation): ohne feste Frist</text>
+    </svg>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Regel im Strafgesetzbuch</th><th>Was gilt?</th></tr></thead>
+    <tr><td><strong>§ 218</strong> Grundsatz</td><td>Ein Schwangerschaftsabbruch ist grundsätzlich strafbar.</td></tr>
+    <tr><td><strong>§ 218a Abs. 1</strong> Beratungsregelung</td><td>Straffrei, wenn die Frau den Abbruch verlangt, sich mindestens <strong>drei Tage vorher</strong> in einer anerkannten Stelle hat <strong>beraten</strong> lassen, ein Arzt ihn vornimmt und seit der Empfängnis nicht mehr als <strong>zwölf Wochen</strong> vergangen sind.</td></tr>
+    <tr><td><strong>§ 218a Abs. 2</strong> medizinische Indikation</td><td>Nicht rechtswidrig, wenn sonst eine ernste Gefahr für das Leben oder die Gesundheit der Frau besteht – ohne feste Frist.</td></tr>
+    <tr><td><strong>§ 218a Abs. 3</strong> nach einer Sexualstraftat</td><td>Nicht rechtswidrig, wenn die Schwangerschaft auf einer Sexualstraftat beruht und nicht mehr als zwölf Wochen vergangen sind.</td></tr>
+    <tr><td><strong>§ 219</strong> Beratung</td><td>Die Beratung dient dem Schutz des ungeborenen Lebens. Sie soll die Frau zur Fortsetzung der Schwangerschaft ermutigen und ihr Perspektiven für ein Leben mit dem Kind zeigen. Zugleich ist sie ergebnisoffen zu führen: Die <strong>Entscheidung trifft die Frau</strong> selbst. Die Beratung ist kostenlos.</td></tr>
+  </table></div>
+  <div class="grid">
+    <div class="card g3"><h4>🌱 Schutz des ungeborenen Lebens</h4><p>Menschliches Leben beginnt mit der Befruchtung oder bald danach. Das Ungeborene hat schon Würde und ein eigenes Recht auf Leben, das der Staat schützen muss. Diese Sicht vertreten zum Beispiel die großen Kirchen.</p></div>
+    <div class="card g1"><h4>🙋 Selbstbestimmung der Frau</h4><p>Die Frau trägt die Schwangerschaft und die Verantwortung für ein Kind. Sie soll selbst über ihren Körper und ihr Leben entscheiden können, ohne sich strafbar zu machen. Diese Sicht vertreten zum Beispiel viele Frauenverbände.</p></div>
+    <div class="card g4"><h4>🪜 Abgestufte Sicht</h4><p>Der Schutz wächst mit der Entwicklung des Ungeborenen: früh wiegt die Entscheidung der Frau schwerer, später der Lebensschutz. Auf diesem Gedanken beruhen Fristenregeln.</p></div>
+  </div>
+  <div class="box recht"><strong class="label">🏛️ Stand der Debatte (Stand: Dezember 2026)</strong>§ 218 gilt unverändert. Seit Jahren wird diskutiert, ob ein Abbruch in den ersten Wochen nicht mehr im Strafgesetzbuch geregelt werden soll. Ein Gesetzentwurf dazu wurde vor der Bundestagswahl 2025 nicht mehr verabschiedet. 2026 hat der Bundestag erneut über Anträge zu dem Thema beraten.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf richtig oder falsch – es geht um die Rechtslage. <span class="score" id="s-abbruch" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="richtig|falsch" data-score="s-abbruch">
+    <div class="sort-item" data-answer="falsch"><p>a) Ein Abbruch ist in jeder Woche der Schwangerschaft straffrei, wenn die Frau ihn wünscht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Die Beratungsregelung gilt nur bis zwölf Wochen nach der Empfängnis.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Nach dem Strafgesetzbuch ist ein Schwangerschaftsabbruch grundsätzlich strafbar.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> So steht es in § 218; § 218a regelt die Ausnahmen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Zwischen der Beratung und dem Eingriff müssen mindestens drei Tage liegen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> So verlangt es die Beratungsregelung.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Die Beratungsstelle entscheidet, ob der Abbruch stattfinden darf.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Die Entscheidung trifft die Frau selbst.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Jede Schwangere kann sich kostenlos beraten lassen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Die Beratung kostet nichts.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Bei ernster Gefahr für das Leben der Frau ist ein Abbruch nach der zwölften Woche verboten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Bei medizinischer Indikation gibt es keine feste Frist.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Schwangerschaftsabbruch ist nach § 218 StGB grundsätzlich strafbar. Er bleibt aber <strong>straffrei</strong> nach Beratung innerhalb von zwölf Wochen und ist <strong>nicht rechtswidrig</strong> bei medizinischer Indikation oder nach einer Sexualstraftat. Ethisch stehen sich <strong>Lebensschutz</strong> und <strong>Selbstbestimmung</strong> gegenüber.</div>
+</section>
+
+<!-- ============ 6 KÜNSTLICHER MENSCH ============ -->
+<section id="kuenstlich">
+  <h2><span class="num">6</span> Künstlicher Mensch? Befruchtung, Klonen, Schönheits-OP</h2>
+  <p>Medizin soll heilen. Aber sie kann heute auch <strong>verändern</strong>: Kinder entstehen im Labor, Körper werden nach Wunsch geformt, Tiere wurden schon geklont. Wo endet das Heilen – und wo beginnt das Verbessern oder Herstellen von Menschen?</p>
+  <p class="hinweis-klick no-print">Tippe auf einen Punkt der Skala von „heilen“ bis „verändern“.</p>
+  <div class="fig-row">
+    <div class="figwrap infofig" data-panel="k-panel">
+      <svg viewBox="0 36 360 106" role="img" aria-label="Skala von heilen bis verändern mit fünf Beispielen">
+        <defs><linearGradient id="skala" x1="0" x2="1"><stop offset="0" stop-color="var(--g4)"/><stop offset="1" stop-color="var(--g1)"/></linearGradient></defs>
+        <rect x="20" y="62" width="320" height="10" rx="5" fill="url(#skala)"/>
+        <text x="20" y="100" font-size="12" font-weight="700">heilen</text>
+        <text x="340" y="100" font-size="12" font-weight="700" text-anchor="end">verändern</text>
+        <g class="hot" tabindex="0" role="button" data-info="brille" aria-label="Brille"><circle class="hl" cx="36" cy="67" r="20" fill="var(--card)" stroke="var(--g4)" stroke-width="2"/><text class="tl" x="36" y="74" text-anchor="middle" font-size="18">👓</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="ivf" aria-label="Künstliche Befruchtung"><circle class="hl" cx="108" cy="67" r="20" fill="var(--card)" stroke="var(--g4)" stroke-width="2"/><text class="tl" x="108" y="74" text-anchor="middle" font-size="18">🧫</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="op" aria-label="Schönheitsoperation"><circle class="hl" cx="180" cy="67" r="20" fill="var(--card)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="180" y="74" text-anchor="middle" font-size="18">💉</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="gen" aria-label="Wunschkind"><circle class="hl" cx="252" cy="67" r="20" fill="var(--card)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="252" y="74" text-anchor="middle" font-size="18">🧬</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="klon" aria-label="Klonen"><circle class="hl" cx="324" cy="67" r="20" fill="var(--card)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="324" y="74" text-anchor="middle" font-size="18">🐑</text></g>
+        <text x="180" y="132" text-anchor="middle" font-size="11" class="muted">Wo würdest du die Grenze ziehen?</text>
+      </svg>
+    </div>
+    <div class="panel" id="k-panel" aria-live="polite"><p>Wähle ein Beispiel.</p></div>
+  </div>
+  <ul class="print-list" data-for="skala"></ul>
+
+  <div class="grid">
+    <div class="card g4"><h4>🧫 Künstliche Befruchtung</h4><p>Bei der <strong>In-vitro-Fertilisation</strong> (IVF, „im Glas“) werden Eizellen außerhalb des Körpers befruchtet und dann in die Gebärmutter übertragen. Das erste so gezeugte Kind wurde 1978 in England geboren. In Deutschland ist IVF erlaubt. Das <strong>Embryonenschutzgesetz</strong> verbietet aber die Eizellspende und die Leihmutterschaft.</p><p class="gg">Frage: Gibt es ein Recht auf ein eigenes Kind?</p></div>
+    <div class="card g1"><h4>🐑 Klonen</h4><p>Ein <strong>Klon</strong> ist ein Lebewesen mit genau demselben Erbgut wie ein anderes. 1996 kam das Schaf <strong>Dolly</strong> zur Welt, das erste aus einer Körperzelle geklonte Säugetier. Einen Menschen zu klonen, ist in Deutschland nach dem Embryonenschutzgesetz <strong>verboten</strong> und strafbar.</p><p class="gg">Frage: Wäre ein Klon ein „Ersatz“ – oder ein eigener Mensch?</p></div>
+    <div class="card g3"><h4>💉 Schönheitsoperationen</h4><p>Eingriffe ohne medizinische Notwendigkeit, etwa an Nase, Lidern oder Brust. Jede Operation hat Risiken, die Krankenkasse zahlt sie nicht. Werbung für solche Eingriffe, die sich vor allem an <strong>Kinder und Jugendliche</strong> richtet, ist verboten, ebenso Werbung mit Vorher-Nachher-Bildern (Heilmittelwerbegesetz).</p><p class="gg">Frage: Wer bestimmt, was „schön“ ist – ich oder Social Media?</p></div>
+  </div>
+
+  <h3>🎯 Übung: In Deutschland erlaubt oder verboten?</h3>
+  <p class="no-print">Tippe auf die passende Antwort. <span class="score" id="s-kuenstlich" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="erlaubt|verboten" data-score="s-kuenstlich">
+    <div class="sort-item" data-answer="verboten"><p>a) einen Menschen mit demselben Erbgut wie ein anderer Mensch erzeugen</p><div class="sort-btns no-print"></div><div class="sol"><strong>Verboten:</strong> Klonen von Menschen verbietet das Embryonenschutzgesetz.</div></div>
+    <div class="sort-item" data-answer="erlaubt"><p>b) Eizellen einer Frau im Labor mit den Samenzellen ihres Partners befruchten</p><div class="sort-btns no-print"></div><div class="sol"><strong>Erlaubt:</strong> Das ist eine künstliche Befruchtung (IVF).</div></div>
+    <div class="sort-item" data-answer="erlaubt"><p>c) für eine künstliche Befruchtung die Samenzellen eines Spenders nutzen</p><div class="sort-btns no-print"></div><div class="sol"><strong>Erlaubt:</strong> Die Samenspende ist in Deutschland zulässig.</div></div>
+    <div class="sort-item" data-answer="verboten"><p>d) eine Leihmutter das Kind eines anderen Paares austragen lassen</p><div class="sort-btns no-print"></div><div class="sol"><strong>Verboten:</strong> Ärzte dürfen dabei nicht mitwirken (Embryonenschutzgesetz).</div></div>
+    <div class="sort-item" data-answer="verboten"><p>e) mit Werbung für Nasen-Operationen gezielt 15-Jährige ansprechen</p><div class="sort-btns no-print"></div><div class="sol"><strong>Verboten:</strong> Das Heilmittelwerbegesetz verbietet Werbung, die sich vor allem an Kinder und Jugendliche richtet.</div></div>
+    <div class="sort-item" data-answer="verboten"><p>f) einer Frau die Eizelle einer anderen Frau übertragen, damit sie schwanger wird</p><div class="sort-btns no-print"></div><div class="sol"><strong>Verboten:</strong> Die Eizellspende verbietet das Embryonenschutzgesetz.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Künstliche Befruchtung ist erlaubt, Eizellspende, Leihmutterschaft und das <strong>Klonen</strong> von Menschen verbietet das <strong>Embryonenschutzgesetz</strong>. Schönheitsoperationen sind erlaubt, aber nicht medizinisch nötig; Werbung dafür darf sich nicht an Kinder und Jugendliche richten. Die ethische Leitfrage: <strong>heilen oder verändern?</strong></div>
+</section>
+
+<!-- ============ 7 DIGITALER PATIENT ============ -->
+<section id="digital">
+  <h2><span class="num">7</span> Der digitale Patient: die elektronische Patientenakte</h2>
+  <p>Befunde, Arztbriefe, Röntgenbilder, Medikamente: Früher lagen sie verstreut in vielen Praxen. Heute gibt es die <strong>elektronische Patientenakte (ePA)</strong>. Seit 2025 bekommt jeder gesetzlich Versicherte automatisch eine ePA – außer er <strong>widerspricht</strong>. Seit Oktober 2025 müssen Praxen, Krankenhäuser und Apotheken sie nutzen. Bis zum 15. Geburtstag entscheiden die Eltern, ob ein Kind eine ePA hat; ab 15 können Jugendliche das selbst entscheiden.</p>
+  <p class="hinweis-klick no-print">Tippe auf eine Station rund um die ePA.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="e-panel">
+      <svg viewBox="0 0 320 300" role="img" aria-label="Die elektronische Patientenakte in der Mitte, verbunden mit Praxis, Krankenhaus, Apotheke und der eigenen App">
+        <g stroke="var(--border)" stroke-width="3"><line x1="160" y1="150" x2="70" y2="62"/><line x1="160" y1="150" x2="250" y2="62"/><line x1="160" y1="150" x2="70" y2="238"/><line x1="160" y1="150" x2="250" y2="238"/></g>
+        <rect x="112" y="118" width="96" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="160" y="146" text-anchor="middle" font-size="22">📁</text><text x="160" y="170" text-anchor="middle" font-size="13" font-weight="700">ePA</text>
+        <g class="hot" tabindex="0" role="button" data-info="praxis" aria-label="Arztpraxis"><circle class="hl" cx="70" cy="62" r="44" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="70" y="62" text-anchor="middle" font-size="24">🩺</text><text class="tl" x="70" y="86" text-anchor="middle" font-size="12" font-weight="700">Praxis</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="klinik" aria-label="Krankenhaus"><circle class="hl" cx="250" cy="62" r="44" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/><text class="tl" x="250" y="62" text-anchor="middle" font-size="24">🏥</text><text class="tl" x="250" y="86" text-anchor="middle" font-size="12" font-weight="700">Krankenhaus</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="apotheke" aria-label="Apotheke"><circle class="hl" cx="70" cy="238" r="44" fill="var(--g3-soft)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="70" y="238" text-anchor="middle" font-size="24">💊</text><text class="tl" x="70" y="262" text-anchor="middle" font-size="12" font-weight="700">Apotheke</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="app" aria-label="Du mit der App"><circle class="hl" cx="250" cy="238" r="44" fill="var(--g4-soft)" stroke="var(--g4)" stroke-width="2"/><text class="tl" x="250" y="238" text-anchor="middle" font-size="24">📱</text><text class="tl" x="250" y="262" text-anchor="middle" font-size="12" font-weight="700">Du (App)</text></g>
+      </svg>
+    </div>
+    <div class="panel" id="e-panel" aria-live="polite"><p>Wähle eine Station.</p></div>
+  </div>
+  <ul class="print-list" data-for="epa"></ul>
+  <p>Zum <strong>digitalen Patienten</strong> gehören auch Fitness-Armbänder, Gesundheits-Apps und Videosprechstunden. Ethisch geht es um die Frage: Wie viel Nutzen bringen die Daten – und wer kann sie sehen?</p>
+
+  <h3>🎯 Übung: Chance oder Risiko?</h3>
+  <p class="no-print">Ist das eine Chance oder ein Risiko des digitalen Patienten? <span class="score" id="s-digital" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="Chance|Risiko" data-score="s-digital">
+    <div class="sort-item" data-answer="Risiko"><p>a) Hacker könnten an Gesundheitsdaten gelangen, wenn Systeme schlecht geschützt sind.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Risiko:</strong> Gesundheitsdaten sind sehr persönlich und brauchen starken Schutz.</div></div>
+    <div class="sort-item" data-answer="Chance"><p>b) Eine Notärztin sieht sofort, welche Medikamente ein Patient nimmt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Chance:</strong> Gefährliche Wechselwirkungen lassen sich vermeiden.</div></div>
+    <div class="sort-item" data-answer="Chance"><p>c) Eine Untersuchung muss nicht wiederholt werden, weil der alte Befund schon in der Akte liegt.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Chance:</strong> Das erspart Belastung, Zeit und Kosten.</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>d) Ältere Menschen ohne Smartphone können ihre Akte kaum selbst verwalten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Risiko:</strong> Nicht alle können digital gleich gut mitmachen.</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>e) Eine Fitness-App gibt Daten über Schlaf und Puls an Werbefirmen weiter.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Risiko:</strong> Daten können für fremde Zwecke genutzt werden.</div></div>
+    <div class="sort-item" data-answer="Chance"><p>f) Forschende werten viele anonymisierte Daten aus und erkennen Krankheiten früher.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Chance:</strong> Große Datenmengen helfen der Forschung.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>elektronische Patientenakte</strong> bündelt Gesundheitsdaten. Chancen: schnellere, sicherere Behandlung, weniger Doppeluntersuchungen. Risiken: Datenschutz und Ausgrenzung. Wer nicht will, kann <strong>widersprechen</strong> – das sichert die Selbstbestimmung über die eigenen Daten.</div>
+</section>
+
+<!-- ============ 8 ENTSCHEIDEN ============ -->
+<section id="entscheiden">
+  <h2><span class="num">8</span> Recherchieren, abwägen, entscheiden: der Streit um die Widerspruchslösung</h2>
+  <p>In Deutschland gibt es weniger Spenderorgane, als gebraucht werden. Deshalb wird seit Jahren über die <strong>Widerspruchslösung</strong> gestritten: Jeder Mensch gilt als Organspender – außer er hat zu Lebzeiten <strong>widersprochen</strong>. 2020 lehnte der Bundestag sie noch ab. Am 9. Dezember 2026 hat er sie mit 354 zu 212 Stimmen (14 Enthaltungen) <strong>beschlossen</strong>. Sie soll ab 2030 gelten, bis dahin bleibt es bei der Entscheidungslösung. Zustimmen kann man weiter ab 16, widersprechen ab 14. Für Minderjährige ohne eigene Erklärung gelten Ausnahmen. Der Streit ist damit nicht vorbei: War die Entscheidung richtig?</p>
+
+  <h3>⚖️ Die Argumente-Waage</h3>
+  <p class="no-print">Sortiere jedes Argument: Spricht es <strong>für</strong> oder <strong>gegen</strong> die Widerspruchslösung? Jedes richtig sortierte Argument landet in der Waagschale. <span class="score" id="s-waage" aria-live="polite"></span></p>
+  <div class="figwrap fig-narrow no-print">
+    <svg id="waage-svg" viewBox="-12 0 384 210" role="img" aria-label="Waage mit den Schalen dafür und dagegen">
+      <path d="M150 200 H210 L196 186 H164 Z" fill="var(--neutral)"/>
+      <line x1="180" y1="60" x2="180" y2="188" stroke="var(--neutral)" stroke-width="6"/>
+      <g id="w-beam" class="beam"><line x1="40" y1="60" x2="320" y2="60" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="180" cy="60" r="7" fill="var(--accent)"/>
+      <g id="w-left"><line x1="0" y1="0" x2="-34" y2="52" stroke="var(--muted)" stroke-width="1.5"/><line x1="0" y1="0" x2="34" y2="52" stroke="var(--muted)" stroke-width="1.5"/><path d="M-44 52 H44 Q40 78 0 78 Q-40 78 -44 52 Z" fill="var(--g4-soft)" stroke="var(--g4)" stroke-width="2"/><text x="0" y="68" text-anchor="middle" font-size="11" font-weight="700">dafür</text><text id="w-nl" x="0" y="96" text-anchor="middle" font-size="13" font-weight="700">0</text></g>
+      <g id="w-right"><line x1="0" y1="0" x2="-34" y2="52" stroke="var(--muted)" stroke-width="1.5"/><line x1="0" y1="0" x2="34" y2="52" stroke="var(--muted)" stroke-width="1.5"/><path d="M-44 52 H44 Q40 78 0 78 Q-40 78 -44 52 Z" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text x="0" y="68" text-anchor="middle" font-size="11" font-weight="700">dagegen</text><text id="w-nr" x="0" y="96" text-anchor="middle" font-size="13" font-weight="700">0</text></g>
+    </svg>
+  </div>
+  <p class="waage-out no-print" id="w-out" aria-live="polite"></p>
+  <div class="sorter" id="waage" data-labels="spricht dafür|spricht dagegen" data-score="s-waage">
+    <div class="sort-item" data-answer="spricht dagegen"><p>a) Wer schweigt, hat nicht zugestimmt. Eine Spende sollte eine bewusste Entscheidung sein.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Dagegen:</strong> Die Spende wäre kein bewusstes Geschenk mehr.</div></div>
+    <div class="sort-item" data-answer="spricht dafür"><p>b) Mehr Menschen kämen als Spender in Frage. So könnten mehr Leben gerettet werden.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Dafür:</strong> Ziel ist, die Wartelisten zu verkürzen.</div></div>
+    <div class="sort-item" data-answer="spricht dafür"><p>c) Wer nicht spenden will, kann mit einem einfachen Nein widersprechen. Die Freiheit bleibt erhalten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Dafür:</strong> Niemand wird gegen seinen erklärten Willen Spender.</div></div>
+    <div class="sort-item" data-answer="spricht dagegen"><p>d) Menschen, die sich nie mit dem Thema beschäftigt haben, würden zu Spendern, ohne es zu wissen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Dagegen:</strong> Gerade Uninformierte wären betroffen.</div></div>
+    <div class="sort-item" data-answer="spricht dagegen"><p>e) Ob mehr Organe gespendet werden, hängt vor allem von guten Abläufen in den Kliniken ab, nicht von der Regel.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Dagegen:</strong> Der Nutzen der Regel selbst wird bezweifelt.</div></div>
+    <div class="sort-item" data-answer="spricht dafür"><p>f) Angehörige müssten nicht mehr in einer sehr schweren Stunde den mutmaßlichen Willen eines Verstorbenen erraten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Dafür:</strong> Die Angehörigen würden entlastet.</div></div>
+    <div class="sort-item" data-answer="spricht dagegen"><p>g) Der Staat sollte nicht ohne ausdrückliche Erlaubnis über den Körper eines Menschen verfügen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Dagegen:</strong> Es geht um das Recht am eigenen Körper.</div></div>
+    <div class="sort-item" data-answer="spricht dafür"><p>h) Wer helfen möchte, es aber nie aufgeschrieben hat, käme trotzdem als Spender in Frage.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Dafür:</strong> Die Regel träfe häufiger den tatsächlichen Willen.</div></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Die Waage entscheidet nicht</strong>Die Waage zählt nur, wie viele Argumente auf jeder Seite liegen. Die Zahl der Argumente entscheidet aber nichts. Du musst sie <strong>gewichten</strong>: Welches Argument wiegt für dich schwerer – und warum? Hier helfen die vier Prinzipien aus <a href="#prinzipien">Abschnitt 1</a>.</div>
+
+  <h3>🌐 Positionen im Internet recherchieren</h3>
+  <div class="grid">
+    <div class="card g2"><h4>🔎 Fünf Prüffragen</h4><ul><li><strong>Wer</strong> spricht? Behörde, Verband, Kirche, Zeitung, Privatperson?</li><li>Welches <strong>Interesse</strong> könnte dahinterstehen?</li><li>Gibt es <strong>Belege</strong> (Zahlen mit Quelle, Gesetz, Studie)?</li><li>Wie <strong>aktuell</strong> ist der Text?</li><li>Habe ich auch die <strong>Gegenseite</strong> gelesen?</li></ul></div>
+    <div class="card g4"><h4>📚 Gute Startpunkte</h4><ul><li>Gesetze im Wortlaut: gesetze-im-internet.de</li><li>Organspende: organspende-info.de</li><li>Debatten im Parlament: bundestag.de</li><li>Stellungnahmen des Deutschen Ethikrats: ethikrat.org</li><li>Hintergründe: bpb.de</li></ul></div>
+  </div>
+
+  <div class="offen card" id="of-widerspruch">
+    <p><strong>✍️ Urteilsaufgabe</strong> <span class="tag-offen">kein Richtig oder Falsch</span></p>
+    <p class="of-task">War es richtig, dass der Bundestag die Widerspruchslösung beschlossen hat? Schreibe ein begründetes Urteil (6–8 Sätze). Nenne mindestens ein Argument dafür und eines dagegen und wäge sie mit einem der vier Prinzipien ab.</p>
+    <textarea rows="6" aria-label="Dein Urteil zur Widerspruchslösung"></textarea>
+    <p class="gg no-print">Prüfe deinen Text: Was ist schon drin?</p>
+    <ul class="krit no-print">
+      <li><label><input type="checkbox"> Ich erkläre kurz, was die Widerspruchslösung ist.</label></li>
+      <li><label><input type="checkbox"> Ich nenne mindestens ein Argument dafür.</label></li>
+      <li><label><input type="checkbox"> Ich nenne mindestens ein Argument dagegen.</label></li>
+      <li><label><input type="checkbox"> Ich wäge ab und nenne dabei ein Prinzip (z. B. Autonomie oder Fürsorge).</label></li>
+      <li><label><input type="checkbox"> Mein Urteil am Ende passt zu meiner Abwägung.</label></li>
+    </ul>
+    <div class="check-row no-print"><span class="score" aria-live="polite"></span><button type="button" class="btn eh-btn">Erwartungshorizont zeigen</button></div>
+    <div class="offen-eh"><strong>Erwartungshorizont:</strong> Es zählt nicht, <em>welches</em> Urteil du fällst, sondern wie gut du es begründest. Ein gutes Urteil erklärt die Widerspruchslösung (alle gelten als Spender, außer sie widersprechen) und stellt sie der Entscheidungslösung gegenüber. Es nennt ein Argument dafür (z. B. mehr Organe, mehr gerettete Leben – Prinzip Fürsorge oder Gerechtigkeit gegenüber den Wartenden) und eines dagegen (z. B. Schweigen ist keine Zustimmung – Prinzip Autonomie). Es wägt ab: Welches Argument wiegt schwerer, und warum? Beide Ergebnisse sind vertretbar, ebenso ein Mittelweg (z. B. „Entscheidungslösung behalten, aber besser informieren und Abläufe in Kliniken verbessern“).</div>
+  </div>
+  <div class="box"><strong class="label">🪜 Ein ethisches Urteil in fünf Schritten</strong>1. Frage klären · 2. Fakten sammeln (auch die Rechtslage) · 3. Argumente beider Seiten nennen · 4. mit Prinzipien gewichten · 5. Urteil fällen, das zur Abwägung passt.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Bei der <strong>Widerspruchslösung</strong> (beschlossen 2026, soll ab 2030 gelten) kommt jeder als Spender in Frage, der nicht widersprochen hat. Ein begründetes Urteil nennt Argumente <strong>beider Seiten</strong>, prüft ihre Quellen und <strong>gewichtet</strong> sie – die Anzahl der Argumente entscheidet nicht.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <p class="gg">Aufgaben mit dem Zusatz <strong>Urteilsaufgabe</strong> haben kein Richtig oder Falsch – die Lösung ist ein Erwartungshorizont.</p>
+  <details><summary>1. Nenne die vier Prinzipien der Medizinethik nach Beauchamp und Childress und erkläre jedes in einem Satz.</summary>
+    <div class="loesung">Autonomie: die selbstbestimmte Entscheidung des Patienten achten. Nichtschaden: keinen Schaden zufügen, Risiken gegen Nutzen abwägen. Fürsorge: das Wohl des Patienten aktiv fördern. Gerechtigkeit: Leistungen und knappe Güter fair verteilen, alle gleich behandeln.</div></details>
+  <details><summary>2. Beschreibe die Entscheidungslösung bei der Organspende, die zurzeit gilt.</summary>
+    <div class="loesung">Organe dürfen nur mit Zustimmung entnommen werden. Jeder soll sich informieren und entscheiden, muss es aber nicht. Die Entscheidung hält man im Organspendeausweis, im Organspende-Register oder in einer Patientenverfügung fest. Liegt keine Erklärung vor, entscheiden die nächsten Angehörigen nach dem mutmaßlichen Willen.</div></details>
+  <details><summary>3. Erkläre, was der Hirntod ist und warum er für die Organspende wichtig ist.</summary>
+    <div class="loesung">Hirntod heißt: Die gesamte Hirnfunktion ist endgültig und nicht behebbar ausgefallen; Herz und Kreislauf laufen nur noch mit Geräten. Organe von Verstorbenen dürfen in Deutschland nur nach festgestelltem Hirntod entnommen werden; zwei qualifizierte Ärzte stellen ihn unabhängig voneinander fest.</div></details>
+  <details><summary>4. Erkläre, was eine Patientenverfügung ist, und nenne zwei Regeln für sie.</summary>
+    <div class="loesung">In einer Patientenverfügung legt man vorher fest, welche Behandlungen man in bestimmten Situationen will oder ablehnt, falls man sich nicht mehr äußern kann. Regeln: nur Volljährige; schriftlich; möglichst konkret; jederzeit formlos widerrufbar; für Ärzte und Betreuer verbindlich.</div></details>
+  <details><summary>5. Unterscheide aktive, passive und indirekte Sterbehilfe sowie den assistierten Suizid und nenne die Rechtslage.</summary>
+    <div class="loesung">Aktiv: Ein anderer tötet auf ausdrücklichen Wunsch (Tötung auf Verlangen) – strafbar nach § 216 StGB. Passiv: Lebensverlängernde Behandlung wird beendet oder nicht begonnen – erlaubt, wenn es dem Willen entspricht. Indirekt: Schmerzlinderung, die als Nebenwirkung das Leben verkürzen kann – erlaubt. Assistierter Suizid: Jemand hilft, der Kranke handelt zuletzt selbst – nicht strafbar; das Bundesverfassungsgericht hat 2020 das Recht auf selbstbestimmtes Sterben anerkannt.</div></details>
+  <details><summary>6. Stelle die Rechtslage zum Schwangerschaftsabbruch in Deutschland dar.</summary>
+    <div class="loesung">§ 218 StGB: grundsätzlich strafbar. § 218a Abs. 1: straffrei, wenn die Frau ihn verlangt, sich mindestens drei Tage vorher hat beraten lassen, ein Arzt ihn vornimmt und nicht mehr als zwölf Wochen seit der Empfängnis vergangen sind. Nicht rechtswidrig bei medizinischer Indikation (ohne feste Frist) und nach einer Sexualstraftat (bis zwölf Wochen).</div></details>
+  <details><summary>7. Erkläre, warum das Klonen von Menschen in Deutschland verboten ist, und nenne das Gesetz.</summary>
+    <div class="loesung">Das Embryonenschutzgesetz verbietet es, einen Embryo mit gleichem Erbgut wie ein anderer Mensch zu erzeugen. Ethische Gründe: Der Mensch würde nach Plan „hergestellt“; seine Einzigartigkeit und Würde wären bedroht; die Risiken für das Kind sind unbekannt.</div></details>
+  <details><summary>8. Nenne je zwei Chancen und Risiken der elektronischen Patientenakte.</summary>
+    <div class="loesung">Chancen: alle Befunde an einem Ort; Medikamente und Wechselwirkungen auf einen Blick; weniger Doppeluntersuchungen; schnelle Hilfe im Notfall. Risiken: Datenlecks und Hackerangriffe; Menschen ohne Smartphone sind benachteiligt; Sorge, wer welche Daten sehen kann.</div></details>
+  <details><summary>9. Urteilsaufgabe: Sollte eine 16-Jährige allein über eine Schönheitsoperation entscheiden dürfen? Beurteile mit zwei Prinzipien.</summary>
+    <div class="loesung">Erwartungshorizont: Frage nennen; zwei Prinzipien anwenden, z. B. Autonomie (es ist ihr Körper, sie kann schon viel selbst entscheiden) und Nichtschaden (jede OP hat Risiken, der Körper wächst evtl. noch, der Wunsch kann aus Druck durch Social Media entstehen) oder Fürsorge (Eltern und Ärzte sollen ihr Wohl schützen); abwägen; Urteil, das zur Abwägung passt.</div></details>
+  <details><summary>10. Urteilsaufgabe: „Wer nicht widerspricht, ist Organspender.“ Nimm Stellung.</summary>
+    <div class="loesung">Erwartungshorizont: Widerspruchslösung erklären und von der Entscheidungslösung abgrenzen; Argument dafür (mehr Spenderorgane, Angehörige entlastet, Freiheit durch Widerspruch bleibt) und dagegen (Schweigen ist keine Zustimmung, Uninformierte betroffen, Nutzen hängt von Klinikabläufen ab); mit einem Prinzip gewichten; begründetes Urteil.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann die vier Prinzipien der Medizinethik nennen und an Fällen anwenden.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Entscheidungslösung bei der Organspende beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, ab welchem Alter man einer Organspende zustimmen oder widersprechen kann.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, was der Hirntod ist.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, was eine Patientenverfügung ist und welche Regeln für sie gelten.</label></li>
+    <li><label><input type="checkbox"> Ich kann aktive, passive und indirekte Sterbehilfe sowie den assistierten Suizid unterscheiden und die Rechtslage nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Rechtslage zum Schwangerschaftsabbruch sachlich darstellen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Positionen zum Schwangerschaftsabbruch darstellen, ohne sie abzuwerten.</label></li>
+    <li><label><input type="checkbox"> Ich kann künstliche Befruchtung, Klonen und Schönheitsoperationen erklären und die Frage „heilen oder verändern?“ diskutieren.</label></li>
+    <li><label><input type="checkbox"> Ich kann Chancen und Risiken der elektronischen Patientenakte nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Quellen im Internet mit Prüffragen bewerten.</label></li>
+    <li><label><input type="checkbox"> Ich kann zur Widerspruchslösung ein begründetes Urteil schreiben.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <ul class="quellen">
+    <li>Fachlehrplan Ethikunterricht Sekundarschule Sachsen-Anhalt (Stand 2019), Kompetenzschwerpunkt „Natur – Mensch – Technik: Veränderungen der menschlichen Natur am Beispiel medizinischer Entwicklungen“, S. 23.</li>
+    <li>Gesetze im Wortlaut nach gesetze-im-internet.de (abgerufen 2026-12-12): Transplantationsgesetz §§ 2, 3, 4, 5, 8, 12; Strafgesetzbuch §§ 216, 218, 218a, 219; Schwangerschaftskonfliktgesetz §§ 5, 6; Bürgerliches Gesetzbuch § 1827; Embryonenschutzgesetz §§ 1, 6; Heilmittelwerbegesetz § 11; Samenspenderregistergesetz § 1.</li>
+    <li>Bundesverfassungsgericht, Urteil vom 26. Februar 2020, 2 BvR 2347/15 u. a. (Leitsätze, abgerufen 2026-12-12).</li>
+    <li>Deutscher Bundestag, Textarchiv: Widerspruchslösung bei der Organspende beschlossen (Abstimmung 9. Dezember 2026); Sterbehilfe-Abstimmung 6. Juli 2023; Beratung zu Schwangerschaftsabbrüchen Februar 2026 (abgerufen 2026-12-12).</li>
+    <li>Bundesinstitut für Öffentliche Gesundheit (BIÖG), organspende-info.de: Organspende-Register und Widerspruchsregelung (abgerufen 2026-12-12).</li>
+    <li>Bundesministerium für Gesundheit: ePA für alle (abgerufen 2026-12-12).</li>
+    <li>TelefonSeelsorge (telefonseelsorge.de) und Nummer gegen Kummer (nummergegenkummer.de), abgerufen 2026-12-12.</li>
+    <li>Tom L. Beauchamp, James F. Childress: Principles of Biomedical Ethics (1. Aufl. 1979) – die vier Prinzipien sind sinngemäß wiedergegeben.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Ethik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- info texts for the clickable figures ----------
+  var INFO = {
+    prinzipien: {
+      autonomie: ["✋ Autonomie", "<p>Die <strong>Selbstbestimmung</strong> des Patienten achten: Er entscheidet nach guter Aufklärung selbst, ob er eine Behandlung will. Ohne seine Einwilligung darf niemand behandelt werden.</p>"],
+      nichtschaden: ["🛡️ Nichtschaden", "<p>Dem Patienten <strong>keinen Schaden zufügen</strong>. Jede Behandlung hat Risiken – sie dürfen nicht größer sein als der Nutzen.</p>"],
+      fuersorge: ["🤲 Fürsorge", "<p>Das <strong>Wohl des Patienten aktiv fördern</strong>: helfen, heilen, Schmerzen lindern. Fürsorge kann mit Autonomie in Konflikt geraten, wenn ein Patient eine Hilfe ablehnt.</p>"],
+      gerechtigkeit: ["⚖️ Gerechtigkeit", "<p>Gesundheitsleistungen und knappe Güter (z. B. Spenderorgane) <strong>fair verteilen</strong>. Gleiche Fälle werden gleich behandelt – unabhängig von Geld, Herkunft oder Berühmtheit.</p>"]
+    },
+    sterbehilfe: {
+      passiv: ["passive Sterbehilfe", "<p>Eine <strong>lebensverlängernde Behandlung</strong> wird nicht begonnen oder beendet, z. B. Beatmung oder künstliche Ernährung. Der Mensch stirbt an seiner Krankheit. <strong>Erlaubt</strong>, wenn es seinem Willen entspricht – geäußert oder in einer Patientenverfügung.</p>"],
+      indirekt: ["indirekte Sterbehilfe", "<p>Starke Mittel <strong>lindern Schmerzen</strong> oder Atemnot. Als Nebenwirkung kann sich das Leben verkürzen – das ist nicht das Ziel. <strong>Erlaubt</strong>, wenn es dem Willen des Patienten entspricht.</p>"],
+      aktiv: ["aktive Sterbehilfe", "<p>Ein anderer Mensch führt den Tod <strong>gezielt herbei</strong>, weil der Kranke es ausdrücklich verlangt (Tötung auf Verlangen). In Deutschland <strong>strafbar</strong> (§ 216 StGB).</p>"],
+      suizid: ["assistierter Suizid", "<p>Jemand <strong>hilft</strong>, zum Beispiel indem er ein Mittel bereitstellt. Die <strong>letzte Handlung</strong> nimmt der kranke Mensch selbst vor. In Deutschland <strong>nicht strafbar</strong>; das Bundesverfassungsgericht hat 2020 ein Recht auf selbstbestimmtes Sterben anerkannt.</p>"]
+    },
+    skala: {
+      brille: ["👓 Brille", "<p>Gleicht eine Schwäche aus – kaum jemand hält das für ethisch fragwürdig. Klar <strong>heilen</strong>.</p>"],
+      ivf: ["🧫 Künstliche Befruchtung", "<p>Hilft Paaren, die auf natürlichem Weg kein Kind bekommen. Fragen: Was geschieht mit übrigen Embryonen? Gibt es ein Recht auf ein Kind?</p>"],
+      op: ["💉 Schönheitsoperation", "<p>Medizinisch nicht nötig, aber oft mit großem Wunsch verbunden. Fragen: Risiken ohne Krankheit eingehen? Wie stark beeinflussen Schönheitsideale?</p>"],
+      gen: ["🧬 Wunschkind", "<p>Gedankenexperiment: Eltern wählen Augenfarbe oder Größe ihres Kindes aus. Das ist <strong>Zukunftsmusik</strong> und wäre in Deutschland verboten. Fragen: Wird ein Kind dann „bestellt“?</p>"],
+      klon: ["🐑 Klonen", "<p>Ein Lebewesen mit gleichem Erbgut erzeugen. Bei Tieren schon gemacht (Schaf Dolly, 1996), beim Menschen in Deutschland <strong>verboten</strong>. Klar <strong>verändern</strong> bzw. herstellen.</p>"]
+    },
+    epa: {
+      praxis: ["🩺 Praxis", "<p>Ärztinnen und Ärzte stellen Befunde und Arztbriefe in die Akte und sehen, was andere Praxen gefunden haben. Du kannst einzelnen Praxen den Zugriff aber auch verweigern.</p>"],
+      klinik: ["🏥 Krankenhaus", "<p>Im Notfall oder vor einer Operation sieht das Team Vorerkrankungen und Medikamente. Entlassbriefe landen in der Akte.</p>"],
+      apotheke: ["💊 Apotheke", "<p>Die <strong>Medikationsliste</strong> zeigt alle verordneten Arzneimittel. So fallen gefährliche Wechselwirkungen eher auf.</p>"],
+      app: ["📱 Du (App)", "<p>Über die App deiner Krankenkasse kannst du deine Akte ansehen, einzelnen Praxen den Zugriff verweigern oder dem Hochladen eines Dokuments widersprechen. Du kannst der ePA auch ganz widersprechen.</p>"]
+    }
+  };
+  // decision tree: nodes [x, y, width, height, line 1, line 2]
+  var ND = {
+    s: [230, 30, 190, 40, "Hirntod festgestellt", ""],
+    q: [230, 104, 210, 44, "Liegt eine eigene", "Erklärung vor?"],
+    e: [110, 190, 170, 44, "Was steht in", "der Erklärung?"],
+    a: [350, 190, 190, 44, "Angehörige entscheiden", "(mutmaßlicher Wille)"],
+    // every branch has its own outcomes, so no edges cross
+    y1: [56, 294, 104, 44, "Organspende", "möglich"],
+    n1: [170, 294, 104, 44, "keine", "Organspende"],
+    y2: [290, 294, 104, 44, "Organspende", "möglich"],
+    n2: [404, 294, 104, 44, "keine", "Organspende"]
+  };
+  var ED = [["s", "q", ""], ["q", "e", "ja"], ["q", "a", "nein"], ["e", "y1", "Zustimmung"], ["e", "n1", "Widerspruch"], ["a", "y2", "Zustimmung"], ["a", "n2", "Ablehnung"]];
+  var FAELLE = {
+    A: { name: "Ausweis mit „Ja“", path: ["s", "q", "e", "y1"], cap: [
+      "Zwei Ärztinnen oder Ärzte stellen unabhängig voneinander den Hirntod fest.",
+      "Gibt es eine eigene Erklärung? Ja: In seinem Portemonnaie liegt ein Organspendeausweis.",
+      "Im Ausweis steht: „Ja, ich gestatte die Entnahme von Organen.“ Seine Entscheidung gilt.",
+      "Die Organe werden über die Vermittlungsstelle Eurotransplant an passende Kranke auf der Warteliste vergeben."] },
+    B: { name: "Register mit „Nein“", path: ["s", "q", "e", "n1"], cap: [
+      "Zwei Ärztinnen oder Ärzte stellen unabhängig voneinander den Hirntod fest.",
+      "Gibt es eine eigene Erklärung? Ja: Die Klinik findet einen Eintrag im Organspende-Register.",
+      "Im Register steht ein Widerspruch: „Nein, ich möchte nicht spenden.“",
+      "Es werden keine Organe entnommen. Der Wille der Person wird geachtet."] },
+    C: { name: "keine Erklärung – Angehörige: Ja", path: ["s", "q", "a", "y2"], cap: [
+      "Zwei Ärztinnen oder Ärzte stellen unabhängig voneinander den Hirntod fest.",
+      "Gibt es eine eigene Erklärung? Nein: kein Ausweis, kein Registereintrag, keine Verfügung.",
+      "Die Ärzte fragen die nächsten Angehörigen. Sie sollen überlegen, was die Person gewollt hätte.",
+      "Die Eltern erinnern sich: „Sie wollte immer helfen.“ Sie stimmen zu – Organspende möglich."] },
+    D: { name: "keine Erklärung – Angehörige: Nein", path: ["s", "q", "a", "n2"], cap: [
+      "Zwei Ärztinnen oder Ärzte stellen unabhängig voneinander den Hirntod fest.",
+      "Gibt es eine eigene Erklärung? Nein: Es wurde nichts festgehalten.",
+      "Die Ärzte fragen die nächsten Angehörigen nach dem mutmaßlichen Willen.",
+      "Die Angehörigen lehnen ab. Es werden keine Organe entnommen."] }
+  };
+
+  // print lists: every click info also on paper
+  function fillPrint(key, entries) {
+    var ul = $('.print-list[data-for="' + key + '"]');
+    if (!ul) return;
+    entries.forEach(function (e) { var li = document.createElement("li"); li.innerHTML = "<strong>" + e[0] + ":</strong> " + e[1]; ul.appendChild(li); });
+  }
+  function strip(html) { return html.replace(/<p[^>]*>/g, " ").replace(/<\/p>/g, " ").trim(); }
+  ["prinzipien", "sterbehilfe", "skala", "epa"].forEach(function (k) {
+    fillPrint(k, Object.keys(INFO[k]).map(function (i) { return [INFO[k][i][0], strip(INFO[k][i][1])]; }));
+  });
+  fillPrint("baum", Object.keys(FAELLE).map(function (k) { return ["Fall " + k + " – " + FAELLE[k].name, FAELLE[k].cap.join(" ")]; }));
+
+  // ---------- clickable figures: one active element, text in the side panel ----------
+  var PANEL_DATA = { "p-panel": INFO.prinzipien, "s-panel": INFO.sterbehilfe, "k-panel": INFO.skala, "e-panel": INFO.epa };
+  $$(".infofig").forEach(function (fig) {
+    var panel = document.getElementById(fig.dataset.panel), data = PANEL_DATA[fig.dataset.panel];
+    $$(".hot", fig).forEach(function (h) {
+      function act(e) {
+        if (e) e.stopPropagation();
+        $$(".hot", fig).forEach(function (o) { o.classList.toggle("on", o === h); o.setAttribute("aria-pressed", o === h ? "true" : "false"); });
+        var d = data[h.getAttribute("data-info")];
+        panel.innerHTML = "<h4>" + d[0] + "</h4>" + d[1];
+      }
+      h.setAttribute("aria-pressed", "false");
+      h.addEventListener("click", act);
+      h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(e); } });
+    });
+  });
+
+  // ---------- case cards: four principles per case ----------
+  var PRIN = [["autonomie", "✋ Autonomie"], ["nichtschaden", "🛡️ Nichtschaden"], ["fuersorge", "🤲 Fürsorge"], ["gerechtigkeit", "⚖️ Gerechtigkeit"]];
+  var DL = {
+    chemo: {
+      autonomie: "Herr Krause ist bei klarem Verstand und gut aufgeklärt. Es ist sein Leben und sein Körper. <b>Seine Entscheidung zählt – auch wenn andere anders entscheiden würden.</b>",
+      nichtschaden: "Die Behandlung hat starke Nebenwirkungen. Die gewonnene Zeit könnte er im Krankenhaus und mit viel Übelkeit verbringen. <b>Mehr Behandlung ist nicht automatisch besser.</b>",
+      fuersorge: "Die Ärztin will ihm helfen – aber Hilfe kann auch heißen: Schmerzen gut lindern und ihn zu Hause begleiten lassen. <b>Sie sollte ihm Wege der Unterstützung anbieten, ohne ihn zu drängen.</b>",
+      gerechtigkeit: "Sein Alter darf keine Rolle spielen: Ein 78-Jähriger hat das gleiche Recht auf Behandlung wie ein Junger. <b>Die Entscheidung muss aus seinem Willen kommen, nicht aus Kosten oder Alter.</b>"
+    },
+    herz: {
+      autonomie: "Beide wollen das Herz und haben einer Transplantation zugestimmt. <b>Hier hilft Autonomie nicht weiter – beide wünschen dasselbe.</b>",
+      nichtschaden: "Das Herz muss wirklich passen, sonst schadet die Operation mehr als sie nützt. <b>Wer die größere Erfolgsaussicht hat, zählt mit.</b>",
+      fuersorge: "Die Lehrerin stirbt ohne das Herz in wenigen Tagen. <b>Fürsorge spricht für die Person, die es dringender braucht.</b>",
+      gerechtigkeit: "Berühmtheit, Beruf oder Geld dürfen keine Rolle spielen. Vergeben wird nach festen Regeln – vor allem nach <b>Dringlichkeit und Erfolgsaussicht</b>, für alle gleich."
+    },
+    naht: {
+      autonomie: "Mia darf mitreden: Man sollte ihr erklären, was passiert, und sie ernst nehmen. <b>Mit 8 kann sie aber die Folgen noch nicht allein abschätzen – die Eltern entscheiden mit.</b>",
+      nichtschaden: "Die Spritze tut kurz weh. Eine offene Wunde kann sich aber entzünden und schlecht heilen. <b>Der kleine Schmerz verhindert einen größeren Schaden.</b>",
+      fuersorge: "Fürsorge heißt hier: Mia beruhigen, ihr Zeit geben, vielleicht ein Betäubungspflaster vorher. <b>Behandeln – aber so sanft wie möglich.</b>",
+      gerechtigkeit: "Jedes Kind hat Anspruch auf eine gute Versorgung seiner Verletzung. <b>Spielt hier keine große Rolle.</b>"
+    }
+  };
+  $$(".dl").forEach(function (card) {
+    var key = card.dataset.dl, tabs = $(".dl-tabs", card), out = $(".dl-out", card);
+    out.innerHTML = "<span class=\"gg\">Was würdest du entscheiden? Wähle dann ein Prinzip.</span>";
+    PRIN.forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = m[1]; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        $$("button", tabs).forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        out.innerHTML = "<b>" + m[1] + "</b>" + DL[key][m[0]];
+      });
+      tabs.appendChild(b);
+    });
+    fillPrint("dl-" + key, PRIN.map(function (m) { return [m[1], DL[key][m[0]]]; }));
+  });
+
+  // ---------- age slider: what can I declare about organ donation? ----------
+  var al = $("#al");
+  function alter() {
+    var y = +al.value, t;
+    $("#al-out").textContent = y + " Jahre";
+    if (y < 14) t = "Mit " + y + " kannst du noch keine wirksame Erklärung abgeben. Du kannst aber mit deiner Familie darüber sprechen, was du willst.";
+    else if (y < 16) t = "Mit " + y + " kannst du einer Organspende widersprechen, zum Beispiel im Organspendeausweis. Zustimmen kannst du erst ab 16.";
+    else t = "Mit " + y + " kannst du zustimmen, widersprechen oder nur einzelne Organe erlauben.";
+    $("#al-res").textContent = t;
+    $("#alter").dataset.stufe = y < 14 ? "0" : y < 16 ? "1" : "2";
+  }
+  al.addEventListener("input", alter);
+  alter();
+
+  // ---------- button sorting exercises ----------
+  $$(".sorter").forEach(function (sorter) {
+    var labels = sorter.dataset.labels.split("|"), items = $$(".sort-item", sorter), score = document.getElementById(sorter.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet! 🎉" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- balance: correctly sorted arguments go into the pans ----------
+  var waage = $("#waage"), beam = $("#w-beam"), wl = $("#w-left"), wr = $("#w-right");
+  function balance() {
+    var pro = 0, con = 0;
+    $$(".sort-item.done", waage).forEach(function (it) { if (it.dataset.answer === "spricht dafür") pro++; else con++; });
+    // the heavier side sinks; 5 degrees per argument difference, at most 20
+    var ang = Math.max(-20, Math.min(20, (con - pro) * 5)), r = ang * Math.PI / 180;
+    beam.setAttribute("transform", "rotate(" + ang + " 180 60)");
+    wl.setAttribute("transform", "translate(" + (180 - 140 * Math.cos(r)).toFixed(1) + " " + (60 - 140 * Math.sin(r)).toFixed(1) + ")");
+    wr.setAttribute("transform", "translate(" + (180 + 140 * Math.cos(r)).toFixed(1) + " " + (60 + 140 * Math.sin(r)).toFixed(1) + ")");
+    $("#w-nl").textContent = pro; $("#w-nr").textContent = con;
+    waage.dataset.tilt = String(ang);
+    var all = $$(".sort-item", waage).length;
+    $("#w-out").textContent = pro + con === 0 ? "Noch keine Argumente in der Waage." : (pro + con === all ? "Alle Argumente einsortiert: " + pro + " dafür, " + con + " dagegen – jetzt musst du gewichten." : pro + " dafür, " + con + " dagegen");
+  }
+  waage.addEventListener("click", function (e) { if (e.target.closest("button")) balance(); });
+  balance();
+
+  // ---------- select exercises with a check button ----------
+  $$(".selcheck").forEach(function (box) {
+    var sels = $$("select", box), out = $(".check-row .score", box);
+    $(".check-btn", box).addEventListener("click", function () {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.dataset.answer; if (ok) right++; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok); });
+      out.textContent = right + " von " + sels.length + " richtig" + (right === sels.length ? " – super! 🎉" : " – rot markierte nochmal prüfen.");
+    });
+    sels.forEach(function (s) { s.addEventListener("change", function () { s.classList.remove("ok", "bad"); }); });
+  });
+
+  // ---------- open judgement tasks: criteria self-check, expectation on demand ----------
+  $$(".offen").forEach(function (of) {
+    var boxes = $$(".krit input", of), out = $(".check-row .score", of), btn = $(".eh-btn", of);
+    function upd() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      out.textContent = n ? n + " von " + boxes.length + " Bausteinen in deinem Text" + (n === boxes.length ? " – vollständig! 🎉" : "") : "";
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", upd); });
+    btn.addEventListener("click", function () {
+      var open = of.classList.toggle("eh-open");
+      btn.textContent = open ? "Erwartungshorizont ausblenden" : "Erwartungshorizont zeigen";
+    });
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  (function () {
+    function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function prEsc(t) { return String(t).replace(/­/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+    function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+    function prSammel(ref, parts) {
+      return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(prEsc).join(" · ")));
+    }
+    function letter(el) { var m = el ? el.textContent.match(/^\s*([a-z])\)/) : null; return m ? m[1] + ") " : ""; }
+    function opts(s) { return $$("option", s).filter(function (o) { return o.textContent !== "–"; }).map(function (o) { return o.textContent; }); }
+    // choice buttons: labels as boxes, solutions by item letter
+    $$(".sorter").forEach(function (sorter) {
+      var labels = sorter.dataset.labels.split("|"), items = $$(".sort-item", sorter);
+      items.forEach(function (it) {
+        prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", labels.map(function (l) { return "<span>☐ " + prEsc(l) + "</span>"; }).join("")));
+      });
+      prHint(sorter, "Kreuze bei jedem Beispiel die passende Antwort an.");
+      prSammel(sorter, items.map(function (it, i) { return (letter($("p", it)) || (i + 1) + ". ") + it.dataset.answer; }));
+    });
+    // dropdown exercises: shared word list and a write line per row
+    $$(".selcheck").forEach(function (box) {
+      var sels = $$("select", box), first = opts(sels[0]);
+      sels.forEach(function (s) { s.insertAdjacentHTML("beforebegin", "<span class=\"print-only pr-field\"><span class=\"pr-line\"></span></span>"); });
+      prHint(sels[0].closest(".selrow"), "Schreibe die passende Lösung aus der Auswahl auf die Linie. Eine Auswahl bleibt übrig.");
+      box.insertBefore(prEl("p", "print-only pr-words", "<b>Auswahl:</b> " + first.map(prEsc).join(" · ")), sels[0].closest(".selrow"));
+      prSammel($(".check-row", box), sels.map(function (s, i) { return (letter(s.closest(".selrow")) || "(" + (i + 1) + ") ") + s.dataset.answer; }));
+    });
+    // open judgement tasks: write lines, expectation horizon collected below
+    $$(".offen").forEach(function (of) {
+      prAfter($(".of-task", of), prEl("div", "print-only pr-write", new Array(7).join("<span></span>")));
+      var eh = $(".offen-eh", of).innerHTML.replace(/^\s*<strong>[^<]*<\/strong>\s*/, "");
+      prAfter($(".offen-eh", of), prEl("div", "print-only sol-sammel", "<strong>Erwartungshorizont (kein Richtig oder Falsch):</strong> <p>" + eh + "</p>"));
+    });
+    // exercises with solutions: write lines under each question, solutions collected at the end of the section
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (last) prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- decision tree animation: frame(t, path) is a pure function of t in [0,1] ----------
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
+  var edEls = {}, ndEls = {};
+  ED.forEach(function (e) {
+    var a = ND[e[0]], b = ND[e[1]];
+    edEls[e[0] + e[1]] = mk("line", { "class": "ed", x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, $("#baum-ed"));
+    if (e[2]) {
+      // label near the start of the edge, shifted sideways away from the line
+      // label at the middle of the edge, beside the line on the side the edge leans to
+      var lx = (a[0] + b[0]) / 2, ly = (a[1] + b[1]) / 2 + 4, side = b[0] < a[0] ? -1 : 1;
+      mk("text", { "class": "el", x: (lx + side * 8).toFixed(0), y: ly.toFixed(0), "text-anchor": side < 0 ? "end" : "start" }, $("#baum-ed")).textContent = e[2];
+    }
+  });
+  Object.keys(ND).forEach(function (k) {
+    var n = ND[k], g = mk("g", { "class": "nd", "data-k": k }, $("#baum-nd"));
+    mk("rect", { x: n[0] - n[2] / 2, y: n[1] - n[3] / 2, width: n[2], height: n[3], rx: 10 }, g);
+    if (n[5]) {
+      mk("text", { x: n[0], y: n[1] - 3, "text-anchor": "middle", "font-size": 13, "font-weight": 700 }, g).textContent = n[4];
+      mk("text", { x: n[0], y: n[1] + 13, "text-anchor": "middle", "font-size": 12 }, g).textContent = n[5];
+    } else mk("text", { x: n[0], y: n[1] + 5, "text-anchor": "middle", "font-size": 13, "font-weight": 700 }, g).textContent = n[4];
+    ndEls[k] = g;
+  });
+  function frame(t, path) {
+    var segs = path.length - 1, pos = t * segs, s = Math.min(segs - 1, Math.floor(pos)), f = pos - s;
+    var a = ND[path[s]], b = ND[path[s + 1]];
+    return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, st: Math.min(segs, Math.floor(pos + 0.5)), pos: pos };
+  }
+  var fallBox = $("#faelle"), fall = "A", svgB = $("#baum"), dot = $("#baum-dot"), cap = $("#an-cap"), slider = $("#an-t"), play = $("#an-play");
+  var T = 0, playing = false, last = 0, DUR = 9000;
+  function show(t) {
+    var F = FAELLE[fall], fr = frame(t, F.path);
+    // the dot is drawn below the boxes: it is only visible on the edges between them
+    dot.setAttribute("cx", fr.x.toFixed(1)); dot.setAttribute("cy", fr.y.toFixed(1));
+    Object.keys(ndEls).forEach(function (k) {
+      var i = F.path.indexOf(k), reached = i >= 0 && i <= fr.st;
+      ndEls[k].classList.toggle("on", reached);
+      ndEls[k].classList.toggle("off", !reached);
+    });
+    Object.keys(edEls).forEach(function (k) {
+      var i = -1;
+      for (var j = 0; j < F.path.length - 1; j++) if (F.path[j] + F.path[j + 1] === k) i = j;
+      edEls[k].classList.toggle("on", i >= 0 && i < fr.pos);
+    });
+    cap.textContent = "Schritt " + (fr.st + 1) + " von " + F.path.length + ": " + F.cap[fr.st];
+    svgB.dataset.step = String(fr.st);
+    svgB.dataset.end = F.path[fr.st];
+    slider.value = Math.round(t * 1000);
+  }
+  function stop() { playing = false; play.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  function tick(now) {
+    if (!playing) return;
+    // the first frame only sets the time base (rAF timestamps may lag performance.now())
+    if (last === null) last = now;
+    T = Math.min(1, T + Math.max(0, now - last) / DUR); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  Object.keys(FAELLE).forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.dataset.fall = k; b.textContent = k + ": " + FAELLE[k].name; b.setAttribute("aria-pressed", k === fall ? "true" : "false");
+    b.addEventListener("click", function () {
+      fall = k; if (playing) stop(); T = 0; show(0); play.textContent = "▶ Start";
+      $$("button", fallBox).forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    });
+    fallBox.appendChild(b);
+  });
+  play.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) T = 0;
+    if (reduce) { T = 1; show(T); stop(); return; }
+    playing = true; play.textContent = "❚❚ Pause"; last = null;
+    requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); play.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  show(0);
+  play.textContent = "▶ Start";
+  // print shows the end frame
+  window.addEventListener("beforeprint", function () { if (playing) stop(); T = 1; show(1); });
+
+  // ---------- checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "ethik9-medizinethik-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  update();
+})();
+</script>
+</body>
+</html>
