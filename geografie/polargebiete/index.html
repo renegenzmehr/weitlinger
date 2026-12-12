@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Polargebiete</title>
+<style>
+  :root {
+    --bg: #faf6f1; --card: #ffffff; --text: #1f2430; --muted: #5f6470;
+    --accent: #b45309; --accent-soft: #fdf0e1;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --teal: #0e7490; --teal-soft: #e0f2f6;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --orange: #c2410c; --orange-soft: #fdebdc;
+    --border: #e6ddd2;
+    --on-accent: #ffffff;
+    /* map and figure colours */
+    --sea: #d6ebf5; --land: #efe4cc; --halo: #ffffff; --grid: #7d93a3; --pc: #c2410c;
+    --ice: #ffffff; --ice-edge: #5b8db8; --shelf: #e3eef7; --sheet: #f4f8fb; --rock: #9a8a78;
+    --day: #fbe9a6; --night: #33415c; --sun: #f2b134; --capday: #f5c542; --capnight: #1d2840;
+    --active: #b98a5a; --perma: #a9c4d9; --geo: #0e7490; --geo-soft: #dff1f5; --hum: #c2410c; --hum-soft: #fdebdc;
+    --bar: #4f8fc0; --bar-sel: #b45309; --mark: #1f2430; --mark-text: #ffffff;
+    --water: #8cc3e3; --glass: #8a9aa6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17130f; --card: #211b16; --text: #ece6de; --muted: #aaa196;
+      --accent: #f0a95b; --accent-soft: #3a2a18;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --teal: #5cc3d6; --teal-soft: #15323a;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --orange: #f4a06a; --orange-soft: #3a2518;
+      --border: #3c322a;
+      --on-accent: #1d140b;
+      --sea: #16303d; --land: #3d3527; --halo: #211b16; --grid: #6f8696; --pc: #f4a06a;
+      --ice: #c9d6e0; --ice-edge: #8fb8de; --shelf: #8fa6b8; --sheet: #b7c4cf; --rock: #6b5f52;
+      --day: #6b5d24; --night: #0c1322; --sun: #e0a32a; --capday: #c99a1c; --capnight: #050912;
+      --active: #7a5a3a; --perma: #4a6a82; --geo: #5cc3d6; --geo-soft: #15323a; --hum: #f4a06a; --hum-soft: #3a2518;
+      --bar: #6fa8d6; --bar-sel: #f0a95b; --mark: #ece6de; --mark-text: #17130f;
+      --water: #2f6f97; --glass: #8a9aa6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #78350f, #b45309 60%, #0e7490); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: var(--on-accent); width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; }
+  .goals li { margin: .3rem 0; }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--teal); background: var(--teal-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin: 1rem 0; }
+  .kpi div { border: 1px solid var(--border); border-radius: 12px; padding: .7rem .9rem; background: var(--bg); }
+  .kpi b { display: block; font-size: 1.45rem; color: var(--accent); line-height: 1.2; }
+  .kpi span { font-size: .9rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); white-space: nowrap; }
+
+  /* Figures */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  .map svg { max-width: 26rem; }
+  .fig-m svg { max-width: 36rem; }
+  .fig-l svg { max-width: 44rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg .lbl { paint-order: stroke; stroke: var(--halo); stroke-width: 3.5px; stroke-linejoin: round; font-weight: 600; }
+  svg .sea { fill: var(--sea); }
+  svg .land { fill: var(--land); }
+  svg .shelf { fill: var(--shelf); stroke: var(--ice-edge); stroke-width: .6; }
+  svg .seaice { fill: var(--ice); stroke: var(--ice-edge); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .92; }
+  svg .grat { fill: none; stroke: var(--grid); stroke-width: .6; opacity: .7; }
+  svg .pcirc { fill: none; stroke: var(--pc); stroke-width: 1.8; stroke-dasharray: 6 4; }
+  .reg { cursor: pointer; }
+  .reg:focus { outline: none; }
+  .reg:focus-visible > :first-child, .reg.sel > :first-child { stroke: var(--text); stroke-width: 2.6; }
+  .info { min-height: 4.5em; margin: .4rem 0 1rem; padding: .7rem 1rem; border-radius: 8px; background: var(--accent-soft); }
+  .info h4 { margin: 0 0 .3rem; }
+  .info p { margin: .2rem 0; }
+  .swatch { display: inline-block; width: .9em; height: .9em; border-radius: 3px; vertical-align: -.1em; margin-right: .35em; border: 1px solid var(--muted); }
+  .keyrow { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .88rem; margin: .3rem 0; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 .5rem; }
+  .seg button { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; border-radius: 999px; padding: .3rem .85rem;
+                border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+  .maps figure { margin: .4rem 0; }
+  /* comparison table that can be switched */
+  .cmp-tab th:first-child { width: 22%; }
+  .cmp-tab.only-ar .c-an, .cmp-tab.only-an .c-ar { display: none; }
+  .cmp-tab td { hyphens: auto; -webkit-hyphens: auto; }
+  @media (max-width: 480px) { .cmp-tab { font-size: .86rem; } .cmp-tab th, .cmp-tab td { padding: .4rem .35rem; } }
+  .steps { counter-reset: st; list-style: none; padding: 0; margin: 1rem 0; }
+  .steps li { counter-increment: st; position: relative; padding: .45rem .6rem .45rem 2.6rem; border: 1px solid var(--border); border-radius: 10px; margin: .45rem 0; background: var(--bg); }
+  .steps li::before { content: counter(st); position: absolute; left: .6rem; top: .45rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+                      background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: .85rem; display: flex; align-items: center; justify-content: center; }
+
+  /* Timeline */
+  .tl { list-style: none; padding: 0; margin: 1rem 0; border-left: 3px solid var(--accent); }
+  .tl li { position: relative; padding: .2rem 0 .7rem 1.1rem; }
+  .tl li::before { content: ""; position: absolute; left: -.55rem; top: .55rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--accent); }
+  .tl b { color: var(--accent); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); min-width: 0; }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+  .a-lbl { font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .print-only { display: none; }
+  .keyframes { grid-template-columns: repeat(2, 1fr); gap: .5rem 1rem; }
+  .keyframes figure { margin: 0; break-inside: avoid; }
+
+  /* Buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: var(--on-accent); }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: var(--on-accent); }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select.q { font: inherit; font-size: .92rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .3rem; max-width: 100%; }
+  select.q.ok { border-color: var(--green); background: var(--green-soft); }
+  select.q.bad { border-color: var(--red); background: var(--red-soft); }
+  .ans { display: none; font-weight: 600; font-size: .88rem; color: var(--green); }
+  .solved .ans { display: inline; }
+  .solved .ok + .ans { display: none; }
+  .ex-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .6rem; }
+  .qlist { list-style: none; padding: 0; margin: .5rem 0; }
+  .qlist li { padding: .45rem 0; border-top: 1px solid var(--border); }
+  .qlist li > span:first-child { display: block; margin-bottom: .25rem; }
+  .gap-text { line-height: 2.3; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  .tests li { margin: .4rem 0; }
+  .tests .pill { background: var(--green-soft); color: var(--green); }
+  .yr { display: flex; gap: .6rem; align-items: center; margin: .3rem 0; }
+  .yr input { flex: 1; accent-color: var(--accent); min-width: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .progress > div { transition: none; }
+  }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .card, .kpi div, .vorgriff, .qlist li, .sort-item, .steps li, .tl li { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    details > *:not(summary) { display: block !important; }
+    .anim { border: none; padding: 0; }
+    .print-only { display: block !important; }
+    .keyframes.print-only { display: grid !important; }
+    .screen-only { display: none !important; }
+    .info { display: none !important; }
+    /* both columns of the comparison table on paper */
+    .cmp-tab .c-ar, .cmp-tab .c-an { display: table-cell !important; }
+    .cmp-tab { break-inside: auto; } .cmp-tab tr { break-inside: avoid; }
+    /* exercises on paper: boxes or write lines, solutions collected at the end of each exercise (never at the item) */
+    .sort-item .sol, .ans, select.q, #uebungen details .loesung { display: none !important; }
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .gap-line.print-only { display: inline-block !important; min-width: 7em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .qlist .gap-line.print-only { min-width: 16em; margin-top: .3rem; }
+    .gap-opts { font-size: .85rem; }
+    .pr-hint { margin: .2rem 0 .3rem; break-after: avoid; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .88rem; line-height: 1.4; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel p { margin: .15rem 0; }
+    .print-list { font-size: .88rem; margin: .3rem 0 .8rem; padding-left: 1.2rem; }
+    .print-list li { margin: .1rem 0; break-inside: avoid; }
+    .swatch { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .map svg { max-width: 8.5cm; }
+    .keyframes svg { max-width: 8cm; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Geografie</a> › <span>Die Polargebiete</span></div>
+  <h1>🧊 Die Polargebiete</h1>
+  <p>Geografie · Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#lage">1 Lage</a>
+  <a href="#licht">2 Polartag</a>
+  <a href="#eis">3 Eis</a>
+  <a href="#leben">4 Tiere</a>
+  <a href="#menschen">5 Menschen</a>
+  <a href="#nutzung">6 Nutzung</a>
+  <a href="#schutz">7 Schutz</a>
+  <a href="#klima">8 Klimawandel</a>
+  <a href="#analyse">9 Raumanalyse</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Ganz im Norden und ganz im Süden der Erde liegen die <strong>Polargebiete</strong>: die <strong>Arktis</strong> um den Nordpol und die <strong>Antarktis</strong> um den Südpol. Beide sind eisig kalt – und trotzdem völlig verschieden. Sie sind wichtig für das Klima der ganzen Erde, und sie verändern sich gerade schneller als fast alle anderen Räume.</p>
+  <p>Laut Lehrplan Geographie Sachsen-Anhalt gehört das Thema zum Kompetenzschwerpunkt <strong>„Anwendung und Vertiefung: Natur-, Lebens- und Wirtschaftsräume analysieren“</strong> (Klasse 9 oder 10). Der Lehrplan lässt die Wahl zwischen Australien/Ozeanien und den Polargebieten – diese Seite nimmt die Polargebiete unter der Leitfrage <strong>„Naturpotenzial in Gefahr?“</strong>. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🗺️ Arktis und Antarktis im <strong>Gradnetz</strong> einordnen und vergleichen (Land oder Meer, Eis, Klima, <strong>polare Klimazone</strong>) → <a href="#lage">Abschnitt 1</a></li>
+    <li>☀️ <strong>Polartag</strong> und <strong>Polarnacht</strong> mit der Neigung der Erdachse erklären → <a href="#licht">Abschnitt 2</a></li>
+    <li>🧊 Eisarten unterscheiden und <strong>Permafrost</strong> erklären → <a href="#eis">Abschnitt 3</a></li>
+    <li>🐧 Anpassungen von Tieren und Pflanzen an die Kälte beschreiben → <a href="#leben">Abschnitt 4</a></li>
+    <li>🏘️ das Leben der Menschen in der Arktis beschreiben und <strong>Ökumene</strong> und <strong>Anökumene</strong> unterscheiden → <a href="#menschen">Abschnitt 5</a></li>
+    <li>🛢️ Rohstoffe, Nutzung und die <strong>Nordostpassage</strong> mit Chancen und Risiken bewerten → <a href="#nutzung">Abschnitt 6</a></li>
+    <li>🤝 den <strong>Antarktisvertrag</strong> und die Forschung (Neumayer-Station III) erklären → <a href="#schutz">Abschnitt 7</a></li>
+    <li>🌡️ Folgen des <strong>Klimawandels</strong> in einem <strong>Beziehungsgeflecht</strong> darstellen und Handlungsmöglichkeiten nennen → <a href="#klima">Abschnitt 8</a></li>
+    <li>🔍 die Erde als <strong>System</strong> beschreiben und eine <strong>Raumanalyse</strong> planen → <a href="#analyse">Abschnitt 9</a></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    Tippe auf Karten und Grafiken – dann erscheinen Infos. Bei den Animationen kannst du mit dem Schieber selbst steuern. Jede Übung zeigt dir sofort, ob du richtig liegst. Ganz unten prüfst du mit der Checkliste, was du schon kannst.
+  </div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Arktis und Antarktis, stumme Polarkarte, Polartag und Polarnacht, Eis und Tiere, Antarktisvertrag, Meereis im Klimawandel (16 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 LAGE ============ -->
+<section id="lage">
+  <h2><span class="num">1</span> Arktis und Antarktis – wo liegen sie?</h2>
+  <p>Die <strong>Polarkreise</strong> liegen bei rund <strong>66,5° Breite</strong>. Das Gebiet nördlich des nördlichen Polarkreises nennen wir hier <strong>Arktis</strong>, das Gebiet um den Südpol <strong>Antarktis</strong>. Der wichtigste Unterschied: In der Mitte der Arktis liegt ein <strong>Meer</strong>, in der Mitte der Antarktis ein <strong>Kontinent</strong>.</p>
+
+  <h3>🗺️ Zwei Polarkarten: Blick von oben auf die Pole</h3>
+  <div class="maps">
+    <div>
+      <div class="seg no-print" role="group" aria-label="Meereis der Arktis"><button type="button" data-ice="n" data-m="mar" aria-pressed="true">Meereis im März</button><button type="button" data-ice="n" data-m="sep" aria-pressed="false">im September</button></div>
+      <figure class="map"><svg id="map-n" viewBox="0 0 400 400" role="img" aria-label="Polarkarte der Arktis: Nordpolarmeer in der Mitte, ringsum Nordamerika, Grönland, Europa und Asien. Gradnetz mit Breitenkreisen alle 10 Grad und dem nördlichen Polarkreis gestrichelt. Weiß: Meereis (Schema)."></svg>
+        <figcaption>Arktis bis 45° N. Gestrichelt: Polarkreis (66,5° N). Weiß: Meereis (Schema). <span class="no-print">Tippe auf die Punkte!</span></figcaption></figure>
+    </div>
+    <div>
+      <div class="seg no-print" role="group" aria-label="Meereis der Antarktis"><button type="button" data-ice="s" data-m="feb" aria-pressed="false">Meereis im Februar</button><button type="button" data-ice="s" data-m="sep" aria-pressed="true">im September</button></div>
+      <figure class="map"><svg id="map-s" viewBox="0 0 400 400" role="img" aria-label="Polarkarte der Antarktis: Kontinent Antarktika in der Mitte mit Schelfeis am Rand, ringsum der Südliche Ozean, am Rand die Südspitze Südamerikas. Gradnetz mit Breitenkreisen alle 10 Grad und dem südlichen Polarkreis gestrichelt. Weiß: Meereis (Schema)."></svg>
+        <figcaption>Antarktis bis 45° S, gleicher Maßstab. Hellblau mit Rand: Schelfeis. <span class="no-print">Tippe auf die Punkte!</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="info no-print" id="map-info" aria-live="polite"><p><strong>Tippe auf einen Punkt in einer Karte.</strong> Hier erscheinen die Infos.</p></div>
+  <p class="gg">Mittabstandstreue Polarkarten aus vereinfachten Küstenlinien (Natural Earth). Beide Karten haben denselben Maßstab: Der Kontinent Antarktika ist ungefähr so groß wie das ganze Nordpolarmeer. Das Meereis ist nur grob skizziert – echte Eisränder ändern sich jedes Jahr.</p>
+
+  <h3>⚖️ Arktis und Antarktis im Vergleich</h3>
+  <div class="seg no-print" role="group" aria-label="Spalten der Vergleichstabelle"><button type="button" data-cmp="ar" aria-pressed="false">Nur Arktis</button><button type="button" data-cmp="an" aria-pressed="false">Nur Antarktis</button><button type="button" data-cmp="both" aria-pressed="true">Beide nebeneinander</button></div>
+  <div class="table-wrap"><table class="cmp-tab" id="cmp-tab">
+    <tr><th>Merkmal</th><th class="c-ar">🐻‍❄️ Arktis</th><th class="c-an">🐧 Antarktis</th></tr>
+    <tr><td>Was liegt in der Mitte?</td><td class="c-ar">das <strong>Nordpolarmeer</strong> – fast ganz von Kontinenten umschlossen</td><td class="c-an">der <strong>Kontinent Antarktika</strong> – ringsum der Südliche Ozean</td></tr>
+    <tr><td>Wo liegt der Pol?</td><td class="c-ar">auf treibendem <strong>Meereis</strong> über dem Meer</td><td class="c-an">auf dem <strong>Eisschild</strong>, mitten auf dem Kontinent</td></tr>
+    <tr><td>Welches Eis?</td><td class="c-ar">vor allem <strong>Meereis</strong>, nur wenige Meter dick; dazu der Eisschild Grönlands (über 3 km)</td><td class="c-an">ein riesiger <strong>Eisschild</strong> auf dem Land, fast 14 Mio. km², bis knapp 4,9 km dick</td></tr>
+    <tr><td>Meereis (Fläche)</td><td class="c-ar">März ≈ 14 Mio. km², September ≈ 5 Mio. km²</td><td class="c-an">September ≈ 17–18 Mio. km², Februar ≈ 2–3 Mio. km²</td></tr>
+    <tr><td>Klima</td><td class="c-ar">sehr kalt, aber das Meer unter dem Eis gibt Wärme ab</td><td class="c-an">der <strong>kälteste Kontinent</strong>: hoch gelegen, mit Eis bedeckt – Rekord −89,2 °C (Station Wostok, 1983)</td></tr>
+    <tr><td>Tiere</td><td class="c-ar">Eisbär, Polarfuchs, Rentier, Moschusochse, Robben, Wale</td><td class="c-an">Pinguine, Robben, Wale, Krill – <strong>keine</strong> Eisbären</td></tr>
+    <tr><td>Menschen</td><td class="c-ar">rund 4 Mio. Einwohner, davon rund 500 000 Angehörige indigener Völker</td><td class="c-an">keine dauerhaften Bewohner, nur Forschende auf Stationen</td></tr>
+    <tr><td>Wem gehört es?</td><td class="c-ar">Land und Küstengewässer gehören acht Arktisstaaten</td><td class="c-an">Antarktisvertrag: nur friedliche Nutzung, Gebietsansprüche ruhen</td></tr>
+  </table></div>
+  <p class="gg">Meereis: gerundete Monatsmittel der letzten Jahre (NSIDC). Abschnitt 3 erklärt die Eisarten.</p>
+
+  <div class="grid">
+    <div class="card"><h4>🌡️ Polare Klimazone</h4><p>Die <strong>polare Klimazone</strong> liegt ungefähr jenseits der Polarkreise. Selbst im wärmsten Monat bleibt es dort im Mittel unter 10 °C. Die Sonne steht immer flach – ihre Strahlen verteilen sich auf eine große Fläche und wärmen kaum.</p></div>
+    <div class="card"><h4>🏔️ Zwei Landschaften</h4><p>Eine <strong>Landschaft</strong> ist ein Ausschnitt der Erdoberfläche, den Klima, Boden, Wasser, Pflanzen und Tiere (und oft der Mensch) prägen. In den Polargebieten gibt es die <strong>Eiswüste</strong> (Inlandeis, fast ohne Leben) und an ihrem Rand die baumlose <strong>Tundra</strong>.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>Arktis</strong> ist ein von Kontinenten umgebenes Meer mit Meereis, die <strong>Antarktis</strong> ein von Meer umgebener Kontinent mit einem dicken Eisschild. Beide gehören zur <strong>polaren Klimazone</strong>.</div>
+
+  <h3>🎯 Übung: Arktis, Antarktis oder beide?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf das passende Gebiet. <span class="score" id="s-wo-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s-wo" data-labels="Arktis|Antarktis|beide">
+    <div class="sort-item" data-answer="Antarktis"><p>a) Hier steht die deutsche Forschungsstation Neumayer III.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Antarktis:</strong> auf dem Ekström-Schelfeis am Weddellmeer.</div></div>
+    <div class="sort-item" data-answer="Arktis"><p>b) Ein Ozean, der fast ganz von Kontinenten umschlossen ist.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Arktis:</strong> das Nordpolarmeer.</div></div>
+    <div class="sort-item" data-answer="Arktis"><p>c) Eisbären jagen Robben auf dem Meereis.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Arktis:</strong> Eisbären gibt es nur dort.</div></div>
+    <div class="sort-item" data-answer="beide"><p>d) Es gibt Polartag und Polarnacht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Beide:</strong> jenseits beider Polarkreise (Abschnitt 2).</div></div>
+    <div class="sort-item" data-answer="Antarktis"><p>e) Der Pol liegt auf einem dicken Eisschild über Land.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Antarktis:</strong> der Südpol liegt mitten auf dem Kontinent.</div></div>
+    <div class="sort-item" data-answer="Antarktis"><p>f) Kaiserpinguine brüten im Winter auf dem Eis.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Antarktis:</strong> Pinguine leben nur auf der Südhalbkugel.</div></div>
+    <div class="sort-item" data-answer="Arktis"><p>g) Rund vier Millionen Menschen leben hier.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Arktis:</strong> in der Antarktis wohnt niemand dauerhaft.</div></div>
+    <div class="sort-item" data-answer="beide"><p>h) Im Sommer schmilzt ein großer Teil des Meereises.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Beide:</strong> In der Antarktis schrumpft das Meereis im Sommer sogar noch stärker.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Orientieren auf der stummen Karte</h3>
+  <p class="no-print">Welcher Ort oder Raum ist mit dem Buchstaben markiert? Wähle aus, dann „Prüfen“.</p>
+  <figure class="map"><svg id="map-ort" viewBox="0 0 400 400" role="img" aria-label="Stumme Polarkarte der Arktis mit Gradnetz und fünf Buchstaben A bis E."></svg>
+    <figcaption>Stumme Karte der Arktis (Schema) mit Gradnetz. Gestrichelt: Polarkreis.</figcaption></figure>
+  <div id="ex-ort">
+    <ul class="qlist">
+      <li><span>A (rund 72° N, 40° W)</span><select class="q" data-a="Grönland"><option value="">– wählen –</option><option>Alaska</option><option>Beringstraße</option><option>Grönland</option><option>Hudson Bay</option><option>Sibirien</option><option>Skandinavien</option><option>Spitzbergen</option></select> <span class="ans">→ Grönland</span></li>
+      <li><span>B (rund 78° N, 17° O)</span><select class="q" data-a="Spitzbergen"><option value="">– wählen –</option><option>Alaska</option><option>Beringstraße</option><option>Grönland</option><option>Hudson Bay</option><option>Sibirien</option><option>Skandinavien</option><option>Spitzbergen</option></select> <span class="ans">→ Spitzbergen</span></li>
+      <li><span>C (rund 66° N, 169° W)</span><select class="q" data-a="Beringstraße"><option value="">– wählen –</option><option>Alaska</option><option>Beringstraße</option><option>Grönland</option><option>Hudson Bay</option><option>Sibirien</option><option>Skandinavien</option><option>Spitzbergen</option></select> <span class="ans">→ Beringstraße</span></li>
+      <li><span>D (rund 60° N, 85° W)</span><select class="q" data-a="Hudson Bay"><option value="">– wählen –</option><option>Alaska</option><option>Beringstraße</option><option>Grönland</option><option>Hudson Bay</option><option>Sibirien</option><option>Skandinavien</option><option>Spitzbergen</option></select> <span class="ans">→ Hudson Bay</span></li>
+      <li><span>E (rund 65° N, 15° O)</span><select class="q" data-a="Skandinavien"><option value="">– wählen –</option><option>Alaska</option><option>Beringstraße</option><option>Grönland</option><option>Hudson Bay</option><option>Sibirien</option><option>Skandinavien</option><option>Spitzbergen</option></select> <span class="ans">→ Skandinavien</span></li>
+    </ul>
+    <div class="ex-ctl no-print"><button type="button" class="btn primary" id="ex-ort-check">Prüfen</button><button type="button" class="btn" id="ex-ort-reset">Zurücksetzen</button><span class="score" id="ex-ort-score" aria-live="polite"></span></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 So liest du eine Polarkarte</strong>Der Pol liegt in der Mitte. Die <strong>Breitenkreise</strong> sind Kreise um den Pol (je weiter außen, desto kleiner die Breite). Die <strong>Längenkreise</strong> laufen wie Speichen eines Rades vom Pol nach außen. Auf der Arktiskarte liegt der Nullmeridian (Greenwich) unten, 180° oben. Pol, Gradnetz und Polarkreis bilden zusammen dein <strong>räumliches Orientierungsraster</strong>. Klimazonen oder Ökumene und Anökumene (Abschnitt 5) sind <strong>Ordnungssysteme</strong>, mit denen du Räume zusätzlich einordnest.</div>
+</section>
+
+<!-- ============ 2 POLARTAG ============ -->
+<section id="licht">
+  <h2><span class="num">2</span> Polartag und Polarnacht</h2>
+  <p>Die Erdachse steht nicht senkrecht, sondern ist um rund <strong>23,5°</strong> geneigt – und sie zeigt das ganze Jahr in dieselbe Richtung im Weltraum. Auf ihrem Weg um die Sonne ist deshalb einmal die Nordhalbkugel zur Sonne geneigt (unser Sommer), ein halbes Jahr später die Südhalbkugel.</p>
+  <div class="grid">
+    <div class="card"><h4>☀️ Polartag</h4><p>Die Sonne geht <strong>24 Stunden lang nicht unter</strong>. Am Polarkreis dauert das nur um die Sonnenwende herum (etwa einen Tag), am Pol rund ein halbes Jahr.</p></div>
+    <div class="card"><h4>🌑 Polarnacht</h4><p>Die Sonne geht <strong>24 Stunden lang nicht auf</strong>. Es ist trotzdem nicht immer stockdunkel: Mittags gibt es oft Dämmerlicht.</p></div>
+  </div>
+
+  <h3>🎬 Animation: Licht und Schatten im Lauf eines Jahres</h3>
+  <figure class="anim" id="anim-licht">
+    <div class="a-title">Die Erde von der Seite – die Sonne scheint von links</div>
+    <svg viewBox="0 0 480 450" role="img" aria-label="Animation über ein Jahr: Die Erde mit geneigter Achse, links die beleuchtete Tagseite, rechts die Nachtseite. Je nach Datum liegt eine Polkappe ganz im Licht (Polartag) und die andere ganz im Schatten (Polarnacht). Darunter Balken mit der Tageslänge für sechs Orte vom Nordpol bis zum Südpol."></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><label class="a-lbl" for="rng-licht">Datum</label><input type="range" class="a-rng" id="rng-licht" min="0" max="1000" step="1" value="0"></div>
+    <figcaption class="a-cap" aria-live="polite"></figcaption>
+  </figure>
+  <div class="keyframes print-only" id="licht-print"></div>
+  <p class="gg">Tageslänge berechnet ohne Lichtbrechung in der Luft: In Wirklichkeit sieht man die Sonne etwas länger, der echte Polartag dauert deshalb ein paar Tage länger. Polarkreis hier bei 66,6°, wie es zur Achsneigung von 23,4° passt; im Schulbuch steht meist gerundet 66,5° und 23,5°.</p>
+  <div class="box tipp"><strong class="label">💡 Warum genau 66,5°?</strong>Ist die Nordhalbkugel um 23,5° zur Sonne geneigt, reicht das Licht 23,5° über den Nordpol hinaus. Alles nördlich von 90° − 23,5° = <strong>66,5°</strong> bleibt dann bei einer ganzen Erddrehung im Licht. Genau dort liegt der Polarkreis.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Weil die Erdachse um 23,5° geneigt ist, gibt es jenseits der <strong>Polarkreise (66,5°)</strong> <strong>Polartag</strong> und <strong>Polarnacht</strong>. Hat der Norden Polartag, hat der Süden Polarnacht – und umgekehrt.</div>
+
+  <h3>🎯 Übung: Polartag, Polarnacht oder Tag und Nacht?</h3>
+  <p class="no-print">Tippe bei jedem Ort und Datum auf das, was dort an diesem Tag gilt. Prüfe es danach mit dem Schieber in der Animation. <span class="score" id="s-licht-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s-licht" data-labels="Polartag|Polarnacht|Tag und Nacht">
+    <div class="sort-item" data-answer="Polartag"><p>a) Nordpol am 21. Juni</p><div class="sort-btns no-print"></div><div class="sol"><strong>Polartag:</strong> Die Nordhalbkugel ist zur Sonne geneigt.</div></div>
+    <div class="sort-item" data-answer="Polarnacht"><p>b) Neumayer-Station III (71° S) am 21. Juni</p><div class="sort-btns no-print"></div><div class="sol"><strong>Polarnacht:</strong> Die Station liegt südlich des südlichen Polarkreises, und im Juni ist der Süden von der Sonne weggeneigt.</div></div>
+    <div class="sort-item" data-answer="Tag und Nacht"><p>c) Sachsen-Anhalt (52° N) am 21. Dezember</p><div class="sort-btns no-print"></div><div class="sol"><strong>Tag und Nacht:</strong> nur rund 7,5 Stunden Tag, aber kein Polartag und keine Polarnacht – wir liegen weit südlich des Polarkreises.</div></div>
+    <div class="sort-item" data-answer="Polarnacht"><p>d) Nordkap (71° N) am 21. Dezember</p><div class="sort-btns no-print"></div><div class="sol"><strong>Polarnacht:</strong> nördlich des Polarkreises im Winter der Nordhalbkugel.</div></div>
+    <div class="sort-item" data-answer="Polartag"><p>e) Südpol am 21. Dezember</p><div class="sort-btns no-print"></div><div class="sol"><strong>Polartag:</strong> Im Dezember ist die Südhalbkugel zur Sonne geneigt.</div></div>
+    <div class="sort-item" data-answer="Tag und Nacht"><p>f) Äquator am 21. Juni</p><div class="sort-btns no-print"></div><div class="sol"><strong>Tag und Nacht:</strong> Am Äquator sind Tag und Nacht das ganze Jahr etwa 12 Stunden lang.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 EIS ============ -->
+<section id="eis">
+  <h2><span class="num">3</span> Eisarten und Permafrost</h2>
+  <p>Eis ist nicht gleich Eis. Entscheidend ist, <strong>wo es entstanden ist</strong>: Landeis entsteht an Land aus Schnee, der über viele Jahre zu Eis zusammengepresst wird – es besteht aus Süßwasser. <strong>Meereis</strong> ist gefrorenes Meerwasser.</p>
+
+  <h3>🧊 Querschnitt: von der Antarktis aufs Meer</h3>
+  <figure class="fig-l"><svg id="eis-svg" viewBox="0 0 480 250" role="img" aria-label="Querschnitt an der Küste der Antarktis: links der Fels des Kontinents mit dem dicken Inlandeis darauf, ein Eisstrom fließt zur Küste und schwimmt als Schelfeis auf dem Meer, davor ein abgebrochener Eisberg und dünne Schollen aus Meereis."></svg>
+    <figcaption>Schema, nicht maßstabsgerecht. <span class="no-print">Tippe auf die Beschriftungen!</span></figcaption></figure>
+  <div class="info no-print" id="eis-info" aria-live="polite"><p><strong>Tippe auf eine Eisart.</strong> Hier erscheint die Erklärung.</p></div>
+  <ul class="print-only print-list" id="eis-print"></ul>
+  <div class="kpi">
+    <div><b>≈ 14 Mio. km²</b><span>Fläche des antarktischen Eisschilds – größer als Europa</span></div>
+    <div><b>bis 4,9 km</b><span>so dick ist der Eisschild an der dicksten Stelle</span></div>
+    <div><b>≈ 58 m</b><span>so stark stiege der Meeresspiegel, wenn das ganze Eis der Antarktis schmölze (Grönland: rund 7 m)</span></div>
+    <div><b>über 2/3</b><span>des Süßwassers der Erde stecken in den Eisschilden der Antarktis und Grönlands</span></div>
+  </div>
+
+  <h3>🎬 Animation: Hebt schmelzendes Eis den Meeresspiegel?</h3>
+  <figure class="anim" id="anim-glas">
+    <div class="a-title">Zwei Gläser: Meereis und Landeis schmelzen</div>
+    <svg viewBox="0 0 480 240" role="img" aria-label="Animation: Links schwimmt ein Eisstück im Wasser und schmilzt, der Wasserstand bleibt gleich. Rechts liegt ein Eisstück auf einem Stein über dem Wasser und schmilzt, das Schmelzwasser läuft ins Glas und der Wasserstand steigt."></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn" aria-label="Start">▶</button><label class="a-lbl" for="rng-glas">Schmelzen</label><input type="range" class="a-rng" id="rng-glas" min="0" max="1000" step="1" value="0"></div>
+    <figcaption class="a-cap" aria-live="polite"></figcaption>
+  </figure>
+
+  <h3>🟫 Permafrost: der Boden, der nicht auftaut</h3>
+  <p><strong>Permafrost</strong> (Dauerfrostboden) ist Boden, Sand oder Gestein, das <strong>mindestens zwei Jahre lang</strong> höchstens 0 °C hat. Er bedeckt rund ein <strong>Viertel der Landfläche der Nordhalbkugel</strong>, vor allem in Sibirien, Kanada und Alaska, und kann von unter 1 m bis über 1 500 m dick sein. Im Sommer taut nur die oberste Schicht auf: die <strong>Auftauschicht</strong>.</p>
+  <figure class="fig-m"><svg id="perma-svg" viewBox="0 0 480 230" role="img" aria-label="Querschnitt durch einen Tundraboden: oben eine dünne Auftauschicht mit Moosen, darunter der dicke Permafrost. Ein Haus steht auf Pfählen, eine Rohrleitung auf Stützen."></svg>
+    <figcaption>Schema, nicht maßstabsgerecht. <span class="no-print">Tippe auf die Beschriftungen!</span></figcaption></figure>
+  <div class="info no-print" id="perma-info" aria-live="polite"><p><strong>Tippe auf eine Beschriftung.</strong> Hier erscheint die Erklärung.</p></div>
+  <ul class="print-only print-list" id="perma-print"></ul>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Landeis</strong> (Eisschild, Gletscher, Schelfeis, Eisberg) besteht aus Süßwasser und hebt beim Schmelzen den Meeresspiegel. <strong>Meereis</strong> ist gefrorenes Meerwasser und schwimmt schon – schmilzt es, steigt der Meeresspiegel kaum. <strong>Permafrost</strong> ist dauerhaft gefrorener Boden.</div>
+
+  <h3>🎯 Übung: Landeis, Meereis oder Permafrost?</h3>
+  <p class="no-print">Tippe bei jeder Beschreibung auf das Passende. <span class="score" id="s-eis-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s-eis" data-labels="Landeis|Meereis|Permafrost">
+    <div class="sort-item" data-answer="Landeis"><p>a) Ein riesiger Block bricht von einem Gletscher ab und treibt aufs Meer hinaus.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Landeis:</strong> ein Eisberg – er stammt vom Land.</div></div>
+    <div class="sort-item" data-answer="Meereis"><p>b) Im Herbst gefriert die Oberfläche des Nordpolarmeers.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Meereis:</strong> gefrorenes Meerwasser.</div></div>
+    <div class="sort-item" data-answer="Landeis"><p>c) Das Rossschelfeis schwimmt auf dem Meer, wird aber von Gletschern gespeist.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Landeis:</strong> Schelfeis schwimmt zwar, ist aber an Land aus Schnee entstanden.</div></div>
+    <div class="sort-item" data-answer="Permafrost"><p>d) In Sibirien ist der Boden in 2 m Tiefe das ganze Jahr gefroren.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Permafrost.</strong></div></div>
+    <div class="sort-item" data-answer="Meereis"><p>e) Die Eisdecke rund um die Antarktis wächst im Winter auf eine Fläche, die größer ist als Europa.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Meereis:</strong> im September rund 17–18 Mio. km².</div></div>
+    <div class="sort-item" data-answer="Landeis"><p>f) Der Eisschild Grönlands ist über 3 km dick.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Landeis:</strong> Ein Eisschild liegt auf dem Land.</div></div>
+    <div class="sort-item" data-answer="Permafrost"><p>g) Häuser stehen auf Pfählen, damit ihre Wärme den Boden darunter nicht auftaut.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Permafrost:</strong> Taut er, sackt der Boden ab.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 TIERE UND PFLANZEN ============ -->
+<section id="leben">
+  <h2><span class="num">4</span> Tiere und Pflanzen: Leben in der Kälte</h2>
+  <p>Kälte, Wind, monatelange Dunkelheit und ein kurzer Sommer: Wer in den Polargebieten lebt, braucht besondere <strong>Anpassungen</strong>. An Land ist die Antarktis fast leer – das Leben spielt sich im Meer und an der Küste ab.</p>
+  <div class="grid">
+    <div class="card"><h4>🐻‍❄️ Eisbär (Arktis)</h4><p>Dichtes Fell und eine dicke Fettschicht halten warm. Er jagt Robben auf dem Meereis – ohne Eis findet er schwer Nahrung.</p></div>
+    <div class="card"><h4>🐧 Kaiserpinguin (Antarktis)</h4><p>Brütet mitten im antarktischen Winter auf dem Eis. Bei Sturm stehen Tausende dicht gedrängt und wechseln sich am kalten Rand ab.</p></div>
+    <div class="card"><h4>🦌 Rentier und Moschusochse</h4><p>Leben in der Tundra. Rentiere wandern weite Strecken zu neuen Weiden und scharren im Winter Flechten unter dem Schnee hervor.</p></div>
+    <div class="card"><h4>🦊 Polarfuchs</h4><p>Kleine Ohren, kurze Schnauze, dichtes Winterfell: wenig Körperoberfläche, über die Wärme verloren geht.</p></div>
+    <div class="card"><h4>🌿 Pflanzen der Tundra</h4><p>Moose, Flechten, Gräser und Zwergsträucher wachsen dicht am Boden – dort ist es wärmer und windstiller. Bäume fehlen: Der Sommer ist zu kurz, der Boden darunter gefroren.</p></div>
+    <div class="card"><h4>🌱 Pflanzen der Antarktis</h4><p>Nur <strong>zwei Blütenpflanzen</strong> wachsen dort: die Antarktische Schmiele (ein Gras) und die Antarktische Perlwurz – beide nur an der Antarktischen Halbinsel und auf vorgelagerten Inseln. Sonst gibt es Moose, Flechten und Algen.</p></div>
+  </div>
+
+  <h3>🕸️ Nahrungsnetz im Südlichen Ozean</h3>
+  <figure class="fig-m"><svg id="netz-svg" viewBox="0 0 480 300" role="img" aria-label="Nahrungsnetz im Südlichen Ozean: Algen werden von Krill gefressen. Krill wird von Fischen, Pinguinen, Robben und Bartenwalen gefressen. Fische werden von Pinguinen gefressen. Pinguine und Robben werden von Seeleoparden und Orcas gefressen."></svg>
+    <figcaption>Pfeil = „wird gefressen von“ (vereinfacht). <span class="no-print">Tippe auf ein Tier!</span></figcaption></figure>
+  <div class="info no-print" id="netz-info" aria-live="polite"><p><strong>Tippe auf ein Kästchen.</strong> Hier erscheint die Info.</p></div>
+  <ul class="print-only print-list" id="netz-print"></ul>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Tiere der Polargebiete schützen sich mit <strong>Fett</strong>, dichtem <strong>Fell oder Gefieder</strong>, kleiner Körperoberfläche, <strong>Gruppenkuscheln</strong> und <strong>Wanderungen</strong>. Grundlage des Lebens im Südlichen Ozean ist der <strong>Krill</strong>.</div>
+
+  <h3>🎯 Übung: Welche Anpassung hilft wie?</h3>
+  <p class="no-print">Wähle die passende Erklärung, dann „Prüfen“.</p>
+  <div id="ex-anp">
+    <ul class="qlist">
+      <li><span>a) Die dicke Fettschicht (Blubber) einer Robbe …</span><select class="q" data-a="hält die Wärme im Körper"><option value="">– wählen –</option><option>speichert Trinkwasser</option><option>hält die Wärme im Körper</option><option>schützt vor dem Sonnenbrand</option></select> <span class="ans">→ hält die Wärme im Körper</span></li>
+      <li><span>b) Kaiserpinguine stehen im Sturm dicht gedrängt, weil …</span><select class="q" data-a="sie sich so gegenseitig wärmen"><option value="">– wählen –</option><option>sie sich so gegenseitig wärmen</option><option>sie so schneller Fische finden</option><option>das Eis dort am dicksten ist</option></select> <span class="ans">→ sie sich so gegenseitig wärmen</span></li>
+      <li><span>c) Die kleinen Ohren des Polarfuchses …</span><select class="q" data-a="verlieren wenig Wärme"><option value="">– wählen –</option><option>hören weiter im Wind</option><option>wachsen im Winter nach</option><option>verlieren wenig Wärme</option></select> <span class="ans">→ verlieren wenig Wärme</span></li>
+      <li><span>d) Viele Tundrapflanzen wachsen dicht am Boden, weil …</span><select class="q" data-a="es dort wärmer und windstiller ist"><option value="">– wählen –</option><option>es dort wärmer und windstiller ist</option><option>sie dort mehr Regen und Licht bekommen</option><option>Tiere sie dort nicht finden</option></select> <span class="ans">→ es dort wärmer und windstiller ist</span></li>
+      <li><span>e) Rentierherden wandern weite Strecken, weil …</span><select class="q" data-a="sie neue Weideflächen erreichen"><option value="">– wählen –</option><option>ihr Fell sonst zu warm wird</option><option>sie neue Weideflächen erreichen</option><option>sie vor Eisbären und Wölfen fliehen</option></select> <span class="ans">→ sie neue Weideflächen erreichen</span></li>
+    </ul>
+    <div class="ex-ctl no-print"><button type="button" class="btn primary" id="ex-anp-check">Prüfen</button><button type="button" class="btn" id="ex-anp-reset">Zurücksetzen</button><span class="score" id="ex-anp-score" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<!-- ============ 5 MENSCHEN ============ -->
+<section id="menschen">
+  <h2><span class="num">5</span> Menschen in der Arktis</h2>
+  <p>In der Antarktis wohnt niemand dauerhaft. In der Arktis dagegen leben Menschen seit Jahrtausenden – heute in Städten, Dörfern und Siedlungen der acht Arktisstaaten.</p>
+  <div class="kpi">
+    <div><b>≈ 4 Mio.</b><span>Menschen leben in der Arktis</span></div>
+    <div><b>≈ 500 000</b><span>davon gehören indigenen Völkern an</span></div>
+    <div><b>≈ 180 000</b><span>Inuit in Alaska, Kanada, Grönland und Tschukotka (Russland)</span></div>
+    <div><b>50 000–80 000</b><span>Samen in Norwegen, Schweden, Finnland und Russland</span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>Inuit</h4><p>„Inuit“ bedeutet „Menschen“ – so nennen sie sich selbst. Die ältere Fremdbezeichnung „Eskimo“ lehnen viele Inuit ab.</p><p>Früher lebten sie vor allem von der Jagd auf Robben, Wale und Karibus und vom Fischfang. Heute wohnen die meisten in festen Häusern, gehen zur Schule und arbeiten z. B. in Verwaltung, Fischerei, Bergbau oder Tourismus. Jagd und Fischfang sind aber weiter wichtig – für die Ernährung und die eigene Kultur.</p></div>
+    <div class="card"><h4>Samen</h4><p>Die Samen leben im Norden Skandinaviens und auf der Halbinsel Kola. Ihr Gebiet heißt <strong>Sápmi</strong>. Die alte Bezeichnung „Lappen“ gilt als abwertend.</p><p>Ein Teil der Samen lebt bis heute von der <strong>Rentierhaltung</strong>, viele arbeiten in ganz anderen Berufen. Samische Sprachen werden in Schulen und Medien gepflegt.</p></div>
+  </div>
+  <div class="box"><strong class="label">⚠️ Herausforderungen heute</strong>Unsicheres, dünneres Meereis macht die Jagd gefährlicher. Tauender Permafrost beschädigt Häuser und Straßen. Bergbau, Straßen oder Windparks können Weideflächen der Rentiere zerschneiden. Die indigenen Völker sind deshalb im <strong>Arktischen Rat</strong> (gegründet 1996) als ständige Teilnehmer vertreten.</div>
+
+  <h3>🏘️ Ökumene und Anökumene</h3>
+  <div class="grid2">
+    <div class="card"><h4>Ökumene</h4><p>Der Teil der Erde, in dem Menschen <strong>dauerhaft wohnen und wirtschaften</strong>. In der Arktis sind das vor allem die Küsten und Täler, z. B. Siedlungen in Grönland, Nordnorwegen oder Alaska.</p></div>
+    <div class="card"><h4>Anökumene</h4><p>Gebiete <strong>ohne dauerhafte Besiedlung</strong> – zu kalt, zu trocken oder mit Eis bedeckt. Dazu gehören die <strong>ganze Antarktis</strong> und das Inlandeis Grönlands. Forschungsstationen ändern daran nichts: Ihre Teams wechseln regelmäßig.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>In der Arktis leben rund 4 Mio. Menschen, darunter indigene Völker wie die <strong>Inuit</strong> und die <strong>Samen</strong>. Die Antarktis gehört zur <strong>Anökumene</strong>.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf „richtig“ oder „falsch“. <span class="score" id="s-rf-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s-rf" data-labels="richtig|falsch">
+    <div class="sort-item" data-answer="richtig"><p>a) In der Arktis leben rund vier Millionen Menschen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig.</strong></div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) In der Antarktis gibt es Dörfer mit Ureinwohnern.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Die Antarktis hat keine dauerhaften Bewohner.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Die Samen leben vor allem in Grönland und Kanada.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Sie leben in Norwegen, Schweden, Finnland und Russland.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Heute wohnen die meisten Inuit in festen Häusern.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig.</strong></div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Auf dem Inlandeis Grönlands wohnt niemand dauerhaft.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Es gehört zur Anökumene.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Die Inuit leben vor allem im Norden Skandinaviens.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Dort leben die Samen. Inuit leben in Alaska, Kanada, Grönland und Tschukotka.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 NUTZUNG ============ -->
+<section id="nutzung">
+  <h2><span class="num">6</span> Rohstoffe, Nutzung und Nordostpassage</h2>
+  <p>Die Polargebiete haben ein großes <strong>Naturpotenzial</strong>: Rohstoffe unter dem Meeresboden, reiche Fischgründe, eine einzigartige Natur für Forschung und Tourismus. Weil das Meereis schrumpft, werden manche davon leichter erreichbar – in der Arktis, nicht in der Antarktis (Abschnitt 7).</p>
+  <div class="kpi">
+    <div><b>≈ 90 Mrd. Barrel</b><span>noch unentdecktes Erdöl nördlich des Polarkreises (Schätzung)</span></div>
+    <div><b>≈ 47 Billionen m³</b><span>noch unentdecktes Erdgas nördlich des Polarkreises (Schätzung)</span></div>
+    <div><b>≈ 84 %</b><span>davon liegen vermutlich unter dem Meer</span></div>
+  </div>
+  <p class="gg">Schätzung des US-Geologischen Dienstes (USGS) von 2008. Ein Barrel sind rund 159 Liter.</p>
+
+  <h3>🚢 Die Nordostpassage</h3>
+  <p>Die <strong>Nordostpassage</strong> führt vom Atlantik an der Nordküste Europas und Asiens entlang durch die <strong>Beringstraße</strong> in den Pazifik. Den Abschnitt vor der Küste Russlands nennt Russland den <strong>Nördlichen Seeweg</strong>. Für Schiffe zwischen Nordeuropa und Ostasien ist dieser Weg viel kürzer als der übliche Weg durch den Suezkanal: Ein Containerschiff von China nach Europa brauchte so nur etwa halb so lange. Befahrbar ist die Route aber nur im <strong>Sommer</strong>, oft nur mit Hilfe von Eisbrechern.</p>
+  <figure class="map"><svg id="map-route" viewBox="0 0 400 400" role="img" aria-label="Polarkarte der Arktis mit zwei Schiffsrouten: Die Nordostpassage führt von Nordeuropa entlang der Küste Sibiriens zur Beringstraße. Die Nordwestpassage führt durch die Inseln Nordkanadas zur Beringstraße."></svg>
+    <figcaption>Schema der Seewege. Orange: Nordostpassage, grau gestrichelt: Nordwestpassage. Weiß: Meereis im September (Schema).</figcaption></figure>
+
+  <div class="grid2">
+    <div class="card"><h4>👍 Chancen</h4><ul><li>kürzere Seewege, weniger Zeit und Treibstoff</li><li>Arbeitsplätze in Häfen, Bergbau und Tourismus</li><li>Einnahmen für abgelegene Orte</li></ul></div>
+    <div class="card"><h4>👎 Risiken</h4><ul><li>Ölunfälle lassen sich im Eis kaum beseitigen</li><li>Lärm und Abgase stören Wale, Robben und Vögel</li><li>Ruß aus Abgasen schwärzt das Eis, das dann schneller schmilzt</li><li>Konflikte um Gebiete und Rohstoffe</li></ul></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Das Naturpotenzial der Arktis ist groß: Erdöl, Erdgas, Fisch, neue Seewege wie die <strong>Nordostpassage</strong>. Seine Nutzung bringt Chancen, gefährdet aber eine empfindliche Natur – das <strong>Naturpotenzial ist in Gefahr</strong>.</div>
+
+  <h3>🎯 Übung: Chance oder Risiko?</h3>
+  <p class="no-print">Tippe bei jeder Folge auf „Chance“ oder „Risiko“. <span class="score" id="s-cr-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s-cr" data-labels="Chance|Risiko">
+    <div class="sort-item" data-answer="Chance"><p>a) Schiffe von Europa nach Ostasien sparen Zeit und Treibstoff.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Chance</strong> für Reedereien und den Handel.</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>b) Bei einem Unfall läuft Öl aus und verteilt sich unter dem Eis.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Risiko:</strong> Öl im Eis ist kaum zu beseitigen.</div></div>
+    <div class="sort-item" data-answer="Chance"><p>c) An der Küste Sibiriens entstehen neue Häfen und Arbeitsplätze.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Chance</strong> für die Menschen vor Ort.</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>d) Mehr Schiffslärm stört Wale bei der Verständigung.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Risiko</strong> für die Tierwelt.</div></div>
+    <div class="sort-item" data-answer="Risiko"><p>e) Ruß aus Schiffsabgasen legt sich als dunkler Film auf das Eis.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Risiko:</strong> Dunkles Eis nimmt mehr Sonnenwärme auf und schmilzt schneller.</div></div>
+    <div class="sort-item" data-answer="Chance"><p>f) Besucher von Kreuzfahrtschiffen kaufen in abgelegenen Orten ein.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Chance</strong> – aber nur mit Regeln, damit die Natur geschützt bleibt.</div></div>
+  </div>
+</section>
+
+<!-- ============ 7 SCHUTZ ============ -->
+<section id="schutz">
+  <h2><span class="num">7</span> Antarktisvertrag und Forschung</h2>
+  <p>Die Antarktis gehört keinem Staat allein. Damit dort kein Streit und kein Wettlauf um Rohstoffe ausbricht, haben Staaten einen besonderen Vertrag geschlossen.</p>
+  <ul class="tl">
+    <li><b>1957/58</b> – Internationales Geophysikalisches Jahr: Forschende aus vielen Ländern arbeiten gemeinsam in der Antarktis.</li>
+    <li><b>1. Dezember 1959</b> – 12 Staaten unterzeichnen in Washington den <strong>Antarktisvertrag</strong>; in Kraft seit 1961.</li>
+    <li><b>4. Oktober 1991</b> – In Madrid wird das <strong>Umweltschutzprotokoll</strong> unterzeichnet; in Kraft seit 1998.</li>
+    <li><b>2009</b> – Die deutsche <strong>Neumayer-Station III</strong> geht in Betrieb.</li>
+    <li><b>heute</b> – 58 Staaten gehören dem Antarktisvertrag an.</li>
+  </ul>
+  <div class="grid">
+    <div class="card"><h4>📜 Antarktisvertrag</h4><ul><li>Die Antarktis darf <strong>nur friedlich</strong> genutzt werden.</li><li><strong>Forschung ist frei</strong>, Staaten arbeiten zusammen.</li><li><strong>Gebietsansprüche ruhen:</strong> Sieben Staaten beanspruchen Teile – keine neuen Ansprüche sind erlaubt.</li></ul></div>
+    <div class="card"><h4>🌿 Umweltschutzprotokoll</h4><ul><li>Die Antarktis ist ein „Naturreservat, das dem Frieden und der Wissenschaft gewidmet ist“.</li><li><strong>Bergbau ist verboten</strong> – also auch die Suche nach Erdöl, außer für die Forschung.</li></ul></div>
+    <div class="card"><h4>🧭 Und die Arktis?</h4><p>Für die Arktis gibt es keinen solchen Vertrag. Land und Küstengewässer gehören den Arktisstaaten. Sie beraten sich im <strong>Arktischen Rat</strong>.</p></div>
+  </div>
+
+  <h3>🔬 Die Neumayer-Station III</h3>
+  <p>Das <strong>Alfred-Wegener-Institut (AWI)</strong> aus Bremerhaven betreibt die Station auf dem <strong>Ekström-Schelfeis</strong> am östlichen Weddellmeer (rund 70° S, 8° W). Sie ist ganzjährig besetzt: Im Winter lebt dort meist ein Team aus neun Personen, im Sommer gibt es Platz für 50. Gemessen werden unter anderem Wetter, Luftchemie, Erdbeben und das Erdmagnetfeld.</p>
+  <figure class="fig-l"><svg id="neu-svg" viewBox="0 0 480 240" role="img" aria-label="Schema der Neumayer-Station III: Ein zweistöckiges Gebäude steht auf einer Plattform mit hydraulischen Stützen über der Schneeoberfläche. Darunter im Schnee eine Garage. Das Schelfeis schwimmt auf dem Meer und reicht weit unter den Meeresspiegel."></svg>
+    <figcaption>Schema, nicht maßstabsgerecht. <span class="no-print">Tippe auf die Beschriftungen!</span></figcaption></figure>
+  <div class="info no-print" id="neu-info" aria-live="polite"><p><strong>Tippe auf eine Beschriftung.</strong> Hier erscheint die Info.</p></div>
+  <ul class="print-only print-list" id="neu-print"></ul>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der <strong>Antarktisvertrag</strong> (1959) erlaubt nur friedliche Nutzung und freie Forschung; das <strong>Umweltschutzprotokoll</strong> (1991) verbietet den Bergbau. Deutschland forscht auf der <strong>Neumayer-Station III</strong>.</div>
+
+  <h3>🎯 Übung: Lückentext</h3>
+  <p class="no-print">Wähle das passende Wort, dann „Prüfen“.</p>
+  <div id="ex-vertrag" class="gap-text">
+    Der Antarktisvertrag wurde <select class="q" data-a="1959"><option value="">–</option><option>1989</option><option>1959</option><option>1919</option></select><span class="ans">1959</span> in Washington unterzeichnet.
+    Die Antarktis darf nur <select class="q" data-a="friedlich"><option value="">–</option><option>friedlich</option><option>militärisch</option><option>für Bergbau</option></select><span class="ans">friedlich</span> genutzt werden.
+    Die Forschung ist <select class="q" data-a="für alle frei"><option value="">–</option><option>streng verboten</option><option>nur Militärs erlaubt</option><option>für alle frei</option></select><span class="ans">für alle frei</span>.
+    Gebietsansprüche der Staaten <select class="q" data-a="ruhen"><option value="">–</option><option>wachsen</option><option>gelten</option><option>ruhen</option></select><span class="ans">ruhen</span>.
+    Das Umweltschutzprotokoll verbietet den <select class="q" data-a="Bergbau"><option value="">–</option><option>Bergbau</option><option>Tourismus</option><option>Schiffsverkehr</option></select><span class="ans">Bergbau</span>.
+    Die Neumayer-Station III steht auf <select class="q" data-a="hydraulischen Stützen"><option value="">–</option><option>einem Felsen</option><option>hydraulischen Stützen</option><option>Kufen aus Holz</option></select><span class="ans">hydraulischen Stützen</span>.
+    <div class="ex-ctl no-print"><button type="button" class="btn primary" id="ex-vertrag-check">Prüfen</button><button type="button" class="btn" id="ex-vertrag-reset">Zurücksetzen</button><span class="score" id="ex-vertrag-score" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<!-- ============ 8 KLIMAWANDEL ============ -->
+<section id="klima">
+  <h2><span class="num">8</span> Klimawandel in den Polargebieten</h2>
+  <p>Wie der Klimawandel entsteht und was er weltweit bewirkt, lernst du auf der Seite <a href="../globaler-wandel/">Globaler Wandel</a>. Hier geht es darum, was er in den Polargebieten verändert. Die <strong>Arktis</strong> hat sich seit 1979 <strong>fast viermal so schnell erwärmt</strong> wie die Erde im Mittel.</p>
+
+  <h3>📉 Meereis der Arktis im September 1979 bis 2026</h3>
+  <figure class="fig-m"><svg id="ice-svg" viewBox="0 0 480 270" role="img" aria-label="Säulendiagramm: Fläche des arktischen Meereises im September, Monatsmittel 1979 bis 2026. Die Werte sinken von rund 7 Millionen Quadratkilometern um 1980 auf rund 4 bis 5 Millionen Quadratkilometer seit 2007. Tiefster Wert 2012 mit 3,6 Millionen Quadratkilometern."></svg>
+    <figcaption>Monatsmittel im September in Mio. km² (NSIDC Sea Ice Index). Gestrichelt: Mittel 1979–1988 und 2017–2026. <span class="no-print">Tippe auf eine Säule oder nutze den Schieber.</span></figcaption></figure>
+  <div class="yr no-print"><label class="a-lbl" for="ice-year">Jahr</label><input type="range" id="ice-year" min="1979" max="2026" step="1" value="2026"></div>
+  <div class="info no-print" id="ice-info" aria-live="polite"><p><strong>Wähle ein Jahr.</strong></p></div>
+  <p>Im Mittel der Jahre 1979–1988 bedeckte das Meereis im September rund <strong>7,2 Mio. km²</strong>, im Mittel 2017–2026 nur noch rund <strong>4,6 Mio. km²</strong> – gut ein Drittel weniger. Seit 2007 schwanken die Werte stark; den tiefsten Wert gab es 2012.</p>
+
+  <h3>🕸️ Beziehungsgeflecht: Was hängt womit zusammen?</h3>
+  <figure class="fig-l"><svg id="netz2-svg" viewBox="0 0 480 330" role="img" aria-label="Beziehungsgeflecht mit acht Kästchen. Treibhausgase führen zur Erwärmung der Arktis. Die Erwärmung lässt Meereis, Landeis und Permafrost schmelzen. Schmelzendes Meereis legt dunkles Meer frei, das mehr Wärme aufnimmt – die Erwärmung verstärkt sich. Tauender Permafrost setzt Gase frei, die zu mehr Treibhausgasen führen. Schmelzendes Meereis macht Schiffswege und Rohstoffe frei, deren Nutzung wieder Treibhausgase erzeugt."></svg>
+    <figcaption>Türkis: Geofaktoren (Natur), orange: Humanfaktoren (Mensch). Pfeil = „führt zu“. <span class="no-print">Tippe auf ein Kästchen!</span></figcaption></figure>
+  <div class="info no-print" id="netz2-info" aria-live="polite"><p><strong>Tippe auf ein Kästchen.</strong> Hier erscheint die Erklärung.</p></div>
+  <ul class="print-only print-list" id="netz2-print"></ul>
+  <div class="box tipp"><strong class="label">💡 Die Eis-Albedo-Rückkopplung</strong>Helles Eis wirft den größten Teil des Sonnenlichts zurück (hohe <strong>Albedo</strong>). Dunkles Meerwasser nimmt das meiste auf. Schmilzt Meereis, wird mehr Sonnenwärme aufgenommen, es wird noch wärmer, noch mehr Eis schmilzt – ein sich selbst verstärkender Kreislauf.</div>
+
+  <h3>🙋 Was kann man tun?</h3>
+  <div class="grid">
+    <div class="card"><h4>🌍 Staaten</h4><p>Treibhausgase senken (Klimaschutzabkommen), Schutzgebiete und strenge Regeln für Schiffe, Bohrungen und Fischerei in der Arktis.</p></div>
+    <div class="card"><h4>🔬 Forschung</h4><p>Messen, wie schnell sich Eis, Meer und Luft verändern – damit Entscheidungen auf Fakten beruhen.</p></div>
+    <div class="card"><h4>🧍 Du selbst</h4><p>Energie sparen, Bus, Bahn und Rad nutzen, weniger wegwerfen. Schätze ehrlich ein: Was davon tust du schon, was könntest du ändern? Mehr dazu auf <a href="../globaler-wandel/">Globaler Wandel</a>.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Arktis erwärmt sich besonders schnell. Schrumpfendes Meereis, tauender Permafrost und schmelzendes Landeis hängen zusammen und <strong>verstärken</strong> sich teilweise gegenseitig (Eis-Albedo-Rückkopplung).</div>
+
+  <h3>🎯 Übung: Ergänze die Wirkungskette</h3>
+  <p class="no-print">Wähle die passende Fortsetzung, dann „Prüfen“.</p>
+  <div id="ex-kette">
+    <ul class="qlist">
+      <li><span>a) Die Luft über der Arktis wird wärmer. Das Meereis …</span><select class="q" data-a="schmilzt früher und gefriert später"><option value="">– wählen –</option><option>wächst im Sommer und schrumpft im Winter</option><option>schmilzt früher und gefriert später</option><option>bleibt das ganze Jahr gleich groß</option></select> <span class="ans">→ schmilzt früher und gefriert später</span></li>
+      <li><span>b) Statt hellem Eis liegt dunkles Meerwasser frei. Es …</span><select class="q" data-a="nimmt mehr Sonnenwärme auf"><option value="">– wählen –</option><option>wirft mehr Sonnenlicht zurück</option><option>kühlt die Luft stärker ab</option><option>nimmt mehr Sonnenwärme auf</option></select> <span class="ans">→ nimmt mehr Sonnenwärme auf</span></li>
+      <li><span>c) Dadurch wird es in der Arktis …</span><select class="q" data-a="noch wärmer"><option value="">– wählen –</option><option>noch wärmer</option><option>wieder kälter</option><option>genauso warm</option></select> <span class="ans">→ noch wärmer</span></li>
+      <li><span>d) Taut der Permafrost, setzen Mikroorganismen im Boden … frei.</span><select class="q" data-a="Treibhausgase wie CO₂ und Methan"><option value="">– wählen –</option><option>Treibhausgase wie CO₂ und Methan</option><option>Sauerstoff und Stickstoff</option><option>Salz und Mineralien</option></select> <span class="ans">→ Treibhausgase wie CO₂ und Methan</span></li>
+      <li><span>e) Schmilzt Landeis in Grönland und der Antarktis, …</span><select class="q" data-a="steigt der Meeresspiegel"><option value="">– wählen –</option><option>sinkt der Meeresspiegel</option><option>bleibt der Meeresspiegel gleich</option><option>steigt der Meeresspiegel</option></select> <span class="ans">→ steigt der Meeresspiegel</span></li>
+      <li><span>f) Eisbären finden schwerer Nahrung, weil …</span><select class="q" data-a="ihr Jagdeis früher aufbricht"><option value="">– wählen –</option><option>die Robben nach Süden ziehen</option><option>ihr Jagdeis früher aufbricht</option><option>es zu viele Fische gibt</option></select> <span class="ans">→ ihr Jagdeis früher aufbricht</span></li>
+    </ul>
+    <div class="ex-ctl no-print"><button type="button" class="btn primary" id="ex-kette-check">Prüfen</button><button type="button" class="btn" id="ex-kette-reset">Zurücksetzen</button><span class="score" id="ex-kette-score" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<!-- ============ 9 RAUMANALYSE ============ -->
+<section id="analyse">
+  <h2><span class="num">9</span> System Erde und Raumanalyse</h2>
+  <p>Das Beziehungsgeflecht aus Abschnitt 8 zeigt: Alles hängt mit allem zusammen. Geografen sprechen vom <strong>System Erde</strong> oder vom <strong>Mensch-Umwelt-System</strong>. Darin wirken <strong>Geofaktoren</strong> aus der Natur und <strong>Humanfaktoren</strong> des Menschen aufeinander ein.</p>
+  <div class="grid2">
+    <div class="card" style="border-color:var(--geo)"><h4>🌍 Geofaktoren (Natur)</h4><p>Klima, Relief, Gestein und Boden, Wasser und Eis, Pflanzen, Tiere – z. B. Polarnacht, Permafrost, Meeresströmungen, Tundra.</p></div>
+    <div class="card" style="border-color:var(--hum)"><h4>🏭 Humanfaktoren (Mensch)</h4><p>Siedlung, Wirtschaft, Verkehr, Politik – z. B. Fischfang, Bohrinseln, Schiffsverkehr, der Antarktisvertrag.</p></div>
+  </div>
+
+  <h3>🔍 So gehst du bei einer Raumanalyse vor</h3>
+  <p>Der Lehrplan verlangt eine Raumanalyse unter einer <strong>selbst gewählten Fragestellung</strong>. Ein Beispiel: <em>„Ist das Naturpotenzial der Arktis in Gefahr?“</em></p>
+  <ol class="steps">
+    <li><strong>Fragestellung</strong> formulieren und eingrenzen: Welcher Raum, welche Zeit, welches Problem?</li>
+    <li><strong>Vermutungen</strong> (Hypothesen) aufstellen: z. B. „Das Meereis schrumpft, und dadurch nimmt die Nutzung zu.“</li>
+    <li><strong>Material</strong> suchen und auswerten: Karten, Satellitenbilder, digitale Geoportale oder ein GIS, Diagramme (z. B. die Meereisdaten in Abschnitt 8), Texte.</li>
+    <li><strong>Geo- und Humanfaktoren</strong> ordnen und ihre Wechselwirkungen in einem Beziehungsgeflecht darstellen.</li>
+    <li><strong>Ergebnis</strong> darstellen (Plakat, Präsentation, Karte) und die Frage beantworten: Welche Vermutungen stimmen?</li>
+    <li>Den <strong>Weg der Erkenntnis</strong> beschreiben und bewerten: Welche Quellen waren gut, was fehlt noch, was kann man tun?</li>
+  </ol>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Erde ist ein <strong>System</strong>, in dem Geo- und Humanfaktoren zusammenwirken. Eine <strong>Raumanalyse</strong> beginnt mit einer Frage, wertet Material aus, stellt Zusammenhänge dar und beantwortet die Frage.</div>
+
+  <h3>🎯 Übung: Geofaktor oder Humanfaktor?</h3>
+  <p class="no-print">Tippe bei jedem Begriff auf die passende Gruppe. <span class="score" id="s-faktor-score" aria-live="polite"></span></p>
+  <div class="sorter" id="s-faktor" data-labels="Geofaktor|Humanfaktor">
+    <div class="sort-item" data-answer="Geofaktor"><p>a) Polarnacht im Winter</p><div class="sort-btns no-print"></div><div class="sol"><strong>Geofaktor:</strong> Folge der Erdachsenneigung.</div></div>
+    <div class="sort-item" data-answer="Geofaktor"><p>b) Permafrostboden in Sibirien</p><div class="sort-btns no-print"></div><div class="sol"><strong>Geofaktor:</strong> Boden und Klima.</div></div>
+    <div class="sort-item" data-answer="Humanfaktor"><p>c) Fischfangflotten in der Barentssee</p><div class="sort-btns no-print"></div><div class="sol"><strong>Humanfaktor:</strong> Wirtschaft.</div></div>
+    <div class="sort-item" data-answer="Humanfaktor"><p>d) eine Bohrinsel für Erdgas</p><div class="sort-btns no-print"></div><div class="sol"><strong>Humanfaktor:</strong> Wirtschaft und Technik.</div></div>
+    <div class="sort-item" data-answer="Geofaktor"><p>e) der warme Nordatlantikstrom vor Norwegen</p><div class="sort-btns no-print"></div><div class="sol"><strong>Geofaktor:</strong> eine Meeresströmung.</div></div>
+    <div class="sort-item" data-answer="Humanfaktor"><p>f) der Antarktisvertrag</p><div class="sort-btns no-print"></div><div class="sol"><strong>Humanfaktor:</strong> Politik.</div></div>
+    <div class="sort-item" data-answer="Geofaktor"><p>g) die baumlose Tundra mit Moosen und Flechten</p><div class="sort-btns no-print"></div><div class="sol"><strong>Geofaktor:</strong> Pflanzenwelt.</div></div>
+  </div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <details><summary>1. Vergleiche Arktis und Antarktis nach Lage, Eis und Klima.</summary>
+    <div class="loesung"><strong>Lage:</strong> Die Arktis ist ein Meer (Nordpolarmeer), fast ganz von Kontinenten umschlossen; die Antarktis ist ein Kontinent, ringsum vom Südlichen Ozean umgeben. <strong>Eis:</strong> In der Arktis vor allem Meereis (wenige Meter dick), dazu der Eisschild Grönlands; in der Antarktis ein Eisschild auf Land, bis knapp 4,9 km dick. <strong>Klima:</strong> Beide gehören zur polaren Klimazone; die Antarktis ist kälter, weil sie hoch liegt und von Eis bedeckt ist (Rekord −89,2 °C).</div></details>
+
+  <details><summary>2. Erkläre Polartag und Polarnacht mithilfe der Neigung der Erdachse.</summary>
+    <div class="loesung">Die Erdachse ist um rund 23,5° geneigt und zeigt immer in dieselbe Richtung. Im Juni ist die Nordhalbkugel zur Sonne geneigt: Das Licht reicht 23,5° über den Nordpol hinaus, alles nördlich des Polarkreises (66,5° N) bleibt bei einer ganzen Drehung im Licht – Polartag. Gleichzeitig liegt alles südlich von 66,5° S im Schatten – Polarnacht. Im Dezember ist es umgekehrt.</div></details>
+
+  <details><summary>3. Erkläre den Unterschied zwischen Meereis und Landeis und was beim Schmelzen mit dem Meeresspiegel passiert.</summary>
+    <div class="loesung">Meereis ist gefrorenes Meerwasser und schwimmt schon im Meer – schmilzt es, steigt der Meeresspiegel kaum. Landeis (Eisschild, Gletscher, Schelfeis, Eisberg) ist an Land aus Schnee entstanden und besteht aus Süßwasser. Schmilzt Eis, das auf dem Land liegt, fließt zusätzliches Wasser ins Meer und der Meeresspiegel steigt (Antarktis rund 58 m, Grönland rund 7 m, wenn alles schmölze).</div></details>
+
+  <details><summary>4. Beschreibe Permafrost und nenne zwei Folgen, wenn er auftaut.</summary>
+    <div class="loesung">Permafrost ist Boden, der mindestens zwei Jahre lang höchstens 0 °C hat; im Sommer taut nur die Auftauschicht. Taut er tiefer auf, wird der Boden weich und sackt ab: Häuser, Straßen und Rohrleitungen bekommen Schäden. Außerdem setzen Mikroorganismen Treibhausgase wie CO₂ und Methan frei, die den Klimawandel verstärken.</div></details>
+
+  <details><summary>5. Erläutere zwei Anpassungen von Tieren an die Kälte.</summary>
+    <div class="loesung">Z. B.: Robben und Eisbären haben eine dicke Fettschicht, die die Körperwärme hält. Kaiserpinguine stehen im Sturm dicht gedrängt und wärmen sich gegenseitig. Der Polarfuchs hat kleine Ohren und verliert so wenig Wärme. Rentiere wandern zu neuen Weiden.</div></details>
+
+  <details><summary>6. Beschreibe das Leben der Inuit früher und heute.</summary>
+    <div class="loesung">Früher lebten die Inuit vor allem von der Jagd auf Robben, Wale und Karibus und vom Fischfang. Heute wohnen die meisten in festen Häusern, gehen zur Schule und arbeiten in Berufen wie Verwaltung, Fischerei, Bergbau oder Tourismus. Jagd und Fischfang bleiben für Ernährung und Kultur wichtig. Probleme: unsicheres Meereis, tauender Permafrost.</div></details>
+
+  <details><summary>7. Erläutere je zwei Chancen und Risiken der Nordostpassage.</summary>
+    <div class="loesung"><strong>Chancen:</strong> kürzerer Seeweg zwischen Nordeuropa und Ostasien, weniger Zeit und Treibstoff; neue Häfen und Arbeitsplätze. <strong>Risiken:</strong> Ölunfälle sind im Eis kaum zu beseitigen; Lärm, Abgase und Ruß schaden Tieren und lassen das Eis schneller schmelzen. Außerdem ist der Weg nur im Sommer befahrbar.</div></details>
+
+  <details><summary>8. Nenne die wichtigsten Regeln des Antarktisvertrags und des Umweltschutzprotokolls.</summary>
+    <div class="loesung">Antarktisvertrag (1959): nur friedliche Nutzung, Freiheit der Forschung und Zusammenarbeit, Gebietsansprüche ruhen (keine neuen Ansprüche). Umweltschutzprotokoll (1991, in Kraft 1998): Die Antarktis ist ein Naturreservat für Frieden und Wissenschaft, Bergbau ist verboten.</div></details>
+
+  <details><summary>9. Erkläre die Eis-Albedo-Rückkopplung.</summary>
+    <div class="loesung">Helles Eis wirft viel Sonnenlicht zurück, dunkles Meer nimmt viel davon auf. Wird es wärmer, schmilzt Meereis und dunkles Wasser liegt frei. Das Wasser nimmt mehr Wärme auf, es wird noch wärmer, und noch mehr Eis schmilzt. Die Erwärmung verstärkt sich selbst.</div></details>
+
+  <details><summary>10. Erkläre die Begriffe Ökumene und Anökumene an Beispielen aus den Polargebieten.</summary>
+    <div class="loesung">Ökumene: dauerhaft bewohnter und genutzter Raum, z. B. Küstensiedlungen in Grönland, Nordnorwegen oder Alaska. Anökumene: Raum ohne dauerhafte Besiedlung, z. B. die ganze Antarktis oder das Inlandeis Grönlands – dort gibt es höchstens Forschungsstationen mit wechselnden Teams.</div></details>
+
+  <details><summary>11. Beschreibe, wie du eine Raumanalyse zur Frage „Ist das Naturpotenzial der Arktis in Gefahr?“ planst.</summary>
+    <div class="loesung">1. Frage eingrenzen (Raum, Zeit). 2. Vermutungen aufstellen, z. B. „Weniger Meereis führt zu mehr Schiffsverkehr und Bohrungen.“ 3. Material auswerten: Karten, Satellitenbilder, Meereisdaten, Texte. 4. Geo- und Humanfaktoren in einem Beziehungsgeflecht ordnen. 5. Ergebnis darstellen und die Frage beantworten. 6. Den Weg und die Quellen bewerten, Handlungsmöglichkeiten nennen.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Arktis und Antarktis auf einer Polarkarte zeigen und mit Breitenkreisen und Polarkreis einordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Arktis und Antarktis nach Lage, Eis, Klima, Tieren und Menschen vergleichen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Begriffe polare Klimazone und Landschaft erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Polartag und Polarnacht mit der Neigung der Erdachse erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Landeis, Meereis und Permafrost unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, welches Eis beim Schmelzen den Meeresspiegel hebt.</label></li>
+    <li><label><input type="checkbox"> Ich kann Anpassungen von Tieren und Pflanzen an die Kälte beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Leben der Inuit und der Samen beschreiben und respektvoll darüber sprechen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Ökumene und Anökumene an Beispielen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Chancen und Risiken der Nordostpassage und der Rohstoffnutzung bewerten.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Regeln des Antarktisvertrags und des Umweltschutzprotokolls nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein Diagramm zum Meereis auswerten und die Eis-Albedo-Rückkopplung erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Geo- und Humanfaktoren in einem Beziehungsgeflecht darstellen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Schritte einer Raumanalyse beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann einschätzen, was ich selbst zum Schutz des Klimas beitragen kann.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 12.12.2026. Zahlen sind gerundet.</p>
+  <ul class="quellen">
+    <li>Antarktisvertrag (Unterzeichnung, Inhalt, 58 Vertragsstaaten): Sekretariat des Antarktisvertrags: <a href="https://www.ats.aq/e/antarctictreaty.html">ats.aq/e/antarctictreaty.html</a>; Umweltschutzprotokoll: <a href="https://www.ats.aq/e/protocol.html">ats.aq/e/protocol.html</a></li>
+    <li>Neumayer-Station III (Lage, Bauweise, Überwinterungsteam): Alfred-Wegener-Institut: <a href="https://www.awi.de/en/fleet-stations/stations/neumayer-station-iii.html">awi.de/…/neumayer-station-iii.html</a> und <a href="https://www.awi.de/en/about-us/service/press/single-view/10-jahre-neumayer-station-iii.html">awi.de/…/10-jahre-neumayer-station-iii.html</a></li>
+    <li>Eisschilde (Fläche, Dicke, Meeresspiegel, Süßwasser): NSIDC: <a href="https://nsidc.org/learn/parts-cryosphere/ice-sheets/ice-sheet-quick-facts">nsidc.org/…/ice-sheet-quick-facts</a>; Meereis: <a href="https://nsidc.org/learn/parts-cryosphere/sea-ice/quick-facts-about-sea-ice">nsidc.org/…/quick-facts-about-sea-ice</a>; Permafrost: <a href="https://nsidc.org/learn/parts-cryosphere/frozen-ground-permafrost">nsidc.org/…/frozen-ground-permafrost</a></li>
+    <li>Meereisfläche, Monatsmittel 1979–2026: NSIDC Sea Ice Index (G02135, Version 4): <a href="https://noaadata.apps.nsidc.org/NOAA/G02135/">noaadata.apps.nsidc.org/NOAA/G02135/</a></li>
+    <li>Kältester gemessener Wert: Weltorganisation für Meteorologie (WMO): <a href="https://wmo.int/asu-map?map=Temp_020">wmo.int/asu-map?map=Temp_020</a></li>
+    <li>Bevölkerung der Arktis und indigene Völker, Arktischer Rat: <a href="https://arctic-council.org/about/">arctic-council.org/about</a>; Samen: <a href="https://arctic-council.org/about/permanent-participants/">arctic-council.org/about/permanent-participants</a>; Inuit: Inuit Circumpolar Council: <a href="https://www.inuitcircumpolar.com/">inuitcircumpolar.com</a></li>
+    <li>Erdöl und Erdgas nördlich des Polarkreises: USGS Fact Sheet 2008-3049: <a href="https://pubs.usgs.gov/fs/2008/3049/">pubs.usgs.gov/fs/2008/3049</a></li>
+    <li>Arktische Seewege: Germany Trade &amp; Invest (13.03.2026): <a href="https://www.gtai.de/de/trade/groenland/branchen/arktische-schiffsrouten-1978396">gtai.de/…/arktische-schiffsrouten-1978396</a>; Nördlicher Seeweg: Arctic Council, Arctic Marine Shipping Assessment 2009, S. 27: <a href="https://www.arctic.gov/uploads/assets/AMSA_2009_Report_2nd_print.pdf">arctic.gov/…/AMSA_2009_Report_2nd_print.pdf</a></li>
+    <li>Erwärmung der Arktis: Rantanen u. a. (2022): The Arctic has warmed nearly four times faster than the globe since 1979, Communications Earth &amp; Environment 3, 168: <a href="https://www.nature.com/articles/s43247-022-00498-3">nature.com/articles/s43247-022-00498-3</a></li>
+    <li>Blütenpflanzen der Antarktis: Eos (AGU): <a href="https://eos.org/articles/antarcticas-only-flowering-plants-take-opposite-paths-under-experimental-warming">eos.org/…/antarcticas-only-flowering-plants…</a></li>
+    <li>Küstenlinien und Schelfeis der Karten, vereinfacht: Natural Earth 1:50 Mio. (gemeinfrei): <a href="https://www.naturalearthdata.com">naturalearthdata.com</a></li>
+    <li>Lehrplan: Fachlehrplan Sekundarschule Geographie Sachsen-Anhalt (2019), Schuljahrgänge 9/10, S. 21: <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_geo_01_08_2019.pdf">bildung-lsa.de/…/lp_sks_geo_01_08_2019.pdf</a></li>
+  </ul>
+</section>
+
+<!-- ============ HINWEIS ============ -->
+<section id="hinweis">
+  <h2><span class="num">ℹ️</span> Hinweis zu Karten und Zahlen</h2>
+  <p class="gg">Die Polarkarten sind vereinfacht; Meereisränder und Seewege sind nur Schemata. Querschnitte und Station sind nicht maßstabsgerecht. Als Arktis gilt auf dieser Seite das Gebiet nördlich des Polarkreises; manche Bücher grenzen sie anders ab, z. B. mit der Baumgrenze oder der 10-°C-Linie des wärmsten Monats. Zahlen sind gerundet und können sich in verschiedenen Büchern leicht unterscheiden – in der Arbeit zählt die Größenordnung.</p>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Geografie</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  /* POLAR-START */
+var POLAR = {"n":"M216.8 242.4L220.6 244.4L219.5 247.0L219.2 245.9L217.9 246.9L215.9 243.2L216.8 242.4ZM229.8 333.6L229.0 337.9L226.1 334.6L227.4 333.4L228.1 334.3L228.7 332.5L229.8 333.6ZM55.8 277.3L54.6 273.9L55.2 269.1L56.6 273.5L55.8 277.3ZM45.7 285.2L45.6 286.5L48.2 286.6L47.6 288.5L45.1 287.0L44.4 284.7L50.4 284.9L47.8 286.1L45.7 285.2ZM141.4 85.4L139.5 85.3L141.8 80.5L144.3 82.3L143.5 83.6L142.0 82.8L143.3 84.6L141.4 85.4ZM102.4 107.2L97.7 107.3L98.4 106.5L96.5 106.9L95.2 105.5L101.0 105.5L100.7 106.6L101.6 105.9L102.4 107.2ZM111.3 109.0L109.5 109.6L107.9 108.1L109.4 106.5L111.5 106.8L111.3 109.0ZM43.7 276.8L46.1 281.8L43.8 281.2L43.1 277.7L43.6 275.0L45.6 275.3L43.7 276.8ZM235.5 195.9L238.6 195.1L239.9 197.5L238.6 199.0L236.5 198.3L234.8 196.9L235.5 195.9ZM239.0 194.7L240.6 194.5L239.3 194.1L240.3 192.9L243.5 192.4L244.4 193.4L242.0 197.7L239.5 196.6L239.0 194.7ZM241.9 190.4L243.6 190.4L242.1 189.6L244.4 187.9L247.4 192.1L241.7 191.4L241.9 190.4ZM236.4 156.5L236.3 155.4L234.5 156.6L232.9 152.4L235.1 151.6L235.0 154.7L236.1 151.9L238.9 154.1L240.2 153.6L240.1 157.1L237.0 158.6L236.4 156.5ZM251.0 220.8L251.6 228.2L255.8 236.3L254.1 238.9L252.4 238.4L251.5 234.6L249.2 233.4L248.4 229.2L249.2 223.5L248.1 219.8L249.6 219.1L251.0 220.8ZM254.9 238.0L256.0 237.2L259.4 241.1L265.2 242.1L261.4 245.6L261.2 244.2L259.3 244.0L257.5 245.7L253.9 240.2L254.9 238.0ZM286.2 86.6L291.7 77.0L295.6 65.0L295.7 68.0L298.0 69.5L302.8 65.8L303.6 59.5L304.8 58.7L303.9 60.7L305.2 62.5L308.4 60.9L295.1 77.4L293.6 81.6L290.6 84.7L289.0 84.0L287.3 86.9L286.2 86.6ZM308.3 51.9L306.5 49.6L303.8 49.7L305.9 47.9L306.2 46.4L304.7 45.7L310.9 47.6L314.9 46.2L317.2 50.8L320.0 51.9L320.8 53.6L321.8 52.6L320.4 50.5L323.4 52.9L322.3 55.0L319.1 56.1L316.7 54.0L310.6 60.1L308.3 51.9ZM213.9 236.4L215.1 236.8L214.9 235.1L215.4 236.1L217.8 235.1L218.3 238.2L217.5 239.5L214.5 239.5L214.6 238.3L212.1 237.5L212.9 235.9L213.9 236.4ZM211.7 238.7L216.4 241.9L215.3 242.9L215.4 251.4L212.1 248.5L214.1 246.3L211.9 247.4L211.3 246.5L213.6 244.5L213.1 243.4L212.3 244.4L211.4 243.6L210.7 245.8L207.8 241.2L209.6 239.4L209.1 240.7L210.3 241.4L210.3 239.5L212.4 242.3L211.7 238.7ZM136.2 248.6L135.8 250.3L133.2 249.3L133.6 246.6L136.0 245.9L136.2 248.6ZM74.6 104.8L70.7 107.9L61.0 108.6L65.1 105.1L66.1 106.9L66.3 104.6L69.5 103.3L69.7 104.9L74.1 102.1L74.9 104.1L76.7 102.5L74.6 104.8ZM193.2 325.8L190.6 329.4L196.0 330.0L192.2 334.3L193.7 334.8L191.0 335.3L196.0 337.7L197.0 341.2L199.8 343.5L200.3 345.6L198.3 345.1L200.7 346.7L200.1 348.4L204.3 348.9L204.2 351.5L201.1 354.1L203.8 355.2L200.6 356.9L191.8 356.9L189.8 358.7L184.3 359.0L188.7 354.8L191.5 354.9L193.5 352.9L191.1 354.2L186.2 352.4L189.6 349.5L189.4 348.0L187.9 348.3L189.0 347.0L193.0 346.6L192.8 343.1L191.1 341.5L192.6 340.0L187.9 340.7L189.1 335.8L188.7 334.9L187.6 335.9L188.0 334.7L186.2 338.0L188.0 332.4L185.8 332.4L189.0 325.3L193.2 325.8ZM182.5 338.7L185.1 338.3L186.5 341.4L184.1 343.2L183.4 350.1L173.7 351.8L174.6 350.4L172.6 350.3L173.9 349.2L172.8 348.7L177.2 347.5L174.2 347.5L177.2 345.4L174.4 344.1L175.9 342.8L174.9 340.9L178.7 341.4L179.9 338.0L181.5 337.7L181.3 338.9L182.4 337.4L182.5 338.7ZM199.7 115.8L192.8 111.0L190.2 105.4L191.3 108.8L189.9 109.1L183.1 106.1L184.2 103.8L185.6 104.3L184.9 103.2L187.8 103.5L186.5 101.1L187.9 100.0L186.5 98.6L188.0 97.9L191.9 99.5L194.1 102.4L197.3 102.0L197.6 105.6L199.5 104.7L200.0 100.3L199.7 115.8ZM174.5 291.6L176.2 291.4L175.2 293.7L176.9 295.2L173.5 299.3L166.0 300.8L162.4 297.2L159.7 296.6L162.7 294.4L159.1 291.8L162.8 292.6L162.0 291.7L163.5 291.2L159.4 289.1L161.7 289.1L162.1 287.4L163.2 289.1L163.2 286.8L165.0 289.3L164.3 292.3L166.8 289.7L167.7 291.4L169.2 290.2L169.8 292.2L170.1 290.5L171.0 291.7L173.7 290.2L174.5 291.6ZM124.2 204.5L124.4 206.8L126.8 206.8L128.1 205.1L128.5 207.2L131.1 205.2L131.5 206.9L132.6 205.4L135.6 209.1L132.1 211.6L128.5 211.4L130.9 212.4L129.0 214.3L130.8 213.8L130.4 215.4L131.3 214.0L132.5 214.7L132.4 217.2L131.3 218.3L129.1 217.8L130.6 219.6L127.4 219.4L130.0 220.3L128.4 220.3L129.3 220.7L128.3 221.7L130.0 221.5L129.3 224.0L126.8 222.9L128.5 225.1L125.6 224.3L124.6 225.3L128.0 226.3L127.4 228.8L125.0 227.2L126.2 228.7L125.2 229.1L127.0 229.4L126.3 230.7L125.2 231.4L123.4 229.0L123.5 232.9L122.8 230.6L121.9 229.9L122.5 231.6L121.4 232.0L120.9 229.9L120.8 234.0L119.3 234.4L120.5 235.0L118.7 235.4L119.9 235.8L118.8 237.2L120.4 237.2L119.4 239.5L118.1 238.7L118.8 241.3L116.9 241.1L118.8 242.9L118.1 244.9L116.3 243.5L115.4 245.0L113.4 244.8L113.6 243.2L110.2 244.6L111.9 240.4L114.5 240.9L112.4 239.3L114.0 236.6L112.6 236.7L112.8 235.4L111.1 237.1L111.3 234.5L105.1 245.4L103.3 245.8L104.7 244.0L100.7 246.1L102.7 239.5L101.6 240.2L101.9 237.8L98.5 245.2L97.2 245.5L97.9 234.5L98.9 232.9L99.9 233.7L100.1 231.5L102.6 229.3L101.6 228.1L102.9 226.6L101.4 226.6L99.8 221.7L101.1 220.7L104.2 221.5L102.6 225.3L104.2 224.2L106.0 227.8L108.2 225.6L113.5 227.7L119.1 222.1L117.1 219.8L119.4 220.6L123.8 214.7L121.4 215.4L121.3 211.7L119.9 212.8L122.0 201.7L124.3 200.7L124.1 203.8L126.0 200.2L132.4 200.9L134.9 202.6L135.5 205.5L131.2 204.0L125.7 206.5L124.2 204.5ZM173.8 209.8L174.1 211.3L172.7 210.8L174.2 212.8L172.5 214.9L167.6 212.7L169.0 214.6L164.0 213.4L164.3 212.5L161.2 213.1L161.0 210.9L159.8 212.0L159.1 209.5L157.7 211.6L157.2 208.7L156.6 212.0L155.3 210.8L153.5 211.7L152.8 210.0L150.3 209.9L149.7 207.0L149.0 210.6L147.4 210.9L145.4 208.8L147.3 206.9L146.4 207.3L147.0 205.4L145.4 204.6L146.4 203.3L145.6 201.5L147.1 201.4L145.9 200.6L147.3 200.5L148.8 202.9L151.2 201.7L149.7 204.6L151.8 206.2L150.4 204.1L154.3 204.2L152.6 203.7L152.7 202.0L155.2 202.5L156.4 206.3L156.2 204.3L161.1 202.4L159.0 206.9L161.6 204.7L164.4 208.3L164.5 207.1L166.6 207.8L162.9 205.7L162.3 202.5L164.8 204.1L162.7 201.3L163.8 200.5L165.3 203.1L164.1 200.2L166.1 201.4L165.6 199.8L166.7 199.0L168.1 202.8L169.9 202.7L168.0 206.0L169.8 204.0L171.5 204.5L171.3 205.7L172.1 204.8L171.0 207.2L172.7 206.2L172.2 208.7L173.6 208.2L173.8 209.8ZM127.3 194.5L120.7 197.8L121.0 196.8L118.8 195.9L117.8 199.4L117.2 198.2L113.0 199.7L117.0 201.0L115.7 202.6L108.8 204.2L115.4 207.6L119.7 206.4L119.4 210.4L117.7 212.5L116.4 211.8L115.6 212.9L114.5 211.2L110.5 213.7L106.1 210.9L108.2 208.0L105.4 210.2L106.2 205.4L104.7 206.7L101.5 204.7L103.9 197.6L100.9 205.1L96.1 202.4L96.6 199.9L94.3 198.5L96.8 193.3L92.5 198.7L91.4 195.5L90.4 196.3L88.8 195.1L89.6 193.8L82.4 190.2L76.7 189.3L73.6 190.4L75.3 191.0L75.1 193.1L69.4 194.5L67.8 193.5L69.0 197.9L67.4 202.4L64.2 206.0L62.6 210.7L60.8 211.3L62.0 214.7L61.5 218.5L50.4 221.5L49.1 224.8L46.5 224.7L47.4 226.6L45.8 229.0L47.9 227.7L49.2 228.5L47.7 229.9L52.1 230.2L61.0 225.2L64.3 229.4L69.1 231.3L74.4 229.3L77.1 225.0L81.3 226.7L86.0 225.1L85.8 223.9L88.9 224.6L91.8 222.9L92.9 224.0L92.5 229.6L94.3 230.9L90.6 236.8L91.5 240.6L87.8 241.6L86.9 239.7L87.1 241.7L85.1 243.3L82.5 242.4L83.8 246.1L81.6 247.0L80.1 245.9L83.1 247.2L81.6 248.6L85.6 250.1L84.6 251.4L88.9 250.7L89.0 251.7L90.0 250.3L92.7 251.2L91.5 251.1L89.8 255.1L88.8 254.3L88.5 257.1L86.6 256.5L88.0 258.0L85.7 257.6L86.7 260.3L84.7 260.1L84.2 263.3L83.0 263.9L82.2 261.3L81.8 264.4L80.5 265.0L81.1 267.7L78.2 268.6L80.1 269.9L78.3 270.7L80.4 271.2L80.7 276.3L73.6 271.8L72.3 272.7L78.2 275.2L79.2 277.2L77.0 278.9L79.2 280.1L78.6 282.3L76.4 284.0L75.3 283.1L74.9 285.4L70.7 284.0L68.0 280.9L62.2 279.3L54.1 263.5L49.9 262.6L48.4 260.4L43.2 258.1L42.9 254.1L42.7 257.9L38.2 256.6L28.7 248.1L28.3 249.3L26.4 247.5L38.0 257.3L46.3 261.4L51.7 267.5L52.0 271.4L50.1 272.0L47.5 270.3L45.8 266.4L47.1 272.3L44.1 271.7L44.5 273.0L42.0 275.2L42.3 281.2L44.2 283.0L43.4 286.6L36.2 278.9L30.7 276.6L31.1 274.8L33.6 273.8L38.8 277.1L38.1 278.5L40.4 280.0L38.3 275.8L40.8 276.6L40.8 275.5L36.5 273.2L34.8 269.7L32.9 270.3L29.7 267.0L30.6 265.8L27.9 265.3L26.0 262.7L19.7 261.9L19.7 265.9L15.8 254.3L11.1 234.6L8.5 214.3L8.1 193.9L9.8 173.8L8.0 200.4L9.8 226.5L15.3 252.5L24.3 277.3L36.4 300.6L51.8 322.0L69.9 341.2L90.4 357.7L68.5 339.9L49.1 318.7L34.0 296.5L21.1 269.6L14.5 249.5L19.5 265.4L13.9 247.3L10.2 228.9L12.7 242.4L8.5 214.3L8.5 186.0L12.7 157.8L24.0 123.3L18.9 136.2L28.8 113.1L41.5 91.6L41.0 92.4L44.5 93.0L54.8 102.1L53.3 103.9L55.1 102.0L57.0 104.1L63.1 105.2L59.2 109.3L57.2 106.8L58.2 109.4L56.1 108.0L56.3 106.6L56.0 108.8L57.9 110.4L65.0 111.7L64.6 110.3L66.1 109.6L65.6 110.8L67.7 111.2L66.9 109.7L68.7 108.8L71.6 110.5L70.7 109.3L72.3 106.9L74.8 107.3L75.1 105.7L77.1 105.0L78.0 106.7L77.2 108.5L78.9 105.9L80.4 108.5L78.3 109.3L81.1 110.5L79.7 105.7L83.2 108.6L86.9 107.9L84.1 109.7L86.2 108.9L86.9 109.9L86.7 106.4L89.1 106.0L89.8 108.7L91.0 107.6L92.2 108.3L93.5 112.0L93.0 110.1L95.5 112.2L92.8 108.4L97.7 110.9L97.8 107.6L98.8 110.3L104.7 109.7L106.3 112.1L108.2 111.2L109.2 112.7L108.9 111.4L110.4 111.1L114.1 113.0L110.3 110.0L112.0 109.2L114.2 110.7L113.6 109.8L115.5 109.4L112.4 109.1L112.7 107.7L121.3 106.9L122.0 108.6L120.7 107.9L120.8 109.0L122.0 108.9L122.8 106.6L125.4 106.6L129.8 102.8L131.8 102.9L132.2 104.3L133.8 102.2L135.5 102.3L135.9 103.9L138.1 101.4L138.6 102.6L139.1 100.4L138.6 99.2L137.4 99.9L137.2 97.7L139.1 97.1L141.6 91.4L141.5 94.2L143.0 93.4L143.9 97.2L142.8 99.2L140.1 100.1L142.4 100.1L142.3 101.6L146.1 94.1L144.9 93.4L146.3 88.9L144.1 88.2L147.7 78.9L152.2 71.1L155.8 68.7L156.4 69.6L159.7 65.3L157.2 70.5L153.9 71.2L154.6 73.1L150.2 80.0L151.7 83.3L151.4 86.5L153.4 83.4L153.7 84.9L155.1 84.3L154.6 82.1L158.4 83.4L161.5 80.6L161.1 82.7L164.1 86.7L163.7 88.5L164.0 85.5L166.1 84.1L170.2 86.0L169.5 87.6L168.3 86.7L166.6 87.9L171.2 88.1L172.9 90.5L171.2 96.8L169.0 96.7L165.7 99.9L167.5 103.0L166.9 104.6L169.7 102.1L170.7 102.9L170.3 102.1L175.6 101.3L177.5 103.2L176.3 104.0L179.9 104.7L174.9 109.8L173.6 110.1L173.1 108.2L169.0 109.9L172.1 112.1L170.3 110.7L168.1 111.2L171.0 111.4L171.2 112.7L174.0 112.2L180.2 115.7L179.9 118.0L176.7 119.4L175.5 125.2L173.6 127.0L172.8 125.9L173.3 127.9L171.2 129.1L170.3 131.8L168.8 130.0L168.2 131.4L164.7 132.2L163.2 131.0L152.4 136.3L140.0 139.4L142.2 140.8L141.9 143.1L140.5 142.2L139.0 149.4L139.0 143.5L138.5 141.8L137.7 142.5L138.7 145.2L137.2 145.5L138.0 147.7L136.9 149.2L138.8 152.2L132.8 152.0L134.6 155.0L131.8 153.4L131.6 157.1L125.7 160.8L123.9 163.8L121.0 164.9L119.7 162.3L117.5 165.8L117.3 169.8L113.5 171.9L113.1 170.9L109.9 171.9L115.6 172.6L117.6 176.8L117.8 172.1L119.0 176.5L115.0 178.0L113.0 181.0L112.0 186.2L113.3 186.8L111.2 188.4L114.4 187.0L114.7 188.9L113.8 190.3L112.8 189.7L113.5 191.0L110.6 190.0L108.5 191.3L108.8 189.7L106.9 190.6L112.5 191.6L114.6 194.9L116.2 194.4L115.5 193.2L118.1 194.9L119.6 191.6L121.4 191.0L125.6 191.6L127.9 193.4L127.3 194.5ZM140.2 196.3L138.7 195.1L140.5 193.1L142.7 195.1L140.2 196.3ZM136.8 188.8L135.8 191.9L132.5 190.0L130.7 192.2L127.8 191.6L128.2 189.5L126.1 188.7L132.7 184.8L133.8 185.7L132.2 186.5L132.7 188.0L133.8 188.5L135.3 186.8L134.9 187.9L136.8 188.8ZM101.4 208.8L102.3 209.4L99.6 214.0L97.1 214.7L97.7 216.5L96.5 217.7L95.1 216.5L97.3 212.1L92.8 208.6L95.1 207.8L94.5 205.2L96.8 206.8L103.6 207.1L101.4 208.8ZM116.0 221.5L112.8 223.0L111.4 220.6L114.0 219.7L116.0 221.5ZM135.7 211.9L135.6 214.6L133.4 216.4L132.4 212.1L135.7 210.4L135.7 211.9ZM146.4 192.7L141.0 192.1L141.0 189.3L142.6 189.1L143.5 190.9L143.4 187.4L144.8 188.1L144.2 189.2L146.5 188.5L144.5 190.4L147.1 189.9L146.4 192.7ZM158.4 190.1L155.0 192.4L152.0 192.3L154.9 188.1L156.2 189.6L158.5 188.5L158.4 190.1ZM164.6 198.8L157.3 203.7L154.7 201.9L156.0 201.5L152.8 201.0L154.4 200.0L152.6 200.4L153.3 198.1L155.8 196.8L157.5 199.0L157.3 196.2L159.1 196.8L159.9 195.4L160.9 197.1L161.5 195.7L163.1 196.2L162.3 197.4L163.5 196.5L165.4 197.4L164.6 198.8ZM147.8 196.1L145.9 196.7L146.7 198.8L145.2 200.7L144.9 198.6L141.8 201.1L143.3 209.7L140.7 211.1L139.2 210.4L138.6 207.8L140.0 206.8L138.3 206.0L138.6 198.3L145.5 197.1L145.3 194.9L147.3 193.6L148.5 194.7L147.8 196.1ZM154.4 178.2L151.2 174.9L153.3 175.3L151.0 171.8L152.5 171.7L152.6 169.8L155.6 175.3L154.4 178.2ZM147.0 182.5L145.2 183.3L145.9 184.9L142.7 183.5L142.4 176.1L144.3 174.8L145.0 178.8L145.3 176.0L146.8 176.3L145.8 173.9L147.6 172.7L148.1 175.7L148.9 173.8L148.9 176.2L149.8 174.8L149.8 176.8L150.6 176.1L151.0 177.2L146.1 179.2L145.3 181.2L148.9 181.1L150.1 182.6L147.0 182.5ZM136.7 196.5L135.3 199.6L131.1 197.5L131.2 194.9L129.8 195.6L128.3 193.7L135.1 193.6L136.7 196.5ZM119.3 189.5L115.7 192.2L114.4 190.4L117.0 186.1L120.0 188.5L119.3 189.5ZM136.7 171.1L137.2 173.7L135.6 174.9L134.2 173.9L136.0 176.7L130.0 177.5L136.0 178.9L135.5 180.9L126.7 181.0L121.9 184.8L120.2 184.5L120.8 181.0L119.0 181.1L119.7 182.9L117.9 182.8L118.2 178.7L121.2 176.4L119.6 171.6L120.9 166.2L123.8 166.6L126.4 163.3L129.0 163.5L126.8 171.0L129.3 168.9L131.3 164.1L133.2 164.1L133.1 168.4L134.2 165.1L136.2 164.7L139.4 169.7L139.2 172.6L136.7 171.1ZM144.8 168.5L144.1 170.9L140.2 171.5L138.5 164.2L136.3 162.3L136.6 158.7L141.6 157.8L146.0 163.9L148.5 164.4L147.3 167.7L144.8 168.5ZM73.3 287.2L71.7 286.4L71.1 287.6L64.8 288.4L67.5 288.8L68.1 290.7L65.9 290.0L67.0 292.4L65.3 293.1L68.2 294.0L69.0 296.5L65.2 297.6L67.8 299.5L64.4 299.0L63.5 300.4L66.4 301.1L64.0 301.9L65.5 302.2L65.0 303.0L61.3 304.1L60.4 303.0L62.0 301.7L60.2 301.0L62.5 300.4L63.3 298.6L57.3 297.0L61.7 297.7L54.3 286.6L55.3 285.8L58.8 287.1L57.7 285.0L60.9 287.0L61.9 285.6L69.2 284.9L73.3 287.2ZM187.1 222.3L188.3 224.3L185.1 223.8L188.4 224.8L189.2 227.4L184.2 227.6L186.3 230.3L188.5 229.6L185.5 233.9L188.8 231.5L189.7 232.8L191.9 231.7L193.2 233.5L188.9 237.4L186.2 237.5L185.9 240.9L181.8 245.7L183.6 246.3L182.4 247.0L183.5 249.7L179.5 249.2L181.0 253.7L180.2 255.9L177.5 255.1L178.6 255.7L178.1 257.4L179.5 256.5L179.6 258.3L177.6 259.4L176.9 257.3L176.2 258.1L176.9 261.8L174.6 261.9L172.2 258.3L172.3 259.9L169.6 258.9L170.1 259.9L168.8 259.8L172.9 260.6L174.4 263.3L172.9 266.2L171.7 261.7L169.0 261.8L171.3 262.1L170.0 263.9L172.7 267.7L171.4 272.5L170.2 272.3L170.8 270.8L169.0 271.8L168.8 268.3L166.5 265.4L167.3 267.8L163.8 266.9L162.0 268.4L165.0 269.9L163.2 271.1L166.1 270.9L169.7 273.9L162.0 276.3L154.8 275.2L153.9 272.9L153.1 274.5L147.5 277.2L145.3 277.6L144.8 276.4L142.7 277.8L140.1 276.9L142.6 275.4L141.6 274.3L139.9 276.3L136.9 274.7L136.2 276.2L134.5 275.1L134.1 278.0L131.8 276.9L132.6 278.5L131.7 279.9L128.8 280.8L128.1 279.4L127.2 281.2L125.7 279.9L126.4 281.3L124.5 283.5L119.5 286.2L118.4 284.7L118.1 287.4L116.3 287.0L117.1 285.2L115.8 285.4L115.2 283.7L117.4 283.3L115.4 281.6L117.4 280.2L112.9 278.0L114.1 278.0L113.9 274.1L115.9 273.5L114.7 272.6L115.3 270.3L117.7 269.6L116.2 269.3L117.5 265.7L118.6 264.7L120.7 265.9L118.8 264.4L120.2 263.7L121.9 264.4L121.7 265.7L122.3 264.9L123.0 262.5L122.0 263.8L118.8 263.6L121.7 260.0L124.6 260.9L122.1 259.7L123.1 257.1L127.9 257.9L123.2 256.7L125.0 255.7L126.7 256.4L126.1 253.9L129.2 254.0L130.5 257.0L129.8 254.2L127.6 253.1L130.2 252.3L131.5 254.5L132.7 254.1L130.3 251.8L132.3 251.7L133.8 253.7L138.5 251.1L136.9 248.8L137.1 244.8L139.1 249.6L140.3 247.0L140.9 247.8L139.9 245.3L142.4 245.4L140.8 243.9L143.2 241.8L140.0 243.6L139.1 241.7L144.1 239.6L147.2 235.3L146.6 234.4L148.5 234.4L151.2 229.9L151.2 224.5L148.3 220.7L149.0 219.1L150.5 219.9L150.9 216.8L153.4 220.4L154.7 219.5L153.1 217.7L154.9 213.9L160.5 217.7L164.4 217.2L163.5 215.6L164.6 215.0L168.9 217.0L171.5 215.9L171.2 219.0L172.5 216.3L175.1 217.7L173.1 219.8L175.5 218.5L175.4 221.0L176.9 219.3L176.9 223.4L179.3 220.3L180.8 221.8L180.0 219.2L182.7 220.3L182.7 222.0L184.1 220.6L187.1 222.3ZM237.9 316.7L239.0 316.1L238.8 317.3L235.0 320.5L236.7 320.6L237.2 329.9L234.5 330.9L233.9 334.2L231.9 334.9L230.9 334.9L229.1 331.7L229.8 330.2L222.2 318.9L221.9 322.0L220.5 321.8L216.6 326.8L212.2 324.9L213.6 321.0L211.0 322.6L214.4 317.1L210.9 321.0L211.5 316.7L210.5 317.0L210.1 315.4L215.2 314.1L210.3 314.8L209.7 312.1L213.2 311.7L210.0 310.9L212.6 309.6L212.1 308.9L214.6 308.8L215.2 307.8L212.8 308.4L214.2 306.7L216.3 307.4L215.7 304.4L218.5 304.8L220.7 302.7L220.2 301.9L218.5 304.3L217.5 303.3L222.0 296.1L220.8 296.7L221.2 293.2L223.0 292.0L221.6 292.6L221.4 291.0L224.2 287.9L222.7 288.0L223.2 286.7L224.4 287.3L222.7 285.8L224.0 283.7L224.9 284.9L224.2 283.3L226.0 282.3L224.4 282.3L225.7 278.0L226.7 278.3L227.2 276.1L227.7 277.5L227.9 275.2L228.4 277.6L228.3 275.2L230.2 274.8L228.8 273.6L230.3 272.4L231.7 273.5L231.7 269.1L233.3 269.0L233.7 272.1L234.1 268.3L235.4 269.5L235.0 267.0L236.2 266.9L237.3 269.6L236.9 267.1L240.3 267.2L238.2 269.6L240.1 270.4L242.5 268.0L244.2 268.0L244.0 269.3L245.4 268.7L245.8 270.1L248.8 267.5L258.4 267.3L261.0 269.8L259.8 274.8L253.1 277.3L248.3 277.6L254.7 279.1L258.7 283.7L263.7 283.2L263.9 281.6L260.3 281.1L259.6 279.4L265.0 278.2L265.4 276.8L262.5 275.0L263.1 269.6L266.8 268.9L260.6 262.4L258.5 262.0L261.8 259.9L264.5 260.8L263.8 264.0L267.3 263.9L268.1 262.0L266.5 258.3L268.6 252.8L267.8 249.6L268.4 248.8L269.7 252.0L271.3 250.2L272.0 243.2L274.8 243.7L273.5 240.8L270.8 240.6L270.5 239.1L273.7 235.6L280.6 232.0L278.7 230.0L275.2 232.1L269.5 230.0L263.8 223.7L266.1 220.5L270.5 223.1L272.7 222.6L280.3 225.2L282.6 224.3L288.5 229.5L286.7 233.3L290.4 229.2L285.8 223.4L281.7 221.7L281.7 219.7L286.7 219.7L288.0 217.2L286.9 219.1L282.4 218.0L279.9 223.2L274.8 221.0L271.0 221.6L269.0 218.5L266.3 218.0L268.6 217.4L272.2 218.9L274.7 215.4L274.6 214.4L270.2 217.5L270.8 214.8L269.8 215.6L269.0 214.4L272.6 208.8L276.9 210.6L275.9 209.3L279.0 209.6L272.8 208.3L269.2 211.2L264.8 210.8L264.4 203.5L266.1 204.9L267.5 203.9L266.0 204.7L264.7 202.7L261.3 204.5L259.2 203.1L256.2 196.0L255.5 196.8L256.1 193.6L254.4 191.7L256.0 190.6L253.4 191.7L253.1 189.1L251.1 190.1L247.6 188.1L248.5 186.0L250.0 187.3L249.9 184.3L251.8 184.8L249.6 180.6L253.3 176.6L266.5 182.0L262.2 177.5L260.8 176.8L261.2 178.1L260.0 177.9L260.4 175.4L259.2 174.8L263.6 172.1L260.5 173.7L258.9 172.1L257.9 163.4L256.0 162.8L254.5 163.9L252.3 159.6L252.4 157.4L254.7 156.6L255.1 154.7L255.9 156.6L258.1 149.5L253.2 151.0L253.7 148.7L251.0 147.0L250.6 144.0L249.0 145.1L247.6 143.3L247.0 145.2L245.6 145.3L246.2 146.5L243.8 145.8L243.2 147.0L239.0 141.6L241.6 142.2L238.7 140.7L241.8 139.9L238.2 140.5L236.2 138.5L236.2 137.3L237.8 137.2L235.4 132.0L229.9 130.6L227.1 128.1L226.9 120.4L228.2 118.9L224.6 122.4L218.7 120.2L217.1 120.7L215.3 116.5L213.1 117.2L213.2 121.5L205.7 119.8L201.1 117.0L200.0 115.9L200.0 100.3L202.6 98.4L205.4 100.5L206.4 100.4L205.2 99.3L209.6 99.2L204.5 99.2L200.8 90.8L201.7 89.3L205.7 91.3L214.2 86.8L220.1 81.6L222.0 84.5L226.2 84.6L228.6 82.9L227.9 85.3L231.3 83.5L233.6 84.9L239.5 78.6L239.1 76.9L237.2 76.6L239.2 73.4L238.7 70.6L240.0 70.3L239.9 72.0L241.7 70.9L243.3 65.8L248.8 65.3L250.4 61.4L254.3 62.4L257.0 58.3L261.6 56.6L257.6 73.3L254.2 78.3L250.7 81.5L247.4 81.1L236.4 87.6L232.6 88.3L230.2 93.4L227.7 93.5L231.5 94.8L233.1 91.2L234.3 92.0L239.8 89.5L237.9 94.2L244.1 95.6L252.3 91.3L253.1 90.3L251.8 88.2L259.7 90.8L259.7 91.7L257.4 91.3L261.1 95.7L263.8 94.9L274.8 102.3L291.2 99.8L298.7 100.4L298.7 98.4L296.9 96.8L299.3 94.6L296.2 94.4L299.0 92.9L295.5 92.0L296.7 90.8L294.2 92.8L292.3 90.8L291.7 85.3L293.2 85.5L294.2 81.6L299.7 79.0L306.6 72.4L329.5 68.3L336.4 69.6L339.4 73.2L338.1 74.3L338.9 75.2L347.1 76.6L367.2 105.6L379.8 132.5L388.0 161.0L391.7 188.5L391.3 216.2L386.8 244.4L378.3 271.2L365.0 298.2L347.7 322.7L366.0 296.5L353.5 315.3L338.6 332.9L321.5 348.6L302.8 362.2L327.6 343.4L350.0 319.8L340.1 331.2L313.4 355.0L282.6 373.3L249.1 385.6L213.8 391.5L177.1 390.6L142.2 383.1L171.3 389.8L200.5 392.0L230.2 389.6L259.2 382.7L287.9 370.7L313.4 355.0L284.5 372.4L295.6 366.5L312.6 355.5L327.9 343.2L325.1 341.8L307.0 344.0L309.0 341.3L308.2 338.8L309.3 337.5L306.2 337.1L307.9 335.7L308.0 332.5L301.6 340.7L300.8 343.7L300.5 342.3L300.1 343.8L301.7 345.1L303.7 345.6L306.3 343.3L306.6 344.7L304.2 346.3L301.8 351.4L300.2 351.7L299.3 349.7L295.9 350.4L297.2 346.3L292.2 348.6L290.9 348.1L293.4 346.2L292.0 347.0L290.1 345.5L291.6 347.3L289.0 349.3L287.6 354.0L289.1 357.1L287.1 357.7L288.9 363.4L287.7 368.7L290.1 369.5L293.3 367.8L272.4 377.8L263.1 381.3L255.1 379.7L257.4 379.6L254.2 378.4L251.2 378.7L244.9 373.1L243.3 375.4L241.7 371.9L237.9 374.1L238.8 378.1L243.6 380.5L246.5 384.2L250.2 385.3L260.9 382.1L244.4 386.8L240.2 387.8L236.8 386.9L232.6 381.3L228.3 380.2L220.0 386.6L212.7 385.3L210.0 388.1L210.9 391.7L189.5 391.7L168.4 389.4L171.1 389.8L170.1 384.9L175.2 383.3L185.3 385.8L195.2 385.7L196.6 377.8L198.3 380.0L196.3 377.1L196.5 374.7L193.8 372.6L193.4 371.2L194.8 371.1L187.3 368.2L186.3 367.3L187.7 366.3L186.4 365.3L190.7 364.4L192.2 365.7L196.0 365.3L194.8 361.2L196.8 362.4L201.2 362.2L200.5 361.2L203.9 359.6L204.8 356.2L211.4 354.0L209.3 353.6L211.5 353.7L210.5 352.4L214.2 346.2L218.4 345.7L219.3 343.9L221.6 344.8L221.7 342.9L224.8 343.7L221.5 341.2L219.0 332.2L221.3 331.5L221.2 330.2L219.6 331.9L219.4 330.6L223.6 326.9L223.8 331.4L225.4 332.1L223.0 337.9L224.4 340.0L227.2 339.9L227.3 341.4L230.9 338.7L236.6 340.8L234.3 339.3L235.8 339.8L243.1 334.0L247.3 334.4L249.5 328.3L249.3 331.1L250.7 330.8L247.9 324.6L248.0 320.5L249.5 319.2L253.0 321.0L254.1 319.3L252.6 315.2L251.0 315.8L249.1 313.0L252.3 309.6L257.2 308.1L256.9 306.7L260.5 304.1L256.0 303.1L247.2 311.1L245.5 309.4L243.0 309.5L239.3 301.7L242.8 290.3L240.2 287.8L236.8 289.3L237.1 297.7L232.9 305.1L234.8 311.9L239.3 314.1L237.9 316.7Z","s":"M352.9 141.9L353.9 145.7L352.3 143.9L351.6 145.2L350.3 141.9L353.5 140.6L354.4 140.9L352.9 141.9ZM144.0 233.0L146.3 232.3L147.4 234.0L145.3 235.7L144.0 233.0ZM128.4 210.2L129.3 209.1L128.0 207.7L129.4 208.6L128.6 207.0L130.7 207.3L130.0 215.3L128.4 210.2ZM67.4 119.9L70.2 118.2L70.2 123.2L68.7 122.9L67.4 119.9ZM42.6 156.3L45.8 157.5L43.4 157.2L44.8 158.6L44.3 159.9L40.6 157.0L42.6 156.3ZM223.0 390.6L218.8 391.1L224.0 385.4L222.3 383.2L225.7 383.4L227.9 380.8L228.3 374.2L231.1 371.0L235.0 370.0L241.1 371.3L239.9 375.7L236.8 380.2L229.4 386.1L228.6 389.9L223.0 390.6ZM168.2 168.5L169.4 167.8L173.0 171.6L170.4 178.6L163.9 168.7L164.4 166.6L166.4 165.9L168.2 168.5ZM166.6 180.5L168.5 182.2L164.3 184.7L166.0 181.6L164.3 179.8L166.6 180.5ZM121.8 171.6L132.5 173.0L134.7 175.2L133.9 179.0L132.3 179.0L133.1 175.9L132.1 177.8L131.6 176.2L130.0 177.7L131.4 180.3L129.0 181.4L128.9 177.2L127.7 177.5L129.1 174.0L126.8 175.1L126.5 172.7L124.2 175.0L120.5 174.4L120.1 171.6L121.8 171.6ZM60.4 146.9L60.8 145.6L63.3 146.1L69.6 143.2L71.5 140.8L72.3 141.4L65.4 156.0L65.2 153.1L66.4 152.2L64.4 152.9L62.8 151.5L65.8 151.8L67.1 149.1L64.1 151.0L62.9 148.4L61.3 150.8L59.7 150.0L60.4 146.9ZM68.4 151.3L69.6 148.5L72.5 148.6L69.8 150.5L70.6 151.4L69.0 152.3L68.4 151.3ZM24.9 148.9L28.3 150.8L25.1 151.9L23.7 149.4L24.9 148.9ZM8.5 214.4L8.8 182.1L10.2 170.8L8.1 204.8L8.1 193.7L8.7 216.6L8.8 183.0L14.5 150.4L25.5 119.9L41.4 91.7L25.7 119.4L14.8 149.4L26.6 117.5L32.0 107.0L18.3 138.0L10.3 170.6L8.0 198.4L9.8 226.2L8.0 199.6L9.8 173.5L15.3 147.5L24.3 122.7L36.4 99.4L51.8 78.0L69.9 58.8L90.4 42.3L70.1 58.6L52.8 76.7L38.0 97.0L25.8 119.3L28.4 117.9L28.1 115.4L30.5 115.9L28.4 119.9L30.5 118.5L31.3 122.3L36.1 125.8L35.3 129.9L37.5 133.0L42.0 132.2L43.6 129.9L45.6 132.0L46.5 131.1L48.3 137.1L51.7 139.8L50.0 141.4L50.7 142.6L51.8 141.4L52.4 143.5L56.2 144.9L56.1 146.1L60.0 144.7L58.6 146.4L59.2 150.7L63.0 152.8L62.5 154.5L60.3 155.7L61.3 154.4L59.3 152.0L60.6 156.2L59.6 157.1L57.8 155.8L58.1 152.6L56.9 155.5L58.4 157.6L57.4 158.1L56.6 156.4L56.6 158.6L54.1 159.0L54.6 155.0L56.4 155.2L54.1 154.0L52.4 155.2L54.2 154.3L54.4 156.9L52.5 158.3L51.1 157.1L48.0 159.5L47.1 158.0L50.0 156.4L48.4 155.5L49.4 156.8L46.5 157.8L46.2 155.8L44.5 156.3L44.8 155.0L42.5 154.6L43.6 156.2L40.3 154.2L39.9 155.5L38.0 155.3L39.6 152.1L37.4 152.5L38.2 154.3L36.8 155.2L36.8 153.6L35.9 154.4L33.6 153.3L32.0 154.9L33.3 156.7L32.2 157.2L30.7 154.4L29.5 154.5L29.8 151.7L28.6 150.7L31.3 152.9L30.3 150.5L33.1 151.7L29.1 150.1L29.7 147.7L28.4 149.0L26.0 145.7L23.4 146.8L17.6 143.4L18.5 142.5L16.6 143.3L17.1 141.7L15.5 147.0L19.5 134.6L13.9 152.7L10.2 171.1L12.2 159.9L8.5 185.9L8.4 212.5L11.8 238.2L17.6 260.0L25.9 280.9L19.4 265.1L30.7 290.6L45.6 314.1L63.7 335.2L84.3 353.2L108.2 368.7L133.6 380.2L124.4 376.5L142.2 383.1L160.4 387.9L131.2 379.2L102.7 365.5L77.6 347.9L55.6 326.5L37.3 301.9L23.1 274.6L13.4 245.3L8.5 214.4ZM110.7 142.0L111.7 142.3L110.7 143.0L111.5 146.8L112.8 147.2L111.6 148.0L111.9 152.6L114.7 155.2L116.1 152.8L117.2 154.2L115.5 156.4L117.3 157.2L114.9 158.0L117.0 159.1L116.1 160.3L117.7 162.5L122.4 164.1L123.6 162.9L123.2 160.8L123.6 162.3L131.4 162.8L132.2 164.0L134.4 163.6L135.2 165.5L136.2 164.5L136.3 166.5L137.5 164.9L139.0 166.6L140.9 165.9L142.0 166.7L140.5 168.4L143.1 168.2L144.6 170.3L145.3 169.3L144.9 171.0L146.7 171.8L145.3 172.4L147.0 174.5L148.0 173.9L149.9 182.3L147.9 188.1L151.1 187.6L152.6 185.4L153.6 186.0L154.4 187.6L151.7 192.0L154.8 189.9L156.0 190.5L155.9 192.5L152.2 194.8L154.1 195.0L158.5 193.4L158.8 189.9L160.7 190.6L160.6 192.8L161.5 190.7L164.7 190.6L164.6 187.6L170.0 184.4L170.6 187.0L172.4 187.1L172.8 184.6L173.4 186.3L177.5 186.7L174.8 181.7L175.8 178.5L178.6 178.6L177.2 171.6L178.4 171.5L180.0 166.8L183.9 162.8L173.5 163.8L171.8 158.3L175.3 149.5L181.7 144.7L181.3 140.4L183.2 139.9L183.8 137.8L182.0 138.2L181.2 136.4L183.5 134.5L182.9 133.1L186.0 131.1L186.1 128.4L184.1 127.3L186.1 127.5L186.4 125.0L189.2 127.5L189.7 124.1L192.0 123.3L192.0 125.7L198.6 125.1L199.3 126.9L203.5 123.7L212.6 121.7L215.6 124.7L218.0 122.3L218.8 123.6L222.4 123.8L224.2 126.0L225.8 125.2L225.7 128.1L227.5 128.5L229.2 126.6L229.4 128.8L231.9 128.4L232.0 130.6L233.9 132.1L243.1 132.6L245.6 128.8L247.0 128.8L247.0 133.7L249.7 135.9L249.8 138.3L254.7 135.3L264.8 138.3L266.0 137.5L265.8 141.5L269.0 140.5L268.7 139.1L270.4 142.0L272.5 139.9L275.5 140.8L279.1 145.2L278.6 149.3L277.6 147.9L275.5 149.3L277.7 150.8L277.4 154.0L283.3 168.9L275.2 171.2L272.8 169.5L273.2 172.3L261.9 173.1L261.6 174.2L277.2 176.9L277.8 179.8L285.7 183.4L291.1 191.2L293.9 203.4L292.2 215.2L294.2 221.2L287.1 230.8L289.4 234.1L289.0 238.0L283.8 240.2L282.4 236.7L282.0 241.3L279.6 246.5L279.1 244.1L276.6 255.4L271.7 256.9L272.5 261.1L269.8 265.4L267.4 265.7L267.1 267.9L254.7 274.6L252.9 274.6L252.1 271.6L250.1 274.2L247.0 272.6L242.1 275.7L240.7 274.3L238.0 275.7L238.1 277.9L234.8 276.4L228.3 276.9L223.2 272.2L223.5 275.2L221.9 274.3L217.9 275.2L212.6 272.4L212.3 273.3L211.9 268.7L214.1 269.0L212.3 266.7L216.0 266.4L214.1 264.9L215.9 262.5L217.4 264.1L215.6 259.8L217.8 259.9L217.8 256.3L219.2 255.4L216.7 254.1L213.0 245.3L212.0 246.3L210.2 244.4L213.3 242.4L214.4 243.5L214.0 235.7L212.7 236.0L211.6 232.6L208.9 230.2L209.6 228.5L207.9 229.4L205.5 226.0L200.0 222.6L200.0 200.0L200.0 222.6L192.3 217.7L191.9 219.1L194.3 221.6L193.6 223.9L197.1 228.7L190.9 224.2L186.3 226.9L185.9 232.4L180.6 231.1L181.0 233.6L178.4 234.7L181.8 241.2L179.6 242.3L182.2 244.8L180.9 247.7L178.1 246.6L175.4 242.2L173.1 244.0L171.8 241.3L170.2 243.8L172.4 247.1L171.0 247.3L169.2 244.8L168.4 246.8L164.5 245.9L164.0 244.2L161.7 245.1L159.3 243.2L157.0 243.6L145.2 229.9L143.9 226.4L141.5 226.8L141.6 225.4L145.2 224.5L143.5 222.5L141.0 222.9L142.0 221.4L144.9 221.5L141.9 213.5L142.0 208.9L136.8 214.4L135.2 210.1L134.8 214.9L132.7 215.7L133.3 201.1L130.7 198.5L132.9 198.1L132.9 195.1L136.0 191.2L133.8 189.7L134.6 188.9L132.7 188.7L135.3 187.2L135.6 184.9L137.0 185.5L136.7 174.4L134.1 171.8L123.3 170.1L123.3 167.4L117.6 164.5L117.0 165.7L115.4 165.0L115.1 164.0L116.7 163.8L114.5 162.8L112.2 156.8L110.4 155.8L111.3 154.9L110.1 153.2L109.4 145.3L110.7 142.0Z","shelf":"M279.0 250.1L279.1 244.1L279.6 246.3L282.8 236.7L284.4 241.0L281.7 242.4L279.0 250.1ZM185.2 128.4L186.0 131.1L182.9 133.1L183.5 134.5L181.2 136.4L182.0 138.2L183.8 137.8L183.2 139.9L181.3 140.4L181.7 144.7L175.0 150.2L173.3 149.0L174.6 146.2L172.4 142.6L173.9 140.9L178.3 141.9L176.8 138.5L177.3 134.5L180.7 133.5L181.1 131.2L184.5 130.5L183.7 129.5L185.2 128.4ZM142.0 223.1L143.5 222.5L145.2 224.5L141.9 225.2L142.0 223.1ZM200.2 118.4L201.6 121.5L202.4 119.8L205.7 120.7L205.9 122.2L207.9 120.4L210.5 121.5L211.9 120.3L217.7 122.9L215.6 124.7L212.6 121.7L210.5 122.1L202.5 124.1L199.3 126.9L198.6 125.1L192.0 125.7L192.0 123.3L189.7 124.1L190.1 126.9L189.0 127.5L186.8 125.0L188.1 123.0L196.3 122.1L198.1 118.9L200.2 118.4ZM298.3 212.7L296.1 213.5L295.9 219.0L294.1 221.0L292.2 215.2L293.0 209.0L294.4 208.0L294.9 209.3L298.5 209.5L299.5 210.9L298.3 212.7ZM130.0 205.7L130.5 202.0L132.8 201.6L129.8 199.8L131.3 199.1L133.3 201.1L133.5 214.6L130.9 216.4L130.7 207.3L128.6 207.0L130.0 205.7ZM280.3 171.3L281.6 174.6L279.5 177.6L277.7 177.3L279.1 180.1L277.2 176.9L261.6 174.2L261.9 173.1L273.2 172.3L272.8 169.5L275.2 171.2L279.7 170.3L281.0 170.5L280.3 171.3ZM141.6 217.1L142.1 213.9L144.1 218.0L143.3 218.7L141.6 217.1ZM138.3 212.4L142.0 208.9L142.6 211.5L140.0 211.9L139.5 213.4L138.3 212.4ZM251.7 277.6L251.2 273.9L249.1 274.0L250.7 273.9L252.1 271.6L252.9 274.5L251.7 277.6ZM122.8 174.6L124.3 175.0L126.5 172.7L126.8 175.1L129.1 174.1L127.8 177.8L125.2 178.6L122.8 174.6ZM116.7 153.1L119.6 153.7L127.5 160.6L139.5 164.6L141.0 166.3L139.0 166.6L137.5 164.9L136.3 166.5L136.4 164.8L135.2 165.5L134.4 163.6L123.6 162.3L123.2 160.8L123.6 162.9L122.4 164.1L117.9 162.6L116.1 160.3L117.0 159.1L114.9 158.0L117.3 157.0L115.6 156.4L116.9 155.4L116.7 153.1ZM145.2 170.8L159.9 166.8L162.2 167.9L164.1 167.1L164.9 170.7L170.4 178.6L173.0 171.6L169.4 167.8L168.0 168.3L167.1 166.0L168.5 163.8L172.4 161.7L174.3 164.0L177.8 162.6L179.2 164.0L183.9 162.8L180.0 166.8L178.4 171.5L177.2 171.6L178.6 178.6L175.8 178.5L174.8 181.7L177.0 187.2L173.4 186.3L172.8 184.6L172.4 187.1L170.6 187.0L170.0 184.4L164.6 187.6L164.7 190.6L161.5 190.7L160.6 192.8L160.7 190.6L158.8 189.9L158.5 193.4L154.7 194.9L152.2 194.8L155.9 192.5L155.7 190.2L151.9 192.9L151.7 192.0L154.4 187.6L153.6 186.0L152.6 185.4L151.1 187.6L147.9 188.1L149.9 182.3L148.0 173.9L146.1 173.6L145.4 172.2L146.7 171.8L145.2 170.8ZM125.4 171.4L127.4 170.5L134.1 171.8L136.5 173.9L137.0 185.5L135.6 184.9L135.3 187.2L133.6 185.1L133.3 187.3L130.5 186.4L132.0 183.7L136.8 182.6L134.8 181.7L136.1 181.6L135.8 179.4L133.9 179.0L134.7 175.2L132.1 172.9L125.4 171.4ZM130.9 177.3L131.6 176.2L132.6 177.7L133.4 176.3L131.1 179.7L130.0 177.7L130.9 177.3ZM172.1 246.5L170.2 243.8L171.8 241.3L173.1 244.0L175.4 242.2L178.2 246.6L175.0 243.9L175.2 246.0L173.7 244.2L173.5 246.9L172.1 246.5ZM164.9 246.9L164.6 246.0L169.0 246.5L169.2 244.8L170.8 247.3L170.1 248.5L164.9 246.9ZM247.7 129.8L249.0 135.1L251.1 134.8L248.7 135.6L247.0 133.7L246.5 130.5L247.7 129.8ZM147.6 238.8L147.8 235.2L146.5 236.2L145.8 235.2L147.3 233.3L144.2 232.9L144.9 231.6L143.6 231.1L142.4 226.7L143.9 226.4L145.2 229.9L156.4 242.2L155.9 243.3L150.7 238.8L147.6 238.8ZM243.0 128.1L245.0 129.5L243.5 132.5L233.9 132.1L232.0 130.6L231.9 128.4L229.4 128.8L229.2 126.6L227.5 128.5L225.4 128.0L225.8 125.2L224.2 126.0L222.4 123.8L218.8 123.6L217.9 121.7L221.1 120.6L222.2 123.4L223.1 122.3L226.1 124.3L227.6 123.7L230.0 126.9L232.8 128.5L234.7 128.0L234.9 130.0L235.8 128.1L239.5 129.2L243.0 128.1ZM294.6 193.4L292.8 198.0L291.1 191.2L287.8 186.7L289.9 186.9L291.7 191.2L292.6 190.2L294.6 193.4ZM207.6 249.5L200.0 248.5L200.0 222.6L205.5 226.0L207.9 229.4L209.6 228.5L208.9 230.2L211.6 232.6L212.7 236.0L214.1 235.9L214.4 243.5L213.3 242.4L210.1 244.1L212.9 246.0L207.6 249.5ZM182.0 244.2L179.6 242.3L181.8 241.2L178.4 234.7L181.0 233.6L180.6 231.1L185.9 232.4L186.3 226.9L190.9 224.2L197.1 228.7L193.6 223.9L194.3 221.6L191.8 218.9L192.4 217.7L200.0 222.6L200.0 248.5L188.2 244.0L182.1 245.3L182.0 244.2Z"};
+/* POLAR-END */
+
+  // ---------- helpers ----------
+  function f1(x) { return Math.round(x * 10) / 10; }
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function txt(x, y, s, extra) { return '<text x="' + f1(x) + '" y="' + f1(y) + '"' + (extra || "") + ">" + s + "</text>"; }
+  function de(n, d) { return n.toFixed(d).replace(".", ","); }
+  var RAD = Math.PI / 180;
+
+  // generic click info for figures: elements .reg[data-k]; DATA[k] = [title, html]; optional print list
+  function bindInfo(svg, infoId, DATA, printId) {
+    var info = document.getElementById(infoId);
+    svg.querySelectorAll(".reg").forEach(function (g) {
+      function pick() {
+        var d = DATA[g.getAttribute("data-k")];
+        info.innerHTML = "<h4>" + d[0] + "</h4><p>" + d[1] + "</p>";
+        svg.querySelectorAll(".reg").forEach(function (o) { o.classList.toggle("sel", o === g); });
+      }
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+    if (printId) document.getElementById(printId).innerHTML = Object.keys(DATA).map(function (k) { return "<li><strong>" + DATA[k][0] + ":</strong> " + DATA[k][1] + "</li>"; }).join("");
+  }
+  function regAttr(k, label) { return ' class="reg" data-k="' + k + '" tabindex="0" role="button" aria-label="' + label + '"'; }
+
+  // ---------- polar maps: azimuthal equidistant, same as bau/polar_geo.py ----------
+  var C = 200, K = 4, EDGE = 180;
+  function pj(lon, lat, pole) {
+    var d = pole === "n" ? 90 - lat : 90 + lat, r = d * K, a = lon * RAD;
+    return pole === "n" ? [C + r * Math.sin(a), C + r * Math.cos(a)] : [C + r * Math.sin(a), C - r * Math.cos(a)];
+  }
+  function ringPath(pole, edgeLat) {
+    // closed line along lon 0..360 with lat = edgeLat(lon)
+    var s = "";
+    for (var lon = 0; lon <= 360; lon += 5) { var p = pj(lon, edgeLat(lon), pole); s += (lon ? "L" : "M") + f1(p[0]) + " " + f1(p[1]); }
+    return s + "Z";
+  }
+  // piecewise-linear interpolation in a table [[lon, lat], ...] (lon in 0..360, first and last entries wrap)
+  function interp(tab) {
+    return function (lon) {
+      lon = ((lon % 360) + 360) % 360;
+      for (var i = 0; i < tab.length - 1; i++) if (lon <= tab[i + 1][0]) { var u = (lon - tab[i][0]) / (tab[i + 1][0] - tab[i][0]); return tab[i][1] + (tab[i + 1][1] - tab[i][1]) * u; }
+      return tab[tab.length - 1][1];
+    };
+  }
+  // schematic sea-ice edges (lat by lon east, 0..360) - rough sketches, see figure caption
+  var ICE = {
+    "n-mar": interp([[0, 71], [20, 76], [40, 74], [60, 70], [120, 70], [150, 58], [170, 59], [190, 60], [210, 60], [240, 66], [270, 55], [300, 54], [320, 61], [340, 67], [360, 71]]),
+    "n-sep": interp([[0, 80], [30, 81], [60, 81.5], [90, 79.5], [120, 78], [150, 76.5], [180, 75], [210, 74], [240, 73.5], [270, 74], [300, 79], [330, 78], [360, 80]]),
+    "s-sep": interp([[0, -55], [60, -59], [120, -62], [180, -62], [240, -64], [300, -60], [330, -57], [360, -55]]),
+    "s-feb": interp([[0, -68], [180, -71], [200, -73], [240, -71], [290, -66], [320, -66], [330, -70], [360, -68]])
+  };
+  function graticule(pole) {
+    var s = "";
+    [80, 70, 60, 50].forEach(function (b) { s += '<circle class="grat" cx="' + C + '" cy="' + C + '" r="' + (90 - b) * K + '"/>'; });
+    for (var lon = 0; lon < 360; lon += 30) { var p = pj(lon, pole === "n" ? 45 : -45, pole); s += '<path class="grat" d="M' + C + " " + C + "L" + f1(p[0]) + " " + f1(p[1]) + '"/>'; }
+    s += '<circle class="pcirc" cx="' + C + '" cy="' + C + '" r="' + f1((90 - 66.56) * K) + '"/>';
+    return s;
+  }
+  function gratLabels(pole) {
+    var s = "", L = pole === "n" ? [[0, "0°"], [90, "90° O"], [180, "180°"], [270, "90° W"]] : [[0, "0°"], [90, "90° O"], [180, "180°"], [270, "90° W"]];
+    L.forEach(function (l) {
+      var p = pj(l[0], pole === "n" ? 47.5 : -47.5, pole);
+      s += txt(p[0], p[1] + 4, l[1], ' class="lbl" font-size="11" text-anchor="middle" style="fill:var(--muted)"');
+    });
+    [80, 70, 60].forEach(function (b) {
+      var p = pj(pole === "n" ? 135 : 45, pole === "n" ? b : -b, pole);
+      s += txt(p[0] + 2, p[1] + 3, b + "°" + (pole === "n" ? "N" : "S"), ' class="lbl" font-size="9" style="fill:var(--muted)"');
+    });
+    return s;
+  }
+  function baseMap(id, pole, ice, landD) {
+    var s = '<defs><clipPath id="' + id + '-clip"><circle cx="' + C + '" cy="' + C + '" r="' + EDGE + '"/></clipPath></defs>';
+    s += '<circle class="sea" cx="' + C + '" cy="' + C + '" r="' + EDGE + '"/><g clip-path="url(#' + id + '-clip)">';
+    if (ice) s += '<path class="seaice" d="' + ringPath(pole, ICE[pole + "-" + ice]) + '"/>';
+    s += '<path class="land" d="' + landD + '"/>';
+    if (pole === "s") s += '<path class="shelf" d="' + POLAR.shelf + '"/>';
+    s += graticule(pole) + "</g>";
+    s += '<circle cx="' + C + '" cy="' + C + '" r="' + EDGE + '" style="fill:none;stroke:var(--grid);stroke-width:1"/>';
+    return s;
+  }
+  function dot(k, label, p, r) {
+    return "<g" + regAttr(k, label) + '><circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + (r || 6) + '" style="fill:var(--accent);stroke:var(--card);stroke-width:2"/></g>';
+  }
+  var MAPINFO = {
+    np: ["Nordpol (90° N)", "Der geographische Nordpol liegt mitten im Nordpolarmeer auf treibendem Meereis. Darunter ist kein Land, sondern Meer."],
+    grl: ["Grönland", "Die größte Insel der Erde. Ein über 3 km dicker Eisschild bedeckt rund 1,7 Mio. km². Grönland gehört zum Königreich Dänemark und verwaltet sich weitgehend selbst."],
+    svb: ["Spitzbergen (rund 78° N)", "Inselgruppe, die zu Norwegen gehört. Im Sommer geht die Sonne dort wochenlang nicht unter, im Winter wochenlang nicht auf."],
+    ber: ["Beringstraße", "Meerenge zwischen Asien (Russland) und Amerika (Alaska). Durch sie führen die Seewege aus dem Nordpolarmeer in den Pazifik."],
+    nk: ["Nordkap (rund 71° N)", "Felsen in Nordnorwegen, nördlich des Polarkreises. Dank des warmen Nordatlantikstroms bleibt das Meer davor auch im Winter eisfrei."],
+    lsa: ["Sachsen-Anhalt (rund 52° N)", "Hier lebst du – weit südlich des Polarkreises. Deshalb gibt es bei uns an jedem Tag des Jahres Tag und Nacht."],
+    sp: ["Südpol (90° S)", "Der geographische Südpol liegt auf dem Eisschild mitten auf dem Kontinent. Die USA betreiben dort eine Forschungsstation."],
+    neu: ["Neumayer-Station III", "Deutsche Forschungsstation des Alfred-Wegener-Instituts auf dem Ekström-Schelfeis, rund 70° S. Mehr in Abschnitt 7."],
+    vos: ["Station Wostok", "Russische Station hoch auf dem Eisschild. Hier wurde 1983 der kälteste Wert gemessen, den es auf der Erde je gab: −89,2 °C."],
+    ross: ["Rossschelfeis", "Das größte Schelfeis der Antarktis: eine riesige schwimmende Eisplatte, die von Gletschern gespeist wird."],
+    fr: ["Filchner-Ronne-Schelfeis", "Das zweitgrößte Schelfeis, im Süden des Weddellmeers."],
+    ahi: ["Antarktische Halbinsel", "Der nördlichste Teil des Kontinents. Nur hier und auf vorgelagerten Inseln wachsen die beiden einzigen Blütenpflanzen der Antarktis."]
+  };
+  var iceState = { n: "mar", s: "sep" };
+  function drawMapN() {
+    var s = baseMap("mn", "n", iceState.n, POLAR.n) + gratLabels("n");
+    [["Nordamerika", -100, 58], ["Asien", 100, 60], ["Europa", 25, 57], ["Nordpolarmeer", 150, 80], ["Atlantik", -28, 55], ["Pazifik", -178, 54]].forEach(function (l) {
+      var p = pj(l[1], l[2], "n"); s += txt(p[0], p[1], l[0], ' class="lbl" font-size="12" text-anchor="middle"' + (l[0] === "Atlantik" || l[0] === "Pazifik" || l[0] === "Nordpolarmeer" ? ' font-style="italic"' : ""));
+    });
+    s += dot("np", "Nordpol", [C, C], 6) + dot("grl", "Punkt in Grönland", pj(-41, 73, "n")) + dot("svb", "Punkt bei Spitzbergen", pj(17, 78.6, "n")) +
+      dot("ber", "Punkt an der Beringstraße", pj(-169, 66, "n")) + dot("nk", "Punkt am Nordkap", pj(25.8, 71.2, "n")) + dot("lsa", "Punkt in Sachsen-Anhalt", pj(11.7, 52, "n"));
+    var pc = pj(-135, 66.56, "n"); s += txt(pc[0] - 4, pc[1] - 4, "Polarkreis", ' class="lbl" font-size="10" text-anchor="end" style="fill:var(--pc)"');
+    var svg = document.getElementById("map-n"); svg.innerHTML = s; bindInfo(svg, "map-info", MAPINFO);
+  }
+  function drawMapS() {
+    var s = baseMap("ms", "s", iceState.s, POLAR.s) + gratLabels("s");
+    [["Antarktika", 60, -78], ["Südlicher Ozean", 120, -56], ["Weddellmeer", -42, -69], ["Rossmeer", -170, -73.5], ["Südamerika", -66, -49]].forEach(function (l) {
+      var p = pj(l[1], l[2], "s"); s += txt(p[0], p[1], l[0], ' class="lbl" font-size="12" text-anchor="middle"' + (/Ozean|meer/.test(l[0]) ? ' font-style="italic"' : ""));
+    });
+    s += dot("sp", "Südpol", [C, C], 6) + dot("neu", "Punkt Neumayer-Station", pj(-8.3, -70.65, "s")) + dot("vos", "Punkt Station Wostok", pj(106.8, -78.5, "s")) +
+      dot("ross", "Punkt Rossschelfeis", pj(178, -81, "s")) + dot("fr", "Punkt Filchner-Ronne-Schelfeis", pj(-60, -79, "s")) + dot("ahi", "Punkt Antarktische Halbinsel", pj(-63, -67, "s"));
+    var pc = pj(135, -66.56, "s"); s += txt(pc[0] + 4, pc[1] + 12, "Polarkreis", ' class="lbl" font-size="10" style="fill:var(--pc)"');
+    var svg = document.getElementById("map-s"); svg.innerHTML = s; bindInfo(svg, "map-info", MAPINFO);
+  }
+  drawMapN(); drawMapS();
+  document.querySelectorAll("[data-ice]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var pole = b.getAttribute("data-ice");
+      iceState[pole] = b.getAttribute("data-m");
+      document.querySelectorAll('[data-ice="' + pole + '"]').forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      if (pole === "n") drawMapN(); else drawMapS();
+    });
+  });
+  // mute map for the orientation exercise
+  (function () {
+    var s = baseMap("mo", "n", null, POLAR.n) + gratLabels("n");
+    [["A", -40, 72], ["B", 17, 78], ["C", -169, 66], ["D", -85, 60], ["E", 15, 65]].forEach(function (m) {
+      var p = pj(m[1], m[2], "n");
+      s += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="10" style="fill:var(--mark);stroke:var(--card);stroke-width:2"/>' + txt(p[0], p[1] + 5, m[0], ' font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--mark-text)"');
+    });
+    document.getElementById("map-ort").innerHTML = s;
+  })();
+  // shipping routes
+  (function () {
+    function route(pts, style) { return '<path d="' + pts.map(function (q, i) { var p = pj(q[0], q[1], "n"); return (i ? "L" : "M") + f1(p[0]) + " " + f1(p[1]); }).join("") + '" style="fill:none;' + style + '"/>'; }
+    var s = baseMap("mr", "n", "sep", POLAR.n) + gratLabels("n");
+    s += route([[3, 56], [5, 62], [14, 69], [25, 71.6], [40, 71], [55, 72], [62, 75], [75, 76.5], [95, 77.5], [110, 76.5], [130, 74], [150, 72.5], [170, 70], [-171, 67], [-169, 65.5], [-172, 60], [-178, 54]], "stroke:var(--orange);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round");
+    s += route([[-55, 58], [-58, 66], [-68, 72], [-80, 74], [-95, 74.5], [-110, 73], [-125, 71.5], [-140, 70.5], [-156, 71.3], [-167, 68], [-169, 65.5]], "stroke:var(--muted);stroke-width:2.2;stroke-dasharray:6 4;stroke-linecap:round");
+    [["Nordostpassage", 95, 73.5, "--orange"], ["Nordwestpassage", -100, 69.5, "--muted"], ["Beringstraße", -168, 62.5, "--text"]].forEach(function (l) {
+      var p = pj(l[1], l[2], "n"); s += txt(p[0], p[1], l[0], ' class="lbl" font-size="12" text-anchor="middle" style="fill:var(' + l[3] + ')"');
+    });
+    document.getElementById("map-route").innerHTML = s;
+  })();
+
+  // ---------- comparison table toggle ----------
+  document.querySelectorAll("[data-cmp]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-cmp"), tab = document.getElementById("cmp-tab");
+      tab.classList.toggle("only-ar", v === "ar"); tab.classList.toggle("only-an", v === "an");
+      document.querySelectorAll("[data-cmp]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    });
+  });
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = document.getElementById(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    // progress lives in the float t; the slider only displays it (no rounding stall at high frame rates)
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    var api = { end: function () { running = false; t = 1; show(); setBtn(); } };
+    allAnims.push(api.end);
+    return api;
+  }
+  // print: animations show their end frame, closed <details> are opened and closed again after printing
+  var openedForPrint = [];
+  function toEnd() {
+    allAnims.forEach(function (f) { f(); });
+    document.querySelectorAll("details:not([open])").forEach(function (d) { d.open = true; openedForPrint.push(d); });
+  }
+  function afterPrint() { openedForPrint.forEach(function (d) { d.open = false; }); openedForPrint = []; }
+  window.addEventListener("beforeprint", toEnd);
+  window.addEventListener("afterprint", afterPrint);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); else afterPrint(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+
+  // ---------- Animation: polar day and polar night over one year ----------
+  var EPS = 23.44, PCIRC = 90 - EPS;
+  var MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  function dayOfT(t) { return Math.min(364, Math.max(0, Math.round(t * 364))); }  // 0 = 1 January (no leap year)
+  function dateStr(d) { var m = 0; while (d >= MDAYS[m]) { d -= MDAYS[m]; m++; } return (d + 1) + ". " + MONTHS[m]; }
+  // solar declination (simple sine model, zero around 22 March)
+  function decl(d) { return EPS * Math.sin(2 * Math.PI * (d + 1 - 81) / 365); }
+  // hours of daylight at latitude phi (no refraction)
+  function dayLen(phi, dl) {
+    if (Math.abs(phi) >= 89.99) { var s = phi > 0 ? dl : -dl; return s > 0.5 ? 24 : s < -0.5 ? 0 : 12; }
+    var c = -Math.tan(phi * RAD) * Math.tan(dl * RAD);
+    if (c <= -1) return 24;
+    if (c >= 1) return 0;
+    return 24 * Math.acos(c) / Math.PI;
+  }
+  var PLACES = [["Nordpol", 90], ["Nordkap", 71.2], ["Sachsen-Anhalt", 52], ["Äquator", 0], ["Neumayer III", -70.7], ["Südpol", -90]];
+  function latLabel(phi) { return phi === 0 ? "0°" : de(Math.abs(phi), Math.abs(phi) % 1 ? 1 : 0) + "° " + (phi > 0 ? "N" : "S"); }
+  function lichtFrame(t, dOverride) {
+    var d = dOverride === undefined ? dayOfT(t) : dOverride, dl = decl(d);
+    var cx = 240, cy = 140, R = 100, a = dl * RAD;
+    var n = [-Math.sin(a), -Math.cos(a)], pp = [Math.cos(a), -Math.sin(a)];  // axis (north) and its normal (screen coords)
+    function pt(lat, side) { var s1 = Math.sin(lat * RAD), c1 = Math.cos(lat * RAD); return [cx + R * (s1 * n[0] + side * c1 * pp[0]), cy + R * (s1 * n[1] + side * c1 * pp[1])]; }
+    function chord(lat, style) { var A = pt(lat, 1), B = pt(lat, -1); return '<path d="M' + f1(A[0]) + " " + f1(A[1]) + "L" + f1(B[0]) + " " + f1(B[1]) + '" style="' + style + '"/>'; }
+    function cap(north, fill) {
+      // circle segment around a pole, bounded by the latitude 90 - |dl|
+      var th = Math.atan2(north ? n[1] : -n[1], north ? n[0] : -n[0]), half = Math.abs(dl) * RAD, s = "";
+      for (var i = 0; i <= 24; i++) { var u = th - half + 2 * half * i / 24; s += (i ? "L" : "M") + f1(cx + R * Math.cos(u)) + " " + f1(cy + R * Math.sin(u)); }
+      return '<path d="' + s + 'Z" style="fill:' + fill + ';stroke:none"/>';
+    }
+    var s = "<defs><clipPath id=\"lc\"><circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + R + "\"/></clipPath>" +
+      '<marker id="la" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--sun)"/></marker></defs>';
+    // sun rays from the left
+    [80, 110, 140, 170, 200].forEach(function (y) { s += '<path d="M14 ' + y + "L" + (y === 140 ? 132 : 112) + " " + y + '" style="stroke:var(--sun);stroke-width:' + (y === 140 ? 3 : 2) + ';marker-end:url(#la)"/>'; });
+    s += txt(14, 64, "Sonnenlicht", ' font-size="15" font-weight="700" style="fill:var(--sun)"');
+    // earth: day half left, night half right
+    s += '<g clip-path="url(#lc)"><rect x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + R + '" height="' + 2 * R + '" style="fill:var(--day)"/>' +
+      '<rect x="' + cx + '" y="' + (cy - R) + '" width="' + R + '" height="' + 2 * R + '" style="fill:var(--night)"/>';
+    if (Math.abs(dl) > 0.5) s += cap(dl > 0, "var(--capday)") + cap(dl < 0, "var(--capnight)");
+    s += chord(0, "stroke:var(--text);stroke-width:1;opacity:.7") + chord(PCIRC, "stroke:var(--pc);stroke-width:1.8;stroke-dasharray:5 3") + chord(-PCIRC, "stroke:var(--pc);stroke-width:1.8;stroke-dasharray:5 3");
+    s += "</g>";
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" style="fill:none;stroke:var(--text);stroke-width:1.2"/>';
+    s += '<path d="M' + cx + " " + (cy - R - 6) + "L" + cx + " " + (cy + R + 6) + '" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3"/>';
+    // axis
+    var NP = [cx + 1.25 * R * n[0], cy + 1.25 * R * n[1]], SP = [cx - 1.25 * R * n[0], cy - 1.25 * R * n[1]];
+    s += '<path d="M' + f1(SP[0]) + " " + f1(SP[1]) + "L" + f1(NP[0]) + " " + f1(NP[1]) + '" style="stroke:var(--text);stroke-width:2"/>';
+    s += txt(NP[0] + 10, NP[1] + 6, "N", ' class="lbl" font-size="16"') + txt(SP[0] + 10, SP[1] + 6, "S", ' class="lbl" font-size="16"');
+    s += txt(cx - 50, cy + 52, "Tag", ' font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--text)"') + txt(cx + 50, cy + 52, "Nacht", ' font-size="15" font-weight="700" text-anchor="middle" style="fill:#ffffff"');
+    // label the polar circle at its rightmost chord end (lowest on ties) - keeps it clear of the axis, N/S and the date
+    var pcl = [pt(PCIRC, 1), pt(PCIRC, -1), pt(-PCIRC, 1), pt(-PCIRC, -1)].sort(function (u, v) { return (v[0] + 0.01 * v[1]) - (u[0] + 0.01 * u[1]); })[0];
+    s += txt(pcl[0] + 6, pcl[1] + 5, "Polarkreis", ' class="lbl" font-size="13" style="fill:var(--pc)"');
+    if (Math.abs(dl) > 0.5) {
+      var top = dl > 0 ? "Polartag" : "Polarnacht", bot = dl > 0 ? "Polarnacht" : "Polartag";
+      s += txt(NP[0] - 10, NP[1] + 6, top, ' class="lbl" font-size="14" text-anchor="end"') + txt(SP[0] - 10, SP[1] + 6, bot, ' class="lbl" font-size="14" text-anchor="end"');
+    }
+    // date and sub-solar latitude
+    s += txt(470, 30, dateStr(d), ' class="lbl" font-size="22" font-weight="800" text-anchor="end"');
+    s += txt(470, 50, "Sonne senkrecht über " + (Math.abs(dl) <= 0.5 ? "dem Äquator" : de(Math.abs(dl), 1) + "° " + (dl > 0 ? "N" : "S")), ' font-size="13" text-anchor="end" style="fill:var(--muted)"');
+    // day length bars
+    var y0 = 292, bx = 152, bw = 210;
+    s += '<rect x="0" y="' + (y0 - 22) + '" width="480" height="180" style="fill:var(--bg)"/>';
+    s += txt(10, y0 - 6, "Tageslänge an diesem Tag", ' font-size="15" font-weight="700"');
+    PLACES.forEach(function (pl, i) {
+      var y = y0 + 4 + i * 25, h = dayLen(pl[1], dl), w = bw * h / 24;
+      s += txt(bx - 6, y + 14, pl[0] + " " + latLabel(pl[1]), ' font-size="13.5" text-anchor="end"');
+      s += '<rect x="' + bx + '" y="' + y + '" width="' + bw + '" height="17" rx="3" style="fill:var(--night);stroke:var(--muted);stroke-width:.6"/>';
+      if (w > 0) s += '<rect x="' + bx + '" y="' + y + '" width="' + f1(w) + '" height="17" rx="3" style="fill:var(--sun)"/>';
+      var lab = h >= 23.95 ? "24 h – Polartag" : h <= 0.05 ? "0 h – Polarnacht" : de(Math.round(h * 2) / 2, 1).replace(",0", "") + " h";
+      s += txt(bx + bw + 4, y + 14, lab.replace(" – ", " "), ' font-size="13.5" class="lbl"');
+    });
+    return s;
+  }
+  function lichtText(t) {
+    var d = dayOfT(t), dl = decl(d), g = de(90 - Math.abs(dl), 1);
+    if (Math.abs(dl) <= 0.5) return dateStr(d) + ": Die Sonne steht über dem Äquator. Licht und Schatten reichen genau bis zu den Polen – überall sind Tag und Nacht etwa gleich lang.";
+    if (dl > 0) return dateStr(d) + ": Die Nordhalbkugel ist zur Sonne geneigt. Nördlich von " + g + "° N geht die Sonne nicht unter (Polartag), südlich von " + g + "° S geht sie nicht auf (Polarnacht).";
+    return dateStr(d) + ": Die Südhalbkugel ist zur Sonne geneigt. Südlich von " + g + "° S geht die Sonne nicht unter (Polartag), nördlich von " + g + "° N geht sie nicht auf (Polarnacht).";
+  }
+  anim("anim-licht", { dauer: 24000, frame: lichtFrame, text: lichtText });
+  // print: four key dates as stills (the end frame alone explains little)
+  document.getElementById("licht-print").innerHTML = [[79, "21. März: Tag und Nacht überall gleich lang"], [171, "21. Juni: Polartag im Norden, Polarnacht im Süden"], [263, "21. September: Tag und Nacht überall gleich lang"], [354, "21. Dezember: Polarnacht im Norden, Polartag im Süden"]].map(function (k) {
+    return '<figure><svg viewBox="0 0 480 450" role="img" aria-label="' + k[1] + '">' + lichtFrame(0, k[0]).replace(/id="lc"/, 'id="lc' + k[0] + '"').replace(/url\(#lc\)/g, "url(#lc" + k[0] + ")").replace(/id="la"/, 'id="la' + k[0] + '"').replace(/url\(#la\)/g, "url(#la" + k[0] + ")") + "</svg><figcaption>" + k[1] + "</figcaption></figure>";
+  }).join("");
+
+  // ---------- Animation: does melting ice raise the sea level? ----------
+  function glas(x0, label, t, onStone) {
+    var w = 170, h = 150, top = 50, bot = top + h, lvl0 = bot - 70, rise = onStone ? 26 * t : 0, lvl = lvl0 - rise, s = "";
+    s += txt(x0 + w / 2, 30, label, ' font-size="13" font-weight="700" text-anchor="middle"');
+    s += '<rect x="' + (x0 + 3) + '" y="' + f1(lvl) + '" width="' + (w - 6) + '" height="' + f1(bot - lvl - 3) + '" style="fill:var(--water)"/>';
+    var size = 52 * (1 - t);
+    if (onStone) {
+      s += '<path d="M' + (x0 + 40) + " " + (bot - 3) + "L" + (x0 + 55) + " " + (lvl0 - 32) + "L" + (x0 + 115) + " " + (lvl0 - 36) + "L" + (x0 + 132) + " " + (bot - 3) + 'Z" style="fill:var(--rock)"/>';
+      if (size > 1) s += '<rect x="' + f1(x0 + 85 - size / 2) + '" y="' + f1(lvl0 - 34 - size) + '" width="' + f1(size) + '" height="' + f1(size) + '" rx="4" style="fill:var(--ice);stroke:var(--ice-edge);stroke-width:1.5"/>';
+      if (t > 0.03 && t < 0.97) s += '<path d="M' + (x0 + 118) + " " + (lvl0 - 34) + "q10 8 6 " + f1(lvl - lvl0 + 34) + '" style="fill:none;stroke:var(--ice-edge);stroke-width:2;stroke-dasharray:3 3"/>';
+    } else if (size > 1) {
+      // floating: about 9/10 under the surface
+      s += '<rect x="' + f1(x0 + 85 - size / 2) + '" y="' + f1(lvl - size * 0.1) + '" width="' + f1(size) + '" height="' + f1(size) + '" rx="4" style="fill:var(--ice);stroke:var(--ice-edge);stroke-width:1.5;opacity:.9"/>';
+    }
+    s += '<path d="M' + x0 + " " + top + "L" + x0 + " " + bot + "L" + (x0 + w) + " " + bot + "L" + (x0 + w) + " " + top + '" style="fill:none;stroke:var(--glass);stroke-width:3"/>';
+    s += '<path d="M' + (x0 - 8) + " " + f1(lvl0) + "L" + x0 + " " + f1(lvl0) + '" style="stroke:var(--text);stroke-width:1.5"/>' + txt(x0 - 10, lvl0 + 4, "Start", ' font-size="10" text-anchor="end" style="fill:var(--muted)"');
+    if (rise > 0.5) s += '<path d="M' + (x0 + w) + " " + f1(lvl) + "L" + (x0 + w + 8) + " " + f1(lvl) + '" style="stroke:var(--teal);stroke-width:2"/>' + txt(x0 + w - 8, lvl - 6, "höher", ' font-size="11" font-weight="700" text-anchor="end" style="fill:var(--teal)"');
+    return s;
+  }
+  anim("anim-glas", {
+    dauer: 9000,
+    frame: function (t) { return glas(48, "Meereis (schwimmt)", t, false) + glas(272, "Landeis (liegt auf Land)", t, true) + txt(240, 228, Math.round(t * 100) + " % geschmolzen", ' font-size="12" text-anchor="middle" style="fill:var(--muted)"'); },
+    text: function (t) {
+      if (t < 0.05) return "Links schwimmt ein Eisstück im Wasser wie Meereis. Rechts liegt es auf einem Stein über dem Wasser wie Landeis.";
+      if (t < 0.95) return "Das Eis schmilzt. Links bleibt der Wasserstand gleich – das schwimmende Eis hat schon so viel Wasser verdrängt, wie es beim Schmelzen liefert. Rechts fließt Schmelzwasser hinzu.";
+      return "Ergebnis: Schmelzendes Meereis hebt den Meeresspiegel kaum. Schmelzendes Landeis lässt ihn steigen.";
+    }
+  });
+
+  // ---------- Figure: ice types cross-section ----------
+  (function () {
+    var svg = document.getElementById("eis-svg"), sea = 150, s = "";
+    s += '<rect x="0" y="0" width="480" height="250" style="fill:var(--card)"/>';
+    s += '<rect x="150" y="' + sea + '" width="330" height="100" style="fill:var(--sea)"/>';
+    s += '<path d="M0 250L0 168L60 158L120 172L150 196L190 215L220 250Z" style="fill:var(--rock)"/>';
+    var E = {
+      sheet: '<path d="M0 168L0 62Q60 52 120 82Q150 100 168 128L150 196L120 172L60 158Z" style="fill:var(--sheet);stroke:var(--ice-edge);stroke-width:1.2"/>',
+      strom: '<path d="M120 82Q150 100 168 128L180 138L182 208L150 196Z" style="fill:var(--sheet);stroke:var(--ice-edge);stroke-width:1.2;stroke-dasharray:4 2"/>',
+      shelf: '<path d="M180 138L290 145L290 190L182 208Z" style="fill:var(--shelf);stroke:var(--ice-edge);stroke-width:1.2"/>',
+      berg: '<path d="M322 145L346 141L360 145L366 176L350 190L326 186Z" style="fill:var(--shelf);stroke:var(--ice-edge);stroke-width:1.2"/>',
+      meer: '<path d="M392 149L430 149L431 156L392 156ZM438 149L470 149L470 155L439 155Z" style="fill:var(--ice);stroke:var(--ice-edge);stroke-width:1.2"/>',
+      fels: '<path d="M20 230L80 230L80 246L20 246Z" style="fill:transparent"/>'
+    };
+    var L = { sheet: ["Inlandeis (Eisschild)", 82, 40], strom: ["Gletscher / Eisstrom", 150, 66], shelf: ["Schelfeis", 235, 128], berg: ["Eisberg", 344, 130], meer: ["Meereis", 431, 132], fels: ["Fels (Kontinent)", 50, 238] };
+    Object.keys(E).forEach(function (k) {
+      s += "<g" + regAttr(k, L[k][0]) + ">" + E[k] + txt(L[k][1], L[k][2], L[k][0], ' class="lbl" font-size="12" text-anchor="middle"') + "</g>";
+    });
+    s += txt(470, 245, "Meer", ' font-size="12" text-anchor="end" font-style="italic"') + txt(470, sea + 20, "Meeresspiegel", ' font-size="10" text-anchor="end" style="fill:var(--muted)"');
+    s += '<path d="M150 ' + sea + 'L480 ' + sea + '" style="stroke:var(--ice-edge);stroke-width:1;stroke-dasharray:2 2"/>';
+    svg.innerHTML = s;
+    bindInfo(svg, "eis-info", {
+      sheet: ["Inlandeis (Eisschild)", "Landeis, das einen ganzen Kontinent oder eine große Insel bedeckt. Es entsteht aus Schnee, der über Jahrtausende zu Eis gepresst wird – Süßwasser. In der Antarktis bis knapp 4,9 km dick."],
+      strom: ["Gletscher / Eisstrom", "Das Eis fließt durch sein Gewicht langsam vom Inneren zur Küste – in Eisströmen schneller als in der Umgebung."],
+      shelf: ["Schelfeis", "Wo das Landeis das Meer erreicht, schwimmt es als riesige Platte auf dem Wasser weiter. Wie bei jedem schwimmenden Eis liegen rund neun Zehntel unter dem Meeresspiegel. Es ist Landeis, obwohl es schwimmt. Auf so einem Schelfeis steht die Neumayer-Station III."],
+      berg: ["Eisberg", "Bricht ein Stück vom Schelfeis oder Gletscher ab (es kalbt), treibt es als Eisberg im Meer. Nur etwa ein Zehntel ragt aus dem Wasser. Auch er besteht aus Süßwasser."],
+      meer: ["Meereis", "Gefrorenes Meerwasser, meist nur wenige Meter dick. Es wächst im Winter und schmilzt im Sommer zum großen Teil. Treibende Schollen nennt man Packeis."],
+      fels: ["Fels (Kontinent)", "Unter dem Eis der Antarktis liegt ein Kontinent aus Gestein. Unter dem Nordpol dagegen liegt nur Meer."]
+    }, "eis-print");
+  })();
+
+  // ---------- Figure: permafrost ----------
+  (function () {
+    var svg = document.getElementById("perma-svg"), s = "";
+    s += '<rect x="0" y="0" width="480" height="230" style="fill:var(--card)"/>';
+    var E = {
+      auf: '<path d="M0 110L480 110L480 132L0 132Z" style="fill:var(--active)"/>',
+      perma: '<path d="M0 132L480 132L480 230L0 230Z" style="fill:var(--perma)"/>',
+      haus: '<path d="M60 60L140 60L140 92L60 92ZM54 62L100 34L146 62Z" style="fill:var(--land);stroke:var(--text);stroke-width:1.2"/><path d="M70 92L70 150M90 92L90 150M110 92L110 150M130 92L130 150" style="stroke:var(--text);stroke-width:3"/>',
+      rohr: '<path d="M250 84L470 84" style="stroke:var(--muted);stroke-width:9;stroke-linecap:round"/><path d="M290 88L290 150M360 88L360 150M430 88L430 150" style="stroke:var(--text);stroke-width:3"/>',
+      moos: '<path d="M170 110q6 -10 12 0q6 -10 12 0q6 -10 12 0M200 110q5 -8 10 0q5 -8 10 0" style="fill:var(--green);stroke:var(--green);stroke-width:2"/>'
+    };
+    var L = { auf: ["Auftauschicht", 240, 126], perma: ["Permafrost (Dauerfrostboden)", 240, 190], haus: ["Haus auf Pfählen", 100, 24], rohr: ["Rohrleitung auf Stützen", 360, 70], moos: ["Moose und Flechten", 200, 98] };
+    Object.keys(E).forEach(function (k) { s += "<g" + regAttr(k, L[k][0]) + ">" + E[k] + txt(L[k][1], L[k][2], L[k][0], ' class="lbl" font-size="12" text-anchor="middle"') + "</g>"; });
+    svg.innerHTML = s;
+    bindInfo(svg, "perma-info", {
+      auf: ["Auftauschicht", "Die oberste Bodenschicht taut im kurzen Sommer auf und gefriert im Winter wieder. Darunter kann das Wasser nicht versickern – im Sommer entstehen Sümpfe und Tümpel."],
+      perma: ["Permafrost", "Boden, Sand oder Gestein, das mindestens zwei Jahre lang höchstens 0 °C hat. Er kann von unter 1 m bis über 1 500 m dick sein. Im gefrorenen Boden sind viele Pflanzenreste gespeichert."],
+      haus: ["Haus auf Pfählen", "Die Pfähle stecken tief im Permafrost. Unter dem Haus streicht kalte Luft durch, damit die Heizwärme den Boden nicht auftaut – sonst sackt das Haus ab."],
+      rohr: ["Rohrleitung auf Stützen", "Warmes Öl oder warmes Wasser würde den Boden auftauen. Deshalb verlaufen viele Leitungen auf Stützen über dem Boden."],
+      moos: ["Moose und Flechten", "In der Tundra wachsen nur niedrige Pflanzen. Ihre Wurzeln reichen nur bis in die Auftauschicht."]
+    }, "perma-print");
+  })();
+
+  // ---------- Figure: food web of the Southern Ocean ----------
+  (function () {
+    var svg = document.getElementById("netz-svg"), s = "";
+    var N = {
+      alg: ["Algen", 240, 270], krill: ["Krill", 240, 200], fisch: ["Fische", 70, 130], ping: ["Pinguine", 190, 130], robbe: ["Robben", 300, 130], wal: ["Bartenwale", 415, 130],
+      leo: ["Seeleopard", 170, 40], orca: ["Orca", 330, 40]
+    };
+    var E = [["alg", "krill"], ["krill", "fisch"], ["krill", "ping"], ["krill", "robbe"], ["krill", "wal"], ["fisch", "ping"], ["ping", "leo"], ["robbe", "leo"], ["ping", "orca"], ["robbe", "orca"]];
+    s += '<defs><marker id="nw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>';
+    var W = 92, H = 30;
+    E.forEach(function (e) {
+      var a = N[e[0]], b = N[e[1]], dx = b[1] - a[1], dy = b[2] - a[2], L = Math.hypot(dx, dy);
+      // start/end on the box border (vertical offset by half the height)
+      var k1 = Math.min((H / 2) / Math.abs(dy || 1), (W / 2) / Math.abs(dx || 1)), k2 = k1;
+      s += '<path d="M' + f1(a[1] + dx * k1) + " " + f1(a[2] + dy * k1) + "L" + f1(b[1] - dx * k2) + " " + f1(b[2] - dy * k2) + '" style="stroke:var(--muted);stroke-width:1.5;marker-end:url(#nw)"/>';
+    });
+    Object.keys(N).forEach(function (k) {
+      var n = N[k];
+      s += "<g" + regAttr(k, n[0]) + '><rect x="' + (n[1] - W / 2) + '" y="' + (n[2] - H / 2) + '" width="' + W + '" height="' + H + '" rx="8" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5"/>' +
+        txt(n[1], n[2] + 5, n[0], ' font-size="13" font-weight="700" text-anchor="middle"') + "</g>";
+    });
+    svg.innerHTML = s;
+    bindInfo(svg, "netz-info", {
+      alg: ["Algen", "Winzige Algen im Wasser und an der Unterseite des Meereises nutzen das Sonnenlicht. Sie sind die Grundlage des ganzen Nahrungsnetzes."],
+      krill: ["Krill", "Kleine, garnelenartige Krebse, die in riesigen Schwärmen leben und Algen fressen. Fast alle größeren Tiere der Antarktis leben direkt oder indirekt vom Krill."],
+      fisch: ["Fische", "Viele antarktische Fische haben einen eigenen „Frostschutz“ im Blut und fressen Krill."],
+      ping: ["Pinguine", "Sie jagen Krill und Fische. Unter Wasser sind sie schnelle Schwimmer, an Land watscheln sie."],
+      robbe: ["Robben", "Eine dicke Fettschicht (Blubber) hält sie warm. Sie fressen vor allem Krill und Fische (im Bild vereinfacht)."],
+      wal: ["Bartenwale", "Mit ihren Barten seihen sie riesige Mengen Krill aus dem Wasser. Im Sommer kommen sie zum Fressen in den Südlichen Ozean."],
+      leo: ["Seeleopard", "Eine große Robbenart, die Pinguine und andere Robben jagt."],
+      orca: ["Orca", "Der Schwertwal steht an der Spitze des Nahrungsnetzes und jagt Robben, Pinguine und Fische."]
+    }, "netz-print");
+  })();
+
+  // ---------- Figure: Neumayer Station III ----------
+  (function () {
+    var svg = document.getElementById("neu-svg"), s = "";
+    s += '<rect x="0" y="0" width="480" height="240" style="fill:var(--card)"/>';
+    s += '<rect x="420" y="158" width="60" height="82" style="fill:var(--sea)"/>';
+    var E = {
+      plat: '<path d="M130 40L350 40L350 98L130 98Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/><path d="M130 69L350 69" style="stroke:var(--accent);stroke-width:1"/><path d="M150 52h20M190 52h20M230 52h20M270 52h20M310 52h20M150 81h20M190 81h20M230 81h20M270 81h20M310 81h20" style="stroke:var(--accent);stroke-width:4"/>',
+      stuetze: '<path d="M140 98L340 98L340 152L280 152L280 127L200 127L200 152L140 152Z" style="fill:transparent"/><path d="M150 98L150 152M196 98L196 152M284 98L284 152M330 98L330 152" style="stroke:var(--text);stroke-width:4"/>',
+      schnee: '<path d="M0 124L420 124L420 152L0 152Z" style="fill:var(--sheet);opacity:.9"/>',
+      garage: '<path d="M204 128L276 128L276 150L204 150Z" style="fill:var(--land);stroke:var(--text);stroke-width:1.2"/>',
+      schelf: '<path d="M0 152L420 152L420 240L0 240Z" style="fill:var(--shelf)"/>'
+    };
+    var L = { plat: ["Station auf der Plattform", 240, 30], stuetze: ["16 hydraulische Stützen", 410, 112], schnee: ["Schneeoberfläche", 60, 118], garage: ["Garage", 240, 144], schelf: ["Schelfeis (schwimmt)", 300, 205] };
+    ["schnee", "schelf", "garage", "stuetze", "plat"].forEach(function (k) { s += "<g" + regAttr(k, L[k][0]) + ">" + E[k] + txt(L[k][1], L[k][2], L[k][0], ' class="lbl" font-size="12" text-anchor="middle"') + "</g>"; });
+    s += '<path d="M0 158L480 158" style="stroke:var(--ice-edge);stroke-width:1.2;stroke-dasharray:4 3"/>' + txt(476, 172, "Meeres-", ' font-size="10" text-anchor="end" style="fill:var(--muted)"') + txt(476, 184, "spiegel", ' font-size="10" text-anchor="end" style="fill:var(--muted)"');
+    s += txt(474, 230, "Meer", ' font-size="12" text-anchor="end" font-style="italic"');
+    svg.innerHTML = s;
+    bindInfo(svg, "neu-info", {
+      plat: ["Station auf der Plattform", "Labore, Wohnräume, Küche, Krankenstation und Technik liegen unter einem Dach. So muss im Sturm niemand nach draußen."],
+      stuetze: ["16 hydraulische Stützen", "Jedes Jahr kommt neuer Schnee hinzu. Mit den Hydraulikstützen hebt man die ganze Station regelmäßig an – so bleibt die Plattform immer rund sechs Meter über dem Eis."],
+      schnee: ["Schneeoberfläche", "Wind und Schneefall lassen die Oberfläche jedes Jahr höher werden."],
+      garage: ["Garage im Schnee", "Unter der Plattform liegt eine Garage im Schnee für Fahrzeuge und Vorräte."],
+      schelf: ["Schelfeis", "Das Ekström-Schelfeis schwimmt auf dem Meer und fließt langsam nach Norden. Der größte Teil liegt unter dem Meeresspiegel (gestrichelt), nur ein kleiner Teil ragt heraus. Die Station steht also auf schwimmendem Landeis."]
+    }, "neu-print");
+  })();
+
+  // ---------- Chart: Arctic sea ice in September (NSIDC Sea Ice Index, monthly mean, Mio. km²) ----------
+  var SEPT = [7.05, 7.67, 7.14, 7.30, 7.39, 6.81, 6.70, 7.41, 7.28, 7.37, 7.01, 6.14, 6.47, 7.47, 6.40, 7.14, 6.08, 7.58, 6.69, 6.54, 6.12, 6.25, 6.73, 5.83,
+    6.12, 5.98, 5.50, 5.86, 4.27, 4.69, 5.26, 4.87, 4.56, 3.57, 5.21, 5.22, 4.62, 4.53, 4.82, 4.79, 4.36, 4.00, 4.95, 4.90, 4.38, 4.35, 4.75, 4.81];
+  var Y0 = 1979;
+  function mean(a, b) { var s = 0; for (var y = a; y <= b; y++) s += SEPT[y - Y0]; return s / (b - a + 1); }
+  (function () {
+    var svg = document.getElementById("ice-svg"), yr = document.getElementById("ice-year"), info = document.getElementById("ice-info");
+    var X0 = 44, BW = 8.6, base = 236, sc = 26;
+    function bar(i) { return X0 + i * BW; }
+    function draw(sel) {
+      var s = "";
+      for (var v = 0; v <= 8; v += 2) { var y = base - v * sc; s += '<path d="M' + X0 + " " + y + "L" + (X0 + SEPT.length * BW) + " " + y + '" style="stroke:var(--border);stroke-width:1"/>' + txt(X0 - 6, y + 4, String(v), ' font-size="11" text-anchor="end"'); }
+      s += txt(8, 14, "Mio. km²", ' font-size="11" style="fill:var(--muted)"');
+      SEPT.forEach(function (v, i) {
+        var y = Y0 + i;
+        s += '<rect class="bar" data-y="' + y + '" x="' + f1(bar(i) + 0.8) + '" y="' + f1(base - v * sc) + '" width="' + f1(BW - 1.6) + '" height="' + f1(v * sc) + '" style="fill:var(' + (y === sel ? "--bar-sel" : "--bar") + ');cursor:pointer"/>';
+      });
+      [[1979, 1988], [2017, 2026]].forEach(function (p) {
+        var m = mean(p[0], p[1]), y = base - m * sc;
+        s += '<path d="M' + f1(bar(p[0] - Y0)) + " " + f1(y) + "L" + f1(bar(p[1] - Y0) + BW) + " " + f1(y) + '" style="stroke:var(--text);stroke-width:2;stroke-dasharray:5 3"/>';
+        s += txt(bar(p[0] - Y0) + (p[0] === 1979 ? 0 : -4), y - 6, "Mittel " + de(m, 1), ' class="lbl" font-size="11"' + (p[0] === 1979 ? "" : ' text-anchor="end"'));
+      });
+      [1980, 1990, 2000, 2010, 2020].forEach(function (y) { s += txt(bar(y - Y0) + BW / 2, base + 16, String(y), ' font-size="11" text-anchor="middle"'); });
+      svg.innerHTML = s;
+      var v = SEPT[sel - Y0];
+      info.innerHTML = "<h4>September " + sel + ": " + de(v, 2) + " Mio. km²</h4><p>Das sind rund " + de(v / mean(1979, 1988) * 100, 0) + " % des Mittels der Jahre 1979–1988" + (sel === 2012 ? " – der tiefste Wert seit Beginn der Satellitenmessungen." : ".") + "</p>";
+    }
+    svg.addEventListener("click", function (e) { var r = e.target.closest(".bar"); if (r) { yr.value = r.getAttribute("data-y"); draw(+yr.value); } });
+    yr.addEventListener("input", function () { draw(+yr.value); });
+    draw(+yr.value);
+  })();
+
+  // ---------- Figure: web of relations (geo and human factors) ----------
+  (function () {
+    var svg = document.getElementById("netz2-svg"), s = "", W = 130, H = 38;
+    var N = {
+      ghg: ["Treibhausgase", "(Verkehr, Industrie)", 240, 38, "h", 200],
+      warm: ["Erwärmung", "der Arktis", 240, 108, "g"],
+      see: ["Meereis", "schmilzt", 93, 185, "g"],
+      land: ["Landeis schmilzt –", "Meeresspiegel steigt", 240, 185, "g"],
+      perm: ["Permafrost", "taut auf", 387, 185, "g"],
+      dunkel: ["dunkles Meer nimmt", "mehr Wärme auf", 93, 265, "g"],
+      wege: ["Schiffswege und", "Rohstoffe frei", 240, 265, "h"],
+      gas: ["Gase aus dem Boden", "(CO₂, Methan)", 387, 265, "g"]
+    };
+    s += '<defs><marker id="gw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker></defs>';
+    var A = "stroke:var(--text);stroke-width:1.6;fill:none;marker-end:url(#gw)";
+    [["M240 57L240 87"], ["M200 127L120 164"], ["M240 127L240 164"], ["M280 127L360 164"], ["M93 204L93 244"], ["M387 204L387 244"], ["M140 204L200 244"],
+      ["M28 265L12 265L12 108L171 108"], ["M452 265L468 265L468 38L342 38"], ["M305 258L313 258L313 60"]].forEach(function (p) { s += '<path d="' + p[0] + '" style="' + A + '"/>'; });
+    Object.keys(N).forEach(function (k) {
+      var n = N[k], w = n[5] || W, geo = n[4] === "g";
+      s += "<g" + regAttr(k, n[0] + " " + n[1]) + '><rect x="' + (n[2] - w / 2) + '" y="' + (n[3] - H / 2) + '" width="' + w + '" height="' + H + '" rx="8" style="fill:var(' + (geo ? "--geo-soft" : "--hum-soft") + ");stroke:var(" + (geo ? "--geo" : "--hum") + ');stroke-width:1.8"/>' +
+        txt(n[2], n[3] - 3, n[1] ? n[0] : n[0], ' font-size="11.5" font-weight="700" text-anchor="middle"') + txt(n[2], n[3] + 12, n[1], ' font-size="11.5" text-anchor="middle"') + "</g>";
+    });
+    s += '<rect x="28" y="304" width="14" height="14" rx="3" style="fill:var(--geo-soft);stroke:var(--geo);stroke-width:1.5"/>' + txt(48, 316, "Geofaktor", ' font-size="12"') +
+      '<rect x="138" y="304" width="14" height="14" rx="3" style="fill:var(--hum-soft);stroke:var(--hum);stroke-width:1.5"/>' + txt(158, 316, "Humanfaktor", ' font-size="12"') + txt(270, 316, "Pfeil = führt zu", ' font-size="12" style="fill:var(--muted)"');
+    svg.innerHTML = s;
+    bindInfo(svg, "netz2-info", {
+      ghg: ["Treibhausgase", "Verkehr, Industrie und Heizen setzen Treibhausgase wie CO₂ frei. Sie verstärken den Treibhauseffekt – mehr dazu auf der Seite Globaler Wandel. (Humanfaktor)"],
+      warm: ["Erwärmung der Arktis", "Die Arktis hat sich seit 1979 fast viermal so schnell erwärmt wie die Erde im Mittel. (Geofaktor Klima)"],
+      see: ["Meereis schmilzt", "Das Meereis schmilzt im Sommer weiter ab und bildet sich im Herbst später. Eisbären und Robben verlieren Jagd- und Ruheplätze. (Geofaktor)"],
+      land: ["Landeis schmilzt", "Gletscher und Eisschilde verlieren Eis. Das Schmelzwasser fließt ins Meer, der Meeresspiegel steigt – auch an der Nordseeküste. (Geofaktor)"],
+      perm: ["Permafrost taut", "Der Boden wird weich und sackt ab: Häuser, Straßen und Leitungen bekommen Schäden. (Geofaktor Boden)"],
+      dunkel: ["Dunkles Meer nimmt mehr Wärme auf", "Eis-Albedo-Rückkopplung: Wo helles Eis fehlt, nimmt dunkles Wasser mehr Sonnenwärme auf. Die Erwärmung verstärkt sich selbst. (Geofaktor)"],
+      wege: ["Schiffswege und Rohstoffe frei", "Weniger Eis macht Seewege und Rohstoffe leichter erreichbar. Mehr Schiffe und Bohrungen erzeugen wieder Abgase. (Humanfaktor)"],
+      gas: ["Gase aus dem Boden", "Im aufgetauten Boden zersetzen Mikroorganismen alte Pflanzenreste und setzen CO₂ und Methan frei – diese Gase verstärken den Treibhauseffekt. (Geofaktor)"]
+    }, "netz2-print");
+  })();
+
+  // ---------- Sorting exercises (generic) ----------
+  document.querySelectorAll(".sorter").forEach(function (box) {
+    var labels = box.getAttribute("data-labels").split("|");
+    var items = box.querySelectorAll(".sort-item"), score = document.getElementById(box.id + "-score");
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var bb = it.querySelector(".sort-btns");
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          bb.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        bb.appendChild(b);
+      });
+    });
+  });
+
+  // ---------- Select exercises ----------
+  function selectEx(boxId) {
+    var box = document.getElementById(boxId), sels = box.querySelectorAll("select.q"), score = document.getElementById(boxId + "-score");
+    document.getElementById(boxId + "-check").addEventListener("click", function () {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.getAttribute("data-a"); s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok); if (ok) right++; });
+      box.classList.add("solved");
+      score.textContent = right + " von " + sels.length + " richtig" + (right === sels.length ? " – super!" : "");
+    });
+    document.getElementById(boxId + "-reset").addEventListener("click", function () {
+      sels.forEach(function (s) { s.value = ""; s.classList.remove("ok", "bad"); });
+      box.classList.remove("solved"); score.textContent = "";
+    });
+  }
+  ["ex-ort", "ex-anp", "ex-vertrag", "ex-kette"].forEach(selectEx);
+
+  // ---------- Print: boxes / write lines, solutions collected at the end of each exercise ----------
+  // Built once at load; every node is .print-only (hidden on screen).
+  (function () {
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function hint(before, text) { before.parentNode.insertBefore(mk("p", "print-only pr-hint", "<em>" + text + "</em>"), before); }
+    function sammel(after, lines, cls) {
+      var d = mk("div", "print-only sol-sammel" + (cls ? " " + cls : ""), "<strong>Lösungen:</strong>" + lines.map(function (l) { return "<p>" + l + "</p>"; }).join(""));
+      after.parentNode.insertBefore(d, after.nextSibling);
+    }
+    function opts(sel) { return Array.prototype.filter.call(sel.options, function (o) { return o.value; }).map(function (o) { return esc(o.textContent); }).join(" / "); }
+    function ansText(sel) { var a = sel.nextElementSibling; return a && a.classList.contains("ans") ? a.textContent.replace(/^\s*→\s*/, "") : sel.getAttribute("data-a"); }
+    // choice exercises: the buttons become boxes (print CSS), solution text of each item collected below
+    document.querySelectorAll(".sorter").forEach(function (box) {
+      hint(box, box.id === "s-rf" ? "Kreuze an: richtig oder falsch?" : "Kreuze bei jeder Aufgabe die passende Antwort an.");
+      sammel(box, Array.prototype.map.call(box.querySelectorAll(".sort-item"), function (it) {
+        var m = it.querySelector("p").textContent.match(/^([a-z])\)/);
+        return "<b>" + (m ? m[1] + ")" : "") + "</b> " + it.querySelector(".sol").innerHTML;
+      }));
+    });
+    // question lists with a dropdown per item: write line plus the options of this item
+    ["ex-ort", "ex-anp", "ex-kette"].forEach(function (id) {
+      var box = document.getElementById(id), lines = [];
+      box.querySelectorAll(".qlist li").forEach(function (li, i) {
+        var sel = li.querySelector("select.q"), m = li.firstElementChild.textContent.match(/^([a-zA-Z])[) ]/), lab = m ? m[1] + (/[a-z]/.test(m[1]) ? ")" : "") : (i + 1) + ".";
+        li.appendChild(mk("span", "print-only gap-line"));
+        if (id !== "ex-ort") li.appendChild(mk("div", "print-only gap-opts", "(" + opts(sel) + ")"));
+        lines.push("<b>" + lab + "</b> " + esc(ansText(sel)));
+      });
+      if (id === "ex-ort") {
+        // all five items share one option list: print it once as a word bank
+        var first = box.querySelector("select.q");
+        box.insertBefore(mk("p", "print-only gap-opts", "<strong>Zur Auswahl:</strong> " + opts(first)), box.firstChild);
+        hint(box, "Schreibe zu jedem Buchstaben den passenden Namen auf die Linie.");
+      } else hint(box, "Schreibe die passende Antwort auf die Linie. Zur Auswahl stehen die Antworten in Klammern.");
+      sammel(box, lines);
+    });
+    // inline cloze: numbered write line plus options inserted before each select
+    (function () {
+      var box = document.getElementById("ex-vertrag"), parts = [];
+      box.querySelectorAll("select.q").forEach(function (sel, i) {
+        var n = "(" + (i + 1) + ")";
+        sel.parentNode.insertBefore(mk("b", "print-only", n + " "), sel);
+        sel.parentNode.insertBefore(mk("span", "print-only gap-line"), sel);
+        sel.parentNode.insertBefore(mk("span", "print-only gap-opts", " (" + opts(sel) + ") "), sel);
+        parts.push("<b>" + n + "</b> " + esc(ansText(sel)));
+      });
+      hint(box, "Schreibe in jede Lücke eines der Wörter in Klammern.");
+      sammel(box, [parts.join(" · ")]);
+    })();
+    // collected questions: write lines under each question, all solutions at the end of the section
+    (function () {
+      var sec = document.getElementById("uebungen"), dets = sec.querySelectorAll("details"), lines = [];
+      dets.forEach(function (d, i) {
+        var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+        for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+        d.appendChild(w);
+        var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+        lines.push("<b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML);
+      });
+      hint(dets[0], "Beantworte die Fragen auf den Linien. Die Lösungen stehen am Ende des Abschnitts.");
+      sammel(dets[dets.length - 1], lines, "lang");
+    })();
+  })();
+
+  // ---------- Checklist with progress (per-viewer convenience only) ----------
+  var boxes = document.querySelectorAll("#checklist input"), bar = document.getElementById("bar"), ptext = document.getElementById("ptext");
+  var KEY = "geografie9-polargebiete-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  update();
+})();
+</script>
+</body>
+</html>
