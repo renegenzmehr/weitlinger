@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streitkultur in der digitalen Welt</title>
+<style>
+  :root {
+    --bg: #f4f8f8; --card: #ffffff; --text: #1f2430; --muted: #566170;
+    --accent: #0e7479; --accent-soft: #dff2f2;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --violet: #5b4bb0; --violet-soft: #ebe8f8;
+    --border: #d9e2e3;
+    --line: #9fb3b5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121a1c; --card: #1b2427; --text: #e6eaec; --muted: #9fabb2;
+      --accent: #4fc4c4; --accent-soft: #16343a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --violet: #b3a8f0; --violet-soft: #2a2545;
+      --border: #2f3d41;
+      --line: #4d6266;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #0a4f54, #0e7479 60%, #23897a); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { section { padding: 1.1rem .9rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.link { border-color: var(--violet); background: var(--violet-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  q { font-style: italic; }
+  .goals li { margin: .35rem 0; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* choice exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1a1c; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* figures */
+  .figwrap { margin: .6rem 0; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; max-width: 460px; }
+  .fig text { fill: var(--text); font: 600 14px system-ui, sans-serif; }
+  .fig .small { font: 500 12.5px system-ui, sans-serif; fill: var(--muted); }
+  .fig .head { font: 700 13px system-ui, sans-serif; fill: var(--muted); }
+  .fig .mid { text-anchor: middle; }
+  .fig .emo { font: 22px system-ui, sans-serif; }
+  .fig [role="button"] { cursor: pointer; outline: none; }
+  .fig .node rect { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .fig .node.w rect { stroke: var(--orange); }
+  .fig .node.x rect { stroke: var(--violet); stroke-dasharray: 6 4; }
+  .fig .node.sel rect { fill: var(--accent-soft); stroke-width: 4; }
+  .fig .node.w.sel rect { fill: var(--orange-soft); }
+  .fig .node.x.sel rect { fill: var(--violet-soft); }
+  .fig .node:focus-visible rect { stroke-width: 4; }
+  .fig .arr { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+  .fig .arrhead { fill: var(--accent); }
+  .fig .band { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .infobox p { margin: .2rem 0; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-ctl output { font-weight: 800; color: var(--accent); min-width: 3.2em; }
+  .print-only { display: none; }
+
+  /* comment thread */
+  .thread { margin: .6rem 0; }
+  .cmt { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: .55rem .8rem; margin: .5rem 0 0; }
+  .cmt .who { font-weight: 700; font-size: .9rem; color: var(--muted); }
+  .cmt .who span { font-weight: 500; }
+  .topic { border: 2px solid var(--accent); border-radius: 12px; padding: .6rem .9rem; background: var(--accent-soft); }
+  .topic p { margin: .2rem 0; }
+
+  /* bot profiles */
+  .profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; margin: .8rem 0; }
+  .prof { border: 2px solid var(--border); border-radius: 14px; padding: .7rem .9rem; background: var(--bg); }
+  .prof h4 { margin: 0 0 .3rem; font-size: 1.02rem; overflow-wrap: anywhere; }
+  .prof ul { margin: .2rem 0 .4rem; padding-left: 1.1rem; font-size: .94rem; }
+  .prof .sort-item { border-top: 1px dashed var(--border); padding-bottom: 0; }
+  .checklist-bot { list-style: none; padding: 0; margin: .5rem 0; }
+  .checklist-bot li { margin: .25rem 0; padding-left: 1.6rem; position: relative; }
+  .checklist-bot li::before { content: "🔎"; position: absolute; left: 0; }
+
+  /* filter bubble animation */
+  .bubble .tile rect { stroke-width: 2; }
+  .bubble .tile.mine rect { fill: var(--accent-soft); stroke: var(--accent); }
+  .bubble .tile.other rect { fill: var(--orange-soft); stroke: var(--orange); }
+  .bubble .tile text { font: 600 12.5px system-ui, sans-serif; }
+  .bubble .friend circle { stroke-width: 3; }
+  .bubble .friend.mine circle { fill: var(--accent-soft); stroke: var(--accent); }
+  .bubble .friend.other circle, .bubble .friend.gone circle { fill: var(--orange-soft); stroke: var(--orange); }
+  .bubble .friend.new circle { fill: var(--accent-soft); stroke: var(--accent); }
+  .bubble .me { fill: var(--accent); }
+  .bubble .me-t { fill: #fff; font: 700 13px system-ui, sans-serif; }
+  @media (prefers-color-scheme: dark) { .bubble .me-t { fill: #0c1a1c; } }
+  .bubble .ring { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 5; }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; justify-content: center; }
+  .legend .k { display: inline-block; width: 1em; height: 1em; border-radius: 3px; vertical-align: -.15em; margin-right: .35rem; border: 2px solid; }
+  .legend .k.mine { background: var(--accent-soft); border-color: var(--accent); }
+  .legend .k.other { background: var(--orange-soft); border-color: var(--orange); }
+  .meter { font-weight: 700; }
+
+  /* balance */
+  .scale .beam { stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+  .scale .post { stroke: var(--line); stroke-width: 5; }
+  .scale .base { fill: var(--line); }
+  .scale .string { stroke: var(--line); stroke-width: 2; }
+
+  .laws td { hyphens: auto; overflow-wrap: break-word; }
+  .laws td:first-child { white-space: nowrap; font-weight: 700; }
+  @media (max-width: 480px) { .laws td:first-child { white-space: normal; } }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .card, .cmt, .prof, .topic { break-inside: avoid; }
+    .print-only { display: block !important; }
+    /* animation and click info: final state on paper */
+    .infobox, .anim-ctl { display: none !important; }
+    .figwrap > svg { max-width: 9cm; }
+    /* click-info tables may break between rows - a whole table jumping to the next page left half-empty pages */
+    .print-only table { break-inside: auto; }
+    .print-only tr { break-inside: avoid; }
+    .table-wrap { overflow: visible; } table.laws { break-inside: auto; } .laws tr { break-inside: avoid; }
+    /* druck-uebungen:start */
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only, small.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-sort { counter-reset: pr-item; }
+    .pr-sort .sort-item { counter-increment: pr-item; }
+    .pr-sort .sort-item > p::before { content: counter(pr-item) ". "; font-weight: 700; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    /* druck-uebungen:end */
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Sozialkunde</a> › <span>Streitkultur in der digitalen Welt</span></div>
+  <h1>💬 Streitkultur in der digitalen Welt</h1>
+  <p>Sozialkunde · Klasse 9 · Mittel der Auseinandersetzung, Fake News, Hate Speech, Bots und Shitstorms, Meinungsfreiheit und ihre Grenzen, Regeln für faire Debatten</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#mittel">1 Mittel</a>
+  <a href="#netz">2 Missbrauch im Netz</a>
+  <a href="#blase">3 Filterblase</a>
+  <a href="#grenzen">4 Meinungsfreiheit</a>
+  <a href="#regeln">5 Regeln</a>
+  <a href="#handeln">6 Was tun?</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Lehrplan Sozialkunde für Sachsen-Anhalt sieht für Klasse 9/10 den verpflichtenden Schwerpunkt <strong>„Politische Streitkultur in der digitalen Welt untersuchen“</strong> vor. In einer Demokratie wird gestritten – das ist gewollt. Die Frage ist, <em>wie</em>. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🗣️ die <strong>Mittel in der Auseinandersetzung</strong> unterscheiden: Sachdebatte, Konsenssuche, Inszenierung, Provokation und Grenzüberschreitungen → <a href="#mittel">Abschnitt 1</a></li>
+    <li>📱 erklären, wie digitale Medien <strong>instrumentalisiert</strong> werden: Fake News, Hate Speech, Social Bots, Shitstorm → <a href="#netz">Abschnitt 2</a></li>
+    <li>🫧 <strong>Filterblase</strong> und <strong>Echokammer</strong> erklären und einschätzen → <a href="#blase">Abschnitt 3</a></li>
+    <li>⚖️ das <strong>Spannungsfeld Meinungsfreiheit – Menschenwürde</strong> beurteilen: Was ist erlaubt, was kann strafbar sein? → <a href="#grenzen">Abschnitt 4</a></li>
+    <li>🤝 <strong>Regeln für Streit- und Debattenkultur</strong> anwenden → <a href="#regeln">Abschnitt 5</a></li>
+    <li>🛡️ Handlungsmöglichkeiten gegen Hass im Netz bewerten → <a href="#handeln">Abschnitt 6</a></li>
+  </ul>
+  <div class="box link"><strong class="label">🔗 Steht schon auf anderen Lernseiten</strong>Wie du Fake News prüfst: <a href="../../deutsch/medien/#manipulation">Deutsch › Medien, Abschnitt 4</a>. Extremistische Botschaften im Netz, Volksverhetzung und Hilfsangebote: <a href="../extremismus/#internet">Sozialkunde › Extremismus</a>. Wie aus deinen Klicks ein Profil wird: <a href="../daten-digital/#geschaeft">Sozialkunde › Daten</a>. Hier geht es um die <strong>politische Debatte</strong>.</div>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit der Seite</strong>Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Die Stadt Lindenbach, ihr Streit ums Freibad, alle Personen, Konten und Kommentare sind <strong>erfunden</strong>. Gesetze und Gerichtsentscheidungen sind echt und in den Quellen belegt.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Fachbegriffe zuordnen, Kommentare einordnen, erlaubt oder strafbar, richtig oder falsch, Filterblase und Echokammer, Fall Shitstorm beurteilen (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 MITTEL ============ -->
+<section id="mittel">
+  <h2><span class="num">1</span> Mittel in der Auseinandersetzung</h2>
+  <div class="topic">
+    <p><strong>🏊 Der Streitfall (erfunden):</strong> Das alte Freibad von Lindenbach muss teuer saniert werden. Der Stadtrat überlegt, es zu schließen und dafür eine Sporthalle zu bauen. Die einen wollen das Freibad behalten, die anderen die Halle. Beide Seiten haben gute Gründe.</p>
+  </div>
+  <p>Wer in der Politik streitet, kann ganz verschiedene <strong>Mittel</strong> einsetzen. Manche zielen auf die <strong>Sache</strong>, manche auf die <strong>Wirkung</strong> beim Publikum, manche <strong>überschreiten eine Grenze</strong>. Tippe auf ein Mittel:</p>
+  <div class="figwrap">
+    <svg class="fig" id="mittel-svg" viewBox="0 0 360 318" role="img" aria-labelledby="mittel-title">
+      <title id="mittel-title">Sechs Mittel in der Auseinandersetzung in drei Gruppen: auf die Sache gerichtet, auf Wirkung gerichtet, Grenze überschritten</title>
+      <g id="mittel-nodes"></g>
+    </svg>
+  </div>
+  <div class="infobox" id="mittel-info" aria-live="polite"><p><em>Tippe auf ein Mittel.</em></p></div>
+  <div class="print-only" id="mittel-print"></div>
+
+  <h3>🎯 Übung: Welches Mittel wird eingesetzt?</h3>
+  <p class="no-print">Alles spielt im erfundenen Lindenbach. Tippe auf das passende Mittel. <span class="score" id="mi-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="mi-score" data-opts="Sachdebatte|Konsenssuche|Inszenierung|Provokation|Grenzüberschreitung">
+    <div class="sort-item" data-answer="Inszenierung"><p>a) Eine Ratsfrau lässt sich in Badehose vor dem leeren Becken fotografieren. Das Foto verbreitet sich schnell.</p><div class="sort-btns no-print"></div><div class="sol">Inszenierung – ein Bild wird gezielt in Szene gesetzt, um Aufmerksamkeit zu bekommen. Ein Argument enthält es nicht.</div></div>
+    <div class="sort-item" data-answer="Sachdebatte"><p>b) Der Kämmerer legt dar, was eine Sanierung und was eine Halle in zehn Jahren kosten würden.</p><div class="sort-btns no-print"></div><div class="sol">Sachdebatte – es geht um Zahlen und Gründe, nicht um Personen.</div></div>
+    <div class="sort-item" data-answer="Grenzüberschreitung"><p>c) Jemand veröffentlicht die Wohnadresse eines Ratsmitglieds mit dem Satz: „Dem sollten wir mal einen Besuch abstatten.“</p><div class="sort-btns no-print"></div><div class="sol">Grenzüberschreitung – Privates wird öffentlich gemacht, der Satz soll einschüchtern. Das verletzt grundlegende Regeln des Zusammenlebens und kann sogar strafbar sein (§ 126a StGB, Abschnitt 4).</div></div>
+    <div class="sort-item" data-answer="Konsenssuche"><p>d) Ein Verein schlägt vor, das Freibad im Sommer weiter zu öffnen und die Halle erst zu bauen, wenn Fördergeld da ist.</p><div class="sort-btns no-print"></div><div class="sol">Konsenssuche – ein Vorschlag, mit dem beide Seiten leben können.</div></div>
+    <div class="sort-item" data-answer="Provokation"><p>e) Ein Befürworter der Halle ruft: „Millionen für dreißig Badetage? Dann schüttet doch gleich einen Sandstrand auf den Marktplatz!“</p><div class="sort-btns no-print"></div><div class="sol">Provokation – eine bewusst zugespitzte Aussage, die die Gegenseite reizen soll. Sie greift niemanden ernsthaft an, bringt aber auch kein Argument.</div></div>
+    <div class="sort-item" data-answer="Sachdebatte"><p>f) Eine Schwimmlehrerin weist im Jugendparlament darauf hin, dass Schulklassen im Freibad nur von Juni bis August Schwimmunterricht haben können.</p><div class="sort-btns no-print"></div><div class="sol">Sachdebatte – eine überprüfbare Tatsache als Begründung für die Halle.</div></div>
+  </div>
+
+  <h3>Vier Werkzeuge der Sprache</h3>
+  <div class="grid">
+    <div class="card"><h4>🧱 Argument</h4><p>Eine <strong>Behauptung</strong> mit <strong>Begründung</strong> und am besten einem <strong>Beispiel</strong> oder Beleg. Man kann es prüfen und widerlegen.</p></div>
+    <div class="card"><h4>🗯️ Polemik</h4><p>Ein <strong>scharfer, abwertender Angriff ohne sachliche Argumente</strong>. Polemik spitzt zu und macht die Gegenseite lächerlich.</p></div>
+    <div class="card"><h4>🙃 Ironie</h4><p>Man sagt das <strong>Gegenteil</strong> von dem, was man meint. Kann witzig sein – wird geschrieben aber leicht missverstanden, weil Tonfall und Gesicht fehlen.</p></div>
+    <div class="card"><h4>🩹 Diffamierung</h4><p>Jemanden durch <strong>unwahre oder unbelegte Behauptungen</strong> in einen <strong>üblen Ruf</strong> bringen, etwa „Der ist bestochen“ ohne jeden Beleg.</p></div>
+  </div>
+
+  <h3>🎯 Übung: Der Kommentarverlauf</h3>
+  <p>Unter einem Beitrag der Lokalzeitung über das Freibad wird kommentiert. Alle Konten sind erfunden.</p>
+  <p class="no-print">Ordne jeden Kommentar ein. <span class="score" id="km-score" aria-live="polite"></span></p>
+  <div class="sorter thread" data-score="km-score" data-opts="Argument|Polemik|Ironie|Diffamierung">
+    <div class="sort-item cmt" data-answer="Argument"><p><span class="who">a) @mila_k</span><br>Das Freibad ist der einzige Ort hier, an dem Kinder im Sommer schwimmen lernen. Ohne Bad fallen die Schwimmkurse der Grundschule weg.</p><div class="sort-btns no-print"></div><div class="sol">Argument – Behauptung mit Begründung und Folge, die man überprüfen kann.</div></div>
+    <div class="sort-item cmt" data-answer="Ironie"><p><span class="who">b) @tom_sport</span><br>Klar, Hauptsache dreißig Tage Badespaß im Jahr. Den Rest des Jahres zahlen wir gern für ein leeres Becken. Super Plan! 👏</p><div class="sort-btns no-print"></div><div class="sol">Ironie – „Super Plan“ und „zahlen wir gern“ meinen das Gegenteil.</div></div>
+    <div class="sort-item cmt" data-answer="Diffamierung"><p><span class="who">c) @wasserratte</span><br>Der Bürgermeister will die Halle nur, weil sein Schwager die Baufirma hat. Das weiß doch jeder.</p><div class="sort-btns no-print"></div><div class="sol">Diffamierung – eine unbelegte Unterstellung, die den Bürgermeister in einen üblen Ruf bringt. „Das weiß doch jeder“ ersetzt keinen Beleg.</div></div>
+    <div class="sort-item cmt" data-answer="Polemik"><p><span class="who">d) @hallefan99</span><br>Wer heute noch für ein Freibad ist, lebt halt im letzten Jahrhundert.</p><div class="sort-btns no-print"></div><div class="sol">Polemik – die Gegenseite wird pauschal abgewertet, ein Sachgrund fehlt.</div></div>
+    <div class="sort-item cmt" data-answer="Argument"><p><span class="who">e) @jonas.h</span><br>Eine Halle kann man das ganze Jahr nutzen. Dann könnten auch die Sportvereine im Winter trainieren.</p><div class="sort-btns no-print"></div><div class="sol">Argument – ein überprüfbarer Vorteil mit Beispiel.</div></div>
+    <div class="sort-item cmt" data-answer="Ironie"><p><span class="who">f) @lea_m</span><br>Toll, noch eine Halle. Nichts genießt man im Juli so sehr wie Neonlicht und Chlorgeruch drinnen.</p><div class="sort-btns no-print"></div><div class="sol">Ironie – sie lobt scheinbar und meint das Gegenteil.</div></div>
+    <div class="sort-item cmt" data-answer="Polemik"><p><span class="who">g) @sommerkind</span><br>Die Hallen-Leute haben von Sport so viel Ahnung wie eine Kuh vom Stabhochsprung.</p><div class="sort-btns no-print"></div><div class="sol">Polemik – ein spöttischer Angriff auf eine ganze Gruppe, ohne Argument.</div></div>
+    <div class="sort-item cmt" data-answer="Diffamierung"><p><span class="who">h) @klartext_lb</span><br>Die Freibad-Initiative wird heimlich von einer Firma bezahlt, die Badeinseln verkauft. Hat mir einer erzählt.</p><div class="sort-btns no-print"></div><div class="sol">Diffamierung – ein unbelegtes Gerücht, das die Initiative schlechtmacht.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Eine faire Debatte lebt von <strong>Argumenten</strong> und von der Suche nach <strong>Kompromissen</strong>. Inszenierung und Provokation lenken Aufmerksamkeit, Polemik und Diffamierung vergiften den Streit – und wer droht oder Privates veröffentlicht, überschreitet eine Grenze.</div>
+</section>
+
+<!-- ============ 2 NETZ ============ -->
+<section id="netz">
+  <h2><span class="num">2</span> Wie digitale Medien missbraucht werden</h2>
+  <p>Soziale Netzwerke machen es leicht, sich an Debatten zu beteiligen. Man kann sie aber auch <strong>instrumentalisieren</strong>, also gezielt als Werkzeug einsetzen, um Stimmung zu machen. Tippe auf ein Werkzeug:</p>
+  <div class="figwrap">
+    <svg class="fig" id="netz-svg" viewBox="0 0 360 250" role="img" aria-labelledby="netz-title">
+      <title id="netz-title">Vier Werkzeuge, mit denen Debatten im Netz manipuliert werden: Fake News, Hate Speech, Social Bots, Shitstorm</title>
+      <rect class="band" x="96" y="6" width="168" height="238" rx="26"/>
+      <text class="mid head" x="180" y="30">Dein Feed</text>
+      <g id="netz-nodes"></g>
+    </svg>
+  </div>
+  <div class="infobox" id="netz-info" aria-live="polite"><p><em>Tippe auf ein Werkzeug.</em></p></div>
+  <div class="print-only" id="netz-print"></div>
+
+  <h3>🎯 Übung: Was ist das?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe auf den passenden Begriff. Ein Begriff bleibt übrig. <span class="score" id="be-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="be-score" data-opts="Fake News|Hate Speech|Social Bot|Shitstorm|Sachkritik|Inszenierung">
+    <div class="sort-item" data-answer="Shitstorm"><p>a) Nach einem Interview bekommt eine Sängerin in zwei Stunden Zehntausende empörte Kommentare, viele davon beleidigend.</p><div class="sort-btns no-print"></div><div class="sol">Shitstorm – eine Welle der Empörung in kurzer Zeit, oft mit Beleidigungen.</div></div>
+    <div class="sort-item" data-answer="Fake News"><p>b) Ein Beitrag behauptet mit einem bearbeiteten Foto, das Freibad sei schon abgerissen worden.</p><div class="sort-btns no-print"></div><div class="sol">Fake News – eine falsche Meldung, die wie eine echte Nachricht aussieht.</div></div>
+    <div class="sort-item" data-answer="Sachkritik"><p>c) Ein Leserbrief kritisiert, dass der Stadtrat keine Kostenrechnung veröffentlicht hat.</p><div class="sort-btns no-print"></div><div class="sol">Sachkritik – ein berechtigter, begründeter Einwand. So soll Streit sein.</div></div>
+    <div class="sort-item" data-answer="Social Bot"><p>d) Ein Konto ohne Bild und ohne Text postet rund um die Uhr Hunderte Beiträge mit demselben Hashtag.</p><div class="sort-btns no-print"></div><div class="sol">Social Bot – mehrere typische Hinweise auf ein Programm, das einen Menschen vortäuscht. Sicher beweisen lässt es sich so aber nicht.</div></div>
+    <div class="sort-item" data-answer="Hate Speech"><p>e) Ein Kommentar spricht Menschen wegen ihrer Religion ab, dazuzugehören, und beschimpft sie.</p><div class="sort-btns no-print"></div><div class="sol">Hate Speech – ein Angriff auf Menschen wegen ihrer Zugehörigkeit zu einer Gruppe.</div></div>
+  </div>
+
+  <h3>🤖 Bot oder Mensch? Die Prüfliste</h3>
+  <p>Ob ein Konto ein Bot ist, lässt sich von außen <strong>nicht sicher</strong> sagen. Fachleute nennen aber Hinweise. Je mehr zusammenkommen, desto verdächtiger:</p>
+  <ul class="checklist-bot">
+    <li>sehr viele Beiträge pro Tag, auch nachts</li>
+    <li>Konto ist erst vor kurzem angelegt worden</li>
+    <li>kein Profilbild, keine Beschreibung, kaum Follower</li>
+    <li>kryptischer Name aus Buchstaben und vielen Ziffern</li>
+  </ul>
+  <p class="gg">Achtung: Auch echte Menschen posten viel oder haben kein Profilbild. Ein einzelner Hinweis beweist nichts.</p>
+  <h3>🎯 Übung: Prüfe die Profile</h3>
+  <p class="no-print">Die Profile sind erfunden. Wie viele Bot-Hinweise aus der Prüfliste findest du? <span class="score" id="bot-score" aria-live="polite"></span></p>
+  <div class="sorter profiles" data-score="bot-score" data-opts="mehrere Bot-Hinweise|kaum Bot-Hinweise">
+    <div class="sort-item prof" data-answer="mehrere Bot-Hinweise"><p><b>1) @xkr8837261019</b></p><ul><li>angelegt vor 3 Wochen</li><li>kein Profilbild, keine Beschreibung, 4 Follower</li><li>etwa 200 Beiträge am Tag, auch zwischen 2 und 5 Uhr nachts</li></ul><div class="sort-btns no-print"></div><div class="sol">Mehrere Hinweise: neues Konto, leeres Profil, kryptischer Name, sehr viele Beiträge rund um die Uhr.</div></div>
+    <div class="sort-item prof" data-answer="kaum Bot-Hinweise"><p><b>2) @paula.schwimmt</b></p><ul><li>angelegt vor 6 Jahren</li><li>Fotos vom Schwimmverein, 310 Follower</li><li>2 bis 3 Beiträge pro Woche, antwortet Freunden</li></ul><div class="sort-btns no-print"></div><div class="sol">Kaum Hinweise: altes Konto, persönliche Inhalte, wenige Beiträge.</div></div>
+    <div class="sort-item prof" data-answer="mehrere Bot-Hinweise"><p><b>3) @news_lb_24h</b></p><ul><li>angelegt vor 2 Monaten</li><li>kein eigenes Bild, 7 Follower</li><li>über 100 Beiträge am Tag, fast alle zum selben Thema</li></ul><div class="sort-btns no-print"></div><div class="sol">Mehrere Hinweise: neues Konto, leeres Profil, extrem viele Beiträge.</div></div>
+    <div class="sort-item prof" data-answer="mehrere Bot-Hinweise"><p><b>4) @user_55120873</b></p><ul><li>angelegt vor 10 Tagen</li><li>keine Beschreibung, 0 Follower</li><li>teilt jede Stunde Beiträge, auch nachts</li></ul><div class="sort-btns no-print"></div><div class="sol">Mehrere Hinweise: sehr neues Konto, Name aus Ziffern, leeres Profil, Beiträge rund um die Uhr.</div></div>
+    <div class="sort-item prof" data-answer="kaum Bot-Hinweise"><p><b>5) @opa_heinz_lb</b></p><ul><li>angelegt vor 4 Jahren, kein Profilbild</li><li>schreibt etwa einmal im Monat</li><li>kommentiert Fotos seiner Enkel</li></ul><div class="sort-btns no-print"></div><div class="sol">Kaum Hinweise: Das fehlende Bild allein beweist nichts – altes Konto, wenige und persönliche Beiträge.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Fake News</strong>, <strong>Hate Speech</strong>, <strong>Social Bots</strong> und <strong>Shitstorms</strong> können Debatten verzerren: Sie täuschen, schüchtern ein oder lassen eine Meinung größer wirken, als sie ist. Bei Bots gibt es nur Hinweise, keine Beweise.</div>
+</section>
+
+<!-- ============ 3 FILTERBLASE ============ -->
+<section id="blase">
+  <h2><span class="num">3</span> Filterblase und Echokammer</h2>
+  <div class="grid">
+    <div class="card"><h4>🫧 Filterblase</h4><p>Ein <strong>Algorithmus</strong> wählt aus, was du siehst – nach deinen Klicks, Likes und deinem Standort. Was nicht zu dir passt, siehst du seltener. <span class="gg">Wie aus Klicks ein Profil wird: <a href="../daten-digital/#geschaeft">Daten, Abschnitt 3</a>.</span></p></div>
+    <div class="card"><h4>📣 Echokammer</h4><p>Du tauschst dich fast nur mit <strong>Gleichgesinnten</strong> aus. Alle bestätigen sich gegenseitig, andere Meinungen „hallen“ nicht herein. Hier wählen <strong>Menschen</strong> aus, nicht die Maschine.</p></div>
+  </div>
+  <h3>Animation: Wie die Blase entsteht (Modell)</h3>
+  <p class="no-print">Du bist im Freibad-Streit für das Freibad (türkis). Starte die Animation oder zieh am Schieber. Erst sortiert der Algorithmus deinen Feed, dann suchst du dir selbst Gleichgesinnte.</p>
+  <div class="bubble">
+    <div class="figwrap">
+      <svg class="fig" id="bubble-svg" viewBox="0 0 360 372" role="img" aria-labelledby="bubble-title">
+        <title id="bubble-title">Modell: 16 Beiträge im Feed und 6 Kontakte. Im Feed wählt der Algorithmus aus, bei den Kontakten wählst du selbst: Andersdenkende verschwinden, neue Gleichgesinnte kommen dazu.</title>
+        <text class="head" x="14" y="20">Dein Feed</text>
+        <g id="bubble-tiles"></g>
+        <text class="head" x="14" y="222">Deine Kontakte</text>
+        <circle class="ring" id="bubble-ring" cx="180" cy="290" r="58"/>
+        <g id="bubble-friends"></g>
+        <circle class="me" cx="180" cy="290" r="20"/>
+        <text class="mid me-t" x="180" y="295">Du</text>
+      </svg>
+    </div>
+    <div class="legend"><span><span class="k mine"></span>🏊 passt zu deiner Meinung</span><span><span class="k other"></span>🏟️ andere Meinung</span></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="bubble-play">▶ Start</button>
+      <input type="range" id="bubble-t" min="0" max="1000" value="0" aria-label="Zeit">
+      <output id="bubble-week" for="bubble-t">Woche 0</output>
+    </div>
+    <p class="meter" aria-live="polite">Feed: <span id="bubble-feed">8</span> von 16 Beiträgen passen zu dir · Kontakte: <span id="bubble-fr">2</span> von 6 denken wie du</p>
+    <p class="infobox no-print" id="bubble-phase" aria-live="polite"></p>
+    <p class="print-only"><strong>Endbild:</strong> Nach einiger Zeit passen 15 von 16 Beiträgen im Feed und alle 6 Kontakte zur eigenen Meinung. Phase 1 (Filterblase): Der Algorithmus zeigt mehr von dem, was man anklickt. Phase 2 (Echokammer): Man entfolgt Andersdenkenden und folgt stattdessen neuen, gleichgesinnten Kontakten.</p>
+  </div>
+  <div class="box tipp"><strong class="label">🔬 Wie stark wirkt das wirklich?</strong>Die Animation ist ein zugespitztes Modell. Dass Algorithmen filtern, ist nachweisbar. Wie stark Menschen dadurch abgeschottet werden, ist in der Forschung <strong>umstritten</strong>: Viele sehen im Netz trotzdem andere Meinungen. Oft wählen Menschen selbst aus, was ihre Meinung bestätigt.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>In der <strong>Filterblase</strong> filtert der Algorithmus, in der <strong>Echokammer</strong> filtern wir selbst. Beides kann dazu führen, dass die eigene Meinung wie die Meinung aller wirkt. Gegenmittel: bewusst andere Quellen und andere Sichtweisen lesen.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe bei jeder Aussage auf „richtig“ oder „falsch“. <span class="score" id="fb-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="fb-score" data-opts="richtig|falsch">
+    <div class="sort-item" data-answer="richtig"><p>a) Eine Filterblase entsteht, wenn ein Algorithmus Inhalte nach deinem bisherigen Verhalten auswählt.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – das ist die Filterblase.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) In einer Filterblase siehst du vor allem Beiträge, die eine Redaktion für dich ausgesucht hat.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – in der Filterblase wählt ein Algorithmus aus, keine Redaktion.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) Gegen eine Filterblase kann jeder etwas tun, zum Beispiel bewusst Quellen mit anderen Sichtweisen lesen.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – wer andere Sichtweisen sucht, durchbricht die Auswahl.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Eine Echokammer entsteht meist dadurch, dass ein Algorithmus Beiträge nach deinen Klicks sortiert.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – das beschreibt die Filterblase. In der Echokammer wählen Menschen selbst, mit wem sie sich austauschen.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) Filterblasen gibt es nur bei Nachrichten-Apps, nicht bei Video-Plattformen.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – überall, wo ein Algorithmus nach deinem Verhalten auswählt, kann eine Filterblase entstehen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) In einer Echokammer wirkt die eigene Meinung schnell wie die Meinung aller, weil sich Gleichgesinnte gegenseitig bestätigen.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – die Gegenstimmen fehlen, also scheinen alle so zu denken.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 GRENZEN ============ -->
+<section id="grenzen">
+  <h2><span class="num">4</span> Meinungsfreiheit und ihre Grenzen</h2>
+  <p>Das Grundgesetz schützt die Meinungsfreiheit: <q>Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten</q> <span class="gg">(Art. 5 Abs. 1 GG; mehr zur Bedeutung für die Demokratie auf der <a href="../extremismus/#demokratie">Extremismus-Seite</a>)</span>. Aber sie gilt nicht grenzenlos. Tippe auf die Waage:</p>
+  <div class="scale">
+    <div class="figwrap">
+      <svg class="fig" id="scale-svg" viewBox="0 0 360 250" role="img" aria-labelledby="scale-title">
+        <title id="scale-title">Waage: links die Meinungsfreiheit, rechts Ehre und Menschenwürde, in der Mitte wägt das Gericht ab</title>
+        <text class="mid head" x="180" y="30">Spannungsfeld: Grundrecht gegen Grundrecht</text>
+        <rect class="base" x="140" y="226" width="80" height="12" rx="4"/>
+        <line class="post" x1="180" y1="226" x2="180" y2="62"/>
+        <line class="beam" x1="75" y1="62" x2="285" y2="62"/>
+        <line class="string" x1="75" y1="62" x2="14" y2="122"/><line class="string" x1="75" y1="62" x2="136" y2="122"/>
+        <line class="string" x1="285" y1="62" x2="224" y2="122"/><line class="string" x1="285" y1="62" x2="346" y2="122"/>
+        <g id="scale-nodes"></g>
+      </svg>
+    </div>
+    <div class="infobox" id="scale-info" aria-live="polite"><p><em>Tippe auf einen Teil der Waage.</em></p></div>
+    <div class="print-only" id="scale-print"></div>
+  </div>
+
+  <h3>Was sagt das Bundesverfassungsgericht?</h3>
+  <p>2020 hat das Gericht klargestellt: Die Meinungsfreiheit schützt Äußerungen <q>auch wenn dies in polemischer oder verletzender Weise geschieht</q>. Ob eine Äußerung strafbar ist, hängt <q>in aller Regel von einer Abwägung</q> ab. Nur in klaren Fällen tritt die Meinungsfreiheit sofort zurück – zum Beispiel, wenn eine Äußerung keinen Bezug zur Sache mehr hat und nur noch herabsetzen soll (<strong>Schmähkritik</strong>), oder wenn sie die <strong>Menschenwürde</strong> verletzt.</p>
+
+  <h3>Die wichtigsten Gesetze</h3>
+  <div class="table-wrap"><table class="laws">
+    <tr><th>Gesetz</th><th>Inhalt (vereinfacht, Zitate wörtlich)</th></tr>
+    <tr><td>Art. 1 Abs. 1 GG</td><td><q>Die Würde des Menschen ist unantastbar.</q> Sie ist der Maßstab für alle anderen Grundrechte.</td></tr>
+    <tr><td>Art. 5 Abs. 2 GG</td><td>Die Meinungsfreiheit findet <q>ihre Schranken in den Vorschriften der allgemeinen Gesetze, den gesetzlichen Bestimmungen zum Schutze der Jugend und in dem Recht der persönlichen Ehre</q>.</td></tr>
+    <tr><td>§ 185 StGB Beleidigung</td><td>Wer einen anderen beleidigt, kann mit Freiheitsstrafe bis zu einem Jahr oder Geldstrafe bestraft werden. Geschieht es <strong>öffentlich</strong> oder durch <strong>Verbreiten eines Inhalts</strong> (z. B. ein Post), drohen bis zu <strong>zwei Jahre</strong>.</td></tr>
+    <tr><td>§ 194 StGB</td><td><q>Die Beleidigung wird nur auf Antrag verfolgt.</q> Die beleidigte Person muss also einen <strong>Strafantrag</strong> stellen – innerhalb von drei Monaten, nachdem sie von Tat und Täter weiß (§ 77b). Bei Minderjährigen stellen die Eltern als gesetzliche Vertreter den Antrag (§ 77 Abs. 3).</td></tr>
+    <tr><td>§ 126a StGB<br>Gefährdendes Verbreiten<br>personen&shy;bezogener Daten</td><td>Wer Daten einer anderen Person, z. B. ihre <strong>Adresse</strong>, öffentlich oder in einem Post so verbreitet, dass sie dadurch in Gefahr gebracht werden soll, Opfer einer Straftat zu werden, kann mit Freiheitsstrafe bis zu <strong>zwei Jahren</strong> oder Geldstrafe bestraft werden.</td></tr>
+    <tr><td>§ 130 StGB Volksverhetzung</td><td>Strafbar ist, wer zum Hass gegen Gruppen aufstachelt, zu Gewalt auffordert oder ihre Menschenwürde angreift. Genauer auf der <a href="../extremismus/#recht">Extremismus-Seite, Abschnitt 7</a>.</td></tr>
+    <tr><td>NetzDG (2017)</td><td>Das Netzwerk&shy;durchsetzungs&shy;gesetz verpflichtete große soziale Netzwerke in Deutschland, offensichtlich rechtswidrige Inhalte schnell zu löschen. Seit Mai 2024 sind diese Pflichten dort gestrichen – an ihre Stelle trat EU-Recht.</td></tr>
+    <tr><td>DSA (EU)</td><td>Der <strong>Digital Services Act</strong> gilt seit Februar 2024 in der ganzen EU. Plattformen müssen ein leicht zugängliches <strong>Meldeverfahren</strong> anbieten, mit dem jeder rechtswidrige Inhalte melden kann (Art. 16).</td></tr>
+  </table></div>
+
+  <h3>🎯 Übung: Erlaubt oder kann strafbar sein?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Entscheide nach den Gesetzen oben. <span class="score" id="es-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="es-score" data-opts="von der Meinungsfreiheit gedeckt|kann strafbar sein">
+    <div class="sort-item" data-answer="von der Meinungsfreiheit gedeckt"><p>a) „Ich halte die Schließung des Freibads für einen teuren Fehler des Stadtrats.“</p><div class="sort-btns no-print"></div><div class="sol">Gedeckt – eine Meinung zu einer politischen Entscheidung, sachlich begründet.</div></div>
+    <div class="sort-item" data-answer="kann strafbar sein"><p>b) In einem öffentlichen Post beschimpft jemand einen Mitschüler mit Namen und vulgären Schimpfwörtern.</p><div class="sort-btns no-print"></div><div class="sol">Kann strafbar sein – Beleidigung (§ 185 StGB), öffentlich sogar mit höherer Strafe. Verfolgt wird sie auf Antrag.</div></div>
+    <div class="sort-item" data-answer="von der Meinungsfreiheit gedeckt"><p>c) „Die Freibad-Initiative träumt vom Sommer und hat die Rechnung vergessen“ – ein Kommentar unter einem Bericht über die Initiative.</p><div class="sort-btns no-print"></div><div class="sol">Gedeckt – spitze, polemische Kritik an einer Position. Sie bezieht sich auf die Sache.</div></div>
+    <div class="sort-item" data-answer="kann strafbar sein"><p>d) Ein Beitrag fordert dazu auf, Menschen einer bestimmten Religion aus der Stadt zu vertreiben.</p><div class="sort-btns no-print"></div><div class="sol">Kann strafbar sein – Aufforderung zu Gewalt- oder Willkürmaßnahmen gegen eine Gruppe (Volksverhetzung, § 130 StGB).</div></div>
+    <div class="sort-item" data-answer="kann strafbar sein"><p>e) Ein Kommentar spricht Menschen wegen ihrer Herkunft ab, Menschen zu sein.</p><div class="sort-btns no-print"></div><div class="sol">Kann strafbar sein – Angriff auf die Menschenwürde einer Gruppe (§ 130 StGB). Hier tritt die Meinungsfreiheit zurück.</div></div>
+    <div class="sort-item" data-answer="von der Meinungsfreiheit gedeckt"><p>f) Auf einer Demonstration für die Halle tragen Jugendliche ein Schild: „Halle jetzt – sonst wählen wir euch ab!“</p><div class="sort-btns no-print"></div><div class="sol">Gedeckt – politischer Protest mit Hinweis auf die nächste Wahl ist ausdrücklich erlaubt.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Meinungsfreiheit schützt auch <strong>scharfe und polemische Kritik</strong>. Ihre Grenze liegt dort, wo jemand nur noch herabgesetzt, beleidigt oder in seiner <strong>Menschenwürde</strong> angegriffen wird. Im Einzelfall wägen Gerichte ab.</div>
+</section>
+
+<!-- ============ 5 REGELN ============ -->
+<section id="regeln">
+  <h2><span class="num">5</span> Regeln für Streit- und Debattenkultur</h2>
+  <p>Für das Verhalten im Netz gibt es ein eigenes Wort: <strong>Netiquette</strong> (aus „Net“ und „Etikette“) – die Gesamtheit der Regeln für das soziale Miteinander im Internet. Viele Plattformen, Foren und Zeitungen schreiben ihre eigene Netiquette. Diese Regeln gelten online wie offline:</p>
+  <div class="grid">
+    <div class="card"><h4>🎯 Bei der Sache bleiben</h4><p>Kritisiere Argumente, nicht Personen.</p></div>
+    <div class="card"><h4>🧱 Begründen</h4><p>Wer etwas behauptet, nennt Gründe und Belege.</p></div>
+    <div class="card"><h4>👂 Zuhören und ausreden lassen</h4><p>Erst verstehen, dann antworten.</p></div>
+    <div class="card"><h4>🔎 Erst prüfen, dann teilen</h4><p>Quelle, Datum und andere Medien checken.</p></div>
+    <div class="card"><h4>🌈 Andere Meinungen gelten lassen</h4><p>Wer anders denkt, ist kein Feind. Kontroversen gehören zur Demokratie.</p></div>
+    <div class="card"><h4>🔒 Privates schützen</h4><p>Keine Adressen, Fotos oder Daten anderer posten.</p></div>
+  </div>
+  <h3>Das Kontroversitätsgebot</h3>
+  <div class="box"><strong class="label">📜 Beutelsbacher Konsens (1976)</strong>Für den Politikunterricht haben sich Fachleute auf drei Grundsätze geeinigt. Einer davon lautet: <q>Was in Wissenschaft und Politik kontrovers ist, muss auch im Unterricht kontrovers erscheinen.</q> Daneben gilt das <strong>Überwältigungsverbot</strong>: Lehrkräfte dürfen dir keine Meinung aufdrängen.</div>
+  <p>Das Gebot richtet sich an <strong>Lehrkräfte und die politische Bildung</strong>, nicht an jeden im Netz. Für dich heißt es: Im Unterricht lernst du verschiedene Positionen kennen und bildest dir dein eigenes Urteil. Eine typische Methode dafür ist die <strong>Pro-Contra-Debatte</strong>, in der du auch eine Position vertrittst, die nicht deine eigene ist.</p>
+
+  <h3>🎯 Übung: Welche Regel wird verletzt?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe auf die passende Regel. Eine Regel bleibt übrig. <span class="score" id="rg-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="rg-score" data-opts="bei der Sache bleiben|begründen|zuhören und ausreden lassen|erst prüfen, dann teilen|andere Meinungen gelten lassen|Privates schützen">
+    <div class="sort-item" data-answer="zuhören und ausreden lassen"><p>a) Im Jugendparlament fällt Mia von der Freibad-Initiative allen ins Wort, bevor sie ihren Satz beendet haben.</p><div class="sort-btns no-print"></div><div class="sol">Zuhören und ausreden lassen – erst verstehen, dann antworten.</div></div>
+    <div class="sort-item" data-answer="erst prüfen, dann teilen"><p>b) Ben leitet eine Schlagzeile in den Klassenchat weiter, ohne den Artikel geöffnet zu haben.</p><div class="sort-btns no-print"></div><div class="sol">Erst prüfen, dann teilen – vielleicht steht im Artikel etwas ganz anderes als in der Schlagzeile.</div></div>
+    <div class="sort-item" data-answer="begründen"><p>c) Jemand schreibt: „Die Halle ist besser, Punkt. Gründe brauche ich keine.“</p><div class="sort-btns no-print"></div><div class="sol">Begründen – eine Behauptung ohne Grund kann niemand prüfen.</div></div>
+    <div class="sort-item" data-answer="bei der Sache bleiben"><p>d) Statt auf das Argument einzugehen, macht sich ein Nutzer über die Frisur der Rednerin lustig.</p><div class="sort-btns no-print"></div><div class="sol">Bei der Sache bleiben – die Frisur hat mit dem Freibad nichts zu tun.</div></div>
+    <div class="sort-item" data-answer="andere Meinungen gelten lassen"><p>e) Der Moderator eines Stadtforums löscht alle sachlichen Beiträge, die nicht seiner Meinung sind.</p><div class="sort-btns no-print"></div><div class="sol">Andere Meinungen gelten lassen – sachliche Gegenstimmen gehören zur Debatte.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Gute Streitkultur heißt: <strong>hart in der Sache, fair zur Person</strong>. Die <strong>Netiquette</strong> überträgt diese Regeln ins Netz. Das <strong>Kontroversitätsgebot</strong> sorgt dafür, dass du im Unterricht verschiedene Positionen kennenlernst.</div>
+</section>
+
+<!-- ============ 6 HANDELN ============ -->
+<section id="handeln">
+  <h2><span class="num">6</span> Was kann man gegen Hass im Netz tun?</h2>
+  <p>Du musst Hass im Netz nicht hinnehmen – egal, ob er dich selbst trifft oder andere. Tippe auf einen Schritt:</p>
+  <div class="figwrap">
+    <svg class="fig" id="flow-svg" viewBox="0 0 360 400" role="img" aria-labelledby="flow-title">
+      <title id="flow-title">Fünf Schritte gegen Hass im Netz: nicht weiterverbreiten, Beweise sichern, melden, Hilfe holen, Anzeige erstatten</title>
+      <defs><marker id="flow-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <g id="flow-arrows"></g>
+      <g id="flow-nodes"></g>
+    </svg>
+  </div>
+  <div class="infobox" id="flow-info" aria-live="polite"><p><em>Tippe auf einen Schritt.</em></p></div>
+  <div class="print-only" id="flow-print"></div>
+  <div class="box tipp"><strong class="label">☎️ Bei Gefahr</strong>Wirst du bedroht oder ist jemand in Gefahr: Notruf der Polizei <strong>110</strong>. Weitere Beratungsstellen (z. B. Nummer gegen Kummer) stehen auf der <a href="../extremismus/#handeln">Extremismus-Seite, Abschnitt 6</a>.</div>
+
+  <h3>🎯 Übung: Hilfreich oder nicht hilfreich?</h3>
+  <p class="no-print">Unter einem Post von Lea (erfunden) sammeln sich beleidigende Kommentare. Was hilft? <span class="score" id="hh-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="hh-score" data-opts="hilfreich|nicht hilfreich">
+    <div class="sort-item" data-answer="hilfreich"><p>a) Lea macht Screenshots mit Datum und Link, bevor sie etwas meldet.</p><div class="sort-btns no-print"></div><div class="sol">Hilfreich – ohne Beweise ist ein Strafantrag schwer. Gelöschte Kommentare sind sonst weg.</div></div>
+    <div class="sort-item" data-answer="nicht hilfreich"><p>b) Ihr Freund teilt die schlimmsten Kommentare in seiner Story, damit alle sehen, wie gemein sie sind.</p><div class="sort-btns no-print"></div><div class="sol">Nicht hilfreich – so verbreitet er den Hass noch weiter.</div></div>
+    <div class="sort-item" data-answer="nicht hilfreich"><p>c) Lea antwortet jedem mit noch härteren Beleidigungen.</p><div class="sort-btns no-print"></div><div class="sol">Nicht hilfreich – das heizt den Streit an und kann selbst strafbar sein.</div></div>
+    <div class="sort-item" data-answer="hilfreich"><p>d) Lea meldet die Kommentare über die Meldefunktion der Plattform.</p><div class="sort-btns no-print"></div><div class="sol">Hilfreich – Plattformen müssen ein Meldeverfahren anbieten (Digital Services Act).</div></div>
+    <div class="sort-item" data-answer="hilfreich"><p>e) Lea erzählt ihren Eltern davon und lässt sich bei einer Beratungsstelle wie HateAid helfen.</p><div class="sort-btns no-print"></div><div class="sol">Hilfreich – niemand muss das allein durchstehen. HateAid berät kostenlos bei digitaler Gewalt.</div></div>
+    <div class="sort-item" data-answer="hilfreich"><p>f) Mitschüler schreiben unter den Post sachlich, dass sie Lea unterstützen.</p><div class="sort-btns no-print"></div><div class="sol">Hilfreich – Gegenrede zeigt Betroffenen und Mitlesenden, dass der Hass nicht die Mehrheit ist.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Nicht weiterverbreiten, Beweise sichern, melden, Hilfe holen</strong> – und bei Straftaten einen Strafantrag oder eine Anzeige bei der Polizei. Wer sachlich widerspricht und Betroffene unterstützt, stärkt die Streitkultur.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <details><summary>1. Nenne die Mittel in der Auseinandersetzung, die der Lehrplan aufzählt, und ordne sie den drei Gruppen zu.</summary>
+    <div class="loesung">Auf die Sache gerichtet: Sachdebatte, Konsenssuche. Auf Wirkung gerichtet: Inszenierung, Provokation. Grenze überschritten: rhetorische und moralische Grenzüberschreitungen.</div></details>
+
+  <details><summary>2. Erkläre den Unterschied zwischen Polemik und Diffamierung.</summary>
+    <div class="loesung">Polemik ist ein scharfer, abwertender Angriff ohne Sachargument (z. B. Spott über eine Gruppe). Diffamierung bringt jemanden mit unwahren oder unbelegten Behauptungen in einen üblen Ruf (z. B. „Der ist bestochen“ ohne Beleg).</div></details>
+
+  <details><summary>3. Was sind Social Bots? Nenne drei Hinweise, an denen man sie erkennen kann.</summary>
+    <div class="loesung">Computerprogramme, die eine menschliche Identität vortäuschen und im Netz wie Menschen kommunizieren. Hinweise: sehr viele Beiträge pro Tag, auch nachts; neues Konto; kein Profilbild, keine Beschreibung, kaum Follower; kryptischer Name mit vielen Ziffern. Hinweise sind keine Beweise.</div></details>
+
+  <details><summary>4. Erkläre, wie ein Shitstorm eine politische Debatte verändern kann.</summary>
+    <div class="loesung">Ein Shitstorm ist ein Sturm der Entrüstung im Netz, oft mit Beleidigungen. Sachkritik geht in der Masse unter. Betroffene können eingeschüchtert werden und sich aus der Debatte zurückziehen. Die Empörung kann größer wirken, als sie in der Bevölkerung ist.</div></details>
+
+  <details><summary>5. Unterscheide Filterblase und Echokammer.</summary>
+    <div class="loesung">Filterblase: Ein Algorithmus wählt Inhalte nach deinem Verhalten aus, anderes siehst du seltener. Echokammer: Man tauscht sich fast nur mit Gleichgesinnten aus, die sich gegenseitig bestätigen. Bei der Filterblase filtert die Maschine, bei der Echokammer filtern die Menschen selbst.</div></details>
+
+  <details><summary>6. Wo liegt die Grenze der Meinungsfreiheit? Nenne zwei Gesetze.</summary>
+    <div class="loesung">Art. 5 Abs. 2 GG: Schranken durch die allgemeinen Gesetze, den Jugendschutz und das Recht der persönlichen Ehre; Menschenwürde (Art. 1 GG). Beispiele: Beleidigung (§ 185 StGB), Volksverhetzung (§ 130 StGB). Scharfe und polemische Kritik ist erlaubt, Schmähkritik und Angriffe auf die Menschenwürde nicht.</div></details>
+
+  <details><summary>7. Warum reicht bei einer Beleidigung eine Meldung bei der Plattform nicht immer aus, wenn man will, dass der Täter bestraft wird?</summary>
+    <div class="loesung">Beleidigung wird nur auf Antrag verfolgt (§ 194 StGB). Die betroffene Person (bei Minderjährigen die Eltern) muss innerhalb von drei Monaten einen Strafantrag stellen, z. B. bei der Polizei. Die Plattform löscht höchstens den Inhalt.</div></details>
+
+  <details><summary>8. Was besagt das Kontroversitätsgebot, und an wen richtet es sich?</summary>
+    <div class="loesung">„Was in Wissenschaft und Politik kontrovers ist, muss auch im Unterricht kontrovers erscheinen“ (Beutelsbacher Konsens, 1976). Es richtet sich an Lehrkräfte und die politische Bildung: Verschiedene Positionen müssen vorkommen, damit Schülerinnen und Schüler sich selbst ein Urteil bilden.</div></details>
+
+  <details><summary>9. Beurteile: „Plattformen sollten alle beleidigenden Kommentare sofort automatisch löschen.“</summary>
+    <div class="loesung"><strong>Pro:</strong> schützt Betroffene schnell, weniger Einschüchterung, sachliche Stimmen bleiben sichtbar. <strong>Contra:</strong> Programme erkennen Ironie und Zusammenhang schlecht, auch erlaubte scharfe Kritik könnte gelöscht werden (Meinungsfreiheit), private Firmen entscheiden über Grenzen des Sagbaren. Beide Urteile sind möglich, wenn sie begründet sind.</div></details>
+
+  <details><summary>10. Nenne vier Schritte, die du unternehmen kannst, wenn jemand im Netz angefeindet wird.</summary>
+    <div class="loesung">Nicht teilen oder liken; Beweise sichern (Screenshot mit Datum und Link); bei der Plattform oder bei jugendschutz.net melden; Hilfe holen (Eltern, Lehrkraft, HateAid); Strafantrag oder Anzeige bei der Polizei; sachlich widersprechen und Betroffene unterstützen.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Sachdebatte, Konsenssuche, Inszenierung, Provokation und Grenzüberschreitungen an Beispielen unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann Argument, Polemik, Ironie und Diffamierung in Kommentaren erkennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Fake News, Hate Speech, Social Bots und Shitstorm erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Hinweise auf Social Bots und weiß, dass sie keine Beweise sind.</label></li>
+    <li><label><input type="checkbox"> Ich kann Filterblase und Echokammer unterscheiden und einschätzen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Art. 5 GG und seine Schranken erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Spannungsfeld Meinungsfreiheit – Menschenwürde an Fällen beurteilen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne § 185 und § 130 StGB, den Strafantrag und den Digital Services Act.</label></li>
+    <li><label><input type="checkbox"> Ich kann Regeln für eine faire Debatte nennen und anwenden (Netiquette).</label></li>
+    <li><label><input type="checkbox"> Ich kann das Kontroversitätsgebot erklären.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, was ich gegen Hass im Netz tun kann und wo es Hilfe gibt.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Alle Seiten abgerufen am 12.12.2026. Gesetzestexte sind vereinfacht wiedergegeben; wörtliche Zitate stehen in Anführungszeichen.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Sozialkunde Sachsen-Anhalt, Stand 01.08.2019, Schuljahrgänge 9/10, Kompetenzschwerpunkt „Politische Streitkultur in der digitalen Welt untersuchen“, S. 21: <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_sozi_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Grundgesetz, <a href="https://www.gesetze-im-internet.de/gg/art_1.html">Art. 1</a> und <a href="https://www.gesetze-im-internet.de/gg/art_5.html">Art. 5</a> (gesetze-im-internet.de)</li>
+    <li>Strafgesetzbuch, <a href="https://www.gesetze-im-internet.de/stgb/__185.html">§ 185</a>, <a href="https://www.gesetze-im-internet.de/stgb/__194.html">§ 194</a>, <a href="https://www.gesetze-im-internet.de/stgb/__130.html">§ 130</a>, <a href="https://www.gesetze-im-internet.de/stgb/__126a.html">§ 126a</a>, <a href="https://www.gesetze-im-internet.de/stgb/__77.html">§ 77</a>, <a href="https://www.gesetze-im-internet.de/stgb/__77b.html">§ 77b</a> (gesetze-im-internet.de)</li>
+    <li>Netzwerkdurchsetzungsgesetz, aktuelle Fassung, zuletzt geändert durch Art. 29 des Gesetzes vom 06.05.2024: <a href="https://www.gesetze-im-internet.de/netzdg/BJNR335210017.html">gesetze-im-internet.de</a></li>
+    <li>Digital Services Act (EU) 2022/2065, <a href="https://dejure.org/gesetze/DSA/16.html">Art. 16</a> und <a href="https://dejure.org/gesetze/DSA/93.html">Art. 93</a> (dejure.org)</li>
+    <li>Bundesverfassungsgericht, Pressemitteilung Nr. 49/2020 vom 19.06.2020 (Beschlüsse vom 19.05.2020, u. a. 1 BvR 2397/19): <a href="https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2020/bvg20-049.html">bundesverfassungsgericht.de</a></li>
+    <li>Bundeszentrale für politische Bildung: Beutelsbacher Konsens: <a href="https://www.bpb.de/die-bpb/ueber-uns/auftrag/51310/beutelsbacher-konsens/">bpb.de</a></li>
+    <li>Markus Reuter: Social Bots, bpb.de, 02.05.2019 (mit Definition des Büros für Technikfolgen-Abschätzung beim Bundestag): <a href="https://www.bpb.de/themen/medien-journalismus/digitale-desinformation/290568/social-bots/">bpb.de</a></li>
+    <li>Tong-Jin Smith: Mythos Filterblase – sind wir wirklich so isoliert?, bpb.de, 01.03.2024: <a href="https://www.bpb.de/themen/medien-journalismus/soziale-medien/545800/mythos-filterblase-sind-wir-wirklich-so-isoliert/">bpb.de</a></li>
+    <li>Heidi Schulze, Diana Rieger: Diskussionsräume und Radikalisierungsprozesse in sozialen Medien, bpb.de, 09.05.2025 (Definition Hassrede): <a href="https://www.bpb.de/themen/parteien/rechtspopulismus/562042/diskussionsraeume-und-radikalisierungsprozesse-in-sozialen-medien/">bpb.de</a></li>
+    <li>Duden online: <a href="https://www.duden.de/rechtschreibung/Shitstorm">Shitstorm</a>, <a href="https://www.duden.de/rechtschreibung/Filterblase">Filterblase</a>, <a href="https://www.duden.de/rechtschreibung/Echokammer">Echokammer</a>, <a href="https://www.duden.de/rechtschreibung/Netiquette">Netiquette</a>, <a href="https://www.duden.de/rechtschreibung/Polemik">Polemik</a>, <a href="https://www.duden.de/rechtschreibung/diffamieren">diffamieren</a></li>
+    <li>HateAid, Betroffenenberatung: <a href="https://hateaid.org/betroffenenberatung/">hateaid.org</a></li>
+    <li>jugendschutz.net, Verstoß melden und Über uns: <a href="https://www.jugendschutz.net/verstoss-melden">jugendschutz.net/verstoss-melden</a>, <a href="https://www.jugendschutz.net/ueber-uns">jugendschutz.net/ueber-uns</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Sozialkunde</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(x, y, s, cls, parent) { var t = el("text", { x: x, y: y }, parent); if (cls) t.setAttribute("class", cls); t.textContent = s; return t; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  // keyboard activation for SVG groups with role=button
+  function activate(g, fn) {
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+  // clickable box with one or two text lines; returns the group
+  function box(parent, x, y, w, h, lines, cls, label) {
+    var g = el("g", { "class": "node" + (cls ? " " + cls : ""), tabindex: "0", role: "button", "aria-label": label }, parent);
+    el("rect", { x: x, y: y, width: w, height: h, rx: 10 }, g);
+    var cy = y + h / 2;
+    if (lines.length === 1) txt(x + w / 2, cy + 5, lines[0], "mid", g);
+    else { txt(x + w / 2, cy - 4, lines[0], "mid", g); txt(x + w / 2, cy + 14, lines[1], "mid small", g); }
+    return g;
+  }
+  // generic click-info figure: items [lines, cls, title, text]; select one, print all as table
+  function clickFig(nodesSel, infoSel, printSel, items, layout, head) {
+    var groups = [], info = $(infoSel);
+    items.forEach(function (it, i) {
+      var p = layout[i];
+      var g = box($(nodesSel), p[0], p[1], p[2], p[3], it.lines, it.cls, it.title);
+      activate(g, function () {
+        groups.forEach(function (o, j) { o.classList.toggle("sel", j === i); });
+        info.innerHTML = "<p><strong>" + esc(it.title) + "</strong>" + (it.group ? " <span class=\"gg\">(" + esc(it.group) + ")</span>" : "") + "</p>" + it.html;
+      });
+      groups.push(g);
+    });
+    $(printSel).innerHTML = "<table><tr><th>" + head[0] + "</th><th>" + head[1] + "</th></tr>" + items.map(function (it) {
+      return "<tr><td>" + esc(it.title) + (it.group ? "<br><span class=\"gg\">" + esc(it.group) + "</span>" : "") + "</td><td>" + it.html + "</td></tr>"; }).join("") + "</table>";
+  }
+
+  // ---------- 1) means of argument (three groups, two boxes each) ----------
+  (function () {
+    var g = $("#mittel-nodes");
+    [["auf die Sache gerichtet", 22], ["auf Wirkung gerichtet", 126], ["Grenze überschritten", 230]].forEach(function (h) { txt(180, h[1], h[0], "mid head", g); });
+    var S = "auf die Sache gerichtet", W = "auf Wirkung gerichtet", X = "Grenze überschritten";
+    var ITEMS = [
+      { lines: ["🧱 Sachdebatte"], title: "Sachdebatte", group: S, html: "<p>Man streitet mit <b>Argumenten</b>: Behauptung, Begründung, Beleg. Gegner können prüfen und widersprechen.</p><p><b>Beispiel:</b> „Im letzten Sommer war das Bad an heißen Tagen voll. Das zeigt, dass es gebraucht wird.“</p>" },
+      { lines: ["🤝 Konsenssuche"], title: "Konsenssuche", group: S, html: "<p>Man sucht eine Lösung, mit der <b>beide Seiten leben können</b> – einen Kompromiss.</p><p><b>Beispiel:</b> Beide Seiten setzen sich an einen runden Tisch und vereinbaren eine Befragung der Bürgerinnen und Bürger.</p>" },
+      { lines: ["🎬 Inszenierung"], cls: "w", title: "Inszenierung", group: W, html: "<p>Ein Auftritt oder Bild wird gezielt <b>in Szene gesetzt</b>, damit es Aufmerksamkeit bekommt – oft für Fotos und Videos im Netz.</p><p><b>Beispiel:</b> Befürworter der Halle stellen im Januar Liegestühle in den Schnee vor dem Rathaus und filmen sich in Badesachen beim Frieren – für ihren Kanal.</p>" },
+      { lines: ["🌶️ Provokation"], cls: "w", title: "Provokation", group: W, html: "<p>Eine <b>bewusst zugespitzte</b> Aussage soll die Gegenseite reizen und Reaktionen erzwingen.</p><p><b>Beispiel:</b> ein Plakat: „Freibad zu? Dann baden wir eben im Rathausbrunnen!“</p>" },
+      { lines: ["🗯️ rhetorische", "Grenzüberschreitung"], cls: "x", title: "rhetorische Grenzüberschreitung", group: X, html: "<p>Die <b>Regeln des Redens</b> werden gebrochen: lügen, unterstellen, beschimpfen, andere niederbrüllen. <span class=\"gg\">(vereinfacht)</span></p><p><b>Beispiel:</b> Jemand ruft in der Bürgerversammlung ständig dazwischen: „Lüge! Alles Lüge!“, ohne zu sagen, was falsch sein soll.</p>" },
+      { lines: ["⛔ moralische", "Grenzüberschreitung"], cls: "x", title: "moralische Grenzüberschreitung", group: X, html: "<p><b>Grundwerte</b> werden verletzt: Menschen werden in ihrer Würde angegriffen, bedroht oder bloßgestellt. <span class=\"gg\">(vereinfacht)</span></p><p><b>Beispiel:</b> Ein Ratsmitglied wird wegen seiner Herkunft verspottet statt für seine Meinung kritisiert.</p>" }
+    ];
+    var L = [[10, 34, 165, 64], [185, 34, 165, 64], [10, 138, 165, 64], [185, 138, 165, 64], [10, 242, 165, 64], [185, 242, 165, 64]];
+    clickFig("#mittel-nodes", "#mittel-info", "#mittel-print", ITEMS, L, ["Mittel", "Erklärung und Beispiel"]);
+  })();
+
+  // ---------- 2) tools of manipulation in the feed ----------
+  (function () {
+    var ITEMS = [
+      { lines: ["📰 Fake News"], title: "Fake News", html: "<p><b>Was?</b> Falschmeldungen, die wie echte Nachrichten aussehen.</p><p><b>Wirkung in der Debatte:</b> Sie wecken Wut oder Angst, säen Misstrauen gegen Politik und Medien und können Entscheidungen beeinflussen. <span class=\"gg\">Prüftipps: Deutsch › Medien, Abschnitt 4.</span></p>" },
+      { lines: ["😡 Hate Speech"], title: "Hate Speech (Hassrede)", html: "<p><b>Was?</b> Abwertende, schädigende Angriffe auf Menschen wegen ihrer (vermuteten) Zugehörigkeit zu einer Gruppe, z. B. Herkunft, Religion, Geschlecht.</p><p><b>Wirkung:</b> Betroffene können eingeschüchtert werden und sich aus Debatten zurückziehen. Nicht jede Hassrede ist strafbar – manche schon (Abschnitt 4).</p>" },
+      { lines: ["🤖 Social Bots"], title: "Social Bots", html: "<p><b>Was?</b> Computerprogramme, die eine <b>menschliche Identität vortäuschen</b> und im Netz wie Menschen posten, liken und teilen.</p><p><b>Wirkung:</b> Eine Meinung oder ein Thema kann viel verbreiteter wirken, als es ist. Sicher erkennen lassen sich Bots kaum.</p>" },
+      { lines: ["🌪️ Shitstorm"], title: "Shitstorm", html: "<p><b>Was?</b> Ein <b>Sturm der Entrüstung</b> im Internet, der zum Teil mit beleidigenden Äußerungen einhergeht.</p><p><b>Wirkung:</b> Berechtigte Kritik und Beleidigungen vermischen sich. In kurzer Zeit trifft eine Welle eine Person oder Firma – Sachkritik geht unter.</p>" }
+    ];
+    var L = [[110, 42, 140, 42], [110, 92, 140, 42], [110, 142, 140, 42], [110, 192, 140, 42]];
+    clickFig("#netz-nodes", "#netz-info", "#netz-print", ITEMS, L, ["Werkzeug", "Was ist das? Wie wirkt es?"]);
+  })();
+
+  // ---------- 3) filter bubble animation: frame(t) is a pure function of t ----------
+  (function () {
+    var gT = $("#bubble-tiles"), gF = $("#bubble-friends");
+    var slider = $("#bubble-t"), out = $("#bubble-week"), btn = $("#bubble-play"), phase = $("#bubble-phase");
+    var cFeed = $("#bubble-feed"), cFr = $("#bubble-fr");
+    // 16 tiles; tiles of the other opinion at the start, in the order the algorithm replaces them (7 of 8 get replaced)
+    var OTHER = [1, 2, 4, 7, 9, 12, 14, 15];
+    var tiles = [];
+    for (var i = 0; i < 16; i++) {
+      var x = 14 + (i % 4) * 84, y = 30 + Math.floor(i / 4) * 44;
+      var g = el("g", { "class": "tile" }, gT);
+      el("rect", { x: x, y: y, width: 76, height: 36, rx: 8 }, g);
+      var t = txt(x + 38, y + 23, "", "mid", g);
+      tiles.push({ g: g, t: t });
+    }
+    // 6 contact slots around "you"; slots 0 and 3 share your opinion from the start.
+    // In the other slots you unfollow a contact of the other opinion (shrinks away)
+    // and follow a new like-minded one (grows in) - nobody changes their opinion.
+    var FR_START = [0, 3];
+    var FR_ORDER = [1, 5, 2, 4];
+    var slots = [];
+    function contact(fx, fy, cls) {
+      var g = el("g", { "class": "friend " + cls }, gF);
+      el("circle", { cx: fx.toFixed(1), cy: fy.toFixed(1), r: 14 }, g);
+      txt(fx, fy + 5, "🙂", "mid", g);
+      return g;
+    }
+    for (var k = 0; k < 6; k++) {
+      var a = -Math.PI / 2 + k * Math.PI / 3, fx = 180 + 58 * Math.cos(a), fy = 290 + 58 * Math.sin(a);
+      if (FR_START.indexOf(k) >= 0) contact(fx, fy, "mine");
+      else slots.push({ j: FR_ORDER.indexOf(k), x: fx, y: fy, old: contact(fx, fy, "other"), neu: contact(fx, fy, "new") });
+    }
+    function scaleAt(g, x, y, f) {
+      g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + f.toFixed(3) + ") translate(" + (-x).toFixed(1) + " " + (-y).toFixed(1) + ")");
+      g.style.opacity = f.toFixed(3);
+    }
+    function frame(t) {
+      var k1 = clamp(t / 600, 0, 1), k2 = clamp((t - 600) / 400, 0, 1);
+      var replaced = Math.round(k1 * 7), joined = Math.round(k2 * 4);
+      tiles.forEach(function (tl, i) {
+        var r = OTHER.indexOf(i), mine = r < 0 || r < replaced;
+        tl.g.setAttribute("class", "tile " + (mine ? "mine" : "other"));
+        tl.t.textContent = mine ? "🏊 Freibad" : "🏟️ Halle";
+      });
+      slots.forEach(function (sl) {
+        var q = clamp(k2 * 4 - sl.j, 0, 1), swapped = q >= 0.5; // swapped count equals round(k2*4)
+        scaleAt(sl.old, sl.x, sl.y, 1 - q); scaleAt(sl.neu, sl.x, sl.y, q);
+        sl.old.setAttribute("class", "friend " + (swapped ? "gone" : "other"));
+        sl.neu.setAttribute("class", "friend " + (swapped ? "mine" : "new"));
+      });
+      cFeed.textContent = 8 + replaced; cFr.textContent = 2 + joined;
+      out.textContent = "Woche " + Math.round(t / 1000 * 12);
+      phase.innerHTML = t < 600 ? "<strong>Phase 1 – Filterblase:</strong> Du klickst vor allem auf Freibad-Beiträge. Der Algorithmus zeigt dir immer mehr davon und blendet die anderen aus."
+        : "<strong>Phase 2 – Echokammer:</strong> Du entfolgst Leuten mit anderer Meinung und folgst stattdessen neuen Kontakten, die denken wie du. Die anderen haben ihre Meinung nicht geändert – du hast sie aussortiert. Jetzt bestätigen sich alle gegenseitig.";
+    }
+    // pos holds the progress as a float; the slider (step 1) only displays it
+    var playing = false, raf = 0, last = 0, pos = 0;
+    function show(t) { pos = t; slider.value = t; frame(t); }
+    function step(ts) {
+      if (!playing) return;
+      if (last) pos = Math.min(1000, pos + (ts - last) / 10); // about 10 s
+      last = ts; show(pos);
+      if (pos >= 1000) { stop(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    function stop() { playing = false; cancelAnimationFrame(raf); btn.textContent = pos >= 1000 ? "↺ Nochmal" : "▶ Start"; }
+    btn.addEventListener("click", function () {
+      if (playing) { stop(); btn.textContent = "▶ Weiter"; return; }
+      if (pos >= 1000) show(0);
+      if (reduce) { show(1000); stop(); return; }
+      playing = true; last = 0; btn.textContent = "⏸ Pause"; raf = requestAnimationFrame(step);
+    });
+    slider.addEventListener("input", function () { if (playing) stop(); pos = +slider.value; frame(pos); });
+    frame(0);
+    // print: final picture; restore the previous state afterwards
+    var saved = null;
+    addEventListener("beforeprint", function () { saved = pos; frame(1000); });
+    addEventListener("afterprint", function () { if (saved !== null) { frame(saved); saved = null; } });
+  })();
+
+  // ---------- 4) balance: freedom of expression vs. honour and dignity ----------
+  (function () {
+    var ITEMS = [
+      { lines: ["Meinungsfreiheit", "Art. 5 Abs. 1 GG"], title: "Meinungsfreiheit (Art. 5 Abs. 1 GG)", html: "<p>Jeder darf seine Meinung frei sagen und verbreiten – auch scharf, überspitzt und polemisch. Ohne sie gibt es keine Demokratie: keine Kritik an der Regierung, keine Debatte, keine freie Wahl.</p>" },
+      { lines: ["Ehre und Würde", "Art. 1 und 5 Abs. 2 GG"], cls: "w", title: "Ehre und Menschenwürde (Art. 5 Abs. 2, Art. 1 GG)", html: "<p>Die Meinungsfreiheit findet ihre Schranken in den allgemeinen Gesetzen, im Jugendschutz und im <b>Recht der persönlichen Ehre</b>. Die <b>Menschenwürde</b> ist unantastbar – wer sie verletzt, kann sich nicht auf die Meinungsfreiheit berufen.</p>" },
+      { lines: ["⚖️ Gericht", "wägt ab"], title: "Die Abwägung", html: "<p>Im Streitfall prüft ein Gericht: Bezieht sich die Äußerung auf eine Sache? Wie schwer trifft sie die Person? In aller Regel wird abgewogen. Nur bei <b>Schmähkritik</b> (reine Herabsetzung ohne Sachbezug), Formalbeleidigungen und Angriffen auf die <b>Menschenwürde</b> gewinnt die andere Seite sofort.</p>" }
+    ];
+    var L = [[2, 122, 146, 50], [212, 122, 146, 50], [115, 178, 130, 44]];
+    clickFig("#scale-nodes", "#scale-info", "#scale-print", ITEMS, L, ["Teil der Waage", "Erklärung"]);
+  })();
+
+  // ---------- 5) steps against hate ----------
+  (function () {
+    var ITEMS = [
+      { lines: ["① Nicht weiter-", "verbreiten"], title: "① Nicht weiterverbreiten", html: "<p>Nicht teilen, nicht liken, nicht zurückpöbeln – auch nicht „zum Spaß“. Jede Reaktion bringt mehr Reichweite.</p>" },
+      { lines: ["② Beweise", "sichern"], title: "② Beweise sichern", html: "<p>Screenshots mit <b>Datum, Uhrzeit, Link</b> und Name des Kontos – bevor gemeldet wird. Gelöschte Beiträge sind sonst weg.</p>" },
+      { lines: ["③ Melden"], title: "③ Melden", html: "<p>Bei der <b>Plattform</b>: Seit dem Digital Services Act muss jede Plattform ein leicht zugängliches Meldeverfahren haben. Zusätzlich bei <b>jugendschutz.net</b>, der Stelle von Bund, Ländern und Landesmedienanstalten für Jugendschutz im Netz – die E-Mail-Adresse anzugeben ist dort freiwillig.</p>" },
+      { lines: ["④ Hilfe holen"], title: "④ Hilfe holen", html: "<p>Mit Eltern, Lehrkräften oder Freunden reden. <b>HateAid</b> berät Betroffene digitaler Gewalt <b>kostenlos</b>, der erste Kontakt kann anonym sein.</p>" },
+      { lines: ["⑤ Strafantrag /", "Anzeige"], title: "⑤ Strafantrag oder Anzeige", html: "<p>Bei Straftaten wie Beleidigung oder Volksverhetzung zur <b>Polizei</b>. Beleidigung wird nur auf <b>Antrag</b> verfolgt – innerhalb von drei Monaten; bei Minderjährigen stellen ihn die Eltern.</p>" },
+      { lines: ["💬 Gegenrede", "& Unterstützung"], cls: "w", title: "Gegenrede und Unterstützung", html: "<p>Wenn du dich sicher fühlst: <b>sachlich widersprechen</b> und Betroffenen zeigen, dass sie nicht allein sind. Das hilft auch allen, die nur mitlesen.</p>" }
+    ];
+    var L = [[20, 8, 180, 56], [20, 86, 180, 56], [20, 164, 180, 56], [20, 242, 180, 56], [20, 320, 180, 56], [222, 164, 130, 56]];
+    var arrows = $("#flow-arrows");
+    for (var i = 0; i < 4; i++) el("line", { "class": "arr", x1: 110, y1: L[i][1] + 59, x2: 110, y2: L[i + 1][1] - 7, "marker-end": "url(#flow-ah)" }, arrows);
+    clickFig("#flow-nodes", "#flow-info", "#flow-print", ITEMS, L, ["Schritt", "Was tun?"]);
+  })();
+
+  // ---------- 6) choice exercises (sorters): labels per item (data-opts) or per container ----------
+  $$(".sorter").forEach(function (host) {
+    var items = $$(":scope > .sort-item", host), score = document.getElementById(host.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.first === "1") right++; } });
+      score.textContent = done ? right + " von " + items.length + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var bx = $(".sort-btns", it);
+      (it.dataset.opts || host.dataset.opts).split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", bx).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.first === undefined) it.dataset.first = ok ? "1" : "0"; // only the first attempt counts
+          it.classList.toggle("done", ok);
+          upd();
+        });
+        bx.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- 7) print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+  function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+  function prSammel(ref, parts) {
+    return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(esc).join(" · ")));
+  }
+  // item label as printed: own letter a) or number 1) from the item text, otherwise the CSS number "1."
+  function prLabel(it, i) { var m = $("p", it).textContent.match(/^\s*([a-z1-9])\)/); return m ? m[1] + ")" : (i + 1) + "."; }
+  $$(".sorter").forEach(function (s) {
+    var items = $$(":scope > .sort-item", s);
+    if (!items.every(function (it) { return /^\s*[a-z1-9]\)/.test($("p", it).textContent); })) s.classList.add("pr-sort");
+    items.forEach(function (it) {
+      prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", (it.dataset.opts || s.dataset.opts).split("|").map(function (o) { return "<span>☐ " + esc(o) + "</span>"; }).join("")));
+    });
+    prHint(s, "Kreuze die passende Antwort an.");
+    prSammel(s, items.map(function (it, i) { return prLabel(it, i) + " " + it.dataset.answer; }));
+  });
+  // exercises with solutions: write lines under each question, solutions collected at the end of the section
+  (function () {
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (!last) return;
+    prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- 8) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "sozialkunde9-streitkultur-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+  function upd() {
+    var st = boxes.map(function (b) { return b.checked; }), n = st.filter(Boolean).length;
+    bar.style.width = (100 * n / boxes.length) + "%"; ptext.textContent = n + " von " + boxes.length + " geschafft" + (n === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  upd();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>
