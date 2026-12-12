@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Europäische Politik</title>
+<style>
+  :root {
+    --bg: #f4f8f8; --card: #ffffff; --text: #1f2430; --muted: #566170;
+    --accent: #0e7479; --accent-soft: #dff2f2;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #d9e2e3;
+    --line: #9fb3b5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121a1c; --card: #1b2427; --text: #e6eaec; --muted: #9fabb2;
+      --accent: #4fc4c4; --accent-soft: #16343a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #2f3d41;
+      --line: #4d6266;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #0a4f54, #0e7479 60%, #23897a); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { section { padding: 1.1rem .9rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .goals li { margin: .35rem 0; }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* choice exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #0c1a1c; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* gap text */
+  .gaptext p { line-height: 2.3; margin: .4rem 0; }
+  .gaptext select { font: inherit; font-size: .95rem; max-width: 100%; padding: .1rem .3rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--card); color: var(--text); }
+  .gaptext select.ok { border-color: var(--green); background: var(--green-soft); }
+  .gaptext select.bad { border-color: var(--red); background: var(--red-soft); }
+
+  /* figures */
+  .figwrap { margin: .6rem 0; }
+  .figwrap > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .fig text { fill: var(--text); font: 600 14px system-ui, sans-serif; }
+  .fig .small { font: 500 12px system-ui, sans-serif; fill: var(--muted); }
+  .fig .mid { text-anchor: middle; }
+  .fig [role="button"] { cursor: pointer; outline: none; }
+  .fig [role="button"]:focus-visible rect, .fig [role="button"]:focus-visible circle { stroke: var(--orange); stroke-width: 4; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; }
+  .infobox p { margin: .2rem 0; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-ctl output { font-weight: 800; color: var(--accent); min-width: 3.2em; }
+  .print-only { display: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+
+  /* 1) a day with the EU */
+  .day svg { max-width: 430px; }
+  .day .axis { stroke: var(--line); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 9; }
+  .day .sc circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .day .sc.seen circle { fill: var(--accent-soft); }
+  .day .sc.sel circle { stroke: var(--orange); stroke-width: 4; }
+  .day .sc .emo { font: 17px system-ui, sans-serif; }
+  .day .sc .t { fill: var(--muted); font: 600 12.5px system-ui, sans-serif; }
+  .found { font-weight: 800; color: var(--accent); }
+
+  /* 2) institutions and law-making */
+  .org svg { max-width: 470px; }
+  .org .node rect { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .org .node.law rect { stroke: var(--line); stroke-dasharray: 5 4; }
+  .org .node.sel rect { fill: var(--accent-soft); stroke-width: 4; }
+  .org .node.act rect { stroke: var(--orange); stroke-width: 4; }
+  .org .arr { stroke: var(--accent); stroke-width: 2.2; fill: none; }
+  .org .arr.dash { stroke: var(--line); stroke-dasharray: 5 4; }
+  .org .ah { fill: var(--accent); } .org .ah2 { fill: var(--line); }
+  .org .token { fill: var(--orange); stroke: var(--card); stroke-width: 3; pointer-events: none; }
+  .org .tok-emo { font: 12px system-ui, sans-serif; pointer-events: none; }
+  .steps { margin: .3rem 0 0; padding-left: 1.3rem; }
+  .steps li { margin: .25rem 0; }
+
+  /* 3) enlargement map (schematic tiles) */
+  .map svg { max-width: 420px; }
+  .map .tile rect { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+  .map .tile text { font: 700 12px system-ui, sans-serif; fill: var(--muted); }
+  .map .tile.in rect { fill: var(--accent-soft); stroke: var(--accent); }
+  .map .tile.in text { fill: var(--text); }
+  .map .tile.neu rect { stroke: var(--orange); stroke-width: 4; }
+  .map .tile.out rect { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .map .tile.sel rect { stroke-width: 4; }
+  .map .tile.de rect { stroke-width: 3; }
+  .yearbox { font-size: 1.05rem; }
+  .yearbox .big { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: .88rem; justify-content: center; margin: .3rem 0; }
+  .legend span::before { content: ""; display: inline-block; width: 1rem; height: 1rem; margin-right: .35rem; vertical-align: -3px; border-radius: 3px; border: 2px solid var(--border); background: var(--bg); }
+  .legend .l-in::before { background: var(--accent-soft); border-color: var(--accent); }
+  .legend .l-neu::before { background: var(--accent-soft); border: 3px solid var(--orange); }
+  .legend .l-out::before { background: transparent; border: 2px dashed var(--muted); }
+
+  /* 4) scale: confederation - EU - federal state */
+  .scale svg { max-width: 520px; }
+  .scale .ax { stroke: var(--line); stroke-width: 4; }
+  .scale .ahs { fill: var(--line); }
+  .scale .mk circle { fill: var(--card); stroke: var(--accent); stroke-width: 3; }
+  .scale .mk.eu circle { stroke: var(--orange); }
+  .scale .mk.sel circle { fill: var(--accent-soft); stroke-width: 5; }
+  .proco { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; }
+  .proco > div { border-radius: 10px; padding: .6rem .8rem; background: var(--bg); border: 1px solid var(--border); }
+
+  /* 5) Germany in the EU */
+  .hemi svg { max-width: 460px; }
+  .hemi circle { fill: var(--border); }
+  .hemi circle.de { fill: var(--accent); }
+  .hemi circle.min { fill: var(--orange); }
+  .hbar { height: 26px; border-radius: 8px; background: var(--border); overflow: hidden; margin: .3rem 0 .2rem; }
+  .hbar > div { height: 100%; background: var(--accent); }
+  .hbar.tn > div { background: var(--orange); }
+  .stat { font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    figure, table, svg, li, .merke, .tipp, .card, .proco > div { break-inside: avoid; }
+    /* long print tables may split between rows, otherwise a whole page stays half empty */
+    #org-print table, #map-print table, #day-print table { break-inside: auto; }
+    tr { break-inside: avoid; }
+    #org-print tr:first-child, #map-print tr:first-child, #day-print tr:first-child { break-after: avoid; }
+    .print-only { display: block !important; }
+    /* animation and click info: final state on paper */
+    .infobox, .anim-ctl { display: none !important; }
+    .two { grid-template-columns: 1fr; }
+    .day svg { max-width: 8.5cm; }
+    .org svg { max-width: 10cm; }
+    .map svg { max-width: 9cm; }
+    .org .token, .org .tok-emo { display: none; }
+    .org .node.act rect { stroke: var(--accent); stroke-width: 2.5; }
+    .map .tile.neu rect { stroke: var(--accent); stroke-width: 1.5; }
+    /* druck-uebungen:start */
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only, small.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .gaptext select, .gaptext .score, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-sort { counter-reset: pr-item; }
+    .pr-sort .sort-item { counter-increment: pr-item; }
+    .pr-sort .sort-item > p::before { content: counter(pr-item) ". "; font-weight: 700; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    /* druck-uebungen:end */
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Sozialkunde</a> › <span>Europäische Politik</span></div>
+  <h1>🤝 Europäische Politik</h1>
+  <p>Sozialkunde · Klasse 9 · Die EU im Alltag, Organe und Gesetzgebung, Weg der Integration, Deutschland in der EU</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#alltag">1 Alltag</a>
+  <a href="#organe">2 Organe</a>
+  <a href="#weg">3 Weg der EU</a>
+  <a href="#form">4 Was ist die EU?</a>
+  <a href="#deutschland">5 Deutschland</a>
+  <a href="#wahl">6 Europawahl</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Lehrplan Sozialkunde für Sachsen-Anhalt sieht für Klasse 9/10 den Schwerpunkt <strong>„Europäische Politik untersuchen“</strong> vor. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🧳 zeigen, wo dir <strong>europäische Politik im Alltag</strong> begegnet → <a href="#alltag">Abschnitt 1</a></li>
+    <li>🏛️ die <strong>Organe der EU</strong> unterscheiden und erklären, wie ein EU-Gesetz entsteht → <a href="#organe">Abschnitt 2</a></li>
+    <li>🗺️ <strong>Stand und Entwicklung der europäischen Integration</strong> beschreiben → <a href="#weg">Abschnitt 3</a></li>
+    <li>⚖️ Möglichkeiten und Grenzen der Integration einschätzen: <strong>Bundesstaat oder Staatenbund?</strong> → <a href="#form">Abschnitt 4</a></li>
+    <li>DE: die <strong>Bedeutung der EU für Deutschland</strong> und Deutschlands Stellung in der EU erkennen → <a href="#deutschland">Abschnitt 5</a></li>
+    <li>🗳️ erklären, wie die <strong>Europawahl</strong> funktioniert und wer mitwählen darf → <a href="#wahl">Abschnitt 6</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit der Seite</strong>Tippe auf die Grafiken – dann erscheinen Infos. Zwei Grafiken bewegen sich: Starte sie oder zieh am Schieber. Jede Übung zeigt dir sofort, ob du richtig liegst. Personen und Fälle in den Übungen sind erfunden, Zahlen und Regeln stammen aus den Quellen ganz unten. Am Ende prüfst du mit der Checkliste, was du schon kannst.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Organe zuordnen, EU-Regeln im Alltag erkennen, richtig oder falsch, Staatenbund oder Bundesstaat, Weg eines Gesetzes beschreiben, Bedeutung der EU für Deutschland beurteilen (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 ALLTAG ============ -->
+<section id="alltag">
+  <h2><span class="num">1</span> Ein Tag mit der EU</h2>
+  <p>Die <strong>Europäische Union (EU)</strong> ist ein Zusammenschluss von <strong>27 Staaten</strong>. Ihre Regeln merkst du oft gar nicht – sie stecken in deinem Handy, deinem Geld und deinen Ferien.</p>
+
+  <h3>Klassenfahrt nach Wien – tippe auf die Stationen</h3>
+  <p class="no-print">Eine (erfundene) 9. Klasse aus Sachsen-Anhalt fährt nach Wien. An jeder Station steckt eine EU-Regel. Tippe sie an. <span class="found" id="day-found" aria-live="polite"></span></p>
+  <div class="two day">
+    <div class="figwrap">
+      <svg class="fig" id="day-svg" viewBox="0 0 360 410" role="img" aria-labelledby="day-title">
+        <title id="day-title">Ein Tag auf Klassenfahrt mit sechs Stationen, an denen EU-Regeln wirken</title>
+        <line class="axis" x1="80" y1="18" x2="80" y2="392"/>
+        <g id="day-scs"></g>
+      </svg>
+    </div>
+    <div class="infobox" id="day-info" aria-live="polite"><p><em>Tippe auf eine Station.</em></p></div>
+  </div>
+  <div class="print-only" id="day-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Europäische Politik wirkt mitten im Alltag: beim Bezahlen, Reisen, Telefonieren, Einkaufen und Lernen. Viele Regeln sollen Verbraucherinnen und Verbraucher schützen und das Leben über Grenzen hinweg leichter machen.</div>
+
+  <h3>🎯 Übung: Welche EU-Regel steckt dahinter?</h3>
+  <p class="no-print">Alle Fälle sind erfunden. Tippe auf die passende Regel. <span class="score" id="al-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="al-score">
+    <div class="sort-item" data-opts="Roaming wie zu Hause|14 Tage Widerrufsrecht|gemeinsame Währung" data-answer="14 Tage Widerrufsrecht"><p>a) Ben bestellt online Sneaker. Sie passen nicht. Nach einer Woche schickt er sie ohne Begründung zurück und bekommt sein Geld.</p><div class="sort-btns no-print"></div><div class="sol">14 Tage Widerrufsrecht – bei Online-Käufen darfst du ohne Grund vom Vertrag zurücktreten, die Frist läuft ab der Lieferung.</div></div>
+    <div class="sort-item" data-opts="offene Grenzen (Schengen)|einheitliches Ladekabel|Austausch mit Erasmus+" data-answer="offene Grenzen (Schengen)"><p>b) Familie Schulz fährt von Sachsen nach Tschechien. An der Grenze gibt es keinen festen Posten mit Schlagbaum mehr.</p><div class="sort-btns no-print"></div><div class="sol">Offene Grenzen (Schengen) – Tschechien gehört seit 2007 zum Schengen-Raum. Kontrollen sind nur vorübergehend erlaubt, deshalb den Ausweis trotzdem mitnehmen.</div></div>
+    <div class="sort-item" data-opts="gemeinsame Währung|offene Grenzen (Schengen)|Roaming wie zu Hause" data-answer="Roaming wie zu Hause"><p>c) Mia schickt aus Italien Urlaubsvideos über das Handynetz. Ihr Datenvolumen kostet dort dasselbe wie in Magdeburg.</p><div class="sort-btns no-print"></div><div class="sol">Roaming wie zu Hause – seit Juni 2017 gibt es in der EU grundsätzlich keine Extra-Gebühren mehr.</div></div>
+    <div class="sort-item" data-opts="14 Tage Widerrufsrecht|Austausch mit Erasmus+|Roaming wie zu Hause" data-answer="Austausch mit Erasmus+"><p>d) Eine 9. Klasse aus Halle (Saale) lernt eine Woche an einer Partnerschule in Frankreich. Ein EU-Programm zahlt einen Teil der Kosten.</p><div class="sort-btns no-print"></div><div class="sol">Austausch mit Erasmus+ – das Programm fördert Auslandsaufenthalte auch für Schülerinnen und Schüler, einzeln oder in Gruppen.</div></div>
+    <div class="sort-item" data-opts="einheitliches Ladekabel|gemeinsame Währung|offene Grenzen (Schengen)" data-answer="gemeinsame Währung"><p>e) Jonas kauft in den Niederlanden ein Eis und bezahlt mit denselben Münzen wie zu Hause.</p><div class="sort-btns no-print"></div><div class="sol">Gemeinsame Währung – die Niederlande und Deutschland gehören zu den 21 Euro-Ländern.</div></div>
+    <div class="sort-item" data-opts="einheitliches Ladekabel|Austausch mit Erasmus+|14 Tage Widerrufsrecht" data-answer="einheitliches Ladekabel"><p>f) Ayla kauft ein neues Handy. Ein neues Netzteil braucht sie nicht – das von ihrem Tablet passt.</p><div class="sort-btns no-print"></div><div class="sol">Einheitliches Ladekabel – seit Dezember 2024 brauchen neue Handys und Tablets in der EU eine USB-C-Buchse.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 ORGANE ============ -->
+<section id="organe">
+  <h2><span class="num">2</span> Die Organe der EU – und wie ein Gesetz entsteht</h2>
+  <p>Die EU hat eigene <strong>Organe</strong>, die zusammen Politik machen. Zwei davon heißen fast gleich – und machen ganz Verschiedenes: der <strong>Europäische Rat</strong> und der <strong>Rat der EU</strong>.</p>
+
+  <h3>Das Schaubild – tippe auf ein Organ</h3>
+  <div class="two org">
+    <div>
+      <div class="figwrap">
+        <svg class="fig" id="org-svg" viewBox="0 0 360 412" role="img" aria-labelledby="org-title">
+          <title id="org-title">Schaubild der EU-Organe mit dem Weg eines Gesetzes vom Vorschlag bis zur Umsetzung</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah2" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+          <g id="org-arrows"></g>
+          <g id="org-nodes"></g>
+          <circle class="token" id="law-tok" cx="109" cy="103" r="12"/>
+          <text class="tok-emo mid" id="law-emo" x="109" y="108">📄</text>
+        </svg>
+      </div>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn primary" id="law-play">▶ Gesetzgebung starten</button>
+        <input type="range" id="law-t" min="0" max="1000" value="0" aria-label="Fortschritt des Gesetzes">
+        <output id="law-step" for="law-t">Schritt 1 von 5</output>
+      </div>
+    </div>
+    <div>
+      <div class="infobox" id="law-info" aria-live="polite"></div>
+      <div class="infobox" id="org-info" style="margin-top:.8rem" aria-live="polite"><p><em>Tippe auf ein Organ im Schaubild.</em></p></div>
+    </div>
+  </div>
+  <div class="print-only" id="org-print"></div>
+  <div class="print-only" id="law-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>Kommission</strong> schlägt Gesetze vor. <strong>Parlament</strong> und <strong>Rat der EU</strong> beschließen sie gemeinsam. Der <strong>Europäische Rat</strong> gibt die Richtung vor, der <strong>Gerichtshof</strong> legt das Recht aus.</div>
+
+  <h3>🎯 Übung: Welches Organ ist gemeint?</h3>
+  <p class="no-print">Tippe auf das passende Organ. Ein Organ wird nicht gebraucht. <span class="score" id="org-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="org-score" data-opts="Parlament|Rat der EU|Europäischer Rat|Kommission|Gerichtshof">
+    <div class="sort-item" data-answer="Gerichtshof"><p>a) Er klärt im Streit, wie eine EU-Regel gemeint ist – seine Entscheidung gilt in allen Mitgliedsländern.</p><div class="sort-btns no-print"></div><div class="sol">Gerichtshof der EU (EuGH) – er sitzt in Luxemburg und sorgt dafür, dass EU-Recht überall gleich angewendet wird.</div></div>
+    <div class="sort-item" data-answer="Parlament"><p>b) Hier sitzen 720 Abgeordnete, die von den Bürgerinnen und Bürgern direkt gewählt werden.</p><div class="sort-btns no-print"></div><div class="sol">Europäisches Parlament – gewählt für fünf Jahre, aus Deutschland kommen 96 Abgeordnete.</div></div>
+    <div class="sort-item" data-answer="Kommission"><p>c) Die Mitglieder dieses Organs sind von den Regierungen unabhängig. Fast jedes EU-Gesetz beginnt mit einem Vorschlag dieses Organs.</p><div class="sort-btns no-print"></div><div class="sol">Europäische Kommission – 27 Mitglieder, je eins aus jedem Land.</div></div>
+    <div class="sort-item" data-answer="Europäischer Rat"><p>d) Die Staats- und Regierungschefs treffen sich zu Gipfeln und legen die großen Ziele fest.</p><div class="sort-btns no-print"></div><div class="sol">Europäischer Rat – er gibt die Richtung vor, macht aber selbst keine Gesetze. (Der Rat der EU blieb übrig.)</div></div>
+  </div>
+
+  <h3>🎯 Übung: Lückentext Gesetzgebung</h3>
+  <p class="no-print">Wähle in jeder Lücke das passende Wort. Grün = richtig, rot = noch einmal versuchen. <span class="score" id="gw-score" aria-live="polite"></span></p>
+  <div class="gaptext" id="gw-gap" data-score="gw-score">
+    <p>Den Vorschlag für ein neues EU-Gesetz macht die
+      <select data-ok="Kommission" aria-label="Lücke 1"><option value="">…</option><option>Bundesregierung</option><option>Kommission</option><option>Polizei</option></select>.
+      Danach beraten das Europäische
+      <select data-ok="Parlament" aria-label="Lücke 2"><option value="">…</option><option>Parlament</option><option>Gericht</option><option>Kabinett</option></select>
+      und der Rat der EU. Im Rat der EU sitzen die
+      <select data-ok="Minister" aria-label="Lücke 3"><option value="">…</option><option>Bürgermeister</option><option>Abgeordneten</option><option>Minister</option></select>
+      der Mitgliedstaaten.</p>
+    <p>Der Rat entscheidet meist mit
+      <select data-ok="qualifizierter" aria-label="Lücke 4"><option value="">…</option><option>einfacher</option><option>qualifizierter</option><option>geheimer</option></select>
+      Mehrheit. Beschlossen ist das Gesetz erst, wenn Parlament und Rat dem
+      <select data-ok="gleichen" aria-label="Lücke 5"><option value="">…</option><option>gleichen</option><option>kürzeren</option><option>ersten</option></select>
+      Text zustimmen. Gibt es später Streit darüber, wie das Gesetz gemeint ist, entscheidet der
+      <select data-ok="Gerichtshof" aria-label="Lücke 6"><option value="">…</option><option>Bundesrat</option><option>Gerichtshof</option><option>Wahlausschuss</option></select>.</p>
+  </div>
+</section>
+
+<!-- ============ 3 WEG DER INTEGRATION ============ -->
+<section id="weg">
+  <h2><span class="num">3</span> Von sechs auf 27 – der Weg der europäischen Integration</h2>
+  <p><strong>Integration</strong> heißt: Staaten wachsen zusammen. Nach dem Zweiten Weltkrieg legten sechs Länder 1951 Kohle und Stahl – damals die Grundlage jeder Rüstung – unter gemeinsame Kontrolle. Das sollte den Frieden dauerhaft sichern. Daraus wurde Schritt für Schritt die heutige EU.</p>
+
+  <h3>Die Karte wächst – zieh am Schieber</h3>
+  <p class="no-print">Jedes Kästchen ist ein Land, grob nach seiner Lage angeordnet (keine echte Landkarte). Starte die Zeitreise oder zieh am Schieber. Tippe auf ein Land, um sein Beitrittsjahr zu sehen.</p>
+  <div class="two map">
+    <div>
+      <div class="figwrap">
+        <svg class="fig" id="map-svg" viewBox="0 0 352 312" role="img" aria-labelledby="map-title">
+          <title id="map-title">Schematische Karte: 28 Länder als Kästchen, die je nach Jahr als Mitglied markiert sind</title>
+          <g id="map-tiles"></g>
+        </svg>
+      </div>
+      <div class="legend"><span class="l-in">Mitglied</span><span class="l-neu">in diesem Schritt neu</span><span class="l-out">ausgetreten</span><span>(noch) nicht dabei</span></div>
+      <div class="anim-ctl no-print">
+        <button type="button" class="btn primary" id="map-play">▶ Zeitreise</button>
+        <input type="range" id="map-y" min="1951" max="2026" value="1951" aria-label="Jahr">
+        <output id="map-year" for="map-y">1951</output>
+      </div>
+    </div>
+    <div>
+      <div class="infobox yearbox" id="map-ev" aria-live="polite"></div>
+      <div class="infobox" id="map-info" style="margin-top:.8rem" aria-live="polite"><p><em>Tippe auf ein Land.</em></p></div>
+    </div>
+  </div>
+  <div class="print-only" id="map-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Aus der Montanunion von 1951 mit sechs Staaten wurde über mehrere Erweiterungen die EU mit heute 27 Mitgliedern. Mit dem Brexit 2020 ist zum ersten Mal ein Land ausgetreten.</div>
+
+  <h3>🎯 Übung: Wann war das?</h3>
+  <p class="no-print">Tippe auf das richtige Jahr. <span class="score" id="zeit-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="zeit-score">
+    <div class="sort-item" data-opts="1951|1973|1990" data-answer="1951"><p>a) Sechs Staaten legen Kohle und Stahl unter eine gemeinsame Kontrolle.</p><div class="sort-btns no-print"></div><div class="sol">1951 – die Europäische Gemeinschaft für Kohle und Stahl (Montanunion).</div></div>
+    <div class="sort-item" data-opts="2004|2016|2020" data-answer="2020"><p>b) Das Vereinigte Königreich verlässt die EU.</p><div class="sort-btns no-print"></div><div class="sol">2020 – abgestimmt wurde schon 2016, ausgetreten ist das Land Ende Januar 2020.</div></div>
+    <div class="sort-item" data-opts="1995|2004|2013" data-answer="2004"><p>c) Zehn Staaten, vor allem aus Mittel- und Osteuropa, treten auf einmal bei.</p><div class="sort-btns no-print"></div><div class="sol">2004 – die größte Erweiterung, u. a. mit Polen, Tschechien und Ungarn.</div></div>
+    <div class="sort-item" data-opts="1990|1993|2002" data-answer="1990"><p>d) Sachsen-Anhalt und die anderen neuen Bundesländer werden Teil der Europäischen Gemeinschaft.</p><div class="sort-btns no-print"></div><div class="sol">1990 – mit der deutschen Einheit im Oktober 1990.</div></div>
+    <div class="sort-item" data-opts="1999|2002|2007" data-answer="2002"><p>e) Euro-Scheine und -Münzen kommen in die Geldbörsen.</p><div class="sort-btns no-print"></div><div class="sol">2002 – als Buchgeld gab es den Euro schon seit 1999.</div></div>
+    <div class="sort-item" data-opts="1958|1979|1986" data-answer="1979"><p>f) Die Bürgerinnen und Bürger wählen das Europäische Parlament zum ersten Mal direkt.</p><div class="sort-btns no-print"></div><div class="sol">1979 – vorher schickten die nationalen Parlamente Abgeordnete.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 BUNDESSTAAT ODER STAATENBUND ============ -->
+<section id="form">
+  <h2><span class="num">4</span> Was ist die EU eigentlich? Bundesstaat oder Staatenbund</h2>
+  <p>Die EU ist kein normaler Staat – aber auch mehr als ein lockeres Bündnis. Fachleute ordnen sie zwischen zwei Grundformen ein. Tippe auf die Punkte der Skala:</p>
+  <div class="scale">
+    <div class="figwrap">
+      <svg class="fig" id="scale-svg" viewBox="0 0 360 132" role="img" aria-labelledby="scale-title">
+        <title id="scale-title">Skala von loser Zusammenarbeit bis zum gemeinsamen Staat mit Staatenbund, EU und Bundesstaat</title>
+        <defs><marker id="ahs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="ahs" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <line class="ax" x1="20" y1="62" x2="338" y2="62" marker-end="url(#ahs)"/>
+        <text class="small" x="12" y="18">lose Zusammenarbeit</text>
+        <text class="small" x="348" y="18" style="text-anchor:end">ein gemeinsamer Staat</text>
+        <g id="scale-mks"></g>
+      </svg>
+    </div>
+    <div class="infobox" id="scale-info" aria-live="polite"><p><em>Tippe auf einen Punkt der Skala.</em></p></div>
+    <div class="print-only" id="scale-print"></div>
+  </div>
+
+  <h3>Wie geht es weiter? Perspektiven der Integration</h3>
+  <p>Über die Zukunft der EU wird gestritten – beide Richtungen haben Anhänger:</p>
+  <div class="proco">
+    <div><b>➕ Enger zusammenarbeiten</b><br>Große Aufgaben wie Klimaschutz, Sicherheit oder Handel kann ein Land allein kaum lösen. Gemeinsam hat Europa mehr Gewicht in der Welt.</div>
+    <div><b>➖ Mehr selbst entscheiden</b><br>Die Länder geben Macht ab, Entscheidungen fallen weit weg von den Bürgern, und die Interessen der 27 Länder sind oft sehr verschieden.</div>
+    <div><b>🗺️ Erweiterung</b><br>Neun Staaten sind Beitrittskandidaten (Stand Ende 2026): Albanien, Bosnien und Herzegowina, Georgien, Moldau, Montenegro, Nordmazedonien, Serbien, Türkei und Ukraine. Beitreten kann nur, wer die Bedingungen erfüllt und dem alle Mitglieder zustimmen.</div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die EU ist ein <strong>Staatenverbund</strong>: mehr als ein Staatenbund, weniger als ein Bundesstaat. Die Mitglieder bleiben souverän, beschließen aber vieles gemeinsam – oft mit Mehrheit.</div>
+
+  <h3>🎯 Übung: Staatenbund, Bundesstaat oder EU?</h3>
+  <p class="no-print">Zu welcher Form passt die Beschreibung? <span class="score" id="sb-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="sb-score">
+    <div class="sort-item" data-opts="Staatenbund|Bundesstaat|Staatenverbund EU" data-answer="Bundesstaat"><p>a) Die Teile haben eigene Landtage. Armee, Währung und Außenpolitik gehören aber dem Gesamtstaat, und austreten darf kein Teil.</p><div class="sort-btns no-print"></div><div class="sol">Bundesstaat – wie Deutschland mit seinen 16 Ländern.</div></div>
+    <div class="sort-item" data-opts="Staatenbund|Bundesstaat|Staatenverbund EU" data-answer="Staatenverbund EU"><p>b) Die Bürgerinnen und Bürger aller Mitglieder wählen gemeinsam ein Parlament. Ein Austritt ist nach einem festen Verfahren möglich.</p><div class="sort-btns no-print"></div><div class="sol">Staatenverbund EU – das Europäische Parlament wird direkt gewählt, der Austritt ist in Art. 50 EU-Vertrag geregelt.</div></div>
+    <div class="sort-item" data-opts="Staatenbund|Bundesstaat|Staatenverbund EU" data-answer="Staatenbund"><p>c) Mehrere Länder schicken Gesandte in eine gemeinsame Versammlung. Gesetze für die Bürger macht jedes Mitglied selbst.</p><div class="sort-btns no-print"></div><div class="sol">Staatenbund – die Versammlung regelt nur die Zusammenarbeit, Gesetze für die Bürger bleiben Sache der Staaten.</div></div>
+    <div class="sort-item" data-opts="Staatenbund|Bundesstaat|Staatenverbund EU" data-answer="Staatenverbund EU"><p>d) Gemeinsame Gesetze werden oft mit Mehrheit beschlossen und gelten dann auch für Mitglieder, die dagegen gestimmt haben. Eigene Armeen haben nur die Mitglieder.</p><div class="sort-btns no-print"></div><div class="sol">Staatenverbund EU – im Rat der EU reicht meist eine qualifizierte Mehrheit, eine EU-Armee gibt es nicht.</div></div>
+    <div class="sort-item" data-opts="Staatenbund|Bundesstaat|Staatenverbund EU" data-answer="Staatenbund"><p>e) Jedes Mitglied behält die volle Macht. Gemeinsame Beschlüsse brauchen die Zustimmung aller.</p><div class="sort-btns no-print"></div><div class="sol">Staatenbund – keiner kann überstimmt werden, und in der Regel darf jedes Mitglied austreten.</div></div>
+    <div class="sort-item" data-opts="Staatenbund|Bundesstaat|Staatenverbund EU" data-answer="Bundesstaat"><p>f) Es gibt eine gemeinsame Verfassung, ein Staatsoberhaupt und eine Armee für alle Gliedstaaten, z. B. in den USA.</p><div class="sort-btns no-print"></div><div class="sol">Bundesstaat – die Gliedstaaten der USA sind nicht souverän.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 DEUTSCHLAND IN DER EU ============ -->
+<section id="deutschland">
+  <h2><span class="num">5</span> Deutschland in der EU</h2>
+  <p>Deutschland gehört zu den sechs Gründungsländern und ist heute das Land mit den meisten Einwohnern in der EU. Was bedeutet die EU für Deutschland – und welches Gewicht hat Deutschland in der EU?</p>
+
+  <h3>Gewicht im Parlament: Wer hat wie viele Sitze?</h3>
+  <div class="hemi">
+    <div class="figwrap">
+      <svg class="fig" id="hemi-svg" viewBox="0 0 360 196" role="img" aria-labelledby="hemi-title">
+        <title id="hemi-title">Halbrund mit 720 Sitzen des Europäischen Parlaments, 96 davon für Deutschland hervorgehoben</title>
+        <g id="hemi-seats"></g>
+        <text class="mid" x="180" y="168">720 Sitze</text>
+        <text class="mid small" x="180" y="186">jeder Punkt = ein Sitz</text>
+      </svg>
+    </div>
+    <div class="legend"><span class="l-in">Deutschland: 96 Sitze (das Höchste)</span><span class="l-neu">kleinste Länder wie Malta: je 6 Sitze</span></div>
+  </div>
+  <p class="gg">Größere Länder haben mehr Sitze, aber kleine Länder bekommen pro Einwohner mehr: Kein Land hat weniger als 6 oder mehr als 96 Sitze.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h4>📦 Handel</h4>
+      <p class="stat">876,5 Mrd. €</p>
+      <p>Waren exportierte Deutschland 2025 in andere EU-Staaten – von insgesamt 1 569,6 Mrd. € (vorläufige Werte).</p>
+      <div class="hbar" role="img" aria-label="Anteil der Exporte in EU-Staaten: mehr als die Hälfte"><div style="width:55.8%"></div></div>
+      <p class="gg">Mehr als die Hälfte der Exporte geht in den EU-Binnenmarkt – ohne Zölle und mit gleichen Regeln.</p>
+    </div>
+    <div class="card">
+      <h4>💶 Geld</h4>
+      <p class="stat">13,1 Mrd. €</p>
+      <p>zahlte Deutschland 2024 mehr in den EU-Haushalt ein, als es zurückbekam. Damit ist es der größte <strong>Nettozahler</strong>.</p>
+      <p class="gg">Zum Vergleich: Der EU-Haushalt 2026 umfasst rund 192,8 Mrd. €. Geld fließt auch zurück, z. B. über Förderprogramme für Regionen, Landwirtschaft, Forschung und Erasmus+.</p>
+    </div>
+    <div class="card">
+      <h4>🏛️ Mitsprache</h4>
+      <p>Im Rat der EU zählt bei Mehrheitsentscheidungen auch die Einwohnerzahl. Deshalb hat Deutschland dort viel Gewicht – überstimmt werden kann es trotzdem.</p>
+      <p class="gg">Qualifizierte Mehrheit: mindestens 55 % der Staaten (15 von 27), die zusammen mindestens 65 % der EU-Bevölkerung vertreten.</p>
+    </div>
+  </div>
+  <div class="box tipp"><strong class="label">🔎 Einwirkungen auf Deutschland</strong>EU-Politik wirkt auf vielen Wegen: durch <strong>Normen</strong> (z. B. das Ladekabel, das Deutschland in eigenes Recht übernehmen musste), durch <strong>Förderprogramme</strong> (z. B. Erasmus+, Geld für Regionen) und durch <strong>Rechtsprechung</strong> (Urteile des EuGH gelten auch in Deutschland).</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Deutschland profitiert vom Binnenmarkt und zahlt zugleich am meisten in den EU-Haushalt ein. Als bevölkerungsreichstes Land hat es die meisten Sitze im Parlament und viel Gewicht im Rat.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Tippe auf deine Antwort. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="rf-score" data-opts="richtig|falsch">
+    <div class="sort-item" data-answer="richtig"><p>a) Jedes EU-Land hat mindestens sechs Abgeordnete im Europäischen Parlament.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – das legt der EU-Vertrag fest (Art. 14). Die kleinsten Länder wie Malta haben genau sechs.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>b) Deutschland bekommt jedes Jahr mehr Geld aus dem EU-Haushalt, als es einzahlt.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – Deutschland ist Nettozahler, 2024 netto 13,1 Mrd. €.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Im Rat der EU kann Deutschland jedes Gesetz allein verhindern.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – bei qualifizierter Mehrheit kann auch Deutschland überstimmt werden.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Mehr als die Hälfte der deutschen Exporte geht in andere EU-Staaten.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – 2025 waren es 876,5 von 1 569,6 Mrd. € (vorläufige Werte).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Kein Mitgliedstaat darf mehr als 96 Abgeordnete ins Europäische Parlament schicken.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – das legen die EU-Verträge fest.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Nur Deutschland zahlt mehr in den EU-Haushalt ein, als es zurückbekommt.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – es gibt mehrere Nettozahler, Deutschland ist nur der größte.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 EUROPAWAHL ============ -->
+<section id="wahl">
+  <h2><span class="num">6</span> Die Europawahl – deine Stimme für Europa</h2>
+  <p>Das Europäische Parlament ist das einzige EU-Organ, das die Bürgerinnen und Bürger <strong>direkt wählen</strong>. Gewählt wird alle fünf Jahre, zuletzt im Juni 2024, das nächste Mal 2029.</p>
+  <div class="grid">
+    <div class="card"><h4>🎂 Wer darf wählen?</h4><p>In Deutschland durften 2024 zum ersten Mal schon <strong>16- und 17-Jährige</strong> mitwählen – rund 1,4 Millionen junge Menschen. Wahlberechtigt sind Deutsche und Bürgerinnen und Bürger anderer EU-Staaten, die hier leben.</p><p>Gewählt werden (also selbst kandidieren) darf man erst ab 18.</p></div>
+    <div class="card"><h4>✉️ Wie wählt man?</h4><p>Vor der Wahl kommt die Wahlbenachrichtigung per Post. Gewählt wird im Wahllokal oder per Briefwahl. In Deutschland hat jede Wählerin und jeder Wähler <strong>eine Stimme</strong> – sie geht an die Liste einer Partei oder Vereinigung.</p></div>
+  </div>
+  <h3>Wahlbeteiligung 2024</h3>
+  <div class="card">
+    <p style="margin:0">Deutschland: <strong>64,7 %</strong></p>
+    <div class="hbar" role="img" aria-label="Wahlbeteiligung Deutschland 64,7 Prozent"><div style="width:64.7%"></div></div>
+    <p style="margin:.4rem 0 0">EU insgesamt: <strong>50,74 %</strong></p>
+    <div class="hbar tn" role="img" aria-label="Wahlbeteiligung EU 50,74 Prozent"><div style="width:50.74%"></div></div>
+    <p class="gg">Etwa jede zweite Wahlberechtigte und jeder zweite Wahlberechtigte in der EU hat nicht gewählt.</p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Europawahl ist die direkte Mitbestimmung der Bürger in der EU. In Deutschland darfst du schon ab 16 wählen – mit einer Stimme für eine Liste.</div>
+
+  <h3>🎯 Übung: Lückentext Europawahl</h3>
+  <p class="no-print">Wähle in jeder Lücke das passende Wort. <span class="score" id="ew-score" aria-live="polite"></span></p>
+  <div class="gaptext" id="ew-gap" data-score="ew-score">
+    <p>Das Europäische Parlament wird alle
+      <select data-ok="fünf" aria-label="Lücke 1"><option value="">…</option><option>vier</option><option>fünf</option><option>sechs</option></select>
+      Jahre gewählt. In Deutschland durften 2024 erstmals alle ab
+      <select data-ok="16" aria-label="Lücke 2"><option value="">…</option><option>18</option><option>14</option><option>16</option></select>
+      Jahren mitwählen. Selbst gewählt werden darf man aber erst ab
+      <select data-ok="18" aria-label="Lücke 3"><option value="">…</option><option>16</option><option>18</option><option>21</option></select>
+      Jahren.</p>
+    <p>Jede Wählerin und jeder Wähler in Deutschland hat
+      <select data-ok="eine" aria-label="Lücke 4"><option value="">…</option><option>eine</option><option>zwei</option><option>drei</option></select>
+      Stimme. 2024 lag die Wahlbeteiligung in Deutschland
+      <select data-ok="über" aria-label="Lücke 5"><option value="">…</option><option>unter</option><option>genau bei</option><option>über</option></select>
+      dem EU-Durchschnitt. Aus Deutschland kommen
+      <select data-ok="96" aria-label="Lücke 6"><option value="">…</option><option>6</option><option>96</option><option>81</option></select>
+      der 720 Abgeordneten.</p>
+  </div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+
+  <details><summary>1. Nenne drei Beispiele, wie europäische Politik deinen Alltag beeinflusst.</summary>
+    <div class="loesung">Z. B. Roaming ohne Extrakosten, Euro in 21 Ländern, offene Grenzen im Schengen-Raum, Erasmus+-Austausch, einheitliches Ladekabel (USB-C), 14 Tage Widerrufsrecht bei Online-Käufen.</div></details>
+
+  <details><summary>2. Erkläre den Unterschied zwischen dem Europäischen Rat und dem Rat der EU.</summary>
+    <div class="loesung">Im Europäischen Rat treffen sich die Staats- und Regierungschefs. Er gibt die Richtung und die großen Ziele vor, macht aber keine Gesetze. Im Rat der EU sitzen die Fachminister der Länder. Er beschließt Gesetze und den Haushalt gemeinsam mit dem Parlament.</div></details>
+
+  <details><summary>3. Beschreibe den Weg eines EU-Gesetzes vom Vorschlag bis zur Umsetzung.</summary>
+    <div class="loesung">Die Kommission legt einen Vorschlag vor. Das Parlament berät und stimmt ab, ebenso der Rat der EU (meist mit qualifizierter Mehrheit). Beide müssen demselben Text zustimmen – sonst folgen weitere Lesungen und notfalls ein Vermittlungsausschuss. Eine Richtlinie übernehmen die Länder danach in eigenes Recht. Die Kommission wacht über die Einhaltung, im Streit entscheidet der Gerichtshof.</div></details>
+
+  <details><summary>4. Nenne fünf Stationen der europäischen Integration mit Jahreszahl.</summary>
+    <div class="loesung">Z. B. 1951 Montanunion (EGKS), 1957 Römische Verträge (EWG), 1973 erste Erweiterung, 1979 erste Direktwahl des Parlaments, 1990 neue Bundesländer gehören dazu, 1993 Vertrag von Maastricht: EU, 2002 Euro-Bargeld, 2004 größte Erweiterung, 2013 Kroatien, 2020 Brexit.</div></details>
+
+  <details><summary>5. Erkläre, warum die europäische Einigung 1951 ausgerechnet mit Kohle und Stahl begann.</summary>
+    <div class="loesung">Kohle und Stahl brauchte man für Waffen und Rüstung. Unter gemeinsamer Kontrolle konnte kein Land mehr allein heimlich aufrüsten. So sollte nach dem Zweiten Weltkrieg der Frieden zwischen den früheren Kriegsgegnern gesichert werden.</div></details>
+
+  <details><summary>6. Erkläre den Begriff Staatenverbund und grenze ihn von Staatenbund und Bundesstaat ab.</summary>
+    <div class="loesung">Staatenverbund (Bundesverfassungsgericht): eine enge, dauerhafte Verbindung von Staaten, die souverän bleiben. Anders als im Staatenbund gibt es gemeinsame Organe mit echter Macht, ein direkt gewähltes Parlament und Mehrheitsentscheidungen. Anders als im Bundesstaat bleiben die Mitglieder souverän, haben eigene Armeen und dürfen austreten.</div></details>
+
+  <details><summary>7. Erläutere zwei Gründe, warum die EU für Deutschland wichtig ist.</summary>
+    <div class="loesung">Z. B. Handel: Mehr als die Hälfte der Exporte geht in EU-Staaten, der Binnenmarkt sichert Arbeitsplätze. Frieden und Zusammenarbeit mit den Nachbarn. Reisefreiheit, Studium und Arbeit in anderen Ländern. Förderprogramme für Regionen und Bildung. Mehr Gewicht in der Welt als allein.</div></details>
+
+  <details><summary>8. Beurteile die Forderung: „Die EU sollte ein Bundesstaat werden.“</summary>
+    <div class="loesung"><strong>Pro:</strong> schnellere gemeinsame Entscheidungen, mehr Gewicht in der Welt, gemeinsame Antworten auf Klima, Sicherheit und Handel. <strong>Contra:</strong> Die Länder verlieren ihre Souveränität, Entscheidungen rücken weiter weg von den Bürgern, die Länder sind sehr verschieden. Beide Urteile sind möglich, wenn sie begründet sind.</div></details>
+
+  <details><summary>9. Erkläre, warum die Europawahl auch für Jugendliche wichtig ist.</summary>
+    <div class="loesung">Das Parlament beschließt Gesetze, die den Alltag direkt betreffen (z. B. Roaming, Ladekabel, Verbraucherschutz). Es ist das einzige direkt gewählte EU-Organ. In Deutschland dürfen schon 16-Jährige mitentscheiden, wer sie dort vertritt.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Beispiele nennen, wo mir die EU im Alltag begegnet.</label></li>
+    <li><label><input type="checkbox"> Ich kann die fünf Organe der EU nennen und ihre Aufgaben erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Europäischen Rat und den Rat der EU auseinanderhalten.</label></li>
+    <li><label><input type="checkbox"> Ich kann beschreiben, wie ein EU-Gesetz entsteht.</label></li>
+    <li><label><input type="checkbox"> Ich kenne wichtige Stationen der Integration von 1951 bis heute.</label></li>
+    <li><label><input type="checkbox"> Ich kann Staatenbund, Bundesstaat und Staatenverbund unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann Möglichkeiten und Grenzen der Integration abwägen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Bedeutung der EU für Deutschland mit Zahlen belegen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Deutschlands Stellung in der EU beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wer bei der Europawahl wählen darf und wie gewählt wird.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Alle Seiten abgerufen am 12.12.2026. Zahlen mit Stand: Mitglieder, Euro und Schengen Dezember 2026; Sitze Wahlperiode 2024–2029; Exporte 2025; Nettozahler 2024; Haushalt 2026; Wahlbeteiligung Europawahl 2024. Rechtstexte sind vereinfacht wiedergegeben, wörtliche Zitate stehen in Anführungszeichen.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Sozialkunde Sachsen-Anhalt, Stand 01.08.2019, Schuljahrgänge 9/10, Kompetenzschwerpunkt „Europäische Politik untersuchen“, S. 23: <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_sozi_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Europäische Union – EU-Länder (Beitritt, Euro, Schengen): <a href="https://european-union.europa.eu/principles-countries-history/eu-countries_de">europa.eu</a>; Länder mit dem Euro: <a href="https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_de">europa.eu</a></li>
+    <li>Europäische Kommission – Schengen-Raum: <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_de">home-affairs.ec.europa.eu</a>; vorübergehende Grenzkontrollen (Meldung Deutschland 16.09.2026–15.03.2027): <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-area/temporary-reintroduction-border-control_en">home-affairs.ec.europa.eu</a></li>
+    <li>Geschichte der EU (1945–1959, 1970–1979, 1980–1989, 1990–1999, 2000–2009, 2010–2019, 2020 bis heute): <a href="https://european-union.europa.eu/principles-countries-history/history-eu_de">europa.eu</a></li>
+    <li>Vertrag über die Europäische Union, Art. 14, 15, 16, 17, 19, 50: <a href="https://dejure.org/gesetze/EU/14.html">Art. 14</a>, <a href="https://dejure.org/gesetze/EU/15.html">Art. 15</a>, <a href="https://dejure.org/gesetze/EU/16.html">Art. 16</a>, <a href="https://dejure.org/gesetze/EU/17.html">Art. 17</a>, <a href="https://dejure.org/gesetze/EU/19.html">Art. 19</a>, <a href="https://dejure.org/gesetze/EU/50.html">Art. 50</a> (dejure.org)</li>
+    <li>Europäisches Parlament – Organisation und Arbeitsweise (720 Sitze, 6 bis 96 je Land, Sitz Straßburg): <a href="https://www.europarl.europa.eu/factsheets/de/sheet/20/das-europaische-parlament-organisation-und-arbeitsweise">europarl.europa.eu</a>; Gesetzgebungsbefugnisse: <a href="https://www.europarl.europa.eu/about-parliament/de/parliaments-powers/legislative-powers">europarl.europa.eu</a></li>
+    <li>Europäische Kommission und Gerichtshof der EU (Zusammensetzung, Sitz): <a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-commission_de">europa.eu/Kommission</a>, <a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/court-justice-european-union-cjeu_de">europa.eu/EuGH</a></li>
+    <li>Rat der EU – EU-Haushalt 2026 (192,77 Mrd. € Verpflichtungen): <a href="https://www.consilium.europa.eu/en/press/press-releases/2025/11/24/council-gives-green-light-to-the-eu-s-annual-budget-for-2026/">consilium.europa.eu</a>; Erweiterung: <a href="https://www.consilium.europa.eu/en/topics/eu-enlargement/">consilium.europa.eu</a></li>
+    <li>Roaming: <a href="https://digital-strategy.ec.europa.eu/en/policies/roaming-history">digital-strategy.ec.europa.eu</a>; einheitliches Ladegerät, Richtlinie (EU) 2022/2380: <a href="https://commission.europa.eu/news-and-media/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en">commission.europa.eu</a>; Widerrufsrecht: <a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_de.htm">europa.eu/youreurope</a></li>
+    <li>Erasmus+ – Geschichte: <a href="https://erasmus-plus.ec.europa.eu/about-erasmus/history-funding-and-future">erasmus-plus.ec.europa.eu</a>; Angebote für Schülerinnen und Schüler: <a href="https://erasmus-plus.ec.europa.eu/de/opportunities/individuals/pupils">erasmus-plus.ec.europa.eu</a></li>
+    <li>Bundeszentrale für politische Bildung – Nettozahler und Nettoempfänger in der EU (Stand 10.10.2025): <a href="https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu/">bpb.de</a></li>
+    <li>Statistisches Bundesamt – Pressemitteilung Nr. 042 vom 06.02.2026 (Exporte 2025, vorläufige kalender- und saisonbereinigte Werte): <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/02/PD26_042_51.html">destatis.de</a></li>
+    <li>Die Bundeswahlleiterin – Europawahl 2024, Ergebnis Deutschland: <a href="https://www.bundeswahlleiterin.de/europawahlen/2024/ergebnisse/bund-99.html">bundeswahlleiterin.de</a>; Wahlalter: <a href="https://www.bundeswahlleiterin.de/service/glossar/w/wahlalter.html">bundeswahlleiterin.de</a>; rund 1,4 Mio. 16- und 17-Jährige (Pressemitteilung 24/24): <a href="https://bundeswahlleiterin.de/info/presse/mitteilungen/europawahl-2024/24_24_aufruf-wahlteilnahme.html">bundeswahlleiterin.de</a>; § 2 Europawahlgesetz: <a href="https://www.gesetze-im-internet.de/euwg/__2.html">gesetze-im-internet.de</a></li>
+    <li>Europäisches Parlament – Wahlbeteiligung Europawahl 2024: <a href="https://results.elections.europa.eu/de/wahlbeteiligung/">results.elections.europa.eu</a></li>
+    <li>Bundesverfassungsgericht, Urteil vom 30.06.2009, 2 BvE 2/08 u. a. (Lissabon), Leitsatz 1 („Staatenverbund“): <a href="https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2009/06/es20090630_2bve000208.html">bundesverfassungsgericht.de</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Sozialkunde</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(x, y, s, cls, parent) { var t = el("text", { x: x, y: y }, parent); if (cls) t.setAttribute("class", cls); t.textContent = s; return t; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  // keyboard activation for SVG groups with role=button
+  function activate(g, fn) {
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+  // play/pause/slider helper: pos is a float - the slider (step 1) only displays it, otherwise small increments at high frame rates would be rounded away
+  function player(btn, slider, min, max, seconds, frame, labels) {
+    var playing = false, raf = 0, last = 0, pos = min;
+    function show(v) { pos = v; slider.value = v; frame(v); }
+    function stop() { playing = false; cancelAnimationFrame(raf); btn.textContent = pos >= max ? labels.again : labels.start; }
+    function step(ts) {
+      if (!playing) return;
+      if (last) pos = Math.min(max, pos + (ts - last) / 1000 * (max - min) / seconds);
+      last = ts; show(pos);
+      if (pos >= max) { stop(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    btn.addEventListener("click", function () {
+      if (playing) { stop(); btn.textContent = labels.go; return; }
+      if (pos >= max) show(min);
+      if (reduce) { show(max); stop(); return; }
+      playing = true; last = 0; btn.textContent = "⏸ Pause"; raf = requestAnimationFrame(step);
+    });
+    slider.addEventListener("input", function () { if (playing) stop(); pos = +slider.value; frame(pos); });
+    frame(min);
+    // print: final picture; restore the previous state afterwards
+    var saved = null;
+    addEventListener("beforeprint", function () { saved = pos; frame(max); });
+    addEventListener("afterprint", function () { if (saved !== null) { frame(saved); saved = null; } });
+  }
+
+  // ---------- 1) a day with the EU ----------
+  var SCENES = [
+    { t: "07:00", e: "🔌", ttl: "Handy laden vor der Abfahrt", sub: "ein Kabel für alle Geräte", rule: "Einheitliches Ladekabel (USB-C)", since: "seit Dezember 2024, für Laptops seit April 2026", info: "Handys, Tablets, Kopfhörer, Kameras und andere Geräte, die per Kabel laden, brauchen in der EU eine USB-C-Buchse. Ein Kabel passt für viele Geräte – das spart Geld und Elektroschrott." },
+    { t: "09:30", e: "🚌", ttl: "Der Bus fährt nach Österreich", sub: "Grenze ohne Schlagbaum", rule: "Schengen-Raum (Reisefreiheit)", since: "Deutschland und Österreich seit den 1990er-Jahren", info: "29 Länder – 25 EU-Staaten (alle außer Irland und Zypern) sowie Island, Liechtenstein, Norwegen und die Schweiz – verzichten grundsätzlich auf Kontrollen an ihren gemeinsamen Grenzen. Staaten dürfen aber vorübergehend wieder kontrollieren. Deutschland tut das zurzeit an seinen Landgrenzen. Den Ausweis also mitnehmen!" },
+    { t: "12:30", e: "💶", ttl: "Mittagessen in Wien", sub: "bezahlen ohne Geldwechsel", rule: "Euro (gemeinsame Währung)", since: "Bargeld seit 2002", info: "21 der 27 EU-Staaten bezahlen mit dem Euro, zuletzt kam 2026 Bulgarien dazu. Man muss kein Geld wechseln und kann Preise direkt vergleichen. Länder wie Polen, Tschechien oder Dänemark haben eigene Währungen." },
+    { t: "15:00", e: "📱", ttl: "Video an die Familie", sub: "mobile Daten im Ausland", rule: "Roaming wie zu Hause", since: "seit Juni 2017", info: "Wer in einem anderen EU-Land telefoniert, simst oder surft, zahlt grundsätzlich dasselbe wie zu Hause. Bei sehr hohem Verbrauch dürfen Anbieter eine faire Grenze setzen." },
+    { t: "17:00", e: "🎒", ttl: "Treffen mit der Partnerklasse", sub: "Austausch mit einer Wiener Schule", rule: "Erasmus+", since: "Erasmus seit 1987, Erasmus+ seit 2014", info: "Das EU-Programm Erasmus+ fördert Auslandsaufenthalte – für Studierende und Auszubildende, aber auch für Schülerinnen und Schüler, einzeln oder in Gruppen." },
+    { t: "21:00", e: "📦", ttl: "Bestellung zurückschicken", sub: "die neue Jacke passt nicht", rule: "Verbraucherschutz: Widerrufsrecht", since: "gilt in der ganzen EU", info: "Wer online kauft, darf den Vertrag innerhalb von 14 Tagen ab der Lieferung ohne Begründung widerrufen. Das gilt auch bei Shops aus anderen EU-Ländern." }
+  ];
+  (function () {
+    var g0 = $("#day-scs"), info = $("#day-info"), found = $("#day-found"), groups = [];
+    function upd() { var n = groups.filter(function (g) { return g.classList.contains("seen"); }).length; found.textContent = n + " von " + SCENES.length + " Stationen entdeckt" + (n === SCENES.length ? " – stark! 🎉" : ""); }
+    SCENES.forEach(function (s, i) {
+      var y = 44 + i * 64;
+      var g = el("g", { "class": "sc", tabindex: "0", role: "button", "aria-label": s.t + " Uhr, " + s.ttl }, g0);
+      el("rect", { x: 56, y: y - 26, width: 300, height: 52, fill: "transparent" }, g); // hit area: circle and labels
+      el("circle", { cx: 80, cy: y, r: 20 }, g);
+      txt(80, y + 6, s.e, "emo mid", g);
+      txt(8, y + 5, s.t, "t", g);
+      txt(110, y - 3, s.ttl, "", g);
+      txt(110, y + 15, s.sub, "small", g);
+      activate(g, function () {
+        groups.forEach(function (o, j) { o.classList.toggle("sel", j === i); });
+        g.classList.add("seen"); upd();
+        info.innerHTML = "<p><strong>" + s.e + " " + s.t + " – " + esc(s.ttl) + "</strong></p><p><b>EU-Regel:</b> " + esc(s.rule) + " <span class=\"gg\">(" + esc(s.since) + ")</span></p><p>" + esc(s.info) + "</p>";
+      });
+      groups.push(g);
+    });
+    upd();
+    $("#day-print").innerHTML = "<table><tr><th>Station</th><th>EU-Regel</th><th>Was steckt dahinter?</th></tr>" + SCENES.map(function (s) {
+      return "<tr><td>" + s.t + " " + esc(s.ttl) + "</td><td>" + esc(s.rule) + "</td><td>" + esc(s.info) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 2) institutions and the way of a law (animation: frame(t) is a pure function of t) ----------
+  var ORG = {
+    er:  { x: 180, y: 36,  w: 190, l: ["Europäischer Rat", "Staats- und Regierungschefs"], name: "Europäischer Rat", who: "die Staats- und Regierungschefs der 27 Länder, dazu die Präsidenten des Europäischen Rates und der Kommission", task: "gibt der EU die Richtung und die großen Ziele vor. Er macht selbst keine Gesetze. Nicht verwechseln mit dem Rat der EU!" },
+    kom: { x: 180, y: 126, w: 170, l: ["Europäische", "Kommission"], name: "Europäische Kommission", who: "27 Mitglieder, eins aus jedem EU-Land – unabhängig von den Regierungen", task: "schlägt Gesetze vor und wacht darüber, dass die Länder das EU-Recht einhalten (Spitzname: „Hüterin der Verträge“)." },
+    ep:  { x: 76,  y: 216, w: 148, l: ["Europäisches", "Parlament"], name: "Europäisches Parlament", who: "720 Abgeordnete, alle fünf Jahre von den Bürgerinnen und Bürgern direkt gewählt; 96 aus Deutschland. Sitz: Straßburg", task: "beschließt Gesetze und den Haushalt gemeinsam mit dem Rat der EU, kontrolliert die Kommission und wählt ihre Präsidentin oder ihren Präsidenten." },
+    rat: { x: 284, y: 216, w: 148, l: ["Rat der EU", "Fachminister"], name: "Rat der EU", who: "je eine Ministerin oder ein Minister aus jedem Land – je nach Thema z. B. die Umwelt- oder Agrarminister", task: "beschließt Gesetze und den Haushalt gemeinsam mit dem Parlament. Meist reicht eine qualifizierte Mehrheit: mindestens 55 % der Staaten (15 von 27), die zusammen mindestens 65 % der EU-Bevölkerung vertreten." },
+    ges: { x: 180, y: 300, w: 170, l: ["📜 EU-Gesetz", "Verordnung oder Richtlinie"], name: "EU-Gesetz", law: true, who: "das Ergebnis der Gesetzgebung", task: "Eine Verordnung gilt sofort in allen Ländern. Eine Richtlinie gibt ein Ziel vor – die Länder müssen sie in eigenes Recht übernehmen." },
+    eugh:{ x: 180, y: 382, w: 190, l: ["Gerichtshof der EU", "Luxemburg"], name: "Gerichtshof der EU (EuGH)", who: "eine Richterin oder ein Richter aus jedem EU-Land. Sitz: Luxemburg", task: "legt das EU-Recht aus und sorgt dafür, dass es in allen Ländern gleich angewendet wird. Er entscheidet Streit, z. B. zwischen der Kommission und einem Mitgliedsland." }
+  };
+  var H = 46;
+  var LAW = [
+    { at: "kom", t: "① Vorschlag", d: "Die Kommission legt einen Gesetzentwurf vor: Alle Handys sollen mit demselben Kabel laden. Interessen: Verbraucherinnen und Verbraucher wollen nicht für jedes Gerät ein eigenes Kabel kaufen, weniger Elektroschrott schont die Umwelt." },
+    { at: "ep", t: "② Das Parlament berät", d: "Abgeordnete beraten in Ausschüssen, ändern den Text und stimmen ab. Sie vertreten die Bürgerinnen und Bürger." },
+    { at: "rat", t: "③ Der Rat der EU berät", d: "Die zuständigen Minister prüfen den Text. Jede Regierung bringt die Interessen ihres Landes ein – von Verbrauchern, Handel und Herstellern, die ihre Geräte umstellen müssen." },
+    { at: "ges", t: "④ Einigung", d: "Parlament und Rat müssen demselben Text zustimmen. Klappt das nicht sofort, folgt eine zweite Lesung und notfalls ein Vermittlungsausschuss. Die Richtlinie zum Ladekabel wurde 2022 beschlossen." },
+    { at: "kom", t: "⑤ Umsetzung", d: "Eine Richtlinie übernehmen die Länder in eigenes Recht, Deutschland mit einem Bundesgesetz. Seit Dezember 2024 brauchen neue Handys eine USB-C-Buchse. Die Kommission wacht darüber, dass alle Länder die Regel einhalten. Gibt es Streit, legt der Gerichtshof das Recht aus und entscheidet." }
+  ];
+  (function () {
+    var gN = $("#org-nodes"), gA = $("#org-arrows"), info = $("#org-info"), lawInfo = $("#law-info"), out = $("#law-step");
+    var tok = $("#law-tok"), emo = $("#law-emo"), groups = {};
+    // arrow between two boxes, clipped at the box edges
+    function arrow(a, b, cls, label, lx, ly) {
+      var A = ORG[a], B = ORG[b], dx = B.x - A.x, dy = B.y - A.y;
+      function cut(o, s) { return Math.min((o.w / 2 + s) / Math.abs(dx || 1e-9), (H / 2 + s) / Math.abs(dy || 1e-9)); }
+      var t1 = cut(A, 4), t2 = cut(B, 7);
+      el("line", { "class": "arr" + (cls ? " " + cls : ""), x1: (A.x + dx * t1).toFixed(1), y1: (A.y + dy * t1).toFixed(1), x2: (B.x - dx * t2).toFixed(1), y2: (B.y - dy * t2).toFixed(1), "marker-end": cls ? "url(#ah2)" : "url(#ah)" }, gA);
+      if (label) txt(lx, ly, label, "small mid", gA);
+    }
+    arrow("er", "kom", "dash", "gibt Ziele vor", 255, 84);
+    arrow("kom", "ep", "", "", 0, 0);
+    arrow("kom", "rat", "", "Vorschlag", 180, 175);
+    el("line", { "class": "arr", x1: 154, y1: 216, x2: 206, y2: 216, "marker-start": "url(#ah)", "marker-end": "url(#ah)" }, gA);
+    arrow("ep", "ges", "", "", 0, 0);
+    arrow("rat", "ges", "", "beschließen", 180, 262);
+    arrow("ges", "eugh", "dash", "legt aus", 250, 345);
+    Object.keys(ORG).forEach(function (k) {
+      var o = ORG[k], g = el("g", { "class": "node" + (o.law ? " law" : ""), tabindex: "0", role: "button", "aria-label": o.name }, gN);
+      el("rect", { x: o.x - o.w / 2, y: o.y - H / 2, width: o.w, height: H, rx: 10 }, g);
+      txt(o.x, o.y - 3, o.l[0], "mid", g);
+      txt(o.x, o.y + 15, o.l[1], "small mid", g);
+      activate(g, function () {
+        Object.keys(groups).forEach(function (j) { groups[j].classList.toggle("sel", j === k); });
+        info.innerHTML = "<p><strong>" + esc(o.name) + "</strong></p><p><b>Wer?</b> " + esc(o.who) + "</p><p><b>Aufgabe:</b> " + esc(o.task) + "</p>";
+      });
+      groups[k] = g;
+    });
+    // t in [0,1000]: five steps of 200; in each step the token first travels (60 %), then rests at the organ
+    function frame(t) {
+      var k = clamp(Math.floor(t / 200), 0, LAW.length - 1), f = k === 0 ? 1 : clamp((t - 200 * k) / 120, 0, 1);
+      // the token rests on the top-left corner of the box so it never hides the organ name
+      var B = ORG[LAW[k].at], A = k ? ORG[LAW[k - 1].at] : B;
+      var ax = A.x - A.w / 2 + 14, ay = A.y - H / 2, bx = B.x - B.w / 2 + 14, by = B.y - H / 2;
+      var x = ax + (bx - ax) * f, y = ay + (by - ay) * f;
+      tok.setAttribute("cx", x.toFixed(1)); tok.setAttribute("cy", y.toFixed(1));
+      emo.setAttribute("x", x.toFixed(1)); emo.setAttribute("y", (y + 5).toFixed(1));
+      Object.keys(groups).forEach(function (j) { groups[j].classList.toggle("act", j === LAW[k].at && f === 1); });
+      out.textContent = "Schritt " + (k + 1) + " von " + LAW.length;
+      lawInfo.innerHTML = "<p><strong>" + LAW[k].t + "</strong> <span class=\"gg\">(Beispiel Ladekabel)</span></p><p>" + esc(LAW[k].d) + "</p>";
+    }
+    player($("#law-play"), $("#law-t"), 0, 1000, 15, frame, { start: "▶ Gesetzgebung starten", go: "▶ Weiter", again: "↺ Nochmal" });
+    $("#org-print").innerHTML = "<table><tr><th>Organ</th><th>Wer?</th><th>Aufgabe</th></tr>" + Object.keys(ORG).filter(function (k) { return !ORG[k].law; }).map(function (k) {
+      var o = ORG[k]; return "<tr><td>" + esc(o.name) + "</td><td>" + esc(o.who) + "</td><td>" + esc(o.task) + "</td></tr>"; }).join("") + "</table>";
+    $("#law-print").innerHTML = "<p><strong>Der Weg eines Gesetzes am Beispiel Ladekabel:</strong></p><ol class=\"steps\">" + LAW.map(function (s) { return "<li><b>" + s.t.slice(2) + ":</b> " + esc(s.d) + "</li>"; }).join("") + "</ol>";
+  })();
+
+  // ---------- 3) enlargement map: schematic tiles (col, row), joined, left ----------
+  var LAND = [
+    ["SE", "Schweden", 5, 0, 1995], ["FI", "Finnland", 6, 0, 1995],
+    ["IE", "Irland", 0, 1, 1973], ["UK", "Vereinigtes Königreich", 1, 1, 1973, 2020], ["DK", "Dänemark", 4, 1, 1973], ["EE", "Estland", 7, 1, 2004],
+    ["NL", "Niederlande", 3, 2, 1951], ["DE", "Deutschland", 4, 2, 1951], ["PL", "Polen", 5, 2, 2004], ["LT", "Litauen", 6, 2, 2004], ["LV", "Lettland", 7, 2, 2004],
+    ["BE", "Belgien", 2, 3, 1951], ["LU", "Luxemburg", 3, 3, 1951], ["CZ", "Tschechien", 4, 3, 2004], ["SK", "Slowakei", 5, 3, 2004],
+    ["FR", "Frankreich", 2, 4, 1951], ["AT", "Österreich", 4, 4, 1995], ["HU", "Ungarn", 5, 4, 2004], ["RO", "Rumänien", 6, 4, 2007],
+    ["PT", "Portugal", 0, 5, 1986], ["ES", "Spanien", 1, 5, 1986], ["IT", "Italien", 3, 5, 1951], ["SI", "Slowenien", 4, 5, 2004], ["HR", "Kroatien", 5, 5, 2013], ["BG", "Bulgarien", 6, 5, 2007],
+    ["MT", "Malta", 3, 6, 2004], ["GR", "Griechenland", 6, 6, 1981], ["CY", "Zypern", 7, 6, 2004]
+  ];
+  var STEPS = [
+    [1951, "Sechs Staaten gründen die Europäische Gemeinschaft für Kohle und Stahl (Montanunion). Sie soll den Frieden dauerhaft sichern."],
+    [1957, "Römische Verträge: Die Europäische Wirtschaftsgemeinschaft (EWG) entsteht, ab 1958 arbeitet sie."],
+    [1973, "Erste Erweiterung: Dänemark, Irland und das Vereinigte Königreich treten bei."],
+    [1979, "Die Bürgerinnen und Bürger wählen das Europäische Parlament zum ersten Mal direkt."],
+    [1981, "Griechenland tritt bei."],
+    [1986, "Spanien und Portugal treten bei."],
+    [1990, "Deutsche Einheit: Sachsen-Anhalt und die anderen neuen Bundesländer gehören nun zur Europäischen Gemeinschaft."],
+    [1993, "Der Vertrag von Maastricht tritt in Kraft: Die Europäische Union entsteht."],
+    [1995, "Österreich, Finnland und Schweden treten bei. Die ersten Schengen-Staaten verzichten auf Grenzkontrollen."],
+    [2002, "Euro-Scheine und -Münzen werden in 12 Ländern zum Zahlungsmittel."],
+    [2004, "Größte Erweiterung: Zehn Staaten treten bei, vor allem aus Mittel- und Osteuropa."],
+    [2007, "Bulgarien und Rumänien treten bei. Der Vertrag von Lissabon wird unterzeichnet."],
+    [2013, "Kroatien wird das 28. Mitglied."],
+    [2020, "Das Vereinigte Königreich verlässt die EU – als erstes Land (Abstimmung 2016)."],
+    [2026, "Bulgarien führt den Euro ein. Die EU hat 27 Mitglieder, neun Staaten sind Beitrittskandidaten."]
+  ];
+  function members(y) { return LAND.filter(function (c) { return c[4] <= y && !(c[5] && c[5] <= y); }).length; }
+  (function () {
+    var g0 = $("#map-tiles"), ev = $("#map-ev"), info = $("#map-info"), out = $("#map-year"), tiles = [];
+    var S = 38, GAP = 5, X0 = 8, Y0 = 8;
+    LAND.forEach(function (c, i) {
+      var x = X0 + c[2] * (S + GAP), y = Y0 + c[3] * (S + GAP);
+      var g = el("g", { "class": "tile" + (c[0] === "DE" ? " de" : ""), tabindex: "0", role: "button", "aria-label": c[1] }, g0);
+      el("rect", { x: x, y: y, width: S, height: S, rx: 6 }, g);
+      txt(x + S / 2, y + S / 2 + 4, c[0], "mid", g);
+      activate(g, function () {
+        tiles.forEach(function (o, j) { o.classList.toggle("sel", j === i); });
+        info.innerHTML = "<p><strong>" + esc(c[1]) + "</strong> (" + c[0] + ")</p><p>" + (c[4] === 1951 ? "Gründungsmitglied seit 1951" : "Mitglied seit " + c[4]) + (c[5] ? ", ausgetreten " + c[5] : "") + (c[0] === "DE" ? ". Bis 1990 nur Westdeutschland, seit der Einheit auch die neuen Bundesländer." : ".") + "</p>";
+      });
+      tiles.push(g);
+    });
+    function frame(v) {
+      var y = Math.floor(v + 1e-9), st = STEPS[0];
+      STEPS.forEach(function (s) { if (s[0] <= y) st = s; });
+      LAND.forEach(function (c, i) {
+        var inn = c[4] <= y && !(c[5] && c[5] <= y), gone = !!(c[5] && c[5] <= y);
+        tiles[i].classList.toggle("in", inn);
+        tiles[i].classList.toggle("out", gone);
+        tiles[i].classList.toggle("neu", (inn && c[4] === st[0]) || (gone && c[5] === st[0]));
+      });
+      out.textContent = y;
+      ev.innerHTML = "<p><span class=\"big\">" + st[0] + "</span> · <strong>" + members(y) + " Mitglieder</strong></p><p>" + esc(st[1]) + "</p>";
+    }
+    player($("#map-play"), $("#map-y"), 1951, 2026, 15, frame, { start: "▶ Zeitreise", go: "▶ Weiter", again: "↺ Nochmal" });
+    $("#map-print").innerHTML = "<table><tr><th>Jahr</th><th>Was geschah?</th><th>Mitglieder</th></tr>" + STEPS.map(function (s) {
+      return "<tr><td>" + s[0] + "</td><td>" + esc(s[1]) + "</td><td>" + members(s[0]) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 4) scale: confederation - EU - federal state ----------
+  var FORMS = [
+    { x: 60, cls: "", l: "Staatenbund", sub: "souveräne Staaten", d: "Souveräne Staaten arbeiten dauerhaft zusammen, z. B. in einer Versammlung von Gesandten. Gemeinsame Beschlüsse brauchen die Zustimmung aller, niemand wird überstimmt. Gesetze für die Bürger macht jeder Staat selbst, und in der Regel darf jedes Mitglied austreten." },
+    { x: 180, cls: " eu", l: "EU", sub: "Staatenverbund", d: "Mehr als ein Staatenbund, weniger als ein Bundesstaat. Das Bundesverfassungsgericht nennt die EU einen Staatenverbund: „eine enge, auf Dauer angelegte Verbindung souverän bleibender Staaten“ (Urteil 2009). Es gibt gemeinsame Gesetze, oft mit Mehrheit beschlossen, ein direkt gewähltes Parlament und ein gemeinsames Gericht – aber keine EU-Armee, und jedes Land darf austreten (Art. 50 EU-Vertrag)." },
+    { x: 300, cls: "", l: "Bundesstaat", sub: "z. B. Deutschland", d: "Ein Gesamtstaat aus Gliedstaaten. Die Gliedstaaten – in Deutschland die 16 Länder, z. B. Sachsen-Anhalt – haben eigene Parlamente und Regierungen, sind aber nicht souverän: Verfassung, Armee und Außenpolitik gehören dem Gesamtstaat, ein Austritt ist nicht vorgesehen. Beispiele: Deutschland, Österreich, USA." }
+  ];
+  (function () {
+    var g0 = $("#scale-mks"), info = $("#scale-info"), groups = [];
+    FORMS.forEach(function (f, i) {
+      var g = el("g", { "class": "mk" + f.cls, tabindex: "0", role: "button", "aria-label": f.l }, g0);
+      el("rect", { x: f.x - 58, y: 42, width: 116, height: 84, fill: "transparent" }, g); // hit area: circle and labels
+      el("circle", { cx: f.x, cy: 62, r: 15 }, g);
+      txt(f.x, 100, f.l, "mid", g);
+      txt(f.x, 118, f.sub, "small mid", g);
+      activate(g, function () {
+        groups.forEach(function (o, j) { o.classList.toggle("sel", j === i); });
+        info.innerHTML = "<p><strong>" + esc(f.l) + (f.cls ? " – " + esc(f.sub) : "") + "</strong></p><p>" + esc(f.d) + "</p>";
+      });
+      groups.push(g);
+    });
+    $("#scale-print").innerHTML = "<table><tr><th>Form</th><th>Merkmale</th></tr>" + FORMS.map(function (f) { return "<tr><td>" + esc(f.l) + "</td><td>" + esc(f.d) + "</td></tr>"; }).join("") + "</table>";
+  })();
+
+  // ---------- 5) hemicycle: 720 seats, rows proportional to the radius ----------
+  (function () {
+    var g0 = $("#hemi-seats"), ROWS = 12, R0 = 64, R1 = 160, CX = 180, CY = 160, TOTAL = 720, seats = [];
+    var radii = []; for (var r = 0; r < ROWS; r++) radii.push(R0 + (R1 - R0) * r / (ROWS - 1));
+    var sumR = radii.reduce(function (a, b) { return a + b; }, 0), left = TOTAL;
+    radii.forEach(function (rad, i) {
+      var n = i === ROWS - 1 ? left : Math.round(TOTAL * rad / sumR); left -= n;
+      for (var k = 0; k < n; k++) { var a = Math.PI - Math.PI * k / (n - 1); seats.push({ a: a, x: CX + rad * Math.cos(a), y: CY - rad * Math.sin(a) }); }
+    });
+    // left block = Germany (96), right end = one of the smallest countries (6)
+    seats.sort(function (p, q) { return q.a - p.a; });
+    seats.forEach(function (s, i) { el("circle", { cx: s.x.toFixed(1), cy: s.y.toFixed(1), r: 2.6, "class": i < 96 ? "de" : (i >= TOTAL - 6 ? "min" : "") }, g0); });
+  })();
+
+  // ---------- 6) choice exercises (sorters): labels per item (data-opts) or per container ----------
+  $$(".sorter").forEach(function (host) {
+    var items = $$(":scope > .sort-item", host), score = document.getElementById(host.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.first === "1") right++; } });
+      score.textContent = done ? right + " von " + items.length + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      (it.dataset.opts || host.dataset.opts).split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.first === undefined) it.dataset.first = ok ? "1" : "0"; // only the first attempt counts
+          it.classList.toggle("done", ok);
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- 7) gap texts with dropdowns ----------
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), score = document.getElementById(g.dataset.score);
+    function upd() {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.dataset.ok; s.classList.toggle("ok", s.value !== "" && ok); s.classList.toggle("bad", s.value !== "" && !ok); if (ok) right++; });
+      score.textContent = right + " von " + sels.length + " Lücken richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- 8) print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+  function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+  function prSammel(ref, parts) {
+    return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(esc).join(" · ")));
+  }
+  // choice exercises: every option with a box; items without their own letter a), b) ... are numbered by print CSS
+  function prLabel(it, i) { var m = $("p", it).textContent.match(/^\s*([a-z])\)/); return m ? m[1] + ")" : (i + 1) + "."; }
+  $$(".sorter").forEach(function (s) {
+    var items = $$(":scope > .sort-item", s);
+    if (!items.every(function (it) { return /^\s*[a-z]\)/.test($("p", it).textContent); })) s.classList.add("pr-sort");
+    items.forEach(function (it) {
+      prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", (it.dataset.opts || s.dataset.opts).split("|").map(function (o) { return "<span>☐ " + esc(o) + "</span>"; }).join("")));
+    });
+    prHint(s, "Kreuze die passende Antwort an.");
+    prSammel(s, items.map(function (it, i) { return prLabel(it, i) + " " + it.dataset.answer; }));
+  });
+  // gap texts: numbered write lines, the three choices of each gap in brackets
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), parts = [];
+    sels.forEach(function (s, i) {
+      var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; });
+      s.insertAdjacentHTML("beforebegin", "<span class=\"print-only\"><b>(" + (i + 1) + ")</b> <span class=\"pr-line\"></span> <small>(" + opts.map(esc).join(" · ") + ")</small></span>");
+      parts.push("(" + (i + 1) + ") " + s.dataset.ok);
+    });
+    prHint(g, "Schreibe in jede Lücke das passende Wort aus der Klammer.");
+    prSammel(g, parts);
+  });
+  // exercises with solutions: write lines under each question, solutions collected at the end of the section
+  (function () {
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (!last) return;
+    prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- 9) checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "sozialkunde9-europa-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+  function upd() {
+    var st = boxes.map(function (b) { return b.checked; }), n = st.filter(Boolean).length;
+    bar.style.width = (100 * n / boxes.length) + "%"; ptext.textContent = n + " von " + boxes.length + " geschafft" + (n === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  upd();
+})();
+</script>
+<script>/* print: show content of closed <details> (solutions), restore afterwards */
+(function(){var opened=[];addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();</script>
+</body>
+</html>
