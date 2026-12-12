@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glaube, Sinnangebote und Fundamentalismus · Ethik 9</title>
+<style>
+  :root {
+    --bg: #faf5f7; --card: #ffffff; --text: #22191e; --muted: #6a5a63;
+    --accent: #be185d; --accent-soft: #fbe7f0;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --neutral: #5d6470; --neutral-soft: #eef0f3;
+    --border: #ead8e1;
+    --g1: #b45309; --g1-soft: #fdf0dc;
+    --g2: #1d4ed8; --g2-soft: #e3ebfd;
+    --g3: #7c3aed; --g3-soft: #efe7fd;
+    --g4: #0f766e; --g4-soft: #dcf3f0;
+    --g5: #4d7c0f; --g5-soft: #ecf6dc;
+    --on-accent: #ffffff;
+    --pick: #be185d; --on-pick: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1418; --card: #261c22; --text: #ede6ea; --muted: #b3a3ad;
+      --accent: #f38bb9; --accent-soft: #3a1d2b;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --neutral: #b9bec8; --neutral-soft: #2c2b31;
+      --border: #45313c;
+      --g1: #f5a524; --g1-soft: #3a2a14;
+      --g2: #7aa7ff; --g2-soft: #1c2742;
+      --g3: #b69cff; --g3-soft: #2a2142;
+      --g4: #4fd1c5; --g4-soft: #15302d;
+      --g5: #a3d65c; --g5-soft: #243015;
+      --on-accent: #1b1418;
+      /* selection state must not look like the red 'wrong' state in dark mode */
+      --pick: #f2eef0; --on-pick: #1b1418;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #831843, #be185d 60%, #db2777); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  /* narrow screens: one scrollable row instead of a tall wrapped block */
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 500px) { section { padding: 1.1rem 1rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: var(--on-accent); width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; }
+  .goals li { margin: .45rem 0; }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.hilfe { border-color: var(--g2); background: var(--g2-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card p { margin: .3rem 0; }
+  .card.g1 { border-top: 5px solid var(--g1); } .card.g1 h4 { color: var(--g1); }
+  .card.g2 { border-top: 5px solid var(--g2); } .card.g2 h4 { color: var(--g2); }
+  .card.g3 { border-top: 5px solid var(--g3); } .card.g3 h4 { color: var(--g3); }
+  .card.g4 { border-top: 5px solid var(--g4); } .card.g4 h4 { color: var(--g4); }
+  .card.g5 { border-top: 5px solid var(--g5); } .card.g5 h4 { color: var(--g5); }
+  .card.gn { border-top: 5px solid var(--neutral); } .card.gn h4 { color: var(--neutral); }
+  .erfunden { font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--neutral-soft); color: var(--neutral); border: 1px solid var(--neutral); white-space: nowrap; }
+  blockquote { margin: .5rem 0; padding: .45rem .8rem; border-left: 4px solid var(--border); background: var(--card); border-radius: 6px; font-style: italic; }
+  blockquote cite { display: block; font-style: normal; font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap td, .table-wrap th { hyphens: auto; overflow-wrap: break-word; }
+  @media (max-width: 500px) { .table-wrap table { font-size: .82rem; } .table-wrap th, .table-wrap td { padding: .35rem .3rem; } }
+  .gg { font-size: .85rem; color: var(--muted); }
+
+  /* Test list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* Buttons and sorting exercises; neutral state grey, red only for "wrong" */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--neutral); background: var(--card); color: var(--text); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad { color: #1b1418; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Select exercises */
+  .selrow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .5rem 0; border-top: 1px solid var(--border); }
+  .selrow .q { flex: 1 1 240px; min-width: 0; }
+  select { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--neutral); border-radius: 6px; padding: .25rem .4rem; max-width: 100%; }
+  select.ok { border-color: var(--green); background: var(--green-soft); }
+  select.bad { border-color: var(--red); background: var(--red-soft); }
+  .check-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .6rem; }
+
+  /* Open judgement tasks: no right/wrong, self-check against criteria */
+  .offen { border-left: 5px solid var(--neutral); margin: 1rem 0; }
+  .tag-offen { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--neutral-soft); color: var(--neutral); white-space: nowrap; border: 1px solid var(--neutral); }
+  .offen textarea { width: 100%; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--neutral); border-radius: 8px; padding: .5rem; margin: .4rem 0; resize: vertical; }
+  .krit { list-style: none; padding-left: 0; margin: .3rem 0; }
+  .krit li { margin: .25rem 0; }
+  .krit input { transform: scale(1.15); margin-right: .45rem; accent-color: var(--green); }
+  .offen-eh { display: none; margin-top: .6rem; padding: .6rem .8rem; border-radius: 8px; background: var(--neutral-soft); border: 1px dashed var(--neutral); font-size: .94rem; }
+  .offen.eh-open .offen-eh { display: block; }
+
+  /* Clickable figures */
+  .figwrap { margin: .8rem auto; max-width: 100%; }
+  .figwrap svg { display: block; width: 100%; height: auto; }
+  .fig-narrow { max-width: 400px; }
+  .hot { cursor: pointer; }
+  .hot:focus { outline: none; }
+  .hot:focus-visible .hl, .hot:hover .hl { stroke: var(--accent); stroke-width: 3; }
+  .hot.on .hl { fill: var(--pick); }
+  .hot.on .tl { fill: var(--on-pick); }
+  .panel { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 10px; padding: .7rem 1rem; background: var(--bg); min-height: 4.5em; }
+  .panel h4 { margin: 0 0 .3rem; color: var(--accent); }
+  .panel p { margin: .25rem 0; }
+  .fig-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+  @media (max-width: 700px) { .fig-row { grid-template-columns: minmax(0, 1fr); } }
+  .print-list { display: none; }
+  .hinweis-klick { font-size: .88rem; color: var(--muted); margin: .2rem 0; }
+  svg text { fill: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  svg .muted { fill: var(--muted); }
+
+  /* Invented group chat with step-by-step animation */
+  .anim .chat { max-width: 440px; margin: .8rem auto; border: 3px solid var(--text); border-radius: 26px; background: var(--bg); padding: .7rem .8rem 1rem; }
+  .chat-head { text-align: center; font-weight: 700; font-size: .95rem; border-bottom: 1px solid var(--border); padding-bottom: .45rem; margin-bottom: .4rem; }
+  .chat-head small { display: block; font-weight: 400; color: var(--muted); }
+  .chat-body { min-height: 16rem; }
+  .msg { max-width: 86%; padding: .45rem .75rem; border-radius: 14px 14px 14px 4px; margin: .4rem 0; font-size: .93rem; background: var(--card); border: 1px solid var(--border); transition: opacity .3s; }
+  .msg .who { display: block; font-size: .75rem; font-weight: 700; color: var(--muted); }
+  .msg.me { margin-left: auto; border-radius: 14px 14px 4px 14px; background: var(--g2-soft); }
+  .msg.off { display: none; }
+  .msg.cur { box-shadow: 0 0 0 3px var(--orange); }
+  .msg .flag { display: none; font-size: .8rem; font-weight: 700; color: var(--orange); margin-top: .2rem; }
+  .typing { font-size: .82rem; color: var(--muted); font-style: italic; min-height: 1.3em; margin: .2rem .2rem 0; }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); }
+  .anim-cap { font-weight: 600; min-height: 3.2em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--orange-soft); }
+  .warnliste li { margin: .3rem 0; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden;
+              border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  .quellen li { margin: .3rem 0; font-size: .88rem; overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) {
+    .msg, .progress > div { transition: none; }
+  }
+  @media print {
+    nav, .no-print, .anim-ctl, .anim-cap, .typing { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    .card, .panel, .figwrap, details, .box, .vorgriff, .msg { break-inside: avoid; }
+    .panel { display: none; }
+    .print-list { display: block !important; }
+    .msg.off { display: block !important; }
+    .msg.cur { box-shadow: none; }
+    .msg .flag { display: block !important; color: #000; }
+    .anim .chat { border-width: 2px; }
+    .table-wrap table { break-inside: avoid; }
+    thead { display: table-header-group; }
+    .keep-next { break-after: avoid; }
+    /* long select exercises may break between rows instead of leaving half a page empty */
+    .selcheck.card { break-inside: auto; }
+    .selrow { break-inside: avoid; }
+  }
+  /* druck-uebungen:start */
+  /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+  .print-only { display: none; }
+  @media print {
+    .print-only { display: block !important; }
+    span.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .selcheck select, #uebungen details > .loesung, .offen .offen-eh, .offen textarea, .offen .krit { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-words { border: 1px solid #999; border-radius: 6px; padding: .3rem .6rem; margin: .3rem 0 .5rem; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    div.sol-sammel > strong { display: block; break-after: avoid; }
+    .offen { break-inside: auto; }
+  }
+  /* druck-uebungen:end */
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Ethik</a> › <span>Glaube, Sinnangebote und Fundamentalismus</span></div>
+  <h1>🧭 Glaube, Sinnangebote und Fundamentalismus</h1>
+  <p>Ethik · Klasse 9 · Sinnstiftung durch Religionen, Fehlformen von Religionen und quasi-religiöse Fremdbestimmung</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#funktionen">1 Wozu Religion?</a>
+  <a href="#aberglaube">2 Glaube und Aberglaube</a>
+  <a href="#warnsignale">3 Warnsignale</a>
+  <a href="#fundamentalismus">4 Fundamentalismus</a>
+  <a href="#ersatz">5 Konsum und Netz</a>
+  <a href="#weltreligionen">6 Goldene Regel</a>
+  <a href="#heil">7 Heilsversprechen prüfen</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Der Fachlehrplan Ethik für Sachsen-Anhalt sieht in Klasse 9 den Schwerpunkt <strong>„Glaube: Sinnstiftung durch Religionen, Fehlformen von Religionen und quasi-religiöse Fremdbestimmung“</strong> vor. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🚩 <strong>autoritäre und fundamentalistische Sinnangebote</strong> erkennen – im echten Leben und im Netz → <a href="#warnsignale">Abschnitt 3</a> und <a href="#fundamentalismus">4</a></li>
+    <li>🛍️ <strong>quasi-religiöse Versprechen</strong> von Werbung, Konsum und Erlebniswelt durchschauen → <a href="#ersatz">Abschnitt 5</a></li>
+    <li>🤝 an Beispielen erklären, welche <strong>ethischen Vorstellungen die Weltreligionen</strong> haben → <a href="#weltreligionen">Abschnitt 6</a></li>
+    <li>🔍 <strong>Heilsversprechen</strong> kritisch mit deiner eigenen Vorstellung von einem erfüllten Leben vergleichen → <a href="#heil">Abschnitt 7</a></li>
+  </ul>
+  <p>Dazu brauchst du Grundwissen: Wozu Religionen da sind (<a href="#funktionen">Abschnitt 1</a>) und wie man Glaube, Aberglaube, Esoterik und Okkultismus unterscheidet (<a href="#aberglaube">Abschnitt 2</a>).</p>
+  <div class="box"><strong class="label">🤲 Ein Wort vorab: Respekt</strong>In Ethik bewertest du nicht, ob ein Glaube wahr ist – das kann man mit Wissen und Argumenten nicht entscheiden. Das Grundgesetz schützt den Glauben jedes Menschen und auch das Recht, nicht zu glauben (Art. 4 GG). Diese Seite stellt keine Religion über eine andere. Kritisch geprüft werden nur <strong>Methoden</strong>, die Menschen unfrei machen oder ihnen schaden – egal, ob sie religiös auftreten oder nicht. Alle Gruppen, Chats und Werbesprüche auf dieser Seite sind <strong>erfunden</strong>.</div>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit der Seite</strong>Tippe auf die Grafiken – dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Bei der <strong>Urteilsaufgabe</strong> gibt es kein Richtig oder Falsch: Du prüfst deinen Text mit einer Checkliste und vergleichst mit dem Erwartungshorizont.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet, bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Begriffe zuordnen, Aussagen prüfen, Funktionen der Religion, Warnsignale in einem Chat, ein Werbeversprechen untersuchen, kurzes Urteil zu einem Heilsversprechen (13 P.)</li>
+  </ul>
+  <p class="gg">Hinweis: Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff der Lernseite (Vorgriff nach Lehrplan).</p>
+</section>
+
+<!-- ============ 1 FUNKTIONEN ============ -->
+<section id="funktionen">
+  <h2><span class="num">1</span> Wozu Religion? Sinn und Funktionen</h2>
+  <p>Woher komme ich? Wozu lebe ich? Was ist gut? Was kommt nach dem Tod? Auf solche <strong>Sinnfragen</strong> geben Religionen Antworten. Sie stiften <strong>Sinn</strong>: Das Leben bekommt eine Richtung und einen Zusammenhang. Religionssoziologen fragen nicht, ob eine Religion wahr ist, sondern <strong>was sie für Menschen leistet</strong> – ihre Funktionen.</p>
+  <p class="hinweis-klick no-print">Tippe auf eine Funktion. Die sechs Funktionen folgen vereinfacht dem Religionssoziologen Franz-Xaver Kaufmann.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="fu-panel">
+      <svg viewBox="0 0 340 330" role="img" aria-label="Sechs Funktionen der Religion im Kreis um das Wort Religion">
+        <g stroke="var(--border)" stroke-width="3">
+          <line x1="170" y1="165" x2="170" y2="50"/><line x1="170" y1="165" x2="270" y2="108"/><line x1="170" y1="165" x2="270" y2="222"/>
+          <line x1="170" y1="165" x2="170" y2="280"/><line x1="170" y1="165" x2="70" y2="222"/><line x1="170" y1="165" x2="70" y2="108"/>
+        </g>
+        <circle cx="170" cy="165" r="44" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="170" y="170" text-anchor="middle" font-size="14" font-weight="700">Religion</text>
+        <g class="hot" tabindex="0" role="button" data-info="welt" aria-label="Welt deuten"><circle class="hl" cx="170" cy="50" r="44" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="170" y="47" text-anchor="middle" font-size="20">🌌</text><text class="tl" x="170" y="69" text-anchor="middle" font-size="12" font-weight="700">Welt deuten</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="identitaet" aria-label="Identität stiften"><circle class="hl" cx="270" cy="108" r="44" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/><text class="tl" x="270" y="105" text-anchor="middle" font-size="20">🪪</text><text class="tl" x="270" y="127" text-anchor="middle" font-size="12" font-weight="700">Identität</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="handeln" aria-label="Handeln leiten"><circle class="hl" cx="270" cy="222" r="44" fill="var(--g3-soft)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="270" y="219" text-anchor="middle" font-size="20">🧭</text><text class="tl" x="270" y="241" text-anchor="middle" font-size="12" font-weight="700">Handeln leiten</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="leid" aria-label="Halt im Leid geben"><circle class="hl" cx="170" cy="280" r="44" fill="var(--g4-soft)" stroke="var(--g4)" stroke-width="2"/><text class="tl" x="170" y="277" text-anchor="middle" font-size="20">🫶</text><text class="tl" x="170" y="299" text-anchor="middle" font-size="12" font-weight="700">Halt im Leid</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="gemeinschaft" aria-label="Gemeinschaft stiften"><circle class="hl" cx="70" cy="222" r="44" fill="var(--g5-soft)" stroke="var(--g5)" stroke-width="2"/><text class="tl" x="70" y="219" text-anchor="middle" font-size="20">👥</text><text class="tl" x="70" y="241" text-anchor="middle" font-size="12" font-weight="700">Gemeinschaft</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="kritik" aria-label="Kritik ermöglichen"><circle class="hl" cx="70" cy="108" r="44" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="2"/><text class="tl" x="70" y="105" text-anchor="middle" font-size="20">📣</text><text class="tl" x="70" y="127" text-anchor="middle" font-size="12" font-weight="700">Kritik</text></g>
+      </svg>
+    </div>
+    <div class="panel" id="fu-panel" aria-live="polite"><p>Wähle eine Funktion.</p></div>
+  </div>
+  <ul class="print-list" data-for="funk"></ul>
+  <div class="box tipp"><strong class="label">💡 Nicht nur Religion</strong>Einzelne dieser Funktionen erfüllen auch ein Sportverein, eine Familie oder eine Band. Typisch für Religion ist, dass sie <strong>mehrere Funktionen zugleich</strong> erfüllt – und sich dabei auf etwas bezieht, das über den Alltag hinausgeht (Gott, das Göttliche, eine höhere Wirklichkeit).</div>
+
+  <div class="selcheck card">
+    <p><strong>🎯 Übung:</strong> Welche Funktion der Religion zeigt das Beispiel? Wähle jeweils die passende. Eine Funktion bleibt übrig.</p>
+    <div class="selrow"><span class="q">a) Nach dem Tod ihrer Großmutter findet Sara im Gebet Trost und Kraft, den Verlust zu tragen.</span><select data-answer="Halt im Leid geben" aria-label="Funktion zu a"><option value="">–</option><option>Gemeinschaft stiften</option><option>Halt im Leid geben</option><option>Handeln leiten</option><option>Identität stiften</option><option>Kritik ermöglichen</option><option>Welt deuten</option></select></div>
+    <div class="selrow"><span class="q">b) Zum Fastenbrechen im Ramadan sitzen Nachbarn, Freunde und Fremde an einem langen Tisch.</span><select data-answer="Gemeinschaft stiften" aria-label="Funktion zu b"><option value="">–</option><option>Gemeinschaft stiften</option><option>Halt im Leid geben</option><option>Handeln leiten</option><option>Identität stiften</option><option>Kritik ermöglichen</option><option>Welt deuten</option></select></div>
+    <div class="selrow"><span class="q">c) In der DDR trafen sich 1989 viele Menschen in Kirchen zu Friedensgebeten und gingen danach für Freiheit auf die Straße.</span><select data-answer="Kritik ermöglichen" aria-label="Funktion zu c"><option value="">–</option><option>Gemeinschaft stiften</option><option>Halt im Leid geben</option><option>Handeln leiten</option><option>Identität stiften</option><option>Kritik ermöglichen</option><option>Welt deuten</option></select></div>
+    <div class="selrow"><span class="q">d) Mit der Bar Mizwa wird ein jüdischer Junge mit 13 Jahren religiös mündig. Er sagt: „Jetzt weiß ich, wer ich bin und wohin ich gehöre.“</span><select data-answer="Identität stiften" aria-label="Funktion zu d"><option value="">–</option><option>Gemeinschaft stiften</option><option>Halt im Leid geben</option><option>Handeln leiten</option><option>Identität stiften</option><option>Kritik ermöglichen</option><option>Welt deuten</option></select></div>
+    <div class="selrow"><span class="q">e) Eine Buddhistin verzichtet aufs Lügen, weil die fünf Übungsregeln (Sila) es so vorsehen.</span><select data-answer="Handeln leiten" aria-label="Funktion zu e"><option value="">–</option><option>Gemeinschaft stiften</option><option>Halt im Leid geben</option><option>Handeln leiten</option><option>Identität stiften</option><option>Kritik ermöglichen</option><option>Welt deuten</option></select></div>
+    <div class="check-row no-print"><button type="button" class="btn primary check-btn">Prüfen</button><span class="score" aria-live="polite"></span></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Religionen stiften <strong>Sinn</strong>. Sie deuten die Welt, stiften Identität und Gemeinschaft, leiten das Handeln, geben Halt im Leid und ermöglichen Kritik an ungerechten Verhältnissen.</div>
+</section>
+
+<!-- ============ 2 ABERGLAUBE ============ -->
+<section id="aberglaube">
+  <h2><span class="num">2</span> Glaube, Aberglaube, Esoterik, Okkultismus</h2>
+  <p>Im Alltag geht vieles durcheinander: Glücksbringer, Horoskope, Heilsteine, Geisterbeschwörung – und religiöser Glaube. Fachleute unterscheiden genauer:</p>
+  <div class="grid">
+    <div class="card g2"><h4>🙏 Glaube (religiös)</h4><p><strong>Vertrauen</strong> auf Gott, das Göttliche oder eine höhere Wirklichkeit. Er gehört meist zu einer <strong>Religion</strong> mit Lehre, Ritualen, Gemeinschaft und Ethik. Ob er wahr ist, kann die Wissenschaft weder beweisen noch widerlegen.</p></div>
+    <div class="card g1"><h4>🍀 Aberglaube</h4><p>Der Glaube, dass Dinge, Zeichen oder Handlungen <strong>magisch</strong> wirken – ohne erkennbaren Zusammenhang: Glücksbringer, Freitag der 13., schwarze Katze.</p><p class="gg">Vorsicht mit dem Wort: Früher nannten Religionen den Glauben <em>anderer</em> oft abwertend „Aberglaube“.</p></div>
+    <div class="card g3"><h4>💎 Esoterik</h4><p>Griechisch „esoterikos“ = nach innen gerichtet, nur für Eingeweihte. Heute ein <strong>Sammelbegriff</strong> für Angebote mit angeblich geheimem Wissen: Heilsteine, „Energien“, Horoskope. Vieles davon wird <strong>verkauft</strong> – Fachleute sprechen vom „Psychomarkt“.</p></div>
+    <div class="card g4"><h4>🕯️ Okkultismus</h4><p>Lateinisch „occultus“ = verborgen. Der Versuch, mit <strong>verborgenen Kräften oder Geistern</strong> Kontakt aufzunehmen, z. B. beim Gläserrücken oder bei einer Séance. Das kann Angst machen und Menschen seelisch belasten.</p></div>
+  </div>
+  <h3>Und was ist eine „Sekte“?</h3>
+  <p>Das Wort kommt vom lateinischen <em>sequi</em> = folgen: Anhänger, die einem Lehrer folgen. Später hieß so eine Gruppe, die sich von einer großen Religion abgespalten hatte. Heute klingt das Wort meist abwertend.</p>
+  <div class="card gn">
+    <h4>🏛️ Was der Bundestag dazu sagt</h4>
+    <p>Die <strong>Enquete-Kommission „Sogenannte Sekten und Psychogruppen“</strong> des Bundestags untersuchte das Thema zwei Jahre lang. In ihrem Bericht von 1998 lehnt sie den Begriff „Sekte“ wegen seines negativen Klangs ab. Ihr Ergebnis: Nur ein <strong>kleiner Teil</strong> der Gruppen, die man so nannte, ist problematisch.</p>
+    <p>Deshalb sagt man heute sachlicher <strong>„neue religiöse und weltanschauliche Bewegungen“</strong>. Wenn eine Gruppe Menschen schadet, spricht man von einer <strong>„konfliktträchtigen Gruppe“</strong>. Entscheidend ist nicht, <em>was</em> eine Gruppe glaubt, sondern <em>wie</em> sie mit Menschen umgeht (→ <a href="#warnsignale">Abschnitt 3</a>).</p>
+  </div>
+
+  <h3>🎯 Übung: Aberglaube, Esoterik oder Okkultismus?</h3>
+  <p class="no-print">Tippe auf den passenden Begriff. <span class="score" id="s-begriffe" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="Aberglaube|Esoterik|Okkultismus" data-score="s-begriffe">
+    <div class="sort-item" data-answer="Aberglaube"><p>a) Vor der Mathearbeit nimmt Ben seinen Glücks-Kuli mit. Ohne ihn, meint er, geht es schief.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Aberglaube:</strong> Einem Gegenstand wird eine magische Wirkung zugeschrieben.</div></div>
+    <div class="sort-item" data-answer="Esoterik"><p>b) Ein Online-Shop verkauft Kristalle, deren „Schwingungen“ Kopfschmerzen heilen sollen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Esoterik:</strong> angebliche „Energien“, als Ware verkauft.</div></div>
+    <div class="sort-item" data-answer="Esoterik"><p>c) Ein Kurs verspricht, mit „geheimem Wissen alter Meister“ das eigene Energiefeld zu reinigen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Esoterik:</strong> geheimes Wissen für Eingeweihte, gegen Bezahlung.</div></div>
+    <div class="sort-item" data-answer="Okkultismus"><p>d) Auf einer Party schieben Jugendliche ein Glas über ein Buchstabenbrett, um „Geister“ zu befragen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Okkultismus:</strong> Gläserrücken – Kontakt zu Geistern soll hergestellt werden.</div></div>
+    <div class="sort-item" data-answer="Aberglaube"><p>e) In manchen Hotels gibt es kein Zimmer mit der Nummer 13.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Aberglaube:</strong> Die 13 gilt als Unglückszahl.</div></div>
+    <div class="sort-item" data-answer="Okkultismus"><p>f) Eine Gruppe versucht nachts, Verstorbene herbeizurufen, damit sie ihnen die Zukunft sagen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Okkultismus:</strong> Beschwörung von Toten (Séance).</div></div>
+    <div class="sort-item" data-answer="Aberglaube"><p>g) Wer eine schwarze Katze von links über die Straße laufen sieht, rechnet mit Pech.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Aberglaube:</strong> ein Zeichen soll Unglück bringen.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Religiöser <strong>Glaube</strong> vertraut auf Göttliches, <strong>Aberglaube</strong> auf magische Dinge, <strong>Esoterik</strong> auf geheimes Wissen und <strong>Okkultismus</strong> auf verborgene Kräfte. Statt „Sekte“ sagt man „neue religiöse Bewegung“ – problematisch ist nur eine <strong>konfliktträchtige Gruppe</strong>.</div>
+</section>
+
+<!-- ============ 3 WARNSIGNALE ============ -->
+<section id="warnsignale">
+  <h2><span class="num">3</span> Warnsignale: Wann wird eine Gruppe gefährlich?</h2>
+  <p>Gruppen, die Menschen abhängig machen, gibt es mit religiösem und mit nichtreligiösem Anstrich: als Glaubensgemeinschaft, als Coaching-Kurs oder als Online-Community. Die Enquete-Kommission des Bundestags (1998) hat beschrieben, woran man <strong>Konflikte</strong> erkennt. Starte den <strong>erfundenen</strong> Gruppen-Chat und achte auf jede Nachricht.</p>
+  <div class="anim">
+    <div class="chat" id="chat" aria-label="Erfundener Gruppen-Chat">
+      <div class="chat-head">💬 Sternenpfad 12 <span class="erfunden">erfunden</span><small>Kai (Leiter), Nina, Lea (neu)</small></div>
+      <div class="chat-body" id="chat-body"></div>
+      <p class="typing" id="chat-typing" aria-hidden="true"></p>
+    </div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="an-play">▶ Start</button>
+      <input type="range" id="an-t" min="0" max="1000" value="0" aria-label="Zeitpunkt im Chat">
+    </div>
+    <p class="anim-cap no-print" id="an-cap" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h4>🚩 Sieben Warnsignale</h4>
+    <p class="gg">Vereinfacht nach dem Bericht der Enquete-Kommission (1998). Ein einzelnes Signal beweist noch nichts – treffen mehrere zusammen, solltest du genau hinschauen.</p>
+    <ol class="warnliste">
+      <li><strong>Übertriebene Zuwendung am Anfang:</strong> Du wirst mit Lob und Aufmerksamkeit überschüttet („Love bombing“).</li>
+      <li><strong>Personenkult:</strong> Eine Führungsperson weiß angeblich alles und irrt nie.</li>
+      <li><strong>Absoluter Wahrheitsanspruch:</strong> Nur die Gruppe hat recht, alle anderen irren.</li>
+      <li><strong>Kritik und Zweifel unerwünscht:</strong> Fragen gelten als Schwäche oder Verrat.</li>
+      <li><strong>Abschottung nach außen:</strong> Familie, Freunde und Schule werden schlechtgemacht oder sollen nichts erfahren.</li>
+      <li><strong>Geld für das Heil:</strong> Kurse, Stufen und Spenden kosten immer mehr – das Glück kommt erst „nach der nächsten Stufe“.</li>
+      <li><strong>Austritt erschweren:</strong> Wer gehen will, bekommt Angst gemacht oder Schuldgefühle eingeredet.</li>
+    </ol>
+  </div>
+
+  <h3>🎯 Übung: Warnsignal oder unbedenklich?</h3>
+  <p class="no-print">Lies die Nachricht und tippe. <span class="score" id="s-warn" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="Warnsignal|unbedenklich" data-score="s-warn">
+    <div class="sort-item" data-answer="unbedenklich"><p>a) Chor-Gruppe: „Probe ist dienstags. Niemand muss immer dabei sein – wer mal nicht kann, sagt kurz Bescheid.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Unbedenklich:</strong> freiwillig, ohne Druck.</div></div>
+    <div class="sort-item" data-answer="Warnsignal"><p>b) Online-Coaching-Gruppe: „Nur wer alle Kurse bucht, wird wirklich frei.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Warnsignal:</strong> Geld für das Heil – die Erlösung wird verkauft.</div></div>
+    <div class="sort-item" data-answer="Warnsignal"><p>c) Lerngruppe im Netz: „Deine Eltern dürfen von unseren Treffen nichts wissen.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Warnsignal:</strong> Abschottung nach außen.</div></div>
+    <div class="sort-item" data-answer="unbedenklich"><p>d) Jugendgruppe einer Gemeinde: „Samstag grillen wir. Bringt gern Freunde mit – auch wenn sie nicht glauben.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Unbedenklich:</strong> offen für alle, kein Druck. Religiös heißt nicht gefährlich.</div></div>
+    <div class="sort-item" data-answer="Warnsignal"><p>e) Fitness-Community: „Unser Meister irrt sich nie. Was er sagt, gilt.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Warnsignal:</strong> Personenkult.</div></div>
+    <div class="sort-item" data-answer="Warnsignal"><p>f) Meditationsgruppe: „Zweifel kommen immer nur von außen. Sprich nicht mit Leuten, die uns schlechtmachen.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Warnsignal:</strong> Kritik unerwünscht und Abschottung.</div></div>
+    <div class="sort-item" data-answer="unbedenklich"><p>g) Sportverein: „Kündigung jederzeit zum Monatsende – dafür genügt nur eine kurze Mail.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Unbedenklich:</strong> Man kann ohne Nachteile gehen.</div></div>
+    <div class="sort-item" data-answer="unbedenklich"><p>h) Meditationskurs der Volkshochschule: „Jeder darf nachfragen, auch kritisch. Die Kursgebühr steht vorher fest, mehr zahlt man nie.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Unbedenklich:</strong> Fragen erlaubt, Kosten klar.</div></div>
+  </div>
+  <div class="box hilfe"><strong class="label">☎️ Wenn du dir Sorgen machst – um dich oder um jemand anderen</strong>Sprich mit deinen Eltern, einer Vertrauenslehrkraft oder der Schulsozialarbeit. Anonym und kostenlos helfen auch:<br>
+    <strong>Nummer gegen Kummer</strong> (Kinder- und Jugendtelefon): <strong>116 111</strong> – Montag bis Samstag 14 bis 20 Uhr.<br>
+    <strong>TelefonSeelsorge</strong>: <strong>0800 111 0 111</strong> oder <strong>0800 111 0 222</strong> – Tag und Nacht.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Gefährlich wird eine Gruppe nicht durch ihren Glauben, sondern durch ihre <strong>Methoden</strong>: Personenkult, absoluter Wahrheitsanspruch, Verbot von Kritik, Abschottung, Geld für das Heil und erschwerter Austritt. Eine gute Gemeinschaft lässt dich fragen und gehen.</div>
+</section>
+
+<!-- ============ 4 FUNDAMENTALISMUS ============ -->
+<section id="fundamentalismus">
+  <h2><span class="num">4</span> Fundamentalismus, Extremismus, Terrorismus</h2>
+  <p>Die drei Wörter werden oft verwechselt. Sie beschreiben verschiedene Dinge: eine <strong>Denkweise</strong>, ein <strong>politisches Ziel</strong> und ein <strong>Mittel</strong>. Tippe auf eine Stufe.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="st-panel">
+      <svg viewBox="0 0 340 290" role="img" aria-label="Drei Stufen: Fundamentalismus, Extremismus, Terrorismus – Stufenbild gilt nur für religiös begründeten Extremismus, keine Teilmengen">
+        <g class="hot" tabindex="0" role="button" data-info="fund" aria-label="Fundamentalismus"><rect class="hl" x="10" y="170" width="320" height="76" rx="10" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="100" y="204" text-anchor="middle" font-size="15" font-weight="700">Fundamentalismus</text><text class="tl" x="100" y="226" text-anchor="middle" font-size="12">Denkweise</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="extrem" aria-label="Extremismus"><rect class="hl" x="120" y="92" width="210" height="72" rx="10" fill="var(--g3-soft)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="225" y="124" text-anchor="middle" font-size="15" font-weight="700">Extremismus</text><text class="tl" x="225" y="146" text-anchor="middle" font-size="12">Ziel: gegen die Demokratie</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="terror" aria-label="Terrorismus"><rect class="hl" x="200" y="14" width="130" height="72" rx="10" fill="var(--red-soft)" stroke="var(--red)" stroke-width="2"/><text class="tl" x="265" y="46" text-anchor="middle" font-size="15" font-weight="700">Terrorismus</text><text class="tl" x="265" y="68" text-anchor="middle" font-size="12">Mittel: Gewalt</text></g>
+        <text x="20" y="40" font-size="11.5" class="muted">immer weniger</text>
+        <text x="20" y="56" font-size="11.5" class="muted">Menschen</text>
+        <path d="M60 160 V70" stroke="var(--muted)" stroke-width="2" marker-end="url(#sa)"/>
+        <text x="10" y="268" font-size="11" class="muted">Das Stufenbild gilt nur für religiös begründeten Extremismus.</text>
+        <text x="10" y="283" font-size="11" class="muted">Keine Teilmengen: beides gibt es auch ohne Religion.</text>
+        <defs><marker id="sa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      </svg>
+    </div>
+    <div class="panel" id="st-panel" aria-live="polite"><p>Wähle eine Stufe.</p></div>
+  </div>
+  <ul class="print-list" data-for="stufen"></ul>
+  <p class="gg">Bei religiös begründetem Extremismus kann man sich die Begriffe wie Stufen vorstellen – aber <strong>niemand muss die nächste Stufe gehen</strong>: Die meisten fundamentalistisch denkenden Menschen sind keine Extremisten, und die meisten Extremisten sind keine Terroristen. Auf jeder höheren Stufe stehen weniger Menschen. Extremismus und Terrorismus gibt es auch ganz ohne Religion, z. B. als Rechts- oder Linksextremismus.</p>
+
+  <div class="grid">
+    <div class="card g1">
+      <h4>🔒 Merkmale fundamentalistischen Denkens</h4>
+      <ul>
+        <li>Ein heiliger Text oder eine Lehre gilt <strong>wörtlich</strong> – Auslegung und Zweifel sind verboten.</li>
+        <li><strong>Absolute Wahrheit:</strong> Die eigene Überzeugung gilt als Lösung für alle Lebensfragen.</li>
+        <li><strong>Schwarz-Weiß-Denken:</strong> wir, die Guten – die anderen, die Schlechten.</li>
+        <li>Ablehnung von <strong>Vielfalt</strong>, Kompromiss und moderner Kritik.</li>
+      </ul>
+      <p class="gg">Nach dem Politiklexikon der Bundeszentrale für politische Bildung (bpb), vereinfacht.</p>
+    </div>
+    <div class="card gn">
+      <h4>🌐 Kein Problem nur einer Religion</h4>
+      <p>Das Wort stammt aus den USA: Um 1910 erschien dort die protestantische Schriftenreihe <strong>„The Fundamentals“</strong> (die Grundlagen). Erst später übertrug man den Begriff auf andere Religionen.</p>
+      <p>Fundamentalistische Strömungen gibt es <strong>in vielen Religionen</strong> – im Christentum, im Islam, im Judentum, im Hinduismus und im Buddhismus – und auch bei <strong>nichtreligiösen Weltanschauungen</strong>, etwa politischen Ideologien, die sich für unfehlbar halten. In allen Religionen ist es nur ein Teil der Gläubigen.</p>
+    </div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Fest glauben ist nicht fundamentalistisch</strong>Man darf seinen Glauben ernst nehmen, streng fasten, täglich beten oder eine heilige Schrift sehr verehren. Fundamentalistisch wird es erst, wenn man <strong>keine Fragen mehr zulässt</strong> und anderen die eigene Wahrheit aufzwingen will.</div>
+
+  <h3>🎯 Übung: Was trifft zu?</h3>
+  <p class="no-print">Tippe auf die passende Einordnung. Manche Beispiele passen zu keiner. <span class="score" id="s-fund" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="fundamentalistisch|extremistisch|terroristisch|nichts davon" data-score="s-fund">
+    <div class="sort-item" data-answer="fundamentalistisch"><p>a) „Unser heiliges Buch gilt Wort für Wort. Wer es anders deutet, ist ein Abtrünniger.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Fundamentalistisch:</strong> wörtliche Auslegung, keine Deutung erlaubt.</div></div>
+    <div class="sort-item" data-answer="terroristisch"><p>b) Eine Gruppe plant Anschläge auf Bahnhöfe, um die Bevölkerung in Angst zu versetzen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Terroristisch:</strong> Gewalt, um Schrecken zu verbreiten.</div></div>
+    <div class="sort-item" data-answer="extremistisch"><p>c) Eine Partei will Wahlen abschaffen und nur noch einen Führer bestimmen lassen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Extremistisch:</strong> Ziel gegen den demokratischen Verfassungsstaat.</div></div>
+    <div class="sort-item" data-answer="nichts davon"><p>d) Eine Gläubige fastet streng, respektiert aber, dass ihre Freundin nicht fastet.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Nichts davon:</strong> fester Glaube mit Respekt vor anderen.</div></div>
+    <div class="sort-item" data-answer="fundamentalistisch"><p>e) Ein Verein lehrt: „Unsere Weltanschauung erklärt alles. Wer zweifelt, ist ein Feind.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Fundamentalistisch:</strong> absoluter Anspruch, Schwarz-Weiß-Denken – auch ohne Religion.</div></div>
+    <div class="sort-item" data-answer="extremistisch"><p>f) Eine Gruppe fordert, dass Grundrechte nur noch für Menschen ihres eigenen Glaubens gelten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Extremistisch:</strong> Angriff auf die Gleichheit aller vor dem Gesetz.</div></div>
+    <div class="sort-item" data-answer="nichts davon"><p>g) Zwei Freunde streiten heftig über die Deutung eines heiligen Textes, hören einander aber zu.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Nichts davon:</strong> Deutung und Streit sind erlaubt und normal.</div></div>
+    <div class="sort-item" data-answer="terroristisch"><p>h) Ein Einzeltäter verübt einen Anschlag und will damit Angst und Schrecken verbreiten.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Terroristisch:</strong> Gewalt als Mittel, um Angst zu verbreiten.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Fundamentalismus</strong> ist eine Denkweise ohne Zweifel, <strong>Extremismus</strong> kämpft gegen den demokratischen Verfassungsstaat, <strong>Terrorismus</strong> verbreitet mit Gewalt Schrecken. Fundamentalismus gibt es in vielen Religionen und Weltanschauungen.</div>
+</section>
+
+<!-- ============ 5 ERSATZRELIGION ============ -->
+<section id="ersatz">
+  <h2><span class="num">5</span> Konsum, Influencer, Verschwörung: quasi-religiöse Versprechen</h2>
+  <p><strong>Quasi-religiös</strong> heißt: Etwas ist keine Religion, benutzt aber ihre Sprache und ihre Versprechen – Erlösung, Wunder, Paradies, Gemeinschaft der Auserwählten. Werbung und manche Accounts im Netz versprechen so ein <strong>Heil</strong>, das man kaufen oder abonnieren kann.</p>
+  <p class="hinweis-klick no-print">Tippe auf eine markierte Zeile im erfundenen Post.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="po-panel">
+      <svg viewBox="0 0 300 380" role="img" aria-label="Erfundener Influencer-Post mit fünf markierten Zeilen">
+        <rect x="20" y="6" width="260" height="368" rx="26" fill="var(--card)" stroke="var(--text)" stroke-width="3"/>
+        <circle cx="54" cy="40" r="14" fill="var(--g1-soft)" stroke="var(--g1)"/><text x="54" y="45" text-anchor="middle" font-size="14">✨</text>
+        <text x="76" y="37" font-size="13" font-weight="700">Mira</text><text x="76" y="52" font-size="10.5" class="muted">erfundener Account</text>
+        <rect x="36" y="64" width="228" height="62" rx="8" fill="var(--g1-soft)"/><text x="150" y="101" text-anchor="middle" font-size="22">🌅 ☕ 🧘</text>
+        <g class="hot" tabindex="0" role="button" data-info="bekehrung" aria-label="Zeile 1"><rect class="hl" x="32" y="136" width="236" height="40" rx="8" fill="var(--neutral-soft)" stroke="var(--neutral)"/><text class="tl" x="42" y="153" font-size="11.5">„Mein Leben war leer – bis ich DIESES</text><text class="tl" x="42" y="168" font-size="11.5">Morgenritual entdeckt habe.“</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="heil" aria-label="Zeile 2"><rect class="hl" x="32" y="182" width="236" height="26" rx="8" fill="var(--neutral-soft)" stroke="var(--neutral)"/><text class="tl" x="42" y="199" font-size="11.5">„Seitdem: null Stress, nur noch Glück.“</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="gemeinde" aria-label="Zeile 3"><rect class="hl" x="32" y="214" width="236" height="26" rx="8" fill="var(--neutral-soft)" stroke="var(--neutral)"/><text class="tl" x="42" y="231" font-size="11.5">„Werde Teil unserer Glow-Family 💛“</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="preis" aria-label="Zeile 4"><rect class="hl" x="32" y="246" width="236" height="40" rx="8" fill="var(--neutral-soft)" stroke="var(--neutral)"/><text class="tl" x="42" y="263" font-size="11.5">„Nur heute: Starter-Set für 49 € –</text><text class="tl" x="42" y="278" font-size="11.5">Link in der Bio!“</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="zweifel" aria-label="Zeile 5"><rect class="hl" x="32" y="292" width="236" height="40" rx="8" fill="var(--neutral-soft)" stroke="var(--neutral)"/><text class="tl" x="42" y="309" font-size="11.5">„Wer zweifelt, hat es einfach noch</text><text class="tl" x="42" y="324" font-size="11.5">nicht ausprobiert.“</text></g>
+        <text x="42" y="356" font-size="11" class="muted">♡ 24.318   💬 1.207</text>
+      </svg>
+    </div>
+    <div class="panel" id="po-panel" aria-live="polite"><p>Wähle eine Zeile.</p></div>
+  </div>
+  <ul class="print-list" data-for="post"></ul>
+
+  <div class="grid">
+    <div class="card g2">
+      <h4>⚽ Ersatzreligion Sport und Mode</h4>
+      <p>Fußballfans singen gemeinsam, tragen Trikots wie ein Bekenntnis, pilgern ins Stadion und feiern „Fußballgötter“. Der Verein stiftet <strong>Gemeinschaft und Identität</strong> – zwei Funktionen der Religion (<a href="#funktionen">Abschnitt 1</a>). Bei Mode stiften Marken Zugehörigkeit: Wer das „richtige“ Teil trägt, gehört dazu.</p>
+      <p class="gg">Das ist nicht schlimm. Problematisch wird es, wenn Konsum das <strong>ganze Glück</strong> verspricht oder Menschen ausgrenzt, die nicht mithalten können.</p>
+    </div>
+    <div class="card g3">
+      <h4>🕸️ Verschwörungserzählungen</h4>
+      <p>Erfundenes Beispiel: <em>„Der Stromausfall war kein Zufall. Die da oben testen, wie gehorsam wir sind. Teile das, bevor es gelöscht wird!“</em></p>
+      <p>Nach dem Forscher Michael Barkun (sinngemäß) gehen Verschwörungserzählungen davon aus: <strong>Nichts geschieht durch Zufall. Nichts ist, wie es scheint. Alles ist miteinander verbunden.</strong></p>
+      <p class="gg">Quasi-religiös daran: Es gibt Gut und Böse, wenige „Erwachte“, die die Wahrheit kennen, und eine Art Erlösung durch das „Aufwachen“.</p>
+    </div>
+  </div>
+
+  <div class="selcheck card">
+    <p><strong>🎯 Übung:</strong> Welches religiöse Motiv benutzt der erfundene Werbespruch? Wähle jeweils das passende Motiv. Ein Motiv bleibt übrig.</p>
+    <div class="selrow"><span class="q">a) „Befreit dich von allem, was dich belastet – das neue Entspannungsspray.“</span><select data-answer="Erlösung" aria-label="Motiv zu a"><option value="">–</option><option>Bekehrung</option><option>Erlösung</option><option>Ewigkeit</option><option>Gemeinde</option><option>Paradies</option><option>Wunder</option></select></div>
+    <div class="selrow"><span class="q">b) „Über Nacht fünf Kilo leichter – ohne Sport, ohne Verzicht.“</span><select data-answer="Wunder" aria-label="Motiv zu b"><option value="">–</option><option>Bekehrung</option><option>Erlösung</option><option>Ewigkeit</option><option>Gemeinde</option><option>Paradies</option><option>Wunder</option></select></div>
+    <div class="selrow"><span class="q">c) „Weißer Strand, Palmen, kein Alltag: Dein Garten Eden wartet.“</span><select data-answer="Paradies" aria-label="Motiv zu c"><option value="">–</option><option>Bekehrung</option><option>Erlösung</option><option>Ewigkeit</option><option>Gemeinde</option><option>Paradies</option><option>Wunder</option></select></div>
+    <div class="selrow"><span class="q">d) „Dieser Moment soll nie enden – Creme für zeitlose Schönheit.“</span><select data-answer="Ewigkeit" aria-label="Motiv zu d"><option value="">–</option><option>Bekehrung</option><option>Erlösung</option><option>Ewigkeit</option><option>Gemeinde</option><option>Paradies</option><option>Wunder</option></select></div>
+    <div class="selrow"><span class="q">e) „Du bist nicht allein: Zwei Millionen Fans tragen dieselben Sneaker wie du.“</span><select data-answer="Gemeinde" aria-label="Motiv zu e"><option value="">–</option><option>Bekehrung</option><option>Erlösung</option><option>Ewigkeit</option><option>Gemeinde</option><option>Paradies</option><option>Wunder</option></select></div>
+    <div class="check-row no-print"><button type="button" class="btn primary check-btn">Prüfen</button><span class="score" aria-live="polite"></span></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Werbung, Influencer und Verschwörungserzählungen leihen sich die Sprache der Religion: Erlösung, Wunder, Paradies, Gemeinschaft der Auserwählten. Ihr „Heil“ kostet Geld, Aufmerksamkeit oder Gehorsam – und hält selten, was es verspricht.</div>
+</section>
+
+<!-- ============ 6 WELTRELIGIONEN ============ -->
+<section id="weltreligionen">
+  <h2><span class="num">6</span> Die Goldene Regel in den Weltreligionen</h2>
+  <p>Viele Religionen kennen eine ähnliche Grundregel: Behandle andere so, wie du selbst behandelt werden willst. Man nennt sie die <strong>Goldene Regel</strong>. Tippe auf die Grafik: Es gibt sie in zwei Formen.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="gr-panel">
+      <svg viewBox="0 0 320 230" role="img" aria-label="Goldene Regel: Ich und du, verbunden durch zwei Pfeile für die positive und die negative Form">
+        <defs><marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+        <circle cx="50" cy="98" r="16" fill="var(--text)"/><path d="M50 114 V160 M50 160 L38 196 M50 160 L62 196 M50 128 L30 146 M50 128 L70 146" stroke="var(--text)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <circle cx="270" cy="98" r="16" fill="var(--text)"/><path d="M270 114 V160 M270 160 L258 196 M270 160 L282 196 M270 128 L250 146 M270 128 L290 146" stroke="var(--text)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <text x="50" y="220" text-anchor="middle" font-size="13" font-weight="700">ich</text><text x="270" y="220" text-anchor="middle" font-size="13" font-weight="700">du</text>
+        <g class="hot" tabindex="0" role="button" data-info="positiv" aria-label="Positive Form"><rect class="hl" x="90" y="20" width="140" height="44" rx="10" fill="var(--g5-soft)" stroke="var(--g5)" stroke-width="2"/><text class="tl" x="160" y="38" text-anchor="middle" font-size="12" font-weight="700">positiv</text><text class="tl" x="160" y="54" text-anchor="middle" font-size="11">Gutes tun</text></g>
+        <path d="M92 76 H226" stroke="var(--muted)" stroke-width="2.5" marker-end="url(#ga)"/>
+        <g class="hot" tabindex="0" role="button" data-info="negativ" aria-label="Negative Form"><rect class="hl" x="90" y="150" width="140" height="44" rx="10" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/><text class="tl" x="160" y="168" text-anchor="middle" font-size="12" font-weight="700">negativ</text><text class="tl" x="160" y="184" text-anchor="middle" font-size="11">nicht schaden</text></g>
+        <path d="M92 140 H226" stroke="var(--muted)" stroke-width="2.5" marker-end="url(#ga)" stroke-dasharray="6 4"/>
+        <g class="hot" tabindex="0" role="button" data-info="wechsel" aria-label="Perspektivwechsel"><rect class="hl" x="112" y="88" width="96" height="40" rx="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text class="tl" x="160" y="104" text-anchor="middle" font-size="11" font-weight="700">Perspektiv-</text><text class="tl" x="160" y="119" text-anchor="middle" font-size="11" font-weight="700">wechsel</text></g>
+      </svg>
+    </div>
+    <div class="panel" id="gr-panel" aria-live="polite"><p>Wähle ein Feld.</p></div>
+  </div>
+  <ul class="print-list" data-for="regel"></ul>
+
+  <p class="gg">Die Religionen stehen in alphabetischer Reihenfolge. Die deutschen Übersetzungen stammen aus den genannten Ausgaben.</p>
+  <div class="grid">
+    <div class="card g4"><h4>Buddhismus</h4><blockquote>„Was für mich eine unliebe und unangenehme Sache ist, das ist auch für den anderen eine unliebe und unangenehme Sache. Was da für mich eine unliebe und unangenehme Sache ist, wie könnte ich das einem anderen aufladen.“<cite>Samyutta-Nikaya 55,7 (Pali-Kanon), Übersetzung nach palikanon.com</cite></blockquote></div>
+    <div class="card g2"><h4>Christentum</h4><blockquote>„Alles nun, was ihr wollt, dass euch die Leute tun sollen, das tut ihr ihnen auch! Das ist das Gesetz und die Propheten.“<cite>Matthäus 7,12 (Bergpredigt), Lutherbibel 2017</cite></blockquote></div>
+    <div class="card g1"><h4>Hinduismus</h4><blockquote>„Man gebe nicht dem anderen das, was einem selbst zuwider ist!“<cite>Mahabharata 13,114,8, Übersetzung Konrad Meisig</cite></blockquote></div>
+    <div class="card g5"><h4>Islam</h4><blockquote>„Keiner von euch ist gläubig, solange er nicht für seinen Bruder wünscht, was er für sich selbst wünscht.“<cite>an-Nawawi, Vierzig Hadithe, Nr. 13, Übersetzung Marco Schöller</cite></blockquote></div>
+    <div class="card g3"><h4>Judentum</h4><blockquote>„Was dir verhasst ist, das tue deinem Nächsten nicht. Das ist die ganze Tora, alles andere ist Auslegung. Geh, lerne!“<cite>Rabbi Hillel, Babylonischer Talmud, Schabbat 31a</cite></blockquote><p class="gg">Schon die Tora sagt: „Du sollst deinen Nächsten lieben wie dich selbst; ich bin der HERR.“ (3. Mose 19,18, Lutherbibel 2017)</p></div>
+    <div class="card gn"><h4>Ohne Religion: säkulare Ethik</h4><blockquote>„Alle Menschen sind frei und gleich an Würde und Rechten geboren. Sie sind mit Vernunft und Gewissen begabt und sollen einander im Geist der Brüderlichkeit begegnen.“<cite>Allgemeine Erklärung der Menschenrechte (1948), Artikel 1</cite></blockquote></div>
+  </div>
+
+  <h3 class="keep-next">🎯 Übung: Positiv oder negativ formuliert?</h3>
+  <p class="no-print">Fordert die Regel, Gutes zu tun (positiv), oder, anderen nichts Schlechtes anzutun (negativ)? <span class="score" id="s-regel" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="positiv|negativ" data-score="s-regel">
+    <div class="sort-item" data-answer="positiv"><p>a) „Du sollst deinen Nächsten lieben wie dich selbst.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Positiv:</strong> Es wird ein Tun gefordert – lieben.</div></div>
+    <div class="sort-item" data-answer="positiv"><p>b) „Alles nun, was ihr wollt, dass euch die Leute tun sollen, das tut ihr ihnen auch!“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Positiv:</strong> Tut den anderen, was ihr euch wünscht.</div></div>
+    <div class="sort-item" data-answer="negativ"><p>c) „Was dir verhasst ist, das tue deinem Nächsten nicht.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Negativ:</strong> Es wird ein Unterlassen gefordert.</div></div>
+    <div class="sort-item" data-answer="negativ"><p>d) „… wie könnte ich das einem anderen aufladen.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Negativ:</strong> Unangenehmes soll man anderen nicht zumuten.</div></div>
+    <div class="sort-item" data-answer="positiv"><p>e) „… solange er nicht für seinen Bruder wünscht, was er für sich selbst wünscht.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Positiv:</strong> Dem anderen das Gute wünschen, das man sich selbst wünscht.</div></div>
+    <div class="sort-item" data-answer="negativ"><p>f) „Man gebe nicht dem anderen das, was einem selbst zuwider ist!“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Negativ:</strong> Nichts geben, was man selbst nicht mag.</div></div>
+    <div class="sort-item" data-answer="negativ"><p>g) „Was du nicht willst, dass man dir tu, das füg auch keinem anderen zu!“ (Tobit 4,15)</p><div class="sort-btns no-print"></div><div class="sol"><strong>Negativ:</strong> das bekannte Sprichwort – nichts Schlechtes zufügen.</div></div>
+  </div>
+
+  <h3 class="keep-next">Ein Beispielthema: Helfen und Teilen</h3>
+  <p class="keep-next">Alle Religionen fordern, Bedürftigen zu helfen – mit eigenen Begriffen und Bräuchen:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Religion</th><th>Begriff oder Beispiel</th><th>Was gefordert ist</th></tr></thead>
+    <tr><td>Buddhismus</td><td>Dāna, Mettā</td><td>Freigebigkeit; „liebende Güte“ zu allen Lebewesen wird in Meditation geübt.</td></tr>
+    <tr><td>Christentum</td><td>Nächstenliebe, Gleichnis vom barmherzigen Samariter (Lukas 10)</td><td>Auch Fremden helfen; Hilfswerke wie Caritas und Diakonie.</td></tr>
+    <tr><td>Hinduismus</td><td>Dāna, Seva</td><td>Spenden als religiöse Pflicht; selbstloser Dienst für andere.</td></tr>
+    <tr><td>Islam</td><td>Zakat</td><td>Pflichtabgabe für Bedürftige, eine der fünf Säulen des Islam.</td></tr>
+    <tr><td>Judentum</td><td>Zedaka</td><td>Spenden als Pflicht; das hebräische Wort heißt auch „Gerechtigkeit“.</td></tr>
+  </table></div>
+
+  <div class="selcheck card">
+    <p><strong>🎯 Übung:</strong> Aus welcher Religion stammt der Brauch – oder ist er säkular begründet? Wähle jeweils. Eine Auswahl bleibt übrig.</p>
+    <div class="selrow"><span class="q">a) Ein festgelegter Teil des Vermögens geht jedes Jahr an Bedürftige – eine der fünf Säulen.</span><select data-answer="Islam" aria-label="Religion zu a"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option><option>säkulare Ethik</option></select></div>
+    <div class="selrow"><span class="q">b) Ein Gleichnis erzählt von einem Fremden, der einem Überfallenen hilft, an dem andere vorbeigegangen sind.</span><select data-answer="Christentum" aria-label="Religion zu b"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option><option>säkulare Ethik</option></select></div>
+    <div class="selrow"><span class="q">c) Das Wort für Spenden (Zedaka) bedeutet zugleich „Gerechtigkeit“.</span><select data-answer="Judentum" aria-label="Religion zu c"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option><option>säkulare Ethik</option></select></div>
+    <div class="selrow"><span class="q">d) In der Meditation wird „liebende Güte“ (Mettā) zu allen Lebewesen geübt.</span><select data-answer="Buddhismus" aria-label="Religion zu d"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option><option>säkulare Ethik</option></select></div>
+    <div class="selrow"><span class="q">e) Eine Hilfsorganisation hilft allen Menschen in Not und beruft sich dabei allein auf die Menschenrechte, ohne Bezug auf Gott.</span><select data-answer="säkulare Ethik" aria-label="Religion zu e"><option value="">–</option><option>Buddhismus</option><option>Christentum</option><option>Hinduismus</option><option>Islam</option><option>Judentum</option><option>säkulare Ethik</option></select></div>
+    <div class="check-row no-print"><button type="button" class="btn primary check-btn">Prüfen</button><span class="score" aria-live="polite"></span></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>Goldene Regel</strong> findet sich in allen großen Weltreligionen – <strong>positiv</strong> (tu anderen Gutes) oder <strong>negativ</strong> (tu ihnen nichts an, was du selbst nicht willst). Beide Formen verlangen einen Perspektivwechsel.</div>
+</section>
+
+<!-- ============ 7 HEILSVERSPRECHEN ============ -->
+<section id="heil">
+  <h2><span class="num">7</span> Religiöse und säkulare Ethik – Heilsversprechen prüfen</h2>
+  <p>Gute Werte kann man religiös oder ohne Religion (<strong>säkular</strong>) begründen. Oft kommen beide zu ähnlichen Regeln: nicht töten, nicht stehlen, helfen, die Würde achten. Verschieden ist die <strong>Begründung</strong>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Religiöse Ethik</th><th>Säkulare Ethik</th></tr></thead>
+    <tr><td><strong>Begründung</strong></td><td>Gottes Gebot, heilige Schriften, Vorbilder und Tradition der Religion</td><td>Vernunft, Menschenwürde, Erfahrung, Vereinbarung</td></tr>
+    <tr><td><strong>Beispiele</strong></td><td>Zehn Gebote, Goldene Regel in den heiligen Schriften</td><td>Kants kategorischer Imperativ, Menschenrechte</td></tr>
+    <tr><td><strong>Wer kann zustimmen?</strong></td><td>verbindlich für Gläubige; viele Regeln können auch andere einsehen</td><td>soll für alle Menschen einsehbar sein, unabhängig vom Glauben</td></tr>
+  </table></div>
+  <blockquote>„handle nur nach derjenigen Maxime, durch die du zugleich wollen kannst, daß sie ein allgemeines Gesetz werde.“<cite>Immanuel Kant, Grundlegung zur Metaphysik der Sitten (1785), Akademie-Ausgabe Bd. 4, S. 421</cite></blockquote>
+  <div class="box"><strong class="label">📖 Religionsfreiheit</strong>„Die Freiheit des Glaubens, des Gewissens und die Freiheit des religiösen und weltanschaulichen Bekenntnisses sind unverletzlich.“ (Art. 4 Abs. 1 GG) In Deutschland darf also jeder glauben, was er will, oder eine nichtreligiöse Weltanschauung haben. Die Menschenrechtserklärung sagt ausdrücklich: Man darf seine Religion oder Überzeugung auch wechseln (Art. 18).</div>
+
+  <h3>🎯 Übung: Religiös oder säkular begründet?</h3>
+  <p class="no-print">Tippe: Worauf stützt sich die Begründung? <span class="score" id="s-ethik" aria-live="polite"></span></p>
+  <div class="sorter" data-labels="religiös begründet|säkular begründet" data-score="s-ethik">
+    <div class="sort-item" data-answer="religiös begründet"><p>a) „Ich helfe Fremden, weil Gott alle Menschen liebt.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Religiös:</strong> Die Begründung beruft sich auf Gott.</div></div>
+    <div class="sort-item" data-answer="säkular begründet"><p>b) „Jeder Mensch hat Würde, weil er ein vernünftiges Wesen ist.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Säkular:</strong> Begründung mit der Vernunft.</div></div>
+    <div class="sort-item" data-answer="säkular begründet"><p>c) „Lügen ist falsch, weil man nicht wollen kann, dass alle lügen.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Säkular:</strong> Kants Verallgemeinerungstest.</div></div>
+    <div class="sort-item" data-answer="religiös begründet"><p>d) „Wir schützen die Natur, weil sie Schöpfung ist und uns nur anvertraut wurde.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Religiös:</strong> Die Natur als Schöpfung setzt einen Schöpfer voraus.</div></div>
+    <div class="sort-item" data-answer="religiös begründet"><p>e) „Ich vergebe ihm, weil auch mir im Gebet vergeben wird.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Religiös:</strong> Die Begründung stützt sich auf das Gebet und die Vergebung Gottes.</div></div>
+    <div class="sort-item" data-answer="säkular begründet"><p>f) „Die Menschenrechte gelten für alle, weil alle frei und gleich an Würde geboren sind.“</p><div class="sort-btns no-print"></div><div class="sol"><strong>Säkular:</strong> Begründung mit der Menschenwürde (AEMR Art. 1).</div></div>
+  </div>
+
+  <h3>🧭 Der Prüf-Kompass für Heilsversprechen</h3>
+  <p>Ob Glaubensgemeinschaft, Coaching oder Influencer: Wer dir ein erfülltes Leben verspricht, muss sich Fragen gefallen lassen. Tippe auf eine Prüffrage.</p>
+  <div class="fig-row">
+    <div class="figwrap fig-narrow infofig" data-panel="ko-panel">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Prüf-Kompass mit sechs Prüffragen">
+        <circle cx="160" cy="160" r="150" fill="var(--bg)" stroke="var(--border)" stroke-width="3"/>
+        <path d="M160 70 L176 160 L160 250 L144 160 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="160" cy="160" r="8" fill="var(--accent)"/>
+        <g class="hot" tabindex="0" role="button" data-info="geld" aria-label="Wer verdient daran?"><rect class="hl" x="96" y="14" width="128" height="40" rx="20" fill="var(--g1-soft)" stroke="var(--g1)" stroke-width="2"/><text class="tl" x="160" y="39" text-anchor="middle" font-size="11.5" font-weight="700">💶 Wer verdient?</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="fragen" aria-label="Darf ich zweifeln?"><rect class="hl" x="186" y="78" width="128" height="40" rx="20" fill="var(--g2-soft)" stroke="var(--g2)" stroke-width="2"/><text class="tl" x="250" y="103" text-anchor="middle" font-size="11.5" font-weight="700">❓ Zweifel erlaubt?</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="gehen" aria-label="Kann ich gehen?"><rect class="hl" x="186" y="202" width="128" height="40" rx="20" fill="var(--g3-soft)" stroke="var(--g3)" stroke-width="2"/><text class="tl" x="250" y="227" text-anchor="middle" font-size="11.5" font-weight="700">🚪 Gehen möglich?</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="freunde" aria-label="Bleiben mir Familie und Freunde?"><rect class="hl" x="96" y="266" width="128" height="40" rx="20" fill="var(--g4-soft)" stroke="var(--g4)" stroke-width="2"/><text class="tl" x="160" y="291" text-anchor="middle" font-size="11.5" font-weight="700">👪 Freunde bleiben?</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="alles" aria-label="Wird alles versprochen?"><rect class="hl" x="6" y="202" width="128" height="40" rx="20" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="2"/><text class="tl" x="70" y="227" text-anchor="middle" font-size="11.5" font-weight="700">✨ Alles sofort?</text></g>
+        <g class="hot" tabindex="0" role="button" data-info="ich" aria-label="Passt es zu mir?"><rect class="hl" x="6" y="78" width="128" height="40" rx="20" fill="var(--g5-soft)" stroke="var(--g5)" stroke-width="2"/><text class="tl" x="70" y="103" text-anchor="middle" font-size="11.5" font-weight="700">💭 Passt es zu mir?</text></g>
+      </svg>
+    </div>
+    <div class="panel" id="ko-panel" aria-live="polite"><p>Wähle eine Prüffrage.</p></div>
+  </div>
+  <ul class="print-list" data-for="kompass"></ul>
+  <div class="box tipp"><strong class="label">💡 Was ist ein erfülltes Leben?</strong>Darauf gibt es viele Antworten: gute Freundschaften, Liebe, sinnvolle Arbeit, Freiheit, Gesundheit, Glaube, Natur, für andere da sein. Wichtig ist: Ein erfülltes Leben kann man <strong>nicht kaufen</strong> und nicht in 30 Tagen garantiert bekommen. Es hat Höhen und Tiefen – und gehört dir.</div>
+
+  <div class="offen card" id="of-heil">
+    <p><strong>✍️ Urteilsaufgabe</strong> <span class="tag-offen">kein Richtig oder Falsch</span></p>
+    <p class="of-task">Ein erfundener Coaching-Account wirbt: <em>„In 30 Tagen zu deinem besten Ich! Mein Mindset-Programm für 99 € macht dich glücklich – garantiert. Wer zweifelt, blockiert sein eigenes Glück.“</em> Prüfe das Versprechen mit mindestens zwei Fragen des Prüf-Kompasses und stelle es deiner eigenen Vorstellung von einem erfüllten Leben gegenüber (5–7 Sätze).</p>
+    <textarea rows="6" aria-label="Dein Urteil zum Heilsversprechen"></textarea>
+    <p class="gg no-print">Prüfe deinen Text: Was ist schon drin?</p>
+    <ul class="krit no-print">
+      <li><label><input type="checkbox"> Ich gebe das Versprechen in eigenen Worten wieder.</label></li>
+      <li><label><input type="checkbox"> Ich prüfe es mit mindestens zwei Fragen des Prüf-Kompasses.</label></li>
+      <li><label><input type="checkbox"> Ich nenne, was für mich zu einem erfüllten Leben gehört.</label></li>
+      <li><label><input type="checkbox"> Ich vergleiche beides und nenne auch einen Punkt, der für das Angebot sprechen könnte.</label></li>
+      <li><label><input type="checkbox"> Mein Urteil am Ende passt zu meinen Gründen.</label></li>
+    </ul>
+    <div class="check-row no-print"><span class="score" aria-live="polite"></span><button type="button" class="btn eh-btn">Erwartungshorizont zeigen</button></div>
+    <div class="offen-eh"><strong>Erwartungshorizont:</strong> Bewertet wird die Begründung, nicht deine Vorstellung vom Glück. Ein gutes Urteil gibt das Versprechen wieder (schnelles, garantiertes Glück gegen Geld) und prüft es, z. B.: Wer verdient? – der Account mit 99 € pro Person. Zweifel erlaubt? – nein, Zweifel werden als Blockade abgewertet (Immunisierung gegen Kritik). Alles sofort? – „garantiert“ in 30 Tagen ist unrealistisch. Dann nennt es eigene Bausteine eines erfüllten Lebens (z. B. Freundschaft, Familie, Ziele, Glaube, Hobbys) und zeigt, dass diese Zeit brauchen und nicht käuflich sind. Ein fairer Punkt für das Angebot: Gewohnheiten wie Sport oder Achtsamkeit können guttun. Ein mögliches Urteil: Das Versprechen ist überzogen, man sollte vorsichtig sein. Vertretbar ist auch ein anderes Urteil, wenn es begründet ist und die Prüffragen ernst nimmt.</div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Religiöse Ethik begründet Werte mit Gott, Schrift und Tradition, <strong>säkulare Ethik</strong> mit Vernunft und Menschenwürde – oft mit ähnlichem Ergebnis. Heilsversprechen prüfst du mit dem Prüf-Kompass und deinem eigenen Bild von einem erfüllten Leben.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <p class="gg">Aufgaben mit dem Zusatz <strong>Urteilsaufgabe</strong> haben kein Richtig oder Falsch – die Lösung ist ein Erwartungshorizont.</p>
+  <details><summary>1. Nenne vier Funktionen der Religion und erkläre eine an einem Beispiel.</summary>
+    <div class="loesung">Welt deuten, Identität stiften, Handeln leiten, Halt im Leid geben, Gemeinschaft stiften, Kritik ermöglichen. Beispiel Gemeinschaft: Beim gemeinsamen Fest oder Gottesdienst erleben sich Menschen als zusammengehörig, auch wenn sie sich sonst kaum kennen.</div></details>
+  <details><summary>2. Grenze Glaube, Aberglaube, Esoterik und Okkultismus voneinander ab.</summary>
+    <div class="loesung">Glaube: Vertrauen auf Gott oder Göttliches, meist in einer Religion mit Lehre, Ritualen, Gemeinschaft und Ethik. Aberglaube: Dingen oder Zeichen wird magische Wirkung zugeschrieben (Glücksbringer, Freitag der 13.). Esoterik: angeblich geheimes Wissen über „Energien“ u. Ä., oft als Ware verkauft. Okkultismus: Versuch, mit verborgenen Kräften oder Geistern Kontakt aufzunehmen (Gläserrücken, Séance).</div></details>
+  <details><summary>3. Erkläre, warum Fachleute heute statt „Sekte“ lieber „neue religiöse Bewegung“ oder „konfliktträchtige Gruppe“ sagen.</summary>
+    <div class="loesung">„Sekte“ klingt abwertend und stempelt alle kleinen Gruppen pauschal ab. Die Enquete-Kommission des Bundestags (1998) lehnte den Begriff deshalb ab: Nur ein kleiner Teil der Gruppen ist problematisch. „Konfliktträchtig“ beschreibt genau diese Gruppen – entscheidend sind ihre Methoden, nicht ihr Glaube.</div></details>
+  <details><summary>4. Nenne fünf Warnsignale einer konfliktträchtigen Gruppe.</summary>
+    <div class="loesung">Übertriebene Zuwendung am Anfang („Love bombing“); Personenkult; absoluter Wahrheitsanspruch; Kritik und Zweifel unerwünscht; Abschottung von Familie und Freunden; Geld für das Heil; Austritt wird erschwert.</div></details>
+  <details><summary>5. Unterscheide Fundamentalismus, Extremismus und Terrorismus.</summary>
+    <div class="loesung">Fundamentalismus ist eine Denkweise: wörtliche Auslegung, absolute Wahrheit, keine Zweifel. Extremismus ist die grundsätzliche Gegnerschaft zum demokratischen Verfassungsstaat. Terrorismus setzt Gewalt ein, um Angst und Schrecken zu verbreiten. Nicht jeder Fundamentalist ist Extremist, nicht jeder Extremist Terrorist.</div></details>
+  <details><summary>6. Begründe, warum Fundamentalismus kein Problem nur einer Religion ist.</summary>
+    <div class="loesung">Der Begriff stammt von protestantischen Christen in den USA („The Fundamentals“, um 1910) und wurde später auf andere Religionen übertragen. Fundamentalistische Strömungen gibt es im Christentum, Islam, Judentum, Hinduismus, Buddhismus und bei nichtreligiösen Weltanschauungen. In allen Religionen sind es nur Teile der Gläubigen.</div></details>
+  <details><summary>7. Erkläre an einem Werbespruch, was „quasi-religiös“ bedeutet.</summary>
+    <div class="loesung">Quasi-religiös heißt: keine Religion, aber Sprache und Versprechen der Religion. Beispiel: „Dein Garten Eden wartet“ für eine Urlaubsreise verspricht ein Paradies, das man kaufen kann. Das Heil wird zur Ware.</div></details>
+  <details><summary>8. Vergleiche die Goldene Regel in zwei Religionen.</summary>
+    <div class="loesung">Z. B. Christentum (Matthäus 7,12): positiv – tut den anderen, was ihr euch selbst wünscht. Judentum (Hillel, Schabbat 31a): negativ – was dir verhasst ist, tue deinem Nächsten nicht. Gemeinsam: Man soll sich in den anderen hineinversetzen (Perspektivwechsel).</div></details>
+  <details><summary>9. Erkläre den Unterschied zwischen religiöser und säkularer Ethik.</summary>
+    <div class="loesung">Religiöse Ethik begründet Werte mit Gott, heiligen Schriften und Tradition. Säkulare Ethik begründet sie ohne Religion, mit Vernunft und Menschenwürde (z. B. Kant, Menschenrechte). Die Ergebnisse sind oft ähnlich (nicht töten, helfen, Würde achten).</div></details>
+  <details><summary>10. Urteilsaufgabe: „Wer ein teures Seminar bucht, wird endlich glücklich.“ Nimm Stellung.</summary>
+    <div class="loesung">Erwartungshorizont: Versprechen wiedergeben; mit dem Prüf-Kompass prüfen (wer verdient, garantiertes Glück, Zweifel erlaubt?); eigene Vorstellung eines erfüllten Lebens nennen (z. B. Beziehungen, Ziele, Glaube – nicht käuflich); fairen Gegenpunkt nennen (ein Seminar kann auch Neues zeigen); begründetes Urteil.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, wie Religionen Sinn stiften, und ihre Funktionen nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Funktionen der Religion an Beispielen erkennen – auch bei Sport oder Mode.</label></li>
+    <li><label><input type="checkbox"> Ich kann Glaube, Aberglaube, Esoterik und Okkultismus unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, warum man statt „Sekte“ heute „neue religiöse Bewegung“ oder „konfliktträchtige Gruppe“ sagt.</label></li>
+    <li><label><input type="checkbox"> Ich kann Warnsignale konfliktträchtiger Gruppen in einem Chat erkennen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wo ich Hilfe bekomme, wenn ich mir Sorgen mache.</label></li>
+    <li><label><input type="checkbox"> Ich kann Fundamentalismus, Extremismus und Terrorismus unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann begründen, warum Fundamentalismus in vielen Religionen und Weltanschauungen vorkommt.</label></li>
+    <li><label><input type="checkbox"> Ich kann quasi-religiöse Versprechen in Werbung, Influencer-Posts und Verschwörungserzählungen entlarven.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Goldene Regel in mehreren Religionen vergleichen (positiv und negativ).</label></li>
+    <li><label><input type="checkbox"> Ich kann religiöse und säkulare Begründungen von Werten unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein Heilsversprechen mit dem Prüf-Kompass und meiner Vorstellung von einem erfüllten Leben beurteilen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <ul class="quellen">
+    <li>Fachlehrplan Ethikunterricht Sekundarschule Sachsen-Anhalt (Stand 2019), Kompetenzschwerpunkt „Glaube: Sinnstiftung durch Religionen, Fehlformen von Religionen und quasi-religiöse Fremdbestimmung“, S. 22.</li>
+    <li>Deutscher Bundestag: Endbericht der Enquete-Kommission „Sogenannte Sekten und Psychogruppen“, Drucksache 13/10950 (1998), Vorwort, Kap. 2.2.1, 3.3.5, 3.3.6 (abgerufen 2026-12-12). Die Warnsignale sind vereinfacht zusammengefasst.</li>
+    <li>Bundeszentrale für politische Bildung: Politiklexikon, Stichwörter „Fundamentalismus“, „Extremismus“, „Terror/Terrorismus“; Das junge Politik-Lexikon, „Terrorismus“ (abgerufen 2026-12-12). Michael Barkun nach M. Butter, bpb (sinngemäß).</li>
+    <li>Lutherbibel 2017: Matthäus 7,12; 3. Mose 19,18; Tobit 4,15 – nach die-bibel.de (abgerufen 2026-12-12).</li>
+    <li>Hillel, Schabbat 31a (Übersetzung nach Theologische Realenzyklopädie Bd. 13); an-Nawawi, Hadith 13 (Übersetzung Marco Schöller 2007); Mahabharata 13,114,8 (Übersetzung Konrad Meisig 2006) – Wortlaut nach dem Artikel „Goldene Regel“ der deutschsprachigen Wikipedia (abgerufen 2026-12-12).</li>
+    <li>Samyutta-Nikaya 55,7 – deutscher Text nach palikanon.com (abgerufen 2026-12-12).</li>
+    <li>Allgemeine Erklärung der Menschenrechte, Art. 1 und Art. 18 – nach de.wikisource.org; Grundgesetz Art. 4 – nach gesetze-im-internet.de; Kant, AA IV 421 – nach korpora.org (alle abgerufen 2026-12-12).</li>
+    <li>Funktionen der Religion vereinfacht nach Franz-Xaver Kaufmann, Religion und Modernität (1989) – sinngemäß.</li>
+    <li>Nummer gegen Kummer (nummergegenkummer.de) und TelefonSeelsorge (telefonseelsorge.de), Nummern und Zeiten abgerufen 2026-12-12.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Ethik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- info texts for the clickable figures ----------
+  var INFO = {
+    funk: {
+      welt: ["🌌 Welt deuten", "<p>Religionen erklären, woher die Welt kommt und wozu sie da ist. So erscheint das Leben nicht als Chaos, sondern als sinnvolles Ganzes.</p>"],
+      identitaet: ["🪪 Identität stiften", "<p>Religion hilft bei der Frage „Wer bin ich?“ – durch Namen, Feste, Aufnahmerituale und das Gefühl, zu einer Tradition zu gehören.</p>"],
+      handeln: ["🧭 Handeln leiten", "<p>Gebote und Vorbilder geben Orientierung: Was ist gut, was ist böse? Wie soll ich mit anderen umgehen?</p>"],
+      leid: ["🫶 Halt im Leid geben", "<p>Bei Krankheit, Tod oder Schicksalsschlägen, die man nicht ändern kann, geben Gebete, Rituale und Hoffnung Halt und Trost.</p>"],
+      gemeinschaft: ["👥 Gemeinschaft stiften", "<p>Gemeinsame Feste, Gottesdienste und Hilfe verbinden Menschen über Familie und Freundeskreis hinaus.</p>"],
+      kritik: ["📣 Kritik ermöglichen", "<p>Religion kann Abstand zur Gesellschaft schaffen: Im Namen höherer Werte protestieren Gläubige gegen Ungerechtigkeit.</p>"]
+    },
+    stufen: {
+      fund: ["Fundamentalismus – eine Denkweise", "<p>Beharren auf festen, meist religiösen Grundsätzen, oft mit <strong>wörtlicher Auslegung</strong> heiliger Texte. Die eigene Überzeugung gilt als absolute Lösung für alle Lebensfragen.</p>"],
+      extrem: ["Extremismus – ein politisches Ziel", "<p>Grundsätzliche, unversöhnliche <strong>Gegnerschaft zum demokratischen Verfassungsstaat</strong> und seinen Regeln. Oft lehnen Extremisten Vielfalt ab und führen alle Probleme auf eine einzige Ursache zurück.</p>"],
+      terror: ["Terrorismus – Gewalt als Mittel", "<p>„Terror“ heißt Schrecken. Terroristen verüben <strong>Anschläge</strong>, um Angst zu verbreiten und ihre Ziele durchzusetzen – oft mit politischer oder religiöser Begründung.</p>"]
+    },
+    post: {
+      bekehrung: ["Bekehrung", "<p>Vorher „leer“, nachher gerettet: So erzählen Religionen oft von einer Bekehrung. Hier ist das Heil ein Morgenritual.</p>"],
+      heil: ["Heilsversprechen", "<p>„Null Stress, nur noch Glück“ verspricht ein vollkommenes Leben ohne Leid – ein Paradies auf Erden. Kein echtes Leben ist so.</p>"],
+      gemeinde: ["Gemeinde", "<p>„Family“ verspricht Zugehörigkeit wie in einer Glaubensgemeinschaft. Dazu gehört, wer mitmacht – und kauft.</p>"],
+      preis: ["Preis für das Heil", "<p>Das Glück gibt es als Starter-Set. Zeitdruck („nur heute“) verhindert, dass man in Ruhe nachdenkt.</p>"],
+      zweifel: ["Immunisierung gegen Kritik", "<p>Wer zweifelt, ist selbst schuld. So lässt sich jede Kritik abwehren – ein Warnsignal wie in Abschnitt 3.</p>"]
+    },
+    regel: {
+      positiv: ["Positive Form: Gutes tun", "<p>„Behandle andere so, wie du behandelt werden willst.“ Man soll aktiv werden und anderen das Gute tun, das man sich selbst wünscht.</p>"],
+      negativ: ["Negative Form: nicht schaden", "<p>Die Regel verbietet etwas: Man soll anderen nichts antun, was man selbst nicht erleiden möchte.</p>"],
+      wechsel: ["Perspektivwechsel", "<p>Beide Formen verlangen dasselbe: <strong>Versetze dich in den anderen hinein.</strong> Seine Wünsche und sein Leid zählen wie deine.</p>"]
+    },
+    kompass: {
+      geld: ["💶 Wer verdient daran?", "<p>Kostet das Heil immer mehr – Kurse, Stufen, Produkte? Wer bekommt das Geld?</p>"],
+      fragen: ["❓ Darf ich zweifeln?", "<p>Sind Fragen und Kritik erwünscht – oder gelten sie als Schwäche, Verrat oder „Blockade“?</p>"],
+      gehen: ["🚪 Kann ich jederzeit gehen?", "<p>Kann ich ohne Angst, Drohungen und Schuldgefühle wieder aussteigen?</p>"],
+      freunde: ["👪 Bleiben mir Familie und Freunde?", "<p>Soll ich alte Kontakte abbrechen oder vor ihnen etwas verheimlichen?</p>"],
+      alles: ["✨ Wird alles versprochen?", "<p>Glück, Gesundheit und Erfolg – sofort und „garantiert“? Je größer das Versprechen, desto genauer prüfen.</p>"],
+      ich: ["💭 Passt es zu mir?", "<p>Passt das Angebot zu meinem Bild von einem erfüllten Leben – oder soll ich mich verbiegen?</p>"]
+    }
+  };
+  // invented group chat: sender, text, warning signal key ("" = none)
+  var CHAT = [
+    ["Kai", "Hallo Lea! 🌟 Schön, dass du da bist. Wir haben sofort gespürt: Du bist etwas ganz Besonderes.", "love"],
+    ["Nina", "Endlich verstehen mich Leute wirklich. Kai hat mir gezeigt, wie ich glücklich werde. Er weiß einfach alles.", "kult"],
+    ["Kai", "Unser Weg ist der einzige, der stimmt. Die anderen da draußen schlafen noch.", "wahr"],
+    ["Lea", "Hm, ich hab noch eine Frage zu dem Video von gestern …", ""],
+    ["Kai", "Fragen kommen von deinem alten, schwachen Ich. Wer wirklich will, fragt nicht – er vertraut.", "kritik"],
+    ["Kai", "Erzähl deinen Eltern lieber nichts von uns. Die würden es eh nicht verstehen.", "abschottung"],
+    ["Kai", "Ab Stufe 2 geht es richtig los: Wochenend-Retreat für 290 €. Dein Geld ist hier besser angelegt als in Klamotten.", "geld"],
+    ["Nina", "Wer geht, verliert alles – auch uns. Das ist schon anderen passiert.", "austritt"]
+  ];
+  var SIG = {
+    love: "Übertriebene Zuwendung am Anfang („Love bombing“)",
+    kult: "Personenkult",
+    wahr: "Absoluter Wahrheitsanspruch",
+    kritik: "Kritik und Zweifel unerwünscht",
+    abschottung: "Abschottung nach außen",
+    geld: "Geld für das Heil",
+    austritt: "Austritt erschweren"
+  };
+
+  // print lists: every click info also on paper
+  function fillPrint(key, entries) {
+    var ul = $('.print-list[data-for="' + key + '"]');
+    if (!ul) return;
+    entries.forEach(function (e) { var li = document.createElement("li"); li.innerHTML = "<strong>" + e[0] + ":</strong> " + e[1]; ul.appendChild(li); });
+  }
+  function strip(html) { return html.replace(/<p[^>]*>/g, " ").replace(/<\/p>/g, " ").trim(); }
+  ["funk", "stufen", "post", "regel", "kompass"].forEach(function (k) {
+    fillPrint(k, Object.keys(INFO[k]).map(function (i) { return [INFO[k][i][0], strip(INFO[k][i][1])]; }));
+  });
+
+  // ---------- clickable figures: one active element, text in the side panel ----------
+  var PANEL_DATA = { "fu-panel": INFO.funk, "st-panel": INFO.stufen, "po-panel": INFO.post, "gr-panel": INFO.regel, "ko-panel": INFO.kompass };
+  $$(".infofig").forEach(function (fig) {
+    var panel = document.getElementById(fig.dataset.panel), data = PANEL_DATA[fig.dataset.panel];
+    $$(".hot", fig).forEach(function (h) {
+      function act(e) {
+        if (e) e.stopPropagation();
+        $$(".hot", fig).forEach(function (o) { o.classList.toggle("on", o === h); o.setAttribute("aria-pressed", o === h ? "true" : "false"); });
+        var d = data[h.getAttribute("data-info")];
+        panel.innerHTML = "<h4>" + d[0] + "</h4>" + d[1];
+      }
+      h.setAttribute("aria-pressed", "false");
+      h.addEventListener("click", act);
+      h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(e); } });
+    });
+  });
+
+  // ---------- button sorting exercises ----------
+  $$(".sorter").forEach(function (sorter) {
+    var labels = sorter.dataset.labels.split("|"), items = $$(".sort-item", sorter), score = document.getElementById(sorter.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet! 🎉" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          // only the first attempt counts for the score
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ---------- select exercises with a check button ----------
+  $$(".selcheck").forEach(function (box) {
+    var sels = $$("select", box), out = $(".check-row .score", box);
+    $(".check-btn", box).addEventListener("click", function () {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.dataset.answer; if (ok) right++; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok); });
+      out.textContent = right + " von " + sels.length + " richtig" + (right === sels.length ? " – super! 🎉" : " – rot markierte nochmal prüfen.");
+    });
+    sels.forEach(function (s) { s.addEventListener("change", function () { s.classList.remove("ok", "bad"); }); });
+  });
+
+  // ---------- open judgement tasks: criteria self-check, expectation on demand ----------
+  $$(".offen").forEach(function (of) {
+    var boxes = $$(".krit input", of), out = $(".check-row .score", of), btn = $(".eh-btn", of);
+    function upd() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      out.textContent = n ? n + " von " + boxes.length + " Bausteinen in deinem Text" + (n === boxes.length ? " – vollständig! 🎉" : "") : "";
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", upd); });
+    btn.addEventListener("click", function () {
+      var open = of.classList.toggle("eh-open");
+      btn.textContent = open ? "Erwartungshorizont ausblenden" : "Erwartungshorizont zeigen";
+    });
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  (function () {
+    function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function prEsc(t) { return String(t).replace(/­/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+    function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+    function prSammel(ref, parts) {
+      return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(prEsc).join(" · ")));
+    }
+    function letter(el) { var m = el ? el.textContent.match(/^\s*([a-z])\)/) : null; return m ? m[1] + ") " : ""; }
+    function opts(s) { return $$("option", s).filter(function (o) { return o.textContent !== "–"; }).map(function (o) { return o.textContent; }); }
+    // choice buttons: labels as boxes, solutions by item letter
+    $$(".sorter").forEach(function (sorter) {
+      var labels = sorter.dataset.labels.split("|"), items = $$(".sort-item", sorter);
+      items.forEach(function (it) {
+        prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", labels.map(function (l) { return "<span>☐ " + prEsc(l) + "</span>"; }).join("")));
+      });
+      prHint(sorter, "Kreuze bei jedem Beispiel die passende Antwort an.");
+      prSammel(sorter, items.map(function (it, i) { return (letter($("p", it)) || (i + 1) + ". ") + it.dataset.answer; }));
+    });
+    // dropdown exercises: shared word list and a write line per row
+    $$(".selcheck").forEach(function (box) {
+      var sels = $$("select", box), first = opts(sels[0]);
+      sels.forEach(function (s) { s.insertAdjacentHTML("beforebegin", "<span class=\"print-only pr-field\"><span class=\"pr-line\"></span></span>"); });
+      prHint(sels[0].closest(".selrow"), "Schreibe die passende Lösung aus der Auswahl auf die Linie. Eine Auswahl bleibt übrig.");
+      box.insertBefore(prEl("p", "print-only pr-words", "<b>Auswahl:</b> " + first.map(prEsc).join(" · ")), sels[0].closest(".selrow"));
+      prSammel($(".check-row", box), sels.map(function (s, i) { return (letter(s.closest(".selrow")) || "(" + (i + 1) + ") ") + s.dataset.answer; }));
+    });
+    // open judgement tasks: write lines, expectation horizon collected below
+    $$(".offen").forEach(function (of) {
+      prAfter($(".of-task", of), prEl("div", "print-only pr-write", new Array(7).join("<span></span>")));
+      var eh = $(".offen-eh", of).innerHTML.replace(/^\s*<strong>[^<]*<\/strong>\s*/, "");
+      prAfter($(".offen-eh", of), prEl("div", "print-only sol-sammel", "<strong>Erwartungshorizont (kein Richtig oder Falsch):</strong> <p>" + eh + "</p>"));
+    });
+    // exercises with solutions: write lines under each question, solutions collected at the end of the section
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (last) prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- chat animation: frame(t) is a pure function of t in [0,1] ----------
+  var body = $("#chat-body"), typing = $("#chat-typing"), N = CHAT.length;
+  var msgEls = CHAT.map(function (c) {
+    var d = document.createElement("div");
+    d.className = "msg" + (c[0] === "Lea" ? " me" : "");
+    d.innerHTML = "<span class=\"who\">" + c[0] + "</span>" + c[1] + (c[2] ? "<span class=\"flag\">⚠ Warnsignal: " + SIG[c[2]] + "</span>" : "<span class=\"flag\">kein Warnsignal – Zweifel sind normal</span>");
+    body.appendChild(d);
+    return d;
+  });
+  function frame(t) {
+    t = Math.max(0, Math.min(1, t));
+    var pos = t * (N - 1), n = Math.min(N, Math.floor(pos + 1e-9) + 1), f = pos - (n - 1);
+    // in the second half of each gap the next writer is shown as "typing"
+    return { n: n, typing: n < N && f > 0.5 ? CHAT[n][0] : "" };
+  }
+  var chat = $("#chat"), cap = $("#an-cap"), slider = $("#an-t"), play = $("#an-play"), shown = -1;
+  function show(t) {
+    var st = frame(t);
+    typing.textContent = st.typing ? st.typing + " schreibt …" : "";
+    if (st.n !== shown) {
+      shown = st.n;
+      msgEls.forEach(function (m, i) { m.classList.toggle("off", i >= st.n); m.classList.toggle("cur", i === st.n - 1); });
+      var c = CHAT[st.n - 1];
+      cap.innerHTML = "Nachricht " + st.n + " von " + N + " – " + (c[2] ? "⚠ Warnsignal: <strong>" + SIG[c[2]] + "</strong>" : "kein Warnsignal: Lea hat eine Frage. Zweifel sind normal – achte auf die Antwort.");
+      chat.dataset.shown = String(st.n);
+    }
+    slider.value = Math.round(t * 1000);
+  }
+  var T = 0, playing = false, last = 0, DUR = 2200 * N;
+  function stop() { playing = false; play.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; }
+  function tick(now) {
+    if (!playing) return;
+    // rAF timestamps may lie before the click time; never step backwards
+    T = Math.min(1, T + Math.max(0, now - last) / DUR); last = now;
+    show(T);
+    if (T >= 1) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  play.addEventListener("click", function () {
+    if (playing) { stop(); return; }
+    if (T >= 1) T = 0;
+    if (reduce) { T = 1; show(T); stop(); return; }
+    playing = true; play.textContent = "❚❚ Pause"; last = performance.now();
+    requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input", function () { if (playing) stop(); T = slider.value / 1000; show(T); play.textContent = T >= 1 ? "↺ Nochmal" : "▶ Weiter"; });
+  show(0);
+  play.textContent = "▶ Start";
+  // print shows the end frame: all messages with their warning signal
+  window.addEventListener("beforeprint", function () { if (playing) stop(); T = 1; show(1); });
+
+  // ---------- checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "ethik9-glaube-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  update();
+})();
+</script>
+</body>
+</html>
