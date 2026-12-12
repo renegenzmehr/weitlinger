@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Physik 9 · Elektrische Energie bereitstellen</title>
+<style>
+:root{
+  --bg:#f8f6f4; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#e4dcd6;
+  --accent:#c2410c; --accent-soft:#fdece3; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+    --accent:#fb9a62; --accent-soft:#3a241a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+  --accent:#fb9a62; --accent-soft:#3a241a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#7c2d12,#c2410c 60%,#ea580c);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1a0f08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1a0f08}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1a0f08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1a0f08}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto;color:var(--text)}
+.fig text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:currentColor}
+.fig .ln{stroke:currentColor;fill:none;stroke-width:2}
+.fig .grid{stroke:var(--line);fill:none;stroke-width:1}
+.fig .kurve{stroke:var(--accent);fill:none;stroke-width:3}
+.fig .dot{fill:currentColor}
+.fig .bg{fill:var(--card);stroke:currentColor;stroke-width:2}
+.figcap{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 8px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+  .fig{color:#000}
+  .fig .grid{stroke:#bbb}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Physik</a> › <a href="./">Elektrische Energie bereitstellen</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Physik Klasse 9</h1>
+  <p>Leistungskontrolle Elektrische Energie bereitstellen: Energieumwandlungen, Generator, Energieflussdiagramm, Fernübertragung, Kraftwerke</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> Taschenrechner &nbsp;·&nbsp; <strong>Gesamt:</strong> 15 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben und Rechnungen vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Bei Rechnungen gilt immer: gegeben → gesucht → Lösung → Antwort. Operatoren und Anforderungsbereiche (hier AFB I und II) stehen an jeder Teilaufgabe.</p>
+    <p class="screen-only" style="margin:.5rem 0 0"><strong>Hinweis:</strong> Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff der Lernseite (Vorgriff nach Lehrplan).</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="15" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="3">
+    <h3>Aufgabe 1 – Energieumwandlungen <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jedem Bauteil bzw. Vorgang die passende Energieumwandlung zu. Nicht jede Umwandlung kommt vor. <em>(3 P.)</em></p><ul class="defs"><li><strong>A</strong> chemische Energie → thermische Energie</li><li><strong>B</strong> thermische Energie → Bewegungsenergie</li><li><strong>C</strong> Bewegungsenergie → elektrische Energie</li><li><strong>D</strong> elektrische Energie → Bewegungsenergie</li><li><strong>E</strong> Lageenergie → Bewegungsenergie</li><li><strong>F</strong> Kernenergie → thermische Energie</li><li><strong>G</strong> elektrische Energie → thermische Energie</li></ul><div class="row auto-item" data-correct="B" data-solution="B"><label class="q" for="a1-0">a) Dampfturbine im Kohlekraftwerk</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="F" data-solution="F"><label class="q" for="a1-1">b) Reaktor im Kernkraftwerk</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="C" data-solution="C"><label class="q" for="a1-2">c) Generator</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="E" data-solution="E"><label class="q" for="a1-3">d) Wasser strömt aus dem Stausee durch das Fallrohr nach unten</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="A" data-solution="A"><label class="q" for="a1-4">e) Kessel im Kohlekraftwerk</label><span class="ctl"><select id="a1-4"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="G" data-solution="G"><label class="q" for="a1-5">f) Wasserkocher in der Küche</label><span class="ctl"><select id="a1-5"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> a) B · b) F · c) C · d) E · e) A · f) G <span class="hint">– je 0,5 P.</span></p></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – Der Generator <span class="pkt">(3 P.)</span></h3>
+    <p>Die Zeichnung zeigt einen einfachen Generator von vorn. Der gestrichelte Pfeil zeigt die Drehrichtung.</p>
+    <figure style="margin:0"><svg class="fig" style="max-width:250px" viewBox="0 0 360 230" role="img" aria-label="Schnitt durch einen einfachen Generator mit drei nummerierten Bauteilen"><circle cx="150" cy="115" r="88" class="ln" style="stroke-width:9;stroke:var(--muted)"/><rect x="122" y="30" width="56" height="22" rx="4" class="bg"/><line x1="127" y1="28" x2="127" y2="54" class="ln"/><line x1="136" y1="28" x2="136" y2="54" class="ln"/><line x1="145" y1="28" x2="145" y2="54" class="ln"/><line x1="154" y1="28" x2="154" y2="54" class="ln"/><line x1="163" y1="28" x2="163" y2="54" class="ln"/><line x1="172" y1="28" x2="172" y2="54" class="ln"/><rect x="122" y="178" width="56" height="22" rx="4" class="bg"/><line x1="127" y1="176" x2="127" y2="202" class="ln"/><line x1="136" y1="176" x2="136" y2="202" class="ln"/><line x1="145" y1="176" x2="145" y2="202" class="ln"/><line x1="154" y1="176" x2="154" y2="202" class="ln"/><line x1="163" y1="176" x2="163" y2="202" class="ln"/><line x1="172" y1="176" x2="172" y2="202" class="ln"/><rect x="140" y="62" width="20" height="53" class="bg" style="fill:var(--accent-soft)"/><rect x="140" y="115" width="20" height="53" class="bg"/><text x="150" y="94" text-anchor="middle" style="font-weight:700">N</text><text x="150" y="148" text-anchor="middle" style="font-weight:700">S</text><circle cx="150" cy="115" r="6" class="bg"/><path d="M156 110 C 200 100 230 95 268 70" class="ln"/><circle cx="280" cy="64" r="12" class="bg"/><text x="280" y="69" text-anchor="middle" style="font-weight:700">3</text><path d="M160 140 C 200 150 240 160 268 168" class="ln"/><circle cx="280" cy="172" r="12" class="bg"/><text x="280" y="177" text-anchor="middle" style="font-weight:700">1</text><path d="M178 41 C 220 30 240 26 268 24" class="ln"/><circle cx="280" cy="24" r="12" class="bg"/><text x="280" y="29" text-anchor="middle" style="font-weight:700">2</text><path d="M150 115 m-30 -60 a 67 67 0 0 0 -28 40" class="ln" style="stroke-dasharray:4 3"/><path d="M92 95 l-1 -11 m1 11 l9 -6" class="ln"/></svg><figcaption class="figcap">Einfacher Generator</figcaption></figure><div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Benenne</strong> die Bauteile 1 bis 3. <em>(1,5 P.)</em></p><div class="row auto-item" data-correct="Magnet" data-solution="Magnet"><label class="q" for="a2-0">Bauteil 1</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="Transformator">Transformator</option><option value="Spule">Spule</option><option value="Turbine">Turbine</option><option value="Welle">Welle</option><option value="Magnet">Magnet</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Spule" data-solution="Spule"><label class="q" for="a2-1">Bauteil 2</label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="Transformator">Transformator</option><option value="Spule">Spule</option><option value="Turbine">Turbine</option><option value="Welle">Welle</option><option value="Magnet">Magnet</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Welle" data-solution="Welle"><label class="q" for="a2-2">Bauteil 3</label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="Transformator">Transformator</option><option value="Spule">Spule</option><option value="Turbine">Turbine</option><option value="Welle">Welle</option><option value="Magnet">Magnet</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1.5" data-id="a2b"><label for="a2b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> Bauteil 1 wird gedreht. <strong>Erkläre</strong>, wie dabei eine Spannung entsteht und warum es eine Wechselspannung ist. <em>(1,5 P.)</em></label><textarea id="a2b" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (1,5 P.)</strong> 1 Magnet (Rotor) · 2 Spule (im Stator) · 3 Welle <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1,5 P.)</strong> Der Magnet dreht sich, dadurch <strong>ändert sich das Magnetfeld in der Spule</strong> ständig. Ein sich änderndes Magnetfeld <strong>induziert</strong> in der Spule eine Spannung (elektromagnetische Induktion). Weil abwechselnd Nordpol und Südpol an der Spule vorbeikommen, <strong>wechselt die Spannung ihre Richtung</strong> – Wechselspannung.</p><p class="hint">Bewertung: Änderung des Magnetfelds in der Spule 0,5 P.; Induktion bzw. induzierte Spannung 0,5 P.; Polwechsel → Richtungswechsel 0,5 P. „Der Magnet erzeugt Strom“ ohne Änderung des Magnetfelds gibt keinen Punkt.</p></div></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Ein Energieflussdiagramm auswerten <span class="pkt">(3 P.)</span></h3>
+    <p>Das Energieflussdiagramm zeigt die Leistungen eines Wärmekraftwerks.</p>
+    <figure style="margin:0"><svg class="fig" viewBox="0 0 360 230" role="img" aria-label="Energieflussdiagramm eines Kraftwerks: zugeführt 1500 Megawatt, elektrisch 570 Megawatt, Abwärme unbekannt"><rect x="14" y="40" width="110" height="120" class="bg" style="fill:var(--accent-soft)"/><path d="M124 40 H290 L314 62.8 L290 85.6 H124 Z" class="bg"/><path d="M124 85.6 H150 C 254.4 85.6 254.4 85.6 254.4 172 V196 L217.2 218 L180 196 V172 C 180 160 180 160 150 160 H124 Z" class="bg" style="fill:var(--bg)"/><text x="16" y="30" style="font-weight:700">zugeführt: 1500 MW</text><text x="132" y="67.8" style="font-weight:700">elektrisch: 570 MW</text><text x="262.4" y="200" style="font-weight:700">Abwärme: ?</text></svg><figcaption class="figcap">Energieflussdiagramm eines Kraftwerks (Pfeilbreite = Leistung)</figcaption></figure><div class="part open" data-max="1.5" data-id="a3a"><label for="a3a">a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Berechne</strong> den Wirkungsgrad des Kraftwerks. <em>(1,5 P.)</em></label><textarea id="a3a" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="part" data-auto-pts="0.5"><p>b) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Gib an</strong>, wie groß die Abwärme ist. <em>(0,5 P.)</em></p><div class="row auto-item" data-correct="930 MW" data-solution="930 MW"><label class="q" for="a3-0">Abwärme:</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="570 MW">570 MW</option><option value="930 MW">930 MW</option><option value="1500 MW">1500 MW</option><option value="2070 MW">2070 MW</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="a3c"><label for="a3c">c) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Nenne</strong> eine Möglichkeit, die Abwärme sinnvoll zu nutzen. <em>(1 P.)</em></label><textarea id="a3c" rows="1"></textarea><div class="lines" aria-hidden="true"><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (1,5 P.)</strong> Gegeben: <em>P</em><sub>zu</sub> = 1500 MW, <em>P</em><sub>ab</sub> = 570 MW. Gesucht: η. η = <em>P</em><sub>ab</sub> : <em>P</em><sub>zu</sub> = 570 MW : 1500 MW = 0,38 = <strong>38 %</strong>. Das Kraftwerk hat einen Wirkungsgrad von 38 %.</p><p class="hint">Bewertung: Formel bzw. Ansatz 0,5 P., Rechnung 0,5 P., Ergebnis mit Prozent oder Dezimalzahl 0,5 P.</p></div><div class="eh-part"><p><strong>b) (0,5 P.)</strong> 1500 MW − 570 MW = <strong>930 MW</strong></p></div><div class="eh-part"><p><strong>c) (1 P.)</strong> z. B. <strong>Fernwärme</strong> (Kraft-Wärme-Kopplung): Die Abwärme heizt Wohnungen oder Betriebe.</p><p class="hint">Bewertung: jede sinnvolle Nutzung 1 P. (z. B. Fernwärme, Heizen von Gewächshäusern, Prozesswärme für Betriebe).</p></div></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Hochspannung und Leitungsverluste <span class="pkt">(3 P.)</span></h3>
+    <p>Ein Windpark gibt eine Leistung von <strong>11 MW</strong> ab. Sie wird über eine Leitung mit dem Widerstand <strong><em>R</em> = 5 Ω</strong> mit einer Spannung von <strong>110 kV</strong> zum Umspannwerk übertragen.</p><div class="part open" data-max="2" data-id="a4a"><label for="a4a">a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Berechne</strong> die Stromstärke in der Leitung und die Verlustleistung. <em>(2 P.)</em></label><textarea id="a4a" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="part" data-auto-pts="0.5"><p>b) <span class="afb" title="Anforderungsbereich">AFB II</span> Die Spannung wird bei gleicher Leistung auf 220 kV verdoppelt. <strong>Gib an</strong>, wie sich die Größen ändern. <em>(1 P.)</em></p><div class="row auto-item" data-correct="halb so groß" data-solution="halb so groß"><label class="q" for="a4-0">Die Stromstärke wird …</label><span class="ctl"><select id="a4-0"><option value="">–</option><option value="doppelt so groß">doppelt so groß</option><option value="gleich groß">gleich groß</option><option value="halb so groß">halb so groß</option><option value="ein Viertel so groß">ein Viertel so groß</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="ein Viertel so groß" data-solution="ein Viertel so groß"><label class="q" for="a4-1">Die Verlustleistung wird …</label><span class="ctl"><select id="a4-1"><option value="">–</option><option value="doppelt so groß">doppelt so groß</option><option value="gleich groß">gleich groß</option><option value="halb so groß">halb so groß</option><option value="ein Viertel so groß">ein Viertel so groß</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> <em>I</em> = <em>P</em> : <em>U</em> = 11 000 000 W : 110 000 V = <strong>100 A</strong>. <em>P</em><sub>V</sub> = <em>I</em>² · <em>R</em> = (100 A)² · 5 Ω = 50 000 W = <strong>50 kW</strong>.</p><p class="hint">Bewertung: Stromstärke 1 P. (Formel 0,5 P., Ergebnis 0,5 P.); Verlustleistung 1 P. (Formel 0,5 P., Ergebnis 0,5 P.). Folgefehler werden nicht abgezogen.</p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Stromstärke: halb so groß · Verlustleistung: ein Viertel so groß <span class="hint">– je 0,5 P.</span></p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="3">
+    <h3>Aufgabe 5 – Richtig oder falsch? <span class="pkt">(3 P.)</span></h3>
+    <div class="part"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(3 P.)</em></p><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">a) Eine Windkraftanlage stößt im Betrieb kein CO₂ aus.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-0" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">b) Bei jeder Energieumwandlung im Kraftwerk wird immer ein Teil der Energie zu Wärme.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-1" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">c) Ein Wasserkraftwerk hat einen kleineren Wirkungsgrad als ein Kohlekraftwerk.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-2" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-2" value="falsch"> falsch</label><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong></p><ul><li>a) <strong>richtig</strong> – der Wind ist kein Brennstoff, es wird nichts verbrannt. CO₂ entsteht nur beim Bau der Anlage.</li><li>b) <strong>richtig</strong> – zum Beispiel durch Reibung; deshalb ist der Wirkungsgrad immer kleiner als 100 %.</li><li>c) <strong>falsch</strong> – Wasserkraftwerke erreichen bis etwa 90 %, Kohlekraftwerke rund 39 bis 44 %.</li></ul><p class="hint">Je richtiger Antwort 1 P.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>15–14</td><td>13–12</td><td>11–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Physik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank,.task>blockquote{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  /* opt-in: a task marked class="zusammen" stays whole on one page (figure plus all
+     questions), also as task 1. :not(#_) adds ID weight to beat the #aufgabe-1 rule. */
+  .task.zusammen:not(#_),.task.zusammen:not(#_) .keep,.task.zusammen:not(#_) .part{break-inside:avoid!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        // .print-only text (e.g. "Zur Auswahl: ...") is hidden on screen, where build() also
+        // runs (DOMContentLoaded; headless print-to-pdf fires no beforeprint) - it is printed,
+        // so it counts; otherwise every field got the list again
+        if (!el.closest(".print-only") && (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length)) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list;
+      // a task 1 marked "zusammen" stays whole and gets the shared list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1:not(.zusammen)") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>

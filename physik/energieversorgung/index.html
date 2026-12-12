@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektrische Energie bereitstellen – Induktion, Generator, Kraftwerk, Wirkungsgrad, Hochspannung</title>
+<style>
+  :root {
+    --bg: #f8f6f4; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #c2410c; --accent-soft: #fdece3;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --blue: #2563a8; --blue-soft: #e4eefa;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --violet: #6d28d9; --violet-soft: #efe7fd;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --fuel: #7a5c3e; --fuel-soft: #f1e9e0;
+    --grey: #8a8f99; --border: #e4dcd6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #fb9a62; --accent-soft: #3a241a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --blue: #7fb0f0; --blue-soft: #1b2a40;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --violet: #b794f4; --violet-soft: #2a2140;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --fuel: #d2b48c; --fuel-soft: #33291f;
+      --grey: #6b7280; --border: #2e3442;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #7c2d12, #c2410c 60%, #ea580c); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--blue); background: var(--blue-soft); }
+  .box.achtung { border-color: var(--orange); background: var(--orange-soft); }
+  .box.link { border-color: var(--violet); background: var(--violet-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .f { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 1.08em; }
+  .big { font-size: 1.25rem; font-weight: 700; text-align: center; margin: .6rem 0; }
+  .nw { white-space: nowrap; }
+
+  /* Figures and SVG */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg .mut { fill: var(--muted); }
+  svg .acc { fill: var(--accent); }
+  svg [data-part] { cursor: pointer; }
+  text.on-acc { fill: #fff; }
+  @media (prefers-color-scheme: dark) { text.on-acc { fill: #1a0f08; } }
+  .info { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; background: var(--bg); min-height: 3em; margin-top: .4rem; }
+  .info b { color: var(--accent); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 40rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+
+  /* Sliders and readouts */
+  .ctl { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem .7rem; align-items: center; margin: .6rem 0; }
+  .ctl label { font-weight: 600; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctl output { font-weight: 700; min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .readout { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .readout span { background: var(--accent-soft); border-radius: 8px; padding: .3rem .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+  .tbl-small { font-size: .9rem; margin: .4rem 0; }
+  .tbl-small td, .tbl-small th { padding: .3rem .5rem; }
+  .num-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.cur td { background: var(--accent-soft); font-weight: 700; }
+
+  /* Buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns, .btnrow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #1a0f08; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select, input[type=number], input[type=text] { font: inherit; font-size: .92rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .35rem; max-width: 100%; }
+  .ok > select, .ok > input, select.ok, input.ok { border-color: var(--green); background: var(--green-soft); }
+  .bad > select, .bad > input, select.bad, input.bad { border-color: var(--red); background: var(--red-soft); }
+  .ans { display: none; font-weight: 600; font-size: .88rem; }
+  .print-only, .gap-line, .ord-box { display: none; }
+  .gap-opts { font-size: .85rem; }
+  .solved .ans { display: inline; margin-left: .3rem; }
+  .gap { line-height: 2.3; }
+  .fill input[type=text] { width: 5.5rem; text-align: center; }
+
+  /* Order exercise */
+  .order { list-style: none; padding: 0; margin: .6rem 0; }
+  .order li { display: flex; gap: .5rem; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; margin: .35rem 0; background: var(--bg); }
+  .order li span { flex: 1; }
+  .order li.ok { border-color: var(--green); background: var(--green-soft); }
+  .order li.bad { border-color: var(--red); background: var(--red-soft); }
+  .order button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; width: 2rem; height: 2rem; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (max-width: 560px) { table.fill.narrow { table-layout: fixed; font-size: .85rem; } table.fill.narrow select { width: 100%; font-size: .8rem; padding: .15rem .1rem; } table.fill.narrow td, table.fill.narrow th { padding: .35rem .3rem; overflow-wrap: anywhere; } }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+
+  /* Probe-LK list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* Pre-emptive topic banner (as on physik/strahlung) */
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; }
+  .goals li { margin: .3rem 0; }
+  .timeline { list-style: none; padding: 0; margin: .8rem 0; border-left: 3px solid var(--accent); }
+  .timeline li { padding: .2rem 0 .5rem .9rem; }
+  .timeline li b { color: var(--accent); }
+  .kw-btns { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .6rem; }
+  .rating { white-space: nowrap; }
+
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .card { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    .ans, .sort-item .sol, #uebungen details .loesung { display: none !important; }
+    .print-only { display: block !important; }
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .sort-item, .order, .anim { break-inside: avoid; }
+    [data-a] select { display: none !important; }
+    h2, h3, p.print-only, .opt-liste { break-after: avoid; }
+    .table-wrap { break-inside: avoid; overflow: visible; }
+    .gap-line { display: inline-block !important; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .fill td .gap-line { width: 100%; min-width: 6em; }
+    .fill input { border: 1px solid #000 !important; background: #fff !important; }
+    .order li { background: none; }
+    .order li.ok, .order li.bad { border-color: #999; }
+    .ord-box { display: inline-block !important; width: 1.6em; height: 1.6em; border: 1px solid #000; flex: none; }
+    [data-ue="choice"] > .sort-item:last-child { break-after: avoid; page-break-after: avoid; }
+    .sol-sammel:not(.lang) { break-before: avoid; page-break-before: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .opt-liste { margin: .3rem 0 .5rem; font-size: .92rem; break-inside: avoid; }
+    .opt-liste ul { margin: .2rem 0; break-inside: avoid; }
+    /* keep a table exercise (heading, option list, table, solutions) on one sheet */
+    .zusammen { break-inside: avoid; page-break-inside: avoid; }
+    /* a solution block ends its exercise: a page break after it must stay allowed (p.print-only sets avoid) */
+    p.sol-sammel { break-after: auto; page-break-after: auto; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel.lang > div { margin: .15rem 0; break-inside: avoid; }
+    .sol-sammel.lang > strong { display: block; break-after: avoid; }
+    #uebungen > p { break-after: avoid; }
+    .anim { border: none; padding: 0; }
+    .kw-btns { display: none !important; }
+    .info:has(> .no-print:only-child), footer { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Physik</a> › <span>Elektrische Energie bereitstellen</span></div>
+  <h1>⚡ Elektrische Energie bereitstellen</h1>
+  <p>Induktion · Generator · Kraftwerk im Blockschaltbild · Energieflussdiagramm und Wirkungsgrad · Hochspannung · Kraftwerke vergleichen – Physik Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#induktion">1 Induktion</a>
+  <a href="#generator">2 Generator</a>
+  <a href="#kraftwerk">3 Kraftwerk</a>
+  <a href="#wirkungsgrad">4 Wirkungsgrad</a>
+  <a href="#netz">5 Hochspannung</a>
+  <a href="#vergleich">6 Vergleich</a>
+  <a href="#uebungen">✎ Test-Training</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Du steckst das Ladekabel in die Steckdose – und das Handy lädt. Aber woher kommt die elektrische Energie? Sie wird in <strong>Kraftwerken</strong> aus anderen Energieformen gewonnen, oft Hunderte Kilometer entfernt, und kommt über <strong>Hochspannungsleitungen</strong> zu dir. Das Herzstück fast jedes Kraftwerks ist der <strong>Generator</strong>.</p>
+  <p>Laut Lehrplan Physik Sachsen-Anhalt gehört das Thema zum Kompetenzschwerpunkt <strong>„Bereitstellung und Übertragung elektrischer Energie untersuchen und vergleichen“</strong>. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🧲 das Entstehen einer <strong>Induktionsspannung</strong> erklären → <a href="#induktion">Abschnitt 1</a></li>
+    <li>⚙️ den Aufbau eines <strong>Generators</strong> beschreiben und seine Wirkungsweise erklären → <a href="#generator">Abschnitt 2</a></li>
+    <li>🏭 den Aufbau eines <strong>Kraftwerks</strong> mit einem Blockschaltbild beschreiben → <a href="#kraftwerk">Abschnitt 3</a></li>
+    <li>📊 <strong>Energieflussdiagramme</strong> erläutern und <strong>Wirkungsgrade</strong> berechnen → <a href="#wirkungsgrad">Abschnitt 4</a></li>
+    <li>🗼 begründen, warum elektrische Energie mit <strong>Hochspannung</strong> transportiert wird → <a href="#netz">Abschnitt 5</a></li>
+    <li>🌍 Kraftwerksarten nach <strong>Nachhaltigkeit</strong> vergleichen und bewerten → <a href="#vergleich">Abschnitt 6</a></li>
+  </ul>
+  <div class="box link"><strong class="label">🔗 Das steht schon auf anderen Lernseiten</strong>Den <strong>Transformator</strong> (Aufbau, Windungszahlen, U₁ / U₂ = N₁ / N₂) findest du auf der Seite <a href="../elektrizitaet/#trafo">Elektrizität, Abschnitt 7</a>. Die <strong>Energiekette einer Windkraftanlage</strong> und ihren Wirkungsgrad findest du auf der Technik-Seite <a href="../../technik/windenergie/#umwandlung">Windenergie</a>. Hier geht es um die Physik dahinter und um Kraftwerke allgemein.</div>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit dieser Seite</strong>Starte die Animationen, bewege die Schieber und tippe auf die Grafiken. Jede Übung zeigt dir sofort, ob du richtig liegst. Am Ende jedes Abschnitts fasst ein Merkkasten das Wichtigste zusammen.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Energieumwandlungen zuordnen, Generator erklären, Energieflussdiagramm auswerten, Leitungsverluste berechnen, Aussagen zu Kraftwerken beurteilen (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 INDUKTION ============ -->
+<section id="induktion">
+  <h2><span class="num">1</span> Induktion: Spannung aus Magnet und Spule</h2>
+  <p>Schließe eine Spule an ein Spannungsmessgerät an und schiebe einen Stabmagneten hinein. Der Zeiger schlägt aus – obwohl keine Batterie im Spiel ist! Diese Spannung heißt <strong>Induktionsspannung</strong>, den Vorgang nennt man <strong>elektromagnetische Induktion</strong>.</p>
+  <figure class="anim" id="anim-ind">
+    <div class="a-title">Animation: Magnet rein, Magnet raus</div>
+    <svg viewBox="0 0 420 210" role="img" aria-label="Ein Stabmagnet wird in eine Spule geschoben, bleibt kurz liegen und wird langsamer wieder herausgezogen. Ein Messgerät zeigt die Spannung, unten wird der Verlauf aufgezeichnet."></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <p class="a-cap"></p>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>✅ Es entsteht Spannung, …</h4><p>… solange sich das <strong>Magnetfeld in der Spule ändert</strong>: Magnet hinein- oder herausbewegen, Spule über den Magneten schieben oder einen Magneten vor der Spule drehen.</p></div>
+    <div class="card"><h4>⛔ Keine Spannung, …</h4><p>… wenn Magnet und Spule <strong>in Ruhe</strong> zueinander sind. Ein Magnet, der still in der Spule liegt, induziert nichts – das Magnetfeld ist zwar da, aber es ändert sich nicht.</p></div>
+    <div class="card"><h4>📈 Mehr Spannung durch …</h4><p>… <strong>schnellere</strong> Bewegung, <strong>mehr Windungen</strong> der Spule und einen <strong>stärkeren Magneten</strong>.</p></div>
+    <div class="card"><h4>↔️ Richtung</h4><p>Hineinschieben und Herausziehen geben Spannungen mit <strong>entgegengesetzter Richtung</strong>: Der Zeiger schlägt einmal nach rechts, einmal nach links aus.</p></div>
+  </div>
+  <p>Entdeckt hat die elektromagnetische Induktion der Engländer <strong>Michael Faraday</strong> im Jahr <strong>1831</strong>. Auf seiner Entdeckung beruhen Generator und Transformator – und damit unsere ganze Stromversorgung.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ändert sich das Magnetfeld in einer Spule, entsteht an ihren Enden eine <strong>Induktionsspannung</strong>. Sie ist umso größer, je schneller sich das Magnetfeld ändert, je mehr Windungen die Spule hat und je stärker der Magnet ist.</div>
+
+  <h3>🎯 Übung: Entsteht eine Spannung?</h3>
+  <p class="no-print">Wähle die passende Antwort. <span class="score" id="ind-score" aria-live="polite"></span></p>
+  <div id="ind" data-ue="choice">
+    <div class="sort-item" data-answer="Spannung entsteht" data-labels="Spannung entsteht|keine Spannung"><p>Du schiebst den Stabmagneten schnell in die Spule.</p><div class="sort-btns no-print"></div><div class="sol">Das Magnetfeld in der Spule wird stärker – es ändert sich, also entsteht eine Spannung.</div></div>
+    <div class="sort-item" data-answer="keine Spannung" data-labels="Spannung entsteht|keine Spannung"><p>Der Magnet liegt seit einer Minute ruhig in der Spule.</p><div class="sort-btns no-print"></div><div class="sol">Das Magnetfeld ist da, ändert sich aber nicht – keine Induktionsspannung.</div></div>
+    <div class="sort-item" data-answer="keine Spannung" data-labels="Spannung entsteht|keine Spannung"><p>Du hältst Spule und Magnet zusammen in der Hand und gehst durch den Raum. Der Magnet bewegt sich in der Spule nicht.</p><div class="sort-btns no-print"></div><div class="sol">Beide bewegen sich gemeinsam – für die Spule bleibt das Magnetfeld gleich.</div></div>
+    <div class="sort-item" data-answer="Spannung entsteht" data-labels="Spannung entsteht|keine Spannung"><p>Der Magnet liegt still auf dem Tisch, du schiebst die Spule über ihn.</p><div class="sort-btns no-print"></div><div class="sol">Es kommt nur darauf an, dass sich Magnet und Spule gegeneinander bewegen.</div></div>
+    <div class="sort-item" data-answer="Spannung entsteht" data-labels="Spannung entsteht|keine Spannung"><p>Vor der Spule dreht sich ein Magnet.</p><div class="sort-btns no-print"></div><div class="sol">Mal zeigt der Nordpol, mal der Südpol zur Spule – das Magnetfeld ändert sich ständig. So arbeitet ein Generator.</div></div>
+    <div class="sort-item" data-answer="keine Spannung" data-labels="Spannung entsteht|keine Spannung"><p>Magnet und Spule liegen nebeneinander auf dem Tisch. Niemand berührt sie.</p><div class="sort-btns no-print"></div><div class="sol">Nichts bewegt sich, nichts ändert sich – keine Spannung.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Lückentext Induktion</h3>
+  <p class="no-print">Wähle die passenden Wörter. <span class="score" id="gi-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="gi" data-ue="gap">
+    Bewegst du den Magneten schneller, wird die Induktionsspannung <span data-a="größer" data-opts="kleiner|größer|nicht anders"></span>.
+    Eine Spule mit mehr Windungen liefert eine <span data-a="größere" data-opts="kleinere|gleich große|größere"></span> Spannung.
+    Ziehst du den Magneten wieder heraus, schlägt der Zeiger <span data-a="in die andere Richtung" data-opts="gar nicht|in dieselbe Richtung|in die andere Richtung"></span> aus.
+    Entdeckt hat die Induktion <span data-a="Michael Faraday" data-opts="Werner von Siemens|Thomas Edison|Michael Faraday"></span> im Jahr 1831.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="gi-check">Prüfen</button><button type="button" class="btn" id="gi-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 2 GENERATOR ============ -->
+<section id="generator">
+  <h2><span class="num">2</span> Der Generator</h2>
+  <p>Ein <strong>Generator</strong> nutzt die Induktion, um ununterbrochen Spannung zu erzeugen. Statt den Magneten hin und her zu schieben, lässt man ihn <strong>drehen</strong>. Ein Generator wandelt so <strong>Bewegungsenergie</strong> (genauer: Rotationsenergie) in <strong>elektrische Energie</strong> um.</p>
+  <div class="grid">
+    <div class="card"><h4>🔄 Rotor (Läufer)</h4><p>der drehbare Teil mit dem <strong>Magneten</strong>. In Kraftwerken ist es ein Elektromagnet.</p></div>
+    <div class="card"><h4>🧱 Stator (Ständer)</h4><p>der feststehende Teil mit den <strong>Spulen</strong>. Hier wird die Spannung abgegriffen.</p></div>
+    <div class="card"><h4>🪛 Welle und Antrieb</h4><p>Die Welle verbindet den Rotor mit dem Antrieb: Dampfturbine, Wasserturbine, Windrotor – beim Fahrraddynamo das Rad.</p></div>
+  </div>
+  <figure class="anim" id="anim-gen">
+    <div class="a-title">Animation: So erzeugt ein Generator Spannung</div>
+    <svg viewBox="0 0 420 230" role="img" aria-label="Ein Magnet dreht sich zwischen zwei Spulen. Ein Messgerät zeigt die Spannung, ein Diagramm zeichnet sie über der Zeit auf: Es entsteht eine Wechselspannung."></svg>
+    <div class="ctl no-print"><label for="gen-n">Drehzahl</label><input type="range" id="gen-n" min="0.5" max="2" step="0.5" value="1"><output id="gen-n-o"></output></div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <div class="readout" aria-live="polite"><span id="gen-u"></span><span id="gen-r"></span></div>
+    <p class="a-cap"></p>
+  </figure>
+  <div class="info" id="gen-info" aria-live="polite"><span class="no-print">👆 Tippe in der Animation auf Magnet, Spule, Welle oder Messgerät.</span></div>
+  <h3>Warum Wechselspannung?</h3>
+  <p>Bei jeder Umdrehung kommen abwechselnd Nordpol und Südpol an der Spule vorbei. Das Magnetfeld in der Spule wechselt dabei ständig seine Richtung – und damit auch die Spannung. Es entsteht eine <strong>Wechselspannung</strong>. Am größten ist sie, wenn der Magnet quer zur Spule steht: Dann ändert sich das Magnetfeld in der Spule am schnellsten. Zeigt ein Pol genau auf die Spule, ist die Spannung kurz null.</p>
+  <p>Viele Generatoren in Kohle- und Gaskraftwerken drehen sich <strong>3000-mal pro Minute</strong>, also 50-mal pro Sekunde. Darum wechselt ihre Spannung <strong>50-mal pro Sekunde</strong> hin und her. Generatoren mit mehr Magnetpolen, etwa in Wasserkraftwerken, drehen sich langsamer und liefern trotzdem dieselbe Frequenz: Die Netzfrequenz in Europa beträgt <strong>50 Hertz (Hz)</strong>. Solche Generatoren wandeln bis zu <strong>99 %</strong> der zugeführten Energie in elektrische Energie um.</p>
+  <div class="box tipp"><strong class="label">🕰️ Ein Generator verändert die Welt</strong><strong>Werner von Siemens</strong> baute <strong>1866</strong> einen Generator, der seinen <strong>Elektromagneten</strong> mit dem eigenen Strom versorgt (dynamoelektrisches Prinzip). Einen Dauermagneten braucht er dafür nicht. Damit ließen sich erstmals große Mengen elektrischer Energie billig erzeugen. Elektrisches Licht und Elektromotoren in Fabriken wurden möglich – ein Grundstein der zweiten industriellen Revolution.</div>
+  <div class="box link"><strong class="label">🔗 Generator im Windrad</strong>Wie der Generator in einer Windkraftanlage sitzt und angetrieben wird, steht auf der Seite <a href="../../technik/windenergie/#generator">Windenergie, Abschnitt 8</a>.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Generator besteht aus einem drehbaren <strong>Rotor</strong> mit Magnet und einem feststehenden <strong>Stator</strong> mit Spulen. Dreht sich der Magnet, ändert sich das Magnetfeld in den Spulen ständig – es wird eine <strong>Wechselspannung</strong> induziert. Der Generator wandelt Bewegungsenergie in elektrische Energie um.</div>
+
+  <h3>🎯 Übung: Was passiert mit der Spannung?</h3>
+  <p class="no-print">Wähle die passende Antwort. <span class="score" id="gs-score" aria-live="polite"></span></p>
+  <div id="gs" data-ue="choice">
+    <div class="sort-item" data-answer="wird größer" data-labels="wird größer|wird kleiner|wird null"><p>Die Turbine dreht den Rotor schneller.</p><div class="sort-btns no-print"></div><div class="sol">Schnellere Drehung – das Magnetfeld in den Spulen ändert sich schneller, die Spannung steigt.</div></div>
+    <div class="sort-item" data-answer="wird null" data-labels="wird größer|wird kleiner|wird null"><p>Der Antrieb stoppt, der Rotor steht still.</p><div class="sort-btns no-print"></div><div class="sol">Ohne Drehung ändert sich das Magnetfeld nicht – keine Induktion.</div></div>
+    <div class="sort-item" data-answer="wird kleiner" data-labels="wird größer|wird kleiner|wird null"><p>Die Spulen im Stator bekommen weniger Windungen.</p><div class="sort-btns no-print"></div><div class="sol">Weniger Windungen liefern eine kleinere Induktionsspannung.</div></div>
+    <div class="sort-item" data-answer="wird größer" data-labels="wird größer|wird kleiner|wird null"><p>Im Rotor dreht sich ein stärkerer Magnet.</p><div class="sort-btns no-print"></div><div class="sol">Ein stärkeres Magnetfeld ändert sich bei jeder Drehung stärker – mehr Spannung.</div></div>
+    <div class="sort-item" data-answer="wird kleiner" data-labels="wird größer|wird kleiner|wird null"><p>Du fährst mit dem Fahrrad langsamer, der Dynamo dreht sich langsamer.</p><div class="sort-btns no-print"></div><div class="sol">Langsamere Drehung – kleinere Spannung. Deshalb leuchtete früher das Licht beim langsamen Fahren schwächer.</div></div>
+    <div class="sort-item" data-answer="wird größer" data-labels="wird größer|wird kleiner|wird null"><p>Die Spulen bekommen doppelt so viele Windungen.</p><div class="sort-btns no-print"></div><div class="sol">Mehr Windungen – größere Induktionsspannung.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Lückentext Generator</h3>
+  <p class="no-print">Wähle die passenden Wörter. <span class="score" id="gw-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="gw" data-ue="gap">
+    Der feststehende Teil mit den Spulen heißt <span data-a="Stator" data-opts="Turbine|Rotor|Stator"></span>.
+    Der drehbare Teil mit dem Magneten heißt <span data-a="Rotor" data-opts="Stator|Welle|Rotor"></span>.
+    Weil Nord- und Südpol abwechselnd an der Spule vorbeikommen, entsteht <span data-a="Wechselspannung" data-opts="Wechselspannung|keine Spannung|Gleichspannung"></span>.
+    Dreht sich der Rotor 3000-mal pro Minute, ergibt das eine Frequenz von <span data-a="50 Hz" data-opts="3000 Hz|50 Hz|230 Hz"></span>.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="gw-check">Prüfen</button><button type="button" class="btn" id="gw-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 3 KRAFTWERK ============ -->
+<section id="kraftwerk">
+  <h2><span class="num">3</span> Das Kraftwerk im Blockschaltbild</h2>
+  <p>Ein Kraftwerk ist eine Kette von <strong>Energieumwandlern</strong>. Ein <strong>Blockschaltbild</strong> zeigt diese Kette: Jeder Kasten ist ein Bauteil, jeder Pfeil steht für die Energie, die weitergegeben wird. Wähle eine Kraftwerksart und tippe auf die Kästen.</p>
+  <div class="kw-btns no-print" id="kw-btns" role="group" aria-label="Kraftwerksart">
+    <button type="button" class="btn" data-kw="kohle" aria-pressed="true">Kohlekraftwerk</button>
+    <button type="button" class="btn" data-kw="kern" aria-pressed="false">Kernkraftwerk</button>
+    <button type="button" class="btn" data-kw="wasser" aria-pressed="false">Wasserkraftwerk</button>
+    <button type="button" class="btn" data-kw="wind" aria-pressed="false">Windkraftanlage</button>
+  </div>
+  <figure style="margin-top:0">
+    <svg viewBox="0 0 420 350" id="kw-svg" role="img" aria-label="Blockschaltbild eines Kraftwerks: Kästen für die Bauteile, Pfeile mit den Energieformen"></svg>
+    <figcaption id="kw-cap"></figcaption>
+  </figure>
+  <div class="info" id="kw-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf einen Kasten.</span></div>
+  <h3>Wärmekraftwerke: immer dasselbe Prinzip</h3>
+  <p>Kohle-, Gas- und Kernkraftwerke sind <strong>Wärmekraftwerke</strong>. Sie erhitzen Wasser zu Dampf mit hohem Druck. Der Dampf dreht die <strong>Turbine</strong>, die Turbine dreht den <strong>Generator</strong>. Danach wird der Dampf im <strong>Kondensator</strong> abgekühlt und wieder zu Wasser. Die Wärme, die dabei frei wird, geht über den <strong>Kühlturm</strong> oder einen Fluss an die Umgebung. Nur die Wärmequelle ist verschieden: Verbrennung von Kohle oder Gas – oder die Spaltung von Uran im Reaktor.</p>
+  <p>Wasser- und Windkraftwerke brauchen keinen Dampf: Wasser oder Wind treiben die Turbine bzw. den Rotor direkt an.</p>
+  <div class="box achtung"><strong class="label">⚠ Typischer Fehler</strong>Der Kühlturm erzeugt keinen Strom und der weiße Schleier darüber ist kein Rauch. Es ist <strong>Wasserdampf</strong>, der kondensiert – ähnlich wie dein Atem an einem kalten Tag.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Im Wärmekraftwerk gilt die Kette: <strong>Brennstoff → Kessel (Wärme) → Turbine (Bewegung) → Generator (elektrische Energie) → Transformator → Netz</strong>. Ein Blockschaltbild zeigt die Bauteile als Kästen und die Energieformen an den Pfeilen.</div>
+
+  <h3>🎯 Übung: Energiekette im Kohlekraftwerk</h3>
+  <p class="no-print">Bringe die Schritte mit ↑ und ↓ in die richtige Reihenfolge: oben der Anfang. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <ol class="order" id="ord" data-ue="order" data-start="2,5,0,4,1,3" data-hint="Nummeriere von 1 (Anfang) bis 6 (Ende).">
+    <li data-pos="1"><span>Kohle wird im Kessel verbrannt.</span></li>
+    <li data-pos="2"><span>Wasser verdampft zu heißem Dampf mit hohem Druck.</span></li>
+    <li data-pos="3"><span>Der Dampf strömt durch die Turbine und dreht sie.</span></li>
+    <li data-pos="4"><span>Die Welle dreht den Magneten im Generator.</span></li>
+    <li data-pos="5"><span>In den Spulen des Stators entsteht Wechselspannung.</span></li>
+    <li data-pos="6"><span>Der Transformator erhöht die Spannung für die Fernleitung.</span></li>
+  </ol>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ord-check">Prüfen</button></div>
+
+  <div class="zusammen">
+  <h3>🎯 Übung: Welche Energie wird zugeführt?</h3>
+  <p class="no-print">Wähle für jedes Kraftwerk die Energieform, die am Anfang der Kette steht. Nicht jede Form kommt vor. <span class="score" id="ef-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="ef" data-ue="table">
+    <tr><th>Kraftwerk</th><th>zugeführte Energie</th></tr>
+    <tr><td>Gaskraftwerk: Erdgas wird verbrannt.</td><td data-a="chemische Energie"></td></tr>
+    <tr><td>Speicherkraftwerk: Wasser strömt aus einem Stausee in den Bergen 300 m hinab zur Turbine.</td><td data-a="Lageenergie"></td></tr>
+    <tr><td>Im Reaktor wird Uran gespalten.</td><td data-a="Kernenergie"></td></tr>
+    <tr><td>Windkraftanlage: Luft strömt gegen die Rotorblätter.</td><td data-a="Bewegungsenergie"></td></tr>
+    <tr><td>Biomassekraftwerk: Holzreste werden verbrannt.</td><td data-a="chemische Energie"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ef-check">Prüfen</button><button type="button" class="btn" id="ef-solve">Lösung zeigen</button></div>
+  </div>
+</section>
+
+<!-- ============ 4 WIRKUNGSGRAD ============ -->
+<section id="wirkungsgrad">
+  <h2><span class="num">4</span> Energieflussdiagramm und Wirkungsgrad</h2>
+  <p>Kein Kraftwerk wandelt die ganze zugeführte Energie in elektrische Energie um. Ein großer Teil wird zu <strong>Wärme</strong>, die an die Umgebung geht. Ein <strong>Energieflussdiagramm</strong> zeigt das: Die <strong>Breite</strong> eines Pfeils steht für die Menge der Energie.</p>
+  <div class="anim" id="sk-box">
+    <div class="a-title">Energieflussdiagramm zum Ausprobieren</div>
+    <div class="kw-btns no-print" id="sk-btns" role="group" aria-label="Kraftwerksart">
+      <button type="button" class="btn" data-eta="39">Braunkohle</button>
+      <button type="button" class="btn" data-eta="44">Steinkohle</button>
+      <button type="button" class="btn" data-eta="57">Erdgas</button>
+      <button type="button" class="btn" data-eta="33">Kernkraft</button>
+      <button type="button" class="btn" data-eta="90">Wasserkraft</button>
+    </div>
+    <div class="ctl no-print"><label for="sk-eta">Wirkungsgrad</label><input type="range" id="sk-eta" min="10" max="95" step="1" value="40"><output id="sk-eta-o"></output></div>
+    <svg viewBox="0 0 420 250" id="sk-svg" role="img" aria-label="Energieflussdiagramm: links die zugeführte Energie, oben die elektrische Energie, unten die Abwärme. Die Breite der Pfeile entspricht der Energiemenge."></svg>
+    <p class="a-cap" id="sk-out" aria-live="polite"></p>
+  </div>
+  <h3>Der Wirkungsgrad η</h3>
+  <p>Der <strong>Wirkungsgrad</strong> η (sprich: „eta“) gibt an, welcher Anteil der zugeführten Energie als <strong>Nutzen</strong> herauskommt. Statt der Energien kannst du auch die Leistungen nehmen.</p>
+  <p class="big"><span class="f">η</span> = <span class="f">E</span><sub>nutz</sub> : <span class="f">E</span><sub>zu</sub> &nbsp; bzw. &nbsp; <span class="f">η</span> = <span class="f">P</span><sub>ab</sub> : <span class="f">P</span><sub>zu</sub></p>
+  <div class="table-wrap">
+  <table class="tbl-small" style="max-width:34rem">
+    <tr><th colspan="2">Beispiel: Steinkohlekraftwerk</th></tr>
+    <tr><td>Gegeben</td><td><span class="f">P</span><sub>zu</sub> = 1000 MW (chemische Energie der Kohle pro Sekunde), <span class="f">P</span><sub>ab</sub> = 440 MW elektrisch</td></tr>
+    <tr><td>Gesucht</td><td>Wirkungsgrad <span class="f">η</span></td></tr>
+    <tr><td>Lösung</td><td><span class="f">η</span> = 440 MW : 1000 MW = 0,44 = 44 %</td></tr>
+    <tr><td>Antwort</td><td>Das Kraftwerk hat einen Wirkungsgrad von 44 %. 560 MW gehen als Abwärme an die Umgebung.</td></tr>
+  </table>
+  </div>
+  <h3>Typische Wirkungsgrade</h3>
+  <div class="table-wrap">
+  <table class="tbl-small" style="max-width:40rem">
+    <tr><th>Kraftwerk</th><th>Wirkungsgrad (gerundet)</th></tr>
+    <tr><td>Braunkohlekraftwerk</td><td>rund 39 % <span class="gg">(Durchschnitt in Deutschland 2024)</span></td></tr>
+    <tr><td>Steinkohlekraftwerk</td><td>rund 44 % <span class="gg">(Durchschnitt 2024)</span></td></tr>
+    <tr><td>Erdgaskraftwerk</td><td>rund 57 % <span class="gg">(Durchschnitt 2024; moderne Gas-und-Dampf-Kraftwerke um 60 %)</span></td></tr>
+    <tr><td>Kernkraftwerk</td><td>rund 33 bis 35 %</td></tr>
+    <tr><td>Wasserkraftwerk</td><td>bis etwa 90 %</td></tr>
+    <tr><td>Windkraftanlage</td><td>etwa 40 bis 50 % der Leistung des Windes (→ <a href="../../technik/windenergie/#wirkungsgrad">Windenergie</a>)</td></tr>
+  </table>
+  </div>
+  <p class="gg">Kohle und Erdgas: Durchschnitt aller deutschen Kraftwerke laut Umweltbundesamt, nur Strom. Übrige Werte: gerundete Lehrbuchwerte (Quellen unten).</p>
+  <div class="box tipp"><strong class="label">💡 Geht die Energie verloren?</strong>Nein – Energie kann weder entstehen noch verschwinden (<strong>Energieerhaltung</strong>). Die Abwärme ist noch da, aber als lauwarme Luft oder lauwarmes Flusswasser kann man sie kaum noch nutzen. Man sagt: Die Energie wird <strong>entwertet</strong>.</div>
+  <h3>Wie lässt sich die Energie besser nutzen?</h3>
+  <div class="grid">
+    <div class="card"><h4>🏠 Kraft-Wärme-Kopplung</h4><p>Die Abwärme heizt über <strong>Fernwärme</strong> Wohnungen, statt sie über den Kühlturm abzugeben. So wird ein viel größerer Teil des Brennstoffs genutzt.</p></div>
+    <div class="card"><h4>🔁 Gas und Dampf</h4><p>Im <strong>GuD-Kraftwerk</strong> treiben die heißen Abgase einer Gasturbine zusätzlich eine Dampfturbine an. So erreicht es etwa 60 %.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der <strong>Wirkungsgrad</strong> ist das Verhältnis von nutzbarer zu zugeführter Energie: <span class="f">η</span> = <span class="f">E</span><sub>nutz</sub> : <span class="f">E</span><sub>zu</sub>. Er ist immer kleiner als 100 %. Im Energieflussdiagramm zeigt die Pfeilbreite die Energiemenge. Kohle- und Kernkraftwerke geben mehr als die Hälfte der Energie als Abwärme ab, moderne Gaskraftwerke etwas weniger.</div>
+
+  <h3>🎯 Übung: Rechnen mit dem Wirkungsgrad</h3>
+  <p class="no-print">Trage das Ergebnis ein (Komma erlaubt). <span class="score" id="wg-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="wg" data-ue="num">
+    <tr><th>Aufgabe</th><th>Ergebnis</th></tr>
+    <tr><td>Einem Kraftwerk werden 2500 MW zugeführt, es gibt 1000 MW elektrisch ab. Wirkungsgrad in Prozent?</td><td data-num="40"><input type="text" inputmode="decimal" aria-label="Wirkungsgrad in Prozent"></td></tr>
+    <tr><td>Wie viel MW gibt das Kraftwerk aus Aufgabe 1 als Abwärme ab?</td><td data-num="1500"><input type="text" inputmode="decimal" aria-label="Abwärme in MW"></td></tr>
+    <tr><td>Ein Erdgaskraftwerk mit 57 % Wirkungsgrad bekommt 1000 MW zugeführt. Elektrische Leistung in MW?</td><td data-num="570"><input type="text" inputmode="decimal" aria-label="elektrische Leistung in MW"></td></tr>
+    <tr><td>Ein Wasserkraftwerk bekommt 50 MW zugeführt und gibt 45 MW elektrisch ab. Wirkungsgrad in Prozent?</td><td data-num="90"><input type="text" inputmode="decimal" aria-label="Wirkungsgrad des Wasserkraftwerks"></td></tr>
+    <tr><td>🔥 Ein Kernkraftwerk liefert 1400 MW elektrisch bei 35 % Wirkungsgrad. Wie viel MW werden zugeführt?</td><td data-num="4000"><input type="text" inputmode="decimal" aria-label="zugeführte Leistung in MW"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="wg-check">Prüfen</button><button type="button" class="btn" id="wg-solve">Lösung zeigen</button></div>
+
+  <h3>🎯 Übung: Energieflussdiagramme lesen</h3>
+  <p class="no-print">Richtig oder falsch? <span class="score" id="fd-score" aria-live="polite"></span></p>
+  <div id="fd" data-ue="choice">
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Im Energieflussdiagramm eines Kraftwerks ist der Pfeil der zugeführten Energie immer der breiteste.</p><div class="sort-btns no-print"></div><div class="sol">Richtig: Nutzen und Abwärme zusammen sind genauso viel wie die zugeführte Energie – jeder Teilpfeil ist schmaler.</div></div>
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Bei einem Wirkungsgrad von 40 % werden 60 % der zugeführten Energie zu Abwärme.</p><div class="sort-btns no-print"></div><div class="sol">Richtig: 100 % − 40 % = 60 %.</div></div>
+    <div class="sort-item" data-answer="falsch" data-labels="richtig|falsch"><p>Die Abwärme eines Kraftwerks ist vernichtete Energie.</p><div class="sort-btns no-print"></div><div class="sol">Falsch: Energie bleibt erhalten. Sie wird nur entwertet – als Wärme in der Umgebung ist sie kaum noch nutzbar.</div></div>
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Mit Fernwärme wird ein Teil der Abwärme zum Heizen genutzt.</p><div class="sort-btns no-print"></div><div class="sol">Richtig: Das ist Kraft-Wärme-Kopplung.</div></div>
+    <div class="sort-item" data-answer="falsch" data-labels="richtig|falsch"><p>Mit besserer Technik lässt sich ein Kraftwerk mit 100 % Wirkungsgrad bauen.</p><div class="sort-btns no-print"></div><div class="sol">Falsch: Bei jeder Umwandlung wird ein Teil der Energie zu Wärme, etwa durch Reibung.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 HOCHSPANNUNG ============ -->
+<section id="netz">
+  <h2><span class="num">5</span> Fernübertragung: Warum Hochspannung?</h2>
+  <p>Große Kraftwerke und Windparks stehen oft weit weg von den Städten. Die elektrische Energie reist über das <strong>Stromnetz</strong> zu dir – auf mehreren <strong>Spannungsebenen</strong>. Zwischen den Ebenen sitzen <strong>Transformatoren</strong> in Umspannwerken.</p>
+  <figure>
+    <svg viewBox="0 0 420 215" id="nz-svg" role="img" aria-label="Weg vom Kraftwerk zur Steckdose: Transformator herauf auf 380 Kilovolt, dann über Umspannwerke herunter auf 110 Kilovolt, 20 Kilovolt und 230 Volt im Haus.">
+      <text x="6" y="14" font-size="10" class="mut">Spannung</text>
+      <line x1="40" y1="20" x2="40" y2="200" stroke="var(--muted)" stroke-width="1"/>
+      <text x="36" y="46" font-size="10" text-anchor="end">380 kV</text>
+      <text x="36" y="96" font-size="10" text-anchor="end">110 kV</text>
+      <text x="36" y="146" font-size="10" text-anchor="end">20 kV</text>
+      <text x="36" y="191" font-size="10" text-anchor="end">230 V</text>
+      <g data-part="kw"><rect x="46" y="126" width="44" height="40" rx="5" fill="var(--fuel-soft)" stroke="var(--fuel)" stroke-width="2"/><text x="68" y="144" font-size="10" text-anchor="middle" font-weight="700">Kraft-</text><text x="68" y="156" font-size="10" text-anchor="middle" font-weight="700">werk</text></g>
+      <g data-part="uw1"><path d="M68 126 V42 H96" fill="none" stroke="var(--accent)" stroke-width="3"/><rect x="58" y="78" width="20" height="20" rx="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="68" y="92" font-size="10" text-anchor="middle" font-weight="700" class="acc">↑</text></g>
+      <g data-part="hoe"><path d="M96 42 H218" stroke="var(--accent)" stroke-width="5"/><text x="157" y="32" font-size="10" text-anchor="middle" font-weight="700">Höchstspannung</text><text x="157" y="58" font-size="10" text-anchor="middle" class="mut">weite Strecken</text></g>
+      <g data-part="uw2"><path d="M218 42 V92" stroke="var(--accent)" stroke-width="3"/><rect x="208" y="47" width="20" height="20" rx="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="218" y="61" font-size="10" text-anchor="middle" font-weight="700" class="acc">↓</text></g>
+      <g data-part="hoch"><path d="M218 92 H292" stroke="var(--accent)" stroke-width="4"/><text x="257" y="84" font-size="10" text-anchor="middle" font-weight="700">Hochspannung</text><text x="255" y="108" font-size="10" text-anchor="middle" class="mut">Regionen</text></g>
+      <g data-part="uw3"><path d="M292 92 V142" stroke="var(--accent)" stroke-width="3"/><rect x="282" y="97" width="20" height="20" rx="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="292" y="111" font-size="10" text-anchor="middle" font-weight="700" class="acc">↓</text></g>
+      <g data-part="mittel"><path d="M292 142 H352" stroke="var(--accent)" stroke-width="3"/><text x="298" y="134" font-size="10" font-weight="700">Mittelspannung</text><text x="322" y="158" font-size="10" text-anchor="middle" class="mut">Orte</text></g>
+      <g data-part="ort"><path d="M352 142 V187" stroke="var(--accent)" stroke-width="3"/><rect x="342" y="154" width="20" height="20" rx="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="352" y="168" font-size="10" text-anchor="middle" font-weight="700" class="acc">↓</text></g>
+      <g data-part="nieder"><path d="M352 187 H386" stroke="var(--accent)" stroke-width="2"/><path d="M386 196 V180 L398 170 L410 180 V196 Z" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/><text x="398" y="210" font-size="10" text-anchor="middle" class="mut">Haus</text></g>
+    </svg>
+    <figcaption>Vereinfachter Weg der Energie. Tippe auf eine Leitung oder ein Umspannwerk (↑ herauf, ↓ herunter). Die Strichstärke soll nur die Ebene zeigen.</figcaption>
+  </figure>
+  <div class="info" id="nz-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf einen Teil des Netzes.</span></div>
+  <h3>Der Grund: Wärme in der Leitung</h3>
+  <p>Jede Leitung hat einen <strong>Widerstand</strong> <span class="f">R</span>. Fließt Strom, wird sie warm – diese Energie kommt nie beim Kunden an. Die Verlustleistung hängt von der <strong>Stromstärke</strong> ab, und zwar im Quadrat:</p>
+  <p class="big"><span class="f">P</span><sub>V</sub> = <span class="f">I</span>² · <span class="f">R</span></p>
+  <p>Die übertragene Leistung ist <span class="f">P</span> = <span class="f">U</span> · <span class="f">I</span>. Für dieselbe Leistung reicht bei <strong>hoher Spannung</strong> eine <strong>kleine Stromstärke</strong>. Doppelte Spannung bedeutet halbe Stromstärke – und nur noch <strong>ein Viertel</strong> der Verluste (½ · ½ = ¼). Probiere es aus:</p>
+  <div class="anim" id="lv-box">
+    <div class="a-title">Rechner: Leitungsverluste</div>
+    <div class="ctl"><label for="lv-p">Leistung <span class="f">P</span></label><input type="range" id="lv-p" min="10" max="100" step="10" value="50"><output id="lv-p-o"></output></div>
+    <div class="ctl"><label for="lv-u">Spannung <span class="f">U</span></label><input type="range" id="lv-u" min="0" max="4" step="1" value="2"><output id="lv-u-o"></output></div>
+    <div class="readout" aria-live="polite"><span id="lv-i"></span><span id="lv-v"></span><span id="lv-a"></span></div>
+    <p class="a-cap" id="lv-out" aria-live="polite"></p>
+    <svg viewBox="0 0 420 150" id="lv-svg" role="img" aria-label="Balken: Anteil der Leitungsverluste an der übertragenen Leistung für fünf Spannungen"></svg>
+    <p class="gg">Beispielleitung mit <span class="f">R</span> = 4 Ω, vereinfacht gerechnet mit <span class="f">P</span> = <span class="f">U</span> · <span class="f">I</span> und <span class="f">P</span><sub>V</sub> = <span class="f">I</span>² · <span class="f">R</span>. Echte Netze arbeiten mit Drehstrom, das Prinzip bleibt gleich.</p>
+  </div>
+  <p>Damit die Spannung herauf- und heruntergesetzt werden kann, braucht man <strong>Transformatoren</strong>. Wie man ihre Windungszahlen berechnet, steht auf der Seite <a href="../elektrizitaet/#trafo">Elektrizität, Abschnitt 7</a>. Trotz Hochspannung gehen im deutschen Stromnetz rund <strong>5 %</strong> der Energie als Wärme verloren (2025: etwa 27 von 517 Milliarden Kilowattstunden).</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Elektrische Energie wird mit <strong>Hochspannung</strong> übertragen. Bei gleicher Leistung ist dann die <strong>Stromstärke klein</strong>, und die Leitungen erwärmen sich wenig: <span class="f">P</span><sub>V</sub> = <span class="f">I</span>² · <span class="f">R</span>. Doppelte Spannung – ein Viertel der Verluste.</div>
+
+  <div class="zusammen">
+  <h3>🎯 Übung: Verluste berechnen</h3>
+  <p>Eine Leitung mit <span class="f">R</span> = 4 Ω soll eine Leistung von <strong>44 MW</strong> übertragen. <span class="gg">(1 MW = 1 000 000 W, 1 kV = 1000 V, 1 kW = 1000 W)</span></p>
+  <p class="no-print">Trage das Ergebnis ein. <span class="score" id="hs-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="hs" data-ue="num">
+    <tr><th>Aufgabe</th><th>Ergebnis</th></tr>
+    <tr><td>Stromstärke in A bei 220 kV</td><td data-num="200"><input type="text" inputmode="decimal" aria-label="Stromstärke bei 220 kV"></td></tr>
+    <tr><td>Verlustleistung in kW bei 220 kV</td><td data-num="160"><input type="text" inputmode="decimal" aria-label="Verlustleistung bei 220 kV"></td></tr>
+    <tr><td>Stromstärke in A bei 110 kV</td><td data-num="400"><input type="text" inputmode="decimal" aria-label="Stromstärke bei 110 kV"></td></tr>
+    <tr><td>Verlustleistung in kW bei 110 kV</td><td data-num="640"><input type="text" inputmode="decimal" aria-label="Verlustleistung bei 110 kV"></td></tr>
+    <tr><td>Wievielmal so groß ist der Verlust bei 110 kV wie bei 220 kV?</td><td data-num="4"><input type="text" inputmode="decimal" aria-label="Faktor der Verluste"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="hs-check">Prüfen</button><button type="button" class="btn" id="hs-solve">Lösung zeigen</button></div>
+  </div>
+
+  <h3>🎯 Übung: Welche Spannungsebene?</h3>
+  <p class="no-print">Wähle die passende Spannung. <span class="score" id="ns-score" aria-live="polite"></span></p>
+  <div id="ns" data-ue="choice">
+    <div class="sort-item" data-answer="230 V" data-labels="380 kV|110 kV|20 kV|230 V"><p>die Steckdose im Kinderzimmer</p><div class="sort-btns no-print"></div><div class="sol">Im Haus liegen 230 V an der Steckdose.</div></div>
+    <div class="sort-item" data-answer="380 kV" data-labels="380 kV|110 kV|20 kV|230 V"><p>eine Leitung quer durch Deutschland von der Nordsee nach Bayern</p><div class="sort-btns no-print"></div><div class="sol">Weite Strecken laufen über die Höchstspannung – je höher die Spannung, desto kleiner die Verluste.</div></div>
+    <div class="sort-item" data-answer="20 kV" data-labels="380 kV|110 kV|20 kV|230 V"><p>die Leitung, die mehrere Dörfer mit ihren Ortsnetz-Transformatoren verbindet</p><div class="sort-btns no-print"></div><div class="sol">Mittelspannung (10 bis 35 kV, oft 20 kV) versorgt Ortschaften und Stadtteile.</div></div>
+    <div class="sort-item" data-answer="110 kV" data-labels="380 kV|110 kV|20 kV|230 V"><p>die Überlandleitung, die eine kleinere Stadt und einen großen Industriebetrieb versorgt</p><div class="sort-btns no-print"></div><div class="sol">Hochspannung mit 110 kV versorgt kleinere Städte und große Betriebe.</div></div>
+    <div class="sort-item" data-answer="230 V" data-labels="380 kV|110 kV|20 kV|230 V"><p>der Kühlschrank in der Küche</p><div class="sort-btns no-print"></div><div class="sol">Haushaltsgeräte laufen mit 230 V.</div></div>
+    <div class="sort-item" data-answer="380 kV" data-labels="380 kV|110 kV|20 kV|230 V"><p>die Leitung, die ein Großkraftwerk ins überregionale Netz einspeist</p><div class="sort-btns no-print"></div><div class="sol">Großkraftwerke speisen in die Höchstspannung ein.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 VERGLEICH ============ -->
+<section id="vergleich">
+  <h2><span class="num">6</span> Kraftwerke vergleichen und bewerten</h2>
+  <p>Welches Kraftwerk ist „das beste“? Das hängt davon ab, worauf du achtest. Vergleiche deshalb mit festen <strong>Kriterien</strong> – zum Beispiel diesen:</p>
+  <div class="grid">
+    <div class="card"><h4>♻️ Energieträger</h4><p>Ist er <strong>erneuerbar</strong> (Wind, Wasser) oder geht er irgendwann zu Ende (Kohle, Erdgas, Uran)?</p></div>
+    <div class="card"><h4>🌡️ Klima</h4><p>Wie viel <strong>Treibhausgas</strong> entsteht pro Kilowattstunde – über Bau, Betrieb und Abriss gerechnet? Man rechnet es in <strong>CO₂-Äquivalente</strong> um.</p></div>
+    <div class="card"><h4>🕹️ Verfügbarkeit</h4><p>Liefert das Kraftwerk Strom, <strong>wann man ihn braucht</strong>, oder hängt es vom Wetter ab?</p></div>
+    <div class="card"><h4>⚠️ Folgen für Mensch und Natur</h4><p>Abgase, Tagebau, radioaktiver Abfall, Eingriffe in Flüsse und Landschaft.</p></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 420 175" id="co2-svg" role="img" aria-label="Balkendiagramm: Treibhausgase pro Kilowattstunde über die ganze Lebensdauer. Kohle 820 Gramm, Erdgas 490, Wasserkraft 24, Kernkraft 12, Wind 11.">
+      <text x="10" y="14" font-size="11" font-weight="700">CO₂-Äquivalente pro Kilowattstunde (Gramm, Lebenszyklus)</text>
+      <text x="96" y="40" font-size="11" text-anchor="end">Kohle</text><rect x="102" y="28" width="246" height="16" rx="3" fill="var(--fuel)"/><text x="354" y="40" font-size="11" font-weight="700">820</text>
+      <text x="96" y="68" font-size="11" text-anchor="end">Erdgas (GuD)</text><rect x="102" y="56" width="147" height="16" rx="3" fill="var(--fuel)"/><text x="255" y="68" font-size="11" font-weight="700">490</text>
+      <text x="96" y="96" font-size="11" text-anchor="end">Wasserkraft</text><rect x="102" y="84" width="7.2" height="16" rx="2" fill="var(--blue)"/><text x="115" y="96" font-size="11" font-weight="700">24</text>
+      <text x="96" y="124" font-size="11" text-anchor="end">Kernkraft</text><rect x="102" y="112" width="3.6" height="16" rx="1" fill="var(--violet)"/><text x="111" y="124" font-size="11" font-weight="700">12</text>
+      <text x="96" y="152" font-size="11" text-anchor="end">Wind (Land)</text><rect x="102" y="140" width="3.3" height="16" rx="1" fill="var(--green)"/><text x="111" y="152" font-size="11" font-weight="700">11</text>
+      <text x="410" y="170" font-size="10" text-anchor="end" class="mut">typische Werte (Median) nach Weltklimarat (IPCC) 2014</text>
+    </svg>
+    <figcaption>Auch Wind- und Wasserkraftwerke verursachen etwas CO₂ – beim Bau aus Stahl und Beton. Im Betrieb stoßen sie keins aus.</figcaption>
+  </figure>
+  <div class="table-wrap">
+  <table class="tbl-small">
+    <tr><th>Kriterium</th><th>Braunkohle</th><th>Erdgas</th><th>Kernkraft</th><th>Wasserkraft</th><th>Wind</th></tr>
+    <tr><td>Energieträger erneuerbar?</td><td>nein</td><td>nein</td><td>nein (Uran)</td><td>ja</td><td>ja</td></tr>
+    <tr><td>CO₂</td><td>sehr viel</td><td>viel</td><td>sehr wenig</td><td>sehr wenig</td><td>sehr wenig</td></tr>
+    <tr><td>Strom nach Bedarf?</td><td>ja, aber träge</td><td>ja, schnell regelbar</td><td>ja, Dauerbetrieb</td><td>Speicherkraftwerk ja</td><td>nein, wetterabhängig</td></tr>
+    <tr><td>Wirkungsgrad</td><td>rund 39 %</td><td>rund 57 %</td><td>rund 33–35 %</td><td>bis etwa 90 %</td><td>etwa 40–50 %</td></tr>
+    <tr><td>Folgen</td><td>Tagebau, Dörfer müssen umziehen, Abgase</td><td>Abgase, Gasförderung</td><td>radioaktiver Abfall, Unfallrisiko</td><td>Eingriff in Flüsse, Fische</td><td>Landschaftsbild, Lärm, Gefahr für Vögel</td></tr>
+  </table>
+  </div>
+  <h3>Elektrische Energie verändert die Gesellschaft</h3>
+  <ul class="timeline">
+    <li><b>1831</b> – Michael Faraday entdeckt die elektromagnetische Induktion.</li>
+    <li><b>1866</b> – Werner von Siemens baut einen Generator nach dem dynamoelektrischen Prinzip. Elektrische Energie wird billig, Fabriken und Städte werden elektrifiziert.</li>
+    <li><b>1891</b> – Zum ersten Mal wird Drehstrom mit Hochspannung über eine weite Strecke übertragen: rund 176 km von Lauffen am Neckar nach Frankfurt am Main. Das ebnet den Weg für das heutige Wechselstromnetz.</li>
+    <li><b>2023</b> – Am 15. April gehen die letzten drei Kernkraftwerke in Deutschland vom Netz (Atomausstieg).</li>
+    <li><b>bis 2038</b> – Laut Gesetz soll in Deutschland spätestens dann kein Strom mehr aus Kohle erzeugt werden (Kohleausstieg).</li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So bewertest du</strong>1. Kriterien festlegen. 2. Kraftwerke für jedes Kriterium vergleichen. 3. Abwägen: Welches Kriterium ist dir am wichtigsten? 4. Urteil mit Begründung formulieren – zum Beispiel: „Windkraft ist klimafreundlich, braucht aber Speicher oder andere Kraftwerke für windstille Tage.“</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Kraftwerke vergleicht man nach Kriterien wie <strong>Erneuerbarkeit, CO₂-Ausstoß, Verfügbarkeit, Wirkungsgrad und Folgen für Mensch und Natur</strong>. Kein Kraftwerk ist in allem am besten – eine Bewertung braucht eine Begründung.</div>
+
+  <h3>🎯 Übung: Welches Kraftwerk passt?</h3>
+  <p class="no-print">Wähle das Kraftwerk, auf das die Aussage zutrifft. <span class="score" id="kv-score" aria-live="polite"></span></p>
+  <div id="kv" data-ue="choice">
+    <div class="sort-item" data-answer="Kernkraft" data-labels="Braunkohle|Erdgas|Kernkraft|Wasserkraft|Wind"><p>Es hinterlässt Abfall, der viele tausend Jahre sicher gelagert werden muss.</p><div class="sort-btns no-print"></div><div class="sol">Abgebrannte Brennelemente aus Kernkraftwerken strahlen sehr lange.</div></div>
+    <div class="sort-item" data-answer="Braunkohle" data-labels="Braunkohle|Erdgas|Kernkraft|Wasserkraft|Wind"><p>Von diesen fünf stößt es pro Kilowattstunde am meisten CO₂ aus.</p><div class="sort-btns no-print"></div><div class="sol">Kohle liegt mit Abstand vorn – Braunkohle hat zudem den kleinsten Wirkungsgrad der fossilen Kraftwerke.</div></div>
+    <div class="sort-item" data-answer="Wind" data-labels="Braunkohle|Erdgas|Kernkraft|Wasserkraft|Wind"><p>An ruhigen Tagen ohne Luftbewegung liefert es keinen Strom.</p><div class="sort-btns no-print"></div><div class="sol">Windkraftanlagen sind wetterabhängig.</div></div>
+    <div class="sort-item" data-answer="Wasserkraft" data-labels="Braunkohle|Erdgas|Kernkraft|Wasserkraft|Wind"><p>Es hat von allen fünf den größten Wirkungsgrad.</p><div class="sort-btns no-print"></div><div class="sol">Wasserkraftwerke erreichen bis etwa 90 %.</div></div>
+    <div class="sort-item" data-answer="Braunkohle" data-labels="Braunkohle|Erdgas|Kernkraft|Wasserkraft|Wind"><p>Für den Abbau des Brennstoffs im Tagebau mussten ganze Dörfer umziehen.</p><div class="sort-btns no-print"></div><div class="sol">Braunkohle wird in riesigen Tagebauen abgebaut – auch in Sachsen-Anhalt.</div></div>
+    <div class="sort-item" data-answer="Erdgas" data-labels="Braunkohle|Erdgas|Kernkraft|Wasserkraft|Wind"><p>Es verbrennt einen fossilen Brennstoff, lässt sich aber schnell hoch- und herunterfahren.</p><div class="sort-btns no-print"></div><div class="sol">Gaskraftwerke springen schnell ein, wenn Wind fehlt – sie stoßen aber CO₂ aus.</div></div>
+  </div>
+</section>
+
+<!-- ============ TEST-TRAINING ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Test-Training: Elektrische Energie</h2>
+  <p>Antworte erst selbst auf Papier, dann klappe die Lösung auf.</p>
+
+  <details><summary>1. Erkläre, wie ein Fahrraddynamo eine Spannung erzeugt.</summary>
+    <div class="loesung">Das Rad dreht über ein Reibrädchen einen <strong>Magneten</strong> im Dynamo. Dadurch ändert sich das <strong>Magnetfeld in der Spule</strong> ständig, und es wird eine Spannung <strong>induziert</strong>. Weil Nord- und Südpol abwechselnd vorbeikommen, ist es eine Wechselspannung.</div></details>
+
+  <details><summary>2. Zeichne das Blockschaltbild eines Kernkraftwerks und schreibe die Energieformen an die Pfeile.</summary>
+    <div class="loesung">Uran (<strong>Kernenergie</strong>) → Reaktor → <strong>thermische Energie</strong> (Dampf) → Turbine → <strong>Rotationsenergie</strong> → Generator → <strong>elektrische Energie</strong> → Transformator → Netz. Vom Kondensator geht Abwärme über den Kühlturm an die Umgebung.</div></details>
+
+  <details><summary>3. Einem Kraftwerk werden 1800 MW zugeführt. Sein Wirkungsgrad beträgt 45 %. Berechne die elektrische Leistung und die Abwärme.</summary>
+    <div class="loesung"><span class="f">P</span><sub>ab</sub> = 0,45 · 1800 MW = <strong>810 MW</strong>. Abwärme: 1800 MW − 810 MW = <strong>990 MW</strong>.</div></details>
+
+  <details><summary>4. Warum haben Kohlekraftwerke einen Kühlturm?</summary>
+    <div class="loesung">Der Dampf aus der Turbine muss im Kondensator wieder zu Wasser werden, damit er erneut erhitzt werden kann. Dabei wird viel Wärme frei. Der Kühlturm gibt diese <strong>Abwärme</strong> an die Luft ab.</div></details>
+
+  <details><summary>5. Die Spannung einer Leitung wird bei gleicher Leistung verzehnfacht. Wie ändern sich Stromstärke und Leitungsverluste?</summary>
+    <div class="loesung">Wegen <span class="f">P</span> = <span class="f">U</span> · <span class="f">I</span> sinkt die Stromstärke auf <strong>ein Zehntel</strong>. Die Verluste <span class="f">P</span><sub>V</sub> = <span class="f">I</span>² · <span class="f">R</span> sinken auf <strong>ein Hundertstel</strong> (⅒ · ⅒).</div></details>
+
+  <details><summary>6. Vergleiche ein Braunkohlekraftwerk und eine Windkraftanlage nach zwei Kriterien und bewerte.</summary>
+    <div class="loesung">z. B. <strong>Klima</strong>: Braunkohle stößt sehr viel CO₂ aus, Wind fast keins. <strong>Verfügbarkeit</strong>: Das Kohlekraftwerk liefert jederzeit Strom, die Windkraftanlage nur bei Wind. Bewertung: Für den Klimaschutz ist Windkraft besser; damit die Versorgung sicher bleibt, braucht sie aber Speicher oder schnell regelbare Kraftwerke als Ergänzung.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, wann in einer Spule eine Induktionsspannung entsteht.</label></li>
+    <li><label><input type="checkbox"> Ich kenne drei Möglichkeiten, die Induktionsspannung zu vergrößern.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Aufbau eines Generators beschreiben (Rotor, Stator, Welle).</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, warum ein Generator Wechselspannung erzeugt.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Blockschaltbild eines Wärmekraftwerks zeichnen und die Energieformen benennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann ein Energieflussdiagramm erläutern.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit η = E<sub>nutz</sub> : E<sub>zu</sub> rechnen und kenne typische Wirkungsgrade.</label></li>
+    <li><label><input type="checkbox"> Ich kann begründen, warum man Hochspannung für den Transport nutzt.</label></li>
+    <li><label><input type="checkbox"> Ich kann Leitungsverluste mit P<sub>V</sub> = I² · R berechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Kraftwerke nach Kriterien vergleichen und meine Bewertung begründen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 12.12.2026. Erklärungen vereinfacht formuliert. Werte gerundet; Rechenbeispiele mit Beispielwerten.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Physik Sachsen-Anhalt, Stand 01.08.2019, Kompetenzschwerpunkt „Bereitstellung und Übertragung elektrischer Energie untersuchen und vergleichen“ (S. 27; Realschulzweig S. 20): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_physik_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Umweltbundesamt: Durchschnittlicher Brutto-Wirkungsgrad des eingesetzten fossilen Kraftwerksparks, 2024: Braunkohle 38,9 %, Steinkohle 44,1 %, Erdgas 56,6 % (Stand 09/2025): <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/7_abb_durchschn-bruttowirkungsgrad-foss-kraftwerkspark_2025-12-18.pdf">umweltbundesamt.de (PDF)</a>; Kraft-Wärme-Kopplung: <a href="https://www.umweltbundesamt.de/daten/energie/konventionelle-kraftwerke-erneuerbare-energien">umweltbundesamt.de</a></li>
+    <li>BDEW: Stromerzeugung und -verbrauch in Deutschland 1991–2025 (Netzverluste 27,3 Mrd. kWh, Bruttostromverbrauch 517,2 Mrd. kWh, 2025 vorläufig; Anteil selbst berechnet): <a href="https://www.bdew.de/media/documents/20260728_D_Stromerzeugung1991_2025.pdf">bdew.de (PDF)</a>; Netzverluste durch Erwärmung der Leitungen: <a href="https://www.bundesregierung.de/breg-de/aktuelles/bruttostromverbrauch-614790">bundesregierung.de</a></li>
+    <li>IPCC 2014, Lebenszyklus-Emissionen (Mediane: Kohle 820, Erdgas GuD 490, Wasserkraft 24, Kernkraft 12, Wind an Land 11 g CO₂-Äquivalent pro kWh), zitiert nach <a href="https://en.wikipedia.org/wiki/Life-cycle_greenhouse_gas_emissions_of_energy_sources">Wikipedia (englisch)</a></li>
+    <li>Wikipedia (Zweitquelle): <a href="https://de.wikipedia.org/wiki/Kraftwerk">Kraftwerk</a> (Wirkungsgrade Kern ≈ 35 %, Wasser ≈ 90 %, Wind ≈ 50 %, GuD ≈ 60 %), <a href="https://de.wikipedia.org/wiki/Turbogenerator">Turbogenerator</a> (bis 99 %, 3000 min⁻¹ bei 50 Hz, Generatorspannung 6,3 bis 27 kV), <a href="https://de.wikipedia.org/wiki/Elektrischer_Generator">Elektrischer Generator</a> (Stator und Rotor), <a href="https://de.wikipedia.org/wiki/Stromnetz">Stromnetz</a> (Spannungsebenen, 50 Hz), <a href="https://de.wikipedia.org/wiki/Hochspannung">Hochspannung</a> (Aufgaben der Ebenen), <a href="https://de.wikipedia.org/wiki/Elektromagnetische_Induktion">Elektromagnetische Induktion</a> (Faraday 1831), <a href="https://de.wikipedia.org/wiki/Werner_von_Siemens">Werner von Siemens</a> (Generator 1866), <a href="https://de.wikipedia.org/wiki/Drehstromübertragung_Lauffen–Frankfurt">Drehstromübertragung Lauffen–Frankfurt</a> (1891, 176 km), <a href="https://de.wikipedia.org/wiki/Atomausstieg">Atomausstieg</a> (15.04.2023), <a href="https://de.wikipedia.org/wiki/Kohleausstieg_in_Deutschland">Kohleausstieg in Deutschland</a> (bis 2038)</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Physik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function de(x, d) { // number -> German string with up to d decimals
+    var s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    s = s.replace(".", ",");
+    var p = s.split(","); if (p[0].replace("-", "").length > 4) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    return p.join(",");
+  }
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var x = parseFloat(String(v).trim().replace(/\s/g, "").replace(",", ".")); return isFinite(x) ? x : NaN; }
+  function f1(x) { return x.toFixed(1); }
+
+  // ---------- Generic: choice buttons (sort / true-false) ----------
+  function choice(container, scoreEl) {
+    var items = container.querySelectorAll(".sort-item");
+    function upd() {
+      if (!scoreEl) return;
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      scoreEl.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = it.querySelector(".sort-btns");
+      it.dataset.labels.split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  // ---------- Generic: select fill-in (table cells, inline gaps) ----------
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function selectFill(root, optsFor, scoreEl, checkBtn, solveBtn) {
+    var cells = Array.prototype.slice.call(root.querySelectorAll("[data-a]"));
+    cells.forEach(function (c) {
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Auswahl");
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "– wählen –"; sel.appendChild(o0);
+      optsFor(c).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.a;
+      c.appendChild(sel); c.appendChild(ans);
+      sel.addEventListener("change", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) { var ok = c.querySelector("select").value === c.dataset.a; c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++; });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+
+  // ---------- Generic: numeric fill-in ----------
+  function numFill(root, scoreEl, checkBtn, solveBtn) {
+    var cells = root.querySelectorAll("td[data-num]");
+    cells.forEach(function (c) {
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.num.replace(".", ",");
+      c.appendChild(ans);
+      c.querySelector("input").addEventListener("input", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) {
+        var v = num(c.querySelector("input").value), a = parseFloat(c.dataset.num);
+        var ok = isFinite(v) && Math.abs(v - a) <= Math.abs(a) * 0.01;
+        c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++;
+      });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+
+  // ---------- Generic: order exercise (fixed scrambled start from data-start, so print and screen agree) ----------
+  function order(list) {
+    var lis = Array.prototype.slice.call(list.children), n = lis.length;
+    list.dataset.start.split(",").forEach(function (i) { list.appendChild(lis[+i]); });
+    function clear() { Array.prototype.forEach.call(list.children, function (li) { li.classList.remove("ok", "bad"); }); }
+    lis.forEach(function (li) {
+      var up = document.createElement("button"); up.type = "button"; up.textContent = "↑"; up.className = "no-print"; up.setAttribute("aria-label", "nach oben");
+      var dn = document.createElement("button"); dn.type = "button"; dn.textContent = "↓"; dn.className = "no-print"; dn.setAttribute("aria-label", "nach unten");
+      up.addEventListener("click", function () { if (li.previousElementSibling) list.insertBefore(li, li.previousElementSibling); clear(); });
+      dn.addEventListener("click", function () { if (li.nextElementSibling) list.insertBefore(li.nextElementSibling, li); clear(); });
+      li.appendChild(up); li.appendChild(dn);
+    });
+    $(list.id + "-check").addEventListener("click", function () {
+      var r = 0;
+      Array.prototype.forEach.call(list.children, function (li, i) { var ok = +li.dataset.pos === i + 1; li.classList.toggle("ok", ok); li.classList.toggle("bad", !ok); if (ok) r++; });
+      $(list.id + "-score").textContent = r + " von " + n + " an der richtigen Stelle" + (r === n ? " 🎉" : "");
+    });
+  }
+
+  // shared option lists of the table exercises
+  var TABLE_OPTS = {
+    ef: ["chemische Energie", "Kernenergie", "Lageenergie", "Bewegungsenergie", "elektrische Energie", "Strahlungsenergie"]
+  };
+  var EX = Array.prototype.slice.call(document.querySelectorAll("[data-ue]"));
+  EX.forEach(function (root) {
+    var id = root.id, k = root.dataset.ue;
+    if (k === "choice") choice(root, $(id + "-score"));
+    else if (k === "gap") selectFill(root, function (c) { return shuffle(c.dataset.opts.split("|")); }, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "table") selectFill(root, function () { return TABLE_OPTS[id].slice(); }, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "num") numFill(root, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "order") order(root);
+  });
+
+  // ---------- Print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  var ordPrint = [];
+  (function () {
+    var byNum = function (a, b) { return a.localeCompare(b, "de", { numeric: true }); };
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function host(root) { return root.parentNode.classList.contains("table-wrap") ? root.parentNode : root; }
+    function lead(root, node) { var h = host(root); if (h !== root) h.insertBefore(node, root); else h.parentNode.insertBefore(node, h); }
+    function hint(root, text) { lead(root, mk("p", "print-only", "<em>" + text + "</em>")); }
+    function sammel(root, parts, id) {
+      var h = host(root), p = mk("p", "print-only sol-sammel", "<strong>Lösungen:</strong> " + parts.map(esc).join("; "));
+      if (id) p.id = id;
+      var anchor = h.nextElementSibling && h.nextElementSibling.classList.contains("btnrow") ? h.nextElementSibling : h;
+      anchor.parentNode.insertBefore(p, anchor.nextSibling);
+      return p;
+    }
+    EX.forEach(function (root) {
+      var id = root.id, k = root.dataset.ue, parts = [];
+      if (k === "choice") {
+        root.querySelectorAll(".sort-item").forEach(function (it, i) {
+          it.querySelector("p").insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + it.dataset.answer);
+        });
+        hint(root, root.querySelector(".sort-item").dataset.labels === "richtig|falsch" ? "Richtig oder falsch? Kreuze an." : "Kreuze die passende Antwort an.");
+      } else if (k === "gap") {
+        root.querySelectorAll("[data-a]").forEach(function (c, i) {
+          c.insertAdjacentHTML("afterbegin", '<b class="print-only">(' + (i + 1) + ') </b><span class="gap-line"></span>' +
+            '<span class="print-only gap-opts"> (' + c.dataset.opts.split("|").sort(byNum).map(esc).join(" / ") + ')</span>');
+          parts.push("(" + (i + 1) + ") " + c.dataset.a);
+        });
+        hint(root, "Schreibe in jede Lücke eines der Wörter in Klammern.");
+      } else if (k === "table") {
+        root.querySelectorAll("[data-a]").forEach(function (c, i) {
+          c.insertAdjacentHTML("beforeend", '<span class="gap-line"></span>');
+          c.parentNode.firstElementChild.insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + c.dataset.a);
+        });
+        lead(root, mk("div", "print-only opt-liste", "<em>Schreibe die passende Antwort auf die Linie. Zur Auswahl:</em><ul>" +
+          TABLE_OPTS[id].map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>"));
+      } else if (k === "num") {
+        Array.prototype.slice.call(root.querySelectorAll("tr")).filter(function (r) { return r.querySelector("td[data-num]"); }).forEach(function (r, i) {
+          r.firstElementChild.insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + r.querySelector("td[data-num]").dataset.num.replace(".", ","));
+        });
+        hint(root, "Trage die Ergebnisse in die Kästchen ein.");
+      } else if (k === "order") {
+        Array.prototype.forEach.call(root.children, function (li) { li.insertAdjacentHTML("afterbegin", '<b class="ord-box" aria-hidden="true"></b>'); });
+        hint(root, root.dataset.hint);
+        var ordSol = sammel(root, [], id + "-loes");
+        var upd = function () {
+          ordSol.innerHTML = "<strong>Lösung</strong> (von oben nach unten): " + Array.prototype.map.call(root.children, function (li) { return li.dataset.pos; }).join(" – ");
+        };
+        upd(); ordPrint.push(upd);
+        return;
+      }
+      sammel(root, parts, id + "-loes");
+    });
+    // test training: write lines under each question, all worked solutions at the end of the section
+    var dets = Array.prototype.slice.call(document.querySelectorAll("#uebungen details")), lines = [];
+    dets.forEach(function (d, i) {
+      var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+      for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+      d.appendChild(w);
+      var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+      lines.push("<div><b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML + "</div>");
+    });
+    dets[0].parentNode.insertBefore(mk("p", "print-only", "<em>Antworte auf den Linien. Die Lösungen stehen am Ende des Abschnitts.</em>"), dets[0]);
+    var last = dets[dets.length - 1];
+    var ueSol = mk("div", "print-only sol-sammel lang", "<strong>Lösungen:</strong>" + lines.join("")); ueSol.id = "uebungen-loes";
+    last.parentNode.insertBefore(ueSol, last.nextSibling);
+  })();
+
+  // ---------- Click infos on SVG parts ----------
+  // pointerdown as well: animated SVGs are redrawn every frame, a click may not survive the redraw
+  function partInfo(svg, out, texts) {
+    ["pointerdown", "click"].forEach(function (ev) { svg.addEventListener(ev, function (e) {
+      var g = e.target.closest("[data-part]");
+      while (g && !texts[g.dataset.part]) g = g.parentElement && g.parentElement.closest("[data-part]");
+      if (!g) return;
+      out.innerHTML = typeof texts[g.dataset.part] === "function" ? texts[g.dataset.part]() : texts[g.dataset.part];
+    }); });
+  }
+
+  // ---------- Checklist ----------
+  (function () {
+    var boxes = document.querySelectorAll("#checklist input");
+    function upd() {
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      $("bar").style.width = Math.round(n / boxes.length * 100) + "%";
+      $("ptext").textContent = n + " von " + boxes.length + " Punkten geschafft" + (n === boxes.length ? " – stark!" : "");
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", upd); }); upd();
+  })();
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = $(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    allAnims.push(function () { running = false; started = true; t = 1; show(); setBtn(); }); // no auto-restart after print
+    return { redraw: show };
+  }
+  // print: end frames and open worked solutions (closed <details> print only their summary)
+  function toEnd() { ordPrint.forEach(function (f) { f(); }); allAnims.forEach(function (f) { f(); }); document.querySelectorAll("#uebungen details").forEach(function (d) { d.open = true; }); }
+  window.addEventListener("beforeprint", toEnd);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+
+  // ---------- Animation: magnet in and out of a coil ----------
+  // magnet x (left end): out 40, in 210; in-motion t 0.10-0.30 (fast), out-motion t 0.45-0.90 (slower).
+  // Induced voltage is proportional to the speed (sign + in, - out), normalised to the fast in-motion.
+  var IND = { out: 40, inn: 210, a0: 0.10, a1: 0.30, b0: 0.45, b1: 0.90 };
+  function smooth(u) { return u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u); }
+  function dsmooth(u) { return u <= 0 || u >= 1 ? 0 : 6 * u * (1 - u); }
+  function indX(t) {
+    if (t < IND.b0) return IND.out + (IND.inn - IND.out) * smooth((t - IND.a0) / (IND.a1 - IND.a0));
+    return IND.inn - (IND.inn - IND.out) * smooth((t - IND.b0) / (IND.b1 - IND.b0));
+  }
+  function indU(t) { // relative voltage, +1 = peak of the fast in-motion
+    var peak = 1.5 / (IND.a1 - IND.a0);
+    if (t < IND.b0) return dsmooth((t - IND.a0) / (IND.a1 - IND.a0)) / (IND.a1 - IND.a0) / peak;
+    return -dsmooth((t - IND.b0) / (IND.b1 - IND.b0)) / (IND.b1 - IND.b0) / peak;
+  }
+  anim("anim-ind", {
+    dauer: 9000,
+    frame: function (t) {
+      var s = "", mx = indX(t), u = indU(t);
+      // coil body behind the magnet
+      s += '<rect x="200" y="38" width="100" height="54" rx="6" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="1.5"/>';
+      // bar magnet: N half accent, S half blue (N points into the coil)
+      s += '<rect data-k="mag" x="' + f1(mx) + '" y="53" width="45" height="24" fill="var(--blue)"/><rect x="' + f1(mx + 45) + '" y="53" width="45" height="24" fill="var(--accent)"/>';
+      s += '<text x="' + f1(mx + 22) + '" y="70" text-anchor="middle" font-size="13" font-weight="700" class="on-acc">S</text><text x="' + f1(mx + 67) + '" y="70" text-anchor="middle" font-size="13" font-weight="700" class="on-acc">N</text>';
+      // windings in front
+      for (var k = 0; k < 9; k++) s += '<path d="M' + (206 + k * 11) + ' 36 V94" stroke="var(--orange)" stroke-width="3" opacity=".85"/>';
+      s += '<text x="250" y="110" text-anchor="middle" font-size="11" class="mut">Spule</text>';
+      // wires to the meter
+      s += '<path d="M206 36 V18 H340 V34 M294 36 V26 H372 V34" fill="none" stroke="var(--muted)" stroke-width="1.5"/>';
+      // meter with zero in the middle
+      var cx = 356, cy = 84, r = 44;
+      s += '<path d="M' + f1(cx - r * Math.sin(1)) + " " + f1(cy - r * Math.cos(1)) + " A" + r + " " + r + " 0 0 1 " + f1(cx + r * Math.sin(1)) + " " + f1(cy - r * Math.cos(1)) + '" fill="none" stroke="var(--text)" stroke-width="2"/>';
+      s += '<text x="' + (cx - 46) + '" y="' + (cy - 16) + '" font-size="13" text-anchor="middle">−</text><text x="' + cx + '" y="' + (cy - 48) + '" font-size="10" text-anchor="middle">0</text><text x="' + (cx + 46) + '" y="' + (cy - 16) + '" font-size="13" text-anchor="middle">+</text>';
+      var ang = u * 0.9;
+      s += '<line data-k="needle" data-u="' + u.toFixed(3) + '" x1="' + cx + '" y1="' + cy + '" x2="' + f1(cx + 40 * Math.sin(ang)) + '" y2="' + f1(cy - 40 * Math.cos(ang)) + '" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="4" fill="var(--text)"/>';
+      s += '<text x="' + cx + '" y="' + (cy + 18) + '" font-size="10" text-anchor="middle" class="mut">Spannungsmesser</text>';
+      // voltage trace
+      var X = function (q) { return 20 + q * 390; }, Y = function (v) { return 168 - v * 32; };
+      s += '<line x1="20" y1="168" x2="410" y2="168" stroke="var(--muted)"/><text x="22" y="132" font-size="10" font-weight="700">U</text><text x="410" y="182" font-size="10" text-anchor="end" class="mut">Zeit →</text>';
+      var d = "";
+      for (var i = 0; i <= 200; i++) { var q = i / 200; if (q > t + 1e-9) break; d += (i ? " L" : "M") + f1(X(q)) + " " + f1(Y(indU(q))); }
+      if (d) s += '<path data-k="trace" d="' + d + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>';
+      s += '<text x="' + f1(X(0.2)) + '" y="204" font-size="10" text-anchor="middle" class="mut">hinein (schnell)</text><text x="' + f1(X(0.675)) + '" y="204" font-size="10" text-anchor="middle" class="mut">heraus (langsam)</text>';
+      return s;
+    },
+    text: function (t) {
+      if (t >= 1) return "Hinein: Zeiger schlägt nach rechts aus. In Ruhe: null. Heraus: Zeiger schlägt nach links aus – schwächer, weil der Magnet langsamer bewegt wurde.";
+      if (t < IND.a0) return "Der Magnet liegt vor der Spule. Nichts bewegt sich – das Messgerät zeigt null.";
+      if (t < IND.a1) return "Der Magnet fährt schnell in die Spule: Das Magnetfeld in der Spule ändert sich – eine Spannung entsteht.";
+      if (t < IND.b0) return "Der Magnet liegt in der Spule still. Das Magnetfeld ändert sich nicht mehr – keine Spannung.";
+      return "Der Magnet wird langsam herausgezogen: Spannung in die andere Richtung, aber kleiner.";
+    }
+  });
+
+  // ---------- Animation: generator (magnet rotating between two coils) ----------
+  // angle th = 0: north pole points to the upper coil -> field in the coil maximal, voltage 0.
+  // flux ~ cos(th), voltage ~ -d(flux)/dt ~ n * sin(th); n = speed factor, 2n turns over the whole animation.
+  var GEN = { n: 1 };
+  function genTh(t) { return 2 * Math.PI * 2 * GEN.n * t; }
+  function genU(t) { return GEN.n * Math.sin(genTh(t)); }
+  var genAnim = anim("anim-gen", {
+    dauer: 8000,
+    frame: function (t) {
+      var th = genTh(t), u = genU(t), cx = 100, cy = 118, s = "";
+      // stator ring with two coils (top and bottom), wires to the meter
+      s += '<g data-part="stator"><circle cx="' + cx + '" cy="' + cy + '" r="84" fill="none" stroke="var(--grey)" stroke-width="10"/></g>';
+      s += '<g data-part="spule">';
+      [[cy - 74, cy - 54], [cy + 54, cy + 74]].forEach(function (yy) {
+        s += '<rect x="' + (cx - 26) + '" y="' + yy[0] + '" width="52" height="' + (yy[1] - yy[0]) + '" rx="4" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="1.5"/>';
+        for (var k = 0; k < 6; k++) s += '<path d="M' + (cx - 22 + k * 9) + " " + (yy[0] - 2) + " V" + (yy[1] + 2) + '" stroke="var(--orange)" stroke-width="3"/>';
+      });
+      s += '<text x="' + (cx + 28) + '" y="' + (cy - 42) + '" font-size="11" class="mut">Spule</text></g>';
+      s += '<path d="M' + (cx - 10) + " " + (cy - 76) + " V20 H250 V34 M" + (cx + 10) + " " + (cy - 76) + ' V27 H362 V34" fill="none" stroke="var(--muted)" stroke-width="1.5"/>';
+      // rotor: bar magnet
+      var dx = Math.sin(th), dy = -Math.cos(th), L = 44;
+      var half = function (sg, col) { // half of the bar magnet as a polygon, width 20
+        var px = -dy * 10, py = dx * 10, ex = cx + sg * dx * L, ey = cy + sg * dy * L;
+        return '<polygon points="' + [[cx + px, cy + py], [ex + px, ey + py], [ex - px, ey - py], [cx - px, cy - py]].map(function (q) { return f1(q[0]) + "," + f1(q[1]); }).join(" ") + '" fill="' + col + '"/>';
+      };
+      s += '<g data-part="rotor">' + half(1, "var(--accent)") + half(-1, "var(--blue)");
+      s += '<text x="' + f1(cx + dx * 30) + '" y="' + f1(cy + dy * 30 + 4.5) + '" text-anchor="middle" font-size="12" font-weight="700" class="on-acc">N</text>';
+      s += '<text x="' + f1(cx - dx * 30) + '" y="' + f1(cy - dy * 30 + 4.5) + '" text-anchor="middle" font-size="12" font-weight="700" class="on-acc">S</text></g>';
+      s += '<g data-part="welle"><circle cx="' + cx + '" cy="' + cy + '" r="6" fill="var(--card)" stroke="var(--text)" stroke-width="2"/></g>';
+      // meter
+      s += '<g data-part="messgeraet"><rect x="236" y="34" width="140" height="70" rx="8" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/>';
+      var mx = 306, my = 96, mr = 50;
+      s += '<path d="M' + f1(mx - mr * Math.sin(1)) + " " + f1(my - mr * Math.cos(1)) + " A" + mr + " " + mr + " 0 0 1 " + f1(mx + mr * Math.sin(1)) + " " + f1(my - mr * Math.cos(1)) + '" fill="none" stroke="var(--text)" stroke-width="1.5"/>';
+      s += '<text x="' + (mx - 46) + '" y="' + (my - 30) + '" font-size="12" text-anchor="middle">−</text><text x="' + mx + '" y="' + (my - 52) + '" font-size="10" text-anchor="middle">0</text><text x="' + (mx + 46) + '" y="' + (my - 30) + '" font-size="12" text-anchor="middle">+</text>';
+      var ang = u / 2 * 0.95;
+      s += '<line data-k="needle" data-u="' + u.toFixed(3) + '" x1="' + mx + '" y1="' + my + '" x2="' + f1(mx + 46 * Math.sin(ang)) + '" y2="' + f1(my - 46 * Math.cos(ang)) + '" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><circle cx="' + mx + '" cy="' + my + '" r="3.5" fill="var(--text)"/></g>';
+      // voltage graph
+      var gx0 = 206, gx1 = 410, gy = 172, ga = 24;
+      s += '<line x1="' + gx0 + '" y1="' + gy + '" x2="' + gx1 + '" y2="' + gy + '" stroke="var(--muted)"/><line x1="' + gx0 + '" y1="' + (gy - 52) + '" x2="' + gx0 + '" y2="' + (gy + 52) + '" stroke="var(--muted)"/>';
+      s += '<text x="' + (gx0 + 4) + '" y="' + (gy - 42) + '" font-size="10" font-weight="700">U</text><text x="' + gx1 + '" y="' + (gy + 54) + '" text-anchor="end" font-size="10" class="mut">Zeit →</text>';
+      var d = "";
+      for (var i = 0; i <= 240; i++) { var q = i / 240; if (q > t + 1e-9) break; d += (i ? " L" : "M") + f1(gx0 + q * (gx1 - gx0)) + " " + f1(gy - ga * GEN.n * Math.sin(2 * Math.PI * 2 * GEN.n * q)); }
+      if (d) s += '<path data-k="kurve" d="' + d + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>';
+      s += '<circle cx="' + f1(gx0 + t * (gx1 - gx0)) + '" cy="' + f1(gy - ga * u) + '" r="3.5" fill="var(--accent)"/>';
+      return s;
+    },
+    text: function (t) {
+      var th = genTh(t), u = genU(t), turns = 2 * GEN.n * t;
+      $("gen-u").textContent = "Ausschlag: " + (Math.abs(u) < 0.05 ? "0" : (u > 0 ? "+" : "−") + de(Math.abs(u), 1));
+      $("gen-r").textContent = "Umdrehungen: " + de(turns, 1);
+      if (t >= 1) return "Fertig: " + de(2 * GEN.n, 1) + " Umdrehungen – die Spannung wechselt bei jeder Umdrehung einmal hin und her. Das ist Wechselspannung. Stelle eine höhere Drehzahl ein: Die Kurve wird höher und dichter.";
+      if (Math.abs(Math.cos(th)) > 0.92) return "Ein Pol zeigt genau auf die Spule. Das Magnetfeld in der Spule ist am stärksten, ändert sich aber gerade kaum – die Spannung ist fast null.";
+      if (Math.abs(Math.sin(th)) > 0.92) return "Der Magnet steht quer zur Spule. Jetzt ändert sich das Magnetfeld in der Spule am schnellsten – die Spannung ist am größten.";
+      return "Der Magnet dreht sich. Das Magnetfeld in der Spule ändert sich ständig – es wird eine Spannung induziert.";
+    }
+  });
+  (function () {
+    var r = $("gen-n");
+    function upd() { GEN.n = +r.value; $("gen-n-o").textContent = de(GEN.n, 1) + "-fach"; genAnim.redraw(); }
+    r.addEventListener("input", upd); upd();
+  })();
+  partInfo($("anim-gen").querySelector("svg"), $("gen-info"), {
+    rotor: "<b>Rotor (Läufer):</b> Er trägt den Magneten und wird über die Welle gedreht. In Kraftwerken ist der Magnet ein Elektromagnet.",
+    stator: "<b>Stator (Ständer):</b> der feststehende Teil des Generators. Er trägt die Spulen.",
+    spule: "<b>Spulen:</b> Hier ändert sich das Magnetfeld ständig, und hier entsteht die Induktionsspannung. Mehr Windungen – mehr Spannung.",
+    welle: "<b>Welle:</b> verbindet den Rotor mit dem Antrieb – zum Beispiel mit der Dampfturbine im Kraftwerk.",
+    messgeraet: "<b>Spannungsmesser:</b> Der Zeiger pendelt nach links und rechts – die Spannung wechselt ständig ihre Richtung."
+  });
+
+  // ---------- Block diagram of power stations ----------
+  var KW = {
+    kohle: { cap: "Kohlekraftwerk: Wärme aus der Verbrennung macht Dampf.", blocks: [
+      ["Kohle", "chemische Energie", "<b>Kohle:</b> Brennstoff, in ihm steckt chemische Energie. Sie wird gemahlen und in den Kessel geblasen."],
+      ["Kessel (Dampferzeuger)", "thermische Energie", "<b>Kessel:</b> Die Kohle verbrennt. Die Wärme verdampft Wasser in vielen Rohren zu heißem Dampf mit hohem Druck."],
+      ["Dampfturbine", "Rotationsenergie", "<b>Dampfturbine:</b> Der Dampf strömt durch viele Schaufelräder und dreht die Turbine."],
+      ["Generator", "elektrische Energie", "<b>Generator:</b> Die Turbine dreht den Rotor mit dem Magneten. In den Spulen entsteht Wechselspannung – bis zu 99 % der Bewegungsenergie werden zu elektrischer Energie."],
+      ["Transformator", "elektrische Energie (Hochspannung)", "<b>Transformator:</b> Er erhöht die Spannung für die Fernleitung. Mehr dazu: <a href=\"../elektrizitaet/#trafo\">Elektrizität, Abschnitt 7</a>."],
+      ["Stromnetz", "", "<b>Stromnetz:</b> Über Hochspannungsleitungen kommt die Energie zu den Verbrauchern (→ Abschnitt 5)."]],
+      loss: ["Kondensator, Kühlturm", "Abwärme", "<b>Kondensator und Kühlturm:</b> Der Dampf aus der Turbine wird abgekühlt und wieder zu Wasser. Die Wärme geht über den Kühlturm an die Luft – mehr als die Hälfte der zugeführten Energie."] },
+    kern: { cap: "Kernkraftwerk: Wärme aus der Kernspaltung macht Dampf. In Deutschland sind seit April 2023 keine Kernkraftwerke mehr in Betrieb.", blocks: [
+      ["Uran (Brennelemente)", "Kernenergie", "<b>Uran:</b> In den Brennelementen steckt Kernenergie. Sie wird frei, wenn Urankerne gespalten werden."],
+      ["Reaktor", "thermische Energie", "<b>Reaktor:</b> Bei der Kernspaltung wird viel Wärme frei. Sie erzeugt heißen Dampf."],
+      ["Dampfturbine", "Rotationsenergie", "<b>Dampfturbine:</b> Wie im Kohlekraftwerk dreht der Dampf die Turbine."],
+      ["Generator", "elektrische Energie", "<b>Generator:</b> wandelt die Rotationsenergie in elektrische Energie um."],
+      ["Transformator", "elektrische Energie (Hochspannung)", "<b>Transformator:</b> erhöht die Spannung für die Fernleitung."],
+      ["Stromnetz", "", "<b>Stromnetz:</b> verteilt die Energie zu den Verbrauchern."]],
+      loss: ["Kondensator, Kühlturm", "Abwärme", "<b>Kühlturm:</b> Auch hier wird der Dampf wieder zu Wasser. Rund zwei Drittel der Energie gehen als Abwärme an die Umgebung."] },
+    wasser: { cap: "Speicherwasserkraftwerk: Wasser aus einem hoch gelegenen Stausee treibt die Turbine an.", blocks: [
+      ["Wasser im Stausee", "Lageenergie", "<b>Stausee:</b> Das hoch gelegene Wasser hat Lageenergie (potentielle Energie)."],
+      ["Fallrohr", "Bewegungsenergie", "<b>Fallrohr:</b> Das Wasser strömt nach unten und wird schnell – Lageenergie wird zu Bewegungsenergie."],
+      ["Wasserturbine", "Rotationsenergie", "<b>Wasserturbine:</b> Das schnelle Wasser dreht das Turbinenrad."],
+      ["Generator", "elektrische Energie", "<b>Generator:</b> wandelt die Rotationsenergie in elektrische Energie um."],
+      ["Transformator", "elektrische Energie (Hochspannung)", "<b>Transformator:</b> erhöht die Spannung für die Fernleitung."],
+      ["Stromnetz", "", "<b>Stromnetz:</b> verteilt die Energie zu den Verbrauchern."]],
+      loss: ["Reibung", "Wärme", "<b>Reibung:</b> Wasserkraftwerke geben nur wenig Wärme ab: Sie haben kleine Verluste durch Reibung in Rohr, Turbine und Generator – deshalb ihr hoher Wirkungsgrad."] },
+    wind: { cap: "Windkraftanlage: Der Wind dreht den Rotor direkt. Mehr auf der Seite Windenergie.", blocks: [
+      ["Wind", "Bewegungsenergie", "<b>Wind:</b> Die strömende Luft hat Bewegungsenergie."],
+      ["Rotor mit Rotorblättern", "Rotationsenergie", "<b>Rotor:</b> Die Rotorblätter werden vom Wind gedreht. Mehr: <a href=\"../../technik/windenergie/#aufbau\">Windenergie, Aufbau</a>."],
+      ["Getriebe", "Rotationsenergie (schneller)", "<b>Getriebe:</b> erhöht die Drehzahl für den Generator. Es gibt auch Anlagen ohne Getriebe."],
+      ["Generator", "elektrische Energie", "<b>Generator:</b> wandelt die Rotationsenergie in elektrische Energie um."],
+      ["Transformator", "elektrische Energie (Hochspannung)", "<b>Transformator:</b> erhöht die Spannung für das Netz."],
+      ["Stromnetz", "", "<b>Stromnetz:</b> verteilt die Energie zu den Verbrauchern."]],
+      loss: ["Reibung", "Wärme", "<b>Verluste:</b> Ein Teil der Energie bleibt im Wind, ein Teil wird in Getriebe und Generator zu Wärme."] }
+  };
+  var kwSel = "kohle";
+  function kwDraw() {
+    var d = KW[kwSel], s = "", bx = 14, bw = 176, bh = 36, gap = 58;
+    s += '<defs><marker id="kw-ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--accent)"/></marker><marker id="kw-ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--orange)"/></marker></defs>';
+    d.blocks.forEach(function (b, i) {
+      var y = 10 + i * gap;
+      s += '<g data-part="b' + i + '"><rect x="' + bx + '" y="' + y + '" width="' + bw + '" height="' + bh + '" rx="7" fill="' + (i === 3 ? "var(--accent-soft)" : "var(--card)") + '" stroke="var(--accent)" stroke-width="' + (i === 3 ? 2.5 : 1.5) + '"/>';
+      s += '<text x="' + (bx + bw / 2) + '" y="' + (y + 23) + '" text-anchor="middle" font-size="12.5" font-weight="700">' + b[0] + '</text></g>';
+      if (i < d.blocks.length - 1) {
+        s += '<line x1="' + (bx + bw / 2) + '" y1="' + (y + bh) + '" x2="' + (bx + bw / 2) + '" y2="' + (y + gap - 3) + '" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#kw-ar)"/>';
+        s += '<text data-k="e' + i + '" x="' + (bx + bw / 2 + 10) + '" y="' + (y + bh + 15) + '" font-size="11" class="acc" font-style="italic">' + b[1] + '</text>';
+      }
+    });
+    // losses branch from block 2 (turbine / getriebe) to the right
+    var ly = 10 + 2 * gap;
+    s += '<line x1="' + (bx + bw) + '" y1="' + (ly + bh / 2) + '" x2="' + 262 + '" y2="' + (ly + bh / 2) + '" stroke="var(--orange)" stroke-width="2.5" marker-end="url(#kw-ar2)"/>';
+    s += '<text x="' + 226 + '" y="' + (ly + bh / 2 - 6) + '" text-anchor="middle" font-size="10.5" font-style="italic" style="fill:var(--orange)">' + d.loss[1] + '</text>';
+    s += '<g data-part="loss"><rect x="266" y="' + ly + '" width="146" height="' + bh + '" rx="7" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="1.5"/>';
+    s += '<text x="339" y="' + (ly + 23) + '" text-anchor="middle" font-size="12" font-weight="700">' + d.loss[0] + '</text></g>';
+    $("kw-svg").innerHTML = s;
+    $("kw-cap").textContent = d.cap + " Tippe auf einen Kasten.";
+    document.querySelectorAll("#kw-btns button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.kw === kwSel ? "true" : "false"); });
+  }
+  document.querySelectorAll("#kw-btns button").forEach(function (b) {
+    b.addEventListener("click", function () { kwSel = b.dataset.kw; kwDraw(); $("kw-info").innerHTML = '<span class="no-print">👆 Tippe oben auf einen Kasten.</span>'; });
+  });
+  kwDraw();
+  $("kw-svg").addEventListener("click", function (e) {
+    var g = e.target.closest("[data-part]"); if (!g) return;
+    var k = g.dataset.part, d = KW[kwSel];
+    $("kw-info").innerHTML = k === "loss" ? d.loss[2] : d.blocks[+k.slice(1)][2];
+  });
+
+  // ---------- Sankey diagram with efficiency slider ----------
+  var SK = { zu: 1000 };
+  function skDraw() {
+    var eta = +$("sk-eta").value / 100, H = 130, x0 = 14, xs = 150, y0 = 30;
+    var hn = H * eta, hv = H - hn, el = SK.zu * eta, ab = SK.zu - el, s = "";
+    // input band
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (xs - x0) + '" height="' + H + '" fill="var(--fuel)" opacity=".85"/>';
+    s += '<text x="' + x0 + '" y="' + (y0 - 8) + '" font-size="11" font-weight="700">zugeführt: ' + de(SK.zu, 0) + ' MW</text>';
+    // useful: straight on to the right with arrow head
+    s += '<path data-k="nutz" data-h="' + hn.toFixed(2) + '" d="M' + xs + " " + y0 + " H360 L" + (360 + Math.min(30, hn / 2 + 6)) + " " + f1(y0 + hn / 2) + " L360 " + f1(y0 + hn) + " H" + xs + ' Z" fill="var(--blue)"/>';
+    s += '<text x="' + (xs + 8) + '" y="' + (y0 - 8) + '" font-size="11" font-weight="700" style="fill:var(--blue)">elektrische Energie: ' + de(el, 0) + ' MW</text>';
+    // waste heat: bends down
+    var yt = y0 + hn, r0 = 30, xr = xs + 40;
+    s += '<path data-k="ab" data-h="' + hv.toFixed(2) + '" d="M' + xs + " " + f1(yt) + " H" + xr + " C" + f1(xr + r0 + hv) + " " + f1(yt) + " " + f1(xr + r0 + hv) + " " + f1(yt) + " " + f1(xr + r0 + hv) + " " + f1(Math.max(yt + r0 + hv, y0 + H + 22)) +
+      " V" + 214 + " L" + f1(xr + r0 + hv / 2) + " 236 L" + f1(xr + r0) + " 214 V" + f1(Math.max(yt + r0 + hv, y0 + H + 22)) + " C" + f1(xr + r0) + " " + f1(y0 + H) + " " + f1(xr + r0) + " " + f1(y0 + H) + " " + xr + " " + (y0 + H) + " H" + xs + ' Z" fill="var(--orange)"/>';
+    s += '<text x="' + x0 + '" y="214" font-size="11" font-weight="700" style="fill:var(--orange)">Abwärme: ' + de(ab, 0) + ' MW</text>';
+    s += '<text x="' + x0 + '" y="228" font-size="10" class="mut">Kühlturm, Abgas →</text>';
+    $("sk-svg").innerHTML = s;
+    $("sk-eta-o").textContent = de(eta * 100, 0) + " %";
+    $("sk-out").textContent = "η = " + de(el, 0) + " MW : " + de(SK.zu, 0) + " MW = " + de(eta, 2) + " = " + de(eta * 100, 0) + " %. " +
+      (eta < 0.5 ? "Mehr als die Hälfte der Energie geht als Abwärme an die Umgebung." : eta > 0.5 ? "Mehr als die Hälfte der Energie wird zu elektrischer Energie." : "Genau die Hälfte wird zu elektrischer Energie.");
+  }
+  $("sk-eta").addEventListener("input", skDraw);
+  document.querySelectorAll("#sk-btns button").forEach(function (b) {
+    b.addEventListener("click", function () { $("sk-eta").value = b.dataset.eta; skDraw(); });
+  });
+  skDraw();
+
+  // ---------- Grid levels ----------
+  partInfo($("nz-svg"), $("nz-info"), {
+    kw: "<b>Kraftwerk:</b> Der Generator liefert Wechselspannung – bei großen Kraftwerken je nach Größe etwa 6 bis 27 kV. Direkt am Kraftwerk steht ein großer Transformator.",
+    uw1: "<b>Umspannwerk am Kraftwerk:</b> Ein Transformator setzt die Spannung herauf, damit die Stromstärke in der Leitung klein ist.",
+    hoe: "<b>Höchstspannung (220 kV oder 380 kV):</b> für weite Strecken und den Austausch zwischen Regionen und Ländern. Großkraftwerke speisen hier ein.",
+    uw2: "<b>Umspannwerk:</b> Ein Transformator setzt die Spannung herunter.",
+    hoch: "<b>Hochspannung (110 kV):</b> Überlandleitungen, versorgt kleinere Städte und große Industriebetriebe.",
+    uw3: "<b>Umspannwerk:</b> Spannung herunter auf Mittelspannung.",
+    mittel: "<b>Mittelspannung (10 bis 35 kV, oft 20 kV):</b> versorgt Stadtteile und Dörfer, auch Krankenhäuser und mittlere Betriebe.",
+    ort: "<b>Ortsnetz-Transformator:</b> Das ist das kleine Häuschen in deiner Straße. Es setzt die Spannung auf 230/400 V herunter.",
+    nieder: "<b>Niederspannung (230 V / 400 V):</b> An der Steckdose liegen 230 V, der Elektroherd nutzt 400 V."
+  });
+
+  // ---------- Line loss calculator: P_V = I^2 R with I = P / U ----------
+  var LV = { R: 4, U: [400, 20000, 110000, 220000, 380000], L: ["400 V", "20 kV", "110 kV", "220 kV", "380 kV"] };
+  function lvCalc(Pw, U) { var I = Pw / U; return { I: I, PV: I * I * LV.R }; }
+  function fmtW(w) { return w >= 1e6 ? de(w / 1e6, w >= 1e8 ? 0 : 2) + " MW" : w >= 1e3 ? de(w / 1e3, 1) + " kW" : de(w, 0) + " W"; }
+  function lvDraw() {
+    var P = +$("lv-p").value, ui = +$("lv-u").value, Pw = P * 1e6, c = lvCalc(Pw, LV.U[ui]), share = c.PV / Pw;
+    $("lv-p-o").textContent = P + " MW"; $("lv-u-o").textContent = LV.L[ui];
+    $("lv-i").textContent = "I = " + de(c.I, c.I < 100 ? 1 : 0) + " A";
+    $("lv-v").textContent = "Pᵥ = " + fmtW(c.PV);
+    $("lv-a").textContent = share >= 1 ? "Verlust > 100 %" : "Anteil: " + de(share * 100, share < 0.01 ? 2 : 1) + " %";
+    $("lv-out").textContent = share >= 1 ? "Bei " + LV.L[ui] + " wäre die Wärme in der Leitung größer als die ganze Leistung – so lässt sich die Energie gar nicht übertragen."
+      : "I = " + de(Pw, 0) + " W : " + de(LV.U[ui], 0) + " V = " + de(c.I, 1) + " A. Pᵥ = (" + de(c.I, 1) + " A)² · 4 Ω = " + fmtW(c.PV) + ".";
+    var s = '<text x="10" y="12" font-size="10.5" font-weight="700">Anteil der Verluste an der Leistung (' + P + ' MW)</text>';
+    LV.U.forEach(function (U, i) {
+      var r = lvCalc(Pw, U).PV / Pw, y = 20 + i * 25, w = Math.min(1, r) * 300;
+      s += '<text x="62" y="' + (y + 13) + '" font-size="11" text-anchor="end"' + (i === ui ? ' font-weight="700"' : "") + '>' + LV.L[i] + '</text>';
+      s += '<rect x="68" y="' + y + '" width="300" height="17" rx="3" fill="var(--bg)" stroke="var(--border)"/>';
+      s += '<rect data-k="bar' + i + '" x="68" y="' + y + '" width="' + Math.max(1, w).toFixed(1) + '" height="17" rx="3" fill="' + (i === ui ? "var(--accent)" : "var(--grey)") + '"/>';
+      s += r >= 1 ? '<text x="362" y="' + (y + 13) + '" font-size="10" text-anchor="end" font-weight="700" class="on-acc">über 100 %</text>'
+        : '<text x="' + (68 + Math.max(1, w) + 5).toFixed(1) + '" y="' + (y + 13) + '" font-size="10">' + de(r * 100, r < 0.01 ? 2 : 1) + ' %</text>';
+    });
+    $("lv-svg").innerHTML = s;
+  }
+  ["lv-p", "lv-u"].forEach(function (id) { $(id).addEventListener("input", lvDraw); });
+  lvDraw();
+})();
+</script>
+</body>
+</html>
