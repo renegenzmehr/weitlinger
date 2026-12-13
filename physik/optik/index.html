@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optische Phänomene – Lichtentstehung, Brechung, Dispersion, Wellenmodell, Farben, Laser</title>
+<style>
+  :root {
+    --bg: #f8f6f4; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #c2410c; --accent-soft: #fdece3;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --blue: #2563a8; --blue-soft: #e4eefa;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --violet: #6d28d9; --violet-soft: #efe7fd;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --grey: #8a8f99; --border: #e4dcd6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #fb9a62; --accent-soft: #3a241a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --blue: #7fb0f0; --blue-soft: #1b2a40;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --violet: #b794f4; --violet-soft: #2a2140;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --grey: #6b7280; --border: #2e3442;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #7c2d12, #c2410c 60%, #ea580c); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--blue); background: var(--blue-soft); }
+  .box.achtung { border-color: var(--orange); background: var(--orange-soft); }
+  .box.link { border-color: var(--violet); background: var(--violet-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .f { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 1.08em; }
+  .big { font-size: 1.25rem; font-weight: 700; text-align: center; margin: .6rem 0; }
+  .nw { white-space: nowrap; }
+
+  /* Figures and SVG */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg .mut { fill: var(--muted); }
+  svg .acc { fill: var(--accent); }
+  svg [data-part] { cursor: pointer; }
+  text.on-acc { fill: #fff; }
+  @media (prefers-color-scheme: dark) { text.on-acc { fill: #1a0f08; } }
+  .info { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; background: var(--bg); min-height: 3em; margin-top: .4rem; }
+  .info b { color: var(--accent); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 40rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+
+  /* Sliders and readouts */
+  .ctl { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem .7rem; align-items: center; margin: .6rem 0; }
+  .ctl label { font-weight: 600; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctl output { font-weight: 700; min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .readout { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .readout span { background: var(--accent-soft); border-radius: 8px; padding: .3rem .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+  .tbl-small { font-size: .9rem; margin: .4rem 0; }
+  .tbl-small td, .tbl-small th { padding: .3rem .5rem; }
+  .num-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.cur td { background: var(--accent-soft); font-weight: 700; }
+
+  /* Buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns, .btnrow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #1a0f08; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select, input[type=number], input[type=text] { font: inherit; font-size: .92rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .35rem; max-width: 100%; }
+  .ok > select, .ok > input, select.ok, input.ok { border-color: var(--green); background: var(--green-soft); }
+  .bad > select, .bad > input, select.bad, input.bad { border-color: var(--red); background: var(--red-soft); }
+  .ans { display: none; font-weight: 600; font-size: .88rem; }
+  .print-only, .gap-line, .ord-box { display: none; }
+  .gap-opts { font-size: .85rem; }
+  .solved .ans { display: inline; margin-left: .3rem; }
+  .gap { line-height: 2.3; }
+  .fill input[type=text] { width: 5.5rem; text-align: center; }
+
+  /* Order exercise */
+  .order { list-style: none; padding: 0; margin: .6rem 0; }
+  .order li { display: flex; gap: .5rem; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; margin: .35rem 0; background: var(--bg); }
+  .order li span { flex: 1; }
+  .order li.ok { border-color: var(--green); background: var(--green-soft); }
+  .order li.bad { border-color: var(--red); background: var(--red-soft); }
+  .order button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; width: 2rem; height: 2rem; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (max-width: 560px) { table.fill.narrow { table-layout: fixed; font-size: .85rem; } table.fill.narrow select { width: 100%; font-size: .8rem; padding: .15rem .1rem; } table.fill.narrow td, table.fill.narrow th { padding: .35rem .3rem; overflow-wrap: anywhere; } }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+
+  /* Probe-LK list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* Pre-emptive topic banner (as on physik/strahlung) */
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; }
+  .goals li { margin: .3rem 0; }
+  .timeline { list-style: none; padding: 0; margin: .8rem 0; border-left: 3px solid var(--accent); }
+  .timeline li { padding: .2rem 0 .5rem .9rem; }
+  .timeline li b { color: var(--accent); }
+  .kw-btns { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .6rem; }
+  .rating { white-space: nowrap; }
+
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    /* flex h2 got split at a page end (top of the number circle on the previous page) */
+    h2 { display: block; break-inside: avoid; page-break-inside: avoid; }
+    h2 .num { vertical-align: middle; margin-right: .5rem; }
+    figure, .box, table, .card { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    .ans, .sort-item .sol, #uebungen details .loesung { display: none !important; }
+    .print-only { display: block !important; }
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .sort-item, .order, .anim { break-inside: avoid; }
+    [data-ue="gap"] { break-inside: avoid; page-break-inside: avoid; }
+    .sol-sammel { break-before: avoid; }
+    [data-a] select { display: none !important; }
+    h2, h3, p.print-only, .opt-liste { break-after: avoid; }
+    .table-wrap { break-inside: avoid; overflow: visible; }
+    .gap-line { display: inline-block !important; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .fill td .gap-line { width: 100%; min-width: 6em; }
+    .fill input { border: 1px solid #000 !important; background: #fff !important; }
+    .order li { background: none; }
+    .order li.ok, .order li.bad { border-color: #999; }
+    .ord-box { display: inline-block !important; width: 1.6em; height: 1.6em; border: 1px solid #000; flex: none; }
+    [data-ue="choice"] > .sort-item:last-child { break-after: avoid; page-break-after: avoid; }
+    .sol-sammel:not(.lang) { break-before: avoid; page-break-before: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .opt-liste { margin: .3rem 0 .5rem; font-size: .92rem; break-inside: avoid; }
+    .opt-liste ul { margin: .2rem 0; break-inside: avoid; }
+    /* keep a table exercise (heading, option list, table, solutions) on one sheet */
+    .zusammen { break-inside: avoid; page-break-inside: avoid; }
+    /* a solution block ends its exercise: a page break after it must stay allowed (p.print-only sets avoid) */
+    p.sol-sammel { break-after: auto; page-break-after: auto; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel.lang > div { margin: .15rem 0; break-inside: avoid; }
+    .sol-sammel.lang > strong { display: block; break-after: avoid; }
+    #uebungen > p { break-after: avoid; }
+    .anim { border: none; padding: 0; }
+    .kw-btns { display: none !important; }
+    .info:has(> .no-print:only-child), footer { display: none !important; }
+  }
+  /* optics: media of the refraction lab and prism, Ausblick box */
+  .box.ausblick { border-color: var(--violet); background: var(--violet-soft); }
+  .m-luft { fill: transparent; } .m-wasser { fill: #dbeafe; } .m-glas { fill: #e3e9f0; }
+  @media (prefers-color-scheme: dark) { .m-wasser { fill: #1b2f4a; } .m-glas { fill: #2c3542; } }
+  #add-svg, #sub-svg { max-width: 300px; }
+  @media print { .m-wasser { fill: #dbeafe; } .m-glas { fill: #e3e9f0; } }
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Physik</a> › <span>Optische Phänomene</span></div>
+  <h1>🌈 Optische Phänomene</h1>
+  <p>Lichtentstehung und Spektren · Lichtgeschwindigkeit · Reflexion · Brechung und Totalreflexion · Dispersion · Beugung, Interferenz, Polarisation · Farben · Laser – Physik Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#entstehung">1 Lichtentstehung</a>
+  <a href="#ausbreitung">2 Ausbreitung</a>
+  <a href="#reflexion">3 Reflexion</a>
+  <a href="#brechung">4 Brechung</a>
+  <a href="#dispersion">5 Dispersion</a>
+  <a href="#welle">6 Wellenmodell</a>
+  <a href="#farben">7 Farben</a>
+  <a href="#laser">8 Laser</a>
+  <a href="#uebungen">✎ Test-Training</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Ein Regenbogen nach dem Schauer, ein Löffel, der im Wasserglas geknickt aussieht, eine Seifenblase, die bunt schillert: Das alles sind <strong>optische Phänomene</strong>. Physik erklärt sie mit zwei Modellen – dem <strong>Lichtstrahl</strong> und der <strong>Lichtwelle</strong>.</p>
+  <p>Laut Lehrplan Physik Sachsen-Anhalt gehört das Thema zum Kompetenzschwerpunkt <strong>„Optische Phänomene beschreiben und mit verschiedenen Modellen erklären“</strong>. Er gilt für den <strong>Realschulzweig (Klasse 9/10)</strong>; im Hauptschulzweig gibt es ihn nicht. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>💡 beschreiben, wie Licht <strong>entsteht</strong>, und kontinuierliches Spektrum und Linienspektrum unterscheiden → <a href="#entstehung">Abschnitt 1</a></li>
+    <li>🚀 die <strong>geradlinige Ausbreitung</strong> und die <strong>Lichtgeschwindigkeit</strong> nutzen → <a href="#ausbreitung">Abschnitt 2</a></li>
+    <li>🪞 das <strong>Reflexionsgesetz</strong> anwenden → <a href="#reflexion">Abschnitt 3</a></li>
+    <li>🥛 das <strong>Brechungsgesetz</strong> anwenden und die <strong>Totalreflexion</strong> erklären → <a href="#brechung">Abschnitt 4</a></li>
+    <li>🌈 die <strong>Dispersion</strong> am Prisma und den Regenbogen erklären → <a href="#dispersion">Abschnitt 5</a></li>
+    <li>〰️ <strong>Beugung, Interferenz und Polarisation</strong> mit dem <strong>Wellenmodell</strong> erklären und zeigen, wie sich die Modelle entwickelt haben → <a href="#welle">Abschnitt 6</a></li>
+    <li>🎨 <strong>Körperfarben</strong> sowie <strong>additive und subtraktive Farbmischung</strong> erklären → <a href="#farben">Abschnitt 7</a></li>
+    <li>⚠️ Risiken des <strong>Lasers</strong> bewerten und dich richtig schützen → <a href="#laser">Abschnitt 8</a></li>
+  </ul>
+  <div class="box link"><strong class="label">🔗 Das steht auf anderen Seiten</strong>Licht ist nur ein kleiner Teil des <strong>elektromagnetischen Spektrums</strong> – Radiowellen bis Gammastrahlung findest du auf <a href="../strahlung/#spektrum">Wirkungen von Strahlung</a>. Wie das <strong>Auge</strong> ein Bild erzeugt, wie Brillen Fehlsichtigkeit ausgleichen und wie wir Farben sehen, steht in Biologie auf <a href="../../biologie/auge/">Das Auge</a>. Wie du Messabweichungen bei Experimenten ordnest, zeigt <a href="../experimente/#abweichungen">Experimente auswerten</a>.</div>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit dieser Seite</strong>Starte die Animation, bewege die Schieber und tippe auf die Grafiken. Jede Übung zeigt dir sofort, ob du richtig liegst. Am Ende jedes Abschnitts fasst ein Merkkasten das Wichtigste zusammen.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Phänomene zuordnen, Brechung und Totalreflexion, Lichtgeschwindigkeit, Farbmischung, Laser und Lichtmodelle (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 LICHTENTSTEHUNG ============ -->
+<section id="entstehung">
+  <h2><span class="num">1</span> Wie entsteht Licht?</h2>
+  <p><strong>Lichtquellen</strong> wie Sonne, Kerze oder Lampe senden selbst Licht aus. <strong>Beleuchtete Körper</strong> wie der Mond oder dieses Blatt werfen nur Licht zurück. In Lichtquellen entsteht Licht auf zwei Arten:</p>
+  <div class="grid">
+    <div class="card"><h4>🔥 Durch Wärmebewegung</h4><p>Wird ein Körper sehr heiß, schwingen seine Teilchen heftig und er <strong>glüht</strong>: erst dunkelrot, dann gelb, dann weiß. So leuchten Sonne, Glühdraht und Glut. Solche Lichtquellen heißen <strong>Temperaturstrahler</strong>.</p></div>
+    <div class="card"><h4>⚛️ Durch Elektronenübergänge</h4><p>Ein Elektron in der Atomhülle bekommt Energie und springt auf einen höheren Energiezustand. Springt es zurück, gibt es die Energie als Licht ab. So leuchten <strong>LED, Leuchtstoffröhre und Gasentladungslampe</strong>. Ihr Licht entsteht nicht durch Hitze.</p></div>
+  </div>
+  <h3>Spektren: Was steckt im Licht?</h3>
+  <p>Ein <strong>Spektroskop</strong> zerlegt Licht in seine Farben. Das Farbband heißt <strong>Spektrum</strong>. Wähle eine Lichtquelle:</p>
+  <figure id="spk">
+    <div class="kw-btns no-print" id="spk-btns">
+      <button type="button" class="btn" data-q="gluehen" aria-pressed="true">Glühlampe</button>
+      <button type="button" class="btn" data-q="natrium" aria-pressed="false">Natriumdampflampe</button>
+      <button type="button" class="btn" data-q="wasserstoff" aria-pressed="false">Wasserstofflampe</button>
+    </div>
+    <svg viewBox="0 0 420 120" id="spk-svg" role="img" aria-label="Spektrum der gewählten Lichtquelle zwischen 380 und 780 Nanometern"></svg>
+    <figcaption>Skala: Wellenlänge in Nanometern (nm). Tippe auf eine Linie, um ihre Wellenlänge zu sehen.</figcaption>
+  </figure>
+  <div class="info" id="spk-info" aria-live="polite"></div>
+  <div class="grid">
+    <div class="card"><h4>🌈 Kontinuierliches Spektrum</h4><p>Ein lückenloses Farbband von Rot bis Violett. Es entsteht bei <strong>glühenden festen Körpern und Flüssigkeiten</strong>.</p></div>
+    <div class="card"><h4>▮▮ Linienspektrum</h4><p>Nur einzelne farbige Linien auf dunklem Grund. Es entsteht, wenn ein <strong>leuchtendes Gas</strong> Licht durch Elektronenübergänge aussendet. Jedes Element hat seine eigenen Linien – wie ein <strong>Fingerabdruck</strong>.</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">🔭 Wozu ist das gut?</strong>Aus dem Licht eines Sterns lesen Forschende ab, welche Elemente es dort gibt – ohne je hinzufliegen. So wurde das Element Helium zuerst im Licht der Sonne entdeckt.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Licht entsteht durch <strong>Wärmebewegung</strong> (Glühen) oder durch <strong>Elektronenübergänge</strong> in der Atomhülle. Glühende Körper liefern ein <strong>kontinuierliches Spektrum</strong>, leuchtende Gase ein <strong>Linienspektrum</strong>.</div>
+
+  <h3>🎯 Übung: Woher kommt das Licht?</h3>
+  <p class="no-print">Wähle die passende Antwort. <span class="score" id="ent-score" aria-live="polite"></span></p>
+  <div id="ent" data-ue="choice">
+    <div class="sort-item" data-answer="Wärmebewegung" data-labels="Wärmebewegung|Elektronenübergänge|kein eigenes Licht"><p>Die Spirale im Toaster leuchtet rot, während das Brot röstet.</p><div class="sort-btns no-print"></div><div class="sol">Die Spirale ist sehr heiß – ein Temperaturstrahler.</div></div>
+    <div class="sort-item" data-answer="kein eigenes Licht" data-labels="Wärmebewegung|Elektronenübergänge|kein eigenes Licht"><p>Am Abendhimmel strahlt der Planet Venus auffallend hell.</p><div class="sort-btns no-print"></div><div class="sol">Ein Planet erzeugt kein Licht. Er wirft Sonnenlicht zurück.</div></div>
+    <div class="sort-item" data-answer="Elektronenübergänge" data-labels="Wärmebewegung|Elektronenübergänge|kein eigenes Licht"><p>Die Leuchtsterne über deinem Bett schimmern noch lange grünlich, obwohl sie kalt sind.</p><div class="sort-btns no-print"></div><div class="sol">Elektronen geben die gespeicherte Energie nach und nach als Licht ab.</div></div>
+    <div class="sort-item" data-answer="kein eigenes Licht" data-labels="Wärmebewegung|Elektronenübergänge|kein eigenes Licht"><p>Der Rückstrahler am Fahrrad leuchtet im Scheinwerferlicht eines Autos auf.</p><div class="sort-btns no-print"></div><div class="sol">Der Rückstrahler wirft nur das Licht des Scheinwerfers zurück.</div></div>
+    <div class="sort-item" data-answer="Wärmebewegung" data-labels="Wärmebewegung|Elektronenübergänge|kein eigenes Licht"><p>Beim Schweißen sprühen winzige helle Stahlfunken.</p><div class="sort-btns no-print"></div><div class="sol">Die Funken sind sehr heiß – Licht durch Wärmebewegung.</div></div>
+    <div class="sort-item" data-answer="Elektronenübergänge" data-labels="Wärmebewegung|Elektronenübergänge|kein eigenes Licht"><p>Beim Polarlicht bringen Teilchen von der Sonne die Atome der Luft zum Leuchten.</p><div class="sort-btns no-print"></div><div class="sol">Die Atome bekommen Energie und geben sie bei Elektronenübergängen als Licht ab.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Welches Spektrum?</h3>
+  <p class="no-print">Welches Spektrum zeigt das Spektroskop? <span class="score" id="sp-score" aria-live="polite"></span></p>
+  <div id="sp" data-ue="choice">
+    <div class="sort-item" data-answer="kontinuierlich" data-labels="kontinuierlich|Linienspektrum"><p>das Stück Stahl, das ein Schmied hellgelb aus dem Feuer zieht</p><div class="sort-btns no-print"></div><div class="sol">Heißer fester Körper – lückenloses Farbband.</div></div>
+    <div class="sort-item" data-answer="Linienspektrum" data-labels="kontinuierlich|Linienspektrum"><p>die rote Neonröhre einer Reklametafel</p><div class="sort-btns no-print"></div><div class="sol">Leuchtendes Gas (Neon) – einzelne Linien.</div></div>
+    <div class="sort-item" data-answer="Linienspektrum" data-labels="kontinuierlich|Linienspektrum"><p>Argon in einem Schauröhrchen, das unter Spannung violett schimmert</p><div class="sort-btns no-print"></div><div class="sol">Argon ist ein Gas – Linienspektrum.</div></div>
+    <div class="sort-item" data-answer="Linienspektrum" data-labels="kontinuierlich|Linienspektrum"><p>eine mit Helium gefüllte Röhre unter Hochspannung</p><div class="sort-btns no-print"></div><div class="sol">Helium ist ein Gas – jedes Element hat seine eigenen Linien.</div></div>
+    <div class="sort-item" data-answer="kontinuierlich" data-labels="kontinuierlich|Linienspektrum"><p>Lava, die orangerot aus einem Vulkan fließt</p><div class="sort-btns no-print"></div><div class="sol">Heiße Flüssigkeit (geschmolzenes Gestein) – kontinuierliches Spektrum.</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 AUSBREITUNG ============ -->
+<section id="ausbreitung">
+  <h2><span class="num">2</span> Ausbreitung und Lichtgeschwindigkeit</h2>
+  <p>Licht breitet sich von der Quelle <strong>geradlinig</strong> in alle Richtungen aus. Das siehst du an scharfen Schatten und an Sonnenstrahlen im Nebel. Für Zeichnungen nutzt du das <strong>Modell Lichtstrahl</strong>: eine Linie mit Pfeil in Ausbreitungsrichtung. Einen einzelnen Lichtstrahl gibt es in der Natur nicht – er ist ein Modell.</p>
+  <p>Licht ist schneller als alles andere. Im leeren Raum (Vakuum) legt es in einer Sekunde rund <strong>300 000 km</strong> zurück – rund siebeneinhalbmal um die Erde.</p>
+  <div class="table-wrap">
+  <table class="tbl-small" style="max-width:30rem">
+    <tr><th>Stoff</th><th>Lichtgeschwindigkeit</th></tr>
+    <tr><td>Vakuum, Luft</td><td class="num-r">rund 300 000 km/s</td></tr>
+    <tr><td>Wasser</td><td class="num-r">rund 225 000 km/s</td></tr>
+    <tr><td>Glas</td><td class="num-r">rund 200 000 km/s</td></tr>
+  </table>
+  </div>
+  <p class="gg">Genauer Wert im Vakuum: 299 792 458 m/s. Über diesen Wert ist sogar der Meter festgelegt.</p>
+
+  <figure class="anim" id="anim-mond">
+    <div class="a-title">Animation: Ein Laserpuls zum Mond und zurück (Zeitlupe)</div>
+    <svg viewBox="0 0 420 170" role="img" aria-label="Ein Lichtpuls läuft von der Erde zum Mond, wird dort von einem Reflektor zurückgeworfen und kommt zur Erde zurück. Eine Uhr zeigt die vergangene Zeit."></svg>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <div class="readout" aria-live="polite"><span id="mo-t"></span><span id="mo-s"></span></div>
+    <p class="a-cap"></p>
+  </figure>
+  <p>Astronauten haben 1969 Spiegel auf den Mond gestellt. Seitdem schicken Sternwarten Laserpulse dorthin und messen, wann das Licht zurück ist. Aus der Laufzeit folgt die Entfernung:</p>
+  <p class="big">Weg = Lichtgeschwindigkeit · Zeit &nbsp;&nbsp;<span class="f">s = c · t</span></p>
+  <div class="box achtung"><strong class="label">⚠ Typischer Fehler</strong>Beim Echo läuft das Licht <strong>hin und zurück</strong>. Für die Entfernung musst du den Weg durch 2 teilen.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Licht breitet sich <strong>geradlinig</strong> aus. In Luft ist es rund <strong>300 000 km/s</strong> schnell, in Wasser und Glas langsamer. Von der Sonne braucht es etwa <strong>8 Minuten</strong> bis zu uns.</div>
+
+  <h3>🎯 Übung: Rechnen mit der Lichtgeschwindigkeit</h3>
+  <p class="no-print">Rechne mit c = 300 000 km/s und trage das Ergebnis ein. <span class="score" id="lg-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="lg" data-ue="num">
+    <tr><th>Aufgabe</th><th>Ergebnis</th></tr>
+    <tr><td>Sonnenlicht ist 500 s zu uns unterwegs. Wie weit ist die Sonne entfernt (in Millionen km)?</td><td data-num="150"><input type="text" inputmode="decimal" aria-label="Entfernung der Sonne in Millionen km"></td></tr>
+    <tr><td>Wie viele Kilometer legt Licht in einer halben Sekunde zurück?</td><td data-num="150000"><input type="text" inputmode="decimal" aria-label="Weg in einer halben Sekunde in km"></td></tr>
+    <tr><td>Ein Laser-Entfernungsmesser empfängt das Echo von einem fernen Berg nach 0,000 02 s. Wie weit ist der Berg weg (in km)?</td><td data-num="3"><input type="text" inputmode="decimal" aria-label="Entfernung des Berges in km"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="lg-check">Prüfen</button><button type="button" class="btn" id="lg-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 3 REFLEXION ============ -->
+<section id="reflexion">
+  <h2><span class="num">3</span> Reflexion</h2>
+  <p>Trifft Licht auf eine Oberfläche, wird ein Teil davon zurückgeworfen – es wird <strong>reflektiert</strong>. Die Winkel misst du immer zum <strong>Lot</strong>, der Senkrechten auf der Oberfläche.</p>
+  <figure>
+    <svg viewBox="0 0 420 200" id="ref-svg" role="img" aria-label="Links: glatter Spiegel, Einfallswinkel und Reflexionswinkel sind gleich groß. Rechts: raue Oberfläche, parallel einfallendes Licht wird in alle Richtungen gestreut."></svg>
+    <figcaption>Tippe auf die linke oder rechte Seite.</figcaption>
+  </figure>
+  <div class="info" id="ref-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf den Spiegel oder auf die raue Fläche.</span></div>
+  <p class="big">Reflexionsgesetz: Einfallswinkel = Reflexionswinkel &nbsp;&nbsp;<span class="f">α = α′</span></p>
+  <p>Einfallender Strahl, Lot und reflektierter Strahl liegen dabei in einer Ebene. Dass du ein Blatt Papier von überall siehst, liegt an der <strong>diffusen Reflexion</strong>: Seine raue Oberfläche wirft das Licht in alle Richtungen. Ein Spiegel dagegen reflektiert <strong>gerichtet</strong> – nur so entsteht ein Spiegelbild.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Bei der Reflexion ist der <strong>Reflexionswinkel gleich dem Einfallswinkel</strong>, beide zum Lot gemessen. Glatte Flächen reflektieren gerichtet, raue Flächen diffus.</div>
+
+  <h3>🎯 Übung: Gerichtet oder diffus?</h3>
+  <p class="no-print">Wie reflektiert die Oberfläche das Licht? <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div id="rf" data-ue="choice">
+    <div class="sort-item" data-answer="diffus" data-labels="gerichtet|diffus"><p>ein Wollpullover im Scheinwerferlicht</p><div class="sort-btns no-print"></div><div class="sol">Die Fasern stehen kreuz und quer – das Licht geht in alle Richtungen.</div></div>
+    <div class="sort-item" data-answer="gerichtet" data-labels="gerichtet|diffus"><p>eine frisch polierte Motorhaube</p><div class="sort-btns no-print"></div><div class="sol">Der Lack ist sehr eben – du siehst darin den Himmel.</div></div>
+    <div class="sort-item" data-answer="gerichtet" data-labels="gerichtet|diffus"><p>ein Bergsee bei völliger Windstille</p><div class="sort-btns no-print"></div><div class="sol">Die ruhige Wasserfläche zeigt ein Bild der Berge.</div></div>
+    <div class="sort-item" data-answer="diffus" data-labels="gerichtet|diffus"><p>die weiße Leinwand im Kino</p><div class="sort-btns no-print"></div><div class="sol">Die Leinwand streut das Bild in den ganzen Saal – sonst sähe es nur ein Platz.</div></div>
+    <div class="sort-item" data-answer="gerichtet" data-labels="gerichtet|diffus"><p>die Schaufensterscheibe, in der du dich selbst siehst</p><div class="sort-btns no-print"></div><div class="sol">Du siehst dein Spiegelbild – gerichtete Reflexion.</div></div>
+    <div class="sort-item" data-answer="diffus" data-labels="gerichtet|diffus"><p>ein Sandstrand in der Mittagssonne</p><div class="sort-btns no-print"></div><div class="sol">Die vielen Körnchen streuen das Licht in alle Richtungen.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Lückentext zum Reflexionsgesetz</h3>
+  <p class="no-print">Wähle die passenden Wörter. <span class="score" id="rg-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="rg" data-ue="gap">
+    Ein Lichtstrahl bildet mit der Spiegelfläche einen Winkel von 30°. Der Einfallswinkel beträgt dann <span data-a="60°" data-opts="30°|90°|60°"></span>.
+    Trifft Licht mit einem Einfallswinkel von 40° auf einen Spiegel, liegen zwischen einfallendem und zurückgeworfenem Strahl <span data-a="80°" data-opts="40°|80°|90°"></span>.
+    Fällt Licht genau senkrecht auf den Spiegel, ist der Reflexionswinkel <span data-a="0°" data-opts="0°|45°|90°"></span>.
+    Eine nasse Straße blendet nachts stärker als eine trockene, weil der Wasserfilm sie <span data-a="glatter" data-opts="rauer|glatter|dunkler"></span> macht.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="rg-check">Prüfen</button><button type="button" class="btn" id="rg-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 4 BRECHUNG ============ -->
+<section id="brechung">
+  <h2><span class="num">4</span> Brechung und Totalreflexion</h2>
+  <p>Geht Licht schräg von einem Stoff in einen anderen über, ändert es an der Grenzfläche seine Richtung – es wird <strong>gebrochen</strong>. Der Grund: Licht ist in den Stoffen verschieden schnell. Den Stoff, in dem Licht langsamer ist, nennt man <strong>optisch dichter</strong>.</p>
+  <figure class="anim" id="lab">
+    <div class="a-title">Strahlengang-Labor</div>
+    <div class="btnrow no-print" style="margin:.3rem 0">
+      <label for="lab-m" style="font-weight:600">Übergang:</label>
+      <select id="lab-m">
+        <option value="0" selected>Luft → Wasser</option>
+        <option value="1">Luft → Glas</option>
+        <option value="2">Wasser → Luft</option>
+        <option value="3">Glas → Luft</option>
+      </select>
+    </div>
+    <div class="ctl no-print"><label for="lab-a">Einfallswinkel α</label><input type="range" id="lab-a" min="0" max="89" step="1" value="40"><output id="lab-a-o"></output></div>
+    <svg viewBox="0 0 420 300" id="lab-svg" role="img" aria-label="Lichtstrahl trifft auf die Grenzfläche zweier Stoffe. Gezeichnet sind Lot, einfallender, reflektierter und gebrochener Strahl."></svg>
+    <div class="readout" aria-live="polite"><span id="lab-ra"></span><span id="lab-rb"></span><span id="lab-rg"></span></div>
+    <p class="a-cap" id="lab-cap" aria-live="polite"></p>
+    <div class="btnrow no-print"><button type="button" class="btn" id="lab-add">Messwert notieren</button><button type="button" class="btn" id="lab-clr">Tabelle leeren</button></div>
+    <div class="table-wrap no-print"><table class="tbl-small" id="lab-tab" style="max-width:26rem"><tr><th>Übergang</th><th>α</th><th>β</th></tr></table></div>
+  </figure>
+  <h3>Das Brechungsgesetz</h3>
+  <div class="grid">
+    <div class="card"><h4>↘ In den optisch dichteren Stoff</h4><p>z. B. Luft → Wasser oder Luft → Glas: Das Licht wird <strong>zum Lot hin</strong> gebrochen. Der Brechungswinkel β ist <strong>kleiner</strong> als der Einfallswinkel α.</p></div>
+    <div class="card"><h4>↗ In den optisch dünneren Stoff</h4><p>z. B. Wasser → Luft: Das Licht wird <strong>vom Lot weg</strong> gebrochen. β ist <strong>größer</strong> als α.</p></div>
+    <div class="card"><h4>↓ Senkrechter Einfall</h4><p>Bei α = 0° geht das Licht <strong>ungebrochen</strong> hindurch. Auch dann wird ein kleiner Teil reflektiert.</p></div>
+  </div>
+  <p>Je größer der Einfallswinkel, desto größer wird auch der Brechungswinkel. Für Luft → Wasser hat das Labor diese Werte (gerundet):</p>
+  <div class="table-wrap">
+  <table class="tbl-small" id="bg-tab" style="max-width:34rem">
+    <tr><th>Einfallswinkel α</th><td>0°</td><td>20°</td><td>40°</td><td>60°</td><td>80°</td></tr>
+    <tr><th>Brechungswinkel β</th><td>0°</td><td>15°</td><td>29°</td><td>41°</td><td>48°</td></tr>
+  </table>
+  </div>
+  <div class="box ausblick"><strong class="label">🔭 Ausblick (Klasse 10): das Gesetz als Formel</strong>Mit dem Sinus aus der Mathematik lässt sich das Brechungsgesetz genau schreiben: <span class="f">sin α : sin β = c₁ : c₂</span>. Dabei sind c₁ und c₂ die Lichtgeschwindigkeiten in den beiden Stoffen. Das Labor rechnet genau so.</div>
+
+  <h3>Totalreflexion</h3>
+  <p>Stell im Labor <strong>Wasser → Luft</strong> ein und vergrößere α. Der gebrochene Strahl kippt immer weiter vom Lot weg. Ab dem <strong>Grenzwinkel</strong> (Wasser–Luft rund 49°, Glas–Luft rund 42°) kommt gar kein Licht mehr heraus: Es wird vollständig zurückgeworfen. Das ist die <strong>Totalreflexion</strong>. Sie gibt es nur beim Übergang in den optisch dünneren Stoff.</p>
+  <figure>
+    <svg viewBox="0 0 420 110" id="faser-svg" role="img" aria-label="Lichtleitfaser: Das Licht wird an der Wand immer wieder total reflektiert und folgt so dem Kabel."></svg>
+    <figcaption>Prinzip der Glasfaser, hier als Glasstab in Luft: Das Licht trifft unter 60° auf die Wand, also über dem Grenzwinkel. Es wird immer wieder total reflektiert.</figcaption>
+  </figure>
+  <p>Echte <strong>Glasfasern</strong> haben um den Kern einen <strong>Mantel</strong> aus optisch etwas dünnerem Glas. Die Totalreflexion passiert zwischen Kern und Mantel. Dort ist der Grenzwinkel viel größer als 42°: Das Licht muss sehr flach auf den Mantel treffen. So bringt es Internetdaten über viele Kilometer.</p>
+  <p>Totalreflexion nutzen auch Umlenkprismen in Ferngläsern. Und sie lässt geschliffene Diamanten funkeln.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Beim Übergang in den <strong>optisch dichteren</strong> Stoff wird Licht <strong>zum Lot hin</strong> gebrochen, in den <strong>optisch dünneren</strong> Stoff <strong>vom Lot weg</strong>. Ist der Einfallswinkel dabei größer als der Grenzwinkel, tritt <strong>Totalreflexion</strong> ein.</div>
+
+  <h3>🎯 Übung: Wohin wird das Licht gebrochen?</h3>
+  <p class="no-print">Wähle die passende Antwort. <span class="score" id="br-score" aria-live="polite"></span></p>
+  <div id="br" data-ue="choice">
+    <div class="sort-item" data-answer="zum Lot hin" data-labels="zum Lot hin|vom Lot weg|ungebrochen"><p>Licht trifft schräg auf einen Diamanten – darin ist es nur rund 124 000 km/s schnell.</p><div class="sort-btns no-print"></div><div class="sol">Im Diamant ist Licht viel langsamer, er ist optisch dichter – zum Lot hin.</div></div>
+    <div class="sort-item" data-answer="ungebrochen" data-labels="zum Lot hin|vom Lot weg|ungebrochen"><p>Ein Taucher leuchtet mit seiner Lampe genau nach oben zur ruhigen Oberfläche.</p><div class="sort-btns no-print"></div><div class="sol">Genau nach oben heißt Einfallswinkel 0° – kein Knick.</div></div>
+    <div class="sort-item" data-answer="vom Lot weg" data-labels="zum Lot hin|vom Lot weg|ungebrochen"><p>Licht geht schräg (unter 20°) aus einer Glaswand in das Wasser eines Aquariums.</p><div class="sort-btns no-print"></div><div class="sol">Im Wasser ist Licht schneller als im Glas: in den optisch dünneren Stoff, also vom Lot weg.</div></div>
+    <div class="sort-item" data-answer="vom Lot weg" data-labels="zum Lot hin|vom Lot weg|ungebrochen"><p>Licht verlässt eine dicke Glasplatte schräg (unter 20°) zur Luft hin.</p><div class="sort-btns no-print"></div><div class="sol">Glas → Luft: vom Lot weg.</div></div>
+    <div class="sort-item" data-answer="zum Lot hin" data-labels="zum Lot hin|vom Lot weg|ungebrochen"><p>Licht geht schräg aus dem Wasser eines Aquariums in die Glaswand.</p><div class="sort-btns no-print"></div><div class="sol">Im Glas ist Licht langsamer als im Wasser: in den optisch dichteren Stoff, also zum Lot hin.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Kommt das Licht heraus?</h3>
+  <p class="no-print">Grenzwinkel: Wasser–Luft rund 49°, Glas–Luft rund 42°. <span class="score" id="tr-score" aria-live="polite"></span></p>
+  <div id="tr" data-ue="choice">
+    <div class="sort-item" data-answer="Totalreflexion" data-labels="Totalreflexion|Brechung"><p>Licht trifft im Glas unter 60° auf die Grenzfläche zur Luft.</p><div class="sort-btns no-print"></div><div class="sol">60° ist größer als 42° – Totalreflexion.</div></div>
+    <div class="sort-item" data-answer="Totalreflexion" data-labels="Totalreflexion|Brechung"><p>Licht trifft im Wasser unter 55° von unten auf die Wasseroberfläche.</p><div class="sort-btns no-print"></div><div class="sol">55° ist größer als 49° – Totalreflexion.</div></div>
+    <div class="sort-item" data-answer="Brechung" data-labels="Totalreflexion|Brechung"><p>Licht fällt aus der Luft unter 80° auf eine Glasscheibe.</p><div class="sort-btns no-print"></div><div class="sol">Luft → Glas geht in den optisch dichteren Stoff – dort gibt es keine Totalreflexion.</div></div>
+    <div class="sort-item" data-answer="Brechung" data-labels="Totalreflexion|Brechung"><p>Licht trifft im Wasser unter 30° von unten auf die Wasseroberfläche.</p><div class="sort-btns no-print"></div><div class="sol">30° ist kleiner als 49° – das Licht tritt gebrochen aus.</div></div>
+    <div class="sort-item" data-answer="Brechung" data-labels="Totalreflexion|Brechung"><p>Licht trifft im Glas unter 35° auf die Grenzfläche zur Luft.</p><div class="sort-btns no-print"></div><div class="sol">35° ist kleiner als 42° – das Licht tritt gebrochen aus.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 DISPERSION ============ -->
+<section id="dispersion">
+  <h2><span class="num">5</span> Dispersion: weißes Licht wird bunt</h2>
+  <p>Weißes Licht ist ein Gemisch aus vielen Farben. In Glas oder Wasser ist jede Farbe etwas anders schnell: Violettes Licht ist am langsamsten und wird darum <strong>am stärksten gebrochen</strong>, rotes am schwächsten. Ein Prisma fächert weißes Licht so in seine Farben auf. Das nennt man <strong>Dispersion</strong>.</p>
+  <figure class="anim" id="pri">
+    <div class="a-title">Prisma</div>
+    <div class="btnrow no-print" style="margin:.3rem 0">
+      <button type="button" class="btn" id="pri-w" aria-pressed="true">weißes Licht</button>
+      <button type="button" class="btn" id="pri-r" aria-pressed="false">roter Laser</button>
+    </div>
+    <div class="ctl no-print"><label for="pri-a">Einfallswinkel</label><input type="range" id="pri-a" min="40" max="70" step="1" value="50"><output id="pri-a-o"></output></div>
+    <svg viewBox="0 0 420 260" id="pri-svg" role="img" aria-label="Ein Lichtstrahl fällt auf ein Glasprisma. Weißes Licht wird in die Farben Rot bis Violett aufgefächert, violett wird am stärksten abgelenkt."></svg>
+    <p class="a-cap" id="pri-cap" aria-live="polite"></p>
+    <p class="gg">Die Auffächerung ist zur besseren Sicht übertrieben groß gezeichnet.</p>
+  </figure>
+  <h3>Natürliche Phänomene</h3>
+  <figure>
+    <svg viewBox="0 0 420 370" id="rb-svg" role="img" aria-label="Regenbogen: Sonnenlicht fällt von hinten auf einen Regentropfen, wird beim Eintritt gebrochen, an der Rückseite reflektiert und beim Austritt noch einmal gebrochen. Dabei wird es in Farben zerlegt. Der Beobachter mit der Sonne im Rücken sieht von diesem Tropfen nur das rote Licht."></svg>
+    <figcaption>Die Farbtrennung ist übertrieben gezeichnet. Tippe auf Sonne, Tropfen oder Beobachter.</figcaption>
+  </figure>
+  <div class="info" id="rb-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf einen Teil der Grafik.</span></div>
+  <div class="grid">
+    <div class="card"><h4>🌈 Regenbogen</h4><p>Jeder Regentropfen bricht das Sonnenlicht, wirft es an seiner Rückseite zurück und bricht es wieder. Dabei wird das Licht in Farben zerlegt. Du siehst den Bogen nur mit der <strong>Sonne im Rücken</strong>.</p></div>
+    <div class="card"><h4>🛣️ Luftspiegelung</h4><p>Über heißem Asphalt ist die Luft wärmer und optisch dünner als darüber. Licht vom Himmel wird dort immer flacher gebrochen und schließlich nach oben umgelenkt. Die Straße scheint nass zu sein.</p></div>
+    <div class="card"><h4>🌅 Blauer Himmel, rote Sonne</h4><p>Die Luft streut blaues Licht viel stärker als rotes. Darum ist der Himmel blau. Am Abend hat das Sonnenlicht einen langen Weg durch die Luft – das Blau ist herausgestreut, die Sonne wirkt rot.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Dispersion</strong>: Die Farben des Lichts werden verschieden stark gebrochen – Violett am stärksten, Rot am schwächsten. So zerlegt ein Prisma weißes Licht in ein Spektrum, und so entsteht der Regenbogen.</div>
+
+  <h3>🎯 Übung: Lückentext zur Dispersion</h3>
+  <p class="no-print">Wähle die passenden Wörter. <span class="score" id="dp-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="dp" data-ue="gap">
+    Ein Strahl aus rotem und blauem Licht verlässt das Prisma als <span data-a="zwei getrennte Strahlen" data-opts="ein violetter Strahl|zwei getrennte Strahlen|ein weißer Strahl"></span>.
+    Gelbes Licht wird im Prisma <span data-a="stärker" data-opts="schwächer|genauso|stärker"></span> aus seiner Richtung gelenkt als rotes.
+    Rotes Licht hat in Glas eine <span data-a="größere" data-opts="kleinere|größere|gleiche"></span> Geschwindigkeit als violettes.
+    Das Licht eines grünen Laserpointers wird im Prisma <span data-a="nur abgelenkt" data-opts="nur abgelenkt|in Farben zerlegt|verschluckt"></span>.
+    Wer einen Regenbogen sehen will, hat die Sonne <span data-a="hinter sich" data-opts="vor sich|hinter sich|über sich"></span>.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="dp-check">Prüfen</button><button type="button" class="btn" id="dp-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 6 WELLENMODELL ============ -->
+<section id="welle">
+  <h2><span class="num">6</span> Licht als Welle: Beugung, Interferenz, Polarisation</h2>
+  <p>Mit dem Lichtstrahl erklärst du Schatten, Reflexion und Brechung. Manches kann der Strahl aber nicht erklären. Dafür braucht man das <strong>Wellenmodell</strong>: Licht ist eine Welle mit einer sehr kleinen <strong>Wellenlänge</strong>. Sie bestimmt die Farbe – rotes Licht hat etwa 700 nm, violettes etwa 400 nm (1 nm = ein millionstel Millimeter).</p>
+  <div class="grid">
+    <div class="card"><h4>↪ Beugung</h4><p>Trifft Licht auf einen sehr schmalen Spalt oder eine Kante, breitet es sich dahinter auch <strong>in den Schattenraum</strong> aus. Je schmaler der Spalt, desto stärker die Beugung.</p></div>
+    <div class="card"><h4>≋ Interferenz</h4><p>Treffen zwei Wellen aufeinander, überlagern sie sich. <strong>Berg auf Berg</strong> ergibt eine helle Stelle, <strong>Berg auf Tal</strong> löscht sich aus – dort ist es dunkel. Daher schillern Seifenblasen und Ölfilme bunt.</p></div>
+    <div class="card"><h4>⫼ Polarisation</h4><p>Lichtwellen schwingen quer zur Ausbreitungsrichtung. Ein <strong>Polarisationsfilter</strong> lässt nur eine Schwingungsrichtung durch. Das kann nur eine Querwelle.</p></div>
+  </div>
+  <h3>Der Doppelspalt</h3>
+  <p>Hinter zwei sehr engen, dicht benachbarten Spalten wird das Licht gebeugt. Die beiden Wellen überlagern sich. Auf dem Schirm entstehen <strong>helle und dunkle Streifen</strong>. Mit Lichtstrahlen wären dort nur zwei helle Striche.</p>
+  <p>Weißes Licht mischt viele Wellenlängen, und jede hat ihren eigenen Streifenabstand. Nur in der Mitte fallen alle zusammen: Dort ist es weiß. Die Streifen daneben haben farbige Ränder.</p>
+  <figure class="anim" id="ds">
+    <div class="a-title">Doppelspalt-Schema</div>
+    <div class="ctl no-print"><label for="ds-l">Wellenlänge</label><input type="range" id="ds-l" min="400" max="700" step="10" value="650"><output id="ds-l-o"></output></div>
+    <div class="ctl no-print"><label for="ds-d">Spaltabstand</label><input type="range" id="ds-d" min="0.2" max="0.5" step="0.1" value="0.2"><output id="ds-d-o"></output></div>
+    <svg viewBox="0 0 420 256" id="ds-svg" role="img" aria-label="Licht fällt auf zwei Spalte. Hinter den Spalten breiten sich Kreiswellen aus und überlagern sich. Auf dem Schirm entstehen helle und dunkle Streifen."></svg>
+    <p class="a-cap" id="ds-cap" aria-live="polite"></p>
+    <p class="gg">Schema, nicht maßstäblich: Die Spalte sind in Wirklichkeit nur Bruchteile eines Millimeters breit, der Schirm steht 1 m dahinter.</p>
+  </figure>
+  <h3>Polarisation ausprobieren</h3>
+  <figure class="anim" id="pol">
+    <div class="a-title">Zwei Polarisationsfilter</div>
+    <div class="ctl no-print"><label for="pol-w">Drehwinkel 2. Filter</label><input type="range" id="pol-w" min="0" max="90" step="5" value="60"><output id="pol-w-o"></output></div>
+    <svg viewBox="0 0 420 130" id="pol-svg" role="img" aria-label="Licht geht durch zwei Polarisationsfilter. Je weiter der zweite Filter gedreht ist, desto dunkler ist es dahinter."></svg>
+    <p class="a-cap" id="pol-cap" aria-live="polite"></p>
+  </figure>
+  <p>Polarisationsfilter stecken in manchen Sonnenbrillen (sie dämpfen Spiegelungen auf Wasser), in 3D-Kinobrillen und in vielen Bildschirmen.</p>
+  <h3>Modelle entwickeln sich</h3>
+  <ul class="timeline">
+    <li><b>um 1700</b> – Isaac Newton beschreibt Licht als Strom winziger Teilchen. Fast zur selben Zeit erklärt Christiaan Huygens Licht als Welle. Newtons Ansicht setzt sich zunächst durch.</li>
+    <li><b>1803</b> – Thomas Young zeigt mit dem Doppelspalt Interferenz. Das Wellenmodell gewinnt.</li>
+    <li><b>1905</b> – Albert Einstein erklärt, warum Licht Elektronen aus Metall lösen kann: Licht gibt seine Energie in Portionen ab, den <strong>Lichtquanten</strong>.</li>
+    <li><b>heute</b> – Man nutzt das Modell, das zur Frage passt: Strahl für Spiegel und Linsen, Welle für Beugung und Interferenz, Quanten für Solarzelle und LED.</li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 Chancen und Grenzen</strong>Ein Modell ist nicht „wahr“ oder „falsch“. Es ist <strong>brauchbar</strong> für bestimmte Fragen und hat Grenzen. Neue Versuche können zeigen, dass ein Modell nicht mehr reicht – dann entwickelt man es weiter.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Beugung</strong>, <strong>Interferenz</strong> und <strong>Polarisation</strong> erklärt das <strong>Wellenmodell</strong>. Die Wellenlänge bestimmt die Farbe. Reflexion, Brechung und Schatten erklärt schon das Strahlenmodell.</div>
+
+  <h3>🎯 Übung: Welches Modell brauchst du?</h3>
+  <p class="no-print">Reicht der Lichtstrahl, oder brauchst du die Welle? <span class="score" id="wm-score" aria-live="polite"></span></p>
+  <div id="wm" data-ue="choice">
+    <div class="sort-item" data-answer="Wellenmodell" data-labels="Strahlenmodell|Wellenmodell"><p>Durch den Stoff eines Regenschirms gesehen, ist eine Straßenlaterne von einem Muster aus Lichtpunkten umgeben.</p><div class="sort-btns no-print"></div><div class="sol">Das feine Gewebe beugt das Licht, die Wellen überlagern sich.</div></div>
+    <div class="sort-item" data-answer="Wellenmodell" data-labels="Strahlenmodell|Wellenmodell"><p>Warum entsteht auf der Rückseite einer CD ein buntes Farbenspiel?</p><div class="sort-btns no-print"></div><div class="sol">Die feinen Rillen beugen das Licht, die Wellen überlagern sich – Interferenz.</div></div>
+    <div class="sort-item" data-answer="Strahlenmodell" data-labels="Strahlenmodell|Wellenmodell"><p>Bei einer Sonnenfinsternis schiebt sich der Mond vor die Sonne, und auf der Erde wird es dunkel.</p><div class="sort-btns no-print"></div><div class="sol">Geradlinige Ausbreitung – dafür reicht der Lichtstrahl.</div></div>
+    <div class="sort-item" data-answer="Strahlenmodell" data-labels="Strahlenmodell|Wellenmodell"><p>Du planst mit dem Geodreieck den Bau eines Periskops.</p><div class="sort-btns no-print"></div><div class="sol">Ein Periskop lenkt Licht mit Spiegeln um – das Reflexionsgesetz genügt.</div></div>
+    <div class="sort-item" data-answer="Wellenmodell" data-labels="Strahlenmodell|Wellenmodell"><p>Ein Filter vor dem Objektiv wird gedreht, und der störende Glanz auf einer Vitrine verschwindet fast.</p><div class="sort-btns no-print"></div><div class="sol">Das ist Polarisation – sie gibt es nur bei Querwellen.</div></div>
+    <div class="sort-item" data-answer="Strahlenmodell" data-labels="Strahlenmodell|Wellenmodell"><p>Eine Lupe sammelt Sonnenlicht in einem kleinen hellen Fleck.</p><div class="sort-btns no-print"></div><div class="sol">Die Linse bricht das Licht – das beschreibt der Lichtstrahl.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Lückentext zum Doppelspalt</h3>
+  <p class="no-print">Wähle die passenden Wörter. Probiere es am Doppelspalt-Schema aus. <span class="score" id="dsl-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="dsl" data-ue="gap">
+    Rotes Licht hat eine <span data-a="größere" data-opts="größere|gleiche|kleinere"></span> Wellenlänge als blaues.
+    Nimmt man statt blauem Licht rotes, liegen die hellen Streifen <span data-a="weiter auseinander" data-opts="enger zusammen|genauso weit auseinander|weiter auseinander"></span>.
+    Rückt man die beiden Spalte näher zusammen, liegen die Streifen <span data-a="weiter auseinander" data-opts="enger zusammen|weiter auseinander|genauso weit auseinander"></span>.
+    Nimmst du weißes Licht, bekommen die Streifen <span data-a="farbige Ränder" data-opts="doppelte Helligkeit|keine dunklen Lücken|farbige Ränder"></span>.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="dsl-check">Prüfen</button><button type="button" class="btn" id="dsl-solve">Lösung zeigen</button></div>
+
+  <h3>🎯 Übung: Ordne nach der Wellenlänge</h3>
+  <p class="no-print">Bringe die Farben mit ↑ und ↓ in die richtige Reihenfolge: oben die <strong>kürzeste</strong> Wellenlänge. <span class="score" id="ord-score" aria-live="polite"></span></p>
+  <ol class="order" id="ord" data-ue="order" data-start="4,2,5,0,1,3" data-hint="Nummeriere von 1 (kürzeste Wellenlänge) bis 6 (längste Wellenlänge).">
+    <li data-pos="1"><span>violettes Licht</span></li>
+    <li data-pos="2"><span>blaues Licht</span></li>
+    <li data-pos="3"><span>grünes Licht</span></li>
+    <li data-pos="4"><span>gelbes Licht</span></li>
+    <li data-pos="5"><span>orangefarbenes Licht</span></li>
+    <li data-pos="6"><span>rotes Licht</span></li>
+  </ol>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ord-check">Prüfen</button></div>
+</section>
+
+<!-- ============ 7 FARBEN ============ -->
+<section id="farben">
+  <h2><span class="num">7</span> Körperfarben und Farbmischung</h2>
+  <p>Eine Tomate leuchtet nicht selbst. Sie wird von weißem Licht beleuchtet, <strong>reflektiert</strong> den roten Anteil und <strong>absorbiert</strong> (verschluckt) den Rest. Darum sieht sie rot aus. Das ist ihre <strong>Körperfarbe</strong>. Ein weißer Körper reflektiert alle Farben, ein schwarzer absorbiert fast alles.</p>
+  <p>Viele Körper werfen mehrere Anteile zurück: Ein <strong>gelber</strong> Körper reflektiert rotes <strong>und</strong> grünes Licht. Beides zusammen sieht für dich gelb aus.</p>
+  <figure class="anim" id="kf">
+    <div class="a-title">Körperfarbe unter farbigem Licht</div>
+    <div class="btnrow no-print" style="margin:.3rem 0">
+      <label for="kf-o" style="font-weight:600">Gegenstand:</label>
+      <select id="kf-o">
+        <option value="r" selected>rote Tomate</option>
+        <option value="y">gelbe Banane</option>
+        <option value="g">grüne Gurke</option>
+        <option value="w">weißes Papier</option>
+      </select>
+      <label for="kf-l" style="font-weight:600">Licht:</label>
+      <select id="kf-l">
+        <option value="w">weiß</option>
+        <option value="r">rot</option>
+        <option value="g" selected>grün</option>
+        <option value="b">blau</option>
+      </select>
+    </div>
+    <svg viewBox="0 0 420 120" id="kf-svg" role="img" aria-label="Eine Lampe beleuchtet einen Gegenstand. Daneben ist die Farbe, in der er erscheint."></svg>
+    <p class="a-cap" id="kf-cap" aria-live="polite"></p>
+  </figure>
+
+  <h3>Additive Farbmischung: Licht + Licht</h3>
+  <p>Überlagerst du farbiges <strong>Licht</strong>, kommen Farben hinzu – das ist die <strong>additive Farbmischung</strong>. Die Grundfarben sind <strong>Rot, Grün und Blau</strong> (RGB). Alle drei zusammen ergeben Weiß. Jeder Bildschirm arbeitet so: Jeder Bildpunkt besteht aus winzigen roten, grünen und blauen Lämpchen. Dass das klappt, liegt an deinen Augen: Sie haben drei Sorten Farbsinneszellen (<a href="../../biologie/auge/#farbsehen">Farbsehen</a>).</p>
+  <figure class="anim" id="add">
+    <div class="a-title">Drei Scheinwerfer auf einer dunklen Wand</div>
+    <div class="kw-btns no-print" id="add-btns">
+      <button type="button" class="btn" data-c="R" aria-pressed="true">Rot</button>
+      <button type="button" class="btn" data-c="G" aria-pressed="true">Grün</button>
+      <button type="button" class="btn" data-c="B" aria-pressed="true">Blau</button>
+    </div>
+    <svg viewBox="0 0 300 260" id="add-svg" role="img" aria-label="Drei sich überlappende Lichtkreise in Rot, Grün und Blau auf schwarzem Grund. In den Überschneidungen entstehen Gelb, Cyan, Magenta und in der Mitte Weiß."></svg>
+    <p class="a-cap" id="add-cap" aria-live="polite"></p>
+  </figure>
+
+  <h3>Subtraktive Farbmischung: Farbstoff + Farbstoff</h3>
+  <p>Mischst du <strong>Farbstoffe</strong> oder legst Farbfilter übereinander, verschluckt jeder Farbstoff einen Teil des Lichts – Farben werden weggenommen. Das ist die <strong>subtraktive Farbmischung</strong>. Ihre Grundfarben sind <strong>Cyan, Magenta und Gelb</strong> (CMY). Alle drei zusammen ergeben fast Schwarz. Drucker arbeiten so und haben dazu eine eigene schwarze Patrone (K).</p>
+  <figure class="anim" id="sub">
+    <div class="a-title">Drei Farbfilter auf weißem Papier</div>
+    <div class="kw-btns no-print" id="sub-btns">
+      <button type="button" class="btn" data-c="C" aria-pressed="true">Cyan</button>
+      <button type="button" class="btn" data-c="M" aria-pressed="true">Magenta</button>
+      <button type="button" class="btn" data-c="Y" aria-pressed="true">Gelb</button>
+    </div>
+    <svg viewBox="0 0 300 260" id="sub-svg" role="img" aria-label="Drei sich überlappende Farbkreise in Cyan, Magenta und Gelb auf weißem Grund. In den Überschneidungen entstehen Blau, Rot, Grün und in der Mitte Schwarz."></svg>
+    <p class="a-cap" id="sub-cap" aria-live="polite"></p>
+  </figure>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Körper zeigt die Farbe, die er <strong>reflektiert</strong>; den Rest absorbiert er. Ein gelber Körper wirft Rot und Grün zurück. <strong>Additiv</strong> (Licht): Rot + Grün + Blau = Weiß – Bildschirm, Beamer, Bühnenlicht. <strong>Subtraktiv</strong> (Farbstoffe): Cyan + Magenta + Gelb = Schwarz – Drucker, Malkasten.</div>
+
+  <h3>🎯 Übung: Welche Farbe siehst du?</h3>
+  <p class="no-print">Wähle die Farbe. Nicht jede Farbe kommt vor. <span class="score" id="fm-score" aria-live="polite"></span></p>
+  <div class="zusammen">
+  <div class="table-wrap">
+  <table class="fill narrow" id="fm" data-ue="table">
+    <tr><th>Situation</th><th>Farbe</th></tr>
+    <tr><td>Ein roter und ein blauer Scheinwerfer beleuchten dieselbe weiße Wand.</td><td data-a="Magenta"></td></tr>
+    <tr><td>Eine gelbe Zitrone liegt im Licht einer blauen Lampe.</td><td data-a="Schwarz"></td></tr>
+    <tr><td>Magentafarbene und gelbe Tinte liegen übereinander auf weißem Papier.</td><td data-a="Rot"></td></tr>
+    <tr><td>Ein weißes T-Shirt wird nur von rotem Licht angestrahlt.</td><td data-a="Rot"></td></tr>
+    <tr><td>Ein Pflanzenblatt verschluckt im Sonnenlicht vor allem rotes und blaues Licht.</td><td data-a="Grün"></td></tr>
+    <tr><td>Vor einer weißen Lampe stecken ein roter und ein grüner Filter hintereinander.</td><td data-a="Schwarz"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="fm-check">Prüfen</button><button type="button" class="btn" id="fm-solve">Lösung zeigen</button></div>
+  </div>
+
+  <h3>🎯 Übung: Additiv oder subtraktiv?</h3>
+  <p class="no-print">Welche Farbmischung steckt dahinter? <span class="score" id="ad-score" aria-live="polite"></span></p>
+  <div id="ad" data-ue="choice">
+    <div class="sort-item" data-answer="subtraktiv" data-labels="additiv|subtraktiv"><p>Ein gelb gefärbtes Osterei kommt zusätzlich in ein Bad mit blauer Farbe und wird grün.</p><div class="sort-btns no-print"></div><div class="sol">Jede Farbschicht verschluckt einen Teil des Lichts – subtraktiv.</div></div>
+    <div class="sort-item" data-answer="subtraktiv" data-labels="additiv|subtraktiv"><p>Beim Schminken für den Fasching kommen zwei Farbpasten aufeinander.</p><div class="sort-btns no-print"></div><div class="sol">Farbstoffe nehmen Farben weg – subtraktiv.</div></div>
+    <div class="sort-item" data-answer="additiv" data-labels="additiv|subtraktiv"><p>Auf der LED-Wand im Stadion erscheint ein gelbes Wappen.</p><div class="sort-btns no-print"></div><div class="sol">Winzige rote und grüne Leuchtpunkte ergeben zusammen Gelb – additiv.</div></div>
+    <div class="sort-item" data-answer="subtraktiv" data-labels="additiv|subtraktiv"><p>Für ein Fensterbild klebst du gelbes und blaugrünes Transparentpapier aufeinander.</p><div class="sort-btns no-print"></div><div class="sol">Jede Schicht verschluckt einen Teil – subtraktiv.</div></div>
+    <div class="sort-item" data-answer="additiv" data-labels="additiv|subtraktiv"><p>In einem Springbrunnen leuchten eine rote und eine grüne Unterwasserlampe in dieselbe Fontäne.</p><div class="sort-btns no-print"></div><div class="sol">Licht kommt zu Licht hinzu – additiv.</div></div>
+    <div class="sort-item" data-answer="additiv" data-labels="additiv|subtraktiv"><p>Die Anzeige einer Smartwatch erzeugt ihr Weiß aus winzigen Leuchtpunkten.</p><div class="sort-btns no-print"></div><div class="sol">Farbiges Licht wird addiert – additiv.</div></div>
+  </div>
+</section>
+
+<!-- ============ 8 LASER ============ -->
+<section id="laser">
+  <h2><span class="num">8</span> Der Laser – nützlich, aber nicht harmlos</h2>
+  <p>Ein <strong>Laser</strong> erzeugt besonderes Licht. Es hat genau <strong>eine Farbe</strong> (eine Wellenlänge), ist <strong>stark gebündelt</strong> und alle Wellen schwingen <strong>im Gleichtakt</strong>. Deshalb bleibt der Strahl auch über weite Strecken schmal – und bündelt viel Energie auf einen winzigen Fleck.</p>
+  <figure>
+    <svg viewBox="0 0 420 150" id="las-svg" role="img" aria-label="Links eine Glühlampe, die Licht vieler Farben in alle Richtungen aussendet. Rechts ein Laser mit einem schmalen Strahl in einer Farbe."></svg>
+    <figcaption>Tippe auf die Glühlampe oder den Laser.</figcaption>
+  </figure>
+  <div class="info" id="las-info" aria-live="polite"><span class="no-print">👆 Tippe oben auf eine der beiden Lichtquellen.</span></div>
+  <p><strong>Anwendungen:</strong> Scannerkasse im Supermarkt, Entfernungsmesser, Glasfaser-Internet, Augenoperationen, Schneiden und Schweißen von Metall, Lasershow.</p>
+  <h3>Laserklassen und Risiken</h3>
+  <div class="table-wrap">
+  <table class="tbl-small" style="max-width:40rem">
+    <tr><th>Klasse</th><th>Gefahr für das Auge</th></tr>
+    <tr><td>1</td><td>ungefährlich bei normaler Benutzung (z. B. CD-Player)</td></tr>
+    <tr><td>2</td><td>sichtbares Licht, ungefährlich nur bei sehr kurzem, zufälligem Blick – nicht hineinschauen</td></tr>
+    <tr><td>3R, 3B</td><td>gefährlich für das Auge, 3B auch durch Spiegelungen</td></tr>
+    <tr><td>4</td><td>sehr gefährlich für Auge und Haut, Brandgefahr (z. B. Industrielaser)</td></tr>
+  </table>
+  </div>
+  <p>Laserlicht erreicht die <strong>Netzhaut</strong> und kann sie vorübergehend oder sogar dauerhaft schädigen. Laserpointer dürfen nach der Norm nur Klasse 1 oder 2 haben (höchstens 1 mW, Stand: Dezember 2026). Im Internet gibt es aber Geräte, die viel stärker sind als angegeben. Verlass dich nicht auf den Lidschlussreflex: In Versuchen reagierte nicht einmal jeder Fünfte mit diesem Reflex.</p>
+  <div class="box achtung"><strong class="label">⚠ Regeln für Laser (nach dem Bundesamt für Strahlenschutz)</strong>
+    <ul style="margin:.3rem 0 0;padding-left:1.2rem">
+      <li>Nie in den direkten oder gespiegelten Strahl blicken.</li>
+      <li>Den Strahl nicht auf Menschen und nicht auf spiegelnde Flächen richten.</li>
+      <li>Trifft dich der Strahl: Augen bewusst schließen und den Kopf wegdrehen.</li>
+      <li>Kein Fernglas und keine Lupe auf eine Laserquelle richten.</li>
+      <li>Laser gehören nicht in Kinderhände.</li>
+      <li>Wer Piloten oder Fahrzeugführer blendet, macht sich strafbar – Blendung kann Unfälle auslösen.</li>
+    </ul>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Laserlicht hat eine Farbe, ist stark gebündelt und schwingt im Gleichtakt. Es kann die <strong>Netzhaut dauerhaft schädigen</strong>. Darum: nie hineinschauen, nie auf Menschen, Fahrzeuge oder Spiegel richten.</div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print"><span class="score" id="ls-score" aria-live="polite"></span></p>
+  <div id="ls" data-ue="choice">
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Den Laserpointer durch ein Teleskop zu betrachten, ist riskanter als mit bloßem Auge.</p><div class="sort-btns no-print"></div><div class="sol">Richtig: Die Optik bündelt das Licht zusätzlich.</div></div>
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Wer in einem Raum voller Glasvitrinen den Laser schwenkt, gefährdet sich auch selbst.</p><div class="sort-btns no-print"></div><div class="sol">Richtig: Glas wirft einen Teil des Strahls zurück.</div></div>
+    <div class="sort-item" data-answer="falsch" data-labels="richtig|falsch"><p>Mit schnellen Reflexen darf man im Labor bei einem Laser der Klasse 3B ohne Schutzbrille arbeiten.</p><div class="sort-btns no-print"></div><div class="sol">Falsch: Klasse 3B ist gefährlich, das Blinzeln kommt zu spät.</div></div>
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Wer zum Spaß mit dem Laserpointer auf einen Linienbus zielt, muss mit einer Anzeige rechnen.</p><div class="sort-btns no-print"></div><div class="sol">Richtig: Das Blenden von Fahrern ist strafbar.</div></div>
+    <div class="sort-item" data-answer="falsch" data-labels="richtig|falsch"><p>Steht auf einem online gekauften Pointer „Klasse 2“, kann man sich darauf verlassen.</p><div class="sort-btns no-print"></div><div class="sol">Falsch: Das Bundesamt für Strahlenschutz fand Geräte, die viel stärker waren als angegeben.</div></div>
+  </div>
+</section>
+
+<!-- ============ TEST-TRAINING ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Test-Training: Optik</h2>
+  <p>Antworte erst selbst auf Papier, dann klappe die Lösung auf.</p>
+
+  <details><summary>1. Erkläre, warum eine Münze am Boden einer Tasse mit Wasser höher zu liegen scheint, als sie wirklich liegt.</summary>
+    <div class="loesung">Das Licht von der Münze geht von Wasser in Luft über und wird an der Wasseroberfläche <strong>vom Lot weg gebrochen</strong>. Dein Auge verlängert den Strahl, der bei ihm ankommt, geradlinig nach hinten. Dieser verlängerte Strahl endet höher als die Münze – sie scheint angehoben.</div></details>
+
+  <details><summary>2. Ein Radiosignal (es breitet sich wie Licht aus) braucht von einem Satelliten 0,12 s bis zur Erde. Wie weit ist der Satellit entfernt?</summary>
+    <div class="loesung">s = c · t = 300 000 km/s · 0,12 s = <strong>36 000 km</strong>. (So weit oben kreisen Fernsehsatelliten.)</div></details>
+
+  <details><summary>3. Beschreibe, was mit Licht passiert, das in einer Glasfaser schräg auf die Wand trifft, und warum es im Kabel bleibt.</summary>
+    <div class="loesung">Das Licht läuft im Glaskern und trifft auf den Mantel aus optisch dünnerem Glas. Es kommt sehr flach an: Sein Einfallswinkel ist größer als der Grenzwinkel. Deshalb tritt <strong>Totalreflexion</strong> ein: Das Licht wird vollständig zurückgeworfen und läuft im Zickzack durch die Faser.</div></details>
+
+  <details><summary>4. Ein grüner Pullover wird nur mit rotem Licht beleuchtet. Welche Farbe hat er? Begründe.</summary>
+    <div class="loesung">Er erscheint <strong>schwarz</strong> (sehr dunkel). Ein grüner Pullover reflektiert nur grünes Licht und absorbiert Rot. Im roten Licht ist kein Grün enthalten – er wirft fast nichts zurück.</div></details>
+
+  <details><summary>5. Vergleiche Strahlenmodell und Wellenmodell: Nenne je ein Phänomen, das das Modell erklärt, und eine Grenze des Strahlenmodells.</summary>
+    <div class="loesung">Strahlenmodell: Schatten, Reflexion, Brechung. Wellenmodell: Beugung, Interferenz (z. B. Streifen am Doppelspalt, Seifenblase), Polarisation. Grenze des Strahlenmodells: Es kann nicht erklären, warum hinter einem Doppelspalt <strong>dunkle Stellen</strong> entstehen oder warum Licht in den Schattenraum gelangt.</div></details>
+
+  <details><summary>6. Dein Freund will mit einem Laserpointer vom Balkon auf vorbeifahrende Autos leuchten. Was sagst du ihm?</summary>
+    <div class="loesung">Das ist gefährlich und verboten. Der Strahl kann die Fahrer <strong>blenden</strong> und einen Unfall auslösen; trifft er ins Auge, kann er die <strong>Netzhaut schädigen</strong>. Wer Fahrzeugführer blendet, macht sich <strong>strafbar</strong>.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann erklären, wie Licht durch Wärmebewegung und durch Elektronenübergänge entsteht.</label></li>
+    <li><label><input type="checkbox"> Ich kann kontinuierliches Spektrum und Linienspektrum unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit der Lichtgeschwindigkeit Wege und Zeiten berechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann das Reflexionsgesetz anwenden und gerichtete von diffuser Reflexion unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wann Licht zum Lot hin und wann vom Lot weg gebrochen wird.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Totalreflexion und den Grenzwinkel erklären und Anwendungen nennen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Dispersion am Prisma und den Regenbogen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Beugung, Interferenz und Polarisation mit dem Wellenmodell erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann zeigen, wie sich die Modelle für das Licht entwickelt haben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Körperfarben unter farbigem Licht vorhersagen.</label></li>
+    <li><label><input type="checkbox"> Ich kann additive und subtraktive Farbmischung erklären und Geräte zuordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Gefahren des Lasers und die Schutzregeln.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 12. und 13.12.2026. Erklärungen vereinfacht formuliert, Zahlen gerundet.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Physik Sachsen-Anhalt, Stand 01.08.2019, Kompetenzschwerpunkt „Optische Phänomene beschreiben und mit verschiedenen Modellen erklären“ (Realschulzweig 9/10, S. 23): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_physik_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>BIPM: Die sieben definierenden Konstanten des SI (Lichtgeschwindigkeit 299 792 458 m/s): <a href="https://www.bipm.org/en/measurement-units/si-defining-constants">bipm.org</a></li>
+    <li>NIST Atomic Spectra Handbook: Linien von Wasserstoff (656,3 / 486,1 / 434,0 / 410,2 nm): <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm">physics.nist.gov</a>; Natrium (589,0 / 589,6 nm): <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm">physics.nist.gov</a></li>
+    <li>NASA: Moon Facts (mittlere Entfernung 384 400 km): <a href="https://science.nasa.gov/moon/facts/">science.nasa.gov</a>; Sonnenlicht braucht etwa 8 min 20 s zur Erde: <a href="https://spaceplace.nasa.gov/all-about-the-sun/en/">spaceplace.nasa.gov</a>; Apollo-11-Laserreflektor, Laufzeit von rund 2,5 s selbst berechnet: <a href="https://nssdc.gsfc.nasa.gov/nmc/experiment/display.action?id=1969-059C-04">nssdc.gsfc.nasa.gov</a></li>
+    <li>Bundesamt für Strahlenschutz (BfS): Laserpointer (Klasse 1 oder 2 nach DIN EN 50689, höchstens 1 mW, Verhaltensregeln): <a href="https://www.bfs.de/DE/themen/opt/anwendung-alltag-technik/laser/laserpointer/laserpointer_node.html">bfs.de</a>; Schutzmaßnahmen bei Laseranwendungen: <a href="https://www.bfs.de/DE/themen/opt/anwendung-alltag-technik/laser/schutz/schutz-laser.html">bfs.de</a>; BfS warnt vor Augenschäden (2021): <a href="https://www.bfs.de/SharedDocs/Kurzmeldungen/BfS/DE/2021/1220-laser.html">bfs.de</a>; KomNet NRW zum Lidschlussreflex (Forschung der BAuA: nur etwa 17 % der Versuchspersonen): <a href="https://www.komnet.nrw.de/_sitetools/dialog/20776">komnet.nrw.de</a></li>
+    <li>Wikipedia (Zweitquelle): <a href="https://de.wikipedia.org/wiki/Brechungsindex">Brechungsindex</a> (Wasser 1,33, Glas rund 1,5), <a href="https://de.wikipedia.org/wiki/Totalreflexion">Totalreflexion</a> (Anwendungen), <a href="https://de.wikipedia.org/wiki/Lichtwellenleiter">Lichtwellenleiter</a> (Kern und Mantel), <a href="https://de.wikipedia.org/wiki/Doppelspaltexperiment">Doppelspaltexperiment</a> (Young 1803), <a href="https://de.wikipedia.org/wiki/Licht">Licht</a> (Geschichte der Lichtmodelle), <a href="https://de.wikipedia.org/wiki/Regenbogen">Regenbogen</a>, <a href="https://de.wikipedia.org/wiki/Laser">Laser</a>, <a href="https://de.wikipedia.org/wiki/Helium">Helium</a> (Entdeckung im Sonnenspektrum)</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Physik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function de(x, d) { // number -> German string with up to d decimals
+    var s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    s = s.replace(".", ",");
+    var p = s.split(","); if (p[0].replace("-", "").length > 4) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    return p.join(",");
+  }
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var x = parseFloat(String(v).trim().replace(/\s/g, "").replace(",", ".")); return isFinite(x) ? x : NaN; }
+  function f1(x) { return x.toFixed(1); }
+
+  // ---------- Generic: choice buttons (sort / true-false) ----------
+  function choice(container, scoreEl) {
+    var items = container.querySelectorAll(".sort-item");
+    function upd() {
+      if (!scoreEl) return;
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      scoreEl.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = it.querySelector(".sort-btns");
+      it.dataset.labels.split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  // ---------- Generic: select fill-in (table cells, inline gaps) ----------
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function selectFill(root, optsFor, scoreEl, checkBtn, solveBtn) {
+    var cells = Array.prototype.slice.call(root.querySelectorAll("[data-a]"));
+    cells.forEach(function (c) {
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Auswahl");
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "– wählen –"; sel.appendChild(o0);
+      optsFor(c).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.a;
+      c.appendChild(sel); c.appendChild(ans);
+      sel.addEventListener("change", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) { var ok = c.querySelector("select").value === c.dataset.a; c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++; });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+
+  // ---------- Generic: numeric fill-in ----------
+  function numFill(root, scoreEl, checkBtn, solveBtn) {
+    var cells = root.querySelectorAll("td[data-num]");
+    cells.forEach(function (c) {
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.num.replace(".", ",");
+      c.appendChild(ans);
+      c.querySelector("input").addEventListener("input", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) {
+        var v = num(c.querySelector("input").value), a = parseFloat(c.dataset.num);
+        var ok = isFinite(v) && Math.abs(v - a) <= Math.abs(a) * 0.01;
+        c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++;
+      });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+
+  // ---------- Generic: order exercise (fixed scrambled start from data-start, so print and screen agree) ----------
+  function order(list) {
+    var lis = Array.prototype.slice.call(list.children), n = lis.length;
+    list.dataset.start.split(",").forEach(function (i) { list.appendChild(lis[+i]); });
+    function clear() { Array.prototype.forEach.call(list.children, function (li) { li.classList.remove("ok", "bad"); }); }
+    lis.forEach(function (li) {
+      var up = document.createElement("button"); up.type = "button"; up.textContent = "↑"; up.className = "no-print"; up.setAttribute("aria-label", "nach oben");
+      var dn = document.createElement("button"); dn.type = "button"; dn.textContent = "↓"; dn.className = "no-print"; dn.setAttribute("aria-label", "nach unten");
+      up.addEventListener("click", function () { if (li.previousElementSibling) list.insertBefore(li, li.previousElementSibling); clear(); });
+      dn.addEventListener("click", function () { if (li.nextElementSibling) list.insertBefore(li.nextElementSibling, li); clear(); });
+      li.appendChild(up); li.appendChild(dn);
+    });
+    $(list.id + "-check").addEventListener("click", function () {
+      var r = 0;
+      Array.prototype.forEach.call(list.children, function (li, i) { var ok = +li.dataset.pos === i + 1; li.classList.toggle("ok", ok); li.classList.toggle("bad", !ok); if (ok) r++; });
+      $(list.id + "-score").textContent = r + " von " + n + " an der richtigen Stelle" + (r === n ? " 🎉" : "");
+    });
+  }
+
+  // shared option lists of the table exercises
+  var TABLE_OPTS = {
+    fm: ["Rot", "Grün", "Blau", "Gelb", "Cyan", "Magenta", "Weiß", "Schwarz"]
+  };
+  var EX = Array.prototype.slice.call(document.querySelectorAll("[data-ue]"));
+  EX.forEach(function (root) {
+    var id = root.id, k = root.dataset.ue;
+    if (k === "choice") choice(root, $(id + "-score"));
+    else if (k === "gap") selectFill(root, function (c) { return shuffle(c.dataset.opts.split("|")); }, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "table") selectFill(root, function () { return TABLE_OPTS[id].slice(); }, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "num") numFill(root, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "order") order(root);
+  });
+
+  // ---------- Print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  var ordPrint = [];
+  (function () {
+    var byNum = function (a, b) { return a.localeCompare(b, "de", { numeric: true }); };
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function host(root) { return root.parentNode.classList.contains("table-wrap") ? root.parentNode : root; }
+    function lead(root, node) { var h = host(root); if (h !== root) h.insertBefore(node, root); else h.parentNode.insertBefore(node, h); }
+    function hint(root, text) { lead(root, mk("p", "print-only", "<em>" + text + "</em>")); }
+    function sammel(root, parts, id) {
+      var h = host(root), p = mk("p", "print-only sol-sammel", "<strong>Lösungen:</strong> " + parts.map(esc).join("; "));
+      if (id) p.id = id;
+      var anchor = h.nextElementSibling && h.nextElementSibling.classList.contains("btnrow") ? h.nextElementSibling : h;
+      anchor.parentNode.insertBefore(p, anchor.nextSibling);
+      return p;
+    }
+    EX.forEach(function (root) {
+      var id = root.id, k = root.dataset.ue, parts = [];
+      if (k === "choice") {
+        root.querySelectorAll(".sort-item").forEach(function (it, i) {
+          it.querySelector("p").insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + it.dataset.answer);
+        });
+        hint(root, root.querySelector(".sort-item").dataset.labels === "richtig|falsch" ? "Richtig oder falsch? Kreuze an." : "Kreuze die passende Antwort an.");
+      } else if (k === "gap") {
+        root.querySelectorAll("[data-a]").forEach(function (c, i) {
+          c.insertAdjacentHTML("afterbegin", '<b class="print-only">(' + (i + 1) + ') </b><span class="gap-line"></span>' +
+            '<span class="print-only gap-opts"> (' + c.dataset.opts.split("|").sort(byNum).map(esc).join(" / ") + ')</span>');
+          parts.push("(" + (i + 1) + ") " + c.dataset.a);
+        });
+        hint(root, "Schreibe in jede Lücke eines der Wörter in Klammern.");
+      } else if (k === "table") {
+        root.querySelectorAll("[data-a]").forEach(function (c, i) {
+          c.insertAdjacentHTML("beforeend", '<span class="gap-line"></span>');
+          c.parentNode.firstElementChild.insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + c.dataset.a);
+        });
+        lead(root, mk("div", "print-only opt-liste", "<em>Schreibe die passende Antwort auf die Linie. Zur Auswahl:</em><ul>" +
+          TABLE_OPTS[id].map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>"));
+      } else if (k === "num") {
+        Array.prototype.slice.call(root.querySelectorAll("tr")).filter(function (r) { return r.querySelector("td[data-num]"); }).forEach(function (r, i) {
+          r.firstElementChild.insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + r.querySelector("td[data-num]").dataset.num.replace(".", ","));
+        });
+        hint(root, "Trage die Ergebnisse in die Kästchen ein.");
+      } else if (k === "order") {
+        Array.prototype.forEach.call(root.children, function (li) { li.insertAdjacentHTML("afterbegin", '<b class="ord-box" aria-hidden="true"></b>'); });
+        hint(root, root.dataset.hint);
+        var ordSol = sammel(root, [], id + "-loes");
+        var upd = function () {
+          ordSol.innerHTML = "<strong>Lösung</strong> (von oben nach unten): " + Array.prototype.map.call(root.children, function (li) { return li.dataset.pos; }).join(" – ");
+        };
+        upd(); ordPrint.push(upd);
+        return;
+      }
+      sammel(root, parts, id + "-loes");
+    });
+    // test training: write lines under each question, all worked solutions at the end of the section
+    var dets = Array.prototype.slice.call(document.querySelectorAll("#uebungen details")), lines = [];
+    dets.forEach(function (d, i) {
+      var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+      for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+      d.appendChild(w);
+      var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+      lines.push("<div><b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML + "</div>");
+    });
+    dets[0].parentNode.insertBefore(mk("p", "print-only", "<em>Antworte auf den Linien. Die Lösungen stehen am Ende des Abschnitts.</em>"), dets[0]);
+    var last = dets[dets.length - 1];
+    var ueSol = mk("div", "print-only sol-sammel lang", "<strong>Lösungen:</strong>" + lines.join("")); ueSol.id = "uebungen-loes";
+    last.parentNode.insertBefore(ueSol, last.nextSibling);
+  })();
+
+  // ---------- Click infos on SVG parts ----------
+  // pointerdown as well: animated SVGs are redrawn every frame, a click may not survive the redraw
+  function partInfo(svg, out, texts) {
+    ["pointerdown", "click"].forEach(function (ev) { svg.addEventListener(ev, function (e) {
+      var g = e.target.closest("[data-part]");
+      while (g && !texts[g.dataset.part]) g = g.parentElement && g.parentElement.closest("[data-part]");
+      if (!g) return;
+      out.innerHTML = typeof texts[g.dataset.part] === "function" ? texts[g.dataset.part]() : texts[g.dataset.part];
+    }); });
+  }
+
+  // ---------- Checklist ----------
+  (function () {
+    var boxes = document.querySelectorAll("#checklist input");
+    function upd() {
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      $("bar").style.width = Math.round(n / boxes.length * 100) + "%";
+      $("ptext").textContent = n + " von " + boxes.length + " Punkten geschafft" + (n === boxes.length ? " – stark!" : "");
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", upd); }); upd();
+  })();
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = $(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    allAnims.push(function () { running = false; started = true; t = 1; show(); setBtn(); }); // no auto-restart after print
+    return { redraw: show };
+  }
+  // print: end frames and open worked solutions (closed <details> print only their summary)
+  function toEnd() { ordPrint.forEach(function (f) { f(); }); allAnims.forEach(function (f) { f(); }); document.querySelectorAll("#uebungen details").forEach(function (d) { d.open = true; }); }
+  window.addEventListener("beforeprint", toEnd);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+
+  // ---------- Shared optics helpers ----------
+  var D2R = Math.PI / 180;
+  // approximate display colour of a wavelength in nm (380-780)
+  function wl2rgb(l) {
+    var r = 0, g = 0, b = 0;
+    if (l < 440) { r = -(l - 440) / 60; b = 1; }
+    else if (l < 490) { g = (l - 440) / 50; b = 1; }
+    else if (l < 510) { g = 1; b = -(l - 510) / 20; }
+    else if (l < 580) { r = (l - 510) / 70; g = 1; }
+    else if (l < 645) { r = 1; g = -(l - 645) / 65; }
+    else { r = 1; }
+    var f = l < 420 ? 0.3 + 0.7 * (l - 380) / 40 : l > 700 ? 0.3 + 0.7 * (780 - l) / 80 : 1;
+    return "rgb(" + [r, g, b].map(function (x) { return Math.round(255 * Math.pow(x * f, 0.8)); }).join(",") + ")";
+  }
+  function line(x1, y1, x2, y2, extra) { return '<line x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '" ' + (extra || "") + "/>"; }
+  function txt(x, y, s, extra) { return '<text x="' + f1(x) + '" y="' + f1(y) + '" ' + (extra || "") + ">" + s + "</text>"; }
+  var ARROW = '<defs><marker id="MK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--accent)"/></marker></defs>';
+
+  // ---------- 1 Spectroscope ----------
+  (function () {
+    var Q = {
+      gluehen: { n: "Glühlampe", lines: null, t: "<b>Glühlampe:</b> Der Glühdraht ist über 2000 °C heiß. Er sendet alle Farben aus – ein <b>kontinuierliches Spektrum</b>." },
+      natrium: { n: "Natriumdampflampe", lines: [589.0, 589.6], t: "<b>Natriumdampflampe:</b> leuchtendes Natriumgas. Fast das ganze Licht steckt in einer gelben Doppellinie bei 589 nm – ein <b>Linienspektrum</b>. Solche Lampen leuchteten früher an vielen Straßen gelb." },
+      wasserstoff: { n: "Wasserstofflampe", lines: [410.2, 434.0, 486.1, 656.3], t: "<b>Wasserstofflampe:</b> leuchtendes Wasserstoffgas. Vier Linien im sichtbaren Bereich: violett, blau, blaugrün und rot – ein <b>Linienspektrum</b>." }
+    };
+    var svg = $("spk-svg"), cur = "gluehen";
+    function X(l) { return 30 + (l - 380) / 400 * 360; }
+    function draw() {
+      var q = Q[cur], s = "";
+      if (!q.lines) for (var l = 380; l < 780; l += 2) s += '<rect x="' + f1(X(l)) + '" y="14" width="2.1" height="54" fill="' + wl2rgb(l + 1) + '"/>';
+      else {
+        s += '<rect x="30" y="14" width="360" height="54" fill="#000"/>';
+        q.lines.forEach(function (l) { s += '<rect data-k="linie" data-l="' + l + '" x="' + f1(X(l) - 1.6) + '" y="14" width="3.2" height="54" fill="' + wl2rgb(l) + '" style="cursor:pointer"/>'; });
+      }
+      s += '<rect x="30" y="14" width="360" height="54" fill="none" stroke="var(--text)"/>';
+      for (var t = 400; t <= 700; t += 100) s += line(X(t), 68, X(t), 76, 'stroke="var(--text)"') + txt(X(t), 90, t, 'text-anchor="middle" font-size="11"');
+      s += txt(390, 108, "Wellenlänge in nm", 'text-anchor="end" font-size="10" class="mut"');
+      s += txt(30, 108, q.n, 'font-size="11" font-weight="700"');
+      svg.innerHTML = s;
+      $("spk-info").innerHTML = q.t;
+      document.querySelectorAll("#spk-btns button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.q === cur ? "true" : "false"); });
+    }
+    document.querySelectorAll("#spk-btns button").forEach(function (b) { b.addEventListener("click", function () { cur = b.dataset.q; draw(); }); });
+    svg.addEventListener("click", function (e) {
+      var r = e.target.closest('[data-k="linie"]'); if (!r) return;
+      var l = +r.dataset.l, farbe = l < 450 ? "violett/blau" : l < 500 ? "blaugrün" : l < 600 ? "gelb" : "rot";
+      $("spk-info").innerHTML = Q[cur].t + "<br><b>Diese Linie:</b> " + de(l, 1) + " nm (" + farbe + ").";
+    });
+    draw();
+  })();
+
+  // ---------- 2 Animation: laser pulse to the Moon and back ----------
+  var MOON = { T: 2.56, c: 300000, x0: 74, x1: 370 };
+  function moonX(t) { var u = t <= 0.5 ? t / 0.5 : (1 - t) / 0.5; return MOON.x0 + u * (MOON.x1 - MOON.x0); }
+  anim("anim-mond", {
+    dauer: 7000,
+    frame: function (t) {
+      var s = "", x = moonX(t), y = t <= 0.5 ? 78 : 92;
+      s += '<circle cx="42" cy="85" r="30" fill="#2563a8"/><path d="M28 70 q10 -6 18 2 q-4 10 -14 8 z M40 92 q12 -4 16 8 q-10 6 -18 -2 z" fill="#3f9b5a"/>';
+      s += txt(42, 138, "Erde", 'text-anchor="middle" font-size="12" font-weight="700"');
+      s += '<circle cx="386" cy="85" r="14" fill="#a3a3a3"/>' + txt(386, 138, "Mond", 'text-anchor="middle" font-size="12" font-weight="700"');
+      s += '<rect x="368" y="80" width="5" height="10" fill="var(--text)"/>';
+      // trail: outgoing path above, return path below
+      s += line(MOON.x0, 78, t <= 0.5 ? x : MOON.x1, 78, 'stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 4"');
+      if (t > 0.5) s += line(x, 92, MOON.x1, 92, 'stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 4"');
+      if (t < 1) s += '<rect data-k="puls" data-x="' + f1(x) + '" x="' + f1(x - 9) + '" y="' + (y - 3) + '" width="18" height="6" rx="3" fill="#16a34a"/>';
+      s += txt(210, 24, "t = " + de(t * MOON.T, 2) + " s", 'data-k="uhr" text-anchor="middle" font-size="15" font-weight="700"');
+      s += txt(210, 162, "Abstand nicht maßstäblich", 'text-anchor="middle" font-size="10" class="mut"');
+      return s;
+    },
+    text: function (t) {
+      var tt = t * MOON.T;
+      $("mo-t").textContent = "Zeit: " + de(tt, 2) + " s";
+      $("mo-s").textContent = "Weg des Lichts: " + de(MOON.c * tt, 0) + " km";
+      if (t >= 1) return "Nach 2,56 s ist der Puls zurück. Er hat 768 000 km zurückgelegt – hin und zurück. Die Entfernung zum Mond ist die Hälfte: 384 000 km.";
+      if (t > 0.5) return "Der Reflektor auf dem Mond hat den Puls zurückgeworfen. Jetzt läuft er zur Erde zurück.";
+      return "Ein Laserpuls startet von der Erde. Nach etwa 1,28 s erreicht er den Mond.";
+    }
+  });
+
+  // ---------- 3 Reflection: smooth mirror vs rough surface ----------
+  (function () {
+    var s = ARROW, a = 40 * D2R, R = 105;
+    s += '<g data-part="glatt"><rect x="4" y="4" width="200" height="192" fill="transparent"/>';
+    s += line(20, 160, 190, 160, 'stroke="var(--text)" stroke-width="3"');
+    for (var k = 24; k < 190; k += 10) s += line(k, 160, k - 7, 170, 'stroke="var(--muted)"');
+    s += line(105, 40, 105, 160, 'stroke="var(--muted)" stroke-dasharray="5 4"') + txt(109, 46, "Lot", 'font-size="11" class="mut"');
+    s += line(105 - R * Math.sin(a), 160 - R * Math.cos(a), 105, 160, 'stroke="var(--accent)" stroke-width="3" marker-end="url(#MK)"');
+    s += line(105, 160, 105 + R * Math.sin(a), 160 - R * Math.cos(a), 'stroke="var(--accent)" stroke-width="3" marker-end="url(#MK)"');
+    s += '<path d="M105 120 A40 40 0 0 0 ' + f1(105 - 40 * Math.sin(a)) + " " + f1(160 - 40 * Math.cos(a)) + '" fill="none" stroke="var(--text)"/>';
+    s += '<path d="M105 120 A40 40 0 0 1 ' + f1(105 + 40 * Math.sin(a)) + " " + f1(160 - 40 * Math.cos(a)) + '" fill="none" stroke="var(--text)"/>';
+    s += txt(92, 112, "α", 'font-size="13" font-weight="700" text-anchor="middle"') + txt(119, 112, "α′", 'font-size="13" font-weight="700" text-anchor="middle"');
+    s += txt(105, 190, "glatt: gerichtet", 'text-anchor="middle" font-size="12" font-weight="700"') + "</g>";
+    s += '<g data-part="rau"><rect x="214" y="4" width="200" height="192" fill="transparent"/>';
+    // face centre x and wanted direction of the reflected ray (degrees from vertical); tilt = (out - a) / 2
+    var faces = [[262, -5], [302, 25], [338, 8], [370, 60]], pts = ["230,160"], rays = "";
+    faces.forEach(function (p) {
+      var hx = p[0], hy = 160, out = p[1] * D2R, tilt = (out - a) / 2, ex = 13 * Math.cos(tilt), ey = 13 * Math.sin(tilt);
+      pts.push(f1(hx - ex) + "," + f1(hy - ey), f1(hx + ex) + "," + f1(hy + ey));
+      rays += line(hx - 70 * Math.sin(a), hy - 70 * Math.cos(a), hx, hy, 'data-k="rau-ein" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#MK)"');
+      rays += line(hx, hy, hx + 38 * Math.sin(out), hy - 38 * Math.cos(out), 'data-k="rau-aus" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#MK)"');
+    });
+    pts.push("404,160");
+    s += '<polyline data-k="rau" points="' + pts.join(" ") + '" fill="none" stroke="var(--text)" stroke-width="2.5"/>' + rays;
+    s += txt(315, 190, "rau: diffus", 'text-anchor="middle" font-size="12" font-weight="700"') + "</g>";
+    $("ref-svg").innerHTML = s;
+    partInfo($("ref-svg"), $("ref-info"), {
+      glatt: "<b>Gerichtete Reflexion:</b> Die glatte Fläche wirft jeden Strahl nach dem Reflexionsgesetz zurück (α = α′). Paralleles Licht bleibt parallel – es entsteht ein Spiegelbild.",
+      rau: "<b>Diffuse Reflexion:</b> Auch hier gilt an jeder winzigen Teilfläche das Reflexionsgesetz. Weil die Teilflächen verschieden geneigt sind, fliegt das Licht in alle Richtungen. Du siehst die Fläche von überall – aber kein Spiegelbild."
+    });
+  })();
+
+  // ---------- 4 Refraction lab ----------
+  var LAB = { n: [[1, 1.33], [1, 1.5], [1.33, 1], [1.5, 1]], name: [["Luft", "Wasser"], ["Luft", "Glas"], ["Wasser", "Luft"], ["Glas", "Luft"]], R: 135, cx: 210, cy: 150 };
+  function labBeta(m, a) { var s = LAB.n[m][0] / LAB.n[m][1] * Math.sin(a * D2R); return s > 1 ? null : Math.asin(s) / D2R; }
+  (function () {
+    var svg = $("lab-svg"), sel = $("lab-m"), rg = $("lab-a");
+    function medCls(nm) { return nm === "Luft" ? "m-luft" : nm === "Wasser" ? "m-wasser" : "m-glas"; }
+    function draw() {
+      var m = +sel.value, a = +rg.value, b = labBeta(m, a), nm = LAB.name[m], R = LAB.R, cx = LAB.cx, cy = LAB.cy;
+      var sa = Math.sin(a * D2R), ca = Math.cos(a * D2R), tir = b === null;
+      var s = ARROW;
+      s += '<rect x="0" y="0" width="420" height="150" class="' + medCls(nm[0]) + '"/><rect x="0" y="150" width="420" height="150" class="' + medCls(nm[1]) + '"/>';
+      s += line(0, 150, 420, 150, 'stroke="var(--text)" stroke-width="1.5"');
+      s += txt(8, 20, nm[0], 'font-size="13" font-weight="700"') + txt(8, 290, nm[1], 'font-size="13" font-weight="700"');
+      s += line(cx, 12, cx, 288, 'stroke="var(--muted)" stroke-dasharray="5 4"') + txt(cx + 4, 22, "Lot", 'font-size="11" class="mut"');
+      s += line(cx - R * sa, cy - R * ca, cx, cy, 'data-k="ein" stroke="var(--accent)" stroke-width="3" marker-end="url(#MK)"');
+      s += line(cx, cy, cx + R * sa, cy - R * ca, 'data-k="ref" stroke="var(--accent)" stroke-width="' + (tir ? 3 : 1.5) + '" stroke-opacity="' + (tir ? 1 : 0.5) + '" marker-end="url(#MK)"');
+      if (!tir) {
+        var sb = Math.sin(b * D2R), cb = Math.cos(b * D2R);
+        s += line(cx, cy, cx + R * sb, cy + R * cb, 'data-k="geb" stroke="var(--accent)" stroke-width="3" marker-end="url(#MK)"');
+        if (b >= 3) s += '<path d="M' + cx + " " + (cy + 46) + " A46 46 0 0 0 " + f1(cx + 46 * sb) + " " + f1(cy + 46 * cb) + '" fill="none" stroke="var(--text)"/>' + txt(cx + 58 * Math.sin(b / 2 * D2R) + 4, cy + 58 * Math.cos(b / 2 * D2R) + 4, "β", 'font-size="14" font-weight="700"');
+      }
+      if (a >= 3) s += '<path d="M' + cx + " " + (cy - 46) + " A46 46 0 0 0 " + f1(cx - 46 * sa) + " " + f1(cy - 46 * ca) + '" fill="none" stroke="var(--text)"/>' + txt(cx - 58 * Math.sin(a / 2 * D2R) - 12, cy - 58 * Math.cos(a / 2 * D2R) + 4, "α", 'font-size="14" font-weight="700"');
+      svg.innerHTML = s;
+      $("lab-a-o").textContent = a + "°";
+      $("lab-ra").textContent = "α = " + a + "°";
+      $("lab-rb").textContent = tir ? "kein gebrochener Strahl" : "β = " + Math.round(b) + "°";
+      var dicht = LAB.n[m][0] > LAB.n[m][1], gw = dicht ? Math.asin(LAB.n[m][1] / LAB.n[m][0]) / D2R : null;
+      $("lab-rg").textContent = dicht ? "Grenzwinkel ≈ " + Math.round(gw) + "°" : "Lichtgeschwindigkeit: " + de(Math.round(300000 / LAB.n[m][0] / 5000) * 5000, 0) + " → " + de(Math.round(300000 / LAB.n[m][1] / 5000) * 5000, 0) + " km/s";
+      var cap;
+      if (a === 0) cap = "Senkrechter Einfall: Das Licht geht ungebrochen hindurch.";
+      else if (tir) cap = "Totalreflexion! Der Einfallswinkel ist größer als der Grenzwinkel – das ganze Licht wird zurückgeworfen.";
+      else if (!dicht) cap = "Übergang in den optisch dichteren Stoff: Das Licht wird zum Lot hin gebrochen (β < α). Ein kleiner Teil wird reflektiert.";
+      else cap = "Übergang in den optisch dünneren Stoff: Das Licht wird vom Lot weg gebrochen (β > α). Vergrößere α bis über den Grenzwinkel.";
+      $("lab-cap").textContent = cap;
+    }
+    sel.addEventListener("change", draw); rg.addEventListener("input", draw);
+    $("lab-add").addEventListener("click", function () {
+      var m = +sel.value, a = +rg.value, b = labBeta(m, a), tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + LAB.name[m].join(" → ") + "</td><td>" + a + "°</td><td>" + (b === null ? "Totalreflexion" : Math.round(b) + "°") + "</td>";
+      $("lab-tab").appendChild(tr);
+    });
+    $("lab-clr").addEventListener("click", function () { var t = $("lab-tab"); while (t.rows.length > 1) t.deleteRow(1); });
+    draw();
+  })();
+
+  // ---------- 4 Glass fibre (static) ----------
+  (function () {
+    var s = ARROW + '<rect x="10" y="30" width="400" height="50" class="m-glas" stroke="var(--text)"/>';
+    var pts = [[10, 55]], x = 10, y = 55, up = true;
+    // zigzag: rays hit the wall at 60 deg to the normal (beyond the critical angle of glass)
+    var dx = 50 * Math.tan(60 * D2R) / 2;
+    x += dx; y = 30; pts.push([x, y]); // half height from the centre line
+    while (x + 2 * dx < 400) { x += 2 * dx; y = y === 30 ? 80 : 30; pts.push([x, y]); }
+    pts.push([410, y + (y === 30 ? 1 : -1) * (410 - x) / Math.tan(60 * D2R)]); // to the end face, same slope
+    s += '<polyline points="' + pts.map(function (p) { return f1(p[0]) + "," + f1(p[1]); }).join(" ") + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>';
+    s += txt(210, 100, "Glasstab in Luft", 'text-anchor="middle" font-size="11" class="mut"');
+    $("faser-svg").innerHTML = s;
+  })();
+
+  // ---------- 5 Prism (dispersion exaggerated) ----------
+  var PRI = { A: [210, 30], B: [105, 212], C: [315, 212], cols: [700, 620, 580, 530, 490, 460, 410] };
+  function priN(l) { return 1.48 + 0.1 * (700 - l) / 290; } // exaggerated: red 1.48 ... violet 1.58
+  function refr(d, n, eta) { // n points against d (towards the incoming side)
+    var ci = -(n[0] * d[0] + n[1] * d[1]), k = 1 - eta * eta * (1 - ci * ci);
+    if (k < 0) return null;
+    var f = eta * ci - Math.sqrt(k);
+    return [eta * d[0] + f * n[0], eta * d[1] + f * n[1]];
+  }
+  function hit(p, d, a, b) { // ray p + s d against segment a-b -> [s, point]
+    var ex = b[0] - a[0], ey = b[1] - a[1], den = d[0] * ey - d[1] * ex;
+    if (Math.abs(den) < 1e-9) return null;
+    var s = ((a[0] - p[0]) * ey - (a[1] - p[1]) * ex) / den, u = ((a[0] - p[0]) * d[1] - (a[1] - p[1]) * d[0]) / den;
+    return s > 1e-6 && u >= 0 && u <= 1 ? [s, [p[0] + s * d[0], p[1] + s * d[1]]] : null;
+  }
+  function priRay(alpha, l) {
+    var A = PRI.A, B = PRI.B, C = PRI.C, n = priN(l);
+    var P = [A[0] + 0.55 * (B[0] - A[0]), A[1] + 0.55 * (B[1] - A[1])];
+    var nOutAB = [-Math.sqrt(3) / 2, -0.5], nOutAC = [Math.sqrt(3) / 2, -0.5];
+    var ang = (30 - alpha) * D2R, d0 = [Math.cos(ang), Math.sin(ang)];
+    var d1 = refr(d0, nOutAB, 1 / n);
+    var h = hit(P, d1, A, C) || hit(P, d1, B, C);
+    var d2 = refr(d1, [-nOutAC[0], -nOutAC[1]], n);
+    var dev = Math.acos(Math.max(-1, Math.min(1, d0[0] * d2[0] + d0[1] * d2[1]))) / D2R;
+    return { P: P, Q: h[1], d0: d0, d2: d2, dev: dev };
+  }
+  (function () {
+    var svg = $("pri-svg"), rg = $("pri-a"), white = true;
+    function draw() {
+      var a = +rg.value, s = "", ls = white ? PRI.cols : [650];
+      s += '<polygon points="' + [PRI.A, PRI.B, PRI.C].map(function (p) { return p.join(","); }).join(" ") + '" class="m-glas" stroke="var(--text)" stroke-width="1.5"/>';
+      var r0 = priRay(a, ls[0]);
+      s += line(r0.P[0] - 160 * r0.d0[0], r0.P[1] - 160 * r0.d0[1], r0.P[0], r0.P[1], 'stroke="' + (white ? "var(--text)" : wl2rgb(650)) + '" stroke-width="3"');
+      s += txt(r0.P[0] - 150 * r0.d0[0] - 4, r0.P[1] - 150 * r0.d0[1] + 22, white ? "weißes Licht" : "rotes Laserlicht", 'font-size="11" font-weight="700"');
+      ls.forEach(function (l) {
+        var r = priRay(a, l), c = wl2rgb(l);
+        s += line(r.P[0], r.P[1], r.Q[0], r.Q[1], 'stroke="' + c + '" stroke-width="2"');
+        s += line(r.Q[0], r.Q[1], r.Q[0] + 190 * r.d2[0], r.Q[1] + 190 * r.d2[1], 'data-k="aus" data-l="' + l + '" data-dev="' + r.dev.toFixed(2) + '" stroke="' + c + '" stroke-width="2.5"');
+      });
+      svg.innerHTML = s;
+      $("pri-a-o").textContent = a + "°";
+      var rr = priRay(a, 700), rv = priRay(a, 410);
+      $("pri-cap").textContent = white ? "Rot wird um " + Math.round(rr.dev) + "° abgelenkt, Violett um " + Math.round(rv.dev) + "°. Violett wird am stärksten gebrochen – das weiße Licht fächert sich auf."
+        : "Laserlicht hat nur eine Farbe. Es wird abgelenkt, aber nicht in Farben zerlegt.";
+      $("pri-w").setAttribute("aria-pressed", white ? "true" : "false"); $("pri-r").setAttribute("aria-pressed", white ? "false" : "true");
+    }
+    rg.addEventListener("input", draw);
+    $("pri-w").addEventListener("click", function () { white = true; draw(); });
+    $("pri-r").addEventListener("click", function () { white = false; draw(); });
+    draw();
+  })();
+
+  // ---------- 5 Rainbow (schematic drop, rays computed with Snell's law and the law of reflection) ----------
+  (function () {
+    var C = [355, 176], R = 52, th = 18 * D2R; // drop, height of the sun above the horizon
+    var d0 = [Math.cos(th), Math.sin(th)], up = [Math.sin(th), -Math.cos(th)];
+    var i = Math.acos(Math.sqrt((1.333 * 1.333 - 1) / 3)); // angle of incidence of the rainbow ray
+    var E = [C[0] + R * (-Math.cos(i) * d0[0] + Math.sin(i) * up[0]), C[1] + R * (-Math.cos(i) * d0[1] + Math.sin(i) * up[1])];
+    function normal(P) { return [(P[0] - C[0]) / R, (P[1] - C[1]) / R]; }
+    function across(P, d) { var k = -2 * (d[0] * (P[0] - C[0]) + d[1] * (P[1] - C[1])); return [P[0] + k * d[0], P[1] + k * d[1]]; }
+    function path(n) { // dispersion exaggerated: red 1.33, violet 1.40
+      var d1 = refr(d0, normal(E), 1 / n), Q = across(E, d1), N = normal(Q), p = d1[0] * N[0] + d1[1] * N[1];
+      var d2 = [d1[0] - 2 * p * N[0], d1[1] - 2 * p * N[1]], X = across(Q, d2), M = normal(X);
+      return { Q: Q, X: X, d3: refr(d2, [-M[0], -M[1]], n) };
+    }
+    var rays = [["rot", "#dc2626", path(1.33)], ["violett", "#7c3aed", path(1.40)]];
+    var rot = rays[0][2], ox = 100, oy = rot.X[1] + (ox - rot.X[0]) / rot.d3[0] * rot.d3[1]; // the eye sits on the red ray
+    var sx = 30, sy = E[1] - (E[0] - sx) * Math.tan(th); // the sun sits on the incoming ray
+    var s = ARROW;
+    s += '<g data-part="sonne"><circle data-k="sonne" cx="' + sx + '" cy="' + f1(sy) + '" r="13" fill="#facc15"/>';
+    for (var k = 0; k < 8; k++) { var w = k * 45 * D2R; s += line(sx + 16 * Math.cos(w), sy + 16 * Math.sin(w), sx + 22 * Math.cos(w), sy + 22 * Math.sin(w), 'stroke="#eab308" stroke-width="2"'); }
+    s += txt(sx, sy + 40, "Sonne", 'text-anchor="middle" font-size="11" font-weight="700"') + "</g>";
+    s += '<g data-part="tropfen"><circle data-k="tropfen" cx="' + C[0] + '" cy="' + C[1] + '" r="' + R + '" fill="#bfdbfe" fill-opacity=".45" stroke="#2563a8" stroke-width="2"/>';
+    s += line(sx + 26 * d0[0], sy + 26 * d0[1], E[0], E[1], 'data-k="ein" stroke="var(--text)" stroke-width="2.5" marker-end="url(#MK)"');
+    s += txt(150, sy + 24, "weißes Sonnenlicht", 'font-size="11"');
+    rays.forEach(function (r) {
+      var p = r[2], a = ' data-f="' + r[0] + '" stroke="' + r[1] + '" stroke-width="1.5"';
+      s += line(E[0], E[1], p.Q[0], p.Q[1], 'data-k="t1"' + a) + line(p.Q[0], p.Q[1], p.X[0], p.X[1], 'data-k="t2"' + a);
+    });
+    s += txt(416, C[1] + R + 20, "Regentropfen", 'text-anchor="end" font-size="11" font-weight="700"') + txt(416, C[1] + R + 34, "(vergrößert)", 'text-anchor="end" font-size="11" font-weight="700"') + "</g>";
+    rays.forEach(function (r) {
+      var p = r[2], L = (ox - p.X[0]) / p.d3[0] - (r[0] === "rot" ? 11 : -24);
+      s += line(p.X[0], p.X[1], p.X[0] + L * p.d3[0], p.X[1] + L * p.d3[1], 'data-k="aus" data-f="' + r[0] + '" stroke="' + r[1] + '" stroke-width="1.5"' + (r[0] === "rot" ? ' marker-end="url(#MK)"' : ""));
+    });
+    s += '<g data-part="auge"><circle data-k="auge" cx="' + ox + '" cy="' + f1(oy) + '" r="10" fill="var(--card)" stroke="var(--text)" stroke-width="2"/><circle cx="' + (ox + 4) + '" cy="' + f1(oy - 2) + '" r="4" fill="var(--text)"/>' + txt(ox, oy + 23, "Beobachter", 'text-anchor="middle" font-size="11" font-weight="700"') + "</g>";
+    $("rb-svg").innerHTML = s;
+    partInfo($("rb-svg"), $("rb-info"), {
+      sonne: "<b>Sonne:</b> Sie steht hinter dem Beobachter und eher tief – deshalb sieht man Regenbögen oft morgens oder am späten Nachmittag.",
+      tropfen: "<b>Regentropfen:</b> Das Licht wird beim Eintritt gebrochen, an der Rückseite reflektiert und beim Austritt noch einmal gebrochen. Jede Farbe wird verschieden stark gebrochen (Dispersion) – das Licht fächert sich auf.",
+      auge: "<b>Beobachter:</b> Aus jedem Tropfen gelangt nur eine Farbe ins Auge. Viele Tropfen in verschiedenen Richtungen bilden zusammen den farbigen Bogen."
+    });
+  })();
+
+  // ---------- 6 Double slit: fringe spacing = wavelength * L / d (L = 1 m) ----------
+  var DS = { L: 1000, scale: 6, y0: 120 }; // mm, px per mm on the screen, screen centre
+  function dsSpacing(lnm, dmm) { return lnm * 1e-6 * DS.L / dmm; } // mm
+  (function () {
+    var svg = $("ds-svg"), rl = $("ds-l"), rd = $("ds-d");
+    function draw() {
+      var l = +rl.value, d = +rd.value, c = wl2rgb(l), s = "", ys = [DS.y0 - d * 50, DS.y0 + d * 50], lam = l / 650 * 14;
+      s += '<circle cx="18" cy="120" r="10" fill="' + c + '"/>';
+      for (var x = 40; x < 118; x += lam) s += line(x, 40, x, 200, 'stroke="' + c + '" stroke-width="1.5" stroke-opacity=".7"');
+      s += '<path d="M120 8 V' + f1(ys[0] - 3) + " M120 " + f1(ys[0] + 3) + " V" + f1(ys[1] - 3) + " M120 " + f1(ys[1] + 3) + ' V232" stroke="var(--text)" stroke-width="5"/>';
+      s += '<svg width="420" height="236">'; // clip the arcs so they do not run into the labels
+      ys.forEach(function (y) { for (var r = lam; r < 250; r += lam) s += '<path d="M120 ' + f1(y - r) + " A" + f1(r) + " " + f1(r) + " 0 0 1 120 " + f1(y + r) + '" fill="none" stroke="' + c + '" stroke-width="1" stroke-opacity=".45"/>'; });
+      s += "</svg>";
+      s += '<rect x="122" y="0" width="248" height="240" fill="none"/>';
+      s += '<rect x="372" y="8" width="38" height="224" fill="#000"/>';
+      var dmm = d;
+      for (var py = 8; py < 232; py += 1) {
+        var ymm = (py + 0.5 - DS.y0) / DS.scale, I = Math.pow(Math.cos(Math.PI * dmm * ymm / (l * 1e-6 * DS.L)), 2);
+        s += '<rect data-k="I" data-y="' + py + '" data-i="' + I.toFixed(3) + '" x="372" y="' + py + '" width="38" height="1.05" fill="' + c + '" fill-opacity="' + I.toFixed(3) + '"/>';
+      }
+      s += txt(391, 250, "Schirm", 'text-anchor="middle" font-size="10" class="mut"');
+      s += txt(120, 250, "Doppelspalt", 'text-anchor="middle" font-size="10" class="mut"');
+      svg.innerHTML = s;
+      $("ds-l-o").textContent = l + " nm"; $("ds-d-o").textContent = de(d, 1) + " mm";
+      $("ds-cap").textContent = "Abstand der hellen Streifen auf dem Schirm (1 m hinter dem Spalt): " + de(dsSpacing(l, d), 1) + " mm.";
+    }
+    rl.addEventListener("input", draw); rd.addEventListener("input", draw);
+    draw();
+  })();
+
+  // ---------- 6 Polarisation: brightness behind the 2nd filter = cos^2 of the angle ----------
+  function polPct(w) { return Math.round(100 * Math.pow(Math.cos(w * D2R), 2)); }
+  (function () {
+    var svg = $("pol-svg"), rg = $("pol-w");
+    function filter(cx, w) {
+      var s = '<circle cx="' + cx + '" cy="62" r="40" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>';
+      for (var k = -30; k <= 30; k += 10) {
+        var h = Math.sqrt(40 * 40 - k * k) - 2, c = Math.cos(w * D2R), sn = Math.sin(w * D2R);
+        s += line(cx + k * c - h * sn, 62 + k * sn + h * c, cx + k * c + h * sn, 62 + k * sn - h * c, 'stroke="var(--muted)" stroke-width="1.5"');
+      }
+      return s;
+    }
+    function draw() {
+      var w = +rg.value, p = polPct(w), s = "";
+      s += '<circle cx="22" cy="62" r="12" fill="#facc15"/>' + line(36, 62, 96, 62, 'stroke="#eab308" stroke-width="5"');
+      s += filter(140, 0) + txt(140, 120, "1. Filter", 'text-anchor="middle" font-size="11"');
+      s += line(182, 62, 216, 62, 'stroke="#eab308" stroke-width="5"');
+      s += filter(260, w) + txt(260, 120, "2. Filter", 'text-anchor="middle" font-size="11"');
+      s += '<rect x="330" y="22" width="80" height="80" rx="8" fill="#1f2430"/>';
+      s += '<rect data-k="hell" data-p="' + p + '" x="330" y="22" width="80" height="80" rx="8" fill="#fde047" fill-opacity="' + (p / 100).toFixed(2) + '"/>';
+      s += txt(370, 120, "dahinter", 'text-anchor="middle" font-size="11"');
+      svg.innerHTML = s;
+      $("pol-w-o").textContent = w + "°";
+      $("pol-cap").textContent = "Hinter dem 2. Filter kommen " + p + " % des Lichts an, das durch den 1. Filter gelangt ist." + (w === 90 ? " Die Filter stehen gekreuzt – es ist dunkel." : w === 0 ? " Beide Filter stehen gleich – fast alles geht durch." : "");
+    }
+    rg.addEventListener("input", draw); draw();
+  })();
+
+  // ---------- 7 Colours: object colour, additive and subtractive mixing ----------
+  var COL = { "100": ["Rot", "#ff0000"], "010": ["Grün", "#00c000"], "001": ["Blau", "#0040ff"], "110": ["Gelb", "#ffee00"], "011": ["Cyan", "#00e5ff"], "101": ["Magenta", "#ff00ff"], "111": ["Weiß", "#ffffff"], "000": ["Schwarz", "#000000"] };
+  function key(v) { return v.map(function (x) { return x ? 1 : 0; }).join(""); }
+  (function () {
+    var REF = { r: [1, 0, 0], y: [1, 1, 0], g: [0, 1, 0], w: [1, 1, 1] }, LI = { w: [1, 1, 1], r: [1, 0, 0], g: [0, 1, 0], b: [0, 0, 1] };
+    var ON = { r: "rote Tomate", y: "gelbe Banane", g: "grüne Gurke", w: "weißes Papier" }, LN = { w: "weißen", r: "roten", g: "grünen", b: "blauen" };
+    function draw() {
+      var o = $("kf-o").value, l = $("kf-l").value, res = [0, 1, 2].map(function (i) { return REF[o][i] * LI[l][i]; }), k = key(res), lk = key(LI[l]);
+      var s = '<rect x="10" y="40" width="40" height="40" rx="6" fill="var(--muted)"/>';
+      s += '<polygon points="50,45 200,20 200,100 50,75" fill="' + COL[lk][1] + '" fill-opacity=".45"/>';
+      s += '<circle data-k="obj" data-c="' + COL[k][0] + '" cx="240" cy="60" r="38" fill="' + COL[k][1] + '" stroke="var(--text)" stroke-width="2"/>';
+      s += txt(330, 56, "erscheint:", 'font-size="12"') + txt(330, 76, COL[k][0], 'data-k="farbe" font-size="16" font-weight="700"');
+      $("kf-svg").innerHTML = s;
+      var refl = [0, 1, 2].filter(function (i) { return REF[o][i]; }).map(function (i) { return ["Rot", "Grün", "Blau"][i]; });
+      $("kf-cap").textContent = "Die " + ON[o] + " reflektiert " + refl.join(" und ") + ". Im " + LN[l] + " Licht erscheint sie " + COL[k][0].toLowerCase() + (k === "000" ? " – keine ihrer Farben ist im Licht enthalten." : ".");
+      if (o === "w") $("kf-cap").textContent = "Das weiße Papier reflektiert alle Farben. Im " + LN[l] + " Licht erscheint es " + COL[k][0].toLowerCase() + ".";
+    }
+    $("kf-o").addEventListener("change", draw); $("kf-l").addEventListener("change", draw); draw();
+  })();
+  var MIX = { centers: [[110, 100], [190, 100], [150, 170]], r: 72 };
+  function mixRegions(on, subtractive) {
+    // regions as subsets of the three lights / filters; colour per region
+    var subs = [[0], [1], [2], [0, 1], [0, 2], [1, 2], [0, 1, 2]], out = {};
+    subs.forEach(function (sb) {
+      var act = sb.filter(function (i) { return on[i]; });
+      var v = subtractive ? [0, 1, 2].map(function (i) { return act.indexOf(i) < 0; }) : [0, 1, 2].map(function (i) { return act.indexOf(i) >= 0; });
+      out[sb.join("")] = key(v);
+    });
+    return out;
+  }
+  function mixer(id, names, subtractive) {
+    var svg = $(id + "-svg"), btns = Array.prototype.slice.call(document.querySelectorAll("#" + id + "-btns button"));
+    function circ(i, fill, extra) { return '<circle cx="' + MIX.centers[i][0] + '" cy="' + MIX.centers[i][1] + '" r="' + MIX.r + '" fill="' + fill + '" ' + (extra || "") + "/>"; }
+    function draw() {
+      var on = btns.map(function (b) { return b.getAttribute("aria-pressed") === "true"; }), reg = mixRegions(on, subtractive), c = function (k) { return COL[reg[k]][1]; };
+      var s = "<defs>" + [0, 1, 2].map(function (i) { return '<clipPath id="' + id + "-c" + i + '">' + circ(i, "#000") + "</clipPath>"; }).join("") + "</defs>";
+      s += '<rect x="0" y="0" width="300" height="260" fill="' + (subtractive ? "#ffffff" : "#000000") + '"/>';
+      [0, 1, 2].forEach(function (i) { s += '<g data-r="' + i + '" data-c="' + reg[String(i)] + '">' + circ(i, c(String(i))) + "</g>"; });
+      s += '<g clip-path="url(#' + id + '-c0)"><g data-r="01" data-c="' + reg["01"] + '">' + circ(1, c("01")) + "</g></g>";
+      s += '<g clip-path="url(#' + id + '-c0)"><g data-r="02" data-c="' + reg["02"] + '">' + circ(2, c("02")) + "</g></g>";
+      s += '<g clip-path="url(#' + id + '-c1)"><g data-r="12" data-c="' + reg["12"] + '">' + circ(2, c("12")) + "</g></g>";
+      s += '<g clip-path="url(#' + id + '-c0)"><g clip-path="url(#' + id + '-c1)"><g data-r="012" data-c="' + reg["012"] + '">' + circ(2, c("012")) + "</g></g></g>";
+      [0, 1, 2].forEach(function (i) { s += circ(i, "none", 'stroke="#888" stroke-width="1" stroke-dasharray="4 4"'); });
+      svg.innerHTML = s;
+      var act = names.filter(function (n, i) { return on[i]; });
+      var res = act.length ? COL[mixRegions(on, subtractive)[[0, 1, 2].filter(function (i) { return on[i]; }).join("")]][0] : (subtractive ? "Weiß" : "Schwarz");
+      $(id + "-cap").textContent = act.length ? (act.length === 1 ? act[0] + " allein ergibt " + res + "." : act.join(" + ") + " ergibt in der Mitte " + res + ".") : (subtractive ? "Ohne Filter bleibt das Papier weiß." : "Ohne Licht bleibt die Wand schwarz.");
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); draw(); }); });
+    draw();
+  }
+  mixer("add", ["Rot", "Grün", "Blau"], false);
+  mixer("sub", ["Cyan", "Magenta", "Gelb"], true);
+
+  // ---------- 8 Lamp vs laser ----------
+  (function () {
+    var s = "";
+    s += '<g data-part="lampe"><rect x="4" y="4" width="200" height="142" fill="transparent"/><circle cx="70" cy="70" r="20" fill="#fde68a" stroke="var(--text)"/>';
+    [450, 520, 580, 640, 700, 410, 490, 600].forEach(function (l, k) { var w = k * 45 * D2R; s += line(70 + 26 * Math.cos(w), 70 + 26 * Math.sin(w), 70 + 58 * Math.cos(w), 70 + 58 * Math.sin(w), 'stroke="' + wl2rgb(l) + '" stroke-width="3"'); });
+    s += txt(70, 144, "Glühlampe", 'text-anchor="middle" font-size="12" font-weight="700"') + "</g>";
+    s += '<g data-part="laser"><rect x="214" y="4" width="202" height="142" fill="transparent"/><rect x="224" y="56" width="56" height="28" rx="4" fill="var(--muted)"/>';
+    s += line(280, 70, 412, 70, 'stroke="#16a34a" stroke-width="3"');
+    s += txt(318, 144, "Laser", 'text-anchor="middle" font-size="12" font-weight="700"') + "</g>";
+    $("las-svg").innerHTML = s;
+    partInfo($("las-svg"), $("las-info"), {
+      lampe: "<b>Glühlampe:</b> Licht vieler Farben, in alle Richtungen, die Wellen schwingen durcheinander. Mit wachsendem Abstand wird es schnell schwächer.",
+      laser: "<b>Laser:</b> eine Farbe, ein schmaler Strahl, alle Wellen im Gleichtakt. Die Energie bleibt auf einen kleinen Fleck gebündelt – im Auge auf einen winzigen Punkt der Netzhaut."
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>

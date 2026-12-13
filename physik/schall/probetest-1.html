@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Physik 9 · Schallausbreitung nutzen</title>
+<style>
+:root{
+  --bg:#f8f6f4; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#e4dcd6;
+  --accent:#c2410c; --accent-soft:#fdece3; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+    --accent:#fb9a62; --accent-soft:#3a241a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+  --accent:#fb9a62; --accent-soft:#3a241a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#7c2d12,#c2410c 60%,#ea580c);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1a0f08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1a0f08}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1a0f08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1a0f08}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto;color:var(--text)}
+.fig text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:currentColor}
+.fig .ln{stroke:currentColor;fill:none;stroke-width:2}
+.fig .grid{stroke:var(--line);fill:none;stroke-width:1}
+.fig .kurve{stroke:var(--accent);fill:none;stroke-width:3}
+.fig .dot{fill:currentColor}
+.fig .bg{fill:var(--card);stroke:currentColor;stroke-width:2}
+.figcap{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 8px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+  .fig{color:#000}
+  .fig .grid{stroke:#bbb}
+}
+</style>
+<style>@media print{body.print-eh{font-size:11pt}body.print-eh .card{padding:8px 14px;margin:8px 0}body.print-eh h3{margin-bottom:4px}body.print-eh .lines span{height:1.55em}body.print-eh details.eh{font-size:.9em;line-height:1.35;margin-top:4px;padding:4px 10px}body.print-eh details.eh p{margin:2px 0}body.print-eh .row{padding-top:2px;padding-bottom:2px}}</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Physik</a> › <a href="./">Schallausbreitung nutzen</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Physik Klasse 9</h1>
+  <p>Leistungskontrolle Schallausbreitung nutzen: Schwingungen, Oszilloskop, Echolot, Lärmschutz</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> Taschenrechner &nbsp;·&nbsp; <strong>Gesamt:</strong> 15 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben und Rechnungen vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Bei Rechnungen gilt immer: gegeben → gesucht → Lösung → Antwort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <p style="margin:.5rem 0 0"><strong>Hinweis:</strong> Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff der Lernseite (Vorgriff nach Lehrplan).</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="15" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="3">
+    <h3>Aufgabe 1 – Fachbegriffe <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jeder Beschreibung den passenden Fachbegriff zu. Zwei Begriffe bleiben übrig. <em>(3 P.)</em></p><p>Begriffe: Absorption · Amplitude · Frequenz · Interferenz · Periodendauer · Resonanz · Schallgeschwindigkeit · Wellenlänge</p><div class="row auto-item" data-correct="Frequenz" data-solution="Frequenz"><label class="q" for="a1-0">a) So oft bewegt sich die Zinke einer Stimmgabel je Sekunde hin und her.</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="Absorption">Absorption</option><option value="Amplitude">Amplitude</option><option value="Frequenz">Frequenz</option><option value="Interferenz">Interferenz</option><option value="Periodendauer">Periodendauer</option><option value="Resonanz">Resonanz</option><option value="Schallgeschwindigkeit">Schallgeschwindigkeit</option><option value="Wellenlänge">Wellenlänge</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Wellenlänge" data-solution="Wellenlänge"><label class="q" for="a1-1">b) So weit liegen zwei Stellen auseinander, an denen sich die Luftteilchen direkt nacheinander besonders dicht drängen.</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Absorption">Absorption</option><option value="Amplitude">Amplitude</option><option value="Frequenz">Frequenz</option><option value="Interferenz">Interferenz</option><option value="Periodendauer">Periodendauer</option><option value="Resonanz">Resonanz</option><option value="Schallgeschwindigkeit">Schallgeschwindigkeit</option><option value="Wellenlänge">Wellenlänge</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Amplitude" data-solution="Amplitude"><label class="q" for="a1-2">c) So weit entfernt sich ein Pendel höchstens von seiner Mittelstellung.</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="Absorption">Absorption</option><option value="Amplitude">Amplitude</option><option value="Frequenz">Frequenz</option><option value="Interferenz">Interferenz</option><option value="Periodendauer">Periodendauer</option><option value="Resonanz">Resonanz</option><option value="Schallgeschwindigkeit">Schallgeschwindigkeit</option><option value="Wellenlänge">Wellenlänge</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Resonanz" data-solution="Resonanz"><label class="q" for="a1-3">d) Ein Weinglas zittert plötzlich heftig, weil ein gesungener Ton genau seinen eigenen Takt trifft.</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="Absorption">Absorption</option><option value="Amplitude">Amplitude</option><option value="Frequenz">Frequenz</option><option value="Interferenz">Interferenz</option><option value="Periodendauer">Periodendauer</option><option value="Resonanz">Resonanz</option><option value="Schallgeschwindigkeit">Schallgeschwindigkeit</option><option value="Wellenlänge">Wellenlänge</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Periodendauer" data-solution="Periodendauer"><label class="q" for="a1-4">e) So lange braucht eine Schaukel einmal nach vorn und wieder zurück.</label><span class="ctl"><select id="a1-4"><option value="">–</option><option value="Absorption">Absorption</option><option value="Amplitude">Amplitude</option><option value="Frequenz">Frequenz</option><option value="Interferenz">Interferenz</option><option value="Periodendauer">Periodendauer</option><option value="Resonanz">Resonanz</option><option value="Schallgeschwindigkeit">Schallgeschwindigkeit</option><option value="Wellenlänge">Wellenlänge</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Schallgeschwindigkeit" data-solution="Schallgeschwindigkeit"><label class="q" for="a1-5">f) Um so viele Meter kommt ein Knall in jeder Sekunde voran.</label><span class="ctl"><select id="a1-5"><option value="">–</option><option value="Absorption">Absorption</option><option value="Amplitude">Amplitude</option><option value="Frequenz">Frequenz</option><option value="Interferenz">Interferenz</option><option value="Periodendauer">Periodendauer</option><option value="Resonanz">Resonanz</option><option value="Schallgeschwindigkeit">Schallgeschwindigkeit</option><option value="Wellenlänge">Wellenlänge</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> a) Frequenz · b) Wellenlänge · c) Amplitude · d) Resonanz · e) Periodendauer · f) Schallgeschwindigkeit <span class="hint">– je 0,5 P.</span></p></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – Ein Oszilloskopbild auswerten <span class="pkt">(3 P.)</span></h3>
+    <p>Ein Mikrofon nimmt den Ton einer Flöte auf. Das Oszilloskop zeigt die Schwingung.</p>
+    <figure style="margin:0"><svg class="fig" viewBox="0 0 360 215" role="img" aria-label="Oszilloskopbild: Gitter mit 10 mal 6 Kästchen, eine Sinuskurve mit zwei vollständigen Schwingungen"><line class="grid" x1="30" y1="10" x2="30" y2="190"/><line class="grid" x1="60" y1="10" x2="60" y2="190"/><line class="grid" x1="90" y1="10" x2="90" y2="190"/><line class="grid" x1="120" y1="10" x2="120" y2="190"/><line class="grid" x1="150" y1="10" x2="150" y2="190"/><line class="grid" x1="180" y1="10" x2="180" y2="190"/><line class="grid" x1="210" y1="10" x2="210" y2="190"/><line class="grid" x1="240" y1="10" x2="240" y2="190"/><line class="grid" x1="270" y1="10" x2="270" y2="190"/><line class="grid" x1="300" y1="10" x2="300" y2="190"/><line class="grid" x1="330" y1="10" x2="330" y2="190"/><line class="grid" x1="30" y1="10" x2="330" y2="10"/><line class="grid" x1="30" y1="40" x2="330" y2="40"/><line class="grid" x1="30" y1="70" x2="330" y2="70"/><line class="ln" x1="30" y1="100" x2="330" y2="100"/><line class="grid" x1="30" y1="130" x2="330" y2="130"/><line class="grid" x1="30" y1="160" x2="330" y2="160"/><line class="grid" x1="30" y1="190" x2="330" y2="190"/><polyline class="kurve" points="30.0,100.0 30.8,98.1 31.5,96.2 32.2,94.4 33.0,92.5 33.8,90.6 34.5,88.8 35.2,86.9 36.0,85.1 36.8,83.3 37.5,81.5 38.2,79.7 39.0,77.9 39.8,76.2 40.5,74.5 41.2,72.8 42.0,71.1 42.8,69.5 43.5,67.9 44.2,66.3 45.0,64.7 45.8,63.2 46.5,61.8 47.2,60.3 48.0,58.9 48.8,57.6 49.5,56.3 50.2,55.0 51.0,53.8 51.8,52.6 52.5,51.5 53.2,50.4 54.0,49.3 54.8,48.4 55.5,47.4 56.2,46.5 57.0,45.7 57.8,44.9 58.5,44.2 59.2,43.5 60.0,42.9 60.8,42.4 61.5,41.9 62.2,41.4 63.0,41.1 63.8,40.7 64.5,40.5 65.2,40.3 66.0,40.1 66.8,40.0 67.5,40.0 68.2,40.0 69.0,40.1 69.8,40.3 70.5,40.5 71.2,40.7 72.0,41.1 72.8,41.4 73.5,41.9 74.2,42.4 75.0,42.9 75.8,43.5 76.5,44.2 77.2,44.9 78.0,45.7 78.8,46.5 79.5,47.4 80.2,48.4 81.0,49.3 81.8,50.4 82.5,51.5 83.2,52.6 84.0,53.8 84.8,55.0 85.5,56.3 86.2,57.6 87.0,58.9 87.8,60.3 88.5,61.8 89.2,63.2 90.0,64.7 90.8,66.3 91.5,67.9 92.2,69.5 93.0,71.1 93.8,72.8 94.5,74.5 95.2,76.2 96.0,77.9 96.8,79.7 97.5,81.5 98.2,83.3 99.0,85.1 99.8,86.9 100.5,88.8 101.2,90.6 102.0,92.5 102.8,94.4 103.5,96.2 104.2,98.1 105.0,100.0 105.8,101.9 106.5,103.8 107.2,105.6 108.0,107.5 108.8,109.4 109.5,111.2 110.2,113.1 111.0,114.9 111.8,116.7 112.5,118.5 113.2,120.3 114.0,122.1 114.8,123.8 115.5,125.5 116.2,127.2 117.0,128.9 117.8,130.5 118.5,132.1 119.2,133.7 120.0,135.3 120.8,136.8 121.5,138.2 122.2,139.7 123.0,141.1 123.8,142.4 124.5,143.7 125.2,145.0 126.0,146.2 126.8,147.4 127.5,148.5 128.2,149.6 129.0,150.7 129.8,151.6 130.5,152.6 131.2,153.5 132.0,154.3 132.8,155.1 133.5,155.8 134.2,156.5 135.0,157.1 135.8,157.6 136.5,158.1 137.2,158.6 138.0,158.9 138.8,159.3 139.5,159.5 140.2,159.7 141.0,159.9 141.8,160.0 142.5,160.0 143.2,160.0 144.0,159.9 144.8,159.7 145.5,159.5 146.2,159.3 147.0,158.9 147.8,158.6 148.5,158.1 149.2,157.6 150.0,157.1 150.8,156.5 151.5,155.8 152.2,155.1 153.0,154.3 153.8,153.5 154.5,152.6 155.2,151.6 156.0,150.7 156.8,149.6 157.5,148.5 158.2,147.4 159.0,146.2 159.8,145.0 160.5,143.7 161.2,142.4 162.0,141.1 162.8,139.7 163.5,138.2 164.2,136.8 165.0,135.3 165.8,133.7 166.5,132.1 167.2,130.5 168.0,128.9 168.8,127.2 169.5,125.5 170.2,123.8 171.0,122.1 171.8,120.3 172.5,118.5 173.2,116.7 174.0,114.9 174.8,113.1 175.5,111.2 176.2,109.4 177.0,107.5 177.8,105.6 178.5,103.8 179.2,101.9 180.0,100.0 180.8,98.1 181.5,96.2 182.2,94.4 183.0,92.5 183.8,90.6 184.5,88.8 185.2,86.9 186.0,85.1 186.8,83.3 187.5,81.5 188.2,79.7 189.0,77.9 189.8,76.2 190.5,74.5 191.2,72.8 192.0,71.1 192.8,69.5 193.5,67.9 194.2,66.3 195.0,64.7 195.8,63.2 196.5,61.8 197.2,60.3 198.0,58.9 198.8,57.6 199.5,56.3 200.2,55.0 201.0,53.8 201.8,52.6 202.5,51.5 203.2,50.4 204.0,49.3 204.8,48.4 205.5,47.4 206.2,46.5 207.0,45.7 207.8,44.9 208.5,44.2 209.2,43.5 210.0,42.9 210.8,42.4 211.5,41.9 212.2,41.4 213.0,41.1 213.8,40.7 214.5,40.5 215.2,40.3 216.0,40.1 216.8,40.0 217.5,40.0 218.2,40.0 219.0,40.1 219.8,40.3 220.5,40.5 221.2,40.7 222.0,41.1 222.8,41.4 223.5,41.9 224.2,42.4 225.0,42.9 225.8,43.5 226.5,44.2 227.2,44.9 228.0,45.7 228.8,46.5 229.5,47.4 230.2,48.4 231.0,49.3 231.8,50.4 232.5,51.5 233.2,52.6 234.0,53.8 234.8,55.0 235.5,56.3 236.2,57.6 237.0,58.9 237.8,60.3 238.5,61.8 239.2,63.2 240.0,64.7 240.8,66.3 241.5,67.9 242.2,69.5 243.0,71.1 243.8,72.8 244.5,74.5 245.2,76.2 246.0,77.9 246.8,79.7 247.5,81.5 248.2,83.3 249.0,85.1 249.8,86.9 250.5,88.8 251.2,90.6 252.0,92.5 252.8,94.4 253.5,96.2 254.2,98.1 255.0,100.0 255.8,101.9 256.5,103.8 257.2,105.6 258.0,107.5 258.8,109.4 259.5,111.2 260.2,113.1 261.0,114.9 261.8,116.7 262.5,118.5 263.2,120.3 264.0,122.1 264.8,123.8 265.5,125.5 266.2,127.2 267.0,128.9 267.8,130.5 268.5,132.1 269.2,133.7 270.0,135.3 270.8,136.8 271.5,138.2 272.2,139.7 273.0,141.1 273.8,142.4 274.5,143.7 275.2,145.0 276.0,146.2 276.8,147.4 277.5,148.5 278.2,149.6 279.0,150.7 279.8,151.6 280.5,152.6 281.2,153.5 282.0,154.3 282.8,155.1 283.5,155.8 284.2,156.5 285.0,157.1 285.8,157.6 286.5,158.1 287.2,158.6 288.0,158.9 288.8,159.3 289.5,159.5 290.2,159.7 291.0,159.9 291.8,160.0 292.5,160.0 293.2,160.0 294.0,159.9 294.8,159.7 295.5,159.5 296.2,159.3 297.0,158.9 297.8,158.6 298.5,158.1 299.2,157.6 300.0,157.1 300.8,156.5 301.5,155.8 302.2,155.1 303.0,154.3 303.8,153.5 304.5,152.6 305.2,151.6 306.0,150.7 306.8,149.6 307.5,148.5 308.2,147.4 309.0,146.2 309.8,145.0 310.5,143.7 311.2,142.4 312.0,141.1 312.8,139.7 313.5,138.2 314.2,136.8 315.0,135.3 315.8,133.7 316.5,132.1 317.2,130.5 318.0,128.9 318.8,127.2 319.5,125.5 320.2,123.8 321.0,122.1 321.8,120.3 322.5,118.5 323.2,116.7 324.0,114.9 324.8,113.1 325.5,111.2 326.2,109.4 327.0,107.5 327.8,105.6 328.5,103.8 329.2,101.9 330.0,100.0"/><text x="330" y="210" text-anchor="end">Zeit → (1 Kästchen = 1 ms)</text></svg><figcaption class="figcap">Oszilloskopbild des Flötentons</figcaption></figure><div class="part open" data-max="2" data-id="a2a"><label for="a2a">a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Bestimme</strong> die Periodendauer aus dem Bild und <strong>berechne</strong> die Frequenz des Tons. <em>(2 P.)</em></label><textarea id="a2a" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div><div class="part open" data-max="1" data-id="a2b"><label for="a2b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> Die Flöte spielt denselben Ton nun lauter. <strong>Beschreibe</strong>, wie sich das Bild verändert. <em>(1 P.)</em></label><textarea id="a2b" rows="1"></textarea><div class="lines" aria-hidden="true"><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> Eine vollständige Schwingung dauert 5 Kästchen, also <strong>T = 5 ms = 0,005 s</strong>. f = 1 : T = 1 : 0,005 s = <strong>200 Hz</strong>.</p><p class="hint">Bewertung: Periodendauer 5 ms 1 P., Frequenz 200 Hz mit Rechnung 1 P. Folgefehler werden nicht abgezogen.</p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Die Kurve wird <strong>höher</strong> (größere Amplitude). Der Abstand der Berge bleibt <strong>gleich</strong>, weil die Tonhöhe gleich bleibt.</p><p class="hint">Bewertung: größere Amplitude 0,5 P., Periodendauer bzw. Frequenz unverändert 0,5 P.</p></div></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Tiefenmessung mit Schall <span class="pkt">(3 P.)</span></h3>
+    <p>Ein Forschungsschiff sendet einen kurzen Schallimpuls senkrecht nach unten. Nach <strong>0,5 s</strong> empfängt es das Echo vom Meeresboden. Im Meerwasser breitet sich Schall mit <strong>1500 m/s</strong> aus.</p><div class="part open" data-max="2" data-id="a3a"><label for="a3a">a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Berechne</strong> die Wassertiefe. <em>(2 P.)</em></label><textarea id="a3a" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="part" data-auto-pts="1"><p>b) <span class="afb" title="Anforderungsbereich">AFB I</span> Das Gerät arbeitet mit einer Frequenz von 150 000 Hz. <strong>Gib an</strong>, zu welchem Bereich dieser Schall gehört. <em>(1 P.)</em></p><div class="row auto-item" data-correct="Ultraschall" data-solution="Ultraschall"><label class="q" for="a3b-0">Bereich:</label><span class="ctl"><select id="a3b-0"><option value="">–</option><option value="Infraschall">Infraschall</option><option value="Hörschall">Hörschall</option><option value="Ultraschall">Ultraschall</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> s = c · t = 1500 m/s · 0,5 s = 750 m. Das ist der Weg hin und zurück. Tiefe = 750 m : 2 = <strong>375 m</strong>.</p><p class="hint">Bewertung: Weg mit s = c · t 1 P., Halbieren (hin und zurück) 1 P.</p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Ultraschall – über 20 000 Hz, für Menschen nicht hörbar.</p></div></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Lärm an der Hauptstraße <span class="pkt">(3 P.)</span></h3>
+    <p>An einer Hauptstraße ist es laut. Die Anwohner und die Stadt sammeln Vorschläge.</p><div class="part" data-auto-pts="0.5"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> zu: Wo setzt die Maßnahme an – an der Quelle, auf dem Weg oder beim Empfänger? <em>(2 P.)</em></p><div class="row auto-item" data-correct="auf dem Weg" data-solution="auf dem Weg"><label class="q" for="a4a-0">1) Zwischen Straße und Wohnhäusern wird eine lange Garagenreihe gebaut.</label><span class="ctl"><select id="a4a-0"><option value="">–</option><option value="an der Quelle">an der Quelle</option><option value="auf dem Weg">auf dem Weg</option><option value="beim Empfänger">beim Empfänger</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="an der Quelle" data-solution="an der Quelle"><label class="q" for="a4a-1">2) Nachts dürfen keine Lkw mehr durch die Straße fahren.</label><span class="ctl"><select id="a4a-1"><option value="">–</option><option value="an der Quelle">an der Quelle</option><option value="auf dem Weg">auf dem Weg</option><option value="beim Empfänger">beim Empfänger</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="an der Quelle" data-solution="an der Quelle"><label class="q" for="a4a-2">3) Die Stadt ersetzt ihre Dieselbusse durch Elektrobusse.</label><span class="ctl"><select id="a4a-2"><option value="">–</option><option value="an der Quelle">an der Quelle</option><option value="auf dem Weg">auf dem Weg</option><option value="beim Empfänger">beim Empfänger</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="beim Empfänger" data-solution="beim Empfänger"><label class="q" for="a4a-3">4) Familie Kaya verlegt ihr Schlafzimmer auf die Hofseite.</label><span class="ctl"><select id="a4a-3"><option value="">–</option><option value="an der Quelle">an der Quelle</option><option value="auf dem Weg">auf dem Weg</option><option value="beim Empfänger">beim Empfänger</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="a4b"><label for="a4b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> Hinter einer Lärmschutzwand hört man den Verkehr immer noch, nur leiser. <strong>Erkläre</strong>. <em>(1 P.)</em></label><textarea id="a4b" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> 1) auf dem Weg · 2) an der Quelle · 3) an der Quelle · 4) beim Empfänger <span class="hint">– je 0,5 P.</span></p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Die Wand hält den direkten Schall ab (Schallschatten). An der Oberkante wird der Schall aber <strong>gebeugt</strong> und gelangt so auch hinter die Wand.</p><p class="hint">Bewertung: Schallschatten bzw. direkter Weg versperrt 0,5 P., Beugung an der Kante 0,5 P. Auch richtig: Schall wird an Häusern reflektiert und kommt auf Umwegen an.</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="3">
+    <h3>Aufgabe 5 – Richtig oder falsch? <span class="pkt">(3 P.)</span></h3>
+    <div class="part"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(3 P.)</em></p><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">a) Verdoppelt man die Frequenz eines Tons, verdoppelt sich auch seine Wellenlänge.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-0" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">b) In Wasser breitet sich Schall schneller aus als in Luft.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-1" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">c) Zwei gleich laute Bohrmaschinen erzeugen zusammen einen um etwa 3 dB höheren Pegel als eine einzelne.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-2" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-2" value="falsch"> falsch</label><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong></p><ul><li>a) <strong>falsch</strong> – c = λ · f: Bei gleicher Schallgeschwindigkeit halbiert sich die Wellenlänge.</li><li>b) <strong>richtig</strong> – in Wasser rund 1480 m/s, in Luft rund 340 m/s.</li><li>c) <strong>richtig</strong> – doppelte Schallleistung ergibt etwa +3 dB, nicht den doppelten Pegel.</li></ul><p class="hint">Je richtiger Antwort 1 P.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>15–14</td><td>13–12</td><td>11–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Physik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank,.task>blockquote{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  /* opt-in: a task marked class="zusammen" stays whole on one page (figure plus all
+     questions), also as task 1. :not(#_) adds ID weight to beat the #aufgabe-1 rule. */
+  .task.zusammen:not(#_),.task.zusammen:not(#_) .keep,.task.zusammen:not(#_) .part{break-inside:avoid!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        // .print-only text (e.g. "Zur Auswahl: ...") is hidden on screen, where build() also
+        // runs (DOMContentLoaded; headless print-to-pdf fires no beforeprint) - it is printed,
+        // so it counts; otherwise every field got the list again
+        if (!el.closest(".print-only") && (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length)) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list;
+      // a task 1 marked "zusammen" stays whole and gets the shared list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1:not(.zusammen)") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>

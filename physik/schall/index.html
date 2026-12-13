@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schallausbreitung nutzen – Schwingungen, Wellen, Schallgeschwindigkeit, Schallpegel, Lärmschutz</title>
+<style>
+  :root {
+    --bg: #f8f6f4; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #c2410c; --accent-soft: #fdece3;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --blue: #2563a8; --blue-soft: #e4eefa;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --violet: #6d28d9; --violet-soft: #efe7fd;
+    --grey: #8a8f99; --border: #e4dcd6;
+    --screen: #0f2a1d; --trace: #3ddc84; --gridc: #2c5a43;
+    --water: #cfe3f5; --ground: #c9b79c; --wall: #7b8494;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171f; --card: #1d212b; --text: #e6e8ee; --muted: #9aa3b5;
+      --accent: #fb9a62; --accent-soft: #3a241a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --blue: #7fb0f0; --blue-soft: #1b2a40;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --violet: #b794f4; --violet-soft: #2a2140;
+      --grey: #6b7280; --border: #2e3442;
+      --screen: #071a10; --trace: #5df0a0; --gridc: #23503a;
+      --water: #1d3550; --ground: #5a4a35; --wall: #9aa3b5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #7c2d12, #c2410c 60%, #ea580c); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 480px) { main { padding: 1rem .6rem 3rem; } section { padding: 1rem .8rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--blue); background: var(--blue-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box.ausblick { border-color: var(--violet); background: var(--violet-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  .card svg { width: 100%; height: auto; display: block; max-width: 16rem; margin: 0 auto .3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .f { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 1.08em; }
+  .big { font-size: 1.25rem; font-weight: 700; text-align: center; margin: .6rem 0; }
+
+  /* Figures and SVG */
+  figure { margin: 1rem 0; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  svg text { fill: var(--text); font-family: system-ui, sans-serif; }
+  svg .mut { fill: var(--muted); }
+  svg .acc { fill: var(--accent); }
+  svg [data-part] { cursor: pointer; }
+  .info { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; background: var(--bg); min-height: 3em; margin-top: .4rem; }
+  .info b { color: var(--accent); }
+
+  /* Animations: frame(t) is a pure function of t; print shows the end frame */
+  .anim { border: 1px dashed var(--accent); border-radius: 10px; padding: .7rem .8rem; background: var(--bg); }
+  .anim .a-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .anim svg { max-width: 40rem; }
+  .a-ctl { display: flex; gap: .6rem; align-items: center; margin-top: .4rem; }
+  .a-ctl input { flex: 1; accent-color: var(--accent); }
+  .a-ctl .btn { min-width: 2.6rem; }
+  .a-cap { color: var(--text); font-size: .95rem; min-height: 3.2em; }
+
+  /* Sliders and readouts */
+  .ctl { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem .7rem; align-items: center; margin: .6rem 0; }
+  .ctl label { font-weight: 600; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctl output { font-weight: 700; min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .readout { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .readout span { background: var(--accent-soft); border-radius: 8px; padding: .3rem .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+
+  /* Buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns, .btnrow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #1a0f08; }
+    /* toggle state in dark mode: outlined light fill, clearly different from the red "wrong" fill */
+    .btn[aria-pressed="true"]:not(.primary) { background: var(--text); color: var(--bg); border-color: var(--text); }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select, input[type=number], input[type=text] { font: inherit; font-size: .92rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .35rem; max-width: 100%; }
+  .ok > select, .ok > input, select.ok, input.ok { border-color: var(--green); background: var(--green-soft); }
+  .bad > select, .bad > input, select.bad, input.bad { border-color: var(--red); background: var(--red-soft); }
+  .ans { display: none; font-weight: 600; font-size: .88rem; }
+  .print-only, .gap-line { display: none; }
+  .gap-opts { font-size: .85rem; }
+  .solved .ans { display: inline; margin-left: .3rem; }
+  .gap { line-height: 2.3; }
+  .fill input[type=text] { width: 5.5rem; text-align: center; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  @media (max-width: 560px) { table.fill.narrow { table-layout: fixed; font-size: .85rem; } table.fill.narrow select { width: 100%; font-size: .8rem; padding: .15rem .1rem; } table.fill.narrow td, table.fill.narrow th { padding: .35rem .3rem; overflow-wrap: anywhere; } }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  .tbl-small { font-size: .9rem; margin: .4rem 0; }
+  .tbl-small td, .tbl-small th { padding: .3rem .5rem; }
+  .tbl-small td.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* noise map exercise: paint each field with the colour of its level class */
+  .lkm-pal { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .lkm-pal button { font: inherit; font-size: .9rem; cursor: pointer; border-radius: 8px; padding: .3rem .6rem; border: 2px solid var(--border); background: var(--card); color: var(--text); }
+  .lkm-pal button[aria-pressed="true"] { border-color: var(--text); font-weight: 700; box-shadow: 0 0 0 1px var(--text); }
+  .lkm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 30rem; }
+  .lkm-cell { font: inherit; color: var(--text); cursor: pointer; border: 2px dashed var(--muted); border-radius: 8px; background: var(--bg); padding: .5rem .2rem; min-height: 4.6rem; min-width: 0; }
+  .lkm-cell > span:not(.gap-line) { display: inline-block; background: var(--card); border-radius: 6px; padding: 0 .3rem; line-height: 1.35; font-size: .85rem; }
+  .lkm-cell[data-p] { border-style: solid; }
+  .lkm-cell.lk-none { background: var(--card); }
+  .lkm-cell.lk0 { background: #fde68a; } .lkm-cell.lk1 { background: #fdba74; } .lkm-cell.lk2 { background: #f87171; } .lkm-cell.lk3 { background: #c084fc; } .lkm-cell.lk4 { background: #7c3aed; }
+  .lkm-cell.ok { border: 4px solid var(--green); }
+  .lkm-cell.bad { border: 4px dotted var(--red); }
+  .lkm-gar, .lkm-road { grid-column: 3 / 5; text-align: center; font-weight: 700; font-size: .85rem; border-radius: 4px; background: var(--wall); color: var(--card); }
+  .lkm-road { grid-column: 1 / 5; background: var(--muted); }
+  .sa-tab td { width: 40%; }
+  .sa-tab td:first-child { width: 20%; font-weight: 600; }
+  .sa-tab textarea, #sa-urteil { font: inherit; font-size: .9rem; width: 100%; min-height: 4.2rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .3rem; resize: vertical; }
+  #sa { overflow-x: auto; }
+  @media (max-width: 560px) { .sa-tab { table-layout: fixed; font-size: .85rem; } .sa-tab th, .sa-tab td { padding: .3rem; overflow-wrap: anywhere; hyphens: auto; } }
+
+  /* Probe-LK list */
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+  /* Pre-emptive topic banner (as on physik/strahlung) */
+  :root { --orange: #b8681a; --orange-soft: #fcf0e1; }
+  @media (prefers-color-scheme: dark) { :root { --orange: #f0a557; --orange-soft: #3a2c1b; } }
+  text.on-acc { fill: #fff; }
+  @media (prefers-color-scheme: dark) { text.on-acc { fill: #1a0f08; } }
+  /* noise map classes: data colours, label boxes keep text readable in both modes */
+  .lk0 { fill: #fde68a; } .lk1 { fill: #fdba74; } .lk2 { fill: #f87171; } .lk3 { fill: #c084fc; } .lk4 { fill: #7c3aed; }
+  @media print { .keep-print { break-inside: avoid; page-break-inside: avoid; } }
+  .lk-sw { display: inline-block; width: 1.1em !important; height: .9em !important; border: 1px solid var(--muted); vertical-align: -1px; margin-right: .3em; }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .85rem; margin: .3rem 0; }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals { padding-left: 1.2rem; }
+  .goals li { margin: .3rem 0; }
+  .timeline { list-style: none; padding: 0; margin: .8rem 0; border-left: 3px solid var(--accent); }
+  .timeline li { padding: .2rem 0 .5rem .9rem; position: relative; }
+  .timeline li b { color: var(--accent); }
+
+  @media print {
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    figure, .box, table, .card, .anim { break-inside: avoid; }
+    details > *:not(summary) { display: block !important; }
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    .ans, .sort-item .sol, #uebungen details .loesung { display: none !important; }
+    .print-only { display: block !important; }
+    span.print-only, b.print-only { display: inline !important; }
+    .sort-btns.no-print { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-btns button { border: 0 !important; padding: 0 !important; background: none !important; color: #000 !important; font-weight: 400 !important; }
+    .sort-btns button::before { content: "☐ "; }
+    .sort-item { break-inside: avoid; }
+    [data-a] select { display: none !important; }
+    h2, h3, p.print-only, .opt-liste { break-after: avoid; }
+    .table-wrap { break-inside: avoid; overflow: visible; }
+    .gap-line { display: inline-block !important; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .fill td .gap-line { width: 100%; min-width: 6em; }
+    .fill input { border: 1px solid #000 !important; background: #fff !important; }
+    /* keep the collected solution line on the same page as the last item */
+    [data-ue="choice"] > .sort-item:last-child { break-after: avoid; page-break-after: avoid; }
+    .sol-sammel:not(.lang) { break-before: avoid; page-break-before: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .opt-liste { margin: .3rem 0 .5rem; font-size: .92rem; }
+    .opt-liste ul { margin: .2rem 0; }
+    .schreib i { display: block; height: 1.9em; border-bottom: 1px solid #000; }
+    #uebungen summary { break-after: avoid; }
+    .sol-sammel.lang { break-inside: auto; }
+    .sol-sammel.lang > div { margin: .15rem 0; break-inside: avoid; }
+    .sol-sammel.lang > strong { display: block; break-after: avoid; }
+    #uebungen > p { break-after: avoid; }
+    #uebungen { break-before: page; }
+    .anim { border: none; padding: 0; }
+    #sa textarea, #sa-urteil, #sa details, #lkm details .loesung { display: none !important; }
+    #sa { overflow: visible; }
+    .sa-tab td { height: 4.6em; }
+    #lkm details summary { list-style: none; font-weight: 400; }
+    #lkm details { border: none; padding: 0; background: none; break-inside: avoid; }
+    .lkm-cell { print-color-adjust: exact; -webkit-print-color-adjust: exact; border: 1px solid #000 !important; background: #fff !important; }
+    .lkm-gar, .lkm-road { background: #fff !important; color: #000 !important; border: 2px solid #000; }
+    .lkm-cell .gap-line { display: block !important; min-width: 0; margin: 0 .4rem; }
+    /* avoid chains made the browser split kept-together exercises: inside them and after solution blocks no glueing */
+    .keep-print h3, .keep-print p.print-only, .keep-print .opt-liste, p.sol-sammel { break-after: auto !important; }
+    .quellen li { margin: 0; }
+    #quellen-liste { font-size: .9em; line-height: 1.4; }
+    /* empty click-info boxes and the footer links are useless on paper */
+    .info:has(> .no-print:only-child), footer { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Physik</a> › <span>Schallausbreitung nutzen</span></div>
+  <h1>🔊 Schallausbreitung nutzen</h1>
+  <p>Schwingungen · Resonanz · Schallquellen · Schallwellen · Schallgeschwindigkeit · Reflexion, Beugung, Interferenz, Absorption · Schallpegel · Lärmschutz – Physik Klasse 9</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#schwingung">1 Schwingung</a>
+  <a href="#resonanz">2 Resonanz</a>
+  <a href="#quellen">3 Schallquellen</a>
+  <a href="#welle">4 Welle</a>
+  <a href="#tempo">5 Tempo</a>
+  <a href="#ausbreitung">6 Ausbreitung</a>
+  <a href="#pegel">7 Schallpegel</a>
+  <a href="#laerm">8 Lärmschutz</a>
+  <a href="#uebungen">✎ Test-Training</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Ein Schiff misst mit Schall, wie tief das Meer ist. Eine Ärztin sieht mit Schall in deinen Bauch. Eine Wand an der Autobahn hält Schall von den Häusern fern. Damit das klappt, musst du wissen, <strong>wie Schall entsteht und wie er sich ausbreitet</strong>.</p>
+  <p>Laut Lehrplan Physik Sachsen-Anhalt (Schuljahrgänge 9/10) gehört das Thema zum Kompetenzschwerpunkt <strong>„Eigenschaften der Schallausbreitung nutzen“</strong>. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>〰️ <strong>Schwingungen</strong> mit Amplitude, Periodendauer und Frequenz beschreiben und aus Diagrammen ablesen → <a href="#schwingung">Abschnitt 1</a></li>
+    <li>🎢 <strong>erzwungene Schwingung und Resonanz</strong> erklären → <a href="#resonanz">Abschnitt 2</a></li>
+    <li>🎸 den Aufbau einiger <strong>Schallquellen</strong> beschreiben → <a href="#quellen">Abschnitt 3</a></li>
+    <li>🌊 Schall als <strong>Welle</strong> beschreiben und mit <span class="f">c</span> = <span class="f">λ</span> · <span class="f">f</span> rechnen → <a href="#welle">Abschnitt 4</a></li>
+    <li>⏱️ mit der <strong>Schallgeschwindigkeit</strong> rechnen, zum Beispiel beim Echolot → <a href="#tempo">Abschnitt 5</a></li>
+    <li>🪞 <strong>Reflexion, Beugung, Interferenz und Absorption</strong> an Beispielen erklären → <a href="#ausbreitung">Abschnitt 6</a></li>
+    <li>📶 Hörbereich, <strong>Infra- und Ultraschall</strong> unterscheiden und den <strong>Schallpegel</strong> in Dezibel deuten → <a href="#pegel">Abschnitt 7</a></li>
+    <li>🧱 <strong>Lärmschutz</strong> vergleichen und eine <strong>Lärmkarte</strong> erstellen, lesen und daraus Schlüsse ziehen → <a href="#laerm">Abschnitt 8</a></li>
+    <li>⚖️ die Entwicklung der <strong>Schallaufzeichnung</strong> nach Kriterien beurteilen → <a href="#quellen">Abschnitt 3</a></li>
+  </ul>
+  <div class="box tipp"><strong class="label">💡 So lernst du mit dieser Seite</strong>Starte die Animationen, bewege die Schieber und tippe auf die Grafiken. Jede Übung zeigt dir sofort, ob du richtig liegst. Am Ende jedes Abschnitts fasst ein Merkkasten das Wichtigste zusammen. Wie das <strong>Ohr</strong> den Schall aufnimmt und wie Lärm dem Gehör schadet, steht auf der Biologie-Seite <a href="../../biologie/ohr/">Das Ohr</a>.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Fachbegriffe, Oszilloskopbild auswerten, Tiefenmessung mit Schall, Lärm an der Hauptstraße, richtig oder falsch (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 SCHWINGUNG ============ -->
+<section id="schwingung">
+  <h2><span class="num">1</span> Schwingungen und ihre Kenngrößen</h2>
+  <p>Jeder Schall beginnt mit einer <strong>Schwingung</strong>: Eine Gitarrensaite, die Membran eines Lautsprechers oder deine Stimmbänder bewegen sich schnell hin und her – immer um eine <strong>Ruhelage</strong>. Mit einem Mikrofon und einem <strong>Oszilloskop</strong> machst du die Schwingung als Kurve sichtbar.</p>
+
+  <figure class="anim" id="anim-osz">
+    <div class="a-title">Animation: Ein Ton auf dem Oszilloskop</div>
+    <svg viewBox="0 0 420 230" role="img" aria-label="Links ein Lautsprecher mit schwingender Membran, rechts ein Oszilloskop-Bildschirm mit Kästchenraster. Der Leuchtpunkt zeichnet die Schwingung als Kurve."></svg>
+    <div class="ctl no-print">
+      <label for="osz-a">Lautstärke</label><input type="range" id="osz-a" min="0.5" max="3" step="0.5" value="2"><output id="osz-a-o"></output>
+      <label for="osz-f">Tonhöhe</label><input type="range" id="osz-f" min="200" max="1000" step="50" value="400"><output id="osz-f-o"></output>
+    </div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <div class="readout" aria-live="polite"><span id="osz-r-a"></span><span id="osz-r-t"></span><span id="osz-r-f"></span></div>
+    <p class="a-cap"></p>
+  </figure>
+  <p class="gg">Das Oszilloskop zeigt hier 10 ms in Zeitlupe. Waagerecht: 1 Kästchen = 1 ms. Senkrecht: die Auslenkung der Membran in Kästchen.</p>
+
+  <div class="grid">
+    <div class="card"><h4>↕️ Amplitude</h4><p>die <strong>größte Auslenkung</strong> aus der Ruhelage. Große Amplitude → <strong>lauter</strong> Ton.</p></div>
+    <div class="card"><h4>⏲️ Periodendauer <span class="f">T</span></h4><p>die Zeit für <strong>eine vollständige Schwingung</strong> (hin und zurück). Einheit: Sekunde (s) oder Millisekunde (ms).</p></div>
+    <div class="card"><h4>🔁 Frequenz <span class="f">f</span></h4><p>die Zahl der Schwingungen <strong>pro Sekunde</strong>. Einheit: Hertz (Hz). Große Frequenz → <strong>hoher</strong> Ton.</p></div>
+  </div>
+  <p class="big"><span class="f">f</span> = 1 / <span class="f">T</span> &nbsp;·&nbsp; 1 Hz = 1 Schwingung pro Sekunde</p>
+  <p>Beispiel: Die Periodendauer ist <span class="f">T</span> = 4 ms = 0,004 s. Dann ist <span class="f">f</span> = 1 : 0,004 s = 250 Hz. Die Membran schwingt 250-mal in jeder Sekunde. Lies die Periodendauer möglichst über <strong>mehrere Schwingungen</strong> ab und teile – das ist genauer.</p>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die <strong>Amplitude</strong> bestimmt die Lautstärke, die <strong>Frequenz</strong> die Tonhöhe. Frequenz und Periodendauer hängen zusammen: <span class="f">f</span> = 1 / <span class="f">T</span>.</div>
+
+  <div class="keep-print">
+  <h3>🎯 Übung: Was ändert sich?</h3>
+  <p class="no-print">Wähle, was sich an der Schwingung ändert. <span class="score" id="sw-score" aria-live="polite"></span></p>
+  <div id="sw" data-ue="choice">
+    <div class="sort-item" data-answer="Amplitude größer" data-labels="Amplitude größer|Amplitude kleiner|Frequenz größer|Frequenz kleiner"><p>Du schlägst kräftiger auf die Trommel.</p><div class="sort-btns no-print"></div><div class="sol">Kräftiger anschlagen heißt: Das Fell schwingt weiter aus – der Ton wird lauter.</div></div>
+    <div class="sort-item" data-answer="Frequenz größer" data-labels="Amplitude größer|Amplitude kleiner|Frequenz größer|Frequenz kleiner"><p>Ein Sänger singt am Ende des Liedes einen höheren Ton.</p><div class="sort-btns no-print"></div><div class="sol">Höherer Ton heißt mehr Schwingungen pro Sekunde.</div></div>
+    <div class="sort-item" data-answer="Amplitude kleiner" data-labels="Amplitude größer|Amplitude kleiner|Frequenz größer|Frequenz kleiner"><p>Der Ton einer angeschlagenen Stimmgabel klingt langsam aus.</p><div class="sort-btns no-print"></div><div class="sol">Die Zinken schwingen immer weniger weit aus, die Tonhöhe bleibt.</div></div>
+    <div class="sort-item" data-answer="Frequenz kleiner" data-labels="Amplitude größer|Amplitude kleiner|Frequenz größer|Frequenz kleiner"><p>Ein Krankenwagen fährt an dir vorbei. Danach klingt seine Sirene tiefer.</p><div class="sort-btns no-print"></div><div class="sol">Tiefer heißt weniger Schwingungen pro Sekunde, die Frequenz am Ohr sinkt.</div></div>
+    <div class="sort-item" data-answer="Amplitude kleiner" data-labels="Amplitude größer|Amplitude kleiner|Frequenz größer|Frequenz kleiner"><p>Du drehst am Handy die Lautstärke herunter.</p><div class="sort-btns no-print"></div><div class="sol">Die Lautsprechermembran schwingt weniger weit aus.</div></div>
+  </div>
+  </div>
+
+  <div class="keep-print">
+  <h3>🎯 Übung: Ein Oszilloskopbild auswerten</h3>
+  <figure style="max-width:26rem">
+    <svg viewBox="0 0 300 160" id="osz-ex" role="img" aria-label="Oszilloskopbild: Kurve über 10 Kästchen, waagerecht 1 Kästchen = 0,5 ms"></svg>
+    <figcaption>Messbild: waagerecht 1 Kästchen = 0,5 ms.</figcaption>
+  </figure>
+  <p class="no-print">Trage die Ergebnisse ein (Komma erlaubt). <span class="score" id="oe-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="oe" data-ue="num">
+    <tr><th>Aufgabe</th><th>Ergebnis</th></tr>
+    <tr><td>Periodendauer des Tons im Messbild in ms</td><td data-num="2"><input type="text" inputmode="decimal" aria-label="Periodendauer in ms"></td></tr>
+    <tr><td>Frequenz des Tons im Messbild in Hz</td><td data-num="500"><input type="text" inputmode="decimal" aria-label="Frequenz in Hz"></td></tr>
+    <tr><td>Amplitude im Messbild in Kästchen</td><td data-num="2"><input type="text" inputmode="decimal" aria-label="Amplitude in Kästchen"></td></tr>
+    <tr><td>Eine Stimmgabel schwingt mit 440 Hz. Wie viele Schwingungen macht sie in 3 s?</td><td data-num="1320"><input type="text" inputmode="decimal" aria-label="Schwingungen in 3 s"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="oe-check">Prüfen</button><button type="button" class="btn" id="oe-solve">Lösung zeigen</button></div>
+  </div>
+</section>
+
+<!-- ============ 2 RESONANZ ============ -->
+<section id="resonanz">
+  <h2><span class="num">2</span> Erzwungene Schwingung und Resonanz</h2>
+  <p>Stößt du eine Schaukel einmal an und lässt sie los, schwingt sie in ihrem eigenen Takt – mit ihrer <strong>Eigenfrequenz</strong>. Schubst du sie immer wieder an, zwingst du ihr deinen Takt auf: Das ist eine <strong>erzwungene Schwingung</strong>. Der Antrieb heißt <strong>Erreger</strong>.</p>
+  <figure class="anim" id="anim-res">
+    <div class="a-title">Animation: Ein Federpendel wird angetrieben</div>
+    <svg viewBox="0 0 420 220" role="img" aria-label="Links ein Federpendel, dessen Aufhängung von einer Hand auf und ab bewegt wird. Rechts die Resonanzkurve: Amplitude des Pendels über der Erregerfrequenz, mit Spitze bei der Eigenfrequenz 1 Hz."></svg>
+    <div class="ctl no-print"><label for="res-f">Erregerfrequenz</label><input type="range" id="res-f" min="0.2" max="2" step="0.1" value="0.5"><output id="res-f-o"></output></div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <div class="readout" aria-live="polite"><span id="res-r"></span></div>
+    <p class="a-cap"></p>
+  </figure>
+  <p class="gg">Modell mit Beispielwerten: Eigenfrequenz des Pendels 1 Hz, schwache Dämpfung. Gezeigt ist die Schwingung, nachdem sie sich eingeschwungen hat.</p>
+  <p>Stimmt die Erregerfrequenz mit der Eigenfrequenz überein, schwingt der Körper <strong>besonders stark</strong>. Das ist <strong>Resonanz</strong>. Sie kann nützlich sein – oder gefährlich.</p>
+  <div class="grid">
+    <div class="card"><h4>👍 erwünscht</h4><p>Der hohle <strong>Resonanzkörper</strong> einer Gitarre schwingt mit der Saite mit und macht den Ton lauter. Eine Stimmgabel auf einem Holzkasten klingt viel lauter als in der Hand.</p></div>
+    <div class="card"><h4>👎 unerwünscht</h4><p>Bei einer bestimmten Drehzahl dröhnt ein Motor. Brücken und hohe Gebäude dürfen nicht im Takt von Windböen aufschaukeln. Gegenmittel: <strong>Dämpfung</strong> oder eine andere Eigenfrequenz.</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">🎶 Versuch: zwei Stimmgabeln</strong>Stell zwei gleiche Stimmgabeln auf Resonanzkästen nebeneinander. Schlag die erste an und halte sie nach ein paar Sekunden fest. Jetzt hörst du die zweite: Der Schall der ersten hat sie im Takt ihrer Eigenfrequenz angestoßen.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Wird ein schwingfähiger Körper im Takt seiner <strong>Eigenfrequenz</strong> angeregt, wird seine Amplitude sehr groß. Das heißt <strong>Resonanz</strong>.</div>
+
+  <h3>🎯 Übung: Resonanz – erwünscht oder unerwünscht?</h3>
+  <p class="no-print">Entscheide für jede Situation. <span class="score" id="res-score" aria-live="polite"></span></p>
+  <div id="res" data-ue="choice">
+    <div class="sort-item" data-answer="erwünscht" data-labels="erwünscht|unerwünscht"><p>Unter den Klangplatten eines Marimbafons schwingt die Luft in Röhren kräftig mit.</p><div class="sort-btns no-print"></div><div class="sol">Erwünscht: Die Röhren machen den Klang voller und lauter.</div></div>
+    <div class="sort-item" data-answer="unerwünscht" data-labels="erwünscht|unerwünscht"><p>Beim Hochdrehen zum Schleudern rüttelt die Waschmaschine kurz besonders heftig.</p><div class="sort-btns no-print"></div><div class="sol">Unerwünscht: Die Trommel regt das Gehäuse im Takt seiner Eigenfrequenz an.</div></div>
+    <div class="sort-item" data-answer="unerwünscht" data-labels="erwünscht|unerwünscht"><p>Ein Lkw fährt vorbei, und die Fensterscheibe klirrt laut mit.</p><div class="sort-btns no-print"></div><div class="sol">Unerwünscht: Das Brummen des Motors trifft die Eigenfrequenz der Scheibe.</div></div>
+    <div class="sort-item" data-answer="erwünscht" data-labels="erwünscht|unerwünscht"><p>Zwei Kinder halten ein langes Springseil und bewegen die Hände so, dass es in großen Bögen schwingt.</p><div class="sort-btns no-print"></div><div class="sol">Erwünscht: Die Hände treffen die Eigenfrequenz des Seils – schon kleine Bewegungen reichen.</div></div>
+    <div class="sort-item" data-answer="erwünscht" data-labels="erwünscht|unerwünscht"><p>Ein Kind hüpft auf dem Trampolin im passenden Takt und kommt immer höher.</p><div class="sort-btns no-print"></div><div class="sol">Erwünscht: Im Takt der Eigenfrequenz wächst die Amplitude.</div></div>
+    <div class="sort-item" data-answer="unerwünscht" data-labels="erwünscht|unerwünscht"><p>Im Bus scheppert plötzlich eine Plastikverkleidung laut mit, sobald der Fahrer ein gewisses Tempo erreicht.</p><div class="sort-btns no-print"></div><div class="sol">Unerwünscht: Motor oder Fahrbahn regen die Verkleidung im Takt ihrer Eigenfrequenz an.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 SCHALLQUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">3</span> Wie Schall entsteht: Schallquellen</h2>
+  <p>Jede Schallquelle hat etwas, das <strong>schwingt</strong>. Die Schwingung stößt die Luftteilchen daneben an – so beginnt die Schallwelle.</p>
+  <div class="grid">
+    <div class="card"><h4>🎸 Saite</h4><p>Gitarre, Geige, Klavier. Die Tonhöhe steigt, wenn die Saite <strong>kürzer</strong>, <strong>straffer</strong> oder <strong>dünner</strong> ist.</p></div>
+    <div class="card"><h4>🪈 Luftsäule</h4><p>Flöte, Orgelpfeife, Trompete. Die Luft im Rohr schwingt. Je <strong>länger</strong> die Luftsäule, desto <strong>tiefer</strong> der Ton.</p></div>
+    <div class="card"><h4>🥁 Membran und Fell</h4><p>Trommel und Lautsprecher. Eine dünne, gespannte Fläche schwingt und schiebt die Luft vor sich her.</p></div>
+    <div class="card"><h4>🗣️ Stimmbänder</h4><p>Beim Sprechen strömt Luft aus der Lunge durch den Kehlkopf und versetzt die Stimmbänder in Schwingung.</p></div>
+  </div>
+  <h3>So funktioniert ein Lautsprecher</h3>
+  <div class="two">
+    <figure style="margin:0">
+      <svg viewBox="0 0 300 220" id="ls-svg" role="img" aria-label="Querschnitt eines Lautsprechers: Dauermagnet hinten, Schwingspule im Magnetspalt, kegelförmige Membran vorne, Zuleitung zur Spule">
+        <g data-part="kabel"><path d="M18 150 H92 V114" fill="none" stroke="var(--muted)" stroke-width="3"/><path d="M18 164 H104 V114" fill="none" stroke="var(--muted)" stroke-width="3"/><text x="16" y="186" font-size="12">Strom vom Verstärker</text></g>
+        <g data-part="magnet"><rect x="40" y="70" width="44" height="60" rx="3" fill="var(--grey)"/><rect x="40" y="90" width="44" height="20" fill="var(--red)" opacity=".75"/><text x="62" y="62" text-anchor="middle" font-size="12" font-weight="700">Magnet</text></g>
+        <g data-part="spule"><rect x="86" y="86" width="24" height="28" rx="3" fill="var(--accent)"/><path d="M90 88 v24 M95 88 v24 M100 88 v24 M105 88 v24" stroke="var(--card)" stroke-width="1.5"/><text x="100" y="78" text-anchor="middle" font-size="12" font-weight="700">Spule</text></g>
+        <g data-part="membran"><path d="M110 92 L200 30 L206 30 L206 170 L200 170 L110 108 Z" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2.5"/><text x="210" y="24" font-size="12" font-weight="700">Membran</text></g>
+        <g data-part="luft"><path d="M226 70 q10 30 0 60 M244 58 q14 42 0 84 M262 46 q18 54 0 108" fill="none" stroke="var(--accent)" stroke-width="2.5"/><text x="236" y="190" font-size="12">Schall</text></g>
+      </svg>
+      <figcaption>Tippe auf Magnet, Spule, Membran, Kabel oder Schall.</figcaption>
+    </figure>
+    <div>
+      <div class="info" id="ls-info" aria-live="polite"><span class="no-print">👆 Tippe links auf ein Teil des Lautsprechers.</span></div>
+      <p>Der Verstärker schickt einen <strong>Wechselstrom</strong> durch die Spule. Die Spule wird zum Elektromagneten und wird vom Dauermagneten im Takt des Stroms angezogen und abgestoßen. Sie ist an der Membran befestigt – die Membran schwingt mit.</p>
+    </div>
+  </div>
+  <h3>Schall speichern: eine kurze Geschichte</h3>
+  <ul class="timeline" id="zeitleiste">
+    <li><b>1877</b> – Thomas Edison baut den <strong>Phonographen</strong>. Eine Nadel ritzt die Schwingung in eine Walze mit Zinnfolie. Zum ersten Mal lässt sich eine Stimme aufnehmen und wieder abspielen.</li>
+    <li><b>1887</b> – Emil Berliner erfindet das <strong>Grammophon</strong> mit flacher Schallplatte. Platten lassen sich in großer Zahl pressen.</li>
+    <li><b>1935</b> – Die AEG zeigt das <strong>Magnetophon</strong>: Schall wird auf Magnetband gespeichert und kann geschnitten werden.</li>
+    <li><b>1982</b> – Die <strong>CD</strong> kommt in Japan in den Handel, in Europa 1983. Der Schall wird als Zahlen (digital) gespeichert und klingt auch nach vielen Jahren gleich.</li>
+    <li><b>ab 1987</b> – In Erlangen entwickeln Forscher der Universität und eines Fraunhofer-Instituts das <strong>MP3</strong>-Format, das in den 1990er-Jahren bekannt wird. Es macht Musikdateien so klein, dass man sie übers Internet schicken kann – Grundlage für Streaming.</li>
+  </ul>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Jede Schallquelle enthält einen <strong>schwingenden Körper</strong>: Saite, Luftsäule, Membran oder Stimmbänder. Im Lautsprecher bringt Wechselstrom über Spule und Magnet die Membran zum Schwingen.</div>
+
+  <div class="keep-print">
+  <h3>🎯 Übung: Schallplatte oder Streaming? Beurteile</h3>
+  <p>Vergleiche die Schallplatte mit dem Streaming unter den vier Kriterien. Fälle dann ein eigenes Urteil: Welche Entwicklung bringt wem was – und was geht verloren?</p>
+  <div id="sa" data-ue="open">
+    <table class="sa-tab">
+      <tr><th>Kriterium</th><th>Schallplatte</th><th>Streaming (MP3 u. a.)</th></tr>
+      <tr><td>Haltbarkeit und Klang</td><td><textarea aria-label="Haltbarkeit und Klang: Schallplatte"></textarea></td><td><textarea aria-label="Haltbarkeit und Klang: Streaming"></textarea></td></tr>
+      <tr><td>Verfügbarkeit für Hörer</td><td><textarea aria-label="Verfügbarkeit für Hörer: Schallplatte"></textarea></td><td><textarea aria-label="Verfügbarkeit für Hörer: Streaming"></textarea></td></tr>
+      <tr><td>Folgen für Musiker</td><td><textarea aria-label="Folgen für Musiker: Schallplatte"></textarea></td><td><textarea aria-label="Folgen für Musiker: Streaming"></textarea></td></tr>
+      <tr><td>Umwelt</td><td><textarea aria-label="Umwelt: Schallplatte"></textarea></td><td><textarea aria-label="Umwelt: Streaming"></textarea></td></tr>
+    </table>
+    <p style="margin:.6rem 0 .2rem"><strong>Mein Urteil</strong> (nenne die Kriterien, die dir am wichtigsten sind, und begründe):</p>
+    <textarea id="sa-urteil" aria-label="Mein Urteil"></textarea>
+    <div class="print-only schreib"><i></i><i></i><i></i></div>
+    <details><summary>Musterlösung anzeigen</summary>
+      <div class="loesung">
+        <p><strong>Haltbarkeit und Klang:</strong> Platte – die Nadel läuft in der Rille, Platten nutzen sich ab und zerkratzen. Streaming – die gespeicherten Zahlen nutzen sich nicht ab; MP3 lässt aber beim Verkleinern Teile des Klangs weg, die man kaum hört.</p>
+        <p><strong>Verfügbarkeit:</strong> Platte – du brauchst einen Plattenspieler und hörst nur, was im Regal steht; dafür gehört sie dir. Streaming – riesige Auswahl fast überall, aber nur mit Gerät, Netz oder Download und meist mit Abo oder Werbung.</p>
+        <p><strong>Musiker:</strong> Platte – Geld für verkaufte Platten, aber Pressen und Vertrieb kosten. Streaming – weltweit erreichbar ohne gepresste Platten; in einer Studie von 2025 waren aber mehr als 74 % der befragten Musikschaffenden mit ihren Streaming-Einnahmen unzufrieden.</p>
+        <p><strong>Umwelt:</strong> Platte – Kunststoff, Verpackung und Transport. Streaming – keine Platten, aber Geräte, Netze und Rechenzentren brauchen beim Abspielen Strom.</p>
+        <p><strong>Urteil (Beispiel):</strong> Für Auswahl und Bequemlichkeit ist Streaming ein großer Fortschritt. Ist mir wichtig, dass Musiker gut verdienen und mir die Musik gehört, kaufe ich zusätzlich Platten. Auch ein anderes Urteil ist richtig, wenn du es mit Kriterien begründest.</p>
+      </div></details>
+  </div>
+  </div>
+
+  <h3>🎯 Übung: Was schwingt hier?</h3>
+  <p class="no-print">Wähle für jede Schallquelle, was schwingt. Eine Antwort kommt zweimal vor, zwei gar nicht. <span class="score" id="sq-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="sq" data-ue="table">
+    <tr><th>Schallquelle</th><th>Was schwingt?</th></tr>
+    <tr><td>Jemand zupft an einer Harfe.</td><td data-a="Saite"></td></tr>
+    <tr><td>Du singst im Chor.</td><td data-a="Stimmbänder"></td></tr>
+    <tr><td>Ein Musiker bläst in ein Alphorn.</td><td data-a="Luftsäule"></td></tr>
+    <tr><td>Aus deinen Ohrhörern kommt Musik.</td><td data-a="Membran"></td></tr>
+    <tr><td>Du pustest quer über eine Stiftkappe und es pfeift.</td><td data-a="Luftsäule"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="sq-check">Prüfen</button><button type="button" class="btn" id="sq-solve">Lösung zeigen</button></div>
+
+  <h3>🎯 Übung: Höher oder tiefer?</h3>
+  <p class="no-print">Wie ändert sich der Ton? <span class="score" id="sh-score" aria-live="polite"></span></p>
+  <div id="sh" data-ue="choice">
+    <div class="sort-item" data-answer="höher" data-labels="höher|tiefer"><p>Du drehst am Wirbel der Gitarre so, dass die Saite stärker gezogen wird.</p><div class="sort-btns no-print"></div><div class="sol">Straffer gespannt → die Saite schwingt schneller → höher.</div></div>
+    <div class="sort-item" data-answer="höher" data-labels="höher|tiefer"><p>Du drückst die Saite am fünften Bund auf das Griffbrett und zupfst.</p><div class="sort-btns no-print"></div><div class="sol">Kürzere Saite → höhere Frequenz.</div></div>
+    <div class="sort-item" data-answer="tiefer" data-labels="höher|tiefer"><p>Du zupfst erst die erste und dann die viel massivere sechste Saite der Gitarre. Wie klingt die sechste?</p><div class="sort-btns no-print"></div><div class="sol">Dicke, schwere Saiten schwingen langsamer → tiefer.</div></div>
+    <div class="sort-item" data-answer="tiefer" data-labels="höher|tiefer"><p>Bei der Blockflöte hältst du nach und nach mehr Löcher zu.</p><div class="sort-btns no-print"></div><div class="sol">Längere Luftsäule → tieferer Ton.</div></div>
+    <div class="sort-item" data-answer="höher" data-labels="höher|tiefer"><p>Du pustest über den Hals einer leeren Flasche. Dann füllst du Wasser hinein und pustest wieder.</p><div class="sort-btns no-print"></div><div class="sol">Kürzere Luftsäule → höherer Ton.</div></div>
+  </div>
+</section>
+
+<!-- ============ 4 WELLE ============ -->
+<section id="welle">
+  <h2><span class="num">4</span> Schall breitet sich als Welle aus</h2>
+  <p>Stell dir die Luft als lange <strong>Kette von Teilchen</strong> vor. Die Membran stößt das erste Teilchen an, es stößt das nächste an, und so weiter. Jedes Teilchen schwingt nur <strong>um seinen Platz</strong> – weiter wandert nur die Schwingung, also die <strong>Energie</strong>. Das ist eine <strong>Welle</strong>.</p>
+  <figure class="anim" id="anim-kette">
+    <div class="a-title">Animation: Welle als Teilchenkette</div>
+    <svg viewBox="0 0 420 150" role="img" aria-label="Eine Membran links stößt eine Kette von Teilchen an. Die Schwingung läuft nach rechts. Ein orange markiertes Teilchen schwingt nur um seinen Platz."></svg>
+    <div class="btnrow no-print" style="margin:.3rem 0">
+      <button type="button" class="btn" id="kt-laengs" aria-pressed="true">Längswelle (Schall in Luft)</button>
+      <button type="button" class="btn" id="kt-quer" aria-pressed="false">Querwelle (Seilwelle)</button>
+    </div>
+    <div class="ctl no-print"><label for="kt-f">Frequenz</label><input type="range" id="kt-f" min="1" max="3" step="1" value="1"><output id="kt-f-o"></output></div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <div class="readout" aria-live="polite"><span id="kt-r"></span></div>
+    <p class="a-cap"></p>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>↔️ Längswelle</h4><p>Die Teilchen schwingen <strong>in Ausbreitungsrichtung</strong>. Es entstehen <strong>Verdichtungen</strong> (Teilchen eng) und <strong>Verdünnungen</strong> (Teilchen weit). Schall in Luft und Wasser ist eine Längswelle.</p></div>
+    <div class="card"><h4>↕️ Querwelle</h4><p>Die Teilchen schwingen <strong>quer</strong> zur Ausbreitungsrichtung – wie bei einem Seil, das du auf und ab bewegst. Es entstehen Wellenberge und Wellentäler.</p></div>
+    <div class="card"><h4>📏 Wellenlänge <span class="f">λ</span></h4><p>der Abstand zwischen zwei <strong>benachbarten Verdichtungen</strong> (bei der Querwelle: zwischen zwei Wellenbergen). Einheit: Meter.</p></div>
+  </div>
+  <p>In einer Periodendauer <span class="f">T</span> läuft die Welle genau eine Wellenlänge weiter. Daraus folgt die wichtigste Gleichung für Wellen:</p>
+  <p class="big"><span class="f">c</span> = <span class="f">λ</span> · <span class="f">f</span> &nbsp;&nbsp;<span class="gg" style="font-weight:400">(Ausbreitungsgeschwindigkeit = Wellenlänge · Frequenz)</span></p>
+  <p>Beispiel: Ein Ton mit 170 Hz in Luft (<span class="f">c</span> ≈ 340 m/s) hat die Wellenlänge <span class="f">λ</span> = <span class="f">c</span> : <span class="f">f</span> = 340 m/s : 170 Hz = <strong>2 m</strong>. Ein höherer Ton hat in derselben Luft eine kürzere Wellenlänge.</p>
+  <div class="box achtung"><strong class="label">⚠ Ohne Teilchen kein Schall</strong>Schall braucht einen <strong>Stoff</strong> – Luft, Wasser oder einen festen Körper. Im luftleeren Raum (Vakuum) gibt es keine Teilchen, die sich anstoßen können. Im Weltall herrscht deshalb Stille.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Schall ist eine <strong>mechanische Welle</strong>: Die Teilchen eines Stoffes schwingen um ihre Ruhelage und geben die Schwingung weiter. In Luft ist Schall eine <strong>Längswelle</strong>. Es gilt <span class="f">c</span> = <span class="f">λ</span> · <span class="f">f</span>.</div>
+
+  <h3>🎯 Übung: Rechnen mit c = λ · f</h3>
+  <p class="no-print">Trage das Ergebnis ein (Komma erlaubt). <span class="score" id="lw-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="lw" data-ue="num">
+    <tr><th>Aufgabe</th><th>Ergebnis</th></tr>
+    <tr><td>Ein Ton hat 340 Hz. Wellenlänge in Luft (c = 340 m/s) in m?</td><td data-num="1"><input type="text" inputmode="decimal" aria-label="Wellenlänge bei 340 Hz"></td></tr>
+    <tr><td>Ein Ton hat 680 Hz. Wellenlänge in Luft (c = 340 m/s) in m?</td><td data-num="0.5"><input type="text" inputmode="decimal" aria-label="Wellenlänge bei 680 Hz"></td></tr>
+    <tr><td>Im Wasser (c = 1480 m/s) hat ein Ton 740 Hz. Wellenlänge in m?</td><td data-num="2"><input type="text" inputmode="decimal" aria-label="Wellenlänge im Wasser"></td></tr>
+    <tr><td>Die Wellenlänge eines Tons beträgt 0,17 m (Luft, c = 340 m/s). Frequenz in Hz?</td><td data-num="2000"><input type="text" inputmode="decimal" aria-label="Frequenz bei 0,17 m"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="lw-check">Prüfen</button><button type="button" class="btn" id="lw-solve">Lösung zeigen</button></div>
+
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print"><span class="score" id="wl-score" aria-live="polite"></span></p>
+  <div id="wl" data-ue="choice">
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Auf dem Mond könnten sich zwei Astronauten ohne Funk nicht unterhalten.</p><div class="sort-btns no-print"></div><div class="sol">Richtig: Der Mond hat keine Lufthülle, Schall kann sich dort nicht ausbreiten.</div></div>
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Zwei Teilchen, die eine Wellenlänge voneinander entfernt sind, schwingen im Gleichtakt.</p><div class="sort-btns no-print"></div><div class="sol">Richtig: Nach einer Wellenlänge wiederholt sich die Welle – beide Teilchen sind im selben Schwingungszustand.</div></div>
+    <div class="sort-item" data-answer="falsch" data-labels="richtig|falsch"><p>Bei einer Schallwelle wandern die Luftteilchen vom Lautsprecher bis zu deinem Ohr.</p><div class="sort-btns no-print"></div><div class="sol">Falsch: Die Teilchen schwingen nur um ihren Platz. Weiter wandert die Schwingung.</div></div>
+    <div class="sort-item" data-answer="richtig" data-labels="richtig|falsch"><p>Derselbe Ton hat im Wasser eine größere Wellenlänge als in der Luft.</p><div class="sort-btns no-print"></div><div class="sol">Richtig: Die Frequenz bleibt gleich, c ist im Wasser größer – nach λ = c : f wird die Wellenlänge größer.</div></div>
+    <div class="sort-item" data-answer="falsch" data-labels="richtig|falsch"><p>In Luft schwingen die Teilchen einer Schallwelle senkrecht zur Ausbreitungsrichtung.</p><div class="sort-btns no-print"></div><div class="sol">Falsch: In Luft schwingen die Teilchen in Ausbreitungsrichtung – eine Längswelle.</div></div>
+  </div>
+</section>
+
+<!-- ============ 5 SCHALLGESCHWINDIGKEIT ============ -->
+<section id="tempo">
+  <h2><span class="num">5</span> Wie schnell ist Schall?</h2>
+  <p>Bei einem Gewitter siehst du erst den Blitz und hörst später den Donner. Licht ist fast unvorstellbar schnell, Schall dagegen „nur“ etwa <strong>340 Meter pro Sekunde</strong> in Luft. Wie schnell Schall ist, hängt vom <strong>Stoff</strong> ab: In festen Stoffen sind die Teilchen eng und fest verbunden und geben die Schwingung schneller weiter.</p>
+  <div class="two">
+    <figure style="margin:0">
+      <svg viewBox="0 0 320 190" id="cs-svg" role="img" aria-label="Balkendiagramm der Schallgeschwindigkeit: Luft rund 340 m/s, Wasser rund 1480 m/s, Stahl rund 5000 m/s"></svg>
+      <figcaption>Tippe auf einen Balken.</figcaption>
+    </figure>
+    <div>
+      <div class="info" id="cs-info" aria-live="polite"><span class="no-print">👆 Tippe links auf einen Balken.</span></div>
+      <div class="table-wrap">
+      <table class="tbl-small" id="cs-tab">
+        <tr><th>Stoff</th><th>Schallgeschwindigkeit</th></tr>
+        <tr><td>Luft bei 0 °C</td><td class="r">331 m/s</td></tr>
+        <tr><td>Luft bei 20 °C</td><td class="r">343 m/s</td></tr>
+        <tr><td>Wasser (20 °C)</td><td class="r">rund 1480 m/s</td></tr>
+        <tr><td>Stahl</td><td class="r">rund 5000 m/s</td></tr>
+      </table>
+      </div>
+      <p class="gg">Gerundete Tabellenwerte. In warmer Luft ist Schall etwas schneller als in kalter.</p>
+    </div>
+  </div>
+  <p class="big"><span class="f">c</span> = <span class="f">s</span> : <span class="f">t</span> &nbsp;&nbsp;bzw.&nbsp;&nbsp; <span class="f">s</span> = <span class="f">c</span> · <span class="f">t</span></p>
+  <div class="box tipp"><strong class="label">⛈️ Wie weit ist das Gewitter?</strong>Zähle die Sekunden zwischen Blitz und Donner und teile durch 3. Das Ergebnis ist ungefähr die Entfernung in Kilometern. Denn in 3 s legt der Schall etwa 3 · 340 m ≈ 1 km zurück.</div>
+
+  <h3>Echolot: Tiefe messen mit Schall</h3>
+  <p>Ein Schiff sendet einen kurzen Schallimpuls nach unten. Der Schall wird am Meeresboden <strong>reflektiert</strong> und kommt als <strong>Echo</strong> zurück. Das Gerät misst die Zeit. Weil der Schall <strong>hin und zurück</strong> läuft, gilt:</p>
+  <p class="big">Tiefe = <span class="f">c</span> · <span class="f">t</span> : 2</p>
+  <figure class="anim" id="anim-echo">
+    <div class="a-title">Rechner und Animation: Echolot</div>
+    <svg viewBox="0 0 420 250" role="img" aria-label="Schiff an der Wasseroberfläche sendet einen Schallimpuls zum Meeresboden, das Echo kommt zurück. Eine Uhr misst die Laufzeit."></svg>
+    <div class="ctl no-print"><label for="ec-d">Wassertiefe</label><input type="range" id="ec-d" min="50" max="600" step="10" value="300"><output id="ec-d-o"></output></div>
+    <div class="a-ctl no-print"><button type="button" class="btn a-btn">▶</button><input type="range" class="a-rng" min="0" max="1000" value="0" aria-label="Zeit"></div>
+    <div class="readout" aria-live="polite"><span id="ec-r-t"></span><span id="ec-r-s"></span></div>
+    <p class="a-cap"></p>
+  </figure>
+  <p class="gg">Im Meerwasser rechnet das Gerät mit rund 1500 m/s. Fischer finden so auch Fischschwärme, U-Boote orten mit Schall andere Schiffe (Sonar).</p>
+  <div class="box tipp"><strong class="label">📱 Selbst messen</strong>Mit zwei Smartphones und der kostenlosen App <strong>phyphox</strong> (Experiment „Akustische Stoppuhr“) misst du die Schallgeschwindigkeit in Luft: Zwei Personen stehen mit je einem Handy einige Meter auseinander. Person 1 klatscht nah an ihrem Handy: Beide Uhren starten. Danach klatscht Person 2 nah an ihrem Handy: Beide Uhren stoppen. Handy 1 zeigt die längere Zeit <span class="f">t</span><sub>1</sub>, Handy 2 die kürzere <span class="f">t</span><sub>2</sub>. Mit dem Abstand <span class="f">d</span> gilt: Δ<span class="f">t</span> = <span class="f">t</span><sub>1</sub> − <span class="f">t</span><sub>2</sub> und <span class="f">c</span> = 2 · <span class="f">d</span> : Δ<span class="f">t</span>. Wie du Sensoren nutzt und Messabweichungen klein hältst, steht auf der Seite <a href="../experimente/#digital">Experimente – Digital messen</a> und unter <a href="../experimente/#abweichungen">Messabweichungen</a>.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Schall ist in Luft rund <strong>340 m/s</strong> schnell, in Wasser etwa 1500 m/s, in Stahl etwa 5000 m/s. Beim <strong>Echo</strong> läuft der Schall hin und zurück – für die Entfernung die Strecke halbieren.</div>
+
+  <h3>🎯 Übung: Rechnen mit der Schallgeschwindigkeit</h3>
+  <p class="no-print">Trage das Ergebnis ein (Komma erlaubt). <span class="score" id="ge-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill" id="ge" data-ue="num">
+    <tr><th>Aufgabe</th><th>Ergebnis</th></tr>
+    <tr><td>Zwischen Blitz und Donner vergehen 12 s. Wie viele km ist das Gewitter etwa entfernt (Faustregel)?</td><td data-num="4"><input type="text" inputmode="decimal" aria-label="Entfernung des Gewitters in km"></td></tr>
+    <tr><td>Ein Echolot empfängt das Echo nach 0,2 s (c = 1500 m/s). Wassertiefe in m?</td><td data-num="150"><input type="text" inputmode="decimal" aria-label="Wassertiefe in m"></td></tr>
+    <tr><td>Du rufst gegen eine Felswand. Das Echo kommt nach 1 s (c = 340 m/s). Abstand zur Wand in m?</td><td data-num="170"><input type="text" inputmode="decimal" aria-label="Abstand zur Felswand in m"></td></tr>
+    <tr><td>Wie viele Sekunden braucht Schall durch eine 1 km lange Stahlschiene (c = 5000 m/s)?</td><td data-num="0.2"><input type="text" inputmode="decimal" aria-label="Laufzeit in der Schiene in s"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ge-check">Prüfen</button><button type="button" class="btn" id="ge-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 6 AUSBREITUNG ============ -->
+<section id="ausbreitung">
+  <h2><span class="num">6</span> Reflexion, Beugung, Interferenz, Absorption</h2>
+  <p>Trifft Schall auf ein Hindernis oder auf andere Schallwellen, passiert etwas Typisches. Diese vier Eigenschaften nutzt man in der Technik – und beim Lärmschutz.</p>
+  <div class="grid" id="ab-grid">
+    <div class="card">
+      <svg viewBox="0 0 200 110" data-part="refl" role="img" aria-label="Reflexion: Schallwellen treffen auf eine Wand und laufen zurück"><rect x="160" y="10" width="14" height="90" fill="var(--wall)"/><path d="M30 30 L150 55" stroke="var(--accent)" stroke-width="3" marker-end="url(#pfA)"/><path d="M152 58 L40 88" stroke="var(--blue)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#pfB)"/><defs><marker id="pfA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--accent)"/></marker><marker id="pfB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--blue)"/></marker></defs><text x="10" y="20" font-size="12">Schall</text><text x="40" y="106" font-size="12">Echo</text></svg>
+      <h4>🪞 Reflexion</h4><p>Harte, glatte Flächen werfen Schall zurück. Kommt er deutlich später zurück, hörst du ein <strong>Echo</strong>. In großen Räumen entsteht <strong>Nachhall</strong>.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 110" data-part="beug" role="img" aria-label="Beugung: Schallwellen laufen durch eine Türöffnung und breiten sich dahinter nach allen Seiten aus"><rect x="90" y="0" width="12" height="40" fill="var(--wall)"/><rect x="90" y="70" width="12" height="40" fill="var(--wall)"/><path d="M30 20 v70 M50 20 v70 M70 20 v70" stroke="var(--accent)" stroke-width="2.5" fill="none"/><path d="M114 40 a16 16 0 0 1 0 30 M128 28 a30 30 0 0 1 0 54 M142 16 a44 44 0 0 1 0 78 M156 6 a58 58 0 0 1 0 98" stroke="var(--accent)" stroke-width="2.5" fill="none"/></svg>
+      <h4>↪️ Beugung</h4><p>Schall läuft um Ecken und Kanten und breitet sich hinter Öffnungen in alle Richtungen aus. Darum hörst du Musik aus dem Nebenzimmer. <strong>Tiefe Töne</strong> (große Wellenlänge) werden stärker gebeugt.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 110" data-part="inter" role="img" aria-label="Interferenz: zwei Wellen überlagern sich und löschen sich aus, weil Berg auf Tal trifft"><path d="M10 30 q15 -20 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M10 60 q15 20 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="var(--blue)" stroke-width="2.5"/><path d="M10 95 H190" stroke="var(--text)" stroke-width="2.5"/><text x="100" y="86" text-anchor="middle" font-size="11">Summe: Stille</text></svg>
+      <h4>〰️ Interferenz</h4><p>Treffen zwei Schallwellen aufeinander, überlagern sie sich. Berg auf Berg: <strong>lauter</strong>. Berg auf Tal: <strong>leiser</strong> bis Stille. Das nutzen Kopfhörer mit aktiver Geräuschunterdrückung.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 110" data-part="abs" role="img" aria-label="Absorption: Schallwellen laufen in eine weiche, poröse Schicht und werden immer schwächer"><rect x="110" y="10" width="60" height="90" fill="var(--ground)"/><g fill="var(--card)"><circle cx="122" cy="24" r="4"/><circle cx="150" cy="36" r="5"/><circle cx="132" cy="56" r="4"/><circle cx="158" cy="74" r="4"/><circle cx="124" cy="88" r="5"/></g><path d="M10 55 q8 -22 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M106 55 q6 -8 12 0 t12 0 t12 0 t12 0" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".6"/></svg>
+      <h4>🧽 Absorption</h4><p>Weiche, poröse Stoffe wie Vorhänge, Teppich oder Akustikplatten „schlucken“ Schall. Seine Energie wird in Wärme umgewandelt – allerdings nur in winzig wenig Wärme.</p>
+    </div>
+  </div>
+  <div class="info" id="ab-info" aria-live="polite"><span class="no-print">👆 Tippe auf eine der vier Skizzen.</span></div>
+
+  <h3>Interferenz ausprobieren</h3>
+  <div class="anim" id="if-box">
+    <div class="a-title">Zwei Wellen überlagern sich</div>
+    <svg viewBox="0 0 420 200" id="if-svg" role="img" aria-label="Zwei gleiche Wellen und darunter ihre Summe. Mit dem Schieber verschiebst du die zweite Welle."></svg>
+    <div class="ctl no-print"><label for="if-p">Verschiebung</label><input type="range" id="if-p" min="0" max="1" step="0.05" value="0"><output id="if-p-o"></output></div>
+    <p class="a-cap" id="if-out" aria-live="polite"></p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>Reflexion</strong>: Schall wird zurückgeworfen (Echo). <strong>Beugung</strong>: Schall läuft um Hindernisse herum. <strong>Interferenz</strong>: Wellen überlagern sich und verstärken oder schwächen sich. <strong>Absorption</strong>: Weiche Stoffe schlucken Schall.</div>
+
+  <h3>🎯 Übung: Welche Eigenschaft steckt dahinter?</h3>
+  <p class="no-print">Wähle für jede Situation die passende Eigenschaft. Nicht jede Antwort kommt vor. <span class="score" id="ae-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="ae" data-ue="table">
+    <tr><th>Situation</th><th>Eigenschaft</th></tr>
+    <tr><td>Nach frischem Schneefall ist es draußen auffallend still.</td><td data-a="Absorption"></td></tr>
+    <tr><td>Eine gewölbte Holzschale hinter der Bühne lenkt die Musik eines Orchesters zum Publikum.</td><td data-a="Reflexion"></td></tr>
+    <tr><td>Beim Open-Air versperrt dir eine dicke Litfaßsäule die Sicht auf die Band. Trotzdem kommt der Gesang bei dir an.</td><td data-a="Beugung"></td></tr>
+    <tr><td>Zwei Lautsprecher spielen denselben Ton. An manchen Stellen im Raum ist er kaum zu hören.</td><td data-a="Interferenz"></td></tr>
+    <tr><td>Ein Ultraschallgerät beim Arzt zeigt ein Bild vom Baby im Bauch.</td><td data-a="Reflexion"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="ae-check">Prüfen</button><button type="button" class="btn" id="ae-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 7 HOERBEREICH UND PEGEL ============ -->
+<section id="pegel">
+  <h2><span class="num">7</span> Hörbereich und Schallpegel</h2>
+  <h3>Infraschall – Hörschall – Ultraschall</h3>
+  <p>Der Mensch hört Töne von etwa <strong>16 Hz bis 20 000 Hz</strong>. Tiefer liegt <strong>Infraschall</strong>, höher <strong>Ultraschall</strong>. Beides ist für uns unhörbar, aber nützlich. Mehr zum Hörbereich von Mensch und Tieren steht auf der Seite <a href="../../biologie/ohr/#schall">Das Ohr</a>.</p>
+  <figure>
+    <svg viewBox="0 0 420 170" id="hb-svg" role="img" aria-label="Frequenzband von 1 Hz bis 1 Million Hz, logarithmisch: Infraschall unter 16 Hz, Hörschall 16 bis 20 000 Hz, Ultraschall darüber, mit Anwendungsbeispielen"></svg>
+    <figcaption>Logarithmische Achse: Jeder Strich ist zehnmal so viel wie der links daneben. Tippe auf einen Bereich.</figcaption>
+  </figure>
+  <div class="info" id="hb-info" aria-live="polite"><span class="no-print">👆 Tippe auf Infraschall, Hörschall oder Ultraschall.</span></div>
+
+  <h3>Der Schallpegel in Dezibel</h3>
+  <p>Wie stark Schall ist, gibt man als <strong>Schallpegel</strong> in <strong>Dezibel (dB)</strong> an. Gemessen wird er mit einem <strong>Schallpegelmesser</strong>: Ein Mikrofon wandelt den Schall in eine elektrische Spannung um, das Gerät rechnet daraus den Pegel. Meist zeigt es <strong>dB(A)</strong> an. Das „A“ heißt: Das Gerät bewertet die Frequenzen ungefähr so wie unser Ohr – sehr tiefe und sehr hohe Töne zählen weniger.</p>
+  <div class="two">
+    <figure style="margin:0">
+      <svg viewBox="0 0 300 330" id="db-svg" role="img" aria-label="Lärmpegel-Skala von 0 bis 130 Dezibel mit Alltagsbeispielen"></svg>
+      <figcaption>Tippe auf ein Beispiel. Gerundete Richtwerte – der Pegel hängt auch vom Abstand ab.</figcaption>
+    </figure>
+    <div>
+      <div class="info" id="db-info" aria-live="polite"><span class="no-print">👆 Tippe links auf ein Geräusch.</span></div>
+      <div class="box tipp"><strong class="label">🔢 Die Dezibel-Regeln</strong>
+        <strong>+10 dB</strong> = zehnmal so viel Schallleistung. Wir empfinden das etwa als <strong>doppelt so laut</strong>.<br>
+        <strong>+3 dB</strong> = doppelte Schallleistung, zum Beispiel <strong>zwei</strong> gleiche Rasenmäher statt einem.<br>
+        <strong>−6 dB</strong> = doppelter Abstand zu einer kleinen (punktförmigen) Schallquelle im Freien. Bei einer langen Straße sind es nur etwa −3 dB.</div>
+    </div>
+  </div>
+  <div class="anim" id="pr-box">
+    <div class="a-title">Rechner: Wie laut wird es?</div>
+    <p style="margin:.2rem 0">Eine kleine Schallquelle im Freien erzeugt in 1 m Abstand einen Pegel von 80 dB.</p>
+    <div class="ctl"><label for="pr-n">Zahl der Quellen</label><input type="range" id="pr-n" min="1" max="10" step="1" value="1"><output id="pr-n-o"></output></div>
+    <div class="ctl"><label for="pr-r">Abstand</label><input type="range" id="pr-r" min="0" max="5" step="1" value="0"><output id="pr-r-o"></output></div>
+    <svg viewBox="0 0 420 60" id="pr-svg" role="img" aria-label="Balken: Schallpegel auf einer Skala von 0 bis 130 dB"></svg>
+    <p class="a-cap" id="pr-out" aria-live="polite"></p>
+  </div>
+  <div class="box achtung"><strong class="label">⚠ Dezibel addiert man nicht einfach</strong>Zwei Lautsprecher mit je 80 dB ergeben zusammen <strong>nicht 160 dB</strong>, sondern nur etwa <strong>83 dB</strong>. Die dB-Skala ist so gebaut, dass jede Stufe von 10 dB einer Verzehnfachung entspricht.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Hörbereich: etwa 16 Hz bis 20 000 Hz, darunter Infraschall, darüber Ultraschall. Der <strong>Schallpegel</strong> wird in <strong>dB</strong> gemessen: +10 dB bedeutet zehnfache Schallleistung und wirkt etwa doppelt so laut, doppelte Leistung bringt nur +3 dB.</div>
+
+  <h3>🎯 Übung: Hörbar oder nicht?</h3>
+  <p class="no-print">Ordne jede Frequenz ein. <span class="score" id="hb-score" aria-live="polite"></span></p>
+  <div id="hb" data-ue="choice">
+    <div class="sort-item" data-answer="Hörschall" data-labels="Infraschall|Hörschall|Ultraschall"><p>ein Pfeifton mit 12 000 Hz</p><div class="sort-btns no-print"></div><div class="sol">12 000 Hz liegt zwischen 16 Hz und 20 000 Hz – hörbar.</div></div>
+    <div class="sort-item" data-answer="Infraschall" data-labels="Infraschall|Hörschall|Ultraschall"><p>ein langsames Wummern mit 2 Hz</p><div class="sort-btns no-print"></div><div class="sol">2 Hz liegt unter 16 Hz.</div></div>
+    <div class="sort-item" data-answer="Ultraschall" data-labels="Infraschall|Hörschall|Ultraschall"><p>ein Messsignal mit 40 000 Hz</p><div class="sort-btns no-print"></div><div class="sol">40 000 Hz liegt über 20 000 Hz.</div></div>
+    <div class="sort-item" data-answer="Hörschall" data-labels="Infraschall|Hörschall|Ultraschall"><p>der Kammerton a mit 440 Hz</p><div class="sort-btns no-print"></div><div class="sol">440 Hz ist gut hörbar – nach ihm stimmt man Instrumente.</div></div>
+    <div class="sort-item" data-answer="Ultraschall" data-labels="Infraschall|Hörschall|Ultraschall"><p>ein Prüfton mit 25 000 Hz</p><div class="sort-btns no-print"></div><div class="sol">25 000 Hz liegt über 20 000 Hz.</div></div>
+    <div class="sort-item" data-answer="Infraschall" data-labels="Infraschall|Hörschall|Ultraschall"><p>ein Brummen mit 8 Hz</p><div class="sort-btns no-print"></div><div class="sol">8 Hz liegt unter 16 Hz.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Rechnen mit Dezibel</h3>
+  <p class="no-print">Wähle die passenden Werte. <span class="score" id="pg-score" aria-live="polite"></span></p>
+  <p class="gap fill" id="pg" data-ue="gap">
+    Ein Laubbläser erzeugt 90 dB. Neben ihm startet ein zweiter desselben Typs. Nun liest man etwa <span data-a="93 dB" data-opts="93 dB|96 dB|180 dB"></span> ab.
+    Steigt der Pegel von 50 dB auf 60 dB, ist die Schallleistung <span data-a="zehnmal" data-opts="doppelt|zehnmal|hundertmal"></span> so groß.
+    Für unsere Ohren klingt er jetzt ungefähr <span data-a="doppelt so laut" data-opts="doppelt so laut|zehnmal so laut|genauso laut"></span>.
+    Auf einer Wiese brummt eine Pumpe. Du stehst 5 m entfernt und gehst auf 10 m zurück. Das Messgerät zeigt nun etwa <span data-a="6 dB" data-opts="3 dB|6 dB|10 dB"></span> weniger an.
+  </p>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="pg-check">Prüfen</button><button type="button" class="btn" id="pg-solve">Lösung zeigen</button></div>
+</section>
+
+<!-- ============ 8 LAERM ============ -->
+<section id="laerm">
+  <h2><span class="num">8</span> Lärm, Lärmschutz und Lärmkarte</h2>
+  <p><strong>Lärm</strong> ist Schall, der stört, belästigt oder schadet. Ob Schall Lärm ist, hängt nicht nur vom Pegel ab: Die Musik, die du selbst hörst, stört vielleicht die Nachbarn. Wie Lärm das Gehör und den Körper schädigt, steht auf der Seite <a href="../../biologie/ohr/#laerm">Das Ohr – Viel Lärm macht krank</a>. Hier geht es darum, wie man Lärm <strong>physikalisch</strong> verringert.</p>
+  <h3>Drei Ansatzpunkte</h3>
+  <div class="grid">
+    <div class="card"><h4>🚗 An der Quelle</h4><p>Den Schall gar nicht erst entstehen lassen: leisere Fahrzeuge und Maschinen, eine leisere Fahrbahn, weniger oder langsamerer Verkehr.</p></div>
+    <div class="card"><h4>🧱 Auf dem Ausbreitungsweg</h4><p>Den Schall unterwegs aufhalten: Hindernisse zwischen Quelle und Menschen, mehr Abstand. Hier helfen <strong>Reflexion</strong> und <strong>Absorption</strong>.</p></div>
+    <div class="card"><h4>🏠 Beim Empfänger</h4><p>Die Menschen selbst schützen: am Gebäude, in der Wohnung oder direkt am Ohr.</p></div>
+  </div>
+
+  <h3>Wie wirkt eine Lärmschutzwand?</h3>
+  <div class="anim" id="lw-box">
+    <div class="a-title">Skizze: Straße – Wand – Haus</div>
+    <svg viewBox="0 0 420 250" id="wand-svg" role="img" aria-label="Querschnitt: links die Straße mit einem Auto, in der Mitte eine Lärmschutzwand, rechts ein Haus mit drei Fenstern. Hinter der Wand liegt ein Schallschatten."></svg>
+    <div class="ctl no-print"><label for="wand-h">Wandhöhe</label><input type="range" id="wand-h" min="0" max="6" step="0.5" value="2"><output id="wand-h-o"></output></div>
+    <p class="a-cap" id="wand-out" aria-live="polite"></p>
+  </div>
+  <p class="gg">Skizze nicht maßstäblich: Straße bei 0 m, Wand 10 m entfernt, Hauswand 30 m entfernt, Schallquelle 0,5 m über der Fahrbahn.</p>
+  <p>Hinter der Wand entsteht ein <strong>Schallschatten</strong>: Dort kommt kein Schall auf direktem Weg an. Ganz still ist es trotzdem nicht, denn an der Oberkante wird der Schall <strong>gebeugt</strong> und gelangt auch in den Schatten. Darum gilt: je <strong>höher</strong> die Wand und je <strong>näher</strong> an der Straße oder am Haus, desto besser. Oberen Stockwerken hilft eine niedrige Wand kaum. Verdeckt die Wand gerade die Sicht auf die Schallquelle, sinkt der Pegel um etwa 5 dB. Ragt sie 1 m darüber hinaus, sind es rund 10 dB.</p>
+
+  <h3>Grenzen für Lärm</h3>
+  <p>Wie laut es draußen vor dem Fenster werden darf, regeln Gesetze und Verordnungen. Für Lärm von Fabriken und Gewerbe gilt die <strong>TA Lärm</strong>. Sie legt Richtwerte fest – nachts (22 bis 6 Uhr) sind sie strenger:</p>
+  <div class="table-wrap">
+  <table class="tbl-small" id="ta-tab" style="max-width:34rem">
+    <tr><th>Gebiet</th><th>tags</th><th>nachts</th></tr>
+    <tr><td>Kurgebiet, Krankenhaus, Pflegeheim</td><td class="r">45 dB(A)</td><td class="r">35 dB(A)</td></tr>
+    <tr><td>reines Wohngebiet</td><td class="r">50 dB(A)</td><td class="r">35 dB(A)</td></tr>
+    <tr><td>allgemeines Wohngebiet, Kleinsiedlungsgebiet</td><td class="r">55 dB(A)</td><td class="r">40 dB(A)</td></tr>
+    <tr><td>Dorf-, Misch- und Kerngebiet</td><td class="r">60 dB(A)</td><td class="r">45 dB(A)</td></tr>
+    <tr><td>Gewerbegebiet</td><td class="r">65 dB(A)</td><td class="r">50 dB(A)</td></tr>
+  </table>
+  </div>
+  <p class="gg">Immissionsrichtwerte außerhalb von Gebäuden nach TA Lärm, Nr. 6.1 (Auszug, Stand: Dezember 2026). Für Straßen und Schienen gelten eigene Regeln.</p>
+
+  <h3>Die Lärmkarte</h3>
+  <p>Für große Städte, Hauptstraßen, Bahnstrecken und Flughäfen gibt es in der EU <strong>Lärmkarten</strong>, die mindestens alle fünf Jahre überprüft werden. Farben zeigen, wie laut es im Mittel über den ganzen Tag ist (<strong>L<sub>DEN</sub></strong>, Tag-Abend-Nacht-Pegel). Daraus planen die Gemeinden, wo sie zuerst etwas gegen den Lärm tun.</p>
+  <figure>
+    <svg viewBox="0 0 420 260" id="lk-svg" role="img" aria-label="Beispiel-Lärmkarte einer Hauptstraße mit farbigen Bändern für die Pegelklassen und fünf markierten Orten. Auf einem Teil der Nordseite steht eine Lärmschutzwand."></svg>
+    <figcaption>Beispiel-Lärmkarte (ausgedacht). Tippe auf einen Ort.</figcaption>
+  </figure>
+  <div class="legend" id="lk-legend"></div>
+  <div class="info" id="lk-info" aria-live="polite"><span class="no-print">👆 Tippe in der Karte auf einen Ort.</span></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Lärm verringert man <strong>an der Quelle</strong>, <strong>auf dem Ausbreitungsweg</strong> oder <strong>beim Empfänger</strong>. Eine Lärmschutzwand wirft einen Schallschatten, Beugung an der Kante lässt aber etwas Schall hindurch. Lärmkarten zeigen in Farben, wo es wie laut ist.</div>
+
+  <h3>🎯 Übung: Wo setzt die Maßnahme an?</h3>
+  <p class="no-print">Wähle den Ansatzpunkt. <span class="score" id="lm-score" aria-live="polite"></span></p>
+  <div id="lm" data-ue="choice">
+    <div class="sort-item" data-answer="auf dem Weg" data-labels="an der Quelle|auf dem Weg|beim Empfänger"><p>Eine neue Siedlung entsteht nicht direkt an der Landstraße, sondern 300 m davon entfernt.</p><div class="sort-btns no-print"></div><div class="sol">Auf der längeren Strecke nimmt der Pegel ab – auf dem Ausbreitungsweg.</div></div>
+    <div class="sort-item" data-answer="an der Quelle" data-labels="an der Quelle|auf dem Weg|beim Empfänger"><p>Die Glascontainer bekommen innen Gummimatten, damit die Flaschen nicht mehr so scheppern.</p><div class="sort-btns no-print"></div><div class="sol">Beim Einwerfen entsteht weniger Schall – an der Quelle.</div></div>
+    <div class="sort-item" data-answer="beim Empfänger" data-labels="an der Quelle|auf dem Weg|beim Empfänger"><p>Die Familie lässt Schallschutzfenster einbauen.</p><div class="sort-btns no-print"></div><div class="sol">Die Fenster schützen die Menschen im Haus – beim Empfänger.</div></div>
+    <div class="sort-item" data-answer="an der Quelle" data-labels="an der Quelle|auf dem Weg|beim Empfänger"><p>Die Straßenbahn bekommt neue Räder, die in den Kurven nicht mehr quietschen.</p><div class="sort-btns no-print"></div><div class="sol">Das Quietschen entsteht gar nicht erst – an der Quelle.</div></div>
+    <div class="sort-item" data-answer="beim Empfänger" data-labels="an der Quelle|auf dem Weg|beim Empfänger"><p>Arbeiter am Presslufthammer tragen Kapselgehörschutz.</p><div class="sort-btns no-print"></div><div class="sol">Der Gehörschutz sitzt am Ohr – beim Empfänger.</div></div>
+    <div class="sort-item" data-answer="auf dem Weg" data-labels="an der Quelle|auf dem Weg|beim Empfänger"><p>Zwischen Bahnlinie und Siedlung wird ein bepflanzter Erdwall aufgeschüttet.</p><div class="sort-btns no-print"></div><div class="sol">Der Wall hält den Schall unterwegs auf – auf dem Ausbreitungsweg.</div></div>
+    <div class="sort-item" data-answer="an der Quelle" data-labels="an der Quelle|auf dem Weg|beim Empfänger"><p>Der Hausmeister ersetzt den Benzin-Laubbläser durch einen Besen.</p><div class="sort-btns no-print"></div><div class="sol">Der laute Motor läuft gar nicht mehr – an der Quelle.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Die Lärmkarte lesen</h3>
+  <p class="no-print">Lies in der Beispiel-Lärmkarte ab, in welcher Pegelklasse der Ort liegt. Nicht jede Antwort kommt vor. <span class="score" id="lk-score" aria-live="polite"></span></p>
+  <div class="table-wrap">
+  <table class="fill narrow" id="lk" data-ue="table">
+    <tr><th>Ort</th><th>Pegelklasse L<sub>DEN</sub></th></tr>
+    <tr><td>Schule</td><td data-a="55–60 dB"></td></tr>
+    <tr><td>Haus A</td><td data-a="70–75 dB"></td></tr>
+    <tr><td>Park</td><td data-a="unter 55 dB"></td></tr>
+    <tr><td>Haus B (hinter der Wand)</td><td data-a="65–70 dB"></td></tr>
+    <tr><td>Spielplatz</td><td data-a="60–65 dB"></td></tr>
+  </table>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="lk-check">Prüfen</button><button type="button" class="btn" id="lk-solve">Lösung zeigen</button></div>
+
+  <div class="keep-print">
+  <h3>🎯 Übung: Eine Lärmkarte erstellen</h3>
+  <p>An zwölf Stellen neben einer Straße wurde der Pegel L<sub>DEN</sub> bestimmt (ausgedachte Werte). Mache daraus eine Lärmkarte: Jedes Feld bekommt die Farbe seiner Pegelklasse.</p>
+  <p class="no-print">Wähle eine Pegelklasse und tippe dann auf alle Felder, die dazu gehören. <span class="score" id="lkm-score" aria-live="polite"></span></p>
+  <div id="lkm" data-ue="map">
+    <div class="lkm-pal no-print" id="lkm-pal" role="group" aria-label="Pegelklasse wählen"></div>
+    <div class="lkm-grid">
+      <button type="button" class="lkm-cell" data-id="A1" data-db="61"><span>A1<br><b>61 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="B1" data-db="62"><span>B1<br><b>62 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="C1" data-db="53"><span>C1<br><b>53 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="D1" data-db="52"><span>D1<br><b>52 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="A2" data-db="66"><span>A2<br><b>66 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="B2" data-db="67"><span>B2<br><b>67 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="C2" data-db="58"><span>C2<br><b>58 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="D2" data-db="57"><span>D2<br><b>57 dB</b></span></button>
+      <div></div><div></div><div class="lkm-gar">Lagerhalle</div>
+      <button type="button" class="lkm-cell" data-id="A3" data-db="73"><span>A3<br><b>73 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="B3" data-db="72"><span>B3<br><b>72 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="C3" data-db="74"><span>C3<br><b>74 dB</b></span></button>
+      <button type="button" class="lkm-cell" data-id="D3" data-db="71"><span>D3<br><b>71 dB</b></span></button>
+      <div class="lkm-road">Straße</div>
+    </div>
+    <details><summary>Die Felder C2 und D2 sind leiser als A2 und B2, obwohl alle gleich weit von der Straße entfernt sind. Erkläre.</summary><div class="loesung">Zwischen C2, D2 und der Straße steht eine lange Lagerhalle. Sie versperrt dem Schall den direkten Weg (Schallschatten).</div></details>
+    <details><summary>Die Gemeinde will eine Bank zum Ausruhen aufstellen. Welches Feld schlägst du vor? Begründe.</summary><div class="loesung">C1 oder D1: Dort ist es mit unter 55 dB am leisesten – weit von der Straße und hinter der Lagerhalle.</div></details>
+  </div>
+  <div class="btnrow no-print"><button type="button" class="btn primary" id="lkm-check">Prüfen</button><button type="button" class="btn" id="lkm-solve">Lösung zeigen</button></div>
+  </div>
+</section>
+
+<!-- ============ TEST-TRAINING ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Test-Training: Schall</h2>
+  <p>Antworte erst selbst auf Papier, dann klappe die Lösung auf.</p>
+
+  <details><summary>1. Beschreibe, wie ein Lautsprecher Schall erzeugt und wie der Schall zu deinem Ohr gelangt.</summary>
+    <div class="loesung">Wechselstrom fließt durch die Spule, sie wird im Takt des Stroms vom Magneten angezogen und abgestoßen. Die Membran schwingt mit und stößt die Luftteilchen an. Diese geben die Schwingung von Teilchen zu Teilchen weiter: Eine <strong>Längswelle</strong> aus Verdichtungen und Verdünnungen läuft mit etwa 340 m/s bis zum Ohr. Die Luftteilchen selbst bleiben an ihrem Platz.</div></details>
+
+  <details><summary>2. Ein Ton hat die Frequenz 850 Hz. Berechne seine Wellenlänge in Luft (c = 340 m/s).</summary>
+    <div class="loesung">λ = c : f = 340 m/s : 850 Hz = <strong>0,4 m</strong>.</div></details>
+
+  <details><summary>3. In einem Science-Fiction-Film explodiert ein Raumschiff mit lautem Knall. Nimm Stellung.</summary>
+    <div class="loesung">Physikalisch falsch: Im Weltall herrscht nahezu Vakuum. Es gibt keine Teilchen, die die Schwingung weitergeben könnten. Schall braucht einen Stoff – die Explosion wäre <strong>lautlos</strong>.</div></details>
+
+  <details><summary>4. Ein Echolot empfängt das Echo nach 0,8 s. Berechne die Wassertiefe (c = 1500 m/s).</summary>
+    <div class="loesung">Hin- und Rückweg: s = c · t = 1500 m/s · 0,8 s = 1200 m. Die Tiefe ist die Hälfte: <strong>600 m</strong>.</div></details>
+
+  <details><summary>5. Zwei baugleiche Kompressoren laufen nebeneinander. Jeder für sich wird mit 75 dB gemessen. Mia erwartet 150 dB am Messgerät. Nimm Stellung.</summary>
+    <div class="loesung">Mia hat nicht recht. Zwei gleiche Quellen haben die <strong>doppelte Schallleistung</strong>, das sind nur etwa <strong>3 dB mehr</strong>: zusammen rund <strong>78 dB</strong>. Dezibel addiert man nicht einfach.</div></details>
+
+  <details><summary>6. An einer Hauptstraße soll etwas gegen Lärm getan werden. Vergleiche eine Lärmschutzwand mit Tempo 30 nach Wirkung, Kosten und Nebenwirkungen.</summary>
+    <div class="loesung">Die <strong>Lärmschutzwand</strong> wirkt auf dem Ausbreitungsweg und kann den Pegel dahinter deutlich senken, vor allem in den unteren Stockwerken. Sie ist teuer, braucht Platz, und obere Stockwerke profitieren wenig. <strong>Tempo 30</strong> wirkt an der Quelle, kostet wenig (Schilder) und hilft allen Anwohnern gleich, senkt den Pegel aber nur um wenige dB, und Autofahrer brauchen länger. Eine begründete Entscheidung nennt mindestens zwei Kriterien.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Amplitude, Periodendauer und Frequenz erklären und aus einem Oszilloskopbild ablesen.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit f = 1 / T rechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann erzwungene Schwingung und Resonanz an Beispielen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Aufbau eines Lautsprechers und anderer Schallquellen beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann Schall als Längswelle mit Verdichtungen und Verdünnungen beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit c = λ · f rechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Schallgeschwindigkeit in Luft, Wasser und Stahl und kann Echo-Aufgaben lösen.</label></li>
+    <li><label><input type="checkbox"> Ich kann Reflexion, Beugung, Interferenz und Absorption an Beispielen erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kenne den Hörbereich und kann Infra- und Ultraschall unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kann Schallpegel in dB deuten und weiß, was +3 dB und +10 dB bedeuten.</label></li>
+    <li><label><input type="checkbox"> Ich kann Lärmschutzmaßnahmen nach Quelle, Weg und Empfänger ordnen und vergleichen.</label></li>
+    <li><label><input type="checkbox"> Ich kann eine Lärmkarte erstellen, lesen und Schlussfolgerungen ziehen.</label></li>
+    <li><label><input type="checkbox"> Ich kann die Entwicklung der Schallaufzeichnung nach Kriterien beurteilen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen-liste">
+  <h2><span class="num">📚</span> Quellen</h2>
+  <p class="gg">Abgerufen am 13.12.2026. Erklärungen vereinfacht formuliert. Rechner, Lärmkarte und Messbilder arbeiten mit Beispielwerten.</p>
+  <ul class="quellen" id="quellen-ul">
+    <li>Fachlehrplan Sekundarschule Physik Sachsen-Anhalt, Stand 01.08.2019, Kompetenzschwerpunkt „Eigenschaften der Schallausbreitung nutzen“ (Schuljahrgänge 9/10, S. 22): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_physik_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>PTB, Kohlrausch Praktische Physik, Tabellen zur Akustik (Schallgeschwindigkeiten): <a href="https://www.ptb.de/cms/fileadmin/internet/publikationen/buecher/Kohlrausch/Tabellen/Kohlrausch_3_Tabellen_und_Diagramme_Akustik.pdf">ptb.de</a></li>
+    <li>Umweltbundesamt, Grundlagen der Akustik (Hörbereich, Dezibel, Abstand): <a href="https://www.umweltbundesamt.de/themen/verkehr-laerm/verbraucherservice-laerm/grundlagen-der-akustik">umweltbundesamt.de</a></li>
+    <li>Bayerisches Landesamt für Umwelt, Pegelbereiche charakteristischer Geräusche: <a href="https://www.lfu.bayern.de/laerm/laerm_allgemein/foliensammlung/allgemein/doc/a122.pdf">lfu.bayern.de</a></li>
+    <li>Regierungspräsidium Gießen, Merkblatt „Wahrnehmung von Lärm“, Stand Oktober 2010 (Beispiele Flüstern 30 dB und Rammmaschine 120 dB): <a href="https://rp-kassel.hessen.de/sites/rp-kassel.hessen.de/files/2022-06/merkblatt_gehoerschutz_10_2010.pdf">rp-kassel.hessen.de</a></li>
+    <li>Umweltbundesamt, TEXTE 33/2015 (Lärmminderung durch Tempo 30): <a href="https://www.umweltbundesamt.de/system/files/medien/378/publikationen/texte_33_2015_tune_url_0.pdf">umweltbundesamt.de</a></li>
+    <li>TA Lärm, Nr. 6.1 (Immissionsrichtwerte): <a href="https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_26081998_IG19980826.htm">verwaltungsvorschriften-im-internet.de</a></li>
+    <li>Lärm- und Vibrations-Arbeitsschutzverordnung, §§ 6 und 8 (Gehörschutz): <a href="https://www.gesetze-im-internet.de/l_rmvibrationsarbschv/__6.html">gesetze-im-internet.de</a></li>
+    <li>Bundes-Immissionsschutzgesetz, § 47c (Lärmkarten): <a href="https://www.gesetze-im-internet.de/bimschg/__47c.html">gesetze-im-internet.de</a></li>
+    <li>J. Costas, P. Vonderau, Vergütung im deutschen Markt für Musikstreaming, Abschlussbericht 2025: <a href="https://kulturstaatsminister.de/fileadmin/user_upload/Downloads/Pressemitteilungen/2025-02-10-streaming-studie.pdf">kulturstaatsminister.de</a></li>
+    <li>Bundesamt für Umwelt (Schweiz), Lärmschutzwände: <a href="https://www.bafu.admin.ch/de/laermschutzwaende">bafu.admin.ch</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Physik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function de(x, d) { // number -> German string with up to d decimals
+    var s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s.replace(".", ",");
+  }
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var x = parseFloat(String(v).trim().replace(",", ".")); return isFinite(x) ? x : NaN; }
+  var TAU = 2 * Math.PI;
+  function lkmClass(c) { var v = +c.dataset.db; return v < 55 ? 0 : Math.min(5, Math.floor((v - 55) / 5) + 1); }
+
+  // ---------- Generic: choice buttons (sort / true-false) ----------
+  function choice(container, scoreEl) {
+    var items = container.querySelectorAll(".sort-item");
+    function upd() {
+      if (!scoreEl) return;
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      scoreEl.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = it.querySelector(".sort-btns");
+      it.dataset.labels.split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  // ---------- Generic: select fill-in (table cells, inline gaps) ----------
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function selectFill(root, optsFor, scoreEl, checkBtn, solveBtn) {
+    var cells = Array.prototype.slice.call(root.querySelectorAll("[data-a]"));
+    cells.forEach(function (c) {
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Auswahl");
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "– wählen –"; sel.appendChild(o0);
+      optsFor(c).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.a;
+      c.appendChild(sel); c.appendChild(ans);
+      sel.addEventListener("change", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) { var ok = c.querySelector("select").value === c.dataset.a; c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++; });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+
+  // ---------- Generic: numeric fill-in ----------
+  function numFill(root, scoreEl, checkBtn, solveBtn) {
+    var cells = root.querySelectorAll("td[data-num]");
+    cells.forEach(function (c) {
+      var ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "→ " + c.dataset.num.replace(".", ",");
+      c.appendChild(ans);
+      c.querySelector("input").addEventListener("input", function () { c.classList.remove("ok", "bad"); });
+    });
+    checkBtn.addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) {
+        var v = num(c.querySelector("input").value), a = parseFloat(c.dataset.num);
+        var ok = isFinite(v) && Math.abs(v - a) <= Math.abs(a) * 0.01;
+        c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++;
+      });
+      scoreEl.textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    solveBtn.addEventListener("click", function () { root.classList.add("solved"); });
+  }
+
+  // shared option lists of the table exercises (more options than needed: at least one distractor each)
+  var TABLE_OPTS = {
+    sq: ["Saite", "Luftsäule", "Membran", "Stimmbänder", "Metallzinken", "Holzstab"],
+    ae: ["Reflexion", "Beugung", "Interferenz", "Absorption", "Resonanz", "Verdichtung"],
+    lk: ["unter 55 dB", "55–60 dB", "60–65 dB", "65–70 dB", "70–75 dB", "über 75 dB"]
+  };
+  var LK_NAMES = ["unter 55 dB", "55–60 dB", "60–65 dB", "65–70 dB", "70–75 dB", "über 75 dB"];
+  var EX = Array.prototype.slice.call(document.querySelectorAll("[data-ue]"));
+  EX.forEach(function (root) {
+    var id = root.id, k = root.dataset.ue;
+    if (k === "choice") choice(root, $(id + "-score"));
+    else if (k === "gap") selectFill(root, function (c) { return shuffle(c.dataset.opts.split("|")); }, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "table") selectFill(root, function () { return TABLE_OPTS[id].slice(); }, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+    else if (k === "num") numFill(root, $(id + "-score"), $(id + "-check"), $(id + "-solve"));
+  });
+
+  // ---------- Print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  (function () {
+    var byNum = function (a, b) { return a.localeCompare(b, "de", { numeric: true }); };
+    function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function host(root) { return root.parentNode.classList.contains("table-wrap") ? root.parentNode : root; }
+    // in front of the exercise; inside .table-wrap so that hint, options and table stay on one printed page
+    function lead(root, node) { var h = host(root); if (h !== root) h.insertBefore(node, root); else h.parentNode.insertBefore(node, h); }
+    function hint(root, text) { lead(root, mk("p", "print-only", "<em>" + text + "</em>")); }
+    function sammel(root, parts, id) {
+      var h = host(root), p = mk("p", "print-only sol-sammel", "<strong>Lösungen:</strong> " + parts.map(esc).join("; "));
+      if (id) p.id = id;
+      var anchor = h.nextElementSibling && h.nextElementSibling.classList.contains("btnrow") ? h.nextElementSibling : h;
+      anchor.parentNode.insertBefore(p, anchor.nextSibling);
+      return p;
+    }
+    EX.forEach(function (root) {
+      var id = root.id, k = root.dataset.ue, parts = [];
+      if (k === "choice") {
+        root.querySelectorAll(".sort-item").forEach(function (it, i) {
+          it.querySelector("p").insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + it.dataset.answer);
+        });
+        hint(root, root.querySelector(".sort-item").dataset.labels === "richtig|falsch" ? "Richtig oder falsch? Kreuze an." : "Kreuze die passende Antwort an.");
+      } else if (k === "gap") {
+        root.querySelectorAll("[data-a]").forEach(function (c, i) {
+          c.insertAdjacentHTML("afterbegin", '<b class="print-only">(' + (i + 1) + ') </b><span class="gap-line"></span>' +
+            '<span class="print-only gap-opts"> (' + c.dataset.opts.split("|").sort(byNum).map(esc).join(" / ") + ')</span>');
+          parts.push("(" + (i + 1) + ") " + c.dataset.a);
+        });
+        hint(root, "Schreibe in jede Lücke eines der Wörter in Klammern.");
+      } else if (k === "table") {
+        root.querySelectorAll("[data-a]").forEach(function (c, i) {
+          c.insertAdjacentHTML("beforeend", '<span class="gap-line"></span>');
+          c.parentNode.firstElementChild.insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + c.dataset.a);
+        });
+        lead(root, mk("div", "print-only opt-liste", "<em>Schreibe die passende Antwort auf die Linie. Zur Auswahl:</em><ul>" +
+          TABLE_OPTS[id].map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>"));
+      } else if (k === "num") {
+        Array.prototype.slice.call(root.querySelectorAll("tr")).filter(function (r) { return r.querySelector("td[data-num]"); }).forEach(function (r, i) {
+          r.firstElementChild.insertAdjacentHTML("afterbegin", '<b class="print-only">' + (i + 1) + '. </b>');
+          parts.push((i + 1) + ". " + r.querySelector("td[data-num]").dataset.num.replace(".", ","));
+        });
+        hint(root, "Trage die Ergebnisse in die Kästchen ein.");
+      } else if (k === "map") {
+        var byClass = {};
+        root.querySelectorAll(".lkm-cell").forEach(function (c) {
+          var n = lkmClass(c);
+          (byClass[n] = byClass[n] || []).push(c.dataset.id);
+          c.insertAdjacentHTML("beforeend", '<span class="gap-line"></span>');
+        });
+        Object.keys(byClass).sort().forEach(function (n) { parts.push(LK_NAMES[n] + ": " + byClass[n].join(", ")); });
+        root.querySelectorAll("details").forEach(function (d, i) {
+          parts.push("Frage " + (i + 1) + ": " + d.querySelector(".loesung").textContent);
+          var w = mk("div", "print-only schreib", "<i></i><i></i>"); d.appendChild(w);
+        });
+        hint(root, "Male jedes Feld an oder schreibe die Nummer seiner Klasse auf die Linie: " +
+          LK_NAMES.map(function (n, i) { return (i + 1) + " = " + n; }).join(", ") + ". Beantworte dann die Fragen.");
+      } else if (k === "open") {
+        var box = mk("div", "print-only sol-sammel lang", "<strong>Lösungen (Musterlösung):</strong>" + root.querySelector(".loesung").innerHTML);
+        box.id = id + "-loes";
+        root.parentNode.insertBefore(box, root.nextSibling);
+        return;
+      }
+      sammel(root, parts, id + "-loes");
+    });
+    // test training: write lines under each question, all worked solutions at the end of the section
+    var dets = Array.prototype.slice.call(document.querySelectorAll("#uebungen details")), lines = [];
+    dets.forEach(function (d, i) {
+      var lo = d.querySelector(".loesung"), n = Math.min(6, Math.max(2, Math.ceil(lo.textContent.length / 110) + 1)), w = mk("div", "print-only schreib");
+      for (var k = 0; k < n; k++) w.appendChild(document.createElement("i"));
+      d.appendChild(w);
+      var m = d.querySelector("summary").textContent.match(/^(\d+)\./);
+      lines.push("<div><b>" + (m ? m[1] : i + 1) + ".</b> " + lo.innerHTML + "</div>");
+    });
+    dets[0].parentNode.insertBefore(mk("p", "print-only", "<em>Antworte auf den Linien. Die Lösungen stehen am Ende des Abschnitts.</em>"), dets[0]);
+    var last = dets[dets.length - 1];
+    var ueSol = mk("div", "print-only sol-sammel lang", "<strong>Lösungen:</strong>" + lines.join("")); ueSol.id = "uebungen-loes";
+    last.parentNode.insertBefore(ueSol, last.nextSibling);
+  })();
+
+  // ---------- Click infos on SVG parts ----------
+  function partInfo(svg, out, texts) {
+    svg.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-part]");
+      while (g && !texts[g.dataset.part]) g = g.parentElement && g.parentElement.closest("[data-part]");
+      if (!g) return;
+      out.innerHTML = texts[g.dataset.part];
+    });
+  }
+  partInfo($("ls-svg"), $("ls-info"), {
+    magnet: "<b>Dauermagnet:</b> Er erzeugt ein starkes Magnetfeld genau dort, wo die Spule sitzt.",
+    spule: "<b>Schwingspule:</b> Durch sie fließt Wechselstrom. Sie wird zum Elektromagneten und wird im Takt des Stroms angezogen und abgestoßen – hunderte Male pro Sekunde.",
+    membran: "<b>Membran:</b> leichter Kegel aus Papier oder Kunststoff. Sie ist mit der Spule verbunden, schwingt mit ihr und schiebt die Luft vor sich her.",
+    kabel: "<b>Zuleitung:</b> Der Verstärker liefert einen Wechselstrom, der genauso schwingt wie der Ton.",
+    luft: "<b>Schall:</b> Die Membran stößt die Luftteilchen an. Es entstehen Verdichtungen und Verdünnungen, die als Schallwelle wegwandern."
+  });
+  partInfo($("ab-grid"), $("ab-info"), {
+    refl: "<b>Reflexion:</b> Schall prallt von harten Flächen ab wie ein Ball von der Wand. Echolot und die Ortung der Fledermäuse beruhen darauf.",
+    beug: "<b>Beugung:</b> Hinter einer Öffnung oder Kante breitet sich der Schall auch seitlich aus. Schall hat Wellenlängen von Zentimetern bis Metern – darum läuft er gut um Ecken, Licht dagegen kaum.",
+    inter: "<b>Interferenz:</b> Zwei Wellen addieren sich. Treffen Berg und Tal aufeinander, heben sie sich auf. Kopfhörer mit Geräuschunterdrückung erzeugen dafür passenden Gegenschall.",
+    abs: "<b>Absorption:</b> In weichen, porösen Stoffen reiben die schwingenden Luftteilchen an den Fasern. Der Schall wird schwächer, die Energie wird zu Wärme."
+  });
+
+  // ---------- Animation helper: frame(t) is a pure function of t in [0,1] ----------
+  var allAnims = [];
+  function anim(id, cfg) {
+    var host = $(id);
+    var svg = host.querySelector("svg"), btn = host.querySelector(".a-btn"), rng = host.querySelector(".a-rng"), cap = host.querySelector(".a-cap");
+    var t = 0, running = false, last = 0, visible = !("IntersectionObserver" in window), started = false;
+    function show() { svg.innerHTML = cfg.frame(t); rng.value = Math.round(t * 1000); cap.textContent = cfg.text(t); }
+    function setBtn() {
+      btn.textContent = running ? "⏸" : t >= 1 ? "↻" : "▶";
+      btn.setAttribute("aria-label", running ? "Pause" : t >= 1 ? "Noch einmal" : "Start");
+    }
+    function step(ts) {
+      if (!running) return;
+      if (last) t = Math.min(1, t + (ts - last) / cfg.dauer);
+      last = ts; show();
+      if (t >= 1) { stop(); return; }
+      if (visible) requestAnimationFrame(step); else stop();
+    }
+    function start() { if (t >= 1) t = 0; running = true; last = 0; setBtn(); requestAnimationFrame(step); }
+    function stop() { running = false; setBtn(); }
+    btn.addEventListener("click", function () { if (running) stop(); else start(); });
+    rng.addEventListener("input", function () { stop(); t = rng.value / 1000; show(); setBtn(); });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (visible && !started && !reduce) { started = true; start(); }
+        });
+      }, { threshold: 0.4 }).observe(host);
+    }
+    if (reduce) t = 1;
+    show(); setBtn();
+    allAnims.push(function () { running = false; started = true; t = 1; show(); setBtn(); }); // no auto-restart after print
+    return { redraw: show };
+  }
+  // print: end frames and open worked solutions (closed <details> print only their summary)
+  function toEnd() { allAnims.forEach(function (f) { f(); }); document.querySelectorAll("#uebungen details, #lkm details").forEach(function (d) { d.open = true; }); }
+  window.addEventListener("beforeprint", toEnd);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onPrint = function (e) { if (e.matches) toEnd(); };
+    if (mq.addEventListener) mq.addEventListener("change", onPrint); else if (mq.addListener) mq.addListener(onPrint);
+  }
+
+  // ---------- 1 Oscilloscope: 10 ms on a 10 x 6 grid, 1 box = 1 ms; amplitude in boxes ----------
+  var OSZ = { x0: 160, y0: 24, b: 24 };
+  OSZ.yc = OSZ.y0 + 3 * OSZ.b;
+  function oszVal() { return { A: +$("osz-a").value, f: +$("osz-f").value }; }
+  function oszY(A, f, tau) { return OSZ.yc - A * OSZ.b * Math.sin(TAU * f * tau / 1000); } // tau in ms
+  var oszAnim = anim("anim-osz", {
+    dauer: 5000,
+    frame: function (t) {
+      var v = oszVal(), T = 1000 / v.f, tau = 10 * t, s = "", b = OSZ.b, x0 = OSZ.x0, y0 = OSZ.y0, yc = OSZ.yc;
+      // loudspeaker, membrane follows the trace (displacement to the right = trace up)
+      var dx = 7 * v.A / 3 * Math.sin(TAU * v.f * tau / 1000);
+      s += '<rect x="14" y="78" width="24" height="36" rx="3" fill="var(--grey)"/>';
+      s += '<path data-k="membran" d="M38 86 L' + (80 + dx).toFixed(1) + ' 50 L' + (80 + dx).toFixed(1) + ' 142 L38 106 Z" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2.5"/>';
+      s += '<path d="M98 78 q8 18 0 36 M112 68 q12 28 0 56" fill="none" stroke="var(--accent)" stroke-width="2" opacity="' + (0.25 + 0.25 * v.A) + '"/>';
+      s += '<text x="52" y="166" text-anchor="middle" font-size="12">Lautsprecher</text>';
+      // screen and grid
+      s += '<rect x="' + (x0 - 6) + '" y="' + (y0 - 6) + '" width="' + (10 * b + 12) + '" height="' + (6 * b + 12) + '" rx="8" fill="var(--screen)"/>';
+      for (var i = 0; i <= 10; i++) s += '<line x1="' + (x0 + i * b) + '" y1="' + y0 + '" x2="' + (x0 + i * b) + '" y2="' + (y0 + 6 * b) + '" stroke="var(--gridc)" stroke-width="1"/>';
+      for (var j = 0; j <= 6; j++) s += '<line x1="' + x0 + '" y1="' + (y0 + j * b) + '" x2="' + (x0 + 10 * b) + '" y2="' + (y0 + j * b) + '" stroke="var(--gridc)" stroke-width="' + (j === 3 ? 2 : 1) + '"/>';
+      // trace up to the current time
+      var pts = [];
+      for (var q = 0; q <= 1000; q++) { var tq = q / 100; if (tq > tau + 1e-9) break; pts.push((x0 + tq * b).toFixed(1) + "," + oszY(v.A, v.f, tq).toFixed(1)); }
+      if (pts.length > 1) s += '<polyline data-k="trace" points="' + pts.join(" ") + '" fill="none" stroke="var(--trace)" stroke-width="2.5"/>';
+      if (t < 1) s += '<circle cx="' + (x0 + tau * b).toFixed(1) + '" cy="' + oszY(v.A, v.f, tau).toFixed(1) + '" r="4" fill="var(--trace)"/>';
+      // end frame: amplitude arrow at the first crest, period bracket crest to crest below the screen
+      if (t >= 1) {
+        var xc = x0 + T / 4 * b, xc2 = xc + T * b, yt = yc - v.A * b;
+        s += '<g data-k="amp" data-y1="' + yc + '" data-y2="' + yt.toFixed(1) + '"><line x1="' + xc.toFixed(1) + '" y1="' + yc + '" x2="' + xc.toFixed(1) + '" y2="' + yt.toFixed(1) + '" stroke="var(--accent)" stroke-width="2.5"/>' +
+          '<path d="M' + (xc - 5).toFixed(1) + " " + (yt + 7).toFixed(1) + " L" + xc.toFixed(1) + " " + yt.toFixed(1) + " L" + (xc + 5).toFixed(1) + " " + (yt + 7).toFixed(1) + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' +
+          '<line x1="' + xc.toFixed(1) + '" y1="' + yt.toFixed(1) + '" x2="' + xc.toFixed(1) + '" y2="' + (y0 - 7) + '" stroke="var(--accent)" stroke-dasharray="3 3"/>' +
+          '<text data-k="amp-text" x="' + xc.toFixed(1) + '" y="13" text-anchor="middle" font-size="11" font-weight="700" class="acc">Amplitude</text></g>';
+        var yb = y0 + 6 * b + 12;
+        s += '<g data-k="periode" data-x1="' + xc.toFixed(1) + '" data-x2="' + xc2.toFixed(1) + '"><line x1="' + xc.toFixed(1) + '" y1="' + yt.toFixed(1) + '" x2="' + xc.toFixed(1) + '" y2="' + (yb + 4) + '" stroke="var(--accent)" stroke-dasharray="3 3"/>' +
+          '<line x1="' + xc2.toFixed(1) + '" y1="' + yt.toFixed(1) + '" x2="' + xc2.toFixed(1) + '" y2="' + (yb + 4) + '" stroke="var(--accent)" stroke-dasharray="3 3"/>' +
+          '<path d="M' + xc.toFixed(1) + " " + yb + " H" + xc2.toFixed(1) + '" stroke="var(--accent)" stroke-width="2.5"/>' +
+          '<text x="' + ((xc + xc2) / 2).toFixed(1) + '" y="' + (yb + 16) + '" text-anchor="middle" font-size="11" font-weight="700" class="acc">Periodendauer T</text></g>';
+      }
+      s += '<text x="' + (x0 + 10 * b) + '" y="224" text-anchor="end" font-size="10" class="mut">Zeit → (1 Kästchen = 1 ms)</text>';
+      return s;
+    },
+    text: function (t) {
+      var v = oszVal(), T = 1000 / v.f;
+      $("osz-r-a").textContent = "Amplitude: " + de(v.A, 1) + " Kästchen";
+      $("osz-r-t").textContent = "Periodendauer T = " + de(T, 2) + " ms";
+      $("osz-r-f").textContent = "Frequenz f = " + v.f + " Hz";
+      var laut = v.A <= 1 ? "leiser" : v.A >= 2.5 ? "lauter" : "mittellauter", hoch = v.f <= 300 ? "tiefer" : v.f >= 700 ? "hoher" : "mittelhoher";
+      if (t >= 1) return "Ein " + laut + ", " + hoch + " Ton: In 10 ms passen " + de(10 / T, 1) + " Schwingungen. Ändere Lautstärke und Tonhöhe und vergleiche die Kurven.";
+      return "Der Leuchtpunkt zeichnet die Bewegung der Membran auf – stark verlangsamt.";
+    }
+  });
+  function oszOut() { $("osz-a-o").textContent = de(+$("osz-a").value, 1) + " K."; $("osz-f-o").textContent = $("osz-f").value + " Hz"; }
+  ["osz-a", "osz-f"].forEach(function (id) { $(id).addEventListener("input", function () { oszOut(); oszAnim.redraw(); }); });
+  oszOut();
+
+  // static measuring picture for the exercise: 1 box = 0.5 ms, T = 4 boxes = 2 ms, amplitude 2 boxes
+  (function () {
+    var b = 24, x0 = 26, y0 = 8, yc = y0 + 3 * b, s = '<rect x="' + (x0 - 6) + '" y="' + (y0 - 6) + '" width="' + (10 * b + 12) + '" height="' + (6 * b + 12) + '" rx="8" fill="var(--screen)"/>';
+    for (var i = 0; i <= 10; i++) s += '<line x1="' + (x0 + i * b) + '" y1="' + y0 + '" x2="' + (x0 + i * b) + '" y2="' + (y0 + 6 * b) + '" stroke="var(--gridc)"/>';
+    for (var j = 0; j <= 6; j++) s += '<line x1="' + x0 + '" y1="' + (y0 + j * b) + '" x2="' + (x0 + 10 * b) + '" y2="' + (y0 + j * b) + '" stroke="var(--gridc)" stroke-width="' + (j === 3 ? 2 : 1) + '"/>';
+    var pts = [];
+    for (var q = 0; q <= 400; q++) { var xb = q / 40; pts.push((x0 + xb * b).toFixed(1) + "," + (yc - 2 * b * Math.sin(TAU * xb / 4)).toFixed(1)); }
+    s += '<polyline data-k="ex-trace" points="' + pts.join(" ") + '" fill="none" stroke="var(--trace)" stroke-width="2.5"/>';
+    $("osz-ex").innerHTML = s;
+  })();
+
+  // ---------- 2 Resonance: driven pendulum, steady state; f0 = 1 Hz, damping ratio 0.1 ----------
+  var RES = { f0: 1, z: 0.1, TE: 10, e: 6 };
+  function resAmp(f) { var r = f / RES.f0; return 1 / Math.sqrt((1 - r * r) * (1 - r * r) + (2 * RES.z * r) * (2 * RES.z * r)); }
+  function resPhase(f) { var r = f / RES.f0; return Math.atan2(2 * RES.z * r, 1 - r * r); }
+  var resAnim = anim("anim-res", {
+    dauer: 10000,
+    frame: function (t) {
+      var f = +$("res-f").value, A = resAmp(f), tau = t * RES.TE, s = "";
+      var e = RES.e * Math.sin(TAU * f * tau), x = RES.e * A * Math.sin(TAU * f * tau - resPhase(f));
+      var top = 26 + e, my = 120 + x;
+      // hand and bar
+      s += '<rect x="40" y="' + (top - 6).toFixed(1) + '" width="60" height="8" rx="3" fill="var(--grey)"/><text x="104" y="' + (top + 4).toFixed(1) + '" font-size="15">✋</text>';
+      // spring zigzag
+      var zz = "M70 " + (top + 2).toFixed(1), n = 10, L = my - 12 - (top + 2);
+      for (var k = 1; k <= n; k++) zz += " L" + (k % 2 ? 60 : 80) + " " + (top + 2 + L * (k - 0.5) / n).toFixed(1);
+      zz += " L70 " + (my - 12).toFixed(1);
+      s += '<path d="' + zz + '" fill="none" stroke="var(--text)" stroke-width="2"/>';
+      s += '<rect data-k="masse" x="48" y="' + (my - 12).toFixed(1) + '" width="44" height="24" rx="4" fill="var(--accent)"/>';
+      s += '<line x1="30" y1="120" x2="118" y2="120" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="28" y="124" text-anchor="end" font-size="10" class="mut">Ruhe</text>';
+      var a = Math.min(RES.e * A, 80);
+      s += '<path data-k="ampl" d="M134 ' + (120 - a).toFixed(1) + " V" + (120 + a).toFixed(1) + '" stroke="var(--blue)" stroke-width="3"/>';
+      // resonance curve
+      var GX = function (q) { return 216 + q * 92; }, GY = function (q) { return 186 - q * 28; };
+      s += '<path d="M' + GX(0) + " " + GY(0) + " H" + (GX(2) + 8) + " M" + GX(0) + " " + GY(0) + " V" + (GY(5.5) - 6) + '" stroke="var(--text)" stroke-width="1.5" fill="none"/>';
+      [0, 0.5, 1, 1.5, 2].forEach(function (q) { s += '<text x="' + GX(q) + '" y="' + (GY(0) + 14) + '" text-anchor="middle" font-size="10">' + de(q, 1) + '</text>'; });
+      [1, 3, 5].forEach(function (q) { s += '<line x1="' + GX(0) + '" y1="' + GY(q) + '" x2="' + GX(2) + '" y2="' + GY(q) + '" stroke="var(--border)"/><text x="' + (GX(0) - 4) + '" y="' + (GY(q) + 4) + '" text-anchor="end" font-size="10">' + q + '</text>'; });
+      var pts = [];
+      for (var p = 4; p <= 400; p++) { var fq = p / 200; pts.push(GX(fq).toFixed(1) + "," + GY(resAmp(fq)).toFixed(1)); }
+      s += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>';
+      s += '<line x1="' + GX(1) + '" y1="' + GY(0) + '" x2="' + GX(1) + '" y2="' + (GY(5.5) - 4) + '" stroke="var(--blue)" stroke-dasharray="3 3"/><text x="' + (GX(1) + 4) + '" y="' + (GY(5.2)) + '" font-size="10" style="fill:var(--blue)">Eigenfrequenz</text>';
+      s += '<circle data-k="punkt" cx="' + GX(f).toFixed(1) + '" cy="' + GY(A).toFixed(1) + '" r="5" fill="var(--text)"/>';
+      s += '<text x="' + (GX(2) + 8) + '" y="' + (GY(0) + 30) + '" text-anchor="end" font-size="10" font-weight="700">Erregerfrequenz in Hz</text><text x="' + (GX(0) - 20) + '" y="' + (GY(5.5) - 12) + '" font-size="10" font-weight="700">Amplitude (× Hand)</text>';
+      return s;
+    },
+    text: function () {
+      var f = +$("res-f").value, A = resAmp(f);
+      $("res-r").textContent = "Erregerfrequenz " + de(f, 1) + " Hz · Eigenfrequenz 1 Hz · Amplitude " + de(A, 1) + "-mal so groß wie die Bewegung der Hand";
+      if (Math.abs(f - RES.f0) < 0.05) return "Resonanz: Die Hand bewegt sich genau im Takt der Eigenfrequenz. Das Pendel schwingt fünfmal so weit wie die Hand.";
+      if (f < RES.f0) return "Die Hand bewegt sich langsamer als die Eigenfrequenz. Das Pendel folgt ihr ungefähr. Schiebe die Erregerfrequenz auf 1 Hz.";
+      return "Die Hand bewegt sich schneller als die Eigenfrequenz. Das Pendel kommt nicht mit – die Amplitude ist klein.";
+    }
+  });
+  $("res-f").addEventListener("input", function () { $("res-f-o").textContent = de(+$("res-f").value, 1) + " Hz"; resAnim.redraw(); });
+  $("res-f-o").textContent = de(+$("res-f").value, 1) + " Hz";
+
+  // ---------- 4 Wave as a chain of particles ----------
+  // model units: spacing d = 16 px, wave speed c = 64 px per time unit, wavelength 10 / 6 / 4 spacings
+  var KT = { N: 24, d: 16, x0: 40, y: 72, A: 6.5, c: 64, TE: 9, lam: [160, 96, 64], mode: "laengs", mark: 9 };
+  function ktLam() { return KT.lam[+$("kt-f").value - 1]; }
+  function ktS(x, tau, lam) { var f = KT.c / lam; return tau * KT.c < x ? 0 : KT.A * Math.sin(TAU * f * (tau - x / KT.c)); }
+  // chain positions with the phase 2 pi (m + shift): shift 0 = compression (longitudinal), 0.5 = rarefaction, 0.25 = crest (transverse)
+  function ktPeaks(tau, lam, shift) {
+    var f = KT.c / lam, out = [];
+    for (var m = 0; m < 20; m++) { var x = KT.c * (tau - (m + shift) / f); if (x < 0) break; if (x <= (KT.N - 1) * KT.d && x <= KT.c * tau) out.push(x); }
+    return out.sort(function (a, b) { return a - b; });
+  }
+  var ktAnim = anim("anim-kette", {
+    dauer: 9000,
+    frame: function (t) {
+      var lam = ktLam(), tau = t * KT.TE, s = "", laengs = KT.mode === "laengs", y = KT.y;
+      var sm = KT.A * Math.sin(TAU * KT.c / lam * tau);
+      if (laengs) {
+        ktPeaks(tau, lam, 0).forEach(function (x) { s += '<rect data-k="verd" x="' + (KT.x0 + x - 13).toFixed(1) + '" y="' + (y - 16) + '" width="26" height="32" rx="6" fill="var(--accent-soft)"/>'; });
+        ktPeaks(tau, lam, 0.5).forEach(function (x) { s += '<rect data-k="verdu" x="' + (KT.x0 + x - 13).toFixed(1) + '" y="' + (y - 16) + '" width="26" height="32" rx="6" fill="var(--blue-soft)"/>'; });
+      }
+      s += '<rect x="4" y="' + (y - 18) + '" width="14" height="36" rx="3" fill="var(--grey)"/>';
+      if (laengs) s += '<line x1="' + (26 + sm).toFixed(1) + '" y1="' + (y - 22) + '" x2="' + (26 + sm).toFixed(1) + '" y2="' + (y + 22) + '" stroke="var(--blue)" stroke-width="4"/>';
+      else s += '<line x1="18" y1="' + (y - 1.8 * sm).toFixed(1) + '" x2="34" y2="' + (y - 1.8 * sm).toFixed(1) + '" stroke="var(--blue)" stroke-width="4"/>';
+      for (var i = 0; i < KT.N; i++) {
+        var xi = i * KT.d, sv = ktS(xi, tau, lam);
+        var px = KT.x0 + xi + (laengs ? sv : 0), py = y - (laengs ? 0 : 1.8 * sv);
+        if (i === KT.mark) s += '<line x1="' + (KT.x0 + xi) + '" y1="' + (y + 20) + '" x2="' + (KT.x0 + xi) + '" y2="' + (y + 28) + '" stroke="var(--accent)" stroke-width="2"/>';
+        s += '<circle data-k="p' + i + '" cx="' + px.toFixed(2) + '" cy="' + py.toFixed(2) + '" r="' + (i === KT.mark ? 5.5 : 4.5) + '" fill="' + (i === KT.mark ? "var(--accent)" : "var(--blue)") + '"/>';
+      }
+      // wavelength bracket between two neighbouring compressions (longitudinal) or crests (transverse)
+      var pk = ktPeaks(tau, lam, laengs ? 0 : 0.25);
+      if (pk.length >= 2) {
+        var a = KT.x0 + pk[0], b = KT.x0 + pk[1], yb = laengs ? y + 40 : y - 30;
+        s += '<g data-k="lambda" data-x1="' + a.toFixed(2) + '" data-x2="' + b.toFixed(2) + '"><path d="M' + a.toFixed(1) + " " + (yb - 5) + " V" + (yb + 5) + " M" + a.toFixed(1) + " " + yb + " H" + b.toFixed(1) + " M" + b.toFixed(1) + " " + (yb - 5) + " V" + (yb + 5) + '" stroke="var(--text)" stroke-width="1.5" fill="none"/>' +
+          '<text x="' + ((a + b) / 2).toFixed(1) + '" y="' + (yb + (laengs ? 16 : -6)) + '" text-anchor="middle" font-size="13" font-weight="700" font-style="italic">λ</text></g>';
+      }
+      if (laengs && t >= 1) {
+        var c1 = ktPeaks(tau, lam, 0), r1 = ktPeaks(tau, lam, 0.5);
+        if (c1.length) s += '<text x="' + Math.min(380, KT.x0 + c1[c1.length - 1]).toFixed(1) + '" y="' + (y - 22) + '" text-anchor="middle" font-size="10" class="acc" font-weight="700">Verdichtung</text>';
+        if (r1.length) s += '<text x="' + Math.min(380, KT.x0 + r1[r1.length - 1]).toFixed(1) + '" y="' + (y - 22) + '" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--blue)">Verdünnung</text>';
+      }
+      s += '<text x="416" y="146" text-anchor="end" font-size="10" class="mut">Ausbreitungsrichtung →</text>';
+      return s;
+    },
+    text: function (t) {
+      var lam = ktLam(), n = lam / KT.d;
+      $("kt-r").textContent = "Wellenlänge λ = " + n + " Teilchenabstände";
+      var art = KT.mode === "laengs" ? "Längswelle: Die Teilchen schwingen in Ausbreitungsrichtung, Verdichtungen und Verdünnungen wandern nach rechts." : "Querwelle: Die Teilchen schwingen auf und ab, Wellenberge wandern nach rechts.";
+      if (t >= 1) return art + " Das orange Teilchen bleibt an seinem Platz (Strich). Höhere Frequenz → kürzere Wellenlänge.";
+      return "Die Membran stößt die Kette an. Beobachte das orange Teilchen: Es schwingt nur um seinen Platz.";
+    }
+  });
+  function ktMode(m) { KT.mode = m; $("kt-laengs").setAttribute("aria-pressed", String(m === "laengs")); $("kt-quer").setAttribute("aria-pressed", String(m === "quer")); ktAnim.redraw(); }
+  $("kt-laengs").addEventListener("click", function () { ktMode("laengs"); });
+  $("kt-quer").addEventListener("click", function () { ktMode("quer"); });
+  function ktOut() { $("kt-f-o").textContent = ["niedrig", "mittel", "hoch"][+$("kt-f").value - 1]; }
+  $("kt-f").addEventListener("input", function () { ktOut(); ktAnim.redraw(); });
+  ktOut();
+
+  // ---------- 5 Speed of sound: bar chart ----------
+  (function () {
+    var D = [["luft", "Luft (20 °C)", 343, "rund 340 m/s. Bei 0 °C sind es 331 m/s – in warmer Luft ist Schall etwas schneller."],
+      ["wasser", "Wasser", 1480, "rund 1480 m/s, im Meer etwa 1500 m/s – gut viermal so schnell wie in Luft."],
+      ["stahl", "Stahl", 5000, "rund 5000 m/s. Legt man das Ohr an eine lange Stahlschiene, kommt der Schall durch das Metall viel früher an als durch die Luft."]];
+    var s = "", W = function (v) { return v / 5000 * 200; };
+    D.forEach(function (d, i) {
+      var y = 14 + i * 52;
+      s += '<g data-part="' + d[0] + '"><rect x="0" y="' + (y - 6) + '" width="320" height="46" fill="transparent"/><text x="0" y="' + (y + 10) + '" font-size="12" font-weight="700">' + d[1] + '</text>' +
+        '<rect data-k="bar-' + d[0] + '" x="0" y="' + (y + 16) + '" width="' + W(d[2]).toFixed(1) + '" height="18" rx="3" fill="var(--accent)"/>' +
+        '<text x="' + (W(d[2]) + 6).toFixed(1) + '" y="' + (y + 30) + '" font-size="12">' + d[2] + ' m/s</text></g>';
+    });
+    s += '<line x1="0" y1="170" x2="200" y2="170" stroke="var(--text)"/>';
+    [0, 2500, 5000].forEach(function (v) { s += '<line x1="' + W(v) + '" y1="167" x2="' + W(v) + '" y2="173" stroke="var(--text)"/><text x="' + Math.min(W(v), 196) + '" y="185" text-anchor="' + (v === 0 ? "start" : "middle") + '" font-size="10">' + (v ? v + " m/s" : "0") + '</text>'; });
+    $("cs-svg").innerHTML = s;
+    var texts = {}; D.forEach(function (d) { texts[d[0]] = "<b>" + d[1] + ":</b> " + d[3]; });
+    partInfo($("cs-svg"), $("cs-info"), texts);
+  })();
+
+  // ---------- 5 Echo sounder ----------
+  var EC = { c: 1500, top: 46, k: 0.3 };
+  function ecVal() { var d = +$("ec-d").value; return { d: d, t: 2 * d / EC.c }; }
+  var ecAnim = anim("anim-echo", {
+    dauer: 4000,
+    frame: function (t) {
+      var v = ecVal(), fy = EC.top + v.d * EC.k, s = "", top = EC.top;
+      s += '<rect x="0" y="' + top + '" width="420" height="' + (fy - top).toFixed(1) + '" fill="var(--water)"/>';
+      s += '<rect data-k="boden" x="0" y="' + fy.toFixed(1) + '" width="420" height="' + (250 - fy).toFixed(1) + '" fill="var(--ground)"/>';
+      s += '<path d="M150 ' + (top - 18) + ' H270 L256 ' + (top + 6) + ' H164 Z" fill="var(--grey)"/><rect x="196" y="' + (top - 34) + '" width="30" height="16" rx="2" fill="var(--grey)"/><rect x="204" y="' + (top + 6) + '" width="12" height="6" fill="var(--text)"/>';
+      var y, col, lbl;
+      if (t <= 0.5) { y = top + 12 + (t / 0.5) * (fy - top - 12); col = "var(--accent)"; lbl = "Impuls"; }
+      else { y = fy - ((t - 0.5) / 0.5) * (fy - top - 12); col = "var(--blue)"; lbl = "Echo"; }
+      if (t > 0 && t < 1) {
+        var dir = t <= 0.5 ? 1 : -1;
+        s += '<g data-k="puls" data-y="' + y.toFixed(1) + '">';
+        for (var k = 0; k < 3; k++) s += '<path d="M' + (196 - 6 * k) + " " + (y - dir * 6 * k).toFixed(1) + " q" + (14 + 6 * k) + " " + (dir * (8 + 3 * k)) + " " + (28 + 12 * k) + ' 0" fill="none" stroke="' + col + '" stroke-width="2.5" opacity="' + (1 - 0.3 * k) + '"/>';
+        s += '<text x="240" y="' + (y + 4).toFixed(1) + '" font-size="11" font-weight="700" style="fill:' + col + '">' + lbl + '</text></g>';
+      }
+      s += '<defs><marker id="ecA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--accent)"/></marker><marker id="ecB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--blue)"/></marker></defs>';
+      if (t >= 1) {
+        s += '<path d="M196 ' + (top + 14) + " V" + (fy - 4).toFixed(1) + '" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ecA)"/>';
+        s += '<path d="M224 ' + (fy - 4).toFixed(1) + " V" + (top + 14) + '" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ecB)"/>';
+        s += '<text x="188" y="' + ((top + fy) / 2).toFixed(1) + '" text-anchor="end" font-size="11" style="fill:var(--accent)">hin</text><text x="232" y="' + ((top + fy) / 2).toFixed(1) + '" font-size="11" style="fill:var(--blue)">zurück</text>';
+      }
+      s += '<path d="M380 ' + top + " V" + fy.toFixed(1) + " M374 " + top + " H386 M374 " + fy.toFixed(1) + " H386" + '" stroke="var(--text)" stroke-width="1.5"/><text x="374" y="' + ((top + fy) / 2 + 4).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="700">' + v.d + ' m</text>';
+      s += '<rect x="8" y="6" width="104" height="28" rx="6" fill="var(--card)" stroke="var(--text)"/><text data-k="uhr" x="60" y="25" text-anchor="middle" font-size="13" font-weight="700">⏱ ' + de(t * v.t, 2) + ' s</text>';
+      return s;
+    },
+    text: function (t) {
+      var v = ecVal();
+      $("ec-r-t").textContent = "Laufzeit hin und zurück: " + de(v.t, 2) + " s";
+      $("ec-r-s").textContent = "Tiefe = 1500 m/s · " + de(v.t, 2) + " s : 2 = " + v.d + " m";
+      if (t >= 1) return "Das Echo ist nach " + de(v.t, 2) + " s zurück. Der Schall hat " + 2 * v.d + " m zurückgelegt – die Tiefe ist die Hälfte: " + v.d + " m.";
+      return "Der Impuls läuft mit 1500 m/s zum Meeresboden, wird reflektiert und kommt als Echo zurück.";
+    }
+  });
+  $("ec-d").addEventListener("input", function () { $("ec-d-o").textContent = $("ec-d").value + " m"; ecAnim.redraw(); });
+  $("ec-d-o").textContent = $("ec-d").value + " m";
+
+  // ---------- 6 Interference: two equal waves, the second one shifted by p periods ----------
+  function ifDraw() {
+    var p = +$("if-p").value, s = "", P = 120, A = 16, x0 = 60, x1 = 414;
+    function row(yc, sh, col) { var pts = []; for (var x = x0; x <= x1; x += 2) pts.push(x + "," + (yc - A * Math.sin(TAU * ((x - x0) / P - sh))).toFixed(2)); return '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + col + '" stroke-width="2.5"/>'; }
+    s += '<text x="2" y="44" font-size="11" font-weight="700">Welle 1</text>' + row(40, 0, "var(--accent)");
+    s += '<text x="2" y="100" font-size="11" font-weight="700">Welle 2</text>' + row(96, p, "var(--blue)");
+    s += '<line x1="' + x0 + '" y1="124" x2="' + x1 + '" y2="124" stroke="var(--border)"/>';
+    // sin(a) + sin(a - 2 pi p) = 2 cos(pi p) sin(a - pi p)
+    var amp = 2 * Math.abs(Math.cos(Math.PI * p)), pts = [];
+    for (var x = x0; x <= x1; x += 2) { var a = TAU * (x - x0) / P; pts.push(x + "," + (164 - A * (Math.sin(a) + Math.sin(a - TAU * p))).toFixed(2)); }
+    s += '<text x="2" y="168" font-size="11" font-weight="700">Summe</text><polyline data-k="summe" data-amp="' + amp.toFixed(3) + '" points="' + pts.join(" ") + '" fill="none" stroke="var(--text)" stroke-width="3"/>';
+    $("if-svg").innerHTML = s;
+    $("if-p-o").textContent = p === 0 ? "keine" : p === 0.5 ? "½ Periode" : p === 1 ? "1 Periode" : de(p, 2) + " Per.";
+    $("if-out").textContent = amp > 1.98 ? "Berg trifft auf Berg: Die Wellen verstärken sich. Die Summe hat die doppelte Amplitude – lauter." :
+      amp < 0.02 ? "Berg trifft auf Tal: Die Wellen löschen sich aus. Die Summe ist eine gerade Linie – Stille." :
+      "Die Wellen verstärken oder schwächen sich teilweise. Amplitude der Summe: " + de(amp, 2) + "-mal die einer Welle.";
+  }
+  $("if-p").addEventListener("input", ifDraw); ifDraw();
+
+  // ---------- 7 Frequency band: infrasound / audible / ultrasound ----------
+  (function () {
+    var X = function (f) { return 20 + Math.log(f) / Math.LN10 * 63; };
+    var R = [["infra", 1, 16, "Infra", "var(--violet)", "<b>Infraschall</b> (unter 16 Hz): zu tief zum Hören, manchmal als Vibration spürbar. Quellen: Erdbeben, Vulkane, Meeresbrandung, große Maschinen. Elefanten verständigen sich teils mit Infraschall über weite Entfernungen."],
+      ["hoer", 16, 20000, "Hörschall", "var(--green)", "<b>Hörschall</b> (etwa 16 Hz bis 20 000 Hz): alles, was wir hören – Sprache, Musik, Geräusche. Mit dem Alter sinkt die obere Grenze."],
+      ["ultra", 20000, 1e6, "Ultraschall", "var(--blue)", "<b>Ultraschall</b> (über 20 000 Hz): zu hoch zum Hören. Fledermäuse und Delfine orten damit Beute. Die Medizin macht damit Bilder aus dem Körperinneren."]];
+    var s = "";
+    R.forEach(function (r) {
+      var a = X(r[1]), b = X(r[2]), cx = (a + b) / 2;
+      s += '<g data-part="' + r[0] + '"><rect x="' + a.toFixed(1) + '" y="30" width="' + (b - a).toFixed(1) + '" height="40" fill="' + r[4] + '"/>' +
+        '<text x="' + cx.toFixed(1) + '" y="55" text-anchor="middle" font-size="' + (r[0] === "infra" ? 11 : 13) + '" font-weight="700" class="on-acc">' + r[3] + '</text></g>';
+    });
+    s += '<line x1="20" y1="84" x2="398" y2="84" stroke="var(--text)"/>';
+    [[1, "1"], [10, "10"], [100, "100"], [1000, "1000"], [1e4, "10 000"], [1e5, "100 000"], [1e6, "1 Mio."]].forEach(function (q) { s += '<line x1="' + X(q[0]).toFixed(1) + '" y1="80" x2="' + X(q[0]).toFixed(1) + '" y2="88" stroke="var(--text)"/><text x="' + Math.min(X(q[0]), 392).toFixed(1) + '" y="101" text-anchor="middle" font-size="10">' + q[1] + '</text>'; });
+    s += '<text x="398" y="116" text-anchor="end" font-size="10" class="mut">Frequenz in Hz →</text>';
+    [[16, "16 Hz"], [20000, "20 000 Hz"]].forEach(function (q) { s += '<line x1="' + X(q[0]).toFixed(1) + '" y1="22" x2="' + X(q[0]).toFixed(1) + '" y2="74" stroke="var(--text)" stroke-width="2"/><text x="' + X(q[0]).toFixed(1) + '" y="16" text-anchor="middle" font-size="10" font-weight="700">' + q[1] + '</text>'; });
+    ["🐘 Elefant", "🌋 Vulkan"].forEach(function (n, i) { s += '<text data-k="ex-infra" x="20" y="' + (134 + i * 15) + '" font-size="11">' + n + "</text>"; });
+    ["🦇 Fledermaus", "🐬 Delfin", "🩺 Ultraschallbild"].forEach(function (n, i) { s += '<text data-k="ex-ultra" x="' + ((X(20000) + X(1e6)) / 2).toFixed(1) + '" y="' + (134 + i * 15) + '" text-anchor="middle" font-size="11">' + n + "</text>"; });
+    $("hb-svg").innerHTML = s;
+    var t = {}; R.forEach(function (r) { t[r[0]] = r[5]; });
+    partInfo($("hb-svg"), $("hb-info"), t);
+  })();
+
+  // ---------- 7 Noise level scale with everyday examples ----------
+  var DB = [[0, "Hörschwelle", "gerade noch hörbar. 0 dB heißt nicht „kein Schall“, sondern: Leiser hört ein junges, gesundes Ohr nichts."],
+    [20, "ruhiges Zimmer", "sehr ruhig. Nur ein Tausendstel der Schallleistung eines normalen Gesprächs (30 dB weniger)."],
+    [30, "Flüstern", "20 dB weniger als ein normales Gespräch, also ein Hundertstel der Schallleistung."],
+    [50, "normales Gespräch", "der Vergleichswert für die anderen Beispiele."],
+    [70, "Motorrasenmäher", "20 dB mehr als ein normales Gespräch: hundertmal so viel Schallleistung. Es klingt aber nur etwa viermal so laut."],
+    [80, "starker Straßenverkehr", "tausendmal so viel Schallleistung wie ein normales Gespräch."],
+    [100, "Presslufthammer, Disco", "Dauerlärm ab etwa 85 dB schadet dem Gehör. Bei der Arbeit ist dann Gehörschutz Pflicht."],
+    [120, "Rammmaschine auf der Baustelle", "nah an der Schmerzschwelle. Schon kurze Zeit kann das Gehör schädigen."],
+    [130, "Schmerzschwelle", "Der Schall tut weh. Schon kurze Zeit kann das Gehör dauerhaft schädigen."]];
+  (function () {
+    var Y = function (L) { return 316 - L * 2.3; }, s = "";
+    for (var L = 0; L < 130; L += 10) s += '<rect x="44" y="' + Y(L + 10).toFixed(1) + '" width="14" height="23" fill="var(--accent)" opacity="' + (0.12 + L / 130 * 0.85).toFixed(2) + '"/>';
+    s += '<line x1="58" y1="' + Y(0) + '" x2="58" y2="' + Y(130) + '" stroke="var(--text)"/>';
+    for (var q = 0; q <= 130; q += 20) s += '<line x1="54" y1="' + Y(q) + '" x2="62" y2="' + Y(q) + '" stroke="var(--text)"/><text x="38" y="' + (Y(q) + 4) + '" text-anchor="end" font-size="10">' + q + '</text>';
+    s += '<text x="2" y="10" font-size="10" font-weight="700">dB</text>';
+    DB.forEach(function (d, i) {
+      var y = Y(d[0]);
+      s += '<g data-part="db' + i + '"><rect x="62" y="' + (y - 10).toFixed(1) + '" width="236" height="20" fill="transparent"/><line x1="58" y1="' + y.toFixed(1) + '" x2="78" y2="' + y.toFixed(1) + '" stroke="var(--text)" stroke-width="2"/>' +
+        '<text x="82" y="' + (y + 4).toFixed(1) + '" font-size="12"><tspan font-weight="700">' + d[0] + ' dB</tspan> ' + d[1] + '</text></g>';
+    });
+    $("db-svg").innerHTML = s;
+    var t = {}; DB.forEach(function (d, i) { t["db" + i] = "<b>" + d[1] + ", etwa " + d[0] + " dB:</b> " + d[2]; });
+    partInfo($("db-svg"), $("db-info"), t);
+  })();
+
+  // ---------- 7 Level calculator: L = 80 dB + 10 lg n - 20 lg r ----------
+  (function () {
+    function upd() {
+      var n = +$("pr-n").value, r = Math.pow(2, +$("pr-r").value), L = 80 + 10 * Math.log(n) / Math.LN10 - 20 * Math.log(r) / Math.LN10;
+      $("pr-n-o").textContent = n === 1 ? "1 Quelle" : n + " Quellen";
+      $("pr-r-o").textContent = r + " m";
+      var W = function (v) { return 10 + v / 130 * 400; };
+      $("pr-svg").innerHTML = '<rect x="10" y="12" width="400" height="26" rx="5" fill="var(--bg)" stroke="var(--border)"/>' +
+        '<rect data-k="bar" x="10" y="12" width="' + (W(L) - 10).toFixed(1) + '" height="26" rx="5" fill="var(--accent)"/>' +
+        '<line x1="' + W(80).toFixed(1) + '" y1="6" x2="' + W(80).toFixed(1) + '" y2="44" stroke="var(--text)" stroke-dasharray="3 3"/><text x="' + W(80).toFixed(1) + '" y="56" text-anchor="middle" font-size="10">80 dB (1 Quelle, 1 m)</text>';
+      $("pr-out").textContent = "Pegel: " + de(L, 0) + " dB. " +
+        (n > 1 ? n + " gleiche Quellen haben die " + n + "-fache Schallleistung: +" + de(10 * Math.log(n) / Math.LN10, 1) + " dB. " : "") +
+        (r > 1 ? "Bei " + r + " m Abstand: −" + de(20 * Math.log(r) / Math.LN10, 1) + " dB (je Abstandsverdopplung etwa 6 dB weniger)." : "");
+    }
+    ["pr-n", "pr-r"].forEach(function (id) { $(id).addEventListener("input", upd); });
+    upd();
+  })();
+
+  // ---------- 8 Noise barrier: geometry in metres ----------
+  var WD = { srcH: 0.5, wallX: 10, houseX: 30, win: [[1.5, "Erdgeschoss"], [4.5, "1. Stock"], [7.5, "2. Stock"]] };
+  function wdBlocked(h, yw) { return h > WD.srcH + (yw - WD.srcH) * WD.wallX / WD.houseX; }
+  function wdDraw() {
+    var h = +$("wand-h").value, s = "";
+    var X = function (m) { return 30 + m * 11; }, Y = function (m) { return 220 - m * 20; };
+    s += '<rect x="0" y="220" width="420" height="30" fill="var(--ground)"/><rect x="' + X(-2) + '" y="216" width="' + (X(3) - X(-2)) + '" height="6" fill="var(--muted)"/>';
+    s += '<rect x="' + (X(0) - 12) + '" y="' + (Y(1.4)).toFixed(1) + '" width="24" height="' + (Y(0.2) - Y(1.4)).toFixed(1) + '" rx="4" fill="var(--blue)"/><text x="' + X(0) + '" y="242" text-anchor="middle" font-size="11">Straße</text>';
+    // shadow zone behind the wall
+    if (h > WD.srcH) {
+      var yh = Math.min(WD.srcH + (h - WD.srcH) * WD.houseX / WD.wallX, 9.5);
+      s += '<polygon data-k="schatten" points="' + X(WD.wallX) + "," + Y(h) + " " + X(WD.houseX) + "," + Y(yh).toFixed(1) + " " + X(WD.houseX) + "," + Y(0) + " " + X(WD.wallX) + "," + Y(0) + '" fill="var(--blue-soft)"/>';
+      s += '<text x="' + (X(WD.wallX) + 46) + '" y="212" font-size="11" style="fill:var(--blue)" font-weight="700">Schallschatten</text>';
+      // diffraction at the top edge: arcs start at the shadow boundary and run down into the shadow
+      var cx = X(WD.wallX), cy = Y(h), up = Math.atan2(cy - Y(yh), X(WD.houseX) - cx);
+      for (var k = 1; k <= 3; k++) {
+        var r = 2 + 12 * k, down = Math.min(70 * Math.PI / 180, Math.asin(Math.min(1, (Y(0) - cy - 2) / r)));
+        s += '<path data-k="bogen" d="M' + (cx + r * Math.cos(up)).toFixed(1) + " " + (cy - r * Math.sin(up)).toFixed(1) + " A" + r + " " + r + " 0 0 1 " +
+          (cx + r * Math.cos(down)).toFixed(1) + " " + (cy + r * Math.sin(down)).toFixed(1) + '" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>';
+      }
+      s += '<text x="' + (cx + 46) + '" y="' + Math.min(cy + 24, 196).toFixed(1) + '" font-size="10" class="acc">Beugung an der Kante</text>';
+    }
+    s += '<rect data-k="wand" x="' + (X(WD.wallX) - 4) + '" y="' + Y(h).toFixed(1) + '" width="8" height="' + (Y(0) - Y(h)).toFixed(1) + '" fill="var(--wall)"/>';
+    s += '<rect x="' + X(WD.houseX) + '" y="' + Y(9) + '" width="50" height="' + (Y(0) - Y(9)) + '" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/><path d="M' + (X(WD.houseX) - 4) + " " + Y(9) + " L" + (X(WD.houseX) + 25) + " " + (Y(9) - 18) + " L" + (X(WD.houseX) + 54) + " " + Y(9) + '" fill="none" stroke="var(--text)" stroke-width="1.5"/>';
+    WD.win.forEach(function (w, i) {
+      var bl = wdBlocked(h, w[0]);
+      if (bl) { var yAt = WD.srcH + (w[0] - WD.srcH) * WD.wallX / WD.houseX; s += '<line x1="' + X(0) + '" y1="' + Y(WD.srcH) + '" x2="' + X(WD.wallX) + '" y2="' + Y(yAt).toFixed(1) + '" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>'; }
+      else s += '<line x1="' + X(0) + '" y1="' + Y(WD.srcH) + '" x2="' + X(WD.houseX) + '" y2="' + Y(w[0]).toFixed(1) + '" stroke="var(--accent)" stroke-width="2"/>';
+      s += '<rect data-k="fenster' + i + '" data-blocked="' + bl + '" x="' + (X(WD.houseX) + 14) + '" y="' + (Y(w[0]) - 9).toFixed(1) + '" width="22" height="18" fill="' + (bl ? "var(--blue)" : "var(--accent)") + '"/>';
+    });
+    s += '<text x="' + (X(WD.wallX)) + '" y="242" text-anchor="middle" font-size="11">Wand</text><text x="' + (X(WD.houseX) + 25) + '" y="242" text-anchor="middle" font-size="11">Haus</text>';
+    $("wand-svg").innerHTML = s;
+    $("wand-h-o").textContent = de(h, 1) + " m";
+    var lines = WD.win.slice().reverse().map(function (w) { return w[1] + ": " + (wdBlocked(h, w[0]) ? "im Schallschatten – leiser" : "direkt getroffen – laut"); });
+    $("wand-out").textContent = (h === 0 ? "Ohne Wand trifft der Schall alle Fenster direkt. " : "") + lines.join(" · ") + ".";
+  }
+  $("wand-h").addEventListener("input", wdDraw); wdDraw();
+  // print: the barrier sketch is static - the chosen height stays
+
+  // ---------- 8 Noise map (invented example): bands parallel to the main road ----------
+  var LK = { road: 130, wallX: 230, th: [12, 28, 50, 78, 108],
+    names: LK_NAMES,
+    pts: [["schule", "Schule", 110, 223, "Hier lernen rund 400 Kinder. Lies die Farbe an diesem Ort ab und vergleiche mit der Legende."],
+      ["hausa", "Haus A", 90, 110, "Wohnhaus an der Nordseite, ohne Lärmschutzwand davor."],
+      ["park", "Park", 60, 14, "Grünfläche mit Bänken, weit weg von der Straße."],
+      ["hausb", "Haus B", 320, 110, "Wohnhaus an der Nordseite, gleich weit von der Straße wie Haus A – aber hinter der Lärmschutzwand."],
+      ["spiel", "Spielplatz", 330, 196, "Spielplatz an der Südseite der Straße."]] };
+  // class 0 = below 55 dB ... 5 = above 75 dB; behind the wall (north side, x >= wallX) one class lower
+  function lkClass(x, y) {
+    var dy = Math.abs(y - LK.road), c = 0;
+    for (var i = 0; i < LK.th.length; i++) if (dy < LK.th[i]) { c = 5 - i; break; }
+    if (y < LK.road && x >= LK.wallX) c = Math.max(0, c - 1);
+    return c;
+  }
+  (function () {
+    var s = '<rect x="0" y="0" width="420" height="260" fill="var(--card)" stroke="var(--border)"/>';
+    function bands(x0, x1, north, south, shift) {
+      for (var i = LK.th.length - 1; i >= 0; i--) {
+        var c = Math.max(0, 5 - i - shift); if (!c) continue;
+        var yTop = north ? LK.road - LK.th[i] : LK.road, yBot = south ? LK.road + LK.th[i] : LK.road;
+        s += '<rect x="' + x0 + '" y="' + yTop + '" width="' + (x1 - x0) + '" height="' + (yBot - yTop) + '" class="lk' + (c - 1) + '" data-c="' + c + '"/>';
+      }
+    }
+    bands(0, 420, false, true, 0); bands(0, LK.wallX, true, false, 0); bands(LK.wallX, 420, true, false, 1);
+    s += '<rect x="0" y="' + (LK.road - 6) + '" width="420" height="12" fill="var(--muted)"/><text x="8" y="' + (LK.road + 4) + '" font-size="10" style="fill:var(--card)" font-weight="700">Hauptstraße</text>';
+    s += '<line x1="' + LK.wallX + '" y1="' + (LK.road - 9) + '" x2="420" y2="' + (LK.road - 9) + '" stroke="var(--text)" stroke-width="4"/><text x="414" y="' + (LK.road + 4) + '" text-anchor="end" font-size="10" style="fill:var(--card)" font-weight="700">↑ Lärmschutzwand</text>';
+    LK.pts.forEach(function (p) {
+      var w = p[1].length * 6.6 + 10, tx = Math.min(p[2] + 8, 416 - w), ly = p[3] < 30 ? p[3] + 26 : p[3]; // label below points near the top edge
+      s += '<g data-part="' + p[0] + '" data-x="' + p[2] + '" data-y="' + p[3] + '"><circle cx="' + p[2] + '" cy="' + p[3] + '" r="5" fill="var(--card)" stroke="var(--text)" stroke-width="2"/>' +
+        '<rect x="' + tx + '" y="' + (ly - 22) + '" width="' + w.toFixed(1) + '" height="16" rx="3" fill="var(--card)" stroke="var(--text)" stroke-width=".8"/><text x="' + (tx + 5) + '" y="' + (ly - 10) + '" font-size="11" font-weight="700">' + p[1] + '</text></g>';
+    });
+    s += '<path d="M396 236 v16 M392 242 l4 -8 l4 8" stroke="var(--text)" stroke-width="1.5" fill="none"/><text x="404" y="252" font-size="10">N</text>';
+    $("lk-svg").innerHTML = s;
+    $("lk-legend").innerHTML = LK.names.map(function (n, i) { return '<span><svg class="lk-sw" viewBox="0 0 10 8" preserveAspectRatio="none"><rect width="10" height="8"' + (i ? ' class="lk' + (i - 1) + '"' : ' style="fill:var(--card)"') + '></rect></svg>' + n + "</span>"; }).join("");
+    var t = {}; LK.pts.forEach(function (p) { t[p[0]] = "<b>" + p[1] + ":</b> " + p[4]; });
+    partInfo($("lk-svg"), $("lk-info"), t);
+  })();
+
+  // ---------- 8 Noise map exercise: paint each measuring field with its level class ----------
+  (function () {
+    var root = $("lkm"), pal = $("lkm-pal"), cells = root.querySelectorAll(".lkm-cell"), cur = -1;
+    function paint(c, n) {
+      c.classList.remove("lk0", "lk1", "lk2", "lk3", "lk4", "lk-none", "ok", "bad");
+      c.classList.add(n ? "lk" + (n - 1) : "lk-none");
+      c.dataset.p = n;
+      var span = c.querySelector("span");
+      var tag = span.querySelector("small");
+      if (!tag) { tag = document.createElement("small"); tag.className = "no-print"; span.appendChild(document.createElement("br")); span.appendChild(tag); }
+      tag.textContent = LK.names[n];
+    }
+    LK.names.forEach(function (name, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = '<svg class="lk-sw" viewBox="0 0 10 8" preserveAspectRatio="none" aria-hidden="true"><rect width="10" height="8"' + (i ? ' class="lk' + (i - 1) + '"' : ' style="fill:var(--card)"') + "></rect></svg>" + name;
+      b.addEventListener("click", function () {
+        cur = i;
+        pal.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      });
+      pal.appendChild(b);
+    });
+    cells.forEach(function (c) {
+      c.addEventListener("click", function () {
+        if (cur < 0) { $("lkm-score").textContent = "Wähle zuerst oben eine Pegelklasse."; return; }
+        paint(c, cur);
+      });
+    });
+    $("lkm-check").addEventListener("click", function () {
+      var r = 0;
+      cells.forEach(function (c) {
+        var ok = c.dataset.p !== undefined && +c.dataset.p === lkmClass(c);
+        c.classList.toggle("ok", ok); c.classList.toggle("bad", !ok); if (ok) r++;
+      });
+      $("lkm-score").textContent = r + " von " + cells.length + " richtig" + (r === cells.length ? " 🎉" : "");
+    });
+    $("lkm-solve").addEventListener("click", function () { cells.forEach(function (c) { paint(c, lkmClass(c)); }); });
+  })();
+
+  // ---------- Checklist ----------
+  (function () {
+    var boxes = document.querySelectorAll("#checklist input");
+    function upd() {
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      $("bar").style.width = Math.round(n / boxes.length * 100) + "%";
+      $("ptext").textContent = n + " von " + boxes.length + " Punkten geschafft" + (n === boxes.length ? " – stark!" : "");
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", upd); }); upd();
+  })();
+})();
+</script>
+</body>
+</html>

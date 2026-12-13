@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Physik 9 · Optische Phänomene</title>
+<style>
+:root{
+  --bg:#f8f6f4; --card:#ffffff; --text:#1f2430; --muted:#566170; --line:#e4dcd6;
+  --accent:#c2410c; --accent-soft:#fdece3; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+    --accent:#fb9a62; --accent-soft:#3a241a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d212b; --text:#e6e8ee; --muted:#9aa3b5; --line:#2e3442;
+  --accent:#fb9a62; --accent-soft:#3a241a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#7c2d12,#c2410c 60%,#ea580c);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1a0f08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1a0f08}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1a0f08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1a0f08}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto;color:var(--text)}
+.fig text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:currentColor}
+.fig .ln{stroke:currentColor;fill:none;stroke-width:2}
+.fig .grid{stroke:var(--line);fill:none;stroke-width:1}
+.fig .kurve{stroke:var(--accent);fill:none;stroke-width:3}
+.fig .dot{fill:currentColor}
+.fig .bg{fill:var(--card);stroke:currentColor;stroke-width:2}
+.figcap{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 8px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  /* solution version: no write lines, so every task stays on one page with its answers */
+  body.print-eh{font-size:10.5pt;line-height:1.4}
+  body.print-eh .card{padding-top:8px;padding-bottom:8px;margin-bottom:8px}
+  body.print-eh .lines{display:none}
+  body.print-eh .task:not(#_){break-inside:avoid!important}
+  select{border:1px solid #666}
+  .fig{color:#000}
+  .fig .grid{stroke:#bbb}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Physik</a> › <a href="./">Optische Phänomene</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Physik Klasse 9</h1>
+  <p>Leistungskontrolle Optische Phänomene: Phänomene erkennen, Brechung, Lichtgeschwindigkeit, Farben, Laser und Lichtmodelle</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> Taschenrechner &nbsp;·&nbsp; <strong>Gesamt:</strong> 15 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben und Rechnungen vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Bei Rechnungen gilt immer: gegeben → gesucht → Lösung → Antwort. Operatoren und Anforderungsbereiche (hier AFB I und II) stehen an jeder Teilaufgabe.</p>
+    <p class="screen-only" style="margin:.5rem 0 0"><strong>Hinweis:</strong> Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff der Lernseite (Vorgriff nach Lehrplan).</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="15" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="3">
+    <h3>Aufgabe 1 – Optische Phänomene <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jeder Beobachtung das passende Phänomen zu. Nicht jedes Phänomen kommt vor. <em>(3 P.)</em></p><p class="wortspeicher"><strong>Zur Auswahl:</strong> Absorption · Beugung · Brechung · Dispersion · Interferenz · Polarisation · Reflexion</p><div class="row auto-item" data-correct="Brechung" data-solution="Brechung"><label class="q" for="a1-0">a) Ein Löffel im Wasserglas sieht an der Wasseroberfläche geknickt aus.</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="Absorption">Absorption</option><option value="Beugung">Beugung</option><option value="Brechung">Brechung</option><option value="Dispersion">Dispersion</option><option value="Interferenz">Interferenz</option><option value="Polarisation">Polarisation</option><option value="Reflexion">Reflexion</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Reflexion" data-solution="Reflexion"><label class="q" for="a1-1">b) Im Schaufenster siehst du dein Spiegelbild.</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Absorption">Absorption</option><option value="Beugung">Beugung</option><option value="Brechung">Brechung</option><option value="Dispersion">Dispersion</option><option value="Interferenz">Interferenz</option><option value="Polarisation">Polarisation</option><option value="Reflexion">Reflexion</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Beugung" data-solution="Beugung"><label class="q" for="a1-2">c) Ein Laserstrahl geht durch einen sehr dünnen Spalt. Der Lichtfleck an der Wand dahinter ist viel breiter als der Spalt.</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="Absorption">Absorption</option><option value="Beugung">Beugung</option><option value="Brechung">Brechung</option><option value="Dispersion">Dispersion</option><option value="Interferenz">Interferenz</option><option value="Polarisation">Polarisation</option><option value="Reflexion">Reflexion</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Dispersion" data-solution="Dispersion"><label class="q" for="a1-3">d) Hinter einem Glasprisma entsteht aus weißem Licht ein Farbband.</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="Absorption">Absorption</option><option value="Beugung">Beugung</option><option value="Brechung">Brechung</option><option value="Dispersion">Dispersion</option><option value="Interferenz">Interferenz</option><option value="Polarisation">Polarisation</option><option value="Reflexion">Reflexion</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Polarisation" data-solution="Polarisation"><label class="q" for="a1-4">e) Zwei Filterfolien liegen hintereinander. Dreht man eine um 90°, wird es dahinter dunkel.</label><span class="ctl"><select id="a1-4"><option value="">–</option><option value="Absorption">Absorption</option><option value="Beugung">Beugung</option><option value="Brechung">Brechung</option><option value="Dispersion">Dispersion</option><option value="Interferenz">Interferenz</option><option value="Polarisation">Polarisation</option><option value="Reflexion">Reflexion</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Interferenz" data-solution="Interferenz"><label class="q" for="a1-5">f) Ein dünner Ölfilm auf einer Pfütze schillert bunt.</label><span class="ctl"><select id="a1-5"><option value="">–</option><option value="Absorption">Absorption</option><option value="Beugung">Beugung</option><option value="Brechung">Brechung</option><option value="Dispersion">Dispersion</option><option value="Interferenz">Interferenz</option><option value="Polarisation">Polarisation</option><option value="Reflexion">Reflexion</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> a) Brechung · b) Reflexion · c) Beugung · d) Dispersion · e) Polarisation · f) Interferenz <span class="hint">– je 0,5 P.</span></p></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – Licht trifft auf Wasser <span class="pkt">(3 P.)</span></h3>
+    <p>Ein Lichtstrahl fällt aus der Luft unter einem Einfallswinkel von 50° auf eine Wasseroberfläche.</p>
+    <figure style="margin:0"><svg class="fig" style="max-width:330px" viewBox="0 0 360 220" role="img" aria-label="Ein Lichtstrahl fällt aus der Luft unter 50 Grad zum Lot auf eine Wasseroberfläche. Im Wasser sind drei mögliche Strahlen 1, 2 und 3 gezeichnet."><rect x="10" y="110" width="340" height="100" class="bg" style="fill:var(--bg);stroke:none"/><line class="ln" x1="10" y1="110" x2="350" y2="110"/><line class="ln" x1="180" y1="10" x2="180" y2="210" style="stroke-dasharray:5 4;stroke-width:1.2"/><text x="185" y="22">Lot</text><text x="16" y="28" style="font-weight:700">Luft</text><text x="16" y="202" style="font-weight:700">Wasser</text><line class="ln" x1="107.2" y1="48.9" x2="180" y2="110" style="stroke-width:3"/><path class="ln" d="M180 70 A40 40 0 0 0 149.4 84.3" style="stroke-width:1.2"/><text x="146" y="66" style="font-weight:700">50°</text><line class="ln" x1="180" y1="110" x2="266.8" y2="148.6" style="stroke-width:2.5"/><text x="279.6" y="159.3" text-anchor="middle" style="font-weight:700">1</text><line class="ln" x1="180" y1="110" x2="234.5" y2="187.8" style="stroke-width:2.5"/><text x="242.5" y="204.3" text-anchor="middle" style="font-weight:700">2</text><line class="ln" x1="180" y1="110" x2="252.8" y2="171.1" style="stroke-width:2.5"/><text x="263.5" y="185.1" text-anchor="middle" style="font-weight:700">3</text></svg><figcaption class="figcap">Welcher Strahl zeigt den richtigen Weg im Wasser?</figcaption></figure><div class="part" data-auto-pts="1"><p>a) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Gib an</strong>, welcher Strahl den Weg des Lichts im Wasser richtig zeigt. <em>(1 P.)</em></p><div class="row auto-item" data-correct="Strahl 2" data-solution="Strahl 2"><label class="q" for="a2-0">Richtig ist:</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="Strahl 1">Strahl 1</option><option value="Strahl 2">Strahl 2</option><option value="Strahl 3">Strahl 3</option></select><span class="fb"></span></span></div></div><div class="part open" data-max="1" data-id="a2b"><label for="a2b">b) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Begründe</strong> deine Wahl. <em>(1 P.)</em></label><textarea id="a2b" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div><div class="part open" data-max="1" data-id="a2c"><label for="a2c">c) <span class="afb" title="Anforderungsbereich">AFB II</span> Nun trifft Licht im Wasser von unten unter einem Einfallswinkel von 60° auf die Wasseroberfläche. Der Grenzwinkel für Wasser–Luft beträgt rund 49°. <strong>Beschreibe</strong>, was mit dem Licht passiert. <em>(1 P.)</em></label><textarea id="a2c" rows="2"></textarea><div class="lines" aria-hidden="true"><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (1 P.)</strong> Strahl 2</p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> Licht ist in Wasser <strong>langsamer</strong> als in Luft, Wasser ist optisch dichter. Beim Übergang in den optisch dichteren Stoff wird das Licht <strong>zum Lot hin</strong> gebrochen: Der Brechungswinkel ist kleiner als 50°. Strahl 1 ist vom Lot weg gebrochen, Strahl 3 gar nicht.</p><p class="hint">Bewertung: Wasser optisch dichter bzw. Licht dort langsamer 0,5 P.; zum Lot hin bzw. Brechungswinkel kleiner als der Einfallswinkel 0,5 P.</p></div><div class="eh-part"><p><strong>c) (1 P.)</strong> 60° ist größer als der Grenzwinkel. Das Licht kommt nicht aus dem Wasser heraus, es wird vollständig an der Oberfläche zurückgeworfen: <strong>Totalreflexion</strong> (Reflexionswinkel 60°).</p><p class="hint">Bewertung: Licht tritt nicht aus bzw. wird vollständig zurückgeworfen 0,5 P.; Begriff Totalreflexion oder Begründung mit dem Grenzwinkel 0,5 P.</p></div></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Signale aus dem All <span class="pkt">(3 P.)</span></h3>
+    <p>Funksignale breiten sich wie Licht mit <em>c</em> = 300 000 km/s aus. Ein Signal einer Raumsonde am Mars ist <strong>12,5 Minuten</strong> zur Erde unterwegs.</p><div class="part open" data-max="2" data-id="a3a"><label for="a3a">a) <span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Berechne</strong>, wie weit die Raumsonde von der Erde entfernt ist. <em>(2 P.)</em></label><textarea id="a3a" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="part" data-auto-pts="1"><p>b) <span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Gib an</strong>, wie lange das Licht der Sonne etwa bis zur Erde braucht. <em>(1 P.)</em></p><div class="row auto-item" data-correct="8 Minuten" data-solution="8 Minuten"><label class="q" for="a3-0">Sonnenlicht braucht etwa …</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="8 Sekunden">8 Sekunden</option><option value="8 Minuten">8 Minuten</option><option value="8 Stunden">8 Stunden</option><option value="8 Tage">8 Tage</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><div class="eh-part"><p><strong>a) (2 P.)</strong> Gegeben: <em>c</em> = 300 000 km/s, <em>t</em> = 12,5 min = 750 s. Gesucht: <em>s</em>. <em>s</em> = <em>c</em> · <em>t</em> = 300 000 km/s · 750 s = <strong>225 000 000 km</strong> (225 Millionen km).</p><p class="hint">Bewertung: Umrechnung in Sekunden 0,5 P., Formel <em>s</em> = <em>c</em> · <em>t</em> 0,5 P., Rechnung 0,5 P., Ergebnis mit Einheit 0,5 P.</p></div><div class="eh-part"><p><strong>b) (1 P.)</strong> 8 Minuten</p></div></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Farben <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Gib an</strong>, welche Farbe du siehst. Nicht jede Farbe kommt vor. <em>(3 P.)</em></p><p class="wortspeicher"><strong>Zur Auswahl:</strong> Blau · Cyan · Gelb · Grün · Magenta · Rot · Schwarz · Weiß</p><div class="row auto-item" data-correct="Gelb" data-solution="Gelb"><label class="q" for="a4-0">a) Rotes und grünes Licht fallen auf dieselbe Stelle einer weißen Wand.</label><span class="ctl"><select id="a4-0"><option value="">–</option><option value="Blau">Blau</option><option value="Cyan">Cyan</option><option value="Gelb">Gelb</option><option value="Grün">Grün</option><option value="Magenta">Magenta</option><option value="Rot">Rot</option><option value="Schwarz">Schwarz</option><option value="Weiß">Weiß</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Cyan" data-solution="Cyan"><label class="q" for="a4-1">b) Grünes und blaues Licht fallen auf dieselbe Stelle einer weißen Wand.</label><span class="ctl"><select id="a4-1"><option value="">–</option><option value="Blau">Blau</option><option value="Cyan">Cyan</option><option value="Gelb">Gelb</option><option value="Grün">Grün</option><option value="Magenta">Magenta</option><option value="Rot">Rot</option><option value="Schwarz">Schwarz</option><option value="Weiß">Weiß</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Weiß" data-solution="Weiß"><label class="q" for="a4-2">c) Rotes, grünes und blaues Licht fallen gleich hell auf dieselbe Stelle.</label><span class="ctl"><select id="a4-2"><option value="">–</option><option value="Blau">Blau</option><option value="Cyan">Cyan</option><option value="Gelb">Gelb</option><option value="Grün">Grün</option><option value="Magenta">Magenta</option><option value="Rot">Rot</option><option value="Schwarz">Schwarz</option><option value="Weiß">Weiß</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Grün" data-solution="Grün"><label class="q" for="a4-3">d) Ein Drucker druckt Cyan und Gelb übereinander auf weißes Papier.</label><span class="ctl"><select id="a4-3"><option value="">–</option><option value="Blau">Blau</option><option value="Cyan">Cyan</option><option value="Gelb">Gelb</option><option value="Grün">Grün</option><option value="Magenta">Magenta</option><option value="Rot">Rot</option><option value="Schwarz">Schwarz</option><option value="Weiß">Weiß</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Rot" data-solution="Rot"><label class="q" for="a4-4">e) Ein gelbes Regencape wird nur mit rotem Licht beleuchtet.</label><span class="ctl"><select id="a4-4"><option value="">–</option><option value="Blau">Blau</option><option value="Cyan">Cyan</option><option value="Gelb">Gelb</option><option value="Grün">Grün</option><option value="Magenta">Magenta</option><option value="Rot">Rot</option><option value="Schwarz">Schwarz</option><option value="Weiß">Weiß</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="Blau" data-solution="Blau"><label class="q" for="a4-5">f) Ein weißes Blatt wird nur mit blauem Licht beleuchtet.</label><span class="ctl"><select id="a4-5"><option value="">–</option><option value="Blau">Blau</option><option value="Cyan">Cyan</option><option value="Gelb">Gelb</option><option value="Grün">Grün</option><option value="Magenta">Magenta</option><option value="Rot">Rot</option><option value="Schwarz">Schwarz</option><option value="Weiß">Weiß</option></select><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> a) Gelb · b) Cyan · c) Weiß · d) Grün · e) Rot · f) Blau <span class="hint">– je 0,5 P.</span></p><p class="hint">a–c: additive Farbmischung (Licht). d: subtraktive Farbmischung (Cyan verschluckt Rot, Gelb verschluckt Blau, übrig bleibt Grün). e: Das gelbe Cape reflektiert Rot und Grün; im roten Licht steckt nur Rot. f: Weiß reflektiert jede Farbe, also das Blau.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="3">
+    <h3>Aufgabe 5 – Richtig oder falsch? <span class="pkt">(3 P.)</span></h3>
+    <div class="part"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(3 P.)</em></p><div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">a) Einen Laserpointer der Klasse 2 darf man auf Autofahrer richten, weil er ungefährlich ist.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-0" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">b) Ein starker Laserstrahl schädigt die Netzhaut schon bei einem kurzen Blick dauerhaft.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-1" value="falsch"> falsch</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">c) Beugung und Interferenz erklärt man mit dem Wellenmodell. Das Strahlenmodell reicht dafür nicht aus.</span><span class="ctl"><label class="opt"><input type="radio" name="a5-2" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a5-2" value="falsch"> falsch</label><span class="fb"></span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong></p><ul><li>a) <strong>falsch</strong> – der Strahl kann blenden und einen Unfall auslösen. Wer Fahrzeugführer blendet, macht sich strafbar.</li><li>b) <strong>richtig</strong> – Laserlicht wird auf einen winzigen Punkt der Netzhaut gebündelt. Bei starken Lasern genügt dafür ein kurzer Blick.</li><li>c) <strong>richtig</strong> – Beugung und Interferenz sind Welleneigenschaften. Lichtstrahlen würden hinter einem Doppelspalt keine dunklen Streifen erzeugen.</li></ul><p class="hint">Je richtiger Antwort 1 P.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>15–14</td><td>13–12</td><td>11–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Physik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank,.task>blockquote{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  /* opt-in: a task marked class="zusammen" stays whole on one page (figure plus all
+     questions), also as task 1. :not(#_) adds ID weight to beat the #aufgabe-1 rule. */
+  .task.zusammen:not(#_),.task.zusammen:not(#_) .keep,.task.zusammen:not(#_) .part{break-inside:avoid!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        // .print-only text (e.g. "Zur Auswahl: ...") is hidden on screen, where build() also
+        // runs (DOMContentLoaded; headless print-to-pdf fires no beforeprint) - it is printed,
+        // so it counts; otherwise every field got the list again
+        if (!el.closest(".print-only") && (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length)) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list;
+      // a task 1 marked "zusammen" stays whole and gets the shared list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1:not(.zusammen)") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>
