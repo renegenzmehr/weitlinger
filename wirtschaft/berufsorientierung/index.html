@@ -334,6 +334,125 @@
     .tb-pair, .pb-pages { break-inside: avoid; }
   }
 </style>
+<style>
+  /* ===== extension 2026-12-12: sections 9-12 (Vorgriff nach Lehrplan); own class names only, old selectors untouched ===== */
+  .vg-note { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 12px; padding: .7rem 1rem; margin: 0 0 1rem;
+             display: flex; gap: .8rem; align-items: flex-start; }
+  .vg-note .ic { font-size: 1.6rem; line-height: 1; }
+  .vg-note strong { color: var(--orange); }
+  .vg-note div > strong:only-child { display: inline; }
+  /* 9: application ways */
+  .bw-lane { cursor: pointer; } .bw-hit { fill: transparent; }
+  .bw-lane.on .bw-hit, .bw-lane:focus-visible .bw-hit { fill: var(--accent-soft); }
+  .bw-road { stroke: var(--seat-empty); stroke-width: 10; stroke-linecap: round; }
+  .bw-trail { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+  .bw-lbl { fill: var(--text); font-weight: 700; }
+  .bw-ok { fill: var(--green); font-weight: 700; }
+  .bw-house { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .bw-roof { fill: var(--accent); }
+  .bw-me circle { fill: var(--text); } .bw-me path { stroke: var(--text); stroke-width: 3.2; fill: none; stroke-linecap: round; }
+  .bw-doc { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+  @media (max-width: 520px) { #bw-svg text.t-muted { font-size: 20px; } #bw-svg .bw-lbl { font-size: 24px; } }
+  .bw-cmp .card ul { padding-left: 1rem; } .bw-cmp .card li { margin: .2rem 0; }
+  /* 10: cover letter and CV on paper (paper stays light in dark mode, like .contract) */
+  .an-letter, .cv-sheet { max-width: 660px; margin: 1rem auto; background: #fffdf6; color: #1f2430; border: 1px solid #8a8f98; border-radius: 4px;
+                          box-shadow: 0 3px 10px rgba(0,0,0,.15); padding: .9rem 1rem; font-size: .9rem; line-height: 1.45; }
+  @media (prefers-color-scheme: dark) { .an-letter, .cv-sheet { background: #f3efe2; } }
+  .an-head { text-align: center; font-size: .75rem; letter-spacing: .04em; color: #4a4f58; margin-bottom: .4rem; }
+  .cv-check .an-head { color: var(--muted); }
+  .an-row { display: flex; gap: .55rem; align-items: flex-start; padding: .3rem .25rem; border-radius: 4px; }
+  .an-row.an-right { justify-content: flex-end; }
+  .an-row.on { background: #fdf0c8; }
+  .an-num { flex-shrink: 0; font: inherit; font-weight: 700; font-size: .85rem; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+            border: 2px solid #0f766e; background: #fff; color: #0f766e; cursor: pointer; padding: 0; }
+  .an-row.on .an-num { background: #0f766e; color: #fff; }
+  .an-sig { font-family: "Segoe Script", "Brush Script MT", cursive; font-size: 1.1rem; color: #1d3f8f; }
+  .an-letter .infobox, .cv-sheet + .infobox { color: var(--text); }
+  .cv-title { font-size: 1.3rem; font-weight: 700; border-bottom: 2px solid #1f2430; margin-bottom: .5rem; }
+  .cv-block { border-left: 6px solid var(--cv); padding: .2rem 0 .4rem .6rem; margin: .45rem 0; }
+  .cv-g1 { --cv: #0f766e; } .cv-g2 { --cv: #b8681a; } .cv-g3 { --cv: #2f6fa5; } .cv-g4 { --cv: #6b4fa0; } .cv-g5 { --cv: #5b6472; }
+  .cv-btn { font: inherit; font-weight: 700; cursor: pointer; border: 0; background: none; color: var(--cv); padding: .1rem 0; text-align: left; }
+  .cv-btn[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 3px; }
+  .cv-row { display: grid; grid-template-columns: 8.2rem 1fr; gap: .5rem; padding: .08rem 0; }
+  .cv-row > span:first-child { color: #4a4f58; }
+  @media (max-width: 500px) { .cv-row { grid-template-columns: 1fr; gap: 0; } .cv-row > span:first-child { font-size: .8rem; } }
+  .cv-check { border: 1px dashed var(--border); border-radius: 10px; padding: .5rem .9rem; background: var(--bg); }
+  .lb-pool { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; min-height: 2.4rem; }
+  .lb-pool .pick { text-align: left; font-weight: 500; }
+  .lb-done { margin: .4rem 0; padding-left: 1.6rem; }
+  .lb-done li { color: var(--green); font-weight: 600; }
+  /* 11: search map and filter tool */
+  .su-line { stroke: var(--border); stroke-width: 2; }
+  .su-me { fill: var(--accent); } .su-me-t { fill: #fff; }
+  .su-node { cursor: pointer; } .su-node rect { stroke-width: 2; }
+  .su-node.pub rect { fill: var(--accent-soft); stroke: var(--accent); } .su-node.pub text { fill: var(--accent); }
+  .su-node.oth rect { fill: var(--bg); stroke: var(--muted); } .su-node.oth text { fill: var(--text); }
+  .su-h.pub { fill: var(--accent); } .su-h.oth { fill: var(--muted); }
+  .su-node.on rect, .su-node:focus-visible rect { stroke-width: 4; }
+  .su-tool { border: 1px dashed var(--accent); border-radius: 10px; padding: .6rem .9rem; margin: .8rem 0; }
+  .su-tool p { margin: .2rem 0 .5rem; }
+  .su-berufe { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .su-count { font-weight: 700; color: var(--accent); }
+  .su-res { list-style: none; padding: 0; margin: .3rem 0; }
+  .su-res li { padding: .35rem .6rem; margin: .25rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+  .su-res li b { color: var(--accent); }
+  /* 12: flow of training paths */
+  .fl-c0 { --fl: #0f766e; } .fl-c1 { --fl: #6b4fa0; } .fl-c2 { --fl: #a3561c; } .fl-c3 { --fl: #2f6fa5; }
+  @media (prefers-color-scheme: dark) { .fl-c0 { --fl: #5fd4c4; } .fl-c1 { --fl: #b9a0e6; } .fl-c2 { --fl: #f0a557; } .fl-c3 { --fl: #7db8e6; } }
+  .fl-start { text-align: center; font-weight: 700; padding: .55rem; border-radius: 10px; background: var(--accent); color: #fff; margin: .6rem auto .2rem; max-width: 420px; }
+  .fl-split { display: block; width: 100%; height: 30px; margin: 0 auto; max-width: 900px; }
+  .fl-split path { stroke: var(--muted); stroke-width: 2; fill: none; }
+  .fl-lanes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+  @media (max-width: 860px) { .fl-lanes { grid-template-columns: 1fr 1fr; } .fl-split { display: none; } }
+  @media (max-width: 520px) { .fl-lanes { grid-template-columns: 1fr; } }
+  .fl-lane { border: 1px solid var(--border); border-top: 5px solid var(--fl); border-radius: 12px; padding: .5rem; background: var(--bg);
+             display: flex; flex-direction: column; gap: .15rem; transition: opacity .3s; }
+  .fl-lane.dim { opacity: .4; }
+  .fl-box { font: inherit; text-align: left; cursor: pointer; border: 2px solid var(--fl); border-radius: 10px; background: var(--card); color: var(--text);
+            padding: .4rem .55rem; line-height: 1.3; }
+  .fl-box b { display: block; color: var(--fl); }
+  .fl-box small { display: block; color: var(--muted); font-size: .8rem; }
+  .fl-box.abs { border-style: double; border-width: 4px; }
+  .fl-arrow { text-align: center; color: var(--fl); font-size: 1rem; line-height: 1.1; }
+  .fl-nh { font-size: .8rem; color: var(--muted); margin-top: .1rem; }
+  .fl-next { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .fl-chip { font: inherit; font-size: .82rem; cursor: pointer; border-radius: 999px; border: 1px solid var(--fl); background: var(--card); color: var(--text); padding: .15rem .6rem; }
+  .fl-box[aria-pressed="true"], .fl-chip[aria-pressed="true"] { outline: 3px solid var(--text); outline-offset: 1px; }
+  .fl-pros { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .fl-pros .card { border-top: 5px solid var(--fl); }
+  .fl-pros .card h4 { color: var(--fl); }
+  /* dual study is not the blue path of the flow chart: own colour */
+  .fl-pros .fl-c3 { --fl: #9a2f66; }
+  @media (prefers-color-scheme: dark) { .fl-pros .fl-c3 { --fl: #f09ac4; } }
+  .fl-pc { list-style: none; padding-left: 0 !important; }
+  .fl-pc li.p::before { content: "➕ "; } .fl-pc li.c::before { content: "➖ "; }
+  @media (prefers-color-scheme: dark) { .fl-start, .su-me-t { color: #0c1a1c; fill: #0c1a1c; } }
+  @media (prefers-reduced-motion: reduce) { .fl-lane { transition: none; } }
+  @media print {
+    .vg-note, .an-letter, .cv-sheet, .bw-cmp .card, .fl-lane, .fl-pros .card, .su-node { break-inside: avoid; }
+    .an-letter, .cv-sheet { box-shadow: none; }
+    .an-row.on { background: none; }
+    .fl-lane.dim { opacity: 1; }
+    .fl-split { display: none; }
+    .fl-lanes { grid-template-columns: 1fr 1fr; }
+    /* the table of the search map may break between rows, otherwise it leaves page 2 of the section half empty */
+    #su-print table { break-inside: auto; }
+    #su-print tr { break-inside: avoid; }
+    #su-print thead { display: table-header-group; break-inside: avoid; }
+    /* cover letter parts and the CV kit (heading, task, seven entries) */
+    #an-print ol { columns: 2; column-gap: 1.6rem; margin: .4rem 0; padding-left: 1.2rem; font-size: .82rem; line-height: 1.35; }
+    #an-print li { break-inside: avoid; }
+    /* a little smaller, so that the letter fits below the cards of section 10 */
+    .an-letter { font-size: .84rem; line-height: 1.35; }
+    .lb-pex { break-inside: avoid; }
+    /* matching: cases and their offers stay on one page; four pro/con cards in two columns */
+    #su-match ~ .pex { break-inside: avoid; }
+    .fl-pros { grid-template-columns: 1fr 1fr; }
+    #bewerbung .card, #unterlagen .card { break-inside: avoid; }
+    .fl-start { break-after: avoid; }
+    #bewerbung .box, #unterlagen .box, #suche .box, #vergleich .box { break-inside: avoid; }
+  }
+</style>
 </head>
 <body>
 
@@ -354,6 +473,10 @@
   <a href="#wege">6 Wege nach Kl. 10</a>
   <a href="#gesetze">7 Gesetze</a>
   <a href="#vertrag">8 Ausbildungsvertrag</a>
+  <a href="#bewerbung">9 Bewerbung</a>
+  <a href="#unterlagen">10 Lebenslauf &amp; Anschreiben</a>
+  <a href="#suche">11 Apps &amp; Portale</a>
+  <a href="#vergleich">12 Wege vergleichen</a>
   <a href="#uebungen">Übungen</a>
   <a href="#check">✅ Checkliste</a>
 </nav>
@@ -755,6 +878,315 @@
   </div>
 </section>
 
+<!-- ============ 9 BEWERBUNGSFORMEN (Vorgriff nach Lehrplan) ============ -->
+<section id="bewerbung">
+  <h2><span class="num">9</span> Bewerbungsformen</h2>
+  <div class="vg-note" role="note"><span class="ic">📘</span><div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Abschnitte 9 bis 12 ergänzen Themen, die der Lehrplan für Klasse 9 vorsieht. In den Probe-LKs kommen sie nicht vor – die Übungen in den Abschnitten fragen sie ab.</div></div>
+  <p>In der Phase <a href="#phasen">Bewerben</a> schickst du deine Unterlagen an Betriebe. Dafür gibt es mehrere Wege. Welchen du nimmst, steht meist in der Stellenanzeige. Steht dort nichts, darfst du nachfragen.</p>
+
+  <h3>🚚 Drei Wege zum Betrieb</h3>
+  <p class="no-print">Starte die Animation: Drei Bewerbungen werden am selben Tag fertig. Tippe auf einen Weg für mehr Infos.</p>
+  <div class="anim">
+    <div class="figwrap anim-live">
+      <svg class="fig" id="bw-svg" viewBox="0 34 600 266" role="img" aria-label="Drei Bewerbungswege von dir zum Betrieb: Mappe per Post, E-Mail und Online-Portal"></svg>
+    </div>
+    <div class="figwrap print-only" id="bw-print"></div>
+    <div class="anim-ctl no-print">
+      <button type="button" class="btn primary" id="bw-play">▶ Start</button>
+      <input type="range" id="bw-t" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+    </div>
+    <p class="anim-cap no-print" id="bw-cap" aria-live="polite"></p>
+  </div>
+  <div class="infobox no-print" id="bw-info" aria-live="polite"><p>Tippe auf einen Weg in der Grafik.</p></div>
+
+  <div class="grid bw-cmp">
+    <div class="card"><h4>📮 Mappe per Post</h4><ul>
+      <li><b>Was?</b> Anschreiben, Lebenslauf und Zeugnisse in einer neuen Mappe</li>
+      <li><b>Unterschrift:</b> mit der Hand</li>
+      <li><b>Vorteil:</b> Du kannst sie besonders gestalten.</li>
+      <li><b>Achte auf:</b> saubere Mappe, glattes Papier, richtiges Porto</li></ul></div>
+    <div class="card"><h4>📧 E-Mail</h4><ul>
+      <li><b>Was?</b> eine kurze E-Mail, alle Unterlagen in <strong>einer</strong> PDF-Datei</li>
+      <li><b>Unterschrift:</b> eingescannt möglich</li>
+      <li><b>Vorteil:</b> kommt schnell an</li>
+      <li><b>Achte auf:</b> seriöse Absender-Adresse, Betreff mit dem Titel der Anzeige; ist nichts angegeben, ist ein Anhang von 2 bis 3 MB sicher</li></ul></div>
+    <div class="card"><h4>🖥️ Online-Portal oder App</h4><ul>
+      <li><b>Was?</b> Eingabefelder ausfüllen, Dateien hochladen</li>
+      <li><b>Unterschrift:</b> nicht nötig</li>
+      <li><b>Vorteil:</b> Du wirst Schritt für Schritt geführt.</li>
+      <li><b>Achte auf:</b> Dateigröße und Format; Unterlagen vorher bereitlegen</li></ul></div>
+  </div>
+
+  <h3>✨ Besondere Arten der Bewerbung</h3>
+  <div class="grid">
+    <div class="card"><h4>✂️ Kurzbewerbung</h4><p>Nur das Wichtigste, kurz und knapp: deine Daten, Schule und angestrebter Abschluss, Wunschberuf, Stärken und Erfahrungen. Die Agentur für Arbeit bietet dafür eine Vorlage mit zwei Seiten an. Will der Betrieb mehr wissen, schickst du die vollständigen Unterlagen.</p></div>
+    <div class="card"><h4>💡 Initiativbewerbung</h4><p>Du bewirbst dich bei einem Betrieb, der gar keine Stelle ausgeschrieben hat. Frag Bekannte nach Betrieben in deinem Wunschberuf oder ruf direkt an. So zeigst du Eigeninitiative.</p></div>
+    <div class="card"><h4>🎬 Video-Bewerbung</h4><p>Du stellst dich in einem kurzen Video vor – meist nur wenige Minuten. In der Regel ergänzt es Anschreiben und Lebenslauf. Ruhiger Hintergrund, keine Nebengeräusche, frei sprechen statt ablesen.</p></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Es gibt drei Versandwege: Mappe per Post, E-Mail mit einer PDF-Datei und Online-Portal. Kurz-, Initiativ- und Video-Bewerbung sind besondere Arten. Was der Betrieb möchte, steht meist in der Anzeige.</div>
+
+  <h3>🎯 Übung: Welcher Begriff passt am besten?</h3>
+  <p class="no-print">Welche Bewerbungsform beschreibt der Fall am genauesten? <span class="score" id="bw-score" aria-live="polite"></span></p>
+  <div id="bw-sort">
+    <div class="sort-item" data-answer="Online-Portal"><p>a) Emma klickt sich auf der Karriereseite einer Bank durch fünf Formularseiten und fügt am Ende ein Bild ihres Zeugnisses ein.</p><div class="sort-btns no-print"></div><div class="sol">Online-Portal: Formular ausfüllen und Dateien hochladen.</div></div>
+    <div class="sort-item" data-answer="Initiativbewerbung"><p>b) Kevin hat nirgends gelesen, dass die Gärtnerei im Ort Azubis sucht. Weil er dort gern lernen würde, meldet er sich trotzdem.</p><div class="sort-btns no-print"></div><div class="sol">Initiativbewerbung: Bewerbung ohne ausgeschriebene Stelle.</div></div>
+    <div class="sort-item" data-answer="Mappe per Post"><p>c) Lara druckt ihre Unterlagen aus, unterschreibt mit Kugelschreiber und kauft einen großen Umschlag.</p><div class="sort-btns no-print"></div><div class="sol">Mappe per Post: Papier, Unterschrift mit der Hand, Versand im Umschlag.</div></div>
+    <div class="sort-item" data-answer="Video-Bewerbung"><p>d) Tim stellt sein Handy aufs Stativ, erzählt zwei Minuten lang von sich und schickt die Aufnahme mit seinen Unterlagen ab.</p><div class="sort-btns no-print"></div><div class="sol">Video-Bewerbung: Sie ergänzt meist die übrigen Unterlagen.</div></div>
+    <div class="sort-item" data-answer="Kurzbewerbung"><p>e) Nele gibt am Messestand ein einziges Blatt ab. Darauf steht knapp, wer sie ist, was sie lernen möchte und was sie gut kann.</p><div class="sort-btns no-print"></div><div class="sol">Kurzbewerbung: nur das Wichtigste, kurz und knapp.</div></div>
+    <div class="sort-item" data-answer="E-Mail"><p>f) Ben speichert alles zusammen unter „Bewerbung_Ben_Beispiel“, tippt ein paar höfliche Zeilen und drückt in seinem Postfach auf „Senden“.</p><div class="sort-btns no-print"></div><div class="sol">E-Mail: eine PDF-Datei im Anhang, kurze Nachricht dazu.</div></div>
+    <div class="sort-item" data-answer="E-Mail"><p>g) Mert trägt die Adresse der Personalabteilung ins „An“-Feld ein, ergänzt die Überschrift „Ausbildung als Elektroniker“ und klickt auf die Büroklammer.</p><div class="sort-btns no-print"></div><div class="sol">E-Mail: Der Beruf steht im Betreff, die Unterlagen hängen an.</div></div>
+    <div class="sort-item" data-answer="Online-Portal"><p>h) Ein Autohaus schreibt: „Lege dir in unserem Karrierebereich im Internet ein Konto an und bewirb dich dort.“ Jana tut das.</p><div class="sort-btns no-print"></div><div class="sol">Online-Portal: Der Betrieb gibt seinen Weg im Internet vor.</div></div>
+  </div>
+
+  <h3>🎯 Übung: richtig oder falsch?</h3>
+  <p class="no-print"><span class="score" id="bwtf-score" aria-live="polite"></span></p>
+  <div id="bw-tf">
+    <div class="sort-item" data-answer="falsch"><p>a) Bewirbst du dich über ein Portal, müssen die Zeugnisse extra im Briefumschlag hinterher.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> In der Regel lädst du dort auch Zeugnisse oder andere Dokumente hoch.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Unter ein ausgedrucktes Anschreiben gehört immer deine Unterschrift mit Stift.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Per Post unterschreibst du das ausgedruckte Anschreiben mit der Hand.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Gibt es von einem Betrieb keine Anzeige, hat eine Bewerbung dort keinen Zweck.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Gerade wenn keine Stelle ausgeschrieben ist, bewirbst du dich initiativ.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>d) Wer ein Video dreht, kann sich den Lebenslauf immer sparen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> In der Regel ist das Video eine Ergänzung zu Anschreiben und Lebenslauf.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Jette hat eine Kurzbewerbung abgeschickt. Es kann gut sein, dass die Firma später noch ihr Zeugnis sehen möchte.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Zuerst kommt nur das Wichtigste. Mehr folgt, wenn der Betrieb es möchte.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>f) Drei einzelne Handyfotos deiner Unterlagen sind für eine E-Mail-Bewerbung schlecht geeignet.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Alles gehört in eine einzige PDF-Datei. So bleibt die Formatierung erhalten.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>g) Wer die fertige Mail vorab an sich selbst schickt, merkt rechtzeitig, ob der Anhang aufgeht.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> So bemerkst du Fehler, bevor der Betrieb sie sieht.</div></div>
+  </div>
+</section>
+
+<!-- ============ 10 LEBENSLAUF UND ANSCHREIBEN (Vorgriff nach Lehrplan) ============ -->
+<section id="unterlagen">
+  <h2><span class="num">10</span> Lebenslauf und Anschreiben</h2>
+  <div class="vg-note" role="note"><span class="ic">📘</span><div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong></div></div>
+  <p>Ob Mappe, E-Mail oder Portal: Die Unterlagen sind fast immer dieselben.</p>
+  <div class="grid">
+    <div class="card"><h4>✉️ Anschreiben</h4><p>Warum dieser Betrieb? Warum dieser Beruf? Warum passt du?</p></div>
+    <div class="card"><h4>📋 Lebenslauf</h4><p>Tabellarisch, übersichtlich, höchstens zwei A4-Seiten.</p></div>
+    <div class="card"><h4>📄 Zeugnisse</h4><p>Das letzte Zeugnis. Ältere Zeugnisse legst du dazu, wenn sie besser sind.</p></div>
+    <div class="card"><h4>🏅 Nachweise</h4><p>Praktikumsbescheinigungen, Kurse, Wettbewerbe, Ehrenamt.</p></div>
+  </div>
+  <div class="box tipp"><strong class="label">📷 Und das Foto?</strong>Ein Bewerbungsfoto ist kein Muss mehr. Wenn du eins beilegst, dann ein gutes Foto – kein Urlaubsbild, kein Selfie.</div>
+
+  <h3>✉️ Das Anschreiben – Teil für Teil</h3>
+  <p class="no-print">Tippe auf eine Nummer im Brief.</p>
+  <div class="an-letter" id="an-letter">
+    <div class="an-head">MUSTER – Person und Betrieb erfunden</div>
+    <div class="an-row" data-n="1"><button type="button" class="an-num" aria-label="Teil 1">1</button><div>Paula Beispiel · Musterweg 3 · 00000 Musterstadt<br>Tel. 0000 123456 · paula.beispiel@example.org</div></div>
+    <div class="an-row" data-n="2"><button type="button" class="an-num" aria-label="Teil 2">2</button><div>Autohaus Muster GmbH<br>Frau Schmidt<br>Hauptstraße 10 · 00000 Musterstadt</div></div>
+    <div class="an-row an-right" data-n="3"><button type="button" class="an-num" aria-label="Teil 3">3</button><div>Musterstadt, 15.09.2027</div></div>
+    <div class="an-row" data-n="4"><button type="button" class="an-num" aria-label="Teil 4">4</button><div><b>Bewerbung um einen Ausbildungsplatz als Kfz-Mechatronikerin, Kennziffer 27-03</b></div></div>
+    <div class="an-row" data-n="5"><button type="button" class="an-num" aria-label="Teil 5">5</button><div>Sehr geehrte Frau Schmidt,</div></div>
+    <div class="an-row" data-n="6"><button type="button" class="an-num" aria-label="Teil 6">6</button><div>auf der Ausbildungsmesse in Musterstadt habe ich mit Ihren Auszubildenden gesprochen. Seitdem weiß ich: In Ihrer Werkstatt möchte ich lernen, wie moderne Fahrzeuge funktionieren.</div></div>
+    <div class="an-row" data-n="7"><button type="button" class="an-num" aria-label="Teil 7">7</button><div>Zurzeit besuche ich die 10. Klasse der Gemeinschaftsschule Musterstadt und mache im Sommer meinen Realschulabschluss. In meinem Betriebspraktikum in einer Kfz-Werkstatt habe ich Räder gewechselt und bei Inspektionen geholfen. Das hat mir viel Spaß gemacht. Physik gehört zu meinen Lieblingsfächern, und zu Hause repariere ich mit meinem Onkel Fahrräder und Mopeds.</div></div>
+    <div class="an-row" data-n="8"><button type="button" class="an-num" aria-label="Teil 8">8</button><div>Über eine Einladung zu einem Vorstellungsgespräch freue ich mich.</div></div>
+    <div class="an-row" data-n="9"><button type="button" class="an-num" aria-label="Teil 9">9</button><div>Mit freundlichen Grüßen<br><span class="an-sig">Paula Beispiel</span></div></div>
+    <div class="an-row" data-n="10"><button type="button" class="an-num" aria-label="Teil 10">10</button><div>Anlagen: Lebenslauf, Zeugnisse, Praktikumsbescheinigung</div></div>
+  </div>
+  <div class="infobox no-print" id="an-info" aria-live="polite"><p>Tippe auf eine Nummer im Brief.</p></div>
+  <div class="print-only" id="an-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Das Anschreiben passt auf eine Seite. Oben stehen Absender, Empfänger, Datum, Betreff und Anrede. Dann folgen Einleitung (warum dieser Betrieb), Hauptteil (warum du passt) und Schluss (Bitte um ein Gespräch).</div>
+
+  <h3>🎯 Übung: Wohin gehört der Satz?</h3>
+  <p class="no-print">In welchen Teil des Anschreibens gehört der Satz – oder gehört er gar nicht hinein? <span class="score" id="an-score" aria-live="polite"></span></p>
+  <div id="an-sort">
+    <div class="sort-item" data-answer="Hauptteil"><p>a) „Im Praktikum in einer Gärtnerei habe ich Beete angelegt und Kunden beim Pflanzenkauf beraten.“</p><div class="sort-btns no-print"></div><div class="sol">Hauptteil: eine Erfahrung, die zeigt, dass du passt.</div></div>
+    <div class="sort-item" data-answer="Schluss"><p>b) „Gern stelle ich mich Ihnen persönlich vor.“</p><div class="sort-btns no-print"></div><div class="sol">Schluss: Bitte um ein Gespräch.</div></div>
+    <div class="sort-item" data-answer="Betreff"><p>c) „Kaufmann im Einzelhandel – Ihre Stellenanzeige vom 3. Mai“</p><div class="sort-btns no-print"></div><div class="sol">Betreff: Beruf und Bezug zur Anzeige.</div></div>
+    <div class="sort-item" data-answer="Einleitung"><p>d) „Ihre Lehrwerkstatt beim Tag der offenen Tür hat mich überzeugt, deshalb möchte ich zu Ihnen.“</p><div class="sort-btns no-print"></div><div class="sol">Einleitung: Warum gerade dieser Betrieb?</div></div>
+    <div class="sort-item" data-answer="Hauptteil"><p>e) „Ich bin zuverlässig: Seit zwei Jahren trage ich samstags Zeitungen aus.“</p><div class="sort-btns no-print"></div><div class="sol">Hauptteil: eine Stärke mit Beispiel belegt.</div></div>
+    <div class="sort-item" data-answer="gehört nicht hinein"><p>f) „Mein Lieblingsessen ist Pizza, und am Wochenende schlafe ich gern lange.“</p><div class="sort-btns no-print"></div><div class="sol">Gehört nicht hinein: hat nichts mit der Ausbildung zu tun.</div></div>
+    <div class="sort-item" data-answer="Einleitung"><p>g) „Ihr Betrieb bildet seit vielen Jahren aus – davon hat mir meine Cousine erzählt, die bei Ihnen gelernt hat.“</p><div class="sort-btns no-print"></div><div class="sol">Einleitung: Bezug zum Betrieb.</div></div>
+  </div>
+
+  <h3>📋 Der Lebenslauf – Baustein für Baustein</h3>
+  <p class="no-print">So kann der Lebenslauf von Paula aussehen. Tippe auf einen Baustein.</p>
+  <div class="cv-sheet" id="cv-sheet">
+    <div class="an-head">MUSTER – Person erfunden</div>
+    <div class="cv-title">Lebenslauf</div>
+    <div class="cv-block cv-g1"><button type="button" class="cv-btn" data-k="0">👤 Persönliche Angaben</button>
+      <div class="cv-row"><span>Name</span><span>Paula Beispiel</span></div>
+      <div class="cv-row"><span>Anschrift</span><span>Musterweg 3, 00000 Musterstadt</span></div>
+      <div class="cv-row"><span>Kontakt</span><span>0000 123456 · paula.beispiel@example.org</span></div>
+      <div class="cv-row"><span>Geboren</span><span>04.05.2012 in Musterstadt</span></div></div>
+    <div class="cv-block cv-g2"><button type="button" class="cv-btn" data-k="1">🔧 Praktische Erfahrung</button>
+      <div class="cv-row"><span>seit 09/2026</span><span>Nebenjob: Prospekte verteilen</span></div>
+      <div class="cv-row"><span>01/2027</span><span>Betriebspraktikum (2 Wochen), Kfz-Werkstatt Muster: Räder gewechselt, bei Inspektionen geholfen, Werkstatt sauber gehalten</span></div></div>
+    <div class="cv-block cv-g3"><button type="button" class="cv-btn" data-k="2">🏫 Schulbildung</button>
+      <div class="cv-row"><span>seit 08/2022</span><span>Gemeinschaftsschule Musterstadt, angestrebter Abschluss: Realschulabschluss (07/2028)</span></div>
+      <div class="cv-row"><span>08/2018 – 07/2022</span><span>Grundschule Musterstadt</span></div></div>
+    <div class="cv-block cv-g4"><button type="button" class="cv-btn" data-k="3">⭐ Besondere Kenntnisse</button>
+      <div class="cv-row"><span>Sprachen</span><span>Englisch: gut</span></div>
+      <div class="cv-row"><span>Computer</span><span>Textverarbeitung, Tabellen</span></div>
+      <div class="cv-row"><span>Ehrenamt</span><span>Jugendfeuerwehr Musterstadt (seit 2023)</span></div></div>
+    <div class="cv-block cv-g5"><button type="button" class="cv-btn" data-k="4">✍️ Ort, Datum, Unterschrift</button>
+      <div class="cv-row"><span></span><span>Musterstadt, 15.09.2027 · <span class="an-sig">Paula Beispiel</span></span></div></div>
+  </div>
+  <div class="infobox no-print" id="cv-info" aria-live="polite"><p>Tippe auf einen Baustein.</p></div>
+  <div class="box"><strong class="label">⬆️ Das Neueste zuerst</strong>In jedem Baustein beginnst du mit dem, was am kürzesten zurückliegt. Bei jedem Eintrag nennst du den Zeitraum mit Monat und Jahr.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Der Lebenslauf ist tabellarisch und höchstens zwei A4-Seiten lang. Üblich ist die Reihenfolge: Persönliche Angaben – Praktische Erfahrung – Schulbildung – Besondere Kenntnisse – Ort, Datum, Unterschrift.</div>
+
+  <h3>🧩 Übung: Lebenslauf-Baukasten</h3>
+  <p class="no-print">Emil hat seine Einträge durcheinandergebracht. Tippe sie in der Reihenfolge an, in der sie in seinem Lebenslauf stehen sollen – von oben nach unten.</p>
+  <div class="no-print">
+    <div class="lb-pool" id="lb-pool"></div>
+    <ol class="lb-done" id="lb-done"></ol>
+    <p class="match-msg" id="lb-msg" aria-live="polite"></p>
+    <button type="button" class="btn" id="lb-reset">Neu mischen</button>
+  </div>
+  <p class="gg">Emil Muster ist erfunden.</p>
+
+  <h3>🔎 Übung: Fehler im Lebenslauf finden</h3>
+  <p class="no-print">Finn hat seinen Lebenslauf geschrieben. Passt die Zeile – oder steckt ein Fehler darin? Als Fehler zählt auch eine überflüssige Zeile. <span class="score" id="cv-score" aria-live="polite"></span></p>
+  <p class="print-only">Passt die Zeile – oder steckt ein Fehler darin? Als Fehler zählt auch eine überflüssige Zeile.</p>
+  <div class="cv-check">
+    <div class="an-head">MUSTER – Person erfunden</div>
+    <div id="cv-sort">
+      <div class="sort-item" data-answer="passt"><p>a) Finn Beispiel, Lindenweg 2, 00000 Beispielstadt, Tel. 0000 654321, geboren am 12.03.2012 in Beispielstadt</p><div class="sort-btns no-print"></div><div class="sol">Passt: Name, Anschrift, Telefon, Geburtsdatum und -ort.</div></div>
+      <div class="sort-item" data-answer="Fehler"><p>b) E-Mail: finn.der.boss2012@…</p><div class="sort-btns no-print"></div><div class="sol">Fehler: unseriöse Adresse – besser Vor- und Nachname.</div></div>
+      <div class="sort-item" data-answer="passt"><p>c) 04/2027 Betriebspraktikum (2 Wochen), Autohaus Muster: Räder gewechselt, Fahrzeuge für Kunden vorbereitet</p><div class="sort-btns no-print"></div><div class="sol">Passt: Zeitraum, Betrieb und Aufgaben.</div></div>
+      <div class="sort-item" data-answer="Fehler"><p>d) Mutter: Friseurin · Vater: Busfahrer</p><div class="sort-btns no-print"></div><div class="sol">Fehler: überflüssig – Angaben zum Beruf deiner Eltern sind nicht erforderlich. Finn streicht die Zeile.</div></div>
+      <div class="sort-item" data-answer="Fehler"><p>e) Schulbildung: 09/2018 – 06/2022 Grundschule Beispielstadt, darunter: seit 09/2022 Gemeinschaftsschule Beispielstadt</p><div class="sort-btns no-print"></div><div class="sol">Fehler: Üblich ist, mit dem Neuesten zu beginnen – erst die Gemeinschaftsschule, dann die Grundschule.</div></div>
+      <div class="sort-item" data-answer="Fehler"><p>f) Besondere Kentnisse: Englisch gut, Tabellenkalkulation</p><div class="sort-btns no-print"></div><div class="sol">Fehler: Rechtschreibung – richtig ist „Kenntnisse“. Lass deine Bewerbung immer gegenlesen.</div></div>
+      <div class="sort-item" data-answer="passt"><p>g) Fußball im Verein seit sechs Jahren, Kapitän der Mannschaft</p><div class="sort-btns no-print"></div><div class="sol">Passt: zeigt Teamgeist und Verantwortung.</div></div>
+      <div class="sort-item" data-answer="Fehler"><p>h) Beispielstadt, 10.09.2017</p><div class="sort-btns no-print"></div><div class="sol">Fehler: falsches Jahr – 2017 liegt lange vor dem Praktikum von 2027. Finn setzt das aktuelle Datum ein.</div></div>
+    </div>
+  </div>
+  <div class="box tipp"><strong class="label">🗣️ Und dann: das Vorstellungsgespräch</strong>Wie du dich auf ein Vorstellungsgespräch vorbereitest, sicher auftrittst und auf typische Fragen antwortest, übst du auf der Deutsch-Seite <a href="../../deutsch/sprechen-zuhoeren/#vorstellung">Sprechen und Zuhören</a>.</div>
+</section>
+
+<!-- ============ 11 APPS UND PORTALE (Vorgriff nach Lehrplan) ============ -->
+<section id="suche">
+  <h2><span class="num">11</span> Ausbildungsplatz suchen: Apps und Portale</h2>
+  <div class="vg-note" role="note"><span class="ic">📘</span><div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong></div></div>
+  <p>Ausbildungsplätze findest du auf vielen Wegen. Kostenlose Angebote von öffentlichen Stellen sind ein guter Start. <span class="no-print">Tippe auf ein Kästchen.</span></p>
+  <div class="figwrap narrow">
+    <svg class="fig" id="su-svg" viewBox="0 0 440 430" role="img" aria-label="Wege zum Ausbildungsplatz: links öffentliche Stellen, rechts weitere Wege"></svg>
+  </div>
+  <div class="infobox no-print" id="su-info" aria-live="polite"><p>Tippe auf ein Kästchen. Türkis = öffentliche Stellen, grau = weitere Wege.</p></div>
+  <div class="table-wrap print-only" id="su-print"></div>
+  <div class="box tipp"><strong class="label">💡 Schulische Ausbildung?</strong>Plätze an Berufsfachschulen stehen meist nicht in Stellenbörsen. Du bewirbst dich direkt bei der Schule – jede Schule hat eigene Fristen.</div>
+
+  <h3 class="no-print">🔍 Probier es aus: So filterst du</h3>
+  <div class="su-tool no-print">
+    <p>Stell den Beruf und den Umkreis um deinen Wohnort ein. Die Angebote sind erfunden.</p>
+    <div class="su-berufe" id="su-berufe"></div>
+    <div class="param"><label for="su-km">Umkreis:</label><input type="range" id="su-km" min="5" max="60" step="5" value="15"><output id="su-km-out"></output></div>
+    <p class="su-count" id="su-count" aria-live="polite"></p>
+    <ul class="su-res" id="su-res"></ul>
+  </div>
+  <div class="box"><strong class="label">🛡️ Sicher suchen – prüfe jede App und jedes Portal</strong>
+    <ul>
+      <li><strong>Wer steckt dahinter?</strong> Ein seriöses Angebot nennt seinen Betreiber im Impressum.</li>
+      <li><strong>Kostet es etwas?</strong> Für die Vermittlung in eine Ausbildung darf nur der Betrieb Geld zahlen – du nie (§ 296a SGB III).</li>
+      <li><strong>Welche Daten will es?</strong> Gib nur an, was für die Bewerbung nötig ist. Ausweis, Passwörter und Kontodaten gehören nicht dazu.</li>
+      <li><strong>Gibt es den Betrieb wirklich?</strong> Prüfe das Angebot auf der Webseite des Betriebs.</li>
+    </ul></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Öffentliche Angebote kommen von der Agentur für Arbeit (Ausbildungsplatzsuche, App AzubiWelt, Berufsberatung) und von den Kammern, zum Beispiel das Lehrstellenradar des Handwerks. Jede App und jedes Portal prüfst du: Wer betreibt es, was kostet es, welche Daten will es?</div>
+
+  <h3>🎯 Übung: seriös oder Warnsignal?</h3>
+  <p class="no-print"><span class="score" id="su-score" aria-live="polite"></span></p>
+  <div id="su-sort">
+    <div class="sort-item" data-answer="seriös"><p>a) Du hast dir bei einer Börse eine Suche gemerkt. Seitdem bekommst du Bescheid, sobald etwas Neues dazukommt.</p><div class="sort-btns no-print"></div><div class="sol">Seriös: ein üblicher Dienst von Stellenbörsen.</div></div>
+    <div class="sort-item" data-answer="seriös"><p>b) Schon vor der Anmeldung erkennst du leicht, welche Firma hinter der App steckt und was mit deinen Angaben passiert.</p><div class="sort-btns no-print"></div><div class="sol">Seriös: Betreiber und Datenschutz sind offen genannt.</div></div>
+    <div class="sort-item" data-answer="Warnsignal"><p>c) Eine Börse zeigt dir die Namen der Betriebe erst, wenn du 49 € überwiesen hast.</p><div class="sort-btns no-print"></div><div class="sol">Warnsignal: Für die Ausbildungsvermittlung zahlst du nichts (§ 296a SGB III).</div></div>
+    <div class="sort-item" data-answer="Warnsignal"><p>d) Ein Unbekannter schreibt dir in einem sozialen Netzwerk: „Schick mir Fotos von beiden Seiten deines Persos, dann ist dir ein Ausbildungsplatz sicher.“</p><div class="sort-btns no-print"></div><div class="sol">Warnsignal: Ausweisdaten gibst du nicht an Unbekannte. Ein Ausbildungsplatz kommt über eine Bewerbung zustande.</div></div>
+    <div class="sort-item" data-answer="Warnsignal"><p>e) Eine Ausbildungs-App will Zugriff auf alle deine Kontakte und Fotos.</p><div class="sort-btns no-print"></div><div class="sol">Warnsignal: Für die Suche braucht die App diese Daten nicht.</div></div>
+    <div class="sort-item" data-answer="seriös"><p>f) Ein Betrieb bittet dich, dich über das Formular auf seiner eigenen Webseite zu bewerben.</p><div class="sort-btns no-print"></div><div class="sol">Seriös: Viele Betriebe nutzen ein eigenes Bewerbungsportal.</div></div>
+    <div class="sort-item" data-answer="Warnsignal"><p>g) Ein Angebot nennt keinen Betrieb, keine Adresse und keinen Beruf – dafür steht da groß „Top-Verdienst, sofort starten!“.</p><div class="sort-btns no-print"></div><div class="sol">Warnsignal: Ein echtes Ausbildungsangebot nennt Betrieb, Ort und Beruf.</div></div>
+  </div>
+
+  <h3>🎯 Übung: Wo findest du, was du suchst?</h3>
+  <p class="no-print">Tippe links einen Fall an, dann rechts das passende Angebot. Ein Angebot bleibt übrig.</p>
+  <div class="match no-print" id="su-match">
+    <div class="col">
+      <button type="button" class="pick" data-key="berufenet">Wie sieht ein Arbeitstag in der Mechatronik aus, und was sollte man dafür mitbringen? Du suchst ein Nachschlagewerk.</button>
+      <button type="button" class="pick" data-key="azubiwelt">Du sitzt im Bus. Am Smartphone willst du Videos zu ganz verschiedenen Berufen ansehen und dir gleich Stellen aus allen Branchen merken.</button>
+      <button type="button" class="pick" data-key="radar">Du möchtest Dachdeckerin werden und suchst die Stellenliste, die deine zuständige Kammer selbst führt.</button>
+      <button type="button" class="pick" data-key="messe">Du möchtest am Samstag an mehreren Ständen mit Azubis reden.</button>
+      <button type="button" class="pick" data-key="beratung">Du hast noch keinen Plan und möchtest, dass dir jemand im Gespräch Fragen stellt und Ideen gibt.</button>
+    </div>
+    <div class="col">
+      <button type="button" class="pick" data-key="beratung">Berufsberatung der Agentur für Arbeit</button>
+      <button type="button" class="pick" data-key="radar">Lehrstellenradar der Handwerkskammern</button>
+      <button type="button" class="pick" data-key="ihk">Industrie- und Handelskammer (IHK)</button>
+      <button type="button" class="pick" data-key="berufenet">BERUFENET der Agentur für Arbeit</button>
+      <button type="button" class="pick" data-key="messe">Ausbildungsmesse</button>
+      <button type="button" class="pick" data-key="azubiwelt">App AzubiWelt</button>
+    </div>
+  </div>
+  <p class="match-msg no-print" id="su-msg" aria-live="polite"></p>
+</section>
+
+<!-- ============ 12 AUSBILDUNGSWEGE VERGLEICHEN (Vorgriff nach Lehrplan) ============ -->
+<section id="vergleich">
+  <h2><span class="num">12</span> Ausbildungswege vergleichen</h2>
+  <div class="vg-note" role="note"><span class="ic">📘</span><div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong></div></div>
+  <p>Welche Wege dir dein Abschluss öffnet, steht in <a href="#wege">Abschnitt 6</a>. Hier vergleichst du die Wege: Wo lernst du? Bekommst du Geld? Welchen Abschluss hast du am Ende – und wie geht es danach weiter? <span class="no-print">Tippe auf ein Kästchen.</span></p>
+  <div class="fl-start">🎓 Abschluss nach Klasse 10</div>
+  <div class="fl-lanes" id="fl-lanes"></div>
+  <div class="infobox no-print" id="fl-info" aria-live="polite"><p>Tippe auf einen Weg, einen Abschluss oder einen nächsten Schritt.</p></div>
+
+  <h3>⚖️ Vor- und Nachteile</h3>
+  <div class="grid fl-pros">
+    <div class="card fl-c0"><h4>Duale Ausbildung</h4><p>📍 Betrieb und Berufsschule<br>💶 Vergütung, mindestens die Mindestvergütung (<a href="#vertrag">Abschnitt 8</a>)</p><ul class="fl-pc">
+      <li class="p">Praxis von Anfang an</li><li class="p">eigenes Geld</li><li class="p">oft Übernahme nach der Ausbildung</li>
+      <li class="c">Du brauchst einen Ausbildungsplatz.</li><li class="c">Urlaubstage statt Schulferien</li></ul></div>
+    <div class="card fl-c1"><h4>Schulische Ausbildung</h4><p>📍 Berufsfachschule und Praktika<br>💶 meist keine Vergütung, an privaten Schulen manchmal Schulgeld</p><ul class="fl-pc">
+      <li class="p">Berufe, die es nur schulisch gibt (z. B. Assistenzberufe)</li><li class="p">viel Theorie, feste Klasse</li>
+      <li class="c">kaum eigenes Geld</li><li class="c">weniger Praxis im Betrieb</li></ul></div>
+    <div class="card fl-c2"><h4>Weiterführende Schule</h4><p>📍 Fachoberschule, berufliches Gymnasium, Oberstufe<br>💶 kein Lohn</p><ul class="fl-pc">
+      <li class="p">höherer Abschluss, mehr Wege offen</li><li class="p">mehr Zeit zum Orientieren</li>
+      <li class="c">noch kein Beruf</li><li class="c">eigenes Geld erst später</li></ul></div>
+    <div class="card fl-c3"><h4>Duales Studium (später)</h4><p>📍 Hochschule und Betrieb<br>💶 in der Regel Vergütung</p><ul class="fl-pc">
+      <li class="p">Studium und Praxis zusammen in 3 bis 5 Jahren</li><li class="p">gute Chancen auf Übernahme</li>
+      <li class="c">sehr hohe Belastung</li><li class="c">Semesterferien (vorlesungsfreie Zeit) verbringst du meist im Betrieb.</li><li class="c">Hochschulzulassung nötig, Bindung an den Betrieb</li></ul></div>
+  </div>
+
+  <h3 class="no-print">🧭 Was ist dir wichtig?</h3>
+  <div class="no-print">
+    <p>Tippe an, was dir wichtig ist. Die Balken zeigen, welcher Weg dazu passt.</p>
+    <div class="chips" id="wv-chips"></div>
+    <div id="wv-res" aria-live="polite"></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die duale Ausbildung verbindet Betrieb und Berufsschule und bringt Geld. Die schulische Ausbildung findet an der Berufsfachschule statt, meist ohne Vergütung. Weiterführende Schulen führen zur Fachhochschulreife oder zum Abitur. Ein duales Studium verbindet später Hochschule und Betrieb. Kein Weg ist eine Sackgasse.</div>
+
+  <h3>🎯 Übung: Welcher Weg ist es?</h3>
+  <p class="no-print"><span class="score" id="fl-score" aria-live="polite"></span></p>
+  <div id="fl-sort">
+    <div class="sort-item" data-answer="duale Ausbildung"><p>a) Aylin steht an drei Tagen in einer Backstube und sitzt an zwei Tagen im Unterricht. Am Monatsende ist Geld auf ihrem Konto.</p><div class="sort-btns no-print"></div><div class="sol">Duale Ausbildung: Betrieb und Berufsschule, mit Vergütung.</div></div>
+    <div class="sort-item" data-answer="duales Studium"><p>b) Max hat Abitur. Mal besucht er Vorlesungen in Elektrotechnik, mal arbeitet er monatelang bei einem Energieversorger, der ihn durchgehend bezahlt.</p><div class="sort-btns no-print"></div><div class="sol">Duales Studium: Hochschule und Betrieb.</div></div>
+    <div class="sort-item" data-answer="schulische Ausbildung"><p>c) Lisa wird Sozialassistentin. Sie hat Stundenplan und Klasse, zwischendurch hilft sie einige Wochen in einer Kita. Geld bekommt sie dafür keines.</p><div class="sort-btns no-print"></div><div class="sol">Schulische Ausbildung: ein Beruf, gelernt an der Berufsfachschule.</div></div>
+    <div class="sort-item" data-answer="weiterführende Schule"><p>d) Jonas hat den Realschulabschluss. Weil er später studieren will, lernt er noch zwei Jahre an einer Schule, die genau dafür da ist.</p><div class="sort-btns no-print"></div><div class="sol">Weiterführende Schule: Die Fachoberschule führt zur Fachhochschulreife.</div></div>
+    <div class="sort-item" data-answer="duale Ausbildung"><p>e) Mila war drei Jahre Lehrling in einem Friseursalon und hatte wochenweise Unterricht. Jetzt hat sie ausgelernt.</p><div class="sort-btns no-print"></div><div class="sol">Duale Ausbildung: gelernt im Betrieb und in der Berufsschule.</div></div>
+    <div class="sort-item" data-answer="schulische Ausbildung"><p>f) Ben lernt zwei Jahre lang einen Informatikberuf, vor allem im Klassenraum. Für ein paar Wochen schnuppert er in eine Firma. Am Ende hat er einen Beruf.</p><div class="sort-btns no-print"></div><div class="sol">Schulische Ausbildung: staatlicher Abschluss an der Berufsfachschule.</div></div>
+    <div class="sort-item" data-answer="duales Studium"><p>g) Lea hat einen Lehrvertrag unterschrieben und sich gleichzeitig zum Studieren eingeschrieben.</p><div class="sort-btns no-print"></div><div class="sol">Duales Studium (ausbildungsintegrierend): Berufsabschluss und Bachelor.</div></div>
+    <div class="sort-item" data-answer="weiterführende Schule"><p>h) Emir drückt nach der Zehnten noch drei Jahre die Schulbank, mit Schwerpunkt Technik. Danach stehen ihm alle Studienfächer offen.</p><div class="sort-btns no-print"></div><div class="sol">Weiterführende Schule: Abschluss Abitur.</div></div>
+  </div>
+
+  <h3>🎯 Übung: richtig oder falsch?</h3>
+  <p class="no-print"><span class="score" id="fltf-score" aria-live="polite"></span></p>
+  <div id="fl-tf">
+    <div class="sort-item" data-answer="falsch"><p>a) Eine schulische Ausbildung bringt dir immer eine Ausbildungsvergütung.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Meist gibt es keine Vergütung. Eine Ausnahme ist die Pflegeausbildung (§ 19 PflBG).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Eine Abiturientin darf noch Bäckerin lernen.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Auf gemeinsamen Antrag von Azubi und Betrieb kann die Ausbildungszeit dann verkürzt werden (im Handwerk: § 27c Handwerksordnung).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>c) In der dualen Ausbildung hast du immer Anspruch auf eine Vergütung.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Der Betrieb zahlt eine angemessene Vergütung (§ 17 BBiG).</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Ein Tischlermeister darf studieren, obwohl er kein Abitur hat.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Meister, Techniker und Fachwirte haben einen allgemeinen Hochschulzugang (Kultusministerkonferenz 2009).</div></div>
+    <div class="sort-item" data-answer="falsch"><p>e) Wer dual studieren will, braucht nur den Realschulabschluss.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> Du brauchst eine Hochschulzulassung, meist Fachhochschulreife oder Abitur.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Im dualen Studium hast du in den Semesterferien immer frei.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Falsch:</strong> In den Semesterferien arbeitest du meist im Betrieb. Frei hast du nur an Urlaubstagen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>g) Wer Realschulabschluss und Gesellenbrief hat, braucht bis zur Fachhochschulreife nur noch ein Jahr Fachoberschule.</p><div class="sort-btns no-print"></div><div class="sol"><strong>Richtig:</strong> Dort erwirbst du die Fachhochschulreife (siehe Abschnitt 6).</div></div>
+  </div>
+
+  <h3>📚 Quellen zu den Abschnitten 9 bis 12</h3>
+  <p class="gg">Abgerufen am 12.12.2026. Personen, Betriebe, Adressen und Angebote in den Beispielen sind erfunden.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Wirtschaft Sachsen-Anhalt (Stand 01.08.2019), Kompetenzschwerpunkt „Berufsperspektiven erkunden und planen“, S. 17–18</li>
+    <li>Bundesagentur für Arbeit, meinBERUF: <a href="https://www.arbeitsagentur.de/bildung/bewerbung/bewerbungsarten">Bewerbungsarten im Überblick</a>, <a href="https://www.arbeitsagentur.de/bildung/bewerbung/bewerbungsprozess-ausbildung">So bewirbst du dich auf eine Ausbildung</a>, <a href="https://www.arbeitsagentur.de/bildung/bewerbung/anschreiben">Anschreiben</a>, <a href="https://www.arbeitsagentur.de/bildung/bewerbung/lebenslauf">Lebenslauf</a>, <a href="https://www.arbeitsagentur.de/bildung/studium/duales-studium">Duales Studium</a></li>
+    <li>Bundesagentur für Arbeit: <a href="https://www.arbeitsagentur.de/bildung/datei/anleitung-einfach-kurzbewerbung-ausbildung_ba021743.pdf">Kurzbewerbung für eine Ausbildung (Vorlage, PDF)</a>; <a href="https://www.arbeitsagentur.de/bildung/datei/vertiefend-ausbildungsplatz-finden_ba021498.pdf">Einen Ausbildungsplatz finden (PDF)</a></li>
+    <li>Agentur für Arbeit Lübeck, Presseinfo Nr. 61 vom 17.06.2026: <a href="https://www.arbeitsagentur.de/vor-ort/luebeck/presse/2026-61-die-ausbildungssuche-leichter-gemacht-mit-der-app-azubi-welt">App „Azubi-Welt“</a></li>
+    <li>Gesetze: <a href="https://www.gesetze-im-internet.de/sgb_3/__296a.html">§ 296a SGB III</a>, <a href="https://www.gesetze-im-internet.de/bbig_2005/__8.html">§ 8 BBiG</a>, <a href="https://www.gesetze-im-internet.de/hwo/__27c.html">§ 27c HwO</a> (abgerufen am 13.12.2026), <a href="https://www.gesetze-im-internet.de/pflbg/__19.html">§ 19 PflBG</a></li>
+    <li>Lehrstellenradar der Handwerkskammern: <a href="https://www.lehrstellen-radar.de/">lehrstellen-radar.de</a>; IHK Trier: <a href="https://ihk-trier.de/p/Einstellung_der_IHKLehrstellenboerse_zum_31.12.2024__DERAUSBILDUNGSATLAS.DE_als_neue_Plattform_fuer_Ausbildungsangebote-7-26996.html">Ende der IHK-Lehrstellenbörse zum 31.12.2024</a>; IHK Halle-Dessau: <a href="https://www.ihk.de/halle/produktmarken/aus-und-weiterbildung/ausbildung-1-/ausbildung-von-a-bis-z/lehrstellenboerse-3922894">Suchplattform hallo-beruf.de</a>; Handwerkskammer Halle: <a href="https://www.hwkhalle.de/neue-landesweite-info-plattform-fuer-berufsausbildung-und-praktika-gestartet/">Start der gemeinsamen Plattform</a> (abgerufen am 13.12.2026)</li>
+    <li>Bundesinstitut für Berufsbildung: <a href="https://www.bibb.de/dienst/publikationen/de/21008">Verzeichnis der anerkannten Ausbildungsberufe 2026</a></li>
+    <li>Kultusministerkonferenz: <a href="https://www.kmk.org/aktuelles/pressearchiv/mitteilung/ergebnisse-der-325-plenarsitzung-der-kultusministerkonferenz-am-5-und-6-maerz-2009-in-stralsund.html">Ergebnisse der 325. Plenarsitzung 2009</a> (Hochschulzugang beruflich Qualifizierter)</li>
+    <li>bpb: <a href="https://www.bpb.de/themen/arbeit/arbeitsmarktpolitik/325325/die-drei-sektoren-der-beruflichen-bildung-schulberufssystem/">Die drei Sektoren der beruflichen Bildung: Schulberufssystem</a></li>
+  </ul>
+</section>
+
 <!-- ============ ÜBUNGEN ============ -->
 <section id="uebungen">
   <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
@@ -806,6 +1238,11 @@
     <li><label><input type="checkbox"> Ich kann Pflichten von Azubis und Ausbildenden unterscheiden.</label></li>
     <li><label><input type="checkbox"> Ich kenne den Aufbau eines Praktikumsberichts und kann Tagesbericht und Reflexion unterscheiden.</label></li>
     <li><label><input type="checkbox"> Ich kann einen Tagesbericht sachlich, genau und in der Vergangenheit schreiben – ohne Betriebsgeheimnisse und fremde Namen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne verschiedene Bewerbungsformen und weiß, wann welche passt.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Teile eines Anschreibens.</label></li>
+    <li><label><input type="checkbox"> Ich kann einen tabellarischen Lebenslauf ordnen und typische Fehler finden.</label></li>
+    <li><label><input type="checkbox"> Ich kenne öffentliche Angebote für die Ausbildungsplatzsuche und prüfe Apps und Portale kritisch.</label></li>
+    <li><label><input type="checkbox"> Ich kann Ausbildungswege mit ihren Abschlüssen vergleichen und Vor- und Nachteile nennen.</label></li>
   </ul>
 </section>
 
@@ -1314,6 +1751,447 @@
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
   }
   upd();
+})();
+</script>
+<script>/* extension 2026-12-12: sections 9-12 (Vorgriff nach Lehrplan); runs before the print-view script */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function label(parent, x, y, txt, attrs, lh) {
+    var lines = txt.split("|"), t = el("text", attrs, parent);
+    t.setAttribute("x", x); t.setAttribute("text-anchor", attrs["text-anchor"] || "middle");
+    var y0 = y - (lines.length - 1) * (lh || 16) / 2;
+    lines.forEach(function (l, i) { var s = el("tspan", { x: x, y: (y0 + i * (lh || 16)).toFixed(1) }, t); s.textContent = l; });
+    return t;
+  }
+  function keyAct(g, fn) {
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- single-choice exercises (same behaviour as the exercises in sections 1-8) ----------
+  function makeSort(rootSel, labels, scoreSel) {
+    var items = $$(rootSel + " .sort-item"), score = $(scoreSel);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.ok === "1") right++; } });
+      score.textContent = done ? right + " von " + done + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      labels.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.ok === undefined) it.dataset.ok = ok ? "1" : "0";
+          if (ok) it.classList.add("done");
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  }
+  makeSort("#bw-sort", ["Mappe per Post", "E-Mail", "Online-Portal", "Kurzbewerbung", "Initiativbewerbung", "Video-Bewerbung"], "#bw-score");
+  makeSort("#bw-tf", ["richtig", "falsch"], "#bwtf-score");
+  makeSort("#an-sort", ["Betreff", "Einleitung", "Hauptteil", "Schluss", "gehört nicht hinein"], "#an-score");
+  makeSort("#cv-sort", ["passt", "Fehler"], "#cv-score");
+  makeSort("#su-sort", ["seriös", "Warnsignal"], "#su-score");
+  makeSort("#fl-sort", ["duale Ausbildung", "schulische Ausbildung", "weiterführende Schule", "duales Studium"], "#fl-score");
+  makeSort("#fl-tf", ["richtig", "falsch"], "#fltf-score");
+
+  // ---------- 9) three ways to the company: animation, frame(t) pure in t ----------
+  var BW = [
+    { n: "📮 Mappe per Post", y: 82, arr: 900, mv: "✉️",
+      i: "Anschreiben, Lebenslauf und Zeugnisse kommen in eine neue, saubere Mappe. Das Anschreiben unterschreibst du mit der Hand. Die Post braucht einige Tage. Die klassische Mappe ist heute seltener gefragt." },
+    { n: "📧 E-Mail", y: 162, arr: 420, mv: "📧",
+      i: "Kurzer Text in der E-Mail, alle Unterlagen in einer PDF-Datei im Anhang. Seriöse Absender-Adresse, Betreff mit dem Titel der Anzeige. Schick dir vorher eine Test-E-Mail. In Sekunden beim Betrieb." },
+    { n: "🖥️ Online-Portal oder App", y: 242, arr: 520, mv: "📤",
+      i: "Du füllst auf der Webseite des Betriebs oder in einer App Eingabefelder aus und lädst deine Dateien hoch. Das Portal führt dich Schritt für Schritt. Achte auf Dateigröße und Format." }
+  ];
+  var X0 = 112, X1 = 478;
+  function bwBuild(svg, live) {
+    // person (feet at 150)
+    var me = el("g", { "class": "bw-me", transform: "translate(52 186)" }, svg);
+    el("circle", { cx: 0, cy: -46, r: 9 }, me);
+    el("path", { d: "M0 -37 V-14 M0 -30 L-10 -20 M0 -30 L10 -20 M0 -14 L-8 0 M0 -14 L8 0" }, me);
+    el("text", { x: 52, y: 212, "text-anchor": "middle", "font-size": 19, "font-weight": 700, "class": "t-text" }, svg).textContent = "Du";
+    // company
+    el("rect", { x: 510, y: 112, width: 74, height: 92, rx: 3, "class": "bw-house" }, svg);
+    el("path", { d: "M504 114 L547 84 L590 114 Z", "class": "bw-roof" }, svg);
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 2; c++) el("rect", { x: 522 + c * 30, y: 124 + r * 24, width: 18, height: 14, rx: 2, "class": "bw-roof" }, svg);
+    el("text", { x: 547, y: 228, "text-anchor": "middle", "font-size": 19, "font-weight": 700, "class": "t-text" }, svg).textContent = "Betrieb";
+    // documents prepared at the start
+    var docs = ["Anschreiben", "Lebenslauf", "Zeugnisse"].map(function (d, i) {
+      var g = el("g", {}, svg);
+      el("rect", { x: 14 + i * 8, y: 228 + i * 6, width: 22, height: 28, rx: 2, "class": "bw-doc" }, g);
+      return g;
+    });
+    var docCap = el("text", { x: 52, y: 284, "text-anchor": "middle", "font-size": 15, "class": "t-muted" }, svg);
+    docCap.textContent = "Unterlagen";
+    var lanes = BW.map(function (d, i) {
+      var g = el("g", live ? { "class": "bw-lane", tabindex: 0, role: "button", "aria-label": d.n.replace(/^\S+ /, "") } : { "class": "bw-lane-p" }, svg);
+      el("rect", { x: 96, y: d.y - 38, width: 400, height: 62, rx: 8, "class": "bw-hit" }, g);
+      el("line", { x1: X0, y1: d.y, x2: X1, y2: d.y, "class": "bw-road" }, g);
+      var trail = el("line", { x1: X0, y1: d.y, x2: X0, y2: d.y, "class": "bw-trail" }, g);
+      el("text", { x: 295, y: d.y - 14, "text-anchor": "middle", "font-size": 21, "class": "bw-lbl" }, g).textContent = d.n;
+      var mv = el("text", { x: X0, y: d.y + 9, "text-anchor": "middle", "font-size": 26 }, g);
+      mv.textContent = d.mv;
+      var ok = el("text", { x: X1 + 12, y: d.y + 8, "font-size": 24, "class": "bw-ok" }, g);
+      ok.textContent = "✔";
+      var when = el("text", { x: 295, y: d.y + 28, "text-anchor": "middle", "font-size": 16, "class": "t-muted" }, g);
+      return { g: g, trail: trail, mv: mv, ok: ok, when: when, d: d };
+    });
+    el("text", { x: 300, y: 296, "text-anchor": "middle", "font-size": 13, "class": "t-muted" }, svg).textContent = "Zeitachse nicht maßstäblich";
+    return { docs: docs, lanes: lanes };
+  }
+  function bwFrame(P, t) {
+    P.docs.forEach(function (g, i) { g.style.opacity = t >= 60 + i * 70 ? 1 : 0.15; });
+    P.lanes.forEach(function (L) {
+      var f = clamp((t - 300) / (L.d.arr - 300), 0, 1), x = X0 + (X1 - X0) * f;
+      L.trail.setAttribute("x2", x.toFixed(1));
+      L.mv.setAttribute("x", x.toFixed(1));
+      L.mv.style.opacity = t < 300 || f >= 1 ? 0 : 1;
+      L.ok.style.opacity = f >= 1 ? 1 : 0;
+      L.when.textContent = f >= 1 ? (L.d.arr > 800 ? "angekommen nach einigen Tagen" : "angekommen nach Sekunden") : t >= 300 ? "unterwegs …" : "";
+    });
+  }
+  var bwSvg = $("#bw-svg"), bwP = bwBuild(bwSvg, true), bwT = $("#bw-t"), bwPlay = $("#bw-play"), bwCap = $("#bw-cap"), bwInfo = $("#bw-info");
+  var bwPrint = document.createElementNS(NS, "svg");
+  bwPrint.setAttribute("class", "fig"); bwPrint.setAttribute("viewBox", "0 34 600 266");
+  bwPrint.setAttribute("role", "img"); bwPrint.setAttribute("aria-label", "Endbild: Alle drei Bewerbungen sind beim Betrieb angekommen");
+  $("#bw-print").appendChild(bwPrint);
+  bwFrame(bwBuild(bwPrint, false), 1000);
+  function bwSet(t) {
+    bwT.value = t; bwFrame(bwP, t);
+    bwCap.textContent = t < 300 ? "1. Alle drei Bewerbungen werden fertig: Anschreiben, Lebenslauf, Zeugnisse." :
+      t < 530 ? "2. Abschicken: E-Mail und Portal sind in Sekunden beim Betrieb." :
+      t < 900 ? "3. Die Mappe ist noch mit der Post unterwegs." :
+      "4. Nach einigen Tagen ist auch die Mappe da. Schau danach regelmäßig in dein Postfach – auch in den Spam-Ordner.";
+  }
+  var bwRun = false, bwLast = 0;
+  function bwTick(now) {
+    if (!bwRun) return;
+    var t = +bwT.value + (now - bwLast) / 9; bwLast = now;
+    if (t >= 1000) { bwSet(1000); bwRun = false; bwPlay.textContent = "↺ Nochmal"; return; }
+    bwSet(t); requestAnimationFrame(bwTick);
+  }
+  bwPlay.addEventListener("click", function () {
+    if (reduce) { bwSet(1000); return; }
+    if (bwRun) { bwRun = false; bwPlay.textContent = "▶ Weiter"; return; }
+    if (+bwT.value >= 1000) bwSet(0);
+    bwRun = true; bwPlay.textContent = "⏸ Pause"; bwLast = performance.now(); requestAnimationFrame(bwTick);
+  });
+  bwT.addEventListener("input", function () { bwRun = false; bwPlay.textContent = "▶ Weiter"; bwSet(+bwT.value); });
+  bwSet(0);
+  bwP.lanes.forEach(function (L) {
+    keyAct(L.g, function () {
+      bwP.lanes.forEach(function (o) { o.g.classList.remove("on"); });
+      L.g.classList.add("on");
+      bwInfo.innerHTML = "<h4>" + L.d.n + "</h4><p>" + L.d.i + "</p>";
+    });
+  });
+
+  // ---------- 10) cover letter: parts with click info ----------
+  var AN = {
+    1: ["Absender", "Deine Kontaktdaten: Name, Adresse, Handynummer und eine seriöse E-Mail-Adresse."],
+    2: ["Empfänger", "Name und Adresse des Betriebs. Steht in der Anzeige eine Ansprechperson, schreibst du ihren Namen dazu – richtig geschrieben."],
+    3: ["Ort und Datum", "Rechtsbündig oben, aktuelles Datum im Format TT.MM.JJJJ."],
+    4: ["Betreff", "Die Stellenbezeichnung aus der Anzeige, gegebenenfalls mit Kennziffer."],
+    5: ["Anrede", "Mit Namen ist besser als „Sehr geehrte Damen und Herren“. Die allgemeine Anrede nimmst du nur, wenn du keinen Namen findest."],
+    6: ["Einleitung", "Drei bis höchstens fünf Zeilen: Warum gerade dieser Betrieb? Fang nicht mit „Hiermit bewerbe ich mich …“ an."],
+    7: ["Hauptteil", "Etwa acht Zeilen: Schule und angestrebter Abschluss, Erfahrungen wie ein Praktikum, Stärken mit Beispielen – ohne Übertreibung. Zeig, warum du zum Beruf und zum Betrieb passt."],
+    8: ["Schluss", "Bitte um eine Rückmeldung oder ein Vorstellungsgespräch."],
+    9: ["Grußformel und Unterschrift", "„Mit freundlichen Grüßen“. Per Post unterschreibst du mit der Hand, per E-Mail geht eine eingescannte Unterschrift. Im Online-Formular brauchst du keine."],
+    10: ["Anlagen", "Hier zählst du auf, was du beilegst."]
+  };
+  $("#an-print").innerHTML = "<ol>" + Object.keys(AN).map(function (k) { return "<li><b>" + AN[k][0] + ":</b> " + AN[k][1] + "</li>"; }).join("") + "</ol>";
+  var anInfo = $("#an-info");
+  $$("#an-letter .an-row").forEach(function (r) {
+    $(".an-num", r).addEventListener("click", function () {
+      $$("#an-letter .an-row").forEach(function (o) { o.classList.remove("on"); });
+      r.classList.add("on");
+      var d = AN[r.dataset.n];
+      anInfo.innerHTML = "<h4>" + r.dataset.n + ". " + d[0] + "</h4><p>" + d[1] + "</p>";
+      r.after(anInfo);
+    });
+  });
+
+  // ---------- 10) CV building blocks: click info ----------
+  var CV = [
+    ["Persönliche Angaben", "Name, Adresse, Telefon, E-Mail, Geburtsdatum und -ort. Der Beruf der Eltern ist nicht nötig. Angaben zu Familie und Staatsangehörigkeit sind freiwillig, die Religion nennst du nur, wenn der Betrieb danach fragt."],
+    ["Praktische Erfahrung", "Praktika, Nebenjobs, freiwillige Tätigkeiten. Je Station: Monat und Jahr von – bis, Betrieb, Aufgaben in wenigen Stichpunkten."],
+    ["Schulbildung", "Zeitraum, Schulart und Name der Schule, erreichter oder angestrebter Abschluss."],
+    ["Besondere Kenntnisse", "Sprachen, Computer, Führerschein – und Ehrenamt oder Vereine. Hobbys nur, wenn sie zur Stelle passen."],
+    ["Ort, Datum, Unterschrift", "Am Schluss Ort und Datum. Eine Unterschrift ist nicht unbedingt nötig, zeigt aber, dass der Lebenslauf aktuell ist."]
+  ];
+  var cvInfo = $("#cv-info"), cvBtns = $$("#cv-sheet .cv-btn");
+  cvBtns.forEach(function (b) {
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      cvBtns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      var d = CV[+b.dataset.k];
+      cvInfo.innerHTML = "<h4>" + d[0] + "</h4><p>" + d[1] + "</p>";
+    });
+  });
+
+  // ---------- 10) CV kit: tap Emil's entries in CV order; wrong taps only count ----------
+  var LB = [
+    "Emil Muster, Musterweg 1, 00000 Musterstadt, Tel. 0000 112233",
+    "06/2027 Ferienjob, Getränkemarkt Muster: Leergut sortiert",
+    "02/2027 Betriebspraktikum, Tischlerei Muster: Holz zugeschnitten",
+    "seit 08/2022 Gemeinschaftsschule Musterstadt, angestrebt: Realschulabschluss",
+    "08/2018 – 07/2022 Grundschule Musterstadt",
+    "Englisch: gut; Computer: Textverarbeitung",
+    "Musterstadt, 10.09.2027"
+  ];
+  var lbPool = $("#lb-pool"), lbDone = $("#lb-done"), lbMsg = $("#lb-msg"), lbNext = 0, lbMiss = 0;
+  function lbShuffle() {
+    var a = LB.map(function (d, i) { return i; });
+    do {
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+    } while (a.every(function (v, i) { return v === i; }));
+    return a;
+  }
+  function lbInit() {
+    lbPool.innerHTML = ""; lbDone.innerHTML = ""; lbMsg.textContent = ""; lbNext = 0; lbMiss = 0;
+    lbShuffle().forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pick"; b.textContent = LB[k]; b.dataset.k = k;
+      b.addEventListener("click", function () {
+        if (+b.dataset.k === lbNext) {
+          var li = document.createElement("li"); li.textContent = LB[k]; lbDone.appendChild(li);
+          b.remove(); lbNext++;
+          lbMsg.textContent = lbNext === LB.length ? "Geschafft! " + (lbMiss ? lbMiss + (lbMiss === 1 ? " Fehlversuch." : " Fehlversuche.") : "Ohne Fehlversuch. 🎉") :
+            "Richtig – welcher Eintrag kommt als " + (lbNext + 1) + ".?";
+        } else {
+          lbMiss++;
+          b.classList.add("bad");
+          setTimeout(function () { b.classList.remove("bad"); }, 700);
+          lbMsg.textContent = "Noch nicht – denk an die Reihenfolge der Bausteine und daran, dass das Neueste oben steht.";
+        }
+      });
+      lbPool.appendChild(b);
+    });
+  }
+  $("#lb-reset").addEventListener("click", lbInit);
+  lbInit();
+  // print version of the kit: numbered blanks in a fixed mixed order, solution at the end of the exercise
+  (function () {
+    var mix = [3, 6, 1, 4, 0, 5, 2];
+    var box = lbPool.closest("div.no-print");
+    var p = document.createElement("div"); p.className = "pex lb-pex";
+    p.innerHTML = '<p class="pex-hint">Nummeriere Emils Einträge in der Reihenfolge, in der sie im Lebenslauf stehen (1 = ganz oben).</p><ul class="pex-list">' +
+      mix.map(function (k) { return "<li>___ " + LB[k] + "</li>"; }).join("") + "</ul>";
+    box.after(p);
+    var s = document.createElement("p"); s.className = "pex sol-sammel";
+    s.innerHTML = "<strong>Lösung:</strong> " + LB.map(function (t, i) { return (i + 1) + ". " + t; }).join(" → ");
+    p.after(s);
+  })();
+
+  // ---------- 11) search map ----------
+  var SU = [
+    [1, "Ausbildungs-|platzsuche (BA)", "Ausbildungsplatzsuche der Bundesagentur für Arbeit", "Große Stellenbörse im Internet. Du filterst nach Beruf, Ort und Umkreis und kannst Suchaufträge speichern. Für dich kostenlos."],
+    [1, "App|AzubiWelt (BA)", "App AzubiWelt", "Kostenlose App der Bundesagentur für Arbeit: Berufe mit Beschreibungen und Videos erkunden, Ausbildungsstellen suchen und merken, Push-Nachrichten zu neuen Stellen, Kontakt zur Berufsberatung (Stand: Juni 2026)."],
+    [1, "Berufsberatung|(Agentur f. Arbeit)", "Berufsberatung der Agentur für Arbeit", "Persönliche, kostenlose Beratung zur Berufswahl und zur Suche. Online hilft das Portal meinBERUF; im BERUFENET liest du nach, was man in einem Beruf macht und welcher Abschluss üblich ist."],
+    [1, "Angebote der|Kammern", "Angebote der Kammern", "Die Handwerkskammern sammeln freie Ausbildungsplätze im Lehrstellenradar. Für Berufe in Industrie und Handel fragst du bei der Industrie- und Handelskammer (IHK) deiner Region. Die frühere IHK-Lehrstellenbörse wurde Ende 2024 eingestellt. In Sachsen-Anhalt gibt es außerdem hallo-beruf.de, eine gemeinsame Plattform der Industrie- und Handelskammern und der Handwerkskammern für Ausbildungs- und Praktikumsplätze."],
+    [0, "Ausbildungs-|messen", "Ausbildungsmessen", "Viele Betriebe stellen sich an einem Ort vor. Du kannst Fragen stellen, Azubis kennenlernen und dich manchmal gleich kurz vorstellen. Bring deine Unterlagen mit."],
+    [0, "Betriebe|direkt", "Betriebe direkt", "Viele Betriebe haben auf ihrer Webseite eine Karriereseite mit Bewerbungsformular. Kein Angebot? Dann ist eine Initiativbewerbung möglich (Abschnitt 9)."],
+    [0, "Private Portale|und Apps", "Private Portale und Apps", "Es gibt viele weitere Börsen und Apps von Firmen. Sie können helfen. Manche finanzieren sich über Werbung oder wollen viele Daten – prüfe sie mit der Liste „Sicher suchen“."]
+  ];
+  var sus = $("#su-svg"), suInfo = $("#su-info"), SCX = 220, SCY = 232;
+  el("text", { x: 78, y: 24, "text-anchor": "middle", "font-size": 15, "font-weight": 700, "class": "su-h pub" }, sus).textContent = "öffentliche Stellen";
+  el("text", { x: 362, y: 24, "text-anchor": "middle", "font-size": 15, "font-weight": 700, "class": "su-h oth" }, sus).textContent = "weitere Wege";
+  var nP = 0, nO = 0, suNodes = SU.map(function (d) {
+    var x, y;
+    if (d[0]) { x = 78; y = 74 + 106 * nP++; } else { x = 362; y = 126 + 106 * nO++; }
+    el("line", { x1: SCX, y1: SCY, x2: x, y2: y, "class": "su-line" }, sus);
+    return [d, x, y];
+  });
+  el("circle", { cx: SCX, cy: SCY, r: 54, "class": "su-me" }, sus);
+  label(sus, SCX, SCY + 5, "Ausbildungs-|platz finden", { "font-size": 13, "font-weight": 700, "class": "su-me-t" }, 17);
+  var suGs = suNodes.map(function (n) {
+    var d = n[0], g = el("g", { "class": "su-node " + (d[0] ? "pub" : "oth"), tabindex: 0, role: "button", "aria-label": d[2] }, sus);
+    el("rect", { x: (n[1] - 72).toFixed(1), y: (n[2] - 28).toFixed(1), width: 144, height: 56, rx: 10 }, g);
+    label(g, n[1], n[2] + 5, d[1], { "font-size": 13.5, "font-weight": 700 }, 17);
+    keyAct(g, function () {
+      suGs.forEach(function (o) { o.classList.remove("on"); });
+      g.classList.add("on");
+      suInfo.innerHTML = "<h4>" + d[2] + (d[0] ? " – öffentliche Stelle" : "") + "</h4><p>" + d[3] + "</p>";
+    });
+    return g;
+  });
+  $("#su-print").innerHTML = "<table><thead><tr><th>Weg</th><th>Info</th></tr></thead><tbody>" + SU.map(function (d) { return "<tr><td>" + d[2] + "</td><td>" + d[3] + "</td></tr>"; }).join("") + "</tbody></table>";
+
+  // ---------- 11) filter tool with invented offers ----------
+  var OFF = [
+    ["Kfz-Mechatroniker/in", "Autohaus Muster", 3], ["Kfz-Mechatroniker/in", "Werkstatt Beispiel", 18], ["Kfz-Mechatroniker/in", "Fahrzeugbau Muster", 42],
+    ["Verkäufer/in", "Supermarkt Muster", 1], ["Verkäufer/in", "Modehaus Beispiel", 12], ["Verkäufer/in", "Baumarkt Muster", 27],
+    ["Tischler/in", "Tischlerei Muster", 9], ["Tischler/in", "Holzbau Beispiel", 55]
+  ];
+  var suBeruf = "alle", suKm = $("#su-km"), suBox = $("#su-berufe");
+  ["alle", "Kfz-Mechatroniker/in", "Verkäufer/in", "Tischler/in"].forEach(function (b) {
+    var e = document.createElement("button");
+    e.type = "button"; e.className = "pick"; e.textContent = b === "alle" ? "alle Berufe" : b; e.dataset.b = b;
+    e.setAttribute("aria-pressed", String(b === "alle"));
+    e.addEventListener("click", function () {
+      suBeruf = b;
+      $$("button", suBox).forEach(function (o) { o.setAttribute("aria-pressed", String(o === e)); });
+      suUpd();
+    });
+    suBox.appendChild(e);
+  });
+  function suUpd() {
+    var km = +suKm.value, hit = OFF.filter(function (o) { return (suBeruf === "alle" || o[0] === suBeruf) && o[2] <= km; });
+    $("#su-km-out").textContent = km + " km";
+    $("#su-count").textContent = hit.length + (hit.length === 1 ? " Angebot" : " Angebote") + " gefunden" +
+      (km >= 40 ? " – denk an den langen Weg zum Betrieb und zur Berufsschule." : hit.length < 2 ? " – vergrößere den Umkreis." : ".");
+    $("#su-res").innerHTML = hit.map(function (o) { return "<li><b>" + o[0] + "</b> · " + o[1] + " · " + o[2] + " km entfernt</li>"; }).join("");
+  }
+  suKm.addEventListener("input", suUpd);
+  suUpd();
+
+  // ---------- 11) matching: tap a case, then the offer; distractor stays ----------
+  (function () {
+    var m = $("#su-match"), cols = $$(".col", m), L = $$("button", cols[0]), R = $$("button", cols[1]), msg = $("#su-msg"), cur = null, miss = 0;
+    L.forEach(function (b) {
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        if (b.classList.contains("ok")) return;
+        cur = b;
+        L.forEach(function (o) { if (!o.classList.contains("ok")) o.setAttribute("aria-pressed", String(o === b)); });
+        msg.textContent = "Jetzt rechts das passende Angebot antippen.";
+      });
+    });
+    R.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!cur || b.classList.contains("ok")) { if (!cur) msg.textContent = "Tippe zuerst links einen Fall an."; return; }
+        if (b.dataset.key === cur.dataset.key) {
+          cur.classList.add("ok"); b.classList.add("ok"); cur.disabled = true; b.disabled = true; cur.setAttribute("aria-pressed", "false"); cur = null;
+          var n = L.filter(function (o) { return o.classList.contains("ok"); }).length;
+          msg.textContent = n === L.length ? "Alle zugeordnet! " + (miss ? miss + (miss === 1 ? " Fehlversuch." : " Fehlversuche.") : "Ohne Fehlversuch. 🎉") + " Die IHK ist für Industrie und Handel zuständig – Dachdecken gehört zum Handwerk." : "Richtig! Noch " + (L.length - n) + ".";
+        } else {
+          miss++;
+          b.classList.add("bad");
+          setTimeout(function () { b.classList.remove("bad"); }, 700);
+          msg.textContent = "Passt nicht – versuch ein anderes Angebot.";
+        }
+      });
+    });
+  })();
+
+  // ---------- 12) flow of training paths with degrees ----------
+  var NX = {
+    beruf: ["im Beruf arbeiten", "Mit dem Abschluss arbeitest du als Fachkraft in deinem Beruf."],
+    aufstieg: ["Meister, Techniker, Fachwirt", "Aufstiegsfortbildungen nach der Ausbildung. Wer eine davon besteht, darf in der Regel auch ohne Abitur an einer Hochschule studieren (Beschluss der Kultusministerkonferenz 2009, die Einzelheiten regelt jedes Bundesland)."],
+    fos12: ["Fachoberschule Klasse 12", "Mit Realschulabschluss und abgeschlossener Berufsausbildung gehst du direkt in Klasse 12 und erwirbst die Fachhochschulreife."],
+    weiter: ["Weiterbildung", "Mit Berufserfahrung kannst du dich weiterbilden, zum Beispiel an einer Fachschule oder mit einer Aufstiegsfortbildung."],
+    fh: ["Studium an einer Fachhochschule", "Die Fachhochschulreife berechtigt zum Studium an einer Fachhochschule (Hochschule für angewandte Wissenschaften)."],
+    uni: ["Studium an Universität oder Fachhochschule", "Mit dem Abitur stehen dir alle Studiengänge an Universitäten und Fachhochschulen offen."],
+    dstud: ["duales Studium", "Studium an einer Hochschule plus Ausbildung oder Praxisphasen im Betrieb, meist 3 bis 5 Jahre. Du brauchst eine Hochschulzulassung (meist Fachhochschulreife oder Abitur) und einen Vertrag mit einem Betrieb. In der Regel gibt es eine Vergütung. Ausbildungsintegrierend hast du am Ende zwei Abschlüsse: Berufsabschluss und Bachelor. Die Belastung ist hoch."],
+    ausb: ["Ausbildung", "Auch mit Fachhochschulreife oder Abitur kannst du eine Ausbildung machen. Auf gemeinsamen Antrag kann die Ausbildungszeit verkürzt werden (§ 8 BBiG, im Handwerk § 27c Handwerksordnung)."]
+  };
+  var FL = [
+    { c: "fl-c0", w: ["Duale Ausbildung", "Betrieb + Berufsschule · 2 bis 3,5 Jahre"],
+      wi: "Du lernst abwechselnd im Betrieb und in der Berufsschule. Du hast einen Ausbildungsvertrag (Abschnitt 8) und bekommst eine Vergütung. Es gibt 324 anerkannte Ausbildungsberufe (Verzeichnis des Bundesinstituts für Berufsbildung, Stand 2026).",
+      a: ["Berufsabschluss", "Prüfung vor der Kammer, z. B. Gesellenbrief"],
+      ai: "Am Ende legst du die Abschlussprüfung vor der zuständigen Stelle ab, meist einer Kammer (IHK, Handwerkskammer). Im Handwerk heißt das Zeugnis Gesellenbrief.",
+      n: ["beruf", "aufstieg", "fos12"] },
+    { c: "fl-c1", w: ["Schulische Ausbildung", "Berufsfachschule + Praktika · 1 bis 3 Jahre"],
+      wi: "Unterricht an der Berufsfachschule, dazu Praktika. Meist gibt es keine Vergütung; an privaten Schulen kann Schulgeld anfallen, unter Umständen gibt es Schüler-BAföG. Ausnahme Pflege: Dort zahlt der Träger eine Vergütung (§ 19 PflBG). Typisch sind Gesundheits-, Sozial- und Erziehungsberufe und Assistenzberufe.",
+      a: ["Staatlicher Berufsabschluss", "z. B. staatlich geprüfte Assistentin"],
+      ai: "Die Ausbildung endet mit einer staatlichen Abschlussprüfung. Das ist ein vollwertiger Berufsabschluss.",
+      n: ["beruf", "weiter"] },
+    { c: "fl-c2", w: ["Fachoberschule", "Klassen 11 und 12"],
+      wi: "Voraussetzung ist der Realschulabschluss. Fachrichtungen sind zum Beispiel Wirtschaft, Technik, Gesundheit und Soziales, Gestaltung. Eine Vergütung gibt es nicht.",
+      a: ["Fachhochschulreife", "nach Klasse 12"],
+      ai: "Mit der Fachhochschulreife darfst du an einer Fachhochschule studieren. Du kannst auch eine Ausbildung beginnen.",
+      n: ["fh", "dstud", "ausb"] },
+    { c: "fl-c3", w: ["Berufliches Gymnasium oder Oberstufe", "Schule bis zum Abitur"],
+      wi: "Voraussetzung ist der erweiterte Realschulabschluss. Das berufliche Gymnasium dauert drei Jahre (Klassen 11 bis 13) und hat Schwerpunkte wie Wirtschaft, Technik, Gesundheit und Soziales.",
+      a: ["Abitur", "allgemeine Hochschulreife"],
+      ai: "Das Abitur öffnet alle Studiengänge – und natürlich auch jede Ausbildung.",
+      n: ["uni", "dstud", "ausb"] }
+  ];
+  var flBox = $("#fl-lanes"), flInfo = $("#fl-info"), flPress = [], flLanes = [];
+  // branching lines from the start box to the four lanes (wide screens only)
+  var split = document.createElementNS(NS, "svg");
+  split.setAttribute("class", "fl-split"); split.setAttribute("viewBox", "0 0 400 30"); split.setAttribute("preserveAspectRatio", "none"); split.setAttribute("aria-hidden", "true");
+  el("path", { d: "M200 0 V12 M50 12 H350 M50 12 V30 M150 12 V30 M250 12 V30 M350 12 V30", "vector-effect": "non-scaling-stroke" }, split);
+  flBox.before(split);
+  function flShow(btn, lane, h, p) {
+    flPress.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+    if (btn) btn.setAttribute("aria-pressed", "true");
+    flLanes.forEach(function (l) { l.classList.toggle("dim", !!lane && l !== lane); });
+    flInfo.innerHTML = "<h4>" + h + "</h4><p>" + p + "</p>";
+    if (window.matchMedia("(max-width: 520px)").matches && lane) lane.after(flInfo); else flBox.after(flInfo);
+  }
+  FL.forEach(function (d) {
+    var lane = document.createElement("div");
+    lane.className = "fl-lane " + d.c;
+    function box(cls, t, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "fl-box" + cls; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = "<b>" + t[0] + "</b><small>" + t[1] + "</small>";
+      b.addEventListener("click", function () { fn(b); });
+      flPress.push(b); lane.appendChild(b);
+      return b;
+    }
+    function arrow() { var a = document.createElement("div"); a.className = "fl-arrow"; a.setAttribute("aria-hidden", "true"); a.textContent = "▼"; lane.appendChild(a); }
+    box("", d.w, function (b) { flShow(b, lane, d.w[0], d.wi); });
+    arrow();
+    box(" abs", [d.a[0], "🎓 " + d.a[1]], function (b) { flShow(b, lane, "Abschluss: " + d.a[0], d.ai); });
+    arrow();
+    var nh = document.createElement("div"); nh.className = "fl-nh"; nh.textContent = "danach zum Beispiel:"; lane.appendChild(nh);
+    var nx = document.createElement("div"); nx.className = "fl-next";
+    d.n.forEach(function (k) {
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "fl-chip"; c.textContent = NX[k][0]; c.dataset.k = k; c.setAttribute("aria-pressed", "false");
+      c.addEventListener("click", function () {
+        flShow(null, null, NX[k][0], NX[k][1]);
+        $$(".fl-chip", flBox).forEach(function (o) { o.setAttribute("aria-pressed", String(o.dataset.k === k)); });
+      });
+      flPress.push(c); nx.appendChild(c);
+    });
+    lane.appendChild(nx);
+    flLanes.push(lane); flBox.appendChild(lane);
+  });
+
+  // ---------- 12) what matters to me? (just a suggestion) ----------
+  var WAYS = ["duale Ausbildung", "schulische Ausbildung", "weiterführende Schule", "duales Studium (später)"];
+  var CRIT = [
+    ["bald eigenes Geld verdienen", [2, 0, 0, 1]], ["viel praktisch arbeiten", [2, 1, 0, 1]], ["einen höheren Schulabschluss", [0, 0, 2, 0]],
+    ["später studieren", [0, 0, 2, 2]], ["ein Sozial-, Gesundheits- oder Assistenzberuf", [1, 2, 0, 0]], ["noch Zeit zum Orientieren", [0, 0, 2, 0]]
+  ];
+  var wvSel = {}, wvBox = $("#wv-chips");
+  CRIT.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = c[0]; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () { wvSel[i] = !wvSel[i]; b.setAttribute("aria-pressed", String(!!wvSel[i])); wvUpd(); });
+    wvBox.appendChild(b);
+  });
+  function wvUpd() {
+    var sc = [0, 0, 0, 0], any = false;
+    CRIT.forEach(function (c, i) { if (wvSel[i]) { any = true; c[1].forEach(function (w, j) { sc[j] += w; }); } });
+    var mx = Math.max.apply(null, sc) || 1, res = $("#wv-res");
+    res.innerHTML = !any ? '<p class="gg">Noch nichts angetippt.</p>' : WAYS.map(function (w, j) {
+      return '<div class="fbar"><span>' + w + '</span><span class="fb"><span style="width:' + (sc[j] / mx * 100).toFixed(0) + '%"></span></span><b>' + sc[j] + "</b></div>";
+    }).join("") + '<p class="gg">Nur eine Anregung zum Weiterdenken – sprich mit der Berufsberatung und deiner Familie.</p>';
+  }
+  wvUpd();
 })();
 </script>
 <style>
