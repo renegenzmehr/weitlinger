@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mit Stimme und Instrumenten musizieren</title>
+<style>
+  :root {
+    --bg: #f8f5fc; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #9333ea; --accent-soft: #f3e8fd;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e2dcea;
+    --ink: #1f2430; --paper: #ffffff;
+    --l1: #b45309; --l2: #2563eb; --l3: #15803d; --l4: #7c3aed;
+    --l1s: #fdebd3; --l2s: #dbe7fd; --l3s: #d8f0df; --l4s: #ebe1fd;
+    --pick: #fde68a; --pick-ink: #1f2430;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15121b; --card: #1e1a26; --text: #e8e4ee; --muted: #a59db3;
+      --accent: #cf9cfb; --accent-soft: #33204a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #352d42;
+      --ink: #e8e4ee; --paper: #2a2433;
+      --l1: #f59e0b; --l2: #60a5fa; --l3: #4ade80; --l4: #c4a5fd;
+      --l1s: #3d2a12; --l2s: #182a45; --l3s: #16341f; --l4s: #2c2045;
+      --pick: #fde68a; --pick-ink: #1f2430;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #581c87, #9333ea 60%, #c026d3); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals li { margin: .35rem 0; }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box.achtung { border-color: var(--red); background: var(--red-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  .card ul { margin: .3rem 0; padding-left: 1.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; margin: .3rem 0; justify-content: center; }
+  .legend span::before { content: ""; display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; margin-right: .35rem; vertical-align: -2px; background: var(--c); }
+  .stanza { border: 2px solid var(--green); border-radius: 12px; padding: .8rem 1rem; background: var(--bg); margin: 1rem 0; }
+  .stanza h4 { margin: 0 0 .4rem; }
+  .stanza p { margin: 0; line-height: 1.7; }
+  .stanza .sy { border-radius: 3px; }
+  .stanza .sy.cur { background: var(--pick); color: var(--pick-ink); }
+
+  /* buttons and exercises */
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button, .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num, .beat button.on { color: #1a0b2a; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.done .sol { display: block; }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .hot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .flow-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+  .flow-ctl .lab { font-weight: 600; font-size: .92rem; min-width: 6.5rem; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; margin: .5rem 0; }
+  .infobox p { margin: .2rem 0; }
+  .gaptext p { line-height: 2.3; margin: .4rem 0; }
+  .gaptext select { font: inherit; font-size: .95rem; max-width: 100%; padding: .1rem .3rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--card); color: var(--text); }
+  .gaptext select.ok { border-color: var(--green); background: var(--green-soft); }
+  .gaptext select.bad { border-color: var(--red); background: var(--red-soft); }
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  body > footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+
+  /* figures */
+  .figwrap { margin: .8rem 0; }
+  .figwrap > svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+  .figwrap-narrow > svg { max-width: 460px; }
+  .figwrap-small > svg { max-width: 340px; }
+  .print-only { display: none; }
+  [hidden] { display: none !important; }
+  .fig text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .fig .lab { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: middle; }
+  .fig .small { fill: var(--muted); font-size: 11.5px; font-weight: 600; text-anchor: middle; }
+  .fig .ln { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+  .hot { cursor: pointer; }
+  .hot .shape { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+  .hot .nb { fill: var(--accent); }
+  .hot .nbt { fill: #fff; font-size: 12px; font-weight: 800; text-anchor: middle; }
+  .hot.sel .shape { stroke: var(--orange); stroke-width: 4; }
+  @media (prefers-color-scheme: dark) { .hot .nbt { fill: #1a0b2a; } }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); min-width: 0; }
+  .anim-cap { font-weight: 600; min-height: 3.2em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  .anim-val { font-variant-numeric: tabular-nums; font-weight: 800; min-width: 5.5rem; }
+
+  /* voice organ */
+  .vo .body { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+  .vo .res { fill: var(--l3s); stroke: var(--l3); stroke-width: 2; }
+  .vo .ton { fill: var(--l1s); stroke: var(--l1); stroke-width: 2.4; }
+  .vo .atem { fill: var(--l2s); stroke: var(--l2); stroke-width: 2; }
+  .vo .dia { fill: none; stroke: var(--l2); stroke-width: 4; stroke-linecap: round; }
+  /* vocal folds */
+  .vf .ring { fill: var(--l1s); stroke: var(--l1); stroke-width: 2; }
+  .vf .fold { fill: #f8fafc; stroke: var(--ink); stroke-width: 1.6; }
+  .vf .glot { fill: #2a1730; }
+  /* posture */
+  .po .sil { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+  /* keyboard */
+  .kb .wk { fill: #fff; stroke: #1f2430; stroke-width: 1.2; }
+  .kb .bk { fill: #1f2430; }
+  .kb .wk.hl { fill: #fde68a; }
+  .kb .bk.hl { fill: #b45309; }
+  .kb .kn { fill: var(--text); font-size: 12px; font-weight: 700; text-anchor: middle; }
+  .kb .rng rect { stroke-width: 2; }
+  .kb .rng text { font-size: 12.5px; font-weight: 800; fill: var(--text); text-anchor: middle; }
+  .kb .rng.sel rect { stroke: var(--orange) !important; stroke-width: 4; }
+  /* mutation */
+  .mu .lx { fill: var(--l1s); stroke: var(--l1); stroke-width: 2.2; }
+  .mu .vf2 { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .mu .sc { stroke: var(--muted); stroke-width: 1.2; }
+  .mu .scb { stroke: var(--muted); stroke-width: 2; }
+  .mu .mk { fill: var(--accent); }
+  .mu .ttl { fill: var(--text); font-size: 15px; font-weight: 800; text-anchor: middle; }
+  /* organ */
+  .og .part { fill: var(--bg); stroke: var(--ink); stroke-width: 1.8; }
+  .og .wood { fill: var(--l1s); stroke: var(--l1); stroke-width: 1.8; }
+  .og .pipe { fill: #d6d9e0; stroke: #4b5563; stroke-width: 1.4; }
+  .og .pipe.on { fill: #fde68a; stroke: #b45309; }
+  .og .mouth { fill: #1f2430; }
+  .og .duct { fill: var(--l2s); stroke: var(--l2); stroke-width: 1.6; }
+  .og .wind { stroke: var(--l2); stroke-width: 3; fill: none; stroke-dasharray: 7 6; stroke-linecap: round; }
+  .og .trak { stroke: var(--muted); stroke-width: 2; fill: none; }
+  .og .trak.on { stroke: var(--orange); stroke-width: 3; }
+  .og .slider { fill: var(--l4s); stroke: var(--l4); stroke-width: 1.4; }
+  .og .key { fill: #fff; stroke: #1f2430; stroke-width: 1; }
+  .og .key.on { fill: #f59e0b; }
+  .og .knob { fill: var(--l4); }
+  .og .wave { fill: none; stroke: var(--orange); stroke-width: 2.6; stroke-linecap: round; }
+  .og .flr { stroke: var(--muted); stroke-width: 2; }
+  .og .fan { stroke: var(--l2); stroke-width: 3; stroke-linecap: round; }
+  .og .valve { fill: var(--orange); }
+  .organ-keys { display: flex; gap: 3px; margin: .5rem 0; max-width: 420px; }
+  .organ-keys button { flex: 1; min-width: 0; height: 5.2rem; font: inherit; font-weight: 700; font-size: .9rem; border: 1px solid #1f2430; border-radius: 0 0 6px 6px;
+                       background: #fff; color: #1f2430; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: .3rem; }
+  .organ-keys button.down { background: #fde68a; }
+  .regs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+  /* organ: narrow screens show big numbers in the drawing and the names in a legend below */
+  .og .ln.narrow { display: none; }
+  .og-legend { display: none; }
+  @media screen and (max-width: 560px) {
+    .og .hot .shape, .og .hot .lab, .og .ln.wide { display: none; }
+    .og .ln.narrow { display: inline; }
+    .og .hot .nb { r: 18px; }
+    .og .hot .nbt { font-size: 23px; transform: translateY(3.5px); }
+    .og .hot.sel .nb { stroke: var(--orange); stroke-width: 6; }
+    .og-legend { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+  }
+  /* organ from outside */
+  .oa .wood { fill: var(--l1s); stroke: var(--l1); stroke-width: 1.8; }
+  .oa .pipe { fill: #d6d9e0; stroke: #4b5563; stroke-width: 1.4; }
+  .oa .mouth { fill: #1f2430; }
+  .oa .part { fill: var(--bg); stroke: var(--ink); stroke-width: 1.8; }
+  .oa .key { fill: #fff; stroke: #1f2430; stroke-width: 1; }
+  .oa .flr { stroke: var(--muted); stroke-width: 2; }
+
+  /* sound sources and drums */
+  .ks .shape { fill: var(--bg); }
+  .ks .ico { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .ks .icof { fill: var(--accent); }
+  .dk .drum { fill: var(--l4s); stroke: var(--ink); stroke-width: 2; }
+  .dk .cym { fill: #f6d77c; stroke: #8a6d1d; stroke-width: 1.6; }
+  .dk .stand { stroke: var(--muted); stroke-width: 2.5; }
+  .dk .hot.sel .drum, .dk .hot.sel .cym { stroke: var(--orange); stroke-width: 4; }
+  .beat { display: grid; grid-template-columns: 5.6rem repeat(8, minmax(0, 1fr)); gap: 3px; margin: .6rem 0; max-width: 640px; }
+  .beat .rl { font-weight: 700; font-size: .88rem; align-self: center; }
+  .beat .cnt { text-align: center; font-weight: 800; color: var(--muted); font-size: .9rem; }
+  .beat .cnt.now { color: var(--orange); }
+  .beat button { height: 2.3rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--card); cursor: pointer; padding: 0; font: inherit; font-weight: 800; color: var(--accent); }
+  .beat button.on { background: var(--accent); color: #fff; }
+  .beat button.now { outline: 3px solid var(--orange); outline-offset: -1px; }
+  @media (prefers-color-scheme: dark) { .beat button.on { color: #1a0b2a; } }
+
+  @media (max-width: 560px) {
+    .fig .lab { font-size: 17px; } .fig .small { font-size: 14px; } .hot .nbt { font-size: 15px; }
+    .kb .kn { font-size: 16px; } .kb .rng text { font-size: 16px; }
+    .mu .ttl { font-size: 18px; }
+    .beat { grid-template-columns: 4.2rem repeat(8, minmax(0, 1fr)); }
+    .beat .rl { font-size: .78rem; }
+  }
+  @media (hover: hover) { .hot:hover { filter: brightness(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    /* paper is white: light colours also when the browser is in dark mode */
+    :root:root { --bg: #fff; --card: #fff; --text: #000; --muted: #444; --accent: #6b21a8; --accent-soft: #f3e8fd; --green: #1f8a57; --green-soft: #e3f4ea;
+      --orange: #b8681a; --orange-soft: #fcf0e1; --red: #b33a3a; --red-soft: #f9e6e6; --border: #bbb; --ink: #000; --paper: #fff;
+      --l1: #b45309; --l2: #2563eb; --l3: #15803d; --l4: #7c3aed; --l1s: #fdebd3; --l2s: #dbe7fd; --l3s: #d8f0df; --l4s: #ebe1fd; }
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; border: 0; padding: .4rem 0; }
+    h2, h3 { break-after: avoid; }
+    .figwrap, table, .card, .box, .vorgriff, .stanza, li, .beat { break-inside: avoid; }
+    .print-only { display: block !important; }
+    .infobox, .anim-ctl, .anim-cap { display: none !important; }
+    .hot .nbt { fill: #fff !important; }
+    .stanza .sy.cur { background: none; }
+    textarea { display: none !important; }
+    /* keep the sources compact so that no almost empty last page remains */
+    #quellen { font-size: .8rem; line-height: 1.4; }
+    #quellen .gg { font-size: inherit; }
+    .figwrap > svg.oa { max-width: 440px; }
+    .keep { break-inside: avoid; }
+    /* druck-uebungen:start */
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    span.print-only, b.print-only, small.print-only { display: inline !important; }
+    .sort-item .sol, .sort-item .sort-btns, .gaptext select, .gaptext .score, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .sort-item { break-inside: avoid; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    /* druck-uebungen:end */
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Musik</a> › <span>Mit Stimme und Instrumenten musizieren</span></div>
+  <h1>🎤 Mit Stimme und Instrumenten musizieren</h1>
+  <p>Musik · Klasse 9 · Wie die Stimme funktioniert, gesund singen, Stimmlagen und Stimmwechsel, die Orgel, wie Instrumente klingen, gemeinsam musizieren, „An die Freude“</p>
+</header>
+
+<nav>
+  <a href="#lehrplan">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#stimme">1 Die Stimme</a>
+  <a href="#gesund">2 Gesund singen</a>
+  <a href="#stimmlagen">3 Stimmlagen</a>
+  <a href="#stimmwechsel">4 Stimmwechsel</a>
+  <a href="#orgel">5 Die Orgel</a>
+  <a href="#klang">6 Klangerzeugung</a>
+  <a href="#zusammen">7 Zusammen spielen</a>
+  <a href="#freude">8 An die Freude</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="lehrplan">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Singen und Musizieren ist im Musikunterricht das Wichtigste. Dafür musst du dein „Instrument“ kennen: die eigene Stimme. Dazu kommen die Instrumente, mit denen ihr gemeinsam spielt – und die Orgel, das größte Instrument überhaupt.</p>
+  <p>Laut Lehrplan Musik Sachsen-Anhalt steht das in <strong>Klasse 9</strong> im Schwerpunkt <strong>„Mit Stimme und Instrumenten musizieren“</strong>. Dort steht unter anderem: die junge Erwachsenenstimme <strong>„physiologisch richtig, d. h. gesund gebrauchen“</strong>, Lieder und Rhythmen gemeinsam musizieren, <strong>„Klang, Aussehen und Funktionsweise der Orgel erkennen und beschreiben“</strong> und „An die Freude“ (1. Strophe) auswendig können. Stimmlagen und Stimmwechsel stehen dort schon in Klasse 7/8 – die Abschnitte 3 und 4 sind eine <strong>Wiederholung</strong>. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>🫁 erklären, wie in deinem Körper ein <strong>Ton entsteht</strong> → <a href="#stimme">Abschnitt 1</a></li>
+    <li>💧 deine Stimme <strong>gesund gebrauchen</strong>: Haltung, Atmung, Einsingen, Stimmpflege → <a href="#gesund">Abschnitt 2</a></li>
+    <li>🎹 die <strong>Stimmlagen</strong> Sopran, Alt, Tenor und Bass unterscheiden → <a href="#stimmlagen">Abschnitt 3</a> (Wiederholung Kl. 7/8)</li>
+    <li>📉 beschreiben, was beim <strong>Stimmwechsel</strong> passiert → <a href="#stimmwechsel">Abschnitt 4</a> (Wiederholung Kl. 7/8)</li>
+    <li>⛪ Aussehen, Aufbau, Funktion und Klang der <strong>Orgel</strong> beschreiben → <a href="#orgel">Abschnitt 5</a></li>
+    <li>🎻 Instrumente nach ihrer <strong>Klangerzeugung</strong> und ihrer Gruppe ordnen → <a href="#klang">Abschnitt 6</a></li>
+    <li>🥁 Regeln für das <strong>Zusammenspiel</strong> nennen und einen Grundbeat bauen → <a href="#zusammen">Abschnitt 7</a></li>
+    <li>🎶 „An die Freude“ auswendig singen und <strong>gestaltet vortragen</strong> → <a href="#freude">Abschnitt 8</a></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    Mach den Ton an: Alle Klänge erzeugt die Seite selbst im Browser – es wird keine Aufnahme geladen. Tippe auf Bilder und Tasten, dann erscheinen Infos. Jede Übung zeigt dir sofort, ob du richtig liegst. Noten lesen und die Klaviatur übst du auf der Seite <a href="../epochen-hiphop/#noten">Barock, Romantik und HipHop</a>, Lieder mit Akkorden begleiten auf der Seite <a href="../akkorde/">Akkorde</a>.
+  </div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Stimmlagen auf der Klaviatur, Orgel-Schnittbild, Klangerzeugung, richtig oder falsch, gesund singen, Zusammenspiel, „An die Freude“ gestalten (18 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 STIMME ============ -->
+<section id="stimme">
+  <h2><span class="num">1</span> Die Stimme – ein Instrument, das du immer dabeihast</h2>
+  <p>Wie jedes Blasinstrument braucht deine Stimme drei Dinge: einen <strong>Luftstrom</strong>, etwas, das <strong>schwingt</strong>, und einen <strong>Raum</strong>, der den Klang verstärkt. Tippe auf die Teile im Bild.</p>
+  <div class="figwrap figwrap-narrow"><svg class="fig vo" id="vo" viewBox="0 0 478 400" role="img" aria-label="Schnittbild von Kopf, Hals und Brust mit Resonanzräumen, Kehlkopf, Luftröhre, Lunge und Zwerchfell"></svg></div>
+  <div class="legend" aria-hidden="true"><span style="--c:var(--l2)">Atemorgan</span><span style="--c:var(--l1)">Tonerzeuger</span><span style="--c:var(--l3)">Resonanzräume</span></div>
+  <div class="infobox" id="vo-info" aria-live="polite">Tippe auf einen Namen.</div>
+  <ul class="print-only" id="vo-print"></ul>
+  <h3>Die Stimmlippen von oben</h3>
+  <p>Beim Atmen stehen die beiden Stimmlippen weit offen. Zum Singen schließen sie sich fast ganz, die Luft von unten drückt sie auseinander, sie federn zurück – im Chorgesang je nach Ton etwa 90- bis 900-mal in der Sekunde. Starte die Animation und verändere die <strong>Spannung</strong>.</p>
+  <div class="figwrap figwrap-small"><svg class="fig vf" id="vf" viewBox="0 0 320 240" role="img" aria-label="Blick von oben auf die Stimmlippen im Kehlkopf"></svg></div>
+  <div class="anim-ctl no-print">
+    <button type="button" class="btn primary" id="vf-play">▶ Singen</button>
+    <span class="lab">Spannung</span>
+    <input type="range" id="vf-t" min="0" max="24" step="1" value="8" aria-label="Spannung der Stimmlippen">
+    <span class="anim-val" id="vf-val">e</span>
+  </div>
+  <div class="anim-cap" id="vf-cap" aria-live="polite"></div>
+  <p class="print-only gg">Im Bild: Stimmlippen beim Singen (fast geschlossen). Beim Atmen stehen sie weit offen.</p>
+  <h3>🎯 Übung: Was entspricht bei der Stimme …?</h3>
+  <p class="no-print">Andere Instrumente funktionieren ähnlich wie deine Stimme. Tippe an, welcher Teil der Stimme dieselbe Aufgabe hat. <span class="score" id="vo-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="vo-score" data-opts="Lunge und Zwerchfell|Luftröhre|Stimmlippen|Resonanzräume|Zunge und Lippen">
+    <div class="sort-item" data-answer="Resonanzräume"><p>a) Bei der Gitarre macht der hohle Holzkörper den Klang der Saiten laut und warm.</p><div class="sort-btns no-print"></div><div class="sol">Resonanzräume – Rachen, Mund und Nase verstärken den Ton wie der Gitarrenkörper.</div></div>
+    <div class="sort-item" data-answer="Lunge und Zwerchfell"><p>b) Beim Dudelsack drückt der Arm gleichmäßig auf den Luftsack.</p><div class="sort-btns no-print"></div><div class="sol">Lunge und Zwerchfell – sie liefern den gleichmäßigen Luftstrom.</div></div>
+    <div class="sort-item" data-answer="Stimmlippen"><p>c) Bei der Trompete schwingen die Lippen des Spielers im Mundstück.</p><div class="sort-btns no-print"></div><div class="sol">Stimmlippen – auch sie werden vom Luftstrom in Schwingung versetzt.</div></div>
+    <div class="sort-item" data-answer="Zunge und Lippen"><p>d) Ein Sprechroboter erzeugt schon einen gleichbleibenden Summton. Um daraus „p“, „t“ und „l“ zu bilden, braucht er zusätzlich bewegliche Teile, die den Luftweg kurz versperren oder verengen.</p><div class="sort-btns no-print"></div><div class="sol">Zunge und Lippen – beim „p“ schließen sich die Lippen, beim „t“ und „l“ arbeitet die Zunge.</div></div>
+    <div class="sort-item" data-answer="Stimmlippen"><p>e) Wird eine Geigensaite straffer gespannt, klingt sie höher.</p><div class="sort-btns no-print"></div><div class="sol">Stimmlippen – Muskeln im Kehlkopf spannen sie: straffer = höher.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Die Stimme hat drei Teile: Das <strong>Atemorgan</strong> (Lunge, Zwerchfell) liefert die Luft, die <strong>Stimmlippen</strong> im Kehlkopf erzeugen den Ton, die <strong>Resonanzräume</strong> (Rachen, Mund, Nase) verstärken und formen ihn. Straffer gespannte Stimmlippen klingen höher.</div>
+</section>
+
+<!-- ============ 2 GESUND SINGEN ============ -->
+<section id="gesund">
+  <h2><span class="num">2</span> Stimmbildung – gesund singen</h2>
+  <p>Nach dem Stimmwechsel hast du eine <strong>junge Erwachsenenstimme</strong>. Sie ist noch nicht „fertig“: Sie braucht Training, wie ein Muskel – und Schonung, wenn sie müde ist. Gute Sänger achten auf vier Dinge: Haltung, Atmung, Einsingen und Stimmpflege. Tippe auf die Nummern im Bild.</p>
+  <div class="figwrap figwrap-small"><svg class="fig po" id="po" viewBox="0 0 320 360" role="img" aria-label="Sängerin in guter Haltung mit fünf nummerierten Stellen"></svg></div>
+  <div class="infobox" id="po-info" aria-live="polite">Tippe auf eine Nummer.</div>
+  <ul class="print-only" id="po-print"></ul>
+  <div class="grid">
+    <div class="card"><h4>🔥 Einsingen</h4><p>Wie beim Sport: erst aufwärmen. Gähnen und Kiefer lockern, auf „mm“ summen, mit den Lippen flattern („brrr“), dann kleine Sirenen von tief nach hoch. Beginne in der bequemen <strong>Mittellage</strong>.</p></div>
+    <div class="card"><h4>💧 Stimmpflege</h4><ul><li>viel Wasser trinken</li><li>Räuspern meiden: Die Stimmlippen schlagen dabei hart aufeinander. Besser schlucken oder leise summen.</li><li>nicht dauernd schreien oder gegen Lärm anreden</li><li>bei Erkältung wenig sprechen, aber auch nicht flüstern</li><li>heiser länger als zwei Wochen → zur HNO-Ärztin oder zum HNO-Arzt</li></ul></div>
+  </div>
+  <h3>🎯 Übung: Richtig oder falsch?</h3>
+  <p class="no-print">Entscheide bei jeder Aussage. <span class="score" id="rf-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="rf-score" data-opts="richtig|falsch">
+    <div class="sort-item" data-answer="falsch"><p>a) Wenn es im Hals kratzt, hilft kräftiges Räuspern den Stimmlippen.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – beim Räuspern prallen die Stimmlippen hart aufeinander. Besser: einen Schluck Wasser trinken oder summen.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>b) Wer seit drei Wochen heiser ist, sollte seine Stimme ärztlich untersuchen lassen.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – Heiserkeit, die länger als zwei Wochen dauert, gehört zur HNO-Ärztin oder zum HNO-Arzt.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>c) Bei einer Erkältung ist Flüstern immer die beste Schonung für die Stimme.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – Flüstern strengt den Kehlkopf ebenfalls an. Besser: wenig sprechen, in normaler Lautstärke.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>d) Wer beim Singen die Schultern zu den Ohren zieht, macht es sich schwerer.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – sie machen Hals und Kehlkopf fest. Die Schultern sollen locker bleiben.</div></div>
+    <div class="sort-item" data-answer="richtig"><p>e) Wer laut rufen muss, sollte immer tief in den Bauch atmen und mit der Stimme nicht in eine höhere Tonlage rutschen.</p><div class="sort-btns no-print"></div><div class="sol">Richtig – die tiefe Atmung nimmt den Druck vom Kehlkopf, eine hochgeschraubte Stimme strengt ihn an.</div></div>
+    <div class="sort-item" data-answer="falsch"><p>f) Zum Einsingen beginnt man am besten gleich mit den höchsten Tönen.</p><div class="sort-btns no-print"></div><div class="sol">Falsch – man beginnt in der bequemen Mittellage und arbeitet sich langsam nach oben und unten.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Gesund singen heißt: aufrecht und locker stehen, tief in Bauch und Flanken atmen, die Stimme vorher aufwärmen und sie pflegen – viel trinken, nicht räuspern, nicht schreien.</div>
+</section>
+
+<!-- ============ 3 STIMMLAGEN ============ -->
+<section id="stimmlagen">
+  <h2><span class="num">3</span> Die Stimmlagen: Sopran, Alt, Tenor, Bass</h2>
+  <p><span class="pill">Wiederholung Klasse 7/8</span></p>
+  <p>Im gemischten Chor gibt es vier Stimmlagen. Die Frauen singen <strong>Sopran</strong> (hoch) oder <strong>Alt</strong> (tief), die Männer <strong>Tenor</strong> (hoch) oder <strong>Bass</strong> (tief). Dazwischen liegen <strong>Mezzosopran</strong> und <strong>Bariton</strong>. Männerstimmen klingen etwa eine <strong>Oktave</strong> tiefer als Frauenstimmen. Tippe auf einen Balken, dann hörst du den Umfang. Tippe auf eine Taste: Die Seite zeigt, wer diesen Ton singen kann.</p>
+  <div class="figwrap"><svg class="fig kb" id="kb" viewBox="0 0 640 250" role="img" aria-label="Klaviatur vom großen C bis c drei mit den Umfängen von Sopran, Alt, Tenor und Bass"></svg></div>
+  <div class="infobox" id="kb-info" aria-live="polite">Tippe auf einen Balken oder eine Taste.</div>
+  <p class="gg">Die Balken zeigen ungefähre Umfänge geübter Chorstimmen. Bücher nennen leicht unterschiedliche Grenzen, Profis singen oft mehr. Die Tastennamen: C = großes C, c = kleines c, c¹ = eingestrichenes c (die Mitte des Klaviers).</p>
+  <h3>🎯 Übung: Wer kann das singen?</h3>
+  <p class="no-print">Lies die Töne auf der Klaviatur ab. Nicht jede Antwort kommt vor. <span class="score" id="sl-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="sl-score" data-opts="Sopran|Alt|Tenor|Bass|alle vier|keine Chorstimme">
+    <div class="sort-item" data-answer="Sopran"><p>a) Den Ton a² singt im Chor nur …</p><div class="sort-btns no-print"></div><div class="sol">Sopran – der Alt reicht nur bis etwa e².</div></div>
+    <div class="sort-item" data-answer="Bass"><p>b) Den Ton G (großes G) singt im Chor nur …</p><div class="sort-btns no-print"></div><div class="sol">Bass – der Tenor beginnt erst beim kleinen c.</div></div>
+    <div class="sort-item" data-answer="alle vier"><p>c) Den Ton c¹ in der Mitte der Klaviatur singen …</p><div class="sort-btns no-print"></div><div class="sol">Alle vier – c¹ liegt in jedem der vier Bereiche.</div></div>
+    <div class="sort-item" data-answer="Tenor"><p>d) die höhere der beiden Männerstimmen</p><div class="sort-btns no-print"></div><div class="sol">Tenor.</div></div>
+    <div class="sort-item" data-answer="Alt"><p>e) die tiefere der beiden Frauenstimmen</p><div class="sort-btns no-print"></div><div class="sol">Alt.</div></div>
+    <div class="sort-item" data-answer="Sopran"><p>f) singt im vierstimmigen Chorsatz meist die Melodie ganz oben</p><div class="sort-btns no-print"></div><div class="sol">Sopran – die höchste Stimme trägt meist die Melodie.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Frauenstimmen: Sopran (hoch), Alt (tief). Männerstimmen: Tenor (hoch), Bass (tief). Männer singen etwa eine Oktave tiefer als Frauen.</div>
+</section>
+
+<!-- ============ 4 STIMMWECHSEL ============ -->
+<section id="stimmwechsel">
+  <h2><span class="num">4</span> Der Stimmwechsel – die Stimme wird erwachsen</h2>
+  <p><span class="pill">Wiederholung Klasse 7/8</span></p>
+  <p>In der Pubertät <strong>wächst der Kehlkopf</strong>. Die Stimmlippen werden <strong>länger und dicker</strong> – und schwingen deshalb langsamer: Die Stimme wird tiefer. Das nennt man <strong>Stimmwechsel</strong>, Stimmbruch oder <strong>Mutation</strong>. Bei Jungen fällt er viel stärker aus als bei Mädchen. Starte die Animation oder schiebe das Alter.</p>
+  <div class="figwrap"><svg class="fig mu" id="mu" viewBox="0 0 560 270" role="img" aria-label="Kehlkopf und Tonhöhe von Mädchen und Jungen im Stimmwechsel"></svg></div>
+  <div class="anim-ctl no-print">
+    <button type="button" class="btn primary" id="mu-play">▶ Start</button>
+    <input type="range" id="mu-t" min="9" max="18" step="0.05" value="9" aria-label="Alter in Jahren">
+    <span class="anim-val" id="mu-val">9 Jahre</span>
+    <button type="button" class="btn" id="mu-hear">🔊 Hören</button>
+  </div>
+  <div class="anim-cap" id="mu-cap" aria-live="polite"></div>
+  <p class="gg">Schematisch: Jeder Mensch ist anders, der Wechsel kann früher oder später kommen. Die Tonleiter rechts zeigt, wie weit die Stimme sinkt – nicht die genaue Tonhöhe.</p>
+  <h3>🎯 Übung: Mädchen, Junge oder beide?</h3>
+  <p class="no-print">Für wen gilt die Aussage? <span class="score" id="mu-score" aria-live="polite"></span></p>
+  <div class="sorter" data-kat="1" data-score="mu-score" data-opts="Mädchen|Junge|beide">
+    <div class="sort-item" data-answer="Junge"><p>a) Ein Lied, das mit 11 Jahren um c¹ lag, singt die Person mit 17 Jahren um das kleine c.</p><div class="sort-btns no-print"></div><div class="sol">Junge – von c¹ zum kleinen c ist eine ganze Oktave.</div></div>
+    <div class="sort-item" data-answer="beide"><p>b) Die Stimmlippen wachsen in der Pubertät.</p><div class="sort-btns no-print"></div><div class="sol">Beide – bei allen wächst der Kehlkopf mit.</div></div>
+    <div class="sort-item" data-answer="Mädchen"><p>c) Nach dem Wechsel klingt die Stimme nur zwei, drei Halbtöne tiefer als vorher.</p><div class="sort-btns no-print"></div><div class="sol">Mädchen – die Stimme sinkt nur wenig, meist etwa eine kleine Terz (drei Halbtöne).</div></div>
+    <div class="sort-item" data-answer="beide"><p>d) Weil die Stimmlippen langsamer schwingen, klingt die Stimme tiefer.</p><div class="sort-btns no-print"></div><div class="sol">Beide – nur das Ausmaß ist verschieden.</div></div>
+    <div class="sort-item" data-answer="Junge"><p>e) Am Hals tritt der Schildknorpel als „Adamsapfel“ deutlich hervor.</p><div class="sort-btns no-print"></div><div class="sol">Junge – der Kehlkopf wächst bei Jungen deutlich stärker.</div></div>
+    <div class="sort-item" data-answer="Mädchen"><p>f) Der Wechsel setzt im Durchschnitt etwas früher ein, oft schon mit etwa 10 Jahren.</p><div class="sort-btns no-print"></div><div class="sol">Mädchen – etwa 10 bis 15 Jahre, bei Jungen etwa 11 bis 16.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Im Stimmwechsel (Mutation) wächst der Kehlkopf, die Stimmlippen werden länger und dicker. Jungenstimmen sinken etwa eine Oktave, Mädchenstimmen nur wenig, meist etwa eine kleine Terz.</div>
+</section>
+
+<!-- ============ 5 ORGEL ============ -->
+<section id="orgel">
+  <h2><span class="num">5</span> Die Orgel – ein Blasinstrument mit Tasten</h2>
+  <p>Die Orgel sieht aus wie ein Tasteninstrument – aber sie klingt durch <strong>Luft</strong>: Jeder Ton kommt aus einer eigenen <strong>Pfeife</strong>. Große Orgeln haben Tausende Pfeifen, die größten sind viele Meter lang. In Deutschland sind über 50 000 Orgeln im Einsatz. Seit 2017 gehören <strong>Orgelbau und Orgelmusik in Deutschland</strong> zum immateriellen Kulturerbe der Menschheit (UNESCO). Johann Sebastian Bach war selbst Organist – mehr auf der Seite <a href="../epochen-hiphop/#bach">Barock und Bach</a>.</p>
+  <div class="keep">
+  <h3>So sieht eine Orgel aus</h3>
+  <p>Von unten siehst du eine Wand aus hohen Pfeifen, von Holz eingerahmt. Große Orgeln sind höher als ein Wohnhaus-Stockwerk und oft reich verziert. In vielen Kirchen steht die Orgel oben, gegenüber vom Altar. Tippe auf die Namen.</p>
+  <div class="figwrap"><svg class="fig oa" id="oa" viewBox="0 0 420 330" role="img" aria-label="Orgel von außen: Prospekt mit drei Pfeifentürmen in einem Holzgehäuse, davor der Spieltisch auf der Empore"></svg></div>
+  </div>
+  <div class="infobox" id="oa-info" aria-live="polite">Tippe auf einen Namen im Bild.</div>
+  <ul class="print-only" id="oa-print"></ul>
+  <h3>🎯 Übung: Die Orgel von außen</h3>
+  <p class="no-print">Nicht jeder Begriff kommt vor, einer zweimal. <span class="score" id="oa-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="oa-score" data-opts="Altar|Prospekt|Gehäuse|Kanzel|Spieltisch|Empore">
+    <div class="sort-item" data-answer="Empore"><p>a) Die neue Orgel soll hoch über den Sitzbänken stehen. Wohin kommt sie?</p><div class="sort-btns no-print"></div><div class="sol">Empore – das erhöhte Stockwerk in der Kirche.</div></div>
+    <div class="sort-item" data-answer="Prospekt"><p>b) Ein Foto zeigt silberne Röhren, links und rechts zu Türmen gebündelt.</p><div class="sort-btns no-print"></div><div class="sol">Prospekt – die Schauseite der Orgel.</div></div>
+    <div class="sort-item" data-answer="Spieltisch"><p>c) Die Organistin rückt ihre Bank zurecht und stellt die Noten auf. An welchem Teil der Orgel sitzt sie?</p><div class="sort-btns no-print"></div><div class="sol">Spieltisch.</div></div>
+    <div class="sort-item" data-answer="Prospekt"><p>d) Auch Pfeifen, die nie einen Ton von sich geben, werden beim Restaurieren poliert. Wie heißt die sichtbare Pfeifenfront, in der sie stehen?</p><div class="sort-btns no-print"></div><div class="sol">Prospekt – stumme Pfeifen dienen nur dem Aussehen.</div></div>
+    <div class="sort-item" data-answer="Gehäuse"><p>e) Geschnitzte Holzwände umschließen das Innenleben und halten Staub fern.</p><div class="sort-btns no-print"></div><div class="sol">Gehäuse.</div></div>
+  </div>
+  <h3>Das Schnittbild: so ist eine Orgel gebaut</h3>
+  <p>Tippe auf die Namen. Dann starte die Animation: Sie zeigt Schritt für Schritt, wie ein Ton entsteht.</p>
+  <div class="figwrap"><svg class="fig og" id="og" viewBox="0 0 640 390" role="img" aria-label="Schnittbild einer kleinen Orgel mit Gebläse, Balg, Windlade, Pfeifen, Spieltisch, Manualen, Pedal und Traktur"></svg></div>
+  <div class="og-legend no-print" id="og-legend" role="group" aria-label="Namen zu den Nummern im Schnittbild"></div>
+  <div class="anim-ctl no-print">
+    <button type="button" class="btn primary" id="og-play">▶ Start</button>
+    <input type="range" id="og-t" min="0" max="6" step="0.01" value="0" aria-label="Schritt der Animation">
+    <span class="anim-val" id="og-val">Schritt 0</span>
+  </div>
+  <div class="anim-cap" id="og-cap" aria-live="polite"></div>
+  <div class="infobox" id="og-info" aria-live="polite">Tippe auf einen Namen im Bild.</div>
+  <ol class="print-only" id="og-steps"></ol>
+  <ul class="print-only" id="og-print"></ul>
+  <h3>Register: viele Klangfarben in einem Instrument</h3>
+  <p>Ein <strong>Register</strong> ist eine Reihe von Pfeifen gleicher Bauart – für jede Taste eine (bei der „Mixtur“ sogar mehrere). Mit den Registerzügen schaltet die Organistin Reihen ein und aus. Die <strong>Fußtonzahl</strong> sagt, wie hoch ein Register klingt. Sie kommt von der Länge der Pfeife für die tiefste Taste C: Bei 8′ (8 Fuß) ist sie etwa 2,4 m lang. Halbe Länge klingt eine Oktave höher.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Fußtonzahl</th><th>klingt gegenüber der gedrückten Taste …</th></tr>
+    <tr><td>16′</td><td>eine Oktave tiefer</td></tr>
+    <tr><td>8′</td><td>genau so hoch (Normallage)</td></tr>
+    <tr><td>4′</td><td>eine Oktave höher</td></tr>
+    <tr><td>2⅔′</td><td>eine Oktave und eine Quinte höher</td></tr>
+    <tr><td>2′</td><td>zwei Oktaven höher</td></tr>
+  </table></div>
+  <p>Probier es aus: Schalte Register ein und spiele auf dem kleinen Manual. Mehrere Register zusammen ergeben einen neuen Klang – die hohen Register färben den Grundton wie <strong>Obertöne</strong>.</p>
+  <div class="regs no-print" id="og-regs" role="group" aria-label="Register"></div>
+  <div class="organ-keys no-print" id="og-keys" role="group" aria-label="Manual von c1 bis c2"></div>
+  <div class="grid">
+    <div class="card"><h4>🎵 Lippenpfeifen (Labialpfeifen)</h4><p>Der Wind strömt durch einen schmalen Spalt gegen eine Kante, das Labium – wie bei der Blockflöte. Die Luftsäule in der Pfeife schwingt. Die meisten Orgelpfeifen sind so gebaut.</p></div>
+    <div class="card"><h4>🎺 Zungenpfeifen (Lingualpfeifen)</h4><p>Ein dünnes Metallblatt, die Zunge, schwingt im Wind – ähnlich wie das Rohrblatt einer Klarinette. Zungenregister wie die „Trompete“ klingen scharf und schmetternd.</p></div>
+  </div>
+  <h3>🎯 Übung: Welcher Teil der Orgel ist gemeint?</h3>
+  <p class="no-print">Ein Begriff bleibt übrig. <span class="score" id="og-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="og-score" data-opts="Balg|Manual|Pedal|Pfeife|Register|Traktur|Windlade|Saite">
+    <div class="sort-item" data-answer="Register"><p>a) Hiermit wählt die Organistin, ob die Orgel hell, dunkel, zart oder kräftig klingt.</p><div class="sort-btns no-print"></div><div class="sol">Register – jedes Register ist eine eigene Klangfarbe.</div></div>
+    <div class="sort-item" data-answer="Pedal"><p>b) Hier braucht die Organistin gute Schuhe: Sie spielt damit oft die tiefsten Töne.</p><div class="sort-btns no-print"></div><div class="sol">Pedal – meist für die tiefen Basstöne.</div></div>
+    <div class="sort-item" data-answer="Windlade"><p>c) Auf diesem Kasten stehen die Pfeifen. Darin wartet die Luft, bis sich ein Ventil öffnet.</p><div class="sort-btns no-print"></div><div class="sol">Windlade.</div></div>
+    <div class="sort-item" data-answer="Balg"><p>d) Hier wird die Luft gespeichert, damit der Druck gleichmäßig bleibt.</p><div class="sort-btns no-print"></div><div class="sol">Balg.</div></div>
+    <div class="sort-item" data-answer="Traktur"><p>e) Damit wird der Tastendruck bis zu dem Ventil weitergeleitet, das den Wind durchlässt.</p><div class="sort-btns no-print"></div><div class="sol">Traktur – oft mechanisch mit Holzleisten und Drähten, bei manchen Orgeln auch mit Luftdruck oder elektrisch.</div></div>
+    <div class="sort-item" data-answer="Pfeife"><p>f) Hier klingt der Ton. Mehr Länge bedeutet: tiefer.</p><div class="sort-btns no-print"></div><div class="sol">Pfeife.</div></div>
+    <div class="sort-item" data-answer="Manual"><p>g) Hier greifen die zehn Finger – fast wie am Klavier.</p><div class="sort-btns no-print"></div><div class="sol">Manual – große Orgeln haben mehrere davon übereinander.</div></div>
+  </div>
+  <h3>🎯 Übung: Welcher Ton klingt?</h3>
+  <p class="no-print">Die Organistin drückt eine Taste, ein Register ist gezogen. Nimm die Tabelle zu Hilfe. Nicht jeder Ton kommt vor. <span class="score" id="ft-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="ft-score" data-opts="c|g|c¹|g¹|c²|g²|c³">
+    <div class="sort-item" data-answer="g²"><p>a) Taste g¹, Register 4′</p><div class="sort-btns no-print"></div><div class="sol">g² – eine Oktave höher.</div></div>
+    <div class="sort-item" data-answer="c¹"><p>b) Taste c², Register 16′</p><div class="sort-btns no-print"></div><div class="sol">c¹ – eine Oktave tiefer.</div></div>
+    <div class="sort-item" data-answer="g²"><p>c) Taste c¹, Register 2⅔′</p><div class="sort-btns no-print"></div><div class="sol">g² – eine Oktave (c²) und eine Quinte (g²) höher.</div></div>
+    <div class="sort-item" data-answer="g¹"><p>d) Taste g¹, Register 8′</p><div class="sort-btns no-print"></div><div class="sol">g¹ – Normallage.</div></div>
+    <div class="sort-item" data-answer="c³"><p>e) Taste c¹, Register 2′</p><div class="sort-btns no-print"></div><div class="sol">c³ – zwei Oktaven höher.</div></div>
+    <div class="sort-item" data-answer="g"><p>f) Taste g¹, Register 16′</p><div class="sort-btns no-print"></div><div class="sol">g (kleines g) – eine Oktave tiefer.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Gebläse erzeugt den Wind, der Balg speichert ihn, die Windlade verteilt ihn. Mit dem Registerzug wählt man die Pfeifenreihe, die Taste öffnet über die Traktur das Ventil – dann klingt die Pfeife. Manuale spielt man mit den Händen, das Pedal mit den Füßen. 8′ = Normallage, 4′ = eine Oktave höher, 16′ = eine Oktave tiefer. Von außen sieht man Prospekt, Gehäuse und Spieltisch, oft auf einer Empore.</div>
+</section>
+
+<!-- ============ 6 KLANGERZEUGUNG ============ -->
+<section id="klang">
+  <h2><span class="num">6</span> Wie Instrumente klingen: Klangerzeugung und Instrumentengruppen</h2>
+  <p>Jedes Instrument braucht etwas, das <strong>schwingt</strong>. Danach teilt man Instrumente in fünf Gruppen ein. Tippe auf ein Bild – du hörst einen typischen Klang.</p>
+  <div class="figwrap figwrap-narrow"><svg class="fig ks" id="ks" viewBox="0 0 460 300" role="img" aria-label="Fünf Arten der Klangerzeugung: Saite, Luftsäule, Membran, Selbstklinger, elektronisch"></svg></div>
+  <div class="infobox" id="ks-info" aria-live="polite">Tippe auf ein Bild.</div>
+  <ul class="print-only" id="ks-print"></ul>
+  <div class="box tipp"><strong class="label">💡 Größer klingt tiefer</strong>Bei Saiten, Luftsäulen, Membranen und Selbstklingern gilt meist: Ein längerer, größerer oder schwererer Schwinger klingt tiefer – lange Saite, langes Rohr, große Trommel, große Glocke. Straffer gespannte Saiten und Felle klingen höher. Bei elektronischen Instrumenten legt die Elektronik die Tonhöhe fest, nicht die Größe.</div>
+  <h3>🎯 Übung: Was schwingt hier?</h3>
+  <p class="no-print">Ordne jedes Instrument seiner Klangerzeugung zu. <span class="score" id="kl-score" aria-live="polite"></span></p>
+  <div class="sorter" data-kat="1" data-score="kl-score" data-opts="Saite|Luftsäule|Membran|Selbstklinger|elektronisch">
+    <div class="sort-item" data-answer="Saite"><p>a) Gitarre</p><div class="sort-btns no-print"></div><div class="sol">Saite – gezupft.</div></div>
+    <div class="sort-item" data-answer="Luftsäule"><p>b) Orgel</p><div class="sort-btns no-print"></div><div class="sol">Luftsäule – in den Pfeifen schwingt die Luft, obwohl man Tasten drückt.</div></div>
+    <div class="sort-item" data-answer="Selbstklinger"><p>c) Xylofon</p><div class="sort-btns no-print"></div><div class="sol">Selbstklinger – die Holzplatten schwingen selbst.</div></div>
+    <div class="sort-item" data-answer="Membran"><p>d) Pauke</p><div class="sort-btns no-print"></div><div class="sol">Membran – das gespannte Fell schwingt.</div></div>
+    <div class="sort-item" data-answer="elektronisch"><p>e) Drumcomputer</p><div class="sort-btns no-print"></div><div class="sol">Elektronisch – der Klang entsteht als Signal und wird im Lautsprecher hörbar.</div></div>
+    <div class="sort-item" data-answer="Saite"><p>f) Klavier</p><div class="sort-btns no-print"></div><div class="sol">Saite – Hämmerchen schlagen die Saiten an.</div></div>
+    <div class="sort-item" data-answer="Selbstklinger"><p>g) Kastagnetten</p><div class="sort-btns no-print"></div><div class="sol">Selbstklinger – zwei Holzschalen klappern aneinander.</div></div>
+    <div class="sort-item" data-answer="Luftsäule"><p>h) Trompete</p><div class="sort-btns no-print"></div><div class="sol">Luftsäule – die Lippen regen die Luft im Rohr an.</div></div>
+  </div>
+  <h3>Die Instrumentengruppen im Orchester</h3>
+  <div class="grid">
+    <div class="card"><h4>🎻 Streichinstrumente</h4><p>Saiten, mit dem Bogen gestrichen: Violine, Bratsche, Violoncello, Kontrabass.</p></div>
+    <div class="card"><h4>🪈 Holzblasinstrumente</h4><p>Die Luft trifft auf eine Kante (Flöten) oder ein <strong>Rohrblatt</strong> schwingt, zum Beispiel bei der Klarinette.</p></div>
+    <div class="card"><h4>🎺 Blechblasinstrumente</h4><p>Die <strong>Lippen</strong> schwingen in einem Kessel- oder Trichtermundstück, zum Beispiel bei der Trompete oder beim Horn.</p></div>
+    <div class="card"><h4>🥁 Schlaginstrumente</h4><p>Fell oder Körper wird angeschlagen: Pauken, Becken, Triangel, Glockenspiel.</p></div>
+  </div>
+  <div class="box achtung"><strong class="label">⚠ Achtung, Falle: Holz oder Blech?</strong>Ob ein Blasinstrument zu den Holz- oder Blechbläsern gehört, entscheidet die <strong>Art der Tonerzeugung</strong> – nicht das Material.</div>
+  <h3>🎯 Übung: Holz- oder Blechblasinstrument?</h3>
+  <p class="no-print">Achte darauf, was schwingt. <span class="score" id="hb-score" aria-live="polite"></span></p>
+  <div class="sorter" data-kat="1" data-score="hb-score" data-opts="Holzblasinstrument|Blechblasinstrument">
+    <div class="sort-item" data-answer="Holzblasinstrument"><p>a) Saxophon – am Mundstück sitzt ein dünnes Blättchen aus Schilfrohr, der Körper ist aus Metall.</p><div class="sort-btns no-print"></div><div class="sol">Holzblasinstrument – wegen des Rohrblatts.</div></div>
+    <div class="sort-item" data-answer="Holzblasinstrument"><p>b) Querflöte – du bläst über den Rand eines Lochs, das Rohr ist aus Silber.</p><div class="sort-btns no-print"></div><div class="sol">Holzblasinstrument – Luft an einer Kante.</div></div>
+    <div class="sort-item" data-answer="Blechblasinstrument"><p>c) Tuba – beim Spielen vibriert dein Mund in einem schalenförmigen Ansatzstück.</p><div class="sort-btns no-print"></div><div class="sol">Blechblasinstrument.</div></div>
+    <div class="sort-item" data-answer="Holzblasinstrument"><p>d) Fagott – ein doppeltes Rohrblatt schwingt.</p><div class="sort-btns no-print"></div><div class="sol">Holzblasinstrument.</div></div>
+    <div class="sort-item" data-answer="Blechblasinstrument"><p>e) Posaune – du ziehst das Rohr länger und summst mit den Lippen hinein.</p><div class="sort-btns no-print"></div><div class="sol">Blechblasinstrument.</div></div>
+    <div class="sort-item" data-answer="Blechblasinstrument"><p>f) Alphorn – ganz aus Holz, der Ton entsteht durch Lippensummen.</p><div class="sort-btns no-print"></div><div class="sol">Blechblasinstrument – trotz Holz, denn die Lippen schwingen.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Klangerzeuger: Saite, Luftsäule, Membran, Selbstklinger, elektronisch. Holzbläser: Kante oder Rohrblatt. Blechbläser: Lippen im Kessel- oder Trichtermundstück – egal, aus welchem Material das Instrument ist.</div>
+</section>
+
+<!-- ============ 7 ZUSAMMEN ============ -->
+<section id="zusammen">
+  <h2><span class="num">7</span> Gemeinsam musizieren: Band, Beat und Regeln</h2>
+  <p>In einer Schulband oder Klassenband hat jedes Instrument eine <strong>Rolle</strong>: Die <strong>Melodie</strong> singt jemand oder spielt sie auf einem Melodieinstrument (Keyboard, Glockenspiel, Flöte). Gitarre oder Keyboard <strong>begleiten</strong> mit Akkorden – wie das geht, steht auf der Seite <a href="../akkorde/">Akkorde</a>. Der <strong>Bass</strong> spielt die tiefen Grundtöne, <strong>Schlagzeug und Percussion</strong> sorgen für Rhythmus und Tempo. Tippe auf die Teile des Schlagzeugs.</p>
+  <div class="figwrap figwrap-narrow"><svg class="fig dk" id="dk" viewBox="0 0 460 300" role="img" aria-label="Schlagzeug mit Bassdrum, Snare, Hi-Hat, Toms und Crash-Becken"></svg></div>
+  <div class="infobox" id="dk-info" aria-live="polite">Tippe auf ein Teil des Schlagzeugs.</div>
+  <ul class="print-only" id="dk-print"></ul>
+  <h3>Der Rock-Grundbeat zum Mitspielen</h3>
+  <p>Ein Takt hat vier Zählzeiten, dazwischen liegen die „und“ (+). Tippe Kästchen an oder lade den Grundbeat, dann starte. Mit dem Schieber stellst du das Tempo ein (Schläge pro Minute). Klatsch dazu auf 2 und 4.</p>
+  <div class="beat" id="beat" role="group" aria-label="Rhythmus-Raster mit acht Schritten"></div>
+  <div class="anim-ctl no-print">
+    <button type="button" class="btn primary" id="beat-play">▶ Start</button>
+    <input type="range" id="beat-t" min="60" max="140" step="1" value="90" aria-label="Tempo in Schlägen pro Minute">
+    <span class="anim-val" id="beat-val">90 BPM</span>
+    <button type="button" class="btn" id="beat-rock">Grundbeat laden</button>
+    <button type="button" class="btn" id="beat-clear">Leeren</button>
+  </div>
+  <p class="print-only gg">Im Raster: der Rock-Grundbeat (X = Schlag).</p>
+  <h3>Regeln für das Zusammenspiel</h3>
+  <div class="grid">
+    <div class="card"><h4>1 – 2 – 3 – 4</h4><p><strong>Einzählen:</strong> Eine Person zählt laut vor, alle beginnen gleichzeitig.</p></div>
+    <div class="card"><h4>⏱ Tempo halten</h4><p>Nicht schneller werden, wenn es spannend wird. Alle orientieren sich am Puls von Schlagzeug oder Metronom.</p></div>
+    <div class="card"><h4>👂 Aufeinander hören</h4><p>Die Melodie muss zu hören sein. Begleitung und Schlagzeug spielen deshalb leiser als die Melodie.</p></div>
+    <div class="card"><h4>👀 Blickkontakt</h4><p>Einsätze, Wiederholungen und den Schluss zeigt man mit Blick oder Handzeichen.</p></div>
+  </div>
+  <h3>🎯 Übung: Welches Teil des Schlagzeugs ist gemeint?</h3>
+  <p class="no-print">Ein Teil kommt nicht vor, ein anderes zweimal. <span class="score" id="dr-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="dr-score" data-opts="Bassdrum|Snare|Hi-Hat|Crash-Becken|Tom">
+    <div class="sort-item" data-answer="Bassdrum"><p>a) Hiermit wird der tiefe Puls vorgegeben, oft zusammen mit dem Bass.</p><div class="sort-btns no-print"></div><div class="sol">Bassdrum – im Grundbeat auf 1 und 3.</div></div>
+    <div class="sort-item" data-answer="Hi-Hat"><p>b) Damit tickt man in kleinen, gleichmäßigen Schritten durch und hält so das Tempo zusammen.</p><div class="sort-btns no-print"></div><div class="sol">Hi-Hat – im Grundbeat auf jeder Achtel.</div></div>
+    <div class="sort-item" data-answer="Crash-Becken"><p>c) Damit setzt man einen lauten Akzent, wenn der Refrain beginnt.</p><div class="sort-btns no-print"></div><div class="sol">Crash-Becken.</div></div>
+    <div class="sort-item" data-answer="Snare"><p>d) Damit spielt man den Backbeat auf 2 und 4, zu dem das Publikum klatscht.</p><div class="sort-btns no-print"></div><div class="sol">Snare.</div></div>
+    <div class="sort-item" data-answer="Hi-Hat"><p>e) Hier wird mit dem Fuß über ein Pedal geöffnet und geschlossen.</p><div class="sort-btns no-print"></div><div class="sol">Hi-Hat.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Im Zusammenspiel hat jeder eine Rolle: Melodie, Begleitung, Bass, Rhythmus. Rock-Grundbeat: Bassdrum auf 1 und 3, Snare auf 2 und 4, Hi-Hat auf jeder Achtel. Regeln: einzählen, Tempo halten, aufeinander hören, Blickkontakt.</div>
+</section>
+
+<!-- ============ 8 AN DIE FREUDE ============ -->
+<section id="freude">
+  <h2><span class="num">8</span> „An die Freude“ – auswendig und gestaltet singen</h2>
+  <p>Der Dichter <strong>Friedrich Schiller</strong> schrieb das Gedicht „An die Freude“ 1785. <strong>Ludwig van Beethoven</strong> vertonte Teile davon im Schlusssatz seiner <strong>9. Sinfonie</strong>, die 1824 uraufgeführt wurde. Seit 1972 ist die Melodie die Hymne des Europarats, seit 1985 die Hymne der Europäischen Union – offiziell ohne Text. Die 1. Strophe sollst du laut Lehrplan auswendig können.</p>
+  <div class="stanza" id="fr-text">
+    <h4>„An die Freude“ – 1. Strophe</h4>
+    <p id="fr-sung">Freude, schöner Götterfunken,<br>Tochter aus Elysium,<br>wir betreten feuertrunken,<br>Himmlische, dein Heiligtum!</p>
+    <p>Deine Zauber binden wieder,<br>was die Mode streng geteilt;<br>alle Menschen werden Brüder,<br>wo dein sanfter Flügel weilt.</p>
+  </div>
+  <p class="gg">Text: Friedrich Schiller (gemeinfrei), in der späten Fassung, die Beethoven vertont hat; heutige Rechtschreibung. „Elysium“ ist in der griechischen Sage der Ort der Seligen. „Brüder“ meint hier alle Menschen.</p>
+  <h3>Text und Musik passen zusammen</h3>
+  <p>Die Melodie läuft fast nur in <strong>Tonschritten</strong> auf und ab, die ersten vier Zeilen bleiben (in C-Dur) zwischen c¹ und g¹ – in einem Umfang von nur einer Quinte. Fast nur gleichmäßige Viertel, je zwei Textzeilen bilden eine Melodiezeile von vier Takten: <strong>Jeder kann mitsingen</strong>. Das passt zur Botschaft des Textes: Die Freude verbindet alle Menschen. Begleiten kannst du das Lied mit drei Akkorden – das steht auf der Seite <a href="../akkorde/#begleiten">Akkorde</a>.</p>
+  <h3>Den Vortrag gestalten</h3>
+  <p>Ein Lied klingt erst lebendig, wenn du es gestaltest. Dafür gibt es Fachbegriffe aus dem Italienischen: <strong>piano</strong> (p) = leise, <strong>mezzoforte</strong> (mf) = mittellaut, <strong>forte</strong> (f) = laut, <strong>crescendo</strong> = allmählich lauter, <strong>decrescendo</strong> = allmählich leiser, <strong>legato</strong> = gebunden, <strong>staccato</strong> = kurz abgesetzt, <strong>ritardando</strong> = langsamer werdend. Probier es aus: Die Seite spielt die ersten vier Zeilen so, wie du sie einstellst.</p>
+  <div class="no-print">
+    <div class="flow-ctl" role="group" aria-label="Stimmlage"><span class="lab">Stimmlage</span><button type="button" class="btn" data-fr-lage="0" aria-pressed="true">Frauen- und Kinderstimmen</button><button type="button" class="btn" data-fr-lage="-12" aria-pressed="false">Männerstimmen (Oktave tiefer)</button></div>
+    <div class="flow-ctl" role="group" aria-label="Lautstärke"><span class="lab">Lautstärke</span><button type="button" class="btn" data-fr-dyn="p" aria-pressed="false">p</button><button type="button" class="btn" data-fr-dyn="mf" aria-pressed="true">mf</button><button type="button" class="btn" data-fr-dyn="f" aria-pressed="false">f</button><button type="button" class="btn" data-fr-dyn="cresc" aria-pressed="false">crescendo</button></div>
+    <div class="flow-ctl" role="group" aria-label="Artikulation"><span class="lab">Artikulation</span><button type="button" class="btn" data-fr-art="legato" aria-pressed="true">legato</button><button type="button" class="btn" data-fr-art="staccato" aria-pressed="false">staccato</button><label style="font-weight:600"><input type="checkbox" id="fr-rit"> ritardando am Schluss</label></div>
+    <div class="anim-ctl"><button type="button" class="btn primary" id="fr-play">▶ Vorspielen</button><span class="lab">Tempo</span><input type="range" id="fr-t" min="60" max="140" step="1" value="96" aria-label="Tempo in Schlägen pro Minute"><span class="anim-val" id="fr-val">96 BPM</span></div>
+  </div>
+  <h3>🎯 Übung: Wie heißt die Gestaltung?</h3>
+  <p class="no-print">Ein Fachbegriff bleibt übrig. <span class="score" id="vt-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="vt-score" data-opts="piano|forte|crescendo|decrescendo|legato|staccato|ritardando">
+    <div class="sort-item" data-answer="legato"><p>a) Die Töne sollen ohne Lücke ineinanderfließen, wie in einem langen Atem.</p><div class="sort-btns no-print"></div><div class="sol">legato.</div></div>
+    <div class="sort-item" data-answer="ritardando"><p>b) Am Ende soll das Lied immer gemächlicher werden, damit es feierlich schließt.</p><div class="sort-btns no-print"></div><div class="sol">ritardando.</div></div>
+    <div class="sort-item" data-answer="crescendo"><p>c) Von Zeile zu Zeile soll der Chor kräftiger werden, bis zum Höhepunkt.</p><div class="sort-btns no-print"></div><div class="sol">crescendo.</div></div>
+    <div class="sort-item" data-answer="piano"><p>d) Der Anfang soll zart und still klingen, fast wie ein Geheimnis.</p><div class="sort-btns no-print"></div><div class="sol">piano.</div></div>
+    <div class="sort-item" data-answer="staccato"><p>e) Jeder Ton soll kurz und hüpfend klingen.</p><div class="sort-btns no-print"></div><div class="sol">staccato.</div></div>
+    <div class="sort-item" data-answer="forte"><p>f) „Alle Menschen werden Brüder“ soll stark und stolz klingen.</p><div class="sort-btns no-print"></div><div class="sol">forte.</div></div>
+  </div>
+  <div class="box tipp"><strong class="label">💡 Auswendig lernen</strong>Lerne Zeile für Zeile und sing sie dabei – Melodie und Reim helfen dem Gedächtnis. Den Lückentext unten kannst du so oft wiederholen, wie du willst. Laut Lehrplan kommen in Klasse 9 und 10 noch „Die Gedanken sind frei“ und ein Weihnachtslied dazu.</div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>„An die Freude“: Text von Friedrich Schiller (1785), Melodie aus Beethovens 9. Sinfonie (1824), heute Europahymne. Die Melodie ist schrittweise und eng – so kann jeder mitsingen, passend zu „Alle Menschen werden Brüder“.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <h3>🎯 Lückentext: „An die Freude“ auswendig</h3>
+  <p class="no-print">Wähle in jeder Lücke das richtige Wort. <span class="score" id="gap-score" aria-live="polite"></span></p>
+  <div class="gaptext" id="gap" data-score="gap-score">
+    <p>Freude, schöner
+      <select data-ok="Götterfunken" aria-label="Lücke 1"><option value="">…</option><option>Himmelsfunken</option><option>Götterfunken</option><option>Sternenfunken</option></select>,
+      Tochter aus
+      <select data-ok="Elysium" aria-label="Lücke 2"><option value="">…</option><option>Arkadien</option><option>Olympia</option><option>Elysium</option></select>,
+      wir betreten
+      <select data-ok="feuertrunken" aria-label="Lücke 3"><option value="">…</option><option>feuertrunken</option><option>freudetrunken</option><option>siegestrunken</option></select>,
+      Himmlische, dein
+      <select data-ok="Heiligtum" aria-label="Lücke 4"><option value="">…</option><option>Heiligtum</option><option>Königtum</option><option>Eigentum</option></select>!</p>
+    <p>Deine
+      <select data-ok="Zauber" aria-label="Lücke 5"><option value="">…</option><option>Lieder</option><option>Kräfte</option><option>Zauber</option></select>
+      binden wieder, was die Mode streng
+      <select data-ok="geteilt" aria-label="Lücke 6"><option value="">…</option><option>verteilt</option><option>geteilt</option><option>geheilt</option></select>;
+      alle Menschen werden
+      <select data-ok="Brüder" aria-label="Lücke 7"><option value="">…</option><option>Freunde</option><option>Kinder</option><option>Brüder</option></select>,
+      wo dein sanfter
+      <select data-ok="Flügel" aria-label="Lücke 8"><option value="">…</option><option>Flügel</option><option>Atem</option><option>Schatten</option></select> weilt.</p>
+  </div>
+  <details><summary>1. Nenne die drei Teile des Stimmorgans und ihre Aufgabe.</summary>
+    <div class="loesung">Atemorgan (Lunge, Zwerchfell): liefert die Luft. Kehlkopf mit Stimmlippen: erzeugt den Ton. Resonanzräume (Rachen, Mund, Nase): verstärken und formen den Klang.</div></details>
+  <details><summary>2. Wie ändert sich der Ton, wenn die Stimmlippen stärker gespannt werden?</summary>
+    <div class="loesung">Er wird höher, weil die straff gespannten Stimmlippen schneller schwingen.</div></details>
+  <details><summary>3. Nenne drei Regeln für eine gesunde Stimme.</summary>
+    <div class="loesung">Zum Beispiel: aufrecht und locker stehen, tief in Bauch und Flanken atmen, vor dem Singen einsingen, viel trinken, nicht räuspern, nicht schreien, bei Heiserkeit über zwei Wochen zum Arzt.</div></details>
+  <details><summary>4. Was passiert beim Stimmwechsel? Vergleiche Jungen und Mädchen.</summary>
+    <div class="loesung">Der Kehlkopf wächst, die Stimmlippen werden länger und dicker, die Stimme wird tiefer. Bei Jungen sinkt sie etwa eine Oktave, bei Mädchen nur wenig, meist etwa eine kleine Terz.</div></details>
+  <details><summary>5. Beschreibe, wie bei der Orgel ein Ton entsteht.</summary>
+    <div class="loesung">Ein Gebläse erzeugt Wind, der Balg speichert ihn, die Windlade verteilt ihn. Ist ein Register gezogen und wird eine Taste gedrückt, öffnet die Traktur das Ventil unter der Pfeife. Der Wind strömt in die Pfeife, ihre Luftsäule schwingt – der Ton erklingt. Die Länge der Pfeife bestimmt die Tonhöhe.</div></details>
+  <details><summary>6. Was bedeuten 8′, 4′ und 16′ bei einem Orgelregister?</summary>
+    <div class="loesung">Die Fußtonzahl gibt die Tonlage an: 8′ klingt so hoch wie die Taste (Normallage), 4′ eine Oktave höher, 16′ eine Oktave tiefer. Sie kommt von der Länge der tiefsten Pfeife (8 Fuß ≈ 2,4 m).</div></details>
+  <details><summary>7. Warum gehört das Saxophon zu den Holzblasinstrumenten, obwohl es aus Metall ist?</summary>
+    <div class="loesung">Weil ein Rohrblatt den Ton erzeugt. Die Gruppe richtet sich nach der Tonerzeugung, nicht nach dem Material.</div></details>
+  <details><summary>8. Warum kann bei „An die Freude“ fast jeder mitsingen? Begründe mit der Melodie.</summary>
+    <div class="loesung">Die Melodie bewegt sich fast nur in Tonschritten, hat einen kleinen Umfang und einen gleichmäßigen Rhythmus mit klaren Zeilen. Das passt zum Text „Alle Menschen werden Brüder“ – das Lied soll alle verbinden.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann die drei Teile des Stimmorgans und ihre Aufgaben nennen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wie die Spannung der Stimmlippen die Tonhöhe verändert.</label></li>
+    <li><label><input type="checkbox"> Ich kenne Regeln für Haltung, Atmung, Einsingen und Stimmpflege.</label></li>
+    <li><label><input type="checkbox"> Ich kann Sopran, Alt, Tenor und Bass auf der Klaviatur zeigen.</label></li>
+    <li><label><input type="checkbox"> Ich kann den Stimmwechsel bei Jungen und Mädchen beschreiben.</label></li>
+    <li><label><input type="checkbox"> Ich kann beschreiben, wie eine Orgel aussieht, ihre Teile benennen und erklären, wie ein Ton entsteht.</label></li>
+    <li><label><input type="checkbox"> Ich kann Fußtonzahlen wie 16′, 8′ und 4′ erklären.</label></li>
+    <li><label><input type="checkbox"> Ich kann Instrumente nach ihrer Klangerzeugung und Gruppe ordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kenne den Rock-Grundbeat und Regeln für das Zusammenspiel.</label></li>
+    <li><label><input type="checkbox"> Ich kann die 1. Strophe von „An die Freude“ auswendig und gestaltet singen.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Hinweise und Quellen</h2>
+  <p class="gg">Die Texte sind vereinfacht nach dem Lehrplan und den genannten Quellen formuliert. Alle Klänge erzeugt die Seite selbst im Browser (Web Audio). Der Text von „An die Freude“ (Schiller) ist gemeinfrei. Abgerufen am 12. und 13. Dezember 2026.</p>
+  <ul class="quellen">
+    <li>Fachlehrplan Sekundarschule Musik Sachsen-Anhalt (Anpassung 2019), Schuljahrgänge 9/10, Kompetenzschwerpunkt „Mit Stimme und Instrumenten musizieren“ (S. 16), Stimmlagen und Stimmwechsel auch Schuljahrgänge 7/8 (S. 13): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_musik_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Helbling Verlag, Poster „Die Stimme in der Kunstmusik“ (Stimmorgan, Stimmlippen, Stimmwechsel): <a href="https://www.helbling.com/sites/default/files/media/documents/S6689_DEMO_S6689_Poster_Stimme.pdf">helbling.com</a></li>
+    <li>Universität Potsdam, Sprecherziehung: <a href="https://www.uni-potsdam.de/fileadmin/projects/zelb/Dokumente/Sprecherziehung/6_Hinweise_zur_Gesunderhaltung_der_Stimme.pdf">Hinweise zur Gesunderhaltung der Stimme</a></li>
+    <li>Bistum Hildesheim, Kirchenmusik (Einsingen; nennt für die Stimmbänder 60 bis 880 Hz – die Angabe „90- bis 900-mal“ auf dieser Seite ist aus den Chorumfängen berechnet): <a href="https://www.bistum-hildesheim.de/fileadmin/dateien/Unterbereiche/liturgie-kirchenmusik/PDF/Wie_halte_ich_meine_Stimme_fit_und_gesund.pdf">Wie halte ich meine Stimme fit und gesund?</a></li>
+    <li>Bonedo, Gesangsworkshop: <a href="https://www.bonedo.de/artikel/vocal-quickie-workshop-2-tipps-fuer-die-haltung/">Tipps für die Haltung</a></li>
+    <li>Aponet (Apothekenportal): <a href="https://www.aponet.de/artikel/7-tipps-fuer-die-stimme-20775">Tipps für die Stimme</a> (viel trinken, nicht räuspern)</li>
+    <li>Kultusministerkonferenz, 7. Dezember 2017: <a href="https://www.kmk.org/aktuelles-1/artikelansicht/orgelbau-und-musik-sind-immaterielles-kulturerbe-der-unesco-ueber-50000-orgeln-in-ganz-deutschland.html">Orgelbau und -musik sind Immaterielles Kulturerbe der UNESCO</a></li>
+    <li>Greifenberger Institut für Musikinstrumentenkunde: <a href="https://greifenberger-institut.de/en/wissenswertes/orgel/einleitung/Fussangaben.php">Fußangaben der Orgel</a></li>
+    <li>Europäische Union: <a href="https://european-union.europa.eu/principles-countries-history/symbols/european-anthem_de">Die Europahymne</a></li>
+    <li>Wikipedia (Zweitquelle): Artikel „Orgel“, „Orgelprospekt“, „Blechblasinstrument“, „Stimmwechsel“, „Register (Orgel)“, „Europahymne“, „Sopran“, „Alt (Stimmlage)“, „Tenor (Stimmlage)“ (nach Ziegenrücker, Allgemeine Musiklehre), „Bass (Stimmlage)“, „Hornbostel-Sachs-Systematik“, „Holzblasinstrument“, „An die Freude“</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Musik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(x, y, s, cls, parent) { var t = el("text", { x: x, y: y, "class": cls }, parent); t.textContent = s; return t; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function smooth(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // make an SVG group act like a button (click + Enter/Space)
+  function activate(g, fn, label) {
+    g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); if (label) g.setAttribute("aria-label", label);
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+  // numbered label pill: circle with number + name, returns the group
+  function pill(svg, x, y, w, num, name, cls) {
+    var g = el("g", { "class": "hot" + (cls ? " " + cls : "") }, svg);
+    el("rect", { "class": "shape", x: x, y: y - 14, width: w, height: 28, rx: 14 }, g);
+    el("circle", { "class": "nb", cx: x + 14, cy: y, r: 11 }, g);
+    txt(x + 14, y + 4.5, String(num), "nbt", g);
+    var t = txt(x + 30, y + 5, name, "lab", g); t.style.textAnchor = "start";
+    return g;
+  }
+  // click-info figure: list of [label, html], returns select(i)
+  function infoFig(items, infoEl, printEl, groups) {
+    function sel(i) {
+      groups.forEach(function (g, k) { g.classList.toggle("sel", k === i); });
+      infoEl.innerHTML = "<p><strong>" + items[i][0] + ":</strong> " + items[i][1] + "</p>";
+    }
+    groups.forEach(function (g, i) { activate(g, function () { sel(i); }, items[i][0]); });
+    if (printEl) printEl.innerHTML = items.map(function (it) { return "<li><strong>" + it[0] + ":</strong> " + it[1] + "</li>"; }).join("");
+    return sel;
+  }
+
+  // ================= sound: synthesized in the browser; AudioContext only after a click =================
+  var AC = null, OUT = null, NOISE = null, WAVE = {}, live = [];
+  function audio() {
+    if (!AC) {
+      var Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) { console.warn("Audio: Web Audio wird nicht unterstützt"); return null; }
+      AC = new Ctor();
+      var comp = AC.createDynamicsCompressor();
+      OUT = AC.createGain(); OUT.gain.value = 0.5;
+      OUT.connect(comp); comp.connect(AC.destination);
+      // one second of white noise for drums and breath
+      NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+      var d = NOISE.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      function pw(h) { var re = new Float32Array(h.length), im = new Float32Array(h); return AC.createPeriodicWave(re, im); }
+      WAVE.vowel = pw([0, 1, 0.55, 0.45, 0.25, 0.18, 0.1, 0.06]);   // sung "a"-like vowel
+      WAVE.prin = pw([0, 1, 0.5, 0.3, 0.2, 0.1, 0.06]);             // organ principal
+      WAVE.flute = pw([0, 1, 0.12, 0.05]);
+    }
+    if (AC.state === "suspended" && AC.resume) AC.resume();
+    return AC;
+  }
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  // gain node with envelope: attack a, optional hold, release r (exponential)
+  function envGain(when, a, hold, r, vol, dest) {
+    var g = AC.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(vol, when + a);
+    if (hold > 0) g.gain.setValueAtTime(vol, when + a + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + a + hold + r);
+    g.connect(dest || OUT);
+    var end = when + a + hold + r + 0.05;
+    live = live.filter(function (v) { return v.end > AC.currentTime; });
+    live.push({ g: g, end: end });
+    return { g: g, end: end };
+  }
+  function osc(wave, f, when, end, dest) {
+    var o = AC.createOscillator();
+    if (typeof wave === "string") o.type = wave; else o.setPeriodicWave(wave);
+    o.frequency.setValueAtTime(f, when); o.connect(dest); o.start(when); o.stop(end); return o;
+  }
+  function noise(when, end, dest) { var s = AC.createBufferSource(); s.buffer = NOISE; s.loop = true; s.connect(dest); s.start(when); s.stop(end); return s; }
+  function filter(type, f, dest) { var b = AC.createBiquadFilter(); b.type = type; b.frequency.value = f; b.connect(dest); return b; }
+  function silence() {
+    if (!AC) return;
+    var now = AC.currentTime;
+    live.forEach(function (v) { try { v.g.gain.cancelScheduledValues(now); v.g.gain.setValueAtTime(0.0001, now); } catch (e) { /* node already gone */ } });
+    live = [];
+  }
+  function sound(fn) { try { var a = audio(); if (a) fn(a.currentTime + 0.04); } catch (e) { console.warn("Audio: " + e.message); } }
+  // sung tone with vibrato
+  function voice(f, when, dur, vol) {
+    var e = envGain(when, 0.06, Math.max(0.01, dur - 0.16), 0.12, vol || 0.2);
+    var o = osc(WAVE.vowel, f, when, e.end, e.g);
+    var lfo = AC.createOscillator(), lg = AC.createGain();
+    lfo.frequency.value = 5.5; lg.gain.setValueAtTime(0, when); lg.gain.linearRampToValueAtTime(f * 0.012, when + Math.min(0.35, dur));
+    lfo.connect(lg); lg.connect(o.frequency); lfo.start(when); lfo.stop(e.end);
+  }
+  // drums: all from oscillators and generated noise
+  function drum(kind, when) {
+    var e, o;
+    if (kind === "kick") { e = envGain(when, 0.003, 0, 0.35, 0.9); o = osc("sine", 150, when, e.end, e.g); o.frequency.exponentialRampToValueAtTime(45, when + 0.13); }
+    else if (kind === "snare") { e = envGain(when, 0.002, 0, 0.17, 0.45); noise(when, e.end, filter("highpass", 1200, e.g)); var e2 = envGain(when, 0.002, 0, 0.1, 0.3); osc("triangle", 185, when, e2.end, e2.g); }
+    else if (kind === "hat") { e = envGain(when, 0.002, 0, 0.05, 0.22); noise(when, e.end, filter("highpass", 7000, e.g)); }
+    else if (kind === "crash") { e = envGain(when, 0.004, 0, 1.2, 0.28); noise(when, e.end, filter("highpass", 4000, e.g)); }
+    else if (kind === "tom") { e = envGain(when, 0.003, 0, 0.32, 0.6); o = osc("sine", 150, when, e.end, e.g); o.frequency.exponentialRampToValueAtTime(95, when + 0.3); }
+  }
+
+  // ================= note names (German): 36 = C, 48 = c, 60 = c1 =================
+  var NN = ["c", "cis", "d", "dis", "e", "f", "fis", "g", "gis", "a", "b", "h"], SUP = ["", "", "", "", "¹", "²", "³", "⁴"];
+  function isWhite(m) { return [0, 2, 4, 5, 7, 9, 11].indexOf(((m % 12) + 12) % 12) >= 0; }
+  function noteName(m) {
+    var n = NN[((m % 12) + 12) % 12], o = Math.floor(m / 12) - 1;
+    if (o <= 2) return n.charAt(0).toUpperCase() + n.slice(1);
+    return n + SUP[o];
+  }
+
+  // ================= 1) voice organ =================
+  (function () {
+    var svg = $("#vo");
+    // body outline (profile looking right)
+    el("path", { "class": "body", d: "M150 205 C118 160 118 72 186 40 C246 14 318 44 330 98 L342 130 L331 135 L336 150 L328 157 L333 171 C326 184 302 182 290 185 L278 205" }, svg);
+    el("path", { "class": "body", d: "M150 205 L156 242 C118 252 92 280 88 400 M278 205 L272 242 C312 252 344 280 350 400" }, svg);
+    // resonance spaces
+    var nase = el("ellipse", { "class": "res", cx: 292, cy: 108, rx: 34, ry: 11 }, svg);
+    var mund = el("ellipse", { "class": "res", cx: 284, cy: 151, rx: 36, ry: 11 }, svg);
+    var rachen = el("path", { "class": "res", d: "M222 108 Q232 100 244 108 L244 206 L222 206 Z" }, svg);
+    // larynx, windpipe, lungs, diaphragm
+    var kehl = el("rect", { "class": "ton", x: 218, y: 206, width: 30, height: 22, rx: 6 }, svg);
+    var luft = el("path", { "class": "atem", d: "M226 228 L240 228 L240 282 L262 300 L254 306 L233 290 L212 306 L204 300 L226 282 Z" }, svg);
+    var lungeL = el("ellipse", { "class": "atem", cx: 182, cy: 312, rx: 46, ry: 46 }, svg);
+    var lungeR = el("ellipse", { "class": "atem", cx: 284, cy: 312, rx: 46, ry: 46 }, svg);
+    el("path", { "class": "atem", d: "M226 286 L240 286 L240 300 L226 300 Z" }, svg);
+    var dia = el("path", { "class": "dia", d: "M124 392 Q233 330 342 392" }, svg);
+    var ITEMS = [
+      ["Nasenraum", "Ein Resonanzraum. Er gibt der Stimme Glanz und Tragfähigkeit. Summe „mmm“ und halte dir dabei die Nase zu: Der Ton bricht ab – beim „m“ geht der Weg nach draußen durch die Nase.", 108, nase],
+      ["Mundraum", "Ein Resonanzraum, den du ständig veränderst: Mit Zunge, Lippen und Kiefer formst du Vokale (a, e, i, o, u) und Konsonanten.", 151, mund],
+      ["Rachen", "Der größte Resonanzraum über dem Kehlkopf. Ist er weit (wie beim Gähnen), klingt die Stimme voller.", 188, rachen],
+      ["Kehlkopf", "Hier sitzen die beiden <strong>Stimmlippen</strong>, der Tonerzeuger. Der Luftstrom bringt sie zum Schwingen. Kleine Muskeln spannen sie: straff = hoch, locker = tief.", 226, kehl],
+      ["Luftröhre", "Durch sie strömt die Luft aus der Lunge nach oben zum Kehlkopf.", 264, luft],
+      ["Lunge", "Der Luftspeicher. Beim Singen lässt du die Luft langsam und gleichmäßig ausströmen – wie aus einem Blasebalg.", 312, lungeR],
+      ["Zwerchfell", "Ein großer, kuppelförmiger Muskel unter der Lunge. Beim Einatmen zieht er sich nach unten, die Lunge bekommt Platz und füllt sich. Er hilft, die Luft beim Singen gut einzuteilen.", 362, dia]
+    ];
+    var TARGET = [[316, 108], [312, 151], [238, 170], [248, 217], [240, 260], [318, 300], [332, 384]];
+    var gs = ITEMS.map(function (it, i) {
+      el("line", { "class": "ln", x1: 340, y1: it[2], x2: TARGET[i][0], y2: TARGET[i][1] }, svg);
+      return pill(svg, 340, it[2], 134, i + 1, it[0]);
+    });
+    gs.forEach(function (g, i) { g.addEventListener("click", function () { ITEMS.forEach(function (x, k) { x[3].style.strokeWidth = k === i ? "4" : ""; }); }); });
+    infoFig(ITEMS, $("#vo-info"), $("#vo-print"), gs);
+  })();
+
+  // ================= 1b) vocal folds from above: frame(t, tension, singing) =================
+  (function () {
+    var svg = $("#vf"), cap = $("#vf-cap"), sl = $("#vf-t"), val = $("#vf-val"), btn = $("#vf-play");
+    el("ellipse", { "class": "ring", cx: 160, cy: 120, rx: 118, ry: 96 }, svg);
+    txt(160, 16, "vorn", "small", svg); txt(160, 234, "hinten", "small", svg);
+    var glot = el("polygon", { "class": "glot" }, svg);
+    var fl = el("polygon", { "class": "fold" }, svg), fr = el("polygon", { "class": "fold" }, svg);
+    var ll = el("line", { "class": "ln" }, svg), lr = el("line", { "class": "ln" }, svg);
+    txt(46, 222, "Stimmlippe", "small", svg); txt(274, 222, "Stimmlippe", "small", svg);
+    var singing = false, t0 = 0, raf = 0, node = null;
+    function semi() { return +sl.value; }          // 0..24 semitones above small c
+    function frame(t) {
+      var ten = semi() / 24, y0 = 44 - 14 * ten, y1 = 196, th = 30 - 14 * ten;
+      var g = singing || t < 0 ? 2 + 7 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (1.2 + 3 * ten) * Math.max(0, t))) : 46;
+      fl.setAttribute("points", [[159, y0], [159 - g, y1], [159 - g - th, y1], [159 - th * 0.35, y0 + 8]].map(String).join(" "));
+      fr.setAttribute("points", [[161, y0], [161 + g, y1], [161 + g + th, y1], [161 + th * 0.35, y0 + 8]].map(String).join(" "));
+      glot.setAttribute("points", [[160, y0], [161 + g, y1], [159 - g, y1]].map(String).join(" "));
+      var my = (y0 + y1) / 2 + 30, mf = (my - y0) / (y1 - y0), xin = g * mf + th * (0.35 + 0.65 * mf) * 0.5;
+      ll.setAttribute("x1", 52); ll.setAttribute("y1", 210); ll.setAttribute("x2", 159 - xin); ll.setAttribute("y2", my);
+      lr.setAttribute("x1", 268); lr.setAttribute("y1", 210); lr.setAttribute("x2", 161 + xin); lr.setAttribute("y2", my);
+      var name = noteName(48 + semi());
+      val.textContent = name;
+      cap.textContent = singing || t < 0 ? (ten < 0.34 ? "Locker gespannt: Die Stimmlippen schwingen langsamer – tiefer Ton (" + name + ")." : ten < 0.67 ? "Mittlere Spannung: mittlere Tonhöhe (" + name + ")." : "Straff gespannt: Die Stimmlippen werden länger und dünner, sie schwingen schneller – hoher Ton (" + name + ").") +
+        " In Wirklichkeit schwingen sie viel schneller, als das Bild zeigt."
+        : "Atmen: Die Stimmlippen stehen weit offen, die Luft strömt ohne Ton hindurch. Tippe auf „Singen“.";
+    }
+    function loop(now) { if (!singing) return; frame((now - t0) / 1000); raf = requestAnimationFrame(loop); }
+    function start() {
+      singing = true; btn.textContent = "⏸ Pause"; t0 = performance.now();
+      sound(function (when) {
+        node = { g: AC.createGain(), o: null };
+        node.g.gain.setValueAtTime(0.0001, when); node.g.gain.exponentialRampToValueAtTime(0.2, when + 0.08); node.g.connect(OUT);
+        node.o = osc(WAVE.vowel, hz(48 + semi()), when, when + 600, node.g);
+        live.push({ g: node.g, end: when + 600 });
+      });
+      if (REDUCE) frame(0.25); else raf = requestAnimationFrame(loop);
+    }
+    function stop() {
+      singing = false; btn.textContent = "▶ Singen"; cancelAnimationFrame(raf);
+      if (node && AC) { var now = AC.currentTime; node.g.gain.cancelScheduledValues(now); node.g.gain.setValueAtTime(node.g.gain.value, now); node.g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08); node.o.stop(now + 0.1); node = null; }
+      frame(0);
+    }
+    btn.addEventListener("click", function () { if (singing) stop(); else start(); });
+    sl.addEventListener("input", function () { if (node && AC) node.o.frequency.setTargetAtTime(hz(48 + semi()), AC.currentTime, 0.03); frame(singing ? (performance.now() - t0) / 1000 : 0); });
+    frame(0);
+    // print: singing position (folds almost closed)
+    window.addEventListener("beforeprint", function () { if (singing) stop(); frame(-1); });
+    window.addEventListener("afterprint", function () { frame(0); });
+    window.vfFrame = frame;
+  })();
+
+  // ================= 2) posture =================
+  (function () {
+    var svg = $("#po");
+    el("circle", { "class": "sil", cx: 120, cy: 52, r: 28 }, svg);
+    el("path", { "class": "sil", d: "M108 80 L132 80 L134 94 L106 94 Z" }, svg);
+    el("path", { "class": "sil", d: "M80 102 Q120 88 160 102 L166 200 Q120 214 74 200 Z" }, svg);
+    el("path", { "class": "sil", d: "M80 104 L62 190 L72 192 L90 120 M160 104 L178 190 L168 192 L150 120" }, svg);
+    el("path", { "class": "sil", d: "M84 202 L90 336 L106 336 L118 214 L122 214 L134 336 L150 336 L156 202" }, svg);
+    el("path", { "class": "sil", d: "M82 336 L110 336 M130 336 L158 336" }, svg);
+    var ITEMS = [
+      ["Kopf", "Gerade halten, Blick nach vorn. Wer das Kinn nach oben reckt, macht den Hals eng."],
+      ["Schultern", "Locker hängen lassen. Hochgezogene Schultern machen den Kehlkopf fest."],
+      ["Rücken", "Aufrecht, aber nicht steif – als ob dich ein Faden am Scheitel sanft nach oben zieht."],
+      ["Bauch und Flanken", "Hier atmest du hin: Beim Einatmen weiten sich Bauch und Flanken, weil das Zwerchfell nach unten geht. Brust und Schultern bleiben ruhig."],
+      ["Knie und Füße", "Füße etwa hüftbreit, das Gewicht auf beiden Beinen, die Knie nicht durchdrücken."]
+    ];
+    var P = [[120, 52, 40], [160, 104, 96], [120, 130, 152], [140, 180, 208], [128, 300, 268]];
+    var gs = ITEMS.map(function (it, i) {
+      el("line", { "class": "ln", x1: 192, y1: P[i][2], x2: P[i][0], y2: P[i][1] }, svg);
+      el("circle", { cx: P[i][0], cy: P[i][1], r: 4, fill: "var(--orange)" }, svg);
+      return pill(svg, 192, P[i][2], 124, i + 1, it[0].split(" ")[0]);
+    });
+    infoFig(ITEMS, $("#po-info"), $("#po-print"), gs);
+  })();
+
+  // ================= 3) keyboard with voice ranges =================
+  var RANGES = [["Sopran", 60, 81, "--l1"], ["Alt", 55, 76, "--l3"], ["Tenor", 48, 69, "--l2"], ["Bass", 41, 65, "--l4"]];
+  (function () {
+    var svg = $("#kb"), info = $("#kb-info"), LO = 36, HI = 84, KY = 118, KH = 100;
+    var whites = []; for (var m = LO; m <= HI; m++) if (isWhite(m)) whites.push(m);
+    var WW = 640 / whites.length, keys = {};
+    function xLeft(m) { return whites.indexOf(m) * WW; }
+    whites.forEach(function (m, i) {
+      var r = el("rect", { "class": "wk", x: i * WW, y: KY, width: WW, height: KH }, svg); keys[m] = r;
+      if (m % 12 === 0) txt(i * WW + WW / 2, KY + KH + 18, noteName(m), "kn", svg);
+    });
+    for (m = LO; m <= HI; m++) if (!isWhite(m)) { keys[m] = el("rect", { "class": "bk", x: xLeft(m - 1) + WW * 0.68, y: KY, width: WW * 0.64, height: 62 }, svg); }
+    var bars = RANGES.map(function (R, i) {
+      var g = el("g", { "class": "rng hot" }, svg), y = 6 + i * 27, x1 = xLeft(R[1]), x2 = xLeft(R[2]) + WW;
+      el("rect", { x: x1, y: y, width: x2 - x1, height: 22, rx: 6, fill: "var(" + R[3] + "s)", stroke: "var(" + R[3] + ")" }, g);
+      txt((x1 + x2) / 2, y + 16, R[0] + "  " + noteName(R[1]) + "–" + noteName(R[2]), "", g);
+      return g;
+    });
+    function clear() { Object.keys(keys).forEach(function (k) { keys[k].classList.remove("hl"); }); bars.forEach(function (b) { b.classList.remove("sel"); }); }
+    bars.forEach(function (g, i) {
+      activate(g, function () {
+        var R = RANGES[i]; clear(); g.classList.add("sel");
+        for (var m = R[1]; m <= R[2]; m++) keys[m].classList.add("hl");
+        info.innerHTML = "<p><strong>" + R[0] + ":</strong> ungefähr " + noteName(R[1]) + " bis " + noteName(R[2]) + ". Du hörst den Umfang von unten nach oben.</p>";
+        sound(function (t) { var k = 0; for (var m = R[1]; m <= R[2]; m++) if (isWhite(m)) { voice(hz(m), t + k * 0.16, 0.2, 0.16); k++; } });
+      }, RANGES[i][0] + ", Umfang anhören");
+    });
+    Object.keys(keys).forEach(function (k) {
+      var m = +k;
+      keys[m].style.cursor = "pointer";
+      keys[m].addEventListener("click", function () {
+        clear(); keys[m].classList.add("hl");
+        var who = RANGES.filter(function (R) { return m >= R[1] && m <= R[2]; }).map(function (R) { return R[0]; });
+        info.innerHTML = "<p><strong>" + noteName(m) + ":</strong> " + (who.length ? "Diesen Ton singen im Chor: " + who.join(", ") + "." : "Diesen Ton singt im Chor keine der vier Stimmen.") + "</p>";
+        sound(function (t) { voice(hz(m), t, 0.9, 0.2); });
+      });
+    });
+  })();
+
+  // ================= 4) voice change: frame(age) is a pure function of the age =================
+  (function () {
+    var svg = $("#mu"), cap = $("#mu-cap"), sl = $("#mu-t"), val = $("#mu-val"), btn = $("#mu-play");
+    var P = [{ name: "Mädchen", x: 140, from: 10, to: 15, drop: 3, grow: 0.22 }, { name: "Junge", x: 420, from: 11, to: 16, drop: 12, grow: 0.6 }];
+    P.forEach(function (p) {
+      txt(p.x, 22, p.name, "ttl", svg);
+      p.g = el("g", {}, svg);
+      p.lx = el("path", { "class": "lx" }, p.g);
+      p.vf = el("line", { "class": "vf2" }, p.g);
+      // pitch scale: 13 semitone ticks from c1 (top) down one octave
+      var sx = p.x + 92;
+      el("line", { "class": "scb", x1: sx, y1: 50, x2: sx, y2: 242 }, svg);
+      for (var s = 0; s <= 12; s++) el("line", { "class": "sc", x1: sx - (s % 12 === 0 ? 10 : 5), y1: 50 + s * 16, x2: sx + (s % 12 === 0 ? 10 : 5), y2: 50 + s * 16 }, svg);
+      txt(sx + 24, 55, "c¹", "small", svg); txt(sx + 22, 247, "c", "small", svg);
+      p.mk = el("polygon", { "class": "mk" }, svg); p.sx = sx;
+      p.lab = txt(p.x, 262, "", "small", svg);
+    });
+    function g(p, age) { return smooth((age - p.from) / (p.to - p.from)); }
+    function frame(age) {
+      P.forEach(function (p) {
+        var k = g(p, age), s = 1 + p.grow * k, cx = p.x - 10, cy = 140;
+        // larynx front view (shield shape), scaled around its centre; Adam's apple notch grows with k (boys)
+        var w = 46 * s, h = 56 * s, notch = p.drop > 6 ? 14 * k : 0;
+        p.lx.setAttribute("d", "M" + (cx - w) + " " + (cy - h) + " L" + (cx - 6) + " " + (cy - h + 10 - notch) + " L" + cx + " " + (cy - h - notch) + " L" + (cx + 6) + " " + (cy - h + 10 - notch) + " L" + (cx + w) + " " + (cy - h) + " L" + (cx + w * 0.55) + " " + (cy + h) + " L" + (cx - w * 0.55) + " " + (cy + h) + " Z");
+        var L = 34 + 26 * k * (p.drop > 6 ? 1 : 0.45);
+        p.vf.setAttribute("x1", cx); p.vf.setAttribute("x2", cx); p.vf.setAttribute("y1", cy - L / 2); p.vf.setAttribute("y2", cy + L / 2);
+        p.vf.style.strokeWidth = 3 + 3 * k * (p.drop > 6 ? 1 : 0.4);
+        var y = 50 + p.drop * k * 16;
+        p.mk.setAttribute("points", (p.sx - 22) + "," + (y - 7) + " " + (p.sx - 8) + "," + y + " " + (p.sx - 22) + "," + (y + 7));
+        p.lab.textContent = "Stimme " + (k < 0.02 ? "noch hoch" : "−" + (p.drop * k).toFixed(1).replace(".", ",") + " Halbtöne");
+      });
+      val.textContent = Math.floor(age) + " Jahre";
+      var b = g(P[1], age), m = g(P[0], age);
+      cap.textContent = age < 10 ? "Kinderstimmen: Mädchen und Jungen singen etwa gleich hoch." :
+        b < 0.15 ? "Bei den Mädchen beginnt der Wechsel: Der Kehlkopf wächst ein wenig, die Stimme sinkt nur leicht." :
+        b < 0.85 ? "Jetzt wächst der Kehlkopf der Jungen stark. Die Stimme kann eine Zeit lang unsicher werden und zwischen hoch und tief kippen." :
+        "Erwachsenenstimmen: Die Jungenstimme liegt etwa eine Oktave tiefer, die Mädchenstimme nur wenig tiefer, meist etwa eine kleine Terz (" + (m > 0.98 ? "3" : "fast 3") + " Halbtöne).";
+      return [m, b];
+    }
+    var age = 9, playing = false, prev = null, SPEED = 1.1; // years per second
+    function tick(now) {
+      if (!playing) return;
+      if (prev !== null) age = Math.min(18, age + (now - prev) / 1000 * SPEED);
+      prev = now; sl.value = age; frame(age);
+      if (age >= 18) { halt(); return; }
+      requestAnimationFrame(tick);
+    }
+    function halt() { playing = false; prev = null; btn.textContent = age >= 18 ? "↺ Nochmal" : "▶ Weiter"; }
+    btn.addEventListener("click", function () {
+      if (playing) { halt(); return; }
+      if (age >= 18) age = 9;
+      if (REDUCE) { age = 18; sl.value = age; frame(age); halt(); return; }
+      playing = true; btn.textContent = "⏸ Pause"; requestAnimationFrame(tick);
+    });
+    sl.addEventListener("input", function () { if (playing) halt(); age = +sl.value; frame(age); btn.textContent = age >= 18 ? "↺ Nochmal" : "▶ Weiter"; });
+    $("#mu-hear").addEventListener("click", function () {
+      sound(function (t) { P.forEach(function (p, i) { voice(hz(60 - p.drop * g(p, age)), t + i * 0.9, 0.75, 0.2); }); });
+    });
+    frame(age);
+    var before = null;
+    window.addEventListener("beforeprint", function () { before = age; if (playing) halt(); frame(18); });
+    window.addEventListener("afterprint", function () { if (before !== null) { age = before; sl.value = age; frame(age); before = null; } });
+    window.muFrame = frame;
+  })();
+
+  // ================= 5a) organ from outside =================
+  (function () {
+    var svg = $("#oa"), i;
+    el("line", { "class": "flr", x1: 6, y1: 322, x2: 290, y2: 322 }, svg);
+    // gallery: pillars and floor slab
+    el("rect", { "class": "part", x: 30, y: 274, width: 14, height: 48 }, svg);
+    el("rect", { "class": "part", x: 246, y: 274, width: 14, height: 48 }, svg);
+    el("rect", { "class": "wood", x: 6, y: 262, width: 278, height: 12 }, svg);
+    // case with lower panels and three towers
+    el("rect", { "class": "wood", x: 40, y: 66, width: 210, height: 196 }, svg);
+    el("polygon", { "class": "wood", points: "40,66 46,48 100,48 106,66" }, svg);
+    el("polygon", { "class": "wood", points: "104,66 104,30 145,8 186,30 186,66" }, svg);
+    el("polygon", { "class": "wood", points: "184,66 190,48 244,48 250,66" }, svg);
+    for (i = 0; i < 4; i++) el("rect", { "class": "part", x: 50 + i * 49, y: 180, width: 42, height: 44 }, svg);
+    // front pipes (the visible "face")
+    [[50, [88, 100, 108, 100, 88]], [110, [100, 116, 130, 116, 100]], [192, [88, 100, 108, 100, 88]]].forEach(function (f) {
+      var w = f[0] === 110 ? 14 : 11;
+      f[1].forEach(function (h, k) {
+        var x = f[0] + k * w;
+        el("rect", { "class": "pipe", x: x, y: 170 - h, width: w - 2, height: h - 12 }, svg);
+        el("polygon", { "class": "pipe", points: x + ",158 " + (x + w - 2) + ",158 " + (x + w / 2 - 1) + ",172" }, svg);
+        el("rect", { "class": "mouth", x: x + 2, y: 152, width: w - 6, height: 3 }, svg);
+      });
+    });
+    // console on the gallery, behind the railing
+    el("rect", { "class": "wood", x: 108, y: 196, width: 80, height: 66, rx: 4 }, svg);
+    el("rect", { "class": "part", x: 126, y: 189, width: 44, height: 12 }, svg);
+    [208, 220].forEach(function (y) {
+      el("rect", { "class": "key", x: 118, y: y, width: 60, height: 8 }, svg);
+      for (i = 1; i < 10; i++) el("line", { "class": "flr", x1: 118 + i * 6, y1: y, x2: 118 + i * 6, y2: y + 5 }, svg);
+    });
+    el("line", { "class": "flr", x1: 6, y1: 238, x2: 284, y2: 238 }, svg);
+    for (i = 0; i < 15; i++) el("line", { "class": "flr", x1: 10 + i * 19.5, y1: 238, x2: 10 + i * 19.5, y2: 262 }, svg);
+    var ITEMS = [
+      ["Prospekt", "Die Schauseite der Orgel: Pfeifen, meist aus Metall, in Türmen und Feldern angeordnet. Man sieht nur einen kleinen Teil aller Pfeifen, und manche davon sind stumm – sie sind nur zum Schmuck da."],
+      ["Gehäuse", "Der große Holzbau rund um die Pfeifen, oft mit Schnitzereien. Er schützt, was drinnen steckt, und wirft den Klang nach vorn in den Raum."],
+      ["Spieltisch", "Der Arbeitsplatz der Organistin mit Manualen, Pedal und Registerzügen. Er ist ins Gehäuse eingebaut oder steht frei davor."],
+      ["Empore", "Ein erhöhtes Stockwerk in der Kirche, oft über dem Eingang. Dort steht in vielen Kirchen die Orgel. In Konzertsälen ist sie meist über dem Orchester angebracht."]
+    ];
+    var Y = [70, 134, 200, 268], TG = [[232, 100], [248, 160], [186, 214], [282, 268]];
+    var gs = ITEMS.map(function (it, k) {
+      el("line", { "class": "ln", x1: 296, y1: Y[k], x2: TG[k][0], y2: TG[k][1] }, svg);
+      return pill(svg, 296, Y[k], 120, k + 1, it[0]);
+    });
+    infoFig(ITEMS, $("#oa-info"), $("#oa-print"), gs);
+  })();
+
+  // ================= 5) organ cross-section: frame(t), t = step 0..6 =================
+  var OG_STEPS = [
+    "Das Gebläse saugt Luft an und drückt sie in die Orgel.",
+    "Der Balg füllt sich und hält den Luftdruck gleichmäßig.",
+    "Der Wind strömt durch den Windkanal in die Windlade.",
+    "Die Organistin zieht einen Registerzug: Die Schleife unter der Pfeifenreihe gibt die Löcher frei.",
+    "Sie drückt eine Taste: Die Traktur zieht das Ventil unter der Pfeife auf.",
+    "Der Wind strömt in die Pfeife, die Luftsäule schwingt – der Ton erklingt."
+  ];
+  (function () {
+    var svg = $("#og"), cap = $("#og-cap"), sl = $("#og-t"), val = $("#og-val"), btn = $("#og-play");
+    el("line", { "class": "flr", x1: 8, y1: 372, x2: 632, y2: 372 }, svg);
+    // blower with fan
+    var fanBox = el("rect", { "class": "part", x: 16, y: 318, width: 64, height: 54, rx: 6 }, svg);
+    var fan = el("g", {}, svg);
+    for (var i = 0; i < 4; i++) el("line", { "class": "fan", x1: 48, y1: 345, x2: 48 + 16 * Math.cos(i * Math.PI / 2), y2: 345 + 16 * Math.sin(i * Math.PI / 2) }, fan);
+    el("rect", { "class": "duct", x: 80, y: 338, width: 24, height: 14 }, svg);
+    // bellows: bottom plate, folded sides, weighted top plate
+    el("rect", { "class": "wood", x: 104, y: 358, width: 100, height: 10 }, svg);
+    var balgSide = el("polyline", { "class": "trak", points: "" }, svg);
+    var balgTop = el("rect", { "class": "wood", x: 104, y: 330, width: 100, height: 8 }, svg);
+    el("rect", { "class": "duct", x: 204, y: 344, width: 22, height: 14 }, svg);
+    el("rect", { "class": "duct", x: 226, y: 256, width: 22, height: 102 }, svg);
+    // wind chest, slider, pallet
+    var lade = el("rect", { "class": "wood", x: 226, y: 228, width: 268, height: 30 }, svg);
+    var slider = el("rect", { "class": "slider", x: 234, y: 222, width: 250, height: 6 }, svg);
+    var valve = el("rect", { "class": "valve", x: 371, y: 252, width: 18, height: 6 }, svg);
+    // labial pipes (longest = lowest), pipe 4 sounds in the animation
+    var XS = [258, 298, 338, 380, 420, 460], LS = [150, 128, 108, 92, 78, 66], pipes = [];
+    XS.forEach(function (x, k) {
+      var g = el("g", {}, svg);
+      el("polygon", { "class": "pipe", points: (x - 5) + ",222 " + (x + 5) + ",222 " + (x + 10) + ",200 " + (x - 10) + ",200" }, g);
+      pipes.push(el("rect", { "class": "pipe", x: x - 10, y: 200 - LS[k], width: 20, height: LS[k] }, g));
+      el("rect", { "class": "mouth", x: x - 6, y: 190, width: 12, height: 5 }, g);
+    });
+    var waves = el("g", {}, svg), arcs = [];
+    for (i = 0; i < 3; i++) arcs.push(el("path", { "class": "wave", d: "" }, waves));
+    // console: stop knobs, two manuals, pedal
+    el("rect", { "class": "wood", x: 516, y: 196, width: 112, height: 150, rx: 6 }, svg);
+    var knobs = [];
+    for (i = 0; i < 3; i++) knobs.push(el("g", {}, svg));
+    knobs.forEach(function (g, k) { el("rect", { "class": "trak", x: 506, y: 207 + k * 16, width: 12, height: 4 }, g); el("circle", { "class": "knob", cx: 505, cy: 209 + k * 16, r: 5 }, g); });
+    var regTrak = el("polyline", { "class": "trak", points: "504,209 498,209 498,225 486,225" }, svg);
+    el("rect", { "class": "key", x: 528, y: 262, width: 92, height: 12 }, svg);
+    el("rect", { "class": "key", x: 528, y: 280, width: 92, height: 12 }, svg);
+    for (i = 1; i < 10; i++) { el("line", { "class": "trak", x1: 528 + i * 9.2, y1: 262, x2: 528 + i * 9.2, y2: 274 }, svg); el("line", { "class": "trak", x1: 528 + i * 9.2, y1: 280, x2: 528 + i * 9.2, y2: 292 }, svg); }
+    var key = el("rect", { "class": "key", x: 556, y: 280, width: 9.2, height: 12 }, svg);
+    el("polygon", { "class": "wood", points: "522,366 626,366 616,350 532,350" }, svg);
+    for (i = 1; i < 8; i++) el("line", { "class": "trak", x1: 532 + i * 11, y1: 350, x2: 524 + i * 13, y2: 366 }, svg);
+    var trak = el("polyline", { "class": "trak", points: "560,292 560,306 380,306 380,258" }, svg);
+    var wind1 = el("path", { "class": "wind", d: "M64 345 H116 M150 348 H237 V243 H372" }, svg);
+    var wind2 = el("path", { "class": "wind", d: "M380 236 V196" }, svg);
+    var PARTS = [
+      ["Pfeifen", "Für jede Taste und jedes Register steht mindestens eine eigene Pfeife. Lange Pfeifen klingen tief, kurze hoch. Sie sind aus Zinn-Blei-Legierung oder aus Holz.", 430, 26, 104],
+      ["Windlade", "Ein luftdichter Holzkasten. Er verteilt den Wind auf die Pfeifen, die oben auf ihm stehen. Für jede Taste gibt es darin ein Ventil.", 250, 282, 108],
+      ["Register", "Mit den Registerzügen am Spieltisch schaltet man ganze Pfeifenreihen ein. Dabei verschiebt sich unter den Pfeifen eine gelochte Leiste, die Schleife.", 524, 176, 106],
+      ["Manual", "Die Klaviatur für die Hände. Große Orgeln haben mehrere davon übereinander, jede steuert ein eigenes Teilwerk.", 528, 318, 98],
+      ["Pedal", "Eine Klaviatur aus breiten Holztasten am Boden, gespielt mit den Füßen – meist für die tiefen Töne.", 420, 352, 86],
+      ["Traktur", "Die Verbindung von der Taste bis zum Ventil: oft mechanisch mit Holzleisten und Drähten, bei manchen Orgeln auch mit Luftdruck oder elektrisch.", 290, 324, 96],
+      ["Balg", "Ein großer Luftsack aus Holz und Leder. Gewichte auf der Deckplatte halten den Luftdruck gleichmäßig. Früher traten Helfer die Bälge mit den Füßen.", 112, 302, 80],
+      ["Gebläse", "Ein Elektromotor mit Lüfterrad. Er liefert heute den Wind, den die Orgel braucht.", 8, 296, 98]
+    ];
+    var TG = [[420, 124], [300, 250], [505, 209], [574, 286], [560, 360], [380, 306], [154, 340], [48, 318]];
+    var gs = PARTS.map(function (p, k) {
+      var ax = TG[k][0] < p[2] ? p[2] : TG[k][0] > p[2] + p[4] ? p[2] + p[4] : p[2] + p[4] / 2, ay = TG[k][1] < p[3] - 14 ? p[3] - 14 : TG[k][1] > p[3] + 14 ? p[3] + 14 : p[3];
+      el("line", { "class": "ln wide", x1: ax, y1: ay, x2: TG[k][0], y2: TG[k][1] }, svg);
+      el("line", { "class": "ln narrow", x1: p[2] + 14, y1: p[3], x2: TG[k][0], y2: TG[k][1] }, svg);
+      return pill(svg, p[2], p[3], p[4], k + 1, p[0]);
+    });
+    var select = infoFig(PARTS, $("#og-info"), $("#og-print"), gs);
+    PARTS.forEach(function (part, k) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = (k + 1) + " " + part[0];
+      b.addEventListener("click", function () { select(k); });
+      $("#og-legend").appendChild(b);
+    });
+    $("#og-steps").innerHTML = OG_STEPS.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    function frame(t) {
+      t = clamp(t, 0, 6);
+      fan.setAttribute("transform", "rotate(" + (t * 260) + " 48 345)");
+      var h = 6 + 22 * smooth(t - 0.6); // bellows height above the bottom plate
+      balgTop.setAttribute("y", 350 - h);
+      var pts = [], n = 5, top = 358 - h, k;
+      for (k = 0; k <= n; k++) pts.push((k % 2 ? 98 : 104) + "," + (358 - (358 - top) * k / n));
+      balgSide.setAttribute("points", pts.join(" "));
+      var w1 = t >= 1.5, reg = t >= 2.5, prs = t >= 3.5, snd = t >= 4.5;
+      wind1.style.display = w1 ? "" : "none"; wind1.style.strokeDashoffset = String(-t * 40);
+      var pull = reg ? 10 * smooth((t - 2.5) * 2) : 0;
+      knobs[0].setAttribute("transform", "translate(" + (-pull) + " 0)");
+      regTrak.classList.toggle("on", reg);
+      slider.setAttribute("x", 234 + pull * 0.8);
+      key.classList.toggle("on", prs); key.setAttribute("y", prs ? 283 : 280);
+      trak.classList.toggle("on", prs);
+      valve.setAttribute("y", prs ? 258 : 252);
+      wind2.style.display = snd ? "" : "none"; wind2.style.strokeDashoffset = String(-t * 40);
+      pipes[3].classList.toggle("on", snd);
+      arcs.forEach(function (a, j) {
+        var r = 8 + j * 9 + (snd ? ((t - 4.5) * 14) % 9 : 0);
+        a.setAttribute("d", snd ? "M" + (392 + r * 0.2) + " " + (192 - r) + " A" + r + " " + r + " 0 0 1 " + (392 + r * 0.2) + " " + (192 + r) : "");
+      });
+      var step = Math.min(5, Math.floor(t));
+      val.textContent = "Schritt " + (t < 0.05 ? 0 : step + 1);
+      cap.textContent = t < 0.05 ? "Die Orgel ist still. Starte die Animation." : (step + 1) + ". " + OG_STEPS[step];
+      return step;
+    }
+    var T = 0, playing = false, prev = null, SPEED = 0.75, sounded = false;
+    function tick(now) {
+      if (!playing) return;
+      if (prev !== null) T = Math.min(6, T + (now - prev) / 1000 * SPEED);
+      prev = now; sl.value = T; frame(T);
+      if (T >= 4.5 && !sounded) { sounded = true; sound(function (w) { organNote(64, w, 1.6, ["P8"]); }); }
+      if (T >= 6) { halt(); return; }
+      requestAnimationFrame(tick);
+    }
+    function halt() { playing = false; prev = null; btn.textContent = T >= 6 ? "↺ Nochmal" : "▶ Weiter"; }
+    btn.addEventListener("click", function () {
+      if (playing) { halt(); return; }
+      if (T >= 6) { T = 0; sounded = false; }
+      if (REDUCE) { T = 6; sl.value = T; frame(T); halt(); return; }
+      playing = true; btn.textContent = "⏸ Pause"; requestAnimationFrame(tick);
+    });
+    sl.addEventListener("input", function () { if (playing) halt(); T = +sl.value; if (T < 4.5) sounded = false; frame(T); btn.textContent = T >= 6 ? "↺ Nochmal" : "▶ Weiter"; });
+    frame(T);
+    var before = null;
+    window.addEventListener("beforeprint", function () { before = T; if (playing) halt(); frame(6); });
+    window.addEventListener("afterprint", function () { if (before !== null) { T = before; sl.value = T; frame(T); before = null; } });
+    window.ogFrame = frame;
+  })();
+
+  // ================= 5b) organ stops: footage = ratio to the key (16' = 0.5, 8' = 1, 4' = 2, 2 2/3' = 3, 2' = 4) =================
+  var REGS = [
+    ["S16", "Subbass 16′", [[0.5, "sine", 0.22]]],
+    ["P8", "Prinzipal 8′", [[1, "prin", 0.16]]],
+    ["O4", "Oktave 4′", [[2, "prin", 0.1]]],
+    ["Q3", "Quinte 2⅔′", [[3, "sine", 0.06]]],
+    ["S2", "Superoktave 2′", [[4, "prin", 0.06]]],
+    ["MX", "Mixtur", [[4, "sine", 0.045], [6, "sine", 0.04], [8, "sine", 0.035]]],
+    ["T8", "Trompete 8′ (Zunge)", [[1, "sawtooth", 0.07]]]
+  ];
+  var regOn = { P8: true };
+  function organNote(m, when, dur, only) {
+    REGS.forEach(function (r) {
+      if (only ? only.indexOf(r[0]) < 0 : !regOn[r[0]]) return;
+      r[2].forEach(function (p) {
+        var e = envGain(when, 0.04, Math.max(0.01, dur - 0.12), 0.08, p[2]);
+        osc(WAVE[p[1]] || p[1], hz(m) * p[0], when, e.end, e.g);
+      });
+    });
+  }
+  (function () {
+    var box = $("#og-regs"), kbox = $("#og-keys");
+    REGS.forEach(function (r) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = r[1];
+      b.setAttribute("aria-pressed", regOn[r[0]] ? "true" : "false");
+      b.addEventListener("click", function () { regOn[r[0]] = !regOn[r[0]]; b.setAttribute("aria-pressed", regOn[r[0]] ? "true" : "false"); });
+      box.appendChild(b);
+    });
+    [60, 62, 64, 65, 67, 69, 71, 72].forEach(function (m) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = noteName(m); b.setAttribute("aria-label", "Taste " + noteName(m));
+      b.addEventListener("click", function () {
+        b.classList.add("down"); setTimeout(function () { b.classList.remove("down"); }, 900);
+        if (!Object.keys(regOn).some(function (k) { return regOn[k]; })) { $("#og-info").innerHTML = "<p>Kein Register gezogen – die Orgel bleibt stumm. Schalte oben ein Register ein.</p>"; return; }
+        sound(function (t) { organNote(m, t, 1.1); });
+      });
+      kbox.appendChild(b);
+    });
+  })();
+
+  // ================= 6) sound sources =================
+  (function () {
+    var svg = $("#ks"), gs = [];
+    var POS = [[10, 10], [160, 10], [310, 10], [85, 160], [235, 160]];
+    var KS = [
+      ["Saite", "Eine gespannte Saite schwingt. Man zupft sie, streicht sie mit dem Bogen oder schlägt sie an, zum Beispiel bei der Geige. Ein hohler Körper verstärkt den Klang. Fachwort: Chordophon."],
+      ["Luftsäule", "Die Luft in einem Rohr schwingt. Angeregt wird sie durch Wind an einer Kante, ein Rohrblatt oder die Lippen, zum Beispiel bei der Blockflöte. Fachwort: Aerophon."],
+      ["Membran", "Ein gespanntes Fell oder eine Folie schwingt, wenn man darauf schlägt, zum Beispiel bei der Trommel. Fachwort: Membranophon."],
+      ["Selbstklinger", "Der ganze Körper schwingt – Platten, Stäbe, Schalen oder Glocken aus Holz oder Metall, zum Beispiel das Becken. Fachwort: Idiophon."],
+      ["elektronisch", "Der Klang entsteht als elektrisches Signal und wird erst im Lautsprecher hörbar, zum Beispiel beim Synthesizer. Auch alle Töne dieser Seite entstehen so. Fachwort: Elektrophon."]
+    ];
+    var PLAY = [
+      function (t) { var e = envGain(t, 0.004, 0, 1.3, 0.3), lp = filter("lowpass", 3200, e.g); lp.frequency.setValueAtTime(3200, t); lp.frequency.exponentialRampToValueAtTime(500, t + 0.9); osc("sawtooth", 196, t, e.end, lp); osc("sawtooth", 196.6, t, e.end, lp); },
+      function (t) { var e = envGain(t, 0.09, 0.7, 0.2, 0.25); osc(WAVE.flute, 392, t, e.end, e.g); var n = envGain(t, 0.05, 0.7, 0.2, 0.015); noise(t, n.end, filter("highpass", 2500, n.g)); },
+      function (t) { var e = envGain(t, 0.003, 0, 0.55, 0.7), o = osc("sine", 125, t, e.end, e.g); o.frequency.exponentialRampToValueAtTime(78, t + 0.45); var n = envGain(t, 0.002, 0, 0.05, 0.15); noise(t, n.end, filter("highpass", 900, n.g)); },
+      function (t) { [[1, 0.3, 1.3], [2.76, 0.12, 0.6], [5.4, 0.06, 0.3]].forEach(function (p) { var e = envGain(t, 0.002, 0, p[2], p[1]); osc("sine", 523 * p[0], t, e.end, e.g); }); },
+      function (t) { var e = envGain(t, 0.01, 0.55, 0.2, 0.12), lp = filter("lowpass", 300, e.g); lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(3000, t + 0.3); lp.frequency.exponentialRampToValueAtTime(700, t + 0.7); osc("square", 262, t, e.end, lp); osc("square", 263.5, t, e.end, lp); }
+    ];
+    KS.forEach(function (k, i) {
+      var p = POS[i], g = el("g", { "class": "hot" }, svg), cx = p[0] + 70, cy = p[1] + 52;
+      el("rect", { "class": "shape", x: p[0], y: p[1], width: 140, height: 130, rx: 14 }, g);
+      if (i === 0) { el("path", { "class": "ico", d: "M" + (cx - 46) + " " + cy + " C" + (cx - 20) + " " + (cy - 22) + " " + (cx + 20) + " " + (cy + 22) + " " + (cx + 46) + " " + cy }, g); el("circle", { "class": "icof", cx: cx - 48, cy: cy, r: 5 }, g); el("circle", { "class": "icof", cx: cx + 48, cy: cy, r: 5 }, g); }
+      else if (i === 1) { el("rect", { "class": "ico", x: cx - 48, y: cy - 14, width: 96, height: 28, rx: 4 }, g); el("path", { "class": "ico", d: "M" + (cx - 40) + " " + cy + " Q" + (cx - 20) + " " + (cy - 10) + " " + cx + " " + cy + " T" + (cx + 40) + " " + cy }, g); }
+      else if (i === 2) { el("ellipse", { "class": "ico", cx: cx, cy: cy - 12, rx: 40, ry: 12 }, g); el("path", { "class": "ico", d: "M" + (cx - 40) + " " + (cy - 12) + " V" + (cy + 22) + " Q" + cx + " " + (cy + 40) + " " + (cx + 40) + " " + (cy + 22) + " V" + (cy - 12) }, g); el("path", { "class": "ico", d: "M" + (cx - 16) + " " + (cy - 12) + " Q" + cx + " " + (cy - 2) + " " + (cx + 16) + " " + (cy - 12) }, g); }
+      else if (i === 3) { el("path", { "class": "ico", d: "M" + cx + " " + (cy - 34) + " L" + (cx + 32) + " " + (cy + 26) + " H" + (cx - 32) + " Z" }, g); el("line", { "class": "ico", x1: cx + 20, y1: cy - 6, x2: cx + 44, y2: cy - 30 }, g); }
+      else { el("path", { "class": "icof", d: "M" + (cx - 40) + " " + (cy - 12) + " h14 l16 -16 v56 l-16 -16 h-14 z" }, g); el("path", { "class": "ico", d: "M" + (cx + 2) + " " + cy + " q6 -12 12 0 t12 0 t12 0" }, g); }
+      txt(cx, p[1] + 112, k[0], "lab", g);
+      activate(g, function () { gs.forEach(function (x) { x.classList.toggle("sel", x === g); }); $("#ks-info").innerHTML = "<p><strong>" + k[0] + ":</strong> " + k[1] + "</p>"; sound(PLAY[i]); }, k[0]);
+      gs.push(g);
+    });
+    $("#ks-print").innerHTML = KS.map(function (k) { return "<li><strong>" + k[0] + ":</strong> " + k[1] + "</li>"; }).join("");
+  })();
+
+  // ================= 7) drum kit and beat grid =================
+  (function () {
+    var svg = $("#dk"), gs = [];
+    el("line", { "class": "stand", x1: 10, y1: 290, x2: 450, y2: 290 }, svg);
+    var DK = [
+      ["Hi-Hat", "hat", "Zwei Becken übereinander auf einem Ständer. Ein Fußpedal klappt sie zusammen (kurzer, trockener Klang) oder lässt sie auseinander (zischend)."],
+      ["Snare", "snare", "Die kleine Trommel. Unter dem unteren Fell liegen Spiralen aus Draht, der Teppich – darum klingt sie scharf und rasselnd."],
+      ["Bassdrum", "kick", "Die große Trommel steht am Boden. Ein Fußpedal treibt den Schlägel ans Fell, der Klang ist tief und dumpf."],
+      ["Toms", "tom", "Mittelgroße Trommeln mit verschiedenen Tonhöhen. Mit ihnen spielt man Überleitungen, sogenannte Fills."],
+      ["Crash-Becken", "crash", "Ein großes, dünnes Becken. Es klingt laut, hell und lange nach."]
+    ];
+    // hi-hat
+    var g0 = el("g", { "class": "hot" }, svg);
+    el("line", { "class": "stand", x1: 62, y1: 128, x2: 62, y2: 290 }, g0);
+    el("ellipse", { "class": "cym", cx: 62, cy: 122, rx: 42, ry: 7 }, g0); el("ellipse", { "class": "cym", cx: 62, cy: 132, rx: 42, ry: 7 }, g0);
+    txt(62, 104, "Hi-Hat", "lab", g0);
+    // snare
+    var g1 = el("g", { "class": "hot" }, svg);
+    el("line", { "class": "stand", x1: 120, y1: 210, x2: 120, y2: 290 }, g1);
+    el("path", { "class": "drum", d: "M78 182 V204 A42 12 0 0 0 162 204 V182" }, g1); el("ellipse", { "class": "drum", cx: 120, cy: 182, rx: 42, ry: 12 }, g1);
+    txt(120, 160, "Snare", "lab", g1);
+    // bass drum
+    var g2 = el("g", { "class": "hot" }, svg);
+    el("circle", { "class": "drum", cx: 232, cy: 214, r: 70 }, g2); el("circle", { "class": "drum", cx: 232, cy: 214, r: 50 }, g2);
+    txt(232, 219, "Bassdrum", "lab", g2);
+    // toms
+    var g3 = el("g", { "class": "hot" }, svg);
+    el("ellipse", { "class": "drum", cx: 198, cy: 120, rx: 30, ry: 20 }, g3); el("ellipse", { "class": "drum", cx: 266, cy: 120, rx: 30, ry: 20 }, g3);
+    txt(232, 90, "Toms", "lab", g3);
+    // crash
+    var g4 = el("g", { "class": "hot" }, svg);
+    el("line", { "class": "stand", x1: 380, y1: 72, x2: 400, y2: 290 }, g4);
+    el("ellipse", { "class": "cym", cx: 380, cy: 70, rx: 56, ry: 9, transform: "rotate(-10 380 70)" }, g4);
+    txt(380, 46, "Crash-Becken", "lab", g4);
+    [g0, g1, g2, g3, g4].forEach(function (g, i) {
+      activate(g, function () { gs.forEach(function (x) { x.classList.toggle("sel", x === g); }); $("#dk-info").innerHTML = "<p><strong>" + DK[i][0] + ":</strong> " + DK[i][2] + "</p>"; sound(function (t) { drum(DK[i][1], t); }); }, DK[i][0]);
+      gs.push(g);
+    });
+    $("#dk-print").innerHTML = DK.map(function (d) { return "<li><strong>" + d[0] + ":</strong> " + d[2] + "</li>"; }).join("");
+
+    // beat grid: 8 eighth steps, rows hi-hat, snare, bass drum
+    var ROWS = [["Hi-Hat", "hat"], ["Snare", "snare"], ["Bassdrum", "kick"]], ROCK = [[1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 1, 0, 0, 0, 1, 0], [1, 0, 0, 0, 1, 0, 0, 0]];
+    var grid = $("#beat"), cells = [], cnt = [], state = ROCK.map(function (r) { return r.slice(); });
+    var CNT = ["1", "+", "2", "+", "3", "+", "4", "+"];
+    grid.appendChild(document.createElement("span"));
+    CNT.forEach(function (c) { var s = document.createElement("span"); s.className = "cnt"; s.textContent = c; grid.appendChild(s); cnt.push(s); });
+    ROWS.forEach(function (r, i) {
+      var l = document.createElement("span"); l.className = "rl"; l.textContent = r[0]; grid.appendChild(l);
+      cells.push(CNT.map(function (c, j) {
+        var b = document.createElement("button"); b.type = "button";
+        b.setAttribute("aria-label", r[0] + ", Schritt " + (j + 1) + " (" + c + ")");
+        b.addEventListener("click", function () { state[i][j] = state[i][j] ? 0 : 1; draw(-1); if (state[i][j]) sound(function (t) { drum(r[1], t); }); });
+        grid.appendChild(b); return b;
+      }));
+    });
+    function draw(now) {
+      cells.forEach(function (row, i) { row.forEach(function (b, j) { b.classList.toggle("on", !!state[i][j]); b.setAttribute("aria-pressed", state[i][j] ? "true" : "false"); b.textContent = state[i][j] ? "X" : ""; b.classList.toggle("now", j === now); }); });
+      cnt.forEach(function (c, j) { c.classList.toggle("now", j === now); });
+    }
+    var bpm = 90, playing = false, t0 = 0, last = -1, raf = 0, sl = $("#beat-t"), btn = $("#beat-play");
+    // step(t) is a pure function of the elapsed time: eighths at the chosen tempo
+    function stepAt(sec) { return Math.floor(sec * bpm / 60 * 2) % 8; }
+    function loop(now) {
+      if (!playing) return;
+      var s = stepAt((now - t0) / 1000);
+      if (s !== last) { last = s; draw(s); sound(function (t) { ROWS.forEach(function (r, i) { if (state[i][s]) drum(r[1], t); }); }); }
+      raf = requestAnimationFrame(loop);
+    }
+    function halt() { playing = false; cancelAnimationFrame(raf); last = -1; draw(-1); btn.textContent = "▶ Start"; }
+    btn.addEventListener("click", function () { if (playing) { halt(); return; } audio(); playing = true; t0 = performance.now(); last = -1; btn.textContent = "⏸ Pause"; raf = requestAnimationFrame(loop); });
+    sl.addEventListener("input", function () {
+      // keep the current step when the tempo changes
+      var now = performance.now(), pos = (now - t0) / 1000 * bpm; bpm = +sl.value; t0 = now - pos / bpm * 1000;
+      $("#beat-val").textContent = bpm + " BPM";
+    });
+    $("#beat-rock").addEventListener("click", function () { state = ROCK.map(function (r) { return r.slice(); }); draw(-1); });
+    $("#beat-clear").addEventListener("click", function () { state = ROCK.map(function (r) { return r.map(function () { return 0; }); }); draw(-1); });
+    draw(-1);
+    var saved = null;
+    window.addEventListener("beforeprint", function () { if (playing) halt(); saved = state; state = ROCK.map(function (r) { return r.slice(); }); draw(-1); });
+    window.addEventListener("afterprint", function () { if (saved) { state = saved; saved = null; draw(-1); } });
+  })();
+
+  // ================= 8) "An die Freude": melody (same as the Akkorde page, C major, 4/4) =================
+  var FR = [
+    ["e1", 1, "Freu-"], ["e1", 1, "de,"], ["f1", 1, "schö-"], ["g1", 1, "ner"], ["g1", 1, "Göt-"], ["f1", 1, "ter-"], ["e1", 1, "fun-"], ["d1", 1, "ken,"],
+    ["c1", 1, "Toch-"], ["c1", 1, "ter"], ["d1", 1, "aus"], ["e1", 1, "E-"], ["e1", 1.5, "ly-"], ["d1", 0.5, "si-"], ["d1", 2, "um,"],
+    ["e1", 1, "wir"], ["e1", 1, "be-"], ["f1", 1, "tre-"], ["g1", 1, "ten"], ["g1", 1, "feu-"], ["f1", 1, "er-"], ["e1", 1, "trun-"], ["d1", 1, "ken,"],
+    ["c1", 1, "Himm-"], ["c1", 1, "li-"], ["d1", 1, "sche,"], ["e1", 1, "dein"], ["d1", 1.5, "Hei-"], ["c1", 0.5, "lig-"], ["c1", 2, "tum!"]
+  ];
+  var MIDI1 = { c1: 60, d1: 62, e1: 64, f1: 65, g1: 67 };
+  (function () {
+    var host = $("#fr-sung"), spans = [];
+    // syllable spans in the first four lines; line breaks after the 8th, 15th, 23rd syllable
+    var html = "", BR = [7, 14, 22];
+    FR.forEach(function (n, i) {
+      var s = n[2], join = /-$/.test(s);
+      html += "<span class=\"sy\" data-i=\"" + i + "\">" + esc(s.replace(/-$/, "")) + "</span>" + (join ? "" : (BR.indexOf(i) >= 0 ? "<br>" : " "));
+    });
+    host.innerHTML = html;
+    spans = $$(".sy", host);
+    var opt = { lage: 0, dyn: "mf", art: "legato" }, timers = [], playing = false, btn = $("#fr-play"), sl = $("#fr-t");
+    function group(attr, key) {
+      $$("[" + attr + "]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          opt[key] = key === "lage" ? +b.getAttribute(attr) : b.getAttribute(attr);
+          $$("[" + attr + "]").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        });
+      });
+    }
+    group("data-fr-lage", "lage"); group("data-fr-dyn", "dyn"); group("data-fr-art", "art");
+    sl.addEventListener("input", function () { $("#fr-val").textContent = sl.value + " BPM"; });
+    function stop() { timers.forEach(clearTimeout); timers = []; spans.forEach(function (s) { s.classList.remove("cur"); }); silence(); playing = false; btn.textContent = "▶ Vorspielen"; }
+    btn.addEventListener("click", function () {
+      if (playing) { stop(); return; }
+      playing = true; btn.textContent = "■ Stopp";
+      sound(function (t0) {
+        var q = 60 / +sl.value, at = 0, beat = 0, rit = $("#fr-rit").checked;
+        FR.forEach(function (n, i) {
+          // ritardando: the last two bars (from beat 24) get slower step by step
+          var stretch = rit && beat >= 24 ? 1 + 0.6 * (beat - 24) / 8 : 1, dur = n[1] * q * stretch;
+          var vol = { p: 0.07, mf: 0.15, f: 0.3 }[opt.dyn] || (0.05 + 0.27 * beat / 32);
+          var len = opt.art === "staccato" ? Math.max(0.12, dur * 0.4) : dur * 0.97;
+          voice(hz(MIDI1[n[0]] + opt.lage), t0 + at, len, vol);
+          timers.push(setTimeout(function () { spans.forEach(function (s) { s.classList.remove("cur"); }); spans[i].classList.add("cur"); }, at * 1000 + 40));
+          at += dur; beat += n[1];
+        });
+        timers.push(setTimeout(function () { spans.forEach(function (s) { s.classList.remove("cur"); }); playing = false; btn.textContent = "▶ Vorspielen"; }, at * 1000 + 300));
+      });
+    });
+  })();
+
+  // ================= choice exercises (sorters) =================
+  $$(".sorter").forEach(function (host) {
+    var items = $$(":scope > .sort-item", host), score = document.getElementById(host.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.first === "1") right++; } });
+      score.textContent = done ? right + " von " + items.length + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      (it.dataset.opts || host.dataset.opts).split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.first === undefined) it.dataset.first = ok ? "1" : "0"; // only the first attempt counts
+          it.classList.toggle("done", ok);
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ================= gap text with dropdowns =================
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), score = document.getElementById(g.dataset.score);
+    function upd() {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.dataset.ok; s.classList.toggle("ok", s.value !== "" && ok); s.classList.toggle("bad", s.value !== "" && !ok); if (ok) right++; });
+      score.textContent = right + " von " + sels.length + " Lücken richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  });
+
+  // druck-uebungen:start
+  // ---------- print: options with boxes / write lines, solutions collected at the end of each exercise ----------
+  function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+  function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+  function prSammel(ref, parts) {
+    return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(esc).join(" · ")));
+  }
+  function prLabel(it, i) { var m = $("p", it).textContent.match(/^\s*([a-z])\)/); return m ? m[1] + ")" : (i + 1) + "."; }
+  $$(".sorter").forEach(function (s) {
+    var items = $$(":scope > .sort-item", s);
+    items.forEach(function (it) {
+      prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", (it.dataset.opts || s.dataset.opts).split("|").map(function (o) { return "<span>☐ " + esc(o) + "</span>"; }).join("")));
+    });
+    prHint(s, "Kreuze die passende Antwort an.");
+    prSammel(s, items.map(function (it, i) { return prLabel(it, i) + " " + it.dataset.answer; }));
+  });
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), parts = [];
+    sels.forEach(function (s, i) {
+      var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; });
+      s.insertAdjacentHTML("beforebegin", "<span class=\"print-only\"><b>(" + (i + 1) + ")</b> <span class=\"pr-line\"></span> <small>(" + opts.map(esc).join(" · ") + ")</small></span>");
+      parts.push("(" + (i + 1) + ") " + s.dataset.ok);
+    });
+    prHint(g, "Schreibe in jede Lücke das passende Wort aus der Klammer.");
+    prSammel(g, parts);
+  });
+  (function () {
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span>")); });
+    if (!last) return;
+    prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var m = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (m ? m[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>";
+    }).join("")));
+  })();
+  // druck-uebungen:end
+
+  // ---------- checklist with progress (per-viewer convenience only) ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "musik9-stimme-instrumente-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { saved = []; }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+  function upd() {
+    var st = boxes.map(function (b) { return b.checked; }), n = st.filter(Boolean).length;
+    bar.style.width = (100 * n / boxes.length) + "%"; ptext.textContent = n + " von " + boxes.length + " geschafft" + (n === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* storage blocked: progress is not kept */ }
+  }
+  upd();
+})();
+</script>
+</body>
+</html>

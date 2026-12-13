@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Musik 9 · Musik am Computer</title>
+<style>
+:root{
+  --bg:#f8f5fc; --card:#ffffff; --text:#1f2430; --muted:#5b6475; --line:#e2dcea; --paper:#ffffff;
+  --accent:#9333ea; --accent-soft:#f3e8fd; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15121b; --card:#1e1a26; --text:#e8e4ee; --muted:#a59db3; --line:#352d42; --paper:#2a2433;
+    --accent:#cf9cfb; --accent-soft:#33204a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15121b; --card:#1e1a26; --text:#e8e4ee; --muted:#a59db3; --line:#352d42; --paper:#2a2433;
+  --accent:#cf9cfb; --accent-soft:#33204a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#581c87,#9333ea 60%,#c026d3);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1f0f33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1f0f33}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1f0f33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1f0f33}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+figure.fig{margin:8px 0 12px;padding:10px;border:1px dashed var(--line);border-radius:8px}
+figure.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.fig figcaption{font-size:.88rem;color:var(--muted);text-align:center;margin-top:4px}
+.g-txt{fill:var(--text);font:600 14px system-ui,sans-serif;text-anchor:middle}
+.g-sm{fill:var(--muted);font:500 13px system-ui,sans-serif;text-anchor:middle}
+.g-let{fill:var(--accent);font:800 20px system-ui,sans-serif;text-anchor:middle}
+.g-num{fill:var(--text);font:700 15px system-ui,sans-serif;text-anchor:middle}
+.g-ax{stroke:var(--muted);stroke-width:1.5;fill:none}
+.g-bar{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.g-cat{text-anchor:end;fill:var(--text)}
+.g-val{text-anchor:start}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  :root:root:root{--bg:#fff;--card:#fff;--text:#000;--muted:#444;--line:#999;--accent:#6b21a8;--accent-soft:#f1e6fb;--paper:#fff;--warn:#9a6411;--warn-soft:#fbf1df}
+  figure.fig{break-inside:avoid}
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  select{border:1px solid #666}
+}
+.opt:has(input:checked){font-weight:700;outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;padding:0 4px}
+.opt input:disabled,select:disabled{opacity:1}
+select:disabled{color:var(--text)}
+@media print{body.print-eh .card.task:not(#_){break-inside:avoid!important}}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Musik</a> › <a href="./">Musik am Computer</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Musik Klasse 9</h1>
+  <p>Leistungskontrolle Musik im Medienkontext: Mediengeschichte, DAW, MIDI und Audio, Tempo und Abtastrate, Effekte, Wandel des Musikhörens</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 15 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <p class="screen-only" style="margin:.5rem 0 0"><strong>Hinweis:</strong> Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff der Lernseite (Vorgriff nach Lehrplan).</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="15" autocomplete="off" onsubmit="return false">
+  <section class="card task zusammen" id="aufgabe-1" data-pts="3">
+    <h3>Aufgabe 1 – Mediengeschichte <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jedem Medium das passende Jahr <strong>zu</strong>. Zwei Jahre bleiben übrig. <em>(3 P.)</em></p>
+      <div class="row auto-item" data-correct="1963" data-solution="1963"><label class="q" for="a1-0">Kassette (Compact Cassette)</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="um 1500">um 1500</option><option value="1750">1750</option><option value="1877">1877</option><option value="1923">1923</option><option value="1963">1963</option><option value="1982">1982</option><option value="1995">1995</option><option value="2015">2015</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="1877" data-solution="1877"><label class="q" for="a1-1">Phonograph</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="um 1500">um 1500</option><option value="1750">1750</option><option value="1877">1877</option><option value="1923">1923</option><option value="1963">1963</option><option value="1982">1982</option><option value="1995">1995</option><option value="2015">2015</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="1982" data-solution="1982"><label class="q" for="a1-2">Compact Disc (CD)</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="um 1500">um 1500</option><option value="1750">1750</option><option value="1877">1877</option><option value="1923">1923</option><option value="1963">1963</option><option value="1982">1982</option><option value="1995">1995</option><option value="2015">2015</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="um 1500" data-solution="um 1500"><label class="q" for="a1-3">Notendruck mit beweglichen Lettern</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="um 1500">um 1500</option><option value="1750">1750</option><option value="1877">1877</option><option value="1923">1923</option><option value="1963">1963</option><option value="1982">1982</option><option value="1995">1995</option><option value="2015">2015</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="1923" data-solution="1923"><label class="q" for="a1-4">Start des Rundfunks in Deutschland</label><span class="ctl"><select id="a1-4"><option value="">–</option><option value="um 1500">um 1500</option><option value="1750">1750</option><option value="1877">1877</option><option value="1923">1923</option><option value="1963">1963</option><option value="1982">1982</option><option value="1995">1995</option><option value="2015">2015</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="1995" data-solution="1995"><label class="q" for="a1-5">Dateiendung „.mp3“</label><span class="ctl"><select id="a1-5"><option value="">–</option><option value="um 1500">um 1500</option><option value="1750">1750</option><option value="1877">1877</option><option value="1923">1923</option><option value="1963">1963</option><option value="1982">1982</option><option value="1995">1995</option><option value="2015">2015</option></select><span class="fb"></span></span></div>
+    </div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> Kassette (Compact Cassette) 1963 · Phonograph 1877 · Compact Disc (CD) 1982 · Notendruck mit beweglichen Lettern um 1500 · Start des Rundfunks in Deutschland 1923 · Dateiendung „.mp3“ 1995 (1750 und 2015 bleiben übrig)</p><p class="hint">Je 0,5 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – Die DAW <span class="pkt">(3 P.)</span></h3>
+    <ul class="defs">
+      <li><strong>A</strong> wiederholt einen kurzen Abschnitt ohne Lücke immer wieder</li>
+      <li><strong>B</strong> regelt Lautstärke und Links-rechts-Verteilung aller Instrumente</li>
+      <li><strong>C</strong> wandelt jede Aufnahme automatisch in ein Notenheft um</li>
+      <li><strong>D</strong> läuft beim Hören mit und zeigt die aktuelle Stelle</li>
+      <li><strong>E</strong> Knöpfe zum Starten, Anhalten und Aufnehmen</li>
+      <li><strong>F</strong> enthält alles, was ein Instrument im ganzen Song spielt</li>
+      <li><strong>G</strong> ein verschiebbarer Baustein mit Noten oder einer Aufnahme</li>
+      <li><strong>H</strong> verkauft den fertigen Song automatisch an Radiosender</li>
+    </ul>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Ordne</strong> jedem Begriff die passende Beschreibung <strong>zu</strong>. Zwei Beschreibungen bleiben übrig. <em>(3 P.)</em></p>
+      <div class="row auto-item" data-correct="F" data-solution="F"><label class="q" for="a2-0">Spur</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="G" data-solution="G"><label class="q" for="a2-1">Region</label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="D" data-solution="D"><label class="q" for="a2-2">Abspielmarke</label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="B" data-solution="B"><label class="q" for="a2-3">Mixer</label><span class="ctl"><select id="a2-3"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="A" data-solution="A"><label class="q" for="a2-4">Loop</label><span class="ctl"><select id="a2-4"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="E" data-solution="E"><label class="q" for="a2-5">Transportleiste</label><span class="ctl"><select id="a2-5"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><span class="fb"></span></span></div>
+    </div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> Spur F · Region G · Abspielmarke D · Mixer B · Loop A · Transportleiste E (C und H gibt es so nicht)</p><p class="hint">Je 0,5 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – MIDI oder Audio? <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Entscheide</strong>, ob MIDI-Daten oder Audio gespeichert werden. <em>(3 P.)</em></p>
+      <div class="row auto-item" data-correct="MIDI" data-solution="MIDI"><span class="q">a) Ein Schlagzeuger spielt auf einem E-Drum-Set. Der Computer nimmt auf, welche Trommel wann wie fest getroffen wurde.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-0" value="MIDI"> MIDI</label><label class="opt"><input type="radio" name="a3-0" value="Audio"> Audio</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="Audio" data-solution="Audio"><span class="q">b) Ein Gitarrist nimmt sein Solo mit einem Mikrofon vor dem Verstärker auf.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-1" value="MIDI"> MIDI</label><label class="opt"><input type="radio" name="a3-1" value="Audio"> Audio</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="Audio" data-solution="Audio"><span class="q">c) Für ein Hörspiel wird Vogelgezwitscher im Wald aufgenommen.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-2" value="MIDI"> MIDI</label><label class="opt"><input type="radio" name="a3-2" value="Audio"> Audio</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="Audio" data-solution="Audio"><span class="q">d) Ein Radiomoderator spricht seine Ansage ein, sie wird aufgezeichnet.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-3" value="MIDI"> MIDI</label><label class="opt"><input type="radio" name="a3-3" value="Audio"> Audio</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="MIDI" data-solution="MIDI"><span class="q">e) Eine Lehrerin schickt eine aufgenommene Übung als Datei, die erst mit einem Synthesizer hörbar wird.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-4" value="MIDI"> MIDI</label><label class="opt"><input type="radio" name="a3-4" value="Audio"> Audio</label><span class="fb"></span></span></div><div class="row auto-item" data-correct="MIDI" data-solution="MIDI"><span class="q">f) In der aufgezeichneten Datei steht: Note 64 beginnt mit der Anschlagstärke 90.</span><span class="ctl"><label class="opt"><input type="radio" name="a3-5" value="MIDI"> MIDI</label><label class="opt"><input type="radio" name="a3-5" value="Audio"> Audio</label><span class="fb"></span></span></div>
+    </div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> a) MIDI (Befehle: welche Trommel, wann, wie fest) · b) Audio (Mikrofon nimmt die Schallwelle auf) · c) Audio (Geräusch) · d) Audio (Sprache) · e) MIDI (braucht einen Klangerzeuger) · f) MIDI (Notennummer und Velocity)</p><p class="hint">Je 0,5 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="2">
+    <h3>Aufgabe 4 – Rechnen mit Tempo und Abtastrate <span class="pkt">(2 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Berechne</strong> und <strong>wähle</strong> aus. <em>(2 P.)</em></p>
+      <div class="row auto-item" data-correct="0,5 s" data-solution="0,5 s"><label class="q" for="a4-0">a) Ein Song hat 120 BPM. Ein Schlag dauert …</label><span class="ctl"><select id="a4-0"><option value="">–</option><option value="0,2 s">0,2 s</option><option value="0,5 s">0,5 s</option><option value="1,2 s">1,2 s</option><option value="2 s">2 s</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="2 s" data-solution="2 s"><label class="q" for="a4-1">b) Ein Takt mit vier Schlägen dauert bei 120 BPM …</label><span class="ctl"><select id="a4-1"><option value="">–</option><option value="0,5 s">0,5 s</option><option value="1 s">1 s</option><option value="2 s">2 s</option><option value="4 s">4 s</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="132.300" data-solution="132.300"><label class="q" for="a4-2">c) Die CD misst 44.100-mal pro Sekunde. In 3 Sekunden sind das je Kanal …</label><span class="ctl"><select id="a4-2"><option value="">–</option><option value="14.700">14.700</option><option value="44.100">44.100</option><option value="88.200">88.200</option><option value="132.300">132.300</option></select><span class="fb"></span></span></div><div class="row auto-item" data-correct="22.050 Hz" data-solution="22.050 Hz"><label class="q" for="a4-3">d) Ein Gerät soll Töne bis 10.000 Hz richtig aufnehmen. Die kleinste Abtastrate der Liste, die reicht, ist …</label><span class="ctl"><select id="a4-3"><option value="">–</option><option value="8.000 Hz">8.000 Hz</option><option value="16.000 Hz">16.000 Hz</option><option value="22.050 Hz">22.050 Hz</option><option value="44.100 Hz">44.100 Hz</option></select><span class="fb"></span></span></div>
+    </div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>(2 P.)</strong> a) 60 s ÷ 120 = 0,5 s · b) 4 × 0,5 s = 2 s · c) 3 × 44.100 = 132.300 · d) 22.050 Hz: Die Abtastrate muss mehr als doppelt so hoch sein wie der höchste Ton, also über 20.000 Hz (16.000 Hz reicht nicht)</p><p class="hint">Je 0,5 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-5" data-pts="2">
+    <h3>Aufgabe 5 – Ein Effekt für den Gesang <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a5"><label for="a5"><span class="afb" title="Anforderungsbereich">AFB II</span> Eine Band möchte, dass ihr Gesang so klingt, als wäre er in einer großen Kirche aufgenommen. <strong>Nenne</strong> den passenden Effekt und <strong>erkläre</strong>, wie er sich vom Echo unterscheidet. <em>(2 P.)</em></label><textarea id="a5" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>Hall.</strong> In der Kirche wird der Schall an vielen Wänden sehr oft zurückgeworfen. Die Rückwürfe kommen so dicht nacheinander, dass sie verschmelzen: Der Gesang klingt lange nach und wird langsam leiser. Beim <strong>Echo</strong> kommt der Schall deutlich später zurück (mindestens etwa 0,1 s) und ist als einzelne, getrennte Wiederholung hörbar.</p><p class="hint">1 P. Hall mit Begründung (viele verschmelzende Rückwürfe, Nachklingen); 1 P. Unterschied zum Echo (getrennte, später ankommende Wiederholung). Nur „Hall“ ohne Erklärung: 0,5 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-6" data-pts="2">
+    <h3>Aufgabe 6 – Musikhören früher und heute <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a6"><label for="a6"><span class="afb" title="Anforderungsbereich">AFB III</span> <strong>Beurteile</strong> die Aussage: „Heute kann jeder jederzeit jede Musik hören. Früher war Musik etwas Seltenes.“ <strong>Beziehe</strong> dich auf zwei Stationen der Mediengeschichte. <em>(2 P.)</em></label><textarea id="a6" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p>Vor 1877 gab es Musik nur live oder als Noten, die jemand spielen musste – sie war tatsächlich seltener. Mit <strong>Schallplatte</strong> und <strong>Radio</strong> kam Musik in die Wohnungen, aber man brauchte ein Gerät und hörte, was es zu kaufen gab oder was der Sender spielte. Mit <strong>Kassette</strong> konnte man selbst aufnehmen und unterwegs hören. Mit <strong>MP3</strong> und <strong>Streaming</strong> sind Millionen Songs jederzeit auf dem Handy abrufbar. Einschränkung: „jeder“ stimmt nicht ganz, man braucht Gerät, Internet und oft ein Abo. Urteil: Die Aussage trifft weitgehend zu, „jeder“ ist übertrieben.</p><p class="hint">Je 0,5 P. für zwei richtig beschriebene Stationen mit ihrer Veränderung, 0,5 P. für eine Einschränkung oder ein Gegenargument, 0,5 P. für ein begründetes Urteil. Ein anderes Urteil ist möglich, wenn es begründet ist.</p></details>
+  </section>
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>15–14</td><td>13–12</td><td>11–9</td><td>8–6</td><td>5–3</td><td>2–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Musik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank,.task>blockquote{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  /* opt-in: a task marked class="zusammen" stays whole on one page (figure plus all
+     questions), also as task 1. :not(#_) adds ID weight to beat the #aufgabe-1 rule. */
+  .task.zusammen:not(#_),.task.zusammen:not(#_) .keep,.task.zusammen:not(#_) .part{break-inside:avoid!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        // .print-only text (e.g. "Zur Auswahl: ...") is hidden on screen, where build() also
+        // runs (DOMContentLoaded; headless print-to-pdf fires no beforeprint) - it is printed,
+        // so it counts; otherwise every field got the list again
+        if (!el.closest(".print-only") && (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length)) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list;
+      // a task 1 marked "zusammen" stays whole and gets the shared list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1:not(.zusammen)") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>

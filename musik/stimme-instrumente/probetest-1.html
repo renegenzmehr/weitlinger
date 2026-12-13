@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe-LK 1 · Musik 9 · Mit Stimme und Instrumenten musizieren</title>
+<style>
+:root{
+  --bg:#f8f5fc; --card:#ffffff; --text:#1f2430; --muted:#5b6475; --line:#e2dcea; --paper:#ffffff;
+  --accent:#9333ea; --accent-soft:#f3e8fd; --ok:#1d6b3b; --ok-soft:#e5f4ea; --bad:#a3262a; --bad-soft:#fbeaea;
+  --warn:#9a6411; --warn-soft:#fbf1df; --fire:#c53030;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15121b; --card:#1e1a26; --text:#e8e4ee; --muted:#a59db3; --line:#352d42; --paper:#2a2433;
+    --accent:#cf9cfb; --accent-soft:#33204a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+    --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15121b; --card:#1e1a26; --text:#e8e4ee; --muted:#a59db3; --line:#352d42; --paper:#2a2433;
+  --accent:#cf9cfb; --accent-soft:#33204a; --ok:#8fd8a9; --ok-soft:#1b2e22; --bad:#f2a3a5; --bad-soft:#36201f;
+  --warn:#e2b04f; --warn-soft:#33291a; --fire:#f07a7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#581c87,#9333ea 60%,#c026d3);color:#fff;padding:24px 16px 20px}
+header .inner{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.8rem;line-height:1.25}
+header p{margin:0;opacity:.92}
+.crumbs{font-size:.95rem;margin-bottom:.7rem;opacity:.92}
+.crumbs a{color:inherit;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:1.45rem;margin:20px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 10px;line-height:1.4}
+h3 .pkt{color:var(--muted);font-weight:400;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.afb{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.part{margin:12px 0}
+.part p{margin:0 0 6px}
+.part.open label{display:block}
+ul.defs{margin:6px 0 10px;padding-left:1.2rem}
+ul.defs li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.row .q{flex:1 1 240px;min-width:0}
+.row .ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.row.stack{display:block}
+.row.stack .ctl{margin:6px 0}
+.row select{width:auto;min-width:4.5rem}
+.opt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.hintline{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+blockquote{margin:8px 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;border-left:4px solid var(--accent)}
+.material{margin:8px 0 12px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.lines{display:none}
+details.eh{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px;background:var(--bg)}
+details.eh summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eh ul{margin:4px 0 8px;padding-left:1.2rem}
+details.eh p{margin:6px 0}
+.hint{color:var(--muted);font-size:.9rem}
+.mark{font-weight:700;font-size:.85rem;padding:1px 8px;border-radius:999px}
+.mark.ok{background:var(--ok-soft);color:var(--ok)}
+.mark.bad{background:var(--bad-soft);color:var(--bad)}
+.correct{font-size:.9rem;color:var(--ok);flex-basis:100%}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}
+.rate label{font-weight:600;font-size:.92rem}
+.rate select{width:auto}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:600 1rem system-ui,sans-serif;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.primary{background:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1f0f33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1f0f33}}
+button:disabled{opacity:.55;cursor:default}
+.result{border:2px solid var(--accent)}
+.grade-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.grade{font-size:3.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--accent-soft)}
+td.cur{background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] td.cur{color:#1f0f33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) td.cur{color:#1f0f33}}
+.tablewrap{overflow-x:auto}
+.result table td:first-child{text-align:left}
+.fire{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#c53030;color:#fff;vertical-align:middle}
+.material table{margin:4px 0}
+.material td,.material th{padding:4px 8px}
+figure.fig{margin:8px 0 12px;padding:10px;border:1px dashed var(--line);border-radius:8px}
+figure.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.fig figcaption{font-size:.88rem;color:var(--muted);text-align:center;margin-top:4px}
+.g-txt{fill:var(--text);font:600 14px system-ui,sans-serif;text-anchor:middle}
+.g-sm{fill:var(--muted);font:500 13px system-ui,sans-serif;text-anchor:middle}
+.g-let{fill:var(--accent);font:800 20px system-ui,sans-serif;text-anchor:middle}
+.g-num{fill:var(--text);font:700 15px system-ui,sans-serif;text-anchor:middle}
+.g-ax{stroke:var(--muted);stroke-width:1.5;fill:none}
+.g-bar{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.g-ln{stroke:var(--text);stroke-width:1.3}
+.g-bl{stroke:var(--text);stroke-width:2}
+.g-clef{fill:none;stroke:var(--text);stroke-width:2.6;stroke-linecap:round}
+.g-clefdot{fill:var(--text)}
+.g-hd{fill:var(--text)}
+.g-ho{fill:var(--paper);stroke:var(--text);stroke-width:2}
+.g-stem{stroke:var(--text);stroke-width:1.6}
+.g-flag{fill:none;stroke:var(--text);stroke-width:2.4;stroke-linecap:round}
+.g-ts{fill:var(--text);font:800 22px Georgia,serif;text-anchor:middle}
+.g-gap{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.g-wk{fill:#fff;stroke:#1f2430;stroke-width:1.5}
+.g-bk{fill:#1f2430}
+.g-mk{fill:#6b21a8}
+.g-mkt{fill:#fff;font:800 15px system-ui,sans-serif;text-anchor:middle}
+.g-curve{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linejoin:round}
+.g-kl{fill:#333}
+.g-wn{fill:none;stroke:var(--text);stroke-width:2.4}
+.g-acc{fill:none;stroke:var(--text);stroke-width:1.6}
+.g-dot{fill:var(--text)}
+.g-bk2{stroke:var(--text);stroke-width:4}
+.g-rng{stroke-width:2}
+.g-r1,.g-r2,.g-r3,.g-r4{fill:#ede4fb;stroke:#7e22ce}
+.g-rt{fill:#1f2430;font:800 15px system-ui,sans-serif;text-anchor:middle}
+.g-wood{fill:#fde7c8;stroke:#92400e;stroke-width:2}
+.g-pipe{fill:#e5e7eb;stroke:#374151;stroke-width:1.8}
+.g-mouth{fill:#1f2430}
+.g-duct{fill:#dbeafe;stroke:#1d4ed8;stroke-width:1.8}
+.g-nb{fill:#6b21a8}
+.g-nbt{fill:#fff;font:800 15px system-ui,sans-serif;text-anchor:middle}
+.g-lead{stroke:var(--muted);stroke-width:1.4}
+.g-flr{stroke:var(--muted);stroke-width:2}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+@media print{
+  :root:root:root{--bg:#fff;--card:#fff;--text:#000;--muted:#444;--line:#999;--accent:#6b21a8;--accent-soft:#f1e6fb;--paper:#fff;--warn:#9a6411;--warn-soft:#fbf1df}
+  figure.fig{break-inside:avoid}
+  figure.fig svg{display:block;width:84%;height:auto;margin:0 auto}
+  header{background:none;color:#000;padding:0 0 8px}
+  .crumbs,.buttons,.result,.rate,.fb,.correct,.screen-only{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#999}
+  textarea{display:none}
+  .lines{display:block;margin-top:4px}
+  .lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+  details.eh{display:none}
+  body.print-eh details.eh{display:block}
+  /* compact answer version so that each task stays with its Erwartungshorizont */
+  body.print-eh .eh{font-size:.85rem;line-height:1.4;margin-top:.3rem;padding-top:.3rem;padding-bottom:.3rem}
+  body.print-eh .eh p,body.print-eh .eh summary{margin:.15rem 0}
+  body.print-eh .card{margin-bottom:.5rem;padding-top:.6rem;padding-bottom:.6rem}
+  body.print-eh .row{padding-top:.2rem;padding-bottom:.2rem}
+  body.print-eh .lines span{height:1.5em}
+  /* narrower figures and tighter write lines: no almost empty last page, also with 12 mm margins */
+  figure.fig svg{width:72%!important}
+  /* the grading key must not stand alone on a page: tighter sheet, so that it fits below the last task */
+  body:not(.print-eh) .card{margin:.45rem 0;padding-top:.6rem;padding-bottom:.6rem}
+  body:not(.print-eh) .lines span{height:1.6em}
+  h3:has(+ .tablewrap){margin:.4rem 0 .2rem}
+  /* with Erwartungshorizont it does not fit: the last task moves to the page of the key */
+  body.print-eh #aufgabe-7{break-before:page}
+  body.print-eh{font-size:11pt}
+  select{border:1px solid #666}
+}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Musik</a> › <a href="./">Mit Stimme und Instrumenten musizieren</a> › <span>Probe-LK 1</span></div>
+  <h1>Probe-LK 1 · Musik Klasse 9</h1>
+  <p>Leistungskontrolle Mit Stimme und Instrumenten musizieren: Stimmlagen, Orgel, Klangerzeugung, Stimme, Zusammenspiel, „An die Freude“</p>
+</div></header>
+
+<main>
+<section id="probearbeit">
+  <div class="card warnbox">
+    <p style="margin:0"><strong>Bearbeitungszeit:</strong> 20 Minuten &nbsp;·&nbsp; <strong>Hilfsmittel:</strong> keine &nbsp;·&nbsp; <strong>Gesamt:</strong> 18 Punkte</p>
+    <p class="screen-only" style="margin:.5rem 0 0">So geht's: Stell dir einen Timer auf 20 Minuten und bearbeite die Leistungskontrolle direkt hier (oder auf Papier). Dann „Abgeben“: Die Auswahlaufgaben werden automatisch bewertet, bei den offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein. Die Note siehst du sofort. Operatoren und Anforderungsbereiche (AFB I–III) stehen an jeder Teilaufgabe.</p>
+    <p class="screen-only" style="margin:.5rem 0 0"><strong>Hinweis:</strong> Das Thema war noch nicht im Unterricht. Die Probe-LK prüft den Stoff der Lernseite (Vorgriff nach Lehrplan).</p>
+    <div class="meta screen-only">
+      <label>Name<input type="text" id="f-name" autocomplete="off"></label>
+      <label>Klasse<input type="text" id="f-klasse" autocomplete="off"></label>
+    </div>
+  </div>
+<form id="ka" data-total="18" autocomplete="off" onsubmit="return false">
+  <section class="card task" id="aufgabe-1" data-pts="2">
+    <h3>Aufgabe 1 – Chorstimmen auf der Klaviatur <span class="pkt">(2 P.)</span></h3>
+    <figure class="fig"><svg viewBox="0 0 460 200" role="img" aria-label="Klaviatur von C bis c³ mit vier Stimmumfängen A bis D"><rect class="g-rng g-r4" x="47.6" y="4" width="237.9" height="18" rx="5"/><text class="g-rt" x="166.6" y="18">A</text><rect class="g-rng g-r1" x="222.1" y="26" width="206.2" height="18" rx="5"/><text class="g-rt" x="325.2" y="40">B</text><rect class="g-rng g-r3" x="111.0" y="48" width="206.2" height="18" rx="5"/><text class="g-rt" x="214.1" y="62">C</text><rect class="g-rng g-r2" x="174.5" y="70" width="206.2" height="18" rx="5"/><text class="g-rt" x="277.6" y="84">D</text><rect class="g-wk" x="0.0" y="96" width="15.9" height="76"/><text class="g-sm" x="7.9" y="190">C</text><rect class="g-wk" x="15.9" y="96" width="15.9" height="76"/><rect class="g-wk" x="31.7" y="96" width="15.9" height="76"/><rect class="g-wk" x="47.6" y="96" width="15.9" height="76"/><rect class="g-wk" x="63.4" y="96" width="15.9" height="76"/><rect class="g-wk" x="79.3" y="96" width="15.9" height="76"/><rect class="g-wk" x="95.2" y="96" width="15.9" height="76"/><rect class="g-wk" x="111.0" y="96" width="15.9" height="76"/><text class="g-sm" x="119.0" y="190">c</text><rect class="g-wk" x="126.9" y="96" width="15.9" height="76"/><rect class="g-wk" x="142.8" y="96" width="15.9" height="76"/><rect class="g-wk" x="158.6" y="96" width="15.9" height="76"/><rect class="g-wk" x="174.5" y="96" width="15.9" height="76"/><rect class="g-wk" x="190.3" y="96" width="15.9" height="76"/><rect class="g-wk" x="206.2" y="96" width="15.9" height="76"/><rect class="g-wk" x="222.1" y="96" width="15.9" height="76"/><text class="g-sm" x="230.0" y="190">c¹</text><rect class="g-wk" x="237.9" y="96" width="15.9" height="76"/><rect class="g-wk" x="253.8" y="96" width="15.9" height="76"/><rect class="g-wk" x="269.7" y="96" width="15.9" height="76"/><rect class="g-wk" x="285.5" y="96" width="15.9" height="76"/><rect class="g-wk" x="301.4" y="96" width="15.9" height="76"/><rect class="g-wk" x="317.2" y="96" width="15.9" height="76"/><rect class="g-wk" x="333.1" y="96" width="15.9" height="76"/><text class="g-sm" x="341.0" y="190">c²</text><rect class="g-wk" x="349.0" y="96" width="15.9" height="76"/><rect class="g-wk" x="364.8" y="96" width="15.9" height="76"/><rect class="g-wk" x="380.7" y="96" width="15.9" height="76"/><rect class="g-wk" x="396.6" y="96" width="15.9" height="76"/><rect class="g-wk" x="412.4" y="96" width="15.9" height="76"/><rect class="g-wk" x="428.3" y="96" width="15.9" height="76"/><rect class="g-wk" x="444.1" y="96" width="15.9" height="76"/><text class="g-sm" x="452.1" y="190">c³</text><rect class="g-bk" x="10.8" y="96" width="10.2" height="46"/><rect class="g-bk" x="26.6" y="96" width="10.2" height="46"/><rect class="g-bk" x="58.4" y="96" width="10.2" height="46"/><rect class="g-bk" x="74.2" y="96" width="10.2" height="46"/><rect class="g-bk" x="90.1" y="96" width="10.2" height="46"/><rect class="g-bk" x="121.8" y="96" width="10.2" height="46"/><rect class="g-bk" x="137.7" y="96" width="10.2" height="46"/><rect class="g-bk" x="169.4" y="96" width="10.2" height="46"/><rect class="g-bk" x="185.3" y="96" width="10.2" height="46"/><rect class="g-bk" x="201.1" y="96" width="10.2" height="46"/><rect class="g-bk" x="232.9" y="96" width="10.2" height="46"/><rect class="g-bk" x="248.7" y="96" width="10.2" height="46"/><rect class="g-bk" x="280.4" y="96" width="10.2" height="46"/><rect class="g-bk" x="296.3" y="96" width="10.2" height="46"/><rect class="g-bk" x="312.2" y="96" width="10.2" height="46"/><rect class="g-bk" x="343.9" y="96" width="10.2" height="46"/><rect class="g-bk" x="359.8" y="96" width="10.2" height="46"/><rect class="g-bk" x="391.5" y="96" width="10.2" height="46"/><rect class="g-bk" x="407.3" y="96" width="10.2" height="46"/><rect class="g-bk" x="423.2" y="96" width="10.2" height="46"/></svg><figcaption>Klaviatur mit den ungefähren Umfängen von vier Chorstimmen A–D</figcaption></figure>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I/II</span> <strong>Ordne</strong> die Stimmlagen <strong>zu</strong>. Eine Stimmlage kommt nicht vor. <em>(2 P.)</em></p>
+      <div class="row auto-item" data-correct="Bass" data-solution="Bass"><label class="q" for="a1-0">a) Umfang A</label><span class="ctl"><select id="a1-0"><option value="">–</option><option value="Sopran">Sopran</option><option value="Mezzosopran">Mezzosopran</option><option value="Alt">Alt</option><option value="Tenor">Tenor</option><option value="Bass">Bass</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Sopran" data-solution="Sopran"><label class="q" for="a1-1">b) Umfang B</label><span class="ctl"><select id="a1-1"><option value="">–</option><option value="Sopran">Sopran</option><option value="Mezzosopran">Mezzosopran</option><option value="Alt">Alt</option><option value="Tenor">Tenor</option><option value="Bass">Bass</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Tenor" data-solution="Tenor"><label class="q" for="a1-2">c) Umfang C</label><span class="ctl"><select id="a1-2"><option value="">–</option><option value="Sopran">Sopran</option><option value="Mezzosopran">Mezzosopran</option><option value="Alt">Alt</option><option value="Tenor">Tenor</option><option value="Bass">Bass</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Alt" data-solution="Alt"><label class="q" for="a1-3">d) Umfang D</label><span class="ctl"><select id="a1-3"><option value="">–</option><option value="Sopran">Sopran</option><option value="Mezzosopran">Mezzosopran</option><option value="Alt">Alt</option><option value="Tenor">Tenor</option><option value="Bass">Bass</option></select><span class="fb"></span></span></div>
+    </div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>(2 P.)</strong> a) A = Bass (F–f¹) · b) B = Sopran (c¹–a²) · c) C = Tenor (c–a¹) · d) D = Alt (g–e²)</p><p class="hint">Je 0,5 P. Mezzosopran kommt nicht vor.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-2" data-pts="3">
+    <h3>Aufgabe 2 – Das Innere einer Orgel <span class="pkt">(3 P.)</span></h3>
+    <figure class="fig"><svg viewBox="0 0 460 260" role="img" aria-label="Schnittbild einer Orgel mit sechs nummerierten Teilen"><line class="g-flr" x1="6" y1="248" x2="454" y2="248"/><rect class="g-wood" x="20" y="214" width="96" height="10"/><rect class="g-wood" x="20" y="196" width="96" height="8"/><polyline class="g-lead" fill="none" points="20,214 14,210 20,206 14,202 20,198"/><rect class="g-wood" x="20" y="224" width="96" height="24"/><rect class="g-duct" x="116" y="206" width="30" height="12"/><rect class="g-duct" x="134" y="128" width="12" height="78"/><rect class="g-wood" x="120" y="104" width="200" height="26"/><polygon class="g-pipe" points="142,104 150,104 154,88 138,88"/><rect class="g-pipe" x="138" y="2" width="16" height="86"/><rect class="g-mouth" x="141" y="80" width="10" height="4"/><polygon class="g-pipe" points="178,104 186,104 190,88 174,88"/><rect class="g-pipe" x="174" y="14" width="16" height="74"/><rect class="g-mouth" x="177" y="80" width="10" height="4"/><polygon class="g-pipe" points="214,104 222,104 226,88 210,88"/><rect class="g-pipe" x="210" y="26" width="16" height="62"/><rect class="g-mouth" x="213" y="80" width="10" height="4"/><polygon class="g-pipe" points="250,104 258,104 262,88 246,88"/><rect class="g-pipe" x="246" y="36" width="16" height="52"/><rect class="g-mouth" x="249" y="80" width="10" height="4"/><polygon class="g-pipe" points="286,104 294,104 298,88 282,88"/><rect class="g-pipe" x="282" y="44" width="16" height="44"/><rect class="g-mouth" x="285" y="80" width="10" height="4"/><rect class="g-wood" x="352" y="92" width="96" height="124" rx="6"/><rect class="g-pipe" x="342" y="104" width="12" height="4"/><circle class="g-wood" cx="341" cy="106" r="5"/><rect class="g-pipe" x="342" y="118" width="12" height="4"/><circle class="g-wood" cx="341" cy="120" r="5"/><rect class="g-pipe" x="342" y="132" width="12" height="4"/><circle class="g-wood" cx="341" cy="134" r="5"/><rect class="g-pipe" x="364" y="160" width="74" height="10"/><rect class="g-pipe" x="364" y="176" width="74" height="10"/><line class="g-lead" x1="372.2" y1="160" x2="372.2" y2="170"/><line class="g-lead" x1="372.2" y1="176" x2="372.2" y2="186"/><line class="g-lead" x1="380.4" y1="160" x2="380.4" y2="170"/><line class="g-lead" x1="380.4" y1="176" x2="380.4" y2="186"/><line class="g-lead" x1="388.6" y1="160" x2="388.6" y2="170"/><line class="g-lead" x1="388.6" y1="176" x2="388.6" y2="186"/><line class="g-lead" x1="396.8" y1="160" x2="396.8" y2="170"/><line class="g-lead" x1="396.8" y1="176" x2="396.8" y2="186"/><line class="g-lead" x1="405.0" y1="160" x2="405.0" y2="170"/><line class="g-lead" x1="405.0" y1="176" x2="405.0" y2="186"/><line class="g-lead" x1="413.2" y1="160" x2="413.2" y2="170"/><line class="g-lead" x1="413.2" y1="176" x2="413.2" y2="186"/><line class="g-lead" x1="421.4" y1="160" x2="421.4" y2="170"/><line class="g-lead" x1="421.4" y1="176" x2="421.4" y2="186"/><line class="g-lead" x1="429.6" y1="160" x2="429.6" y2="170"/><line class="g-lead" x1="429.6" y1="176" x2="429.6" y2="186"/><polygon class="g-wood" points="356,244 452,244 442,230 366,230"/><line class="g-lead" x1="232" y1="152" x2="232" y2="128"/><circle class="g-nb" cx="232" cy="152" r="11"/><text class="g-nbt" x="232" y="157">1</text><line class="g-lead" x1="330" y1="236" x2="362" y2="237"/><circle class="g-nb" cx="330" cy="236" r="11"/><text class="g-nbt" x="330" y="241">2</text><line class="g-lead" x1="68" y1="172" x2="68" y2="196"/><circle class="g-nb" cx="68" cy="172" r="11"/><text class="g-nbt" x="68" y="177">3</text><line class="g-lead" x1="218" y1="18" x2="218" y2="30"/><circle class="g-nb" cx="218" cy="18" r="11"/><text class="g-nbt" x="218" y="23">4</text><line class="g-lead" x1="330" y1="76" x2="340" y2="102"/><circle class="g-nb" cx="330" cy="76" r="11"/><text class="g-nbt" x="330" y="81">5</text><line class="g-lead" x1="404" y1="140" x2="404" y2="160"/><circle class="g-nb" cx="404" cy="140" r="11"/><text class="g-nbt" x="404" y="145">6</text></svg><figcaption>Schnittbild einer kleinen Orgel (vereinfacht)</figcaption></figure>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Benenne</strong> die nummerierten Teile. Ein Begriff bleibt übrig. <em>(3 P.)</em></p>
+      <div class="row auto-item" data-correct="Windlade" data-solution="Windlade"><label class="q" for="a2-0">Teil 1</label><span class="ctl"><select id="a2-0"><option value="">–</option><option value="Balg">Balg</option><option value="Manual">Manual</option><option value="Pedal">Pedal</option><option value="Pfeife">Pfeife</option><option value="Registerzug">Registerzug</option><option value="Traktur">Traktur</option><option value="Windlade">Windlade</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Pedal" data-solution="Pedal"><label class="q" for="a2-1">Teil 2</label><span class="ctl"><select id="a2-1"><option value="">–</option><option value="Balg">Balg</option><option value="Manual">Manual</option><option value="Pedal">Pedal</option><option value="Pfeife">Pfeife</option><option value="Registerzug">Registerzug</option><option value="Traktur">Traktur</option><option value="Windlade">Windlade</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Balg" data-solution="Balg"><label class="q" for="a2-2">Teil 3</label><span class="ctl"><select id="a2-2"><option value="">–</option><option value="Balg">Balg</option><option value="Manual">Manual</option><option value="Pedal">Pedal</option><option value="Pfeife">Pfeife</option><option value="Registerzug">Registerzug</option><option value="Traktur">Traktur</option><option value="Windlade">Windlade</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Pfeife" data-solution="Pfeife"><label class="q" for="a2-3">Teil 4</label><span class="ctl"><select id="a2-3"><option value="">–</option><option value="Balg">Balg</option><option value="Manual">Manual</option><option value="Pedal">Pedal</option><option value="Pfeife">Pfeife</option><option value="Registerzug">Registerzug</option><option value="Traktur">Traktur</option><option value="Windlade">Windlade</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Registerzug" data-solution="Registerzug"><label class="q" for="a2-4">Teil 5</label><span class="ctl"><select id="a2-4"><option value="">–</option><option value="Balg">Balg</option><option value="Manual">Manual</option><option value="Pedal">Pedal</option><option value="Pfeife">Pfeife</option><option value="Registerzug">Registerzug</option><option value="Traktur">Traktur</option><option value="Windlade">Windlade</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Manual" data-solution="Manual"><label class="q" for="a2-5">Teil 6</label><span class="ctl"><select id="a2-5"><option value="">–</option><option value="Balg">Balg</option><option value="Manual">Manual</option><option value="Pedal">Pedal</option><option value="Pfeife">Pfeife</option><option value="Registerzug">Registerzug</option><option value="Traktur">Traktur</option><option value="Windlade">Windlade</option></select><span class="fb"></span></span></div>
+    </div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> 1 Windlade · 2 Pedal · 3 Balg · 4 Pfeife · 5 Registerzug · 6 Manual</p><p class="hint">Je 0,5 P. Übrig bleibt die Traktur.</p></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-3" data-pts="3">
+    <h3>Aufgabe 3 – Was schwingt? <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB II</span> <strong>Ordne</strong> jedem Instrument zu, wie sein Klang entsteht. Eine Antwort kann mehrfach passen. <em>(3 P.)</em></p>
+      <div class="row auto-item" data-correct="Saite" data-solution="Saite"><label class="q" for="a3-0">a) Kontrabass</label><span class="ctl"><select id="a3-0"><option value="">–</option><option value="Saite">Saite</option><option value="Luftsäule">Luftsäule</option><option value="Membran">Membran</option><option value="Selbstklinger">Selbstklinger</option><option value="elektronisch">elektronisch</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Membran" data-solution="Membran"><label class="q" for="a3-1">b) Bongos</label><span class="ctl"><select id="a3-1"><option value="">–</option><option value="Saite">Saite</option><option value="Luftsäule">Luftsäule</option><option value="Membran">Membran</option><option value="Selbstklinger">Selbstklinger</option><option value="elektronisch">elektronisch</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Luftsäule" data-solution="Luftsäule"><label class="q" for="a3-2">c) Klarinette</label><span class="ctl"><select id="a3-2"><option value="">–</option><option value="Saite">Saite</option><option value="Luftsäule">Luftsäule</option><option value="Membran">Membran</option><option value="Selbstklinger">Selbstklinger</option><option value="elektronisch">elektronisch</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Selbstklinger" data-solution="Selbstklinger"><label class="q" for="a3-3">d) Triangel</label><span class="ctl"><select id="a3-3"><option value="">–</option><option value="Saite">Saite</option><option value="Luftsäule">Luftsäule</option><option value="Membran">Membran</option><option value="Selbstklinger">Selbstklinger</option><option value="elektronisch">elektronisch</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="Saite" data-solution="Saite"><label class="q" for="a3-4">e) Cembalo</label><span class="ctl"><select id="a3-4"><option value="">–</option><option value="Saite">Saite</option><option value="Luftsäule">Luftsäule</option><option value="Membran">Membran</option><option value="Selbstklinger">Selbstklinger</option><option value="elektronisch">elektronisch</option></select><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="elektronisch" data-solution="elektronisch"><label class="q" for="a3-5">f) Digitalpiano</label><span class="ctl"><select id="a3-5"><option value="">–</option><option value="Saite">Saite</option><option value="Luftsäule">Luftsäule</option><option value="Membran">Membran</option><option value="Selbstklinger">Selbstklinger</option><option value="elektronisch">elektronisch</option></select><span class="fb"></span></span></div>
+    </div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> a) Saite (gestrichen oder gezupft) · b) Membran (Fell) · c) Luftsäule (Rohrblatt) · d) Selbstklinger (Metallstab) · e) Saite (gezupft über Tasten) · f) elektronisch</p><p class="hint">Je 0,5 P.</p></details>
+  </section>
+
+  <section class="card task" id="aufgabe-4" data-pts="3">
+    <h3>Aufgabe 4 – Richtig oder falsch? <span class="pkt">(3 P.)</span></h3>
+    <div class="part" data-auto-pts="0.5"><p><span class="afb" title="Anforderungsbereich">AFB I</span> <strong>Entscheide</strong>, ob die Aussage richtig oder falsch ist. <em>(3 P.)</em></p>
+      <div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">1. Je straffer die Stimmlippen gespannt sind, desto höher klingt der Ton.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-0" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-0" value="falsch"> falsch</label><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">2. Zungenpfeifen der Orgel erzeugen ihren Ton ähnlich wie eine Klarinette.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-1" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-1" value="falsch"> falsch</label><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">3. Den Ton erzeugen die Resonanzräume, die Stimmlippen verstärken ihn nur.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-2" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-2" value="falsch"> falsch</label><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">4. Vor dem Singen sollte man die Stimme nicht aufwärmen, damit sie frisch bleibt.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-3" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-3" value="falsch"> falsch</label><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="richtig" data-solution="richtig"><span class="q">5. Ein 4′-Register klingt immer eine Oktave höher als die gedrückte Taste.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-4" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-4" value="falsch"> falsch</label><span class="fb"></span></span></div>
+      <div class="row auto-item" data-correct="falsch" data-solution="falsch"><span class="q">6. Der Prospekt einer Orgel ist der Platz, an dem die Organistin sitzt.</span><span class="ctl"><label class="opt"><input type="radio" name="a4-5" value="richtig"> richtig</label><label class="opt"><input type="radio" name="a4-5" value="falsch"> falsch</label><span class="fb"></span></span></div>
+    </div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>(3 P.)</strong> 1 richtig · 2 richtig (ein Metallblatt schwingt wie ein Rohrblatt) · 3 falsch (die Stimmlippen erzeugen den Ton, die Resonanzräume verstärken und formen ihn) · 4 falsch (Einsingen wärmt die Stimme auf und schont sie) · 5 richtig · 6 falsch (der Prospekt ist die Schauseite mit den sichtbaren Pfeifen; die Organistin sitzt am Spieltisch)</p><p class="hint">Je 0,5 P.</p></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-5" data-pts="2">
+    <h3>Aufgabe 5 – Gesund singen <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a5"><label for="a5"><span class="afb" title="Anforderungsbereich">AFB II</span> Beim Klassensingen steht Ben zusammengesunken da und zieht beim Einatmen die Schultern hoch. Nach kurzer Zeit geht ihm die Luft aus. <strong>Gib</strong> ihm zwei Tipps und <strong>begründe</strong> jeden kurz. <em>(2 P.)</em></label><textarea id="a5" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>1 P.</strong> Aufrecht, aber locker stehen – die Lunge hat Platz, Hals und Kehlkopf bleiben frei.</p><p><strong>1 P.</strong> Tief in Bauch und Flanken atmen, die Schultern bleiben unten – das Zwerchfell geht nach unten, die Luft reicht länger.</p><p class="hint">Je Tipp 0,5 P., je Begründung 0,5 P. Andere passende Begründungen zählen.</p></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-6" data-pts="3">
+    <h3>Aufgabe 6 – Zusammenspiel in der Band <span class="pkt">(3 P.)</span></h3>
+    <div class="part open" data-max="3" data-id="a6"><label for="a6"><span class="afb" title="Anforderungsbereich">AFB I/II</span> a) Eure Klassenband spielt den Rock-Grundbeat. <strong>Gib an</strong>, auf welchen Zählzeiten die Bassdrum und die Snare spielen. b) Nach kurzer Zeit wird die Band immer schneller, und die Sängerin ist kaum noch zu hören. <strong>Erkläre</strong> für beide Probleme, was die Band tun soll. <em>(3 P.)</em></label><textarea id="a6" rows="4"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (3 P.)</summary><p><strong>1 P.</strong> a) Bassdrum auf 1 und 3 (0,5 P.), Snare auf 2 und 4 (0,5 P.)</p><p><strong>1 P.</strong> b) Tempo halten: am Puls von Schlagzeug oder Metronom orientieren.</p><p><strong>1 P.</strong> b) Aufeinander hören: Begleitung und Schlagzeug spielen leiser als die Melodie.</p></details>
+  </section>
+
+  <section class="card task zusammen" id="aufgabe-7" data-pts="2">
+    <h3>Aufgabe 7 – „An die Freude“ vortragen <span class="pkt">(2 P.)</span></h3>
+    <div class="part open" data-max="2" data-id="a7"><label for="a7"><span class="afb" title="Anforderungsbereich">AFB III</span> Du sollst die 1. Strophe gestaltet vortragen. <strong>Wähle</strong> zwei Gestaltungsmittel (mit Fachbegriff) und <strong>begründe</strong> jedes mit dem Inhalt des Textes. <em>(2 P.)</em></label><textarea id="a7" rows="3"></textarea><div class="lines" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <details class="eh"><summary>Erwartungshorizont (2 P.)</summary><p><strong>1 P.</strong> je Gestaltungsmittel, z. B.: forte – Freude und Begeisterung („feuertrunken“) · legato – der Text spricht vom Verbinden („binden wieder“) · crescendo – immer mehr Menschen kommen zusammen, Höhepunkt bei „alle Menschen werden Brüder“.</p><p class="hint">Fachbegriff 0,5 P., passende Begründung 0,5 P. Auch andere begründete Lösungen zählen.</p></details>
+  </section>
+
+</form>
+
+  <div class="buttons">
+    <button type="button" class="primary" id="btn-abgeben">Abgeben und auswerten</button>
+    <button type="button" id="btn-neu">Neu starten</button>
+    <button type="button" id="btn-druck">Drucken (Aufgabenblatt)</button>
+    <button type="button" id="btn-druck-eh">Drucken mit Erwartungshorizont</button>
+  </div>
+
+  <section id="ergebnis" class="card result" hidden aria-live="polite"></section>
+
+  <h3>Notenschlüssel</h3>
+  <div class="tablewrap"><table id="schluessel">
+    <tr><th>Note</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Punkte</th><td>18–17</td><td>16–14</td><td>13–11</td><td>10–8</td><td>7–4</td><td>3–0</td></tr>
+  </table></div>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Schlüssel nach Leistungsbewertungserlass Sachsen-Anhalt (Nr. 6.3); die Lehrkraft kann bei höheren oder geringeren Anforderungen abweichen.</p>
+  <p class="key-note" style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0">Bei halben Punkten entscheidet der Prozentwert.</p>
+</section>
+</main>
+
+
+<footer><a href="./">← zur Lernseite</a> &nbsp;·&nbsp; <a href="../">Musik</a> &nbsp;·&nbsp; <a href="../../">Alle Fächer</a></footer>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ka");
+  var total = parseInt(form.getAttribute("data-total"), 10);
+  var keyRow = document.getElementById("schluessel").rows[1];
+  var cells = keyRow.querySelectorAll("td");
+  // Erlass Nr. 6.3 is percent based; the table shows the rounded-up whole-point bounds
+  var PROZENT = [93, 75, 60, 40, 20];
+  var lower = Array.prototype.map.call(cells, function (td) { var p = td.textContent.split("–"); return parseFloat(p[p.length - 1]); });
+  PROZENT.forEach(function (pc, i) { if (lower[i] !== Math.ceil(pc * total / 100)) console.warn("Notenschlüssel-Tabelle weicht vom Erlass ab (Note " + (i + 1) + ")"); });
+  var resultEl = document.getElementById("ergebnis");
+  var btnSubmit = document.getElementById("btn-abgeben");
+  var NOTENTEXT = ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+  var autoPoints = 0, autoMax = 0, submitted = false;
+  var fmt = function (n) { return String(n).replace(".", ","); };
+
+  // integer comparison avoids float issues: p / total >= pc / 100
+  function gradeFor(p) { for (var i = 0; i < PROZENT.length; i++) if (p * 100 >= PROZENT[i] * total) return i + 1; return 6; }
+
+  function itemValue(item) {
+    var sel = item.querySelector("select");
+    if (sel) return sel.value;
+    var r = item.querySelector("input[type=radio]:checked");
+    return r ? r.value : "";
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true; autoPoints = 0; autoMax = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".auto-item"), function (item) {
+      var pts = parseFloat(item.closest(".part").getAttribute("data-auto-pts") || "1");
+      autoMax += pts;
+      var ok = itemValue(item) === item.getAttribute("data-correct");
+      if (ok) autoPoints += pts;
+      item.querySelector(".fb").innerHTML = '<span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "richtig" : "falsch") + "</span>";
+      if (!ok) item.insertAdjacentHTML("beforeend", '<div class="correct">Richtig ist: ' + item.getAttribute("data-solution") + "</div>");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll(".part.open"), function (part) {
+      var max = parseFloat(part.getAttribute("data-max")), id = part.getAttribute("data-id"), opts = "";
+      for (var v = 0; v <= max * 2; v++) opts += '<option value="' + v / 2 + '">' + fmt(v / 2) + "</option>";
+      part.insertAdjacentHTML("beforeend", '<div class="rate"><label for="rate-' + id + '">Deine Punkte nach dem Erwartungshorizont (von ' + fmt(max) + '):</label><select id="rate-' + id + '" data-max="' + max + '">' + opts + "</select></div>");
+      document.getElementById("rate-" + id).addEventListener("change", render);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { if (el.id.indexOf("rate-") !== 0) el.disabled = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = true; });
+    btnSubmit.disabled = true;
+    resultEl.hidden = false;
+    render();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function render() {
+    var self = 0;
+    Array.prototype.forEach.call(form.querySelectorAll(".rate select"), function (s) { self += parseFloat(s.value); });
+    var sum = autoPoints + self, note = gradeFor(sum);
+    Array.prototype.forEach.call(cells, function (td, i) { td.classList.toggle("cur", i + 1 === note); });
+    var name = document.getElementById("f-name").value.trim();
+    resultEl.innerHTML = "<h2>Ergebnis" + (name ? " – " + name.replace(/[<>&"]/g, "") : "") + "</h2>" +
+      '<div class="grade-row"><div class="grade" aria-label="Note ' + note + '">' + note + "</div><div><strong>" + NOTENTEXT[note - 1] + "</strong><br>" + fmt(sum) + " von " + total + " Punkten</div></div>" +
+      '<div class="bar" role="img" aria-label="' + fmt(sum) + " von " + total + ' Punkten"><span style="width:' + Math.round(sum / total * 100) + '%"></span></div>' +
+      '<div class="tablewrap"><table><tr><th>Teil</th><th>Punkte</th><th>Maximal</th></tr>' +
+      "<tr><td>Auswahlaufgaben (automatisch)</td><td>" + fmt(autoPoints) + "</td><td>" + fmt(autoMax) + "</td></tr>" +
+      "<tr><td>Offene Aufgaben (Selbstbewertung)</td><td>" + fmt(self) + "</td><td>" + fmt(total - autoMax) + "</td></tr>" +
+      "<tr><th>Gesamt</th><th>" + fmt(sum) + "</th><th>" + total + "</th></tr></table></div>" +
+      '<p class="hint">Trage bei jeder offenen Aufgabe deine Punkte ein – die Note ändert sich sofort. Sei ehrlich zu dir: Die Lehrkraft bewertet in der echten Leistungskontrolle genauso streng wie der Erwartungshorizont.</p>';
+  }
+
+  function reset() {
+    submitted = false;
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll(".rate, .correct"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll(".fb"), function (n) { n.innerHTML = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) { el.disabled = false; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.eh"), function (d) { d.open = false; });
+    Array.prototype.forEach.call(cells, function (td) { td.classList.remove("cur"); });
+    btnSubmit.disabled = false; resultEl.hidden = true; resultEl.innerHTML = "";
+    window.scrollTo(0, 0);
+  }
+
+  function printWithEH() {
+    var closed = Array.prototype.filter.call(document.querySelectorAll("details.eh"), function (d) { return !d.open; });
+    closed.forEach(function (d) { d.open = true; });
+    document.body.classList.add("print-eh");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-eh");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  btnSubmit.addEventListener("click", submit);
+  document.getElementById("btn-neu").addEventListener("click", reset);
+  document.getElementById("btn-druck").addEventListener("click", function () { window.print(); });
+  document.getElementById("btn-druck-eh").addEventListener("click", printWithEH);
+})();
+</script>
+<!-- druck-auswahl:start -->
+<style>
+.print-opts{display:none}
+@media print{
+  select{display:none!important}
+  .print-opts{display:inline!important;font-size:.92em}
+  .print-opts .blank{display:inline-block;min-width:7em;border-bottom:1px solid #000;margin:0 .25em}
+  .print-opts .chosen{border-bottom:1px solid #000;padding:0 .3em;font-weight:600}
+  /* keep tasks, material and figures together; no site navigation on paper.
+     Whole cards may break - otherwise a long first task leaves page 1 empty. */
+  footer{display:none!important}
+  .card{break-inside:auto!important}
+  main,body{padding-bottom:0!important;margin-bottom:0!important}
+  .row,.item,figure,table,.material,.eh,.erwartung,li{break-inside:avoid}
+  /* .q labels sit inside .row (break-inside:avoid); break-after on them chained whole
+     select lists and pushed task 1 off page 1 */
+  figure,h2,h3,h4,.task-head,.material,.wortspeicher,.bank,.task>blockquote{break-after:avoid}
+  /* keep task intro, instruction and definition lists with the following items */
+  ul.defs,.task>p,.part>p{break-inside:avoid}
+  ul.defs,.task>p,.part>p{break-after:avoid}
+  /* task 1 only: its .keep block and choice parts may break between rows -
+     otherwise a long one with its figure leaves page 1 empty. Later tasks stay
+     whole so material and questions share a page; write-in parts stay whole. */
+  .part{break-inside:avoid}
+  #aufgabe-1 .keep,#aufgabe-1 .part:not(.open){break-inside:auto!important}
+  /* opt-in: a task marked class="zusammen" stays whole on one page (figure plus all
+     questions), also as task 1. :not(#_) adds ID weight to beat the #aufgabe-1 rule. */
+  .task.zusammen:not(#_),.task.zusammen:not(#_) .keep,.task.zusammen:not(#_) .part{break-inside:avoid!important}
+  thead{display:table-header-group}
+  /* keep the grading key notes with the key table - otherwise a page holds only the notes */
+  #schluessel{break-after:avoid}
+  .key-note{break-before:avoid}
+  /* code listings as task material (informatik) stay with the questions below */
+  .task>pre,.task>.codepair{break-after:avoid}
+}
+</style>
+<script>
+(function () {
+  // Replace each <select> by a write-in line plus its options when printing.
+  function build() {
+    var shown = [];  // option lists already printed per container
+    document.querySelectorAll("select").forEach(function (sel) {
+      var span = sel.nextElementSibling;
+      if (!span || !span.classList || !span.classList.contains("print-opts")) {
+        span = document.createElement("span");
+        span.className = "print-opts";
+        sel.insertAdjacentElement("afterend", span);
+      }
+      var opts = Array.prototype.filter.call(sel.options, function (o) {
+        return o.value !== "" && !o.disabled;
+      }).map(function (o) { return o.text.trim(); });
+      var chosen = sel.selectedIndex > 0 && sel.value !== "" ? sel.options[sel.selectedIndex].text.trim() : "";
+      span.textContent = "";
+      // the page may already offer write-in lines right after the field
+      var host = sel.parentElement, hasLines = false;
+      for (var n = span.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.classList.contains("lines") || (n.querySelector && n.querySelector(".lines"))) { hasLines = true; break; }
+      }
+      if (chosen || !hasLines) {
+        var line = document.createElement("span");
+        line.className = chosen ? "chosen" : "blank";
+        line.textContent = chosen || "\u00a0";
+        span.appendChild(line);
+      }
+      if (chosen || !opts.length) return;
+      // skip the list if the task already shows all options (word bank, own print hint)
+      var box = sel.closest(".card, .task, section, form") || document.body;
+      // only text that is actually printed counts (hidden solutions must not hide the list)
+      var text = "", walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+        var el = t.parentElement;
+        if (el.closest("select, .print-opts, .eh, .erwartung, .feedback, .loesung, .solution, .result")) continue;  // solutions do not count
+        // .print-only text (e.g. "Zur Auswahl: ...") is hidden on screen, where build() also
+        // runs (DOMContentLoaded; headless print-to-pdf fires no beforeprint) - it is printed,
+        // so it counts; otherwise every field got the list again
+        if (!el.closest(".print-only") && (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length)) continue;
+        text += t.nodeValue + " ";
+      }
+      if (opts.every(function (o) { return text.indexOf(o) >= 0; })) return;
+      // print one shared list per task, not after every field - except in task 1,
+      // which may break across pages (see CSS), so every field keeps its list;
+      // a task 1 marked "zusammen" stays whole and gets the shared list
+      var key = opts.join("|");
+      if (!sel.closest("#aufgabe-1:not(.zusammen)") && shown.some(function (s) { return s.box === box && s.key === key; })) return;
+      shown.push({ box: box, key: key });
+      span.appendChild(document.createTextNode("(" + opts.join(" · ") + ")"));
+    });
+  }
+  window.addEventListener("beforeprint", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<!-- druck-auswahl:end -->
+</body>
+</html>

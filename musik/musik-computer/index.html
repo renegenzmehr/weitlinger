@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musik im Medienkontext: Musik am Computer</title>
+<style>
+  :root {
+    --bg: #f8f5fc; --card: #ffffff; --text: #1f2430; --muted: #5b6475;
+    --accent: #9333ea; --accent-soft: #f3e8fd;
+    --green: #1f8a57; --green-soft: #e3f4ea;
+    --orange: #b8681a; --orange-soft: #fcf0e1;
+    --red: #b33a3a; --red-soft: #f9e6e6;
+    --border: #e2dcea;
+    --pick: #1d4ed8; --pick-soft: #dbeafe;
+    --c1: #7e22ce; --c2: #0f766e; --c3: #b45309; --c4: #1d4ed8; --c5: #be185d; --c6: #4b5563;
+    --lane: #f1edf6; --wave: #7e22ce;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15121b; --card: #1e1a26; --text: #e8e4ee; --muted: #a59db3;
+      --accent: #cf9cfb; --accent-soft: #33204a;
+      --green: #4cc58c; --green-soft: #1b3329;
+      --orange: #f0a557; --orange-soft: #3a2c1b;
+      --red: #f08c8c; --red-soft: #3a2226;
+      --border: #352d42;
+      --pick: #93c5fd; --pick-soft: #1e2f4d;
+      --c1: #c084fc; --c2: #2dd4bf; --c3: #fbbf24; --c4: #60a5fa; --c5: #f472b6; --c6: #9ca3af;
+      --lane: #262030; --wave: #c084fc;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #581c87, #9333ea 60%, #c026d3); color: #fff;
+           padding: 2rem 1rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card);
+        border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap;
+        justify-content: center; gap: .4rem; padding: .6rem .5rem; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: .35rem .75rem; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    nav a { white-space: nowrap; flex-shrink: 0; }
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; scroll-margin-top: 110px; }
+  @media (max-width: 520px) { section { padding: 1.1rem 1rem; } main { padding: 1rem .6rem 3rem; } }
+  h2 { margin-top: 0; font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 .num { background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  h3 { margin-bottom: .4rem; color: var(--accent); }
+  a { color: var(--accent); }
+  .vorgriff { border: 3px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 1rem 1.2rem;
+              margin-bottom: 1.6rem; font-size: 1.08rem; display: flex; gap: .9rem; align-items: flex-start; }
+  .vorgriff .ic { font-size: 2rem; line-height: 1; }
+  .vorgriff strong { display: block; font-size: 1.15rem; color: var(--orange); }
+  .goals li { margin: .35rem 0; }
+  .box { border-left: 5px solid var(--accent); background: var(--accent-soft);
+         padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+  .box.merke { border-color: var(--green); background: var(--green-soft); }
+  .box.tipp { border-color: var(--orange); background: var(--orange-soft); }
+  .box strong.label { display: block; margin-bottom: .3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .card h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: .3rem 0; }
+  .card ul { margin: .3rem 0; padding-left: 1.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .table-wrap { overflow-x: auto; }
+  .gg { font-size: .85rem; color: var(--muted); }
+  .tests li { margin: .4rem 0; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  code, .mono { font-family: ui-monospace, Consolas, "Courier New", monospace; }
+
+  /* buttons and exercises */
+  .btn { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .btn.primary, .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .sort-item { border-top: 1px solid var(--border); padding: .7rem 0; }
+  .sort-item p { margin: 0 0 .4rem; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sort-btns button { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: .35rem .8rem; border: 1px solid var(--accent); background: var(--card); color: var(--accent); }
+  .sort-btns button[aria-pressed="true"].ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .sort-btns button[aria-pressed="true"].bad { background: var(--red); border-color: var(--red); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary, .btn[aria-pressed="true"], .sort-btns button[aria-pressed="true"].ok, .sort-btns button[aria-pressed="true"].bad, h2 .num { color: #1a0b2a; }
+  }
+  .sol { display: none; margin-top: .4rem; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; background: var(--green-soft); }
+  .sort-item.tried .sol { display: block; }
+  .sort-item.tried:not(.done) .sol { background: var(--red-soft); }
+  .score { font-weight: 700; color: var(--accent); }
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .hot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .flow-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+  .msg { font-weight: 600; min-height: 3em; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); margin: .4rem 0; }
+  .msg.good { background: var(--green-soft); }
+  .msg.bad { background: var(--red-soft); }
+  details { border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; margin: .7rem 0; background: var(--bg); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details .loesung { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+  .check li { list-style: none; margin-left: -1.2rem; }
+  .check label { cursor: pointer; }
+  .check input { transform: scale(1.2); margin-right: .5rem; accent-color: var(--green); }
+  .progress { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .quellen li { margin: .3rem 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+  .print-only { display: none; }
+  [hidden] { display: none !important; }
+
+  /* figures */
+  .figwrap { margin: .8rem 0; }
+  .figwrap > svg { display: block; width: 100%; height: auto; max-width: 680px; margin: 0 auto; }
+  .fig text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .fig .lab { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: middle; }
+  .fig .lab.l { text-anchor: start; }
+  .fig .small { fill: var(--muted); font-size: 11.5px; font-weight: 600; text-anchor: middle; }
+  .fig .small.l { text-anchor: start; }
+  .fig .ico { font-size: 20px; text-anchor: middle; }
+  .hot { cursor: pointer; }
+  .hot .node { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+  .hot.sel .node { fill: var(--pick-soft); stroke: var(--pick); stroke-width: 3.5; }
+  .hot .hit { fill: transparent; stroke: none; }
+  .hot.sel .hit { fill: none; stroke: var(--pick); stroke-width: 3; stroke-dasharray: 6 4; }
+  .infobox { border: 2px solid var(--border); border-radius: 12px; padding: .7rem 1rem; background: var(--bg); min-height: 4.2rem; margin: .4rem 0; }
+  .infobox strong { color: var(--accent); }
+  @media (hover: hover) { .hot:hover { filter: brightness(1.06); } }
+  .anim-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  .anim-ctl input[type=range] { flex: 1 1 180px; accent-color: var(--accent); min-width: 0; }
+  .anim-ctl label { font-weight: 600; font-size: .95rem; }
+  .anim-cap { font-weight: 600; min-height: 3.2em; margin: .3rem 0 .6rem; padding: .5rem .8rem; border-radius: 8px; background: var(--accent-soft); }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .88rem; margin: .3rem 0; }
+  .legend span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .35rem; vertical-align: -1px; background: var(--dot); }
+
+  /* timeline */
+  .tl .axis { stroke: var(--muted); stroke-width: 3; }
+  .tl .brk { stroke: var(--card); stroke-width: 7; }
+  .tl .brk2 { stroke: var(--muted); stroke-width: 2; }
+  .tl .stem { stroke: var(--border); stroke-width: 2; }
+  .tl .dot { stroke: var(--card); stroke-width: 2.5; }
+  .tl .hot.sel .dot { stroke: var(--pick); stroke-width: 4; }
+  .tl .yr { fill: var(--text); font-size: 13px; font-weight: 800; text-anchor: middle; }
+
+  /* DAW mock-up */
+  .daw .win { fill: var(--card); stroke: var(--border); stroke-width: 2; }
+  .daw .bar { fill: var(--lane); }
+  .daw .lane { fill: var(--lane); }
+  .daw .rule { stroke: var(--border); stroke-width: 1; }
+  .daw .ph { stroke: var(--red); stroke-width: 2.5; }
+  .daw .reg { stroke-width: 1.5; }
+  .daw .wavel { fill: none; stroke-width: 1.3; }
+  .daw .fader { fill: var(--muted); }
+  .daw .t { fill: var(--text); font-size: 12px; font-weight: 600; }
+  .daw .tm { fill: var(--muted); font-size: 11px; font-weight: 600; }
+  .daw .looplab { fill: #fff; font-size: 8px; text-anchor: middle; }
+  @media (prefers-color-scheme: dark) { .daw .looplab { fill: #1a0b2a; } }
+
+  /* step sequencer */
+  .seq { margin: .6rem 0; user-select: none; max-width: 760px; }
+  .seq-row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .4rem; margin: .25rem 0; }
+  .seq-name { font-weight: 700; font-size: .92rem; white-space: nowrap; }
+  .seq-name::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; margin-right: .35rem; background: var(--tc); vertical-align: -1px; }
+  .seq-cells { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; }
+  .seq-cells button { font: inherit; aspect-ratio: 1 / 1.15; min-height: 22px; border-radius: 5px; padding: 0; cursor: pointer;
+    border: 1.5px solid var(--border); background: var(--card); }
+  .seq-cells button:nth-child(4n+1) { border-color: var(--muted); }
+  .seq-cells button[aria-pressed="true"] { background: var(--tc); border-color: var(--tc); }
+  .seq-cells button.now { box-shadow: 0 0 0 3px var(--pick); }
+  .seq-head { display: grid; grid-template-columns: 6.5rem 1fr; gap: .4rem; font-size: .78rem; color: var(--muted); font-weight: 700; }
+  .seq-head .nums { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; text-align: center; }
+  .seq-head .nums span.beat { color: var(--accent); }
+  @media (max-width: 560px) {
+    .seq-row, .seq-head { grid-template-columns: 1fr; gap: .1rem; }
+    .seq-head > span:first-child { display: none; }
+    .seq-cells { gap: 2px; }
+    .seq-head .nums { gap: 2px; }
+  }
+  .tempo { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; }
+  .tempo input[type=range] { accent-color: var(--accent); flex: 1 1 160px; min-width: 0; }
+  .vals { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ptab { border-collapse: collapse; margin: .3rem 0 .8rem; font-size: .8rem; width: auto; }
+  .ptab td, .ptab th { border: 1px solid #777; width: 1.35rem; height: 1.3rem; padding: 0; text-align: center; }
+  .ptab th { width: auto; padding: 0 .4rem; background: none; font-weight: 600; }
+  .ptab td.x { background: #444; }
+  .ptab td.b { border-left: 2px solid #000; }
+
+  /* MIDI keyboard + audio */
+  .kb .w { fill: #fff; stroke: #555; stroke-width: 1.5; cursor: pointer; }
+  .kb .k { fill: #222; stroke: #222; stroke-width: 1; cursor: pointer; }
+  .kb .w.down { fill: var(--pick-soft); stroke: var(--pick); stroke-width: 2.5; }
+  .kb .k.down { fill: var(--pick); }
+  .kb .kn { font-size: 12px; font-weight: 700; fill: #333; text-anchor: middle; pointer-events: none; }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: .8rem 0; }
+  .duo .card h4 { color: var(--accent); }
+  .bytes { display: flex; gap: .4rem; flex-wrap: wrap; margin: .4rem 0; }
+  .bytes span { font-family: ui-monospace, Consolas, monospace; font-weight: 800; font-size: 1.1rem; padding: .3rem .55rem; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent); }
+  .bytes span small { display: block; font-size: .7rem; font-weight: 600; color: var(--muted); font-family: system-ui, sans-serif; }
+  .wv .axis { stroke: var(--muted); stroke-width: 1.2; }
+  .wv .grid-l { stroke: var(--border); stroke-width: 1; }
+  .wv .sig { fill: none; stroke: var(--wave); stroke-width: 2.5; }
+  .wv .orig { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 4 4; }
+  .wv .stair { fill: none; stroke: var(--c2); stroke-width: 2.5; }
+  .wv .alias { fill: none; stroke: var(--c3); stroke-width: 2.5; stroke-dasharray: 9 5; }
+  .wv .smp { fill: var(--c2); stroke: var(--card); stroke-width: 1.2; }
+  .wv .scan { stroke: var(--pick); stroke-width: 2; }
+  .wv .tick { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+  .wv .imp { stroke-width: 3; }
+  .wv .env { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 4; }
+  .ctlgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .4rem 1.2rem; margin: .5rem 0; }
+  .ctlgrid label { display: block; font-weight: 600; font-size: .92rem; }
+  .ctlgrid input[type=range] { width: 100%; accent-color: var(--accent); }
+
+  /* matching */
+  .match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: .5rem .8rem; }
+  .mcol { display: flex; flex-direction: column; gap: .4rem; }
+  .match button { font: inherit; font-size: .95rem; text-align: left; cursor: pointer; border-radius: 8px; padding: .4rem .6rem;
+                  border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .match .mcol:first-child button { font-weight: 800; border-color: var(--accent); color: var(--accent); }
+  .match button[aria-pressed="true"] { outline: 3px solid var(--pick); background: var(--pick-soft); }
+  .match button.ok { background: var(--green-soft); border-color: var(--green); color: var(--text); opacity: .85; cursor: default; }
+  .match button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  @media (prefers-color-scheme: dark) { .match button.bad { color: #1a0b2a; } }
+  .match button .pairnum { display: inline-block; min-width: 1.4rem; font-weight: 700; color: var(--green); }
+
+  /* gap text */
+  .gaptext select { font: inherit; padding: .1rem .3rem; border-radius: 6px; border: 2px dashed var(--accent); background: var(--card); color: var(--text); }
+  .gaptext select.ok { border: 2px solid var(--green); background: var(--green-soft); }
+  .gaptext select.bad { border: 2px solid var(--red); background: var(--red-soft); }
+  .gaptext p { line-height: 2.2; }
+
+  @media (max-width: 560px) {
+    .fig .lab { font-size: 15px; } .fig .small { font-size: 13.5px; }
+    .match { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+  @media print {
+    :root:root { --bg: #fff; --card: #fff; --text: #000; --muted: #444; --accent: #6b21a8; --accent-soft: #f3e8fd; --green: #1f8a57; --green-soft: #e3f4ea;
+      --orange: #b8681a; --orange-soft: #fcf0e1; --red: #b33a3a; --red-soft: #f9e6e6; --border: #bbb; --pick: #1d4ed8; --pick-soft: #dbeafe;
+      --c1: #7e22ce; --c2: #0f766e; --c3: #b45309; --c4: #1d4ed8; --c5: #be185d; --c6: #4b5563; --lane: #f3f0f6; --wave: #7e22ce; }
+    nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    header { background: none; color: #000; padding: 0 0 1rem; }
+    header a { color: #000 !important; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    .figwrap, table, .card, .box, .vorgriff, .sort-item, figure, .seq, .duo { break-inside: avoid; }
+    .keep-print { break-inside: avoid; }
+    .pr-table { break-inside: auto; } .pr-table tr { break-inside: avoid; }
+    .print-only { display: block !important; }
+    span.print-only, b.print-only, small.print-only { display: inline !important; }
+    table.print-only { display: table !important; }
+    .infobox, .anim-ctl, .anim-cap, .msg, .ctlgrid, .tempo input { display: none !important; }
+    .seq-cells button.now { box-shadow: none; }
+    /* exercises on paper: options with boxes or write lines, solutions collected at the end of each exercise */
+    .sort-item .sol, .sort-item .sort-btns, .gaptext select, #uebungen details > .loesung { display: none !important; }
+    .print-only.pr-choice { display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .2rem; }
+    .pr-hint { margin: .2rem 0 .4rem; break-after: avoid; }
+    .pr-line { display: inline-block; min-width: 8em; height: 1.1em; border-bottom: 1px solid #000; vertical-align: bottom; }
+    .pr-write { margin: .2rem 0 .9rem; break-inside: avoid; }
+    .pr-write span { display: block; height: 1.8em; border-bottom: 1px solid #000; }
+    #uebungen details { border: 0; padding: 0; margin: .8rem 0 0; background: none; break-after: avoid; }
+    .sol-sammel { margin-top: .6rem; font-size: .9rem; border-top: 1px dashed #999; padding-top: .4rem; break-inside: avoid; }
+    .sol-sammel p { margin: .25rem 0; }
+    div.sol-sammel { break-inside: auto; }
+    .gaptext p { line-height: 2; }
+    .kb .w.down { fill: #fff; stroke: #555; stroke-width: 1.5; } .kb .k.down { fill: #222; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs" style="font-size:.95rem;margin-bottom:.7rem;opacity:.9"><a href="../../" style="color:inherit;text-decoration:underline">Start</a> › <a href="../" style="color:inherit;text-decoration:underline">Musik</a> › <span>Musik am Computer</span></div>
+  <h1>🎛️ Musik im Medienkontext: Musik am Computer</h1>
+  <p>Musik · Klasse 9 · Von der Notenschrift zum Stream, DAW und Spuren, Beats bauen, MIDI und Audio, Abtastung, Loops und Effekte</p>
+</header>
+
+<nav>
+  <a href="#worum">📘 Worum geht es?</a>
+  <a href="#tests">📝 Probe-LK</a>
+  <a href="#geschichte">1 Mediengeschichte</a>
+  <a href="#daw">2 DAW</a>
+  <a href="#beats">3 Beats bauen</a>
+  <a href="#midi">4 MIDI und Audio</a>
+  <a href="#abtastung">5 Abtastung</a>
+  <a href="#effekte">6 Loops und Effekte</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#check">✅ Checkliste</a>
+</nav>
+
+<main>
+
+<!-- ============ VORGRIFF ============ -->
+<div class="vorgriff" role="note">
+  <span class="ic" aria-hidden="true">🚧</span>
+  <div><strong>Vorgriff nach Lehrplan – noch nicht im Unterricht.</strong> Die Seite wird angepasst, sobald ihr das Thema behandelt.</div>
+</div>
+
+<!-- ============ WORUM GEHT ES ============ -->
+<section id="worum">
+  <h2><span class="num">📘</span> Worum geht es? (Vorgriff nach Lehrplan)</h2>
+  <p>Fast jeder Song, den du hörst, ist am Computer entstanden. Und wie du Musik hörst, hat sich in rund 150 Jahren mehrmals völlig verändert – von der Walze bis zum Stream. Auf dieser Seite probierst du beides aus: Du baust einen Beat, schickst MIDI-Daten und hörst, was Hall und Echo mit einem Klang machen.</p>
+  <p>Im Lehrplan Musik Sachsen-Anhalt steht das im Schwerpunkt <strong>„Musik im Medienkontext reflektieren und gestalten“</strong> für die Klassen 9 und 10. Dort heißt es: „Musikprogramme am Computer nutzen“, „Musik mit Hilfe des Computers selbst gestalten“ und „musikbezogene Medien in ihrer historischen Entwicklung einordnen“. Am Ende sollst du das können:</p>
+  <ul class="goals">
+    <li>📜 die wichtigsten <strong>Musikmedien</strong> zeitlich einordnen und sagen, wie sie Klang speichern → <a href="#geschichte">Abschnitt 1</a></li>
+    <li>🖥️ den Aufbau einer <strong>DAW</strong> beschreiben: Spuren, Regionen, Mixer, Transport → <a href="#daw">Abschnitt 2</a></li>
+    <li>🥁 mit einem <strong>Step-Sequencer</strong> einen Beat bauen und mit dem Tempo rechnen → <a href="#beats">Abschnitt 3</a></li>
+    <li>🎹 <strong>MIDI</strong> und <strong>Audio</strong> unterscheiden → <a href="#midi">Abschnitt 4</a></li>
+    <li>〰️ erklären, wie der Computer Klang <strong>abtastet</strong>, und was ein <strong>Sample</strong> ist → <a href="#abtastung">Abschnitt 5</a></li>
+    <li>🔁 <strong>Loops</strong> erklären und <strong>Hall</strong> und <strong>Echo</strong> unterscheiden → <a href="#effekte">Abschnitt 6</a></li>
+  </ul>
+  <div class="box tipp">
+    <strong class="label">💡 So lernst du mit der Seite</strong>
+    Tippe auf die Grafiken – du bekommst Erklärungen. Mach den Ton an: Alle Klänge berechnet die Seite selbst, sie lädt nichts aus dem Internet. Jede Übung zeigt dir sofort, ob du richtig liegst.
+  </div>
+  <div class="box"><strong class="label">🔗 Steht schon woanders</strong>Wer an einem Song verdient, wie Streaming bezahlt und was das Urheberrecht erlaubt, lernst du in <a href="../musikwirtschaft/#akteure">Musik: Musikwirtschaft</a>. Mediensorten und wie Ton im Film wirkt, behandelt <a href="../../deutsch/medien/#mediensorten">Deutsch: Medien</a>. Wie dein Ohr Schall hört, zeigt <a href="../../biologie/ohr/#schall">Biologie: Das Ohr</a>.</div>
+</section>
+
+<!-- ============ PROBE-LK ============ -->
+<section id="tests">
+  <h2><span class="num">📝</span> Probe-Leistungskontrolle (20 Minuten)</h2>
+  <p>Die Probe-LK kannst du direkt auf der Seite ausfüllen und abgeben. Auswahlaufgaben werden automatisch bewertet. Bei offenen Aufgaben vergleichst du mit dem Erwartungshorizont und trägst deine Punkte ein – die Note erscheint sofort. Zum Üben auf Papier gibt es eine Druckansicht mit Schreiblinien.</p>
+  <ul class="tests">
+    <li><a href="probetest-1.html"><strong>Probe-LK 1</strong></a> <span class="pill">Standard</span> – Mediengeschichte, Begriffe der DAW, MIDI oder Audio, Tempo und Abtastrate, Hall und Echo, Wandel des Musikhörens (15 P.)</li>
+  </ul>
+</section>
+
+<!-- ============ 1 MEDIENGESCHICHTE ============ -->
+<section id="geschichte">
+  <h2><span class="num">1</span> Von der Notenschrift zum Stream – Mediengeschichte</h2>
+  <p>Jahrhundertelang konnte man Musik nur <strong>live</strong> hören. Weitergeben ließ sie sich nur als <strong>Noten</strong> – also als Anleitung, die jemand spielen muss. Seit 1877 kann man den <strong>Klang selbst</strong> aufnehmen <strong>und wieder abspielen</strong>. Schon 1857 hatte der Franzose Scott de Martinville Schall als Kurve aufgezeichnet – zum Ansehen, abspielen konnte man das damals nicht. Tippe auf die Punkte im Zeitstrahl.</p>
+  <div class="legend" aria-label="Farben: wie wird gespeichert?">
+    <span style="--dot:var(--c6)">Noten auf Papier</span><span style="--dot:var(--c3)">Rille</span><span style="--dot:var(--c5)">Funkwellen</span><span style="--dot:var(--c2)">Magnetband</span><span style="--dot:var(--c4)">Laser liest Zahlen</span><span style="--dot:var(--c1)">Datei, Internet</span>
+  </div>
+  <div class="figwrap"><svg class="fig tl" id="tl" viewBox="0 0 640 250" role="img" aria-label="Zeitstrahl der Musikmedien: Notendruck 1501, Phonograph 1877, Schallplatte 1887, Radio in Deutschland 1923, Kassette 1963, CD 1982, MP3 1995, Streaming 2008"></svg></div>
+  <div class="infobox no-print" id="tl-info" aria-live="polite">Tippe auf einen Punkt im Zeitstrahl.</div>
+  <div class="table-wrap print-only"><table class="pr-table" id="tl-print"></table></div>
+  <div class="grid">
+    <div class="card"><h4>〰️ Analog</h4><p>Der Klang wird als <strong>Form</strong> gespeichert, die der Schallwelle ähnelt: als Rille in der Platte oder als Magnetmuster auf dem Band. Jede Kopie wird ein wenig schlechter.</p></div>
+    <div class="card"><h4>🔢 Digital</h4><p>Der Klang wird als <strong>Zahlen</strong> gespeichert (Abschnitt 5). Zahlen lassen sich ohne Verlust kopieren und per Internet verschicken.</p></div>
+  </div>
+
+  <h3>🎯 Übung: Wie wird der Klang gespeichert?</h3>
+  <p class="no-print">Entscheide für jedes Beispiel. <span class="score" id="sp-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="sp-score" data-opts="Rille|Magnetband|Laser|Datei">
+    <div class="sort-item" data-answer="Magnetband"><p>a) Ein Reporter nimmt 1975 ein Interview mit einem tragbaren Kassettenrekorder auf.</p><div class="sort-btns"></div><div class="sol">Magnetband – in der Kassette läuft ein Band, das magnetisiert wird.</div></div>
+    <div class="sort-item" data-answer="Laser"><p>b) Eine Familie schaut einen Konzertfilm auf einer Blu-ray-Disc.</p><div class="sort-btns"></div><div class="sol">Laser – wie bei der CD liest ein Laser winzige Vertiefungen, die Zahlen darstellen.</div></div>
+    <div class="sort-item" data-answer="Rille"><p>c) Ein DJ legt im Club zwei Vinylplatten auf und mischt sie.</p><div class="sort-btns"></div><div class="sol">Rille – die Nadel tastet die gewellte Rille der Schallplatte ab.</div></div>
+    <div class="sort-item" data-answer="Datei"><p>d) Ein Podcast wird von einer Website aufs Handy geladen.</p><div class="sort-btns"></div><div class="sol">Datei – der Podcast liegt als Datei auf dem Speicher des Handys.</div></div>
+    <div class="sort-item" data-answer="Rille"><p>e) Eine Jukebox im Café spielt 1958 auf Knopfdruck eine Single.</p><div class="sort-btns"></div><div class="sol">Rille – die Jukebox enthält Schallplatten.</div></div>
+    <div class="sort-item" data-answer="Laser"><p>f) Ein Autoradio aus dem Jahr 2000 spielt ein gekauftes Album auf einer silbernen Scheibe.</p><div class="sort-btns"></div><div class="sol">Laser – die silberne Scheibe ist eine CD.</div></div>
+    <div class="sort-item" data-answer="Magnetband"><p>g) Ein Tonstudio nimmt 1966 eine Musikgruppe auf große Spulen auf.</p><div class="sort-btns"></div><div class="sol">Magnetband – Studios nahmen vor dem Computer auf Tonband auf.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Noten speichern nur die Anleitung, seit dem <strong>Phonographen (1877)</strong> kann man den Klang selbst speichern und wieder abspielen. Platte und Kassette speichern <strong>analog</strong>, CD, MP3 und Stream <strong>digital</strong> als Zahlen.</div>
+</section>
+
+<!-- ============ 2 DAW ============ -->
+<section id="daw">
+  <h2><span class="num">2</span> Das Tonstudio im Computer: die DAW</h2>
+  <p>Musik wird heute meist mit einer <strong>DAW</strong> gemacht. Das steht für <em>Digital Audio Workstation</em>, auf Deutsch etwa „digitaler Audio-Arbeitsplatz“. Eine DAW ist ein Programm, mit dem du Musik <strong>aufnimmst</strong>, <strong>bearbeitest</strong> und <strong>mischst</strong>. Es gibt sie für Computer, Tablet und Handy, auch kostenlos oder im Browser. Fast alle sehen ähnlich aus. Tippe auf die Teile des Bildes.</p>
+  <div class="figwrap"><svg class="fig daw" id="dawfig" viewBox="0 0 640 440" role="img" aria-label="Schema einer DAW: oben Transportleiste und Taktlineal, darunter vier Spuren mit Regionen, eine Abspielmarke, unten der Mixer mit Reglern und Effekt-Einschub"></svg></div>
+  <div class="infobox no-print" id="daw-info" aria-live="polite">Tippe auf einen Teil der DAW.</div>
+  <div class="table-wrap print-only"><table class="pr-table" id="daw-print"></table></div>
+
+  <h3>🎯 Übung: Wofür ist das?</h3>
+  <p class="no-print">Tippe links einen Begriff an, dann rechts, was er tut. Zwei Beschreibungen bleiben übrig – die gibt es so nicht. <span class="score" id="match-score" aria-live="polite"></span></p>
+  <div class="match no-print" id="match"><div class="mcol" id="match-l"></div><div class="mcol" id="match-r"></div></div>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="match-reset">Neu mischen</button></div>
+  <div class="print-only" id="match-print"></div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>In der DAW hat jedes Instrument seine <strong>Spur</strong>. Darauf liegen <strong>Regionen</strong> mit Aufnahmen oder Noten. Der <strong>Mixer</strong> regelt Lautstärke, Links-rechts-Verteilung und Effekte.</div>
+</section>
+
+<!-- ============ 3 BEATS ============ -->
+<section id="beats">
+  <h2><span class="num">3</span> Beats bauen mit dem Step-Sequencer</h2>
+  <p>Ein <strong>Step-Sequencer</strong> teilt einen Takt in <strong>16 Schritte</strong>. Ein 4/4-Takt hat vier Schläge, jeder Schlag hat also vier Schritte – das sind Sechzehntelnoten. Tippe Felder an: Wo ein Feld leuchtet, erklingt der Klang. Am Ende des Takts beginnt alles von vorn. So entsteht ein <strong>Loop</strong>.</p>
+  <div class="flow-ctl no-print">
+    <button type="button" class="btn primary" id="seq-play">▶ Start</button>
+    <button type="button" class="btn" data-preset="0">Beispiel 1</button>
+    <button type="button" class="btn" data-preset="1">Beispiel 2</button>
+    <button type="button" class="btn" id="seq-clear">Alles löschen</button>
+  </div>
+  <div class="tempo"><label for="bpm"><strong>Tempo:</strong> <span class="vals" id="bpm-v">100 BPM</span></label><input type="range" id="bpm" min="60" max="180" step="10" value="100" aria-label="Tempo in BPM"></div>
+  <p class="vals" id="seq-times" aria-live="polite"></p>
+  <div class="seq" id="seq" aria-label="Step-Sequencer mit vier Spuren und 16 Schritten"></div>
+  <div class="grid">
+    <div class="card"><h4>⏱️ BPM</h4><p><strong>BPM</strong> heißt <em>beats per minute</em>: Schläge pro Minute. Bei 60 BPM dauert ein Schlag genau 1 Sekunde.</p><p><strong>Dauer eines Schlags = 60 s ÷ BPM</strong></p></div>
+    <div class="card"><h4>🧮 Takt und Schritt</h4><p>Ein Takt hat 4 Schläge, ein Schlag hat 4 Schritte.</p><p><strong>Takt = 4 × Schlag</strong> · <strong>Schritt = Schlag ÷ 4</strong></p></div>
+    <div class="card"><h4>🔊 Woher kommen die Klänge?</h4><p>Die Seite <strong>berechnet</strong> die Klänge: Die Bassdrum ist ein Ton, der schnell tiefer wird, Snare und Hi-Hat sind gefiltertes Rauschen. Das nennt man <strong>Klangsynthese</strong>.</p></div>
+  </div>
+
+  <h3>🎯 Übung 1: Rechne mit dem Tempo</h3>
+  <p class="no-print">Wähle in jeder Lücke. <span class="score" id="gap1-score" aria-live="polite"></span></p>
+  <div class="gaptext" data-score="gap1-score">
+    <p>Ein Song hat das Tempo 75 BPM. In einer Minute erklingen also
+      <select data-ok="75 Schläge" aria-label="Lücke 1"><option value="">…</option><option>60 Schläge</option><option>75 Schläge</option><option>300 Schläge</option></select>.
+      Ein Schlag dauert
+      <select data-ok="0,8 s" aria-label="Lücke 2"><option value="">…</option><option>0,8 s</option><option>1,25 s</option><option>0,75 s</option></select>.
+      Ein Takt mit vier Schlägen dauert dann
+      <select data-ok="3,2 s" aria-label="Lücke 3"><option value="">…</option><option>1,6 s</option><option>0,2 s</option><option>3,2 s</option></select>.
+      Ein Schritt im Sequencer dauert
+      <select data-ok="0,2 s" aria-label="Lücke 4"><option value="">…</option><option>0,4 s</option><option>0,2 s</option><option>3,2 s</option></select>.
+      Stellt man das Tempo auf 150 BPM, dauert ein Schlag
+      <select data-ok="halb so lange" aria-label="Lücke 5"><option value="">…</option><option>doppelt so lange</option><option>genauso lange</option><option>halb so lange</option></select>.
+    </p>
+  </div>
+
+  <div class="keep-print">
+  <h3>🎯 Übung 2: Bau den Beat nach</h3>
+  <p>Stelle diesen Beat im Sequencer ein: Die <strong>Bassdrum</strong> spielt auf jedem der vier Schläge. Die <strong>Snare</strong> spielt nur auf Schlag 2 und 4. Die <strong>Hi-Hat</strong> spielt jeden zweiten Schritt, beginnend mit Schritt 1. Der <strong>Bass</strong> schweigt.</p>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="seq-check">Prüfen</button><span class="score" id="seq-check-score" aria-live="polite"></span></div>
+  <div class="msg no-print" id="seq-check-msg" aria-live="polite">Baue den Beat und tippe auf „Prüfen“.</div>
+  <div class="print-only" id="seq-print"></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Ein Schlag dauert <strong>60 s ÷ BPM</strong>. Ein Step-Sequencer teilt den Takt in 16 Schritte und wiederholt ihn als <strong>Loop</strong>.</div>
+</section>
+
+<!-- ============ 4 MIDI ============ -->
+<section id="midi">
+  <h2><span class="num">4</span> MIDI und Audio – Daten oder Klang?</h2>
+  <p>In einer DAW gibt es zwei Arten von Spuren. Eine <strong>Audiospur</strong> speichert den <strong>Klang</strong> selbst, etwa eine Stimme vom Mikrofon. Eine <strong>MIDI-Spur</strong> speichert nur <strong>Daten</strong>: welche Taste, wann, wie fest. Erst ein Klangerzeuger macht daraus Töne. MIDI ist seit den 1980er Jahren der Standard, über den Keyboards, Computer und Synthesizer miteinander „reden“.</p>
+  <p>Probier es aus: Stelle die Anschlagstärke ein und tippe auf eine Taste.</p>
+  <div class="ctlgrid"><div><label for="vel">Anschlagstärke (Velocity): <span class="vals" id="vel-v">100</span></label><input type="range" id="vel" min="1" max="127" value="100"></div></div>
+  <div class="figwrap"><svg class="fig kb" id="kb" viewBox="0 0 640 170" role="img" aria-label="Klaviatur von c eins bis c zwei zum Antippen"></svg></div>
+  <div class="duo">
+    <div class="card"><h4>🎹 MIDI: die Nachricht</h4><p id="midi-txt">Tippe auf eine Taste.</p><div class="bytes" id="midi-bytes"></div><p class="gg">Eine Note-On-Nachricht hat <strong>3 Byte</strong>: Befehl mit Kanal, Notennummer, Velocity (je 0 bis 127).</p></div>
+    <div class="card"><h4>〰️ Audio: die Welle</h4><svg class="fig wv" id="midiwave" viewBox="0 0 320 158" role="img" aria-label="Schallwelle des gespielten Tons"></svg><p class="gg" id="midi-wtxt">Audio speichert die Welle: bei CD-Qualität 44.100 Werte pro Sekunde und Kanal.</p></div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>🎹 MIDI</th><th>〰️ Audio</th></tr>
+    <tr><td><strong>Was ist gespeichert?</strong></td><td>Befehle: Note, Beginn, Ende, Anschlagstärke</td><td>die Schallwelle als Zahlenfolge</td></tr>
+    <tr><td><strong>Klingt allein?</strong></td><td>nein, braucht einen Klangerzeuger</td><td>ja</td></tr>
+    <tr><td><strong>Nachträglich ändern</strong></td><td>jede Note einzeln, Klangfarbe frei wählbar</td><td>nur als Ganzes, z. B. schneiden oder lauter machen</td></tr>
+    <tr><td><strong>Größe</strong></td><td>sehr klein: etwa 6 Byte pro Note (3 für den Beginn, 3 für das Ende)</td><td>groß: 176.400 Byte pro Sekunde in CD-Qualität</td></tr>
+  </table></div>
+
+  <h3>🎯 Übung: MIDI oder Audio?</h3>
+  <p class="no-print">Was wird hier gespeichert? <span class="score" id="ma-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="ma-score" data-opts="MIDI|Audio">
+    <div class="sort-item" data-answer="Audio"><p>a) Eine Sängerin nimmt ihre Stimme mit dem Mikrofon auf.</p><div class="sort-btns"></div><div class="sol">Audio – eine Stimme lässt sich nicht als Notenbefehl speichern, nur als Welle.</div></div>
+    <div class="sort-item" data-answer="MIDI"><p>b) Du hast eine Melodie aufgenommen. Im Programm schiebst du eine einzelne falsche Note eine Stufe höher.</p><div class="sort-btns"></div><div class="sol">MIDI – einzelne Noten sind nur als Daten getrennt veränderbar.</div></div>
+    <div class="sort-item" data-answer="MIDI"><p>c) Deine gestern aufgenommene Melodie soll statt nach Klavier nach Querflöte klingen.</p><div class="sort-btns"></div><div class="sol">MIDI – du schickst die gleichen Daten an einen anderen Klangerzeuger.</div></div>
+    <div class="sort-item" data-answer="Audio"><p>d) Du nimmst das Rauschen des Meeres am Strand auf.</p><div class="sort-btns"></div><div class="sol">Audio – Geräusche werden als Welle aufgenommen.</div></div>
+    <div class="sort-item" data-answer="MIDI"><p>e) Ein Keyboard hängt per USB-Kabel am Computer. Die DAW nimmt auf, welche Tasten du wann drückst.</p><div class="sort-btns"></div><div class="sol">MIDI – über das Kabel gehen Tastendrücke als Nachrichten.</div></div>
+    <div class="sort-item" data-answer="Audio"><p>f) Ein Gespräch für einen Podcast wird aufgezeichnet.</p><div class="sort-btns"></div><div class="sol">Audio – Sprache wird als Welle aufgenommen.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong><strong>MIDI</strong> speichert Befehle wie ein Notenblatt – klein und Note für Note änderbar, aber stumm ohne Klangerzeuger. <strong>Audio</strong> speichert die Schallwelle selbst.</div>
+</section>
+
+<!-- ============ 5 ABTASTUNG ============ -->
+<section id="abtastung">
+  <h2><span class="num">5</span> Abtastung und Sampling – wie Klang zu Zahlen wird</h2>
+  <p>Ein Mikrofon macht aus Schall eine elektrische Spannung, die sich ständig ändert. Der Computer kann aber nur Zahlen speichern. Deshalb <strong>misst</strong> er die Spannung viele Male pro Sekunde. Das heißt <strong>Abtastung</strong> (englisch <em>sampling</em>). Jeder Messwert ist ein <strong>Abtastwert</strong>. Wie oft pro Sekunde gemessen wird, ist die <strong>Abtastrate</strong> in Hertz (Hz).</p>
+  <p>Das Bild zeigt 2 Millisekunden eines Tons mit 1.000 Hz. Starte die Messung und verändere dann die Abtastrate.</p>
+  <div class="anim-ctl no-print">
+    <button type="button" class="btn primary" id="smp-play">▶ Start</button>
+    <input type="range" id="smp-t" min="0" max="1000" value="1000" aria-label="Fortschritt der Messung">
+  </div>
+  <div class="ctlgrid no-print"><div><label for="fs">Abtastrate: <span class="vals" id="fs-v"></span></label><input type="range" id="fs" min="0" max="5" step="1" value="2"></div></div>
+  <div class="figwrap"><svg class="fig wv" id="smp" viewBox="0 0 640 260" role="img" aria-label="Schallwelle, Messpunkte der Abtastung und daraus entstehende Treppenkurve"></svg></div>
+  <div class="anim-cap no-print" id="smp-cap" aria-live="polite"></div>
+  <p class="print-only" id="smp-print"></p>
+  <div class="flow-ctl no-print"><button type="button" class="btn" id="smp-orig">🔊 Original (1.000 Hz)</button><button type="button" class="btn" id="smp-hear">🔊 Abgetastet anhören</button></div>
+  <div class="grid">
+    <div class="card"><h4>📏 Die Regel</h4><p>Die Abtastrate muss <strong>mehr als doppelt so hoch</strong> sein wie der höchste Ton. Sonst entsteht ein falscher, tieferer Ton. Probier 1.500&nbsp;Hz aus!</p></div>
+    <div class="card"><h4>💿 Die CD</h4><p>Der Mensch hört bis etwa 20.000&nbsp;Hz. Die CD misst <strong>44.100-mal pro Sekunde</strong> – das ist mehr als das Doppelte. Jeder Messwert hat 16 Bit, also 65.536 mögliche Stufen.</p></div>
+    <div class="card"><h4>🧩 Sampling in der Musik</h4><p>Ein <strong>Sample</strong> ist auch ein kurzer Ausschnitt einer Aufnahme, den man neu verwendet: ein Trommelschlag, ein Wort, eine Gitarrenfigur. Ein <strong>Sampler</strong> spielt solche Ausschnitte auf Tastendruck ab.</p></div>
+  </div>
+  <p>Ob man Ausschnitte aus fremden Songs verwenden darf, regelt das Urheberrecht – das steht in <a href="../musikwirtschaft/#recht">Musikwirtschaft, Abschnitt 5</a>.</p>
+
+  <h3>🎯 Übung: Vom Schall zur Zahl</h3>
+  <p class="no-print">Wähle in jeder Lücke. <span class="score" id="gap2-score" aria-live="polite"></span></p>
+  <div class="gaptext" data-score="gap2-score">
+    <p>Ein Tonstudio nimmt eine Geige auf. Der Computer misst die Spannung des Mikrofons viele Male pro Sekunde und speichert die Messwerte. So ist der Klang
+      <select data-ok="digital" aria-label="Lücke 1"><option value="">…</option><option>analog</option><option>digital</option><option>mechanisch</option></select>
+      gespeichert. Bei einer Abtastrate von 48.000 Hz entstehen in einer Sekunde
+      <select data-ok="48.000" aria-label="Lücke 2"><option value="">…</option><option>24.000</option><option>96.000</option><option>48.000</option></select>
+      Messwerte pro Kanal. Der Geigenklang enthält sehr hohe Obertöne. Das Studio will alles bis 15.000 Hz aufnehmen. Dafür reicht eine Abtastrate von
+      <select data-ok="mehr als 30.000 Hz" aria-label="Lücke 3"><option value="">…</option><option>mehr als 30.000 Hz</option><option>mehr als 7.500 Hz</option><option>mehr als 15.000 Hz</option></select>.
+      Misst der Computer zu selten, klingt der Ton
+      <select data-ok="falsch" aria-label="Lücke 4"><option value="">…</option><option>lauter</option><option>länger</option><option>falsch</option></select>.
+      Eine Produzentin kopiert ein kurzes Hundebellen aus einem alten Film und baut es in ihren neuen Song ein. Dieses Stück Aufnahme heißt
+      <select data-ok="Sample" aria-label="Lücke 5"><option value="">…</option><option>Sample</option><option>Spur</option><option>Mixer</option></select>.
+    </p>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Beim <strong>Abtasten</strong> misst der Computer den Schall viele Male pro Sekunde. Die Abtastrate muss <strong>mehr als doppelt so hoch</strong> sein wie der höchste Ton – bei der CD sind es 44.100 Hz.</div>
+</section>
+
+<!-- ============ 6 LOOPS UND EFFEKTE ============ -->
+<section id="effekte">
+  <h2><span class="num">6</span> Loops und Effekte: Hall und Echo</h2>
+  <p>Ein <strong>Loop</strong> ist ein kurzes Stück, meist 1, 2 oder 4 Takte lang, das sich ohne Lücke wiederholt – wie dein Beat im Sequencer. In der DAW legst du Loops hintereinander und übereinander: Schlagzeug, Bass, Akkorde. Viele Programme bringen fertige Loops mit.</p>
+  <p><strong>Effekte</strong> verändern einen Klang. Zwei der wichtigsten entstehen auch in der Natur, wenn Schall an Wänden zurückgeworfen wird:</p>
+  <div class="grid">
+    <div class="card"><h4>⛪ Hall</h4><p>Der Schall wird an vielen Wänden <strong>sehr oft</strong> zurückgeworfen. Die Rückwürfe kommen so dicht nacheinander, dass sie <strong>verschmelzen</strong>: Der Ton klingt nach und wird langsam leiser.</p></div>
+    <div class="card"><h4>⛰️ Echo</h4><p>Der Schall kommt von einer weit entfernten Wand <strong>deutlich später</strong> zurück. Du hörst ihn als <strong>getrennte Wiederholung</strong>. Getrennt hörst du sie, wenn sie mindestens etwa eine Zehntelsekunde später ankommt (manche Fachbücher nennen schon 50 Millisekunden).</p></div>
+  </div>
+  <p>Hör es dir an: Derselbe kurze Klang erst ohne Effekt, dann mit Hall, dann mit Echo. Die Bilder zeigen, wann der Klang wiederkommt.</p>
+  <div class="flow-ctl no-print">
+    <button type="button" class="btn" id="fx-dry">🔊 Ohne Effekt</button>
+    <button type="button" class="btn" id="fx-hall">🔊 Mit Hall</button>
+    <button type="button" class="btn" id="fx-echo">🔊 Mit Echo</button>
+  </div>
+  <div class="ctlgrid no-print">
+    <div><label for="hall-l">Hall-Dauer: <span class="vals" id="hall-l-v"></span></label><input type="range" id="hall-l" min="0.5" max="4" step="0.5" value="2"></div>
+    <div><label for="echo-d">Echo-Abstand: <span class="vals" id="echo-d-v"></span></label><input type="range" id="echo-d" min="100" max="800" step="50" value="300"></div>
+    <div><label for="echo-fb">Echo-Wiederholungen (Rückkopplung): <span class="vals" id="echo-fb-v"></span></label><input type="range" id="echo-fb" min="0" max="70" step="10" value="50"></div>
+  </div>
+  <div class="duo">
+    <div class="card"><h4>⛪ Hall</h4><svg class="fig wv" id="hall-plot" viewBox="0 0 320 160" role="img" aria-label="Hall: viele dichte Rückwürfe, die langsam leiser werden"></svg><p class="gg" id="hall-txt"></p></div>
+    <div class="card"><h4>⛰️ Echo</h4><svg class="fig wv" id="echo-plot" viewBox="0 0 320 160" role="img" aria-label="Echo: einzelne, getrennte Wiederholungen"></svg><p class="gg" id="echo-txt"></p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>🎸 Weitere Effekte</h4><ul><li><strong>Verzerrung:</strong> macht den Klang rau, typisch für die E-Gitarre.</li><li><strong>Equalizer:</strong> hebt Höhen oder Tiefen an oder senkt sie ab.</li><li><strong>Kompressor:</strong> gleicht laute und leise Stellen an.</li></ul></div>
+  </div>
+
+  <h3>🎯 Übung: Hall oder Echo?</h3>
+  <p class="no-print">Was hörst du hier? <span class="score" id="he-score" aria-live="polite"></span></p>
+  <div class="sorter" data-score="he-score" data-opts="Hall|Echo">
+    <div class="sort-item" data-answer="Hall"><p>a) In einer leeren Turnhalle klingt jedes Klatschen lange nach.</p><div class="sort-btns"></div><div class="sol">Hall – die vielen Rückwürfe der Wände verschmelzen.</div></div>
+    <div class="sort-item" data-answer="Echo"><p>b) Ein Ruf über einen See kommt von den Felsen am anderen Ufer zurück.</p><div class="sort-btns"></div><div class="sol">Echo – die Felswand ist weit weg, der Ruf kommt getrennt zurück.</div></div>
+    <div class="sort-item" data-answer="Echo"><p>c) Ein Effektgerät wiederholt jeden Gitarrenton dreimal, jedes Mal leiser.</p><div class="sort-btns"></div><div class="sol">Echo – einzelne, getrennte Wiederholungen.</div></div>
+    <div class="sort-item" data-answer="Hall"><p>d) Ein Chor singt in einem hohen Dom.</p><div class="sort-btns"></div><div class="sol">Hall – ein großer Raum mit harten Wänden klingt lange nach.</div></div>
+    <div class="sort-item" data-answer="Hall"><p>e) Im gefliesten Badezimmer klingt deine Stimme beim Singen voller.</p><div class="sort-btns"></div><div class="sol">Hall – Fliesen werfen den Schall gut zurück, der Klang wird voller.</div></div>
+    <div class="sort-item" data-answer="Echo"><p>f) In einem Song wird das letzte Wort jeder Zeile hörbar noch einmal wiederholt.</p><div class="sort-btns"></div><div class="sol">Echo – eine getrennt hörbare Wiederholung.</div></div>
+  </div>
+  <div class="box merke"><strong class="label">✔ Merke</strong>Beim <strong>Hall</strong> verschmelzen viele Rückwürfe zu einem Nachklingen. Beim <strong>Echo</strong> hörst du einzelne, getrennte Wiederholungen. Ein <strong>Loop</strong> ist ein Stück, das sich ohne Lücke wiederholt.</div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen">
+  <h2><span class="num">✎</span> Übungen mit Lösungen</h2>
+  <details><summary>1. Erkläre, warum der Notendruck noch keinen Klang speicherte.</summary>
+    <div class="loesung">Noten sind nur eine Anleitung: Sie zeigen, welche Töne man spielen soll. Damit man etwas hört, muss jemand die Musik spielen oder singen. Den Klang selbst speichern und wieder abspielen konnte man erst mit dem Phonographen (1877).</div></details>
+  <details><summary>2. Nenne vier Musikmedien in der richtigen zeitlichen Reihenfolge.</summary>
+    <div class="loesung">Z. B. Phonograph (1877) → Schallplatte (1887) → Radio (in Deutschland ab 1923) → Kassette (1963) → CD (1982) → MP3 (1995) → Streaming (ab 2008).</div></details>
+  <details><summary>3. Was änderte sich mit der Kassette für Hörerinnen und Hörer?</summary>
+    <div class="loesung">Man konnte selbst aufnehmen, z. B. Musik aus dem Radio, und eigene Zusammenstellungen machen. Kassetten waren klein und liefen in tragbaren Geräten und im Auto – Musik wurde mobil.</div></details>
+  <details><summary>4. Erkläre den Unterschied zwischen analoger und digitaler Speicherung.</summary>
+    <div class="loesung">Analog wird der Klang als Form gespeichert, die der Welle ähnelt (Rille, Magnetmuster); Kopien werden schlechter. Digital wird der Klang als Zahlen gespeichert; Kopien sind ohne Verlust möglich.</div></details>
+  <details><summary>5. Was ist eine DAW? Nenne drei Bestandteile.</summary>
+    <div class="loesung">Eine Digital Audio Workstation ist ein Programm zum Aufnehmen, Bearbeiten und Mischen von Musik. Bestandteile z. B.: Transportleiste, Taktlineal, Spuren mit Regionen, Abspielmarke, Mixer, Effekt-Einschübe.</div></details>
+  <details><summary>6. Ein Song hat 120 BPM. Wie lange dauern ein Schlag, ein Takt (4 Schläge) und ein Schritt im Step-Sequencer?</summary>
+    <div class="loesung">Schlag: 60 s ÷ 120 = 0,5 s. Takt: 4 × 0,5 s = 2 s. Schritt: 0,5 s ÷ 4 = 0,125 s.</div></details>
+  <details><summary>7. Erkläre, warum eine MIDI-Datei allein keinen Klang enthält.</summary>
+    <div class="loesung">MIDI speichert nur Befehle: welche Note, wann, wie lange und wie fest. Erst ein Klangerzeuger (Synthesizer, Keyboard, Programm) macht daraus Töne – wie ein Notenblatt, das jemand spielen muss.</div></details>
+  <details><summary>8. Wie viele Byte braucht eine Minute Audio in CD-Qualität (Stereo, 16 Bit = 2 Byte)?</summary>
+    <div class="loesung">44.100 Werte × 2 Byte × 2 Kanäle = 176.400 Byte pro Sekunde. Mal 60 Sekunden = 10.584.000 Byte, also gut 10 Megabyte.</div></details>
+  <details><summary>9. Warum reichen 44.100 Messungen pro Sekunde für die CD?</summary>
+    <div class="loesung">Der Mensch hört bis etwa 20.000 Hz. Die Abtastrate muss mehr als doppelt so hoch sein wie der höchste Ton: 2 × 20.000 Hz = 40.000 Hz. 44.100 Hz liegt darüber.</div></details>
+  <details><summary>10. Das Wort „Sample“ hat in der Musik zwei Bedeutungen. Erkläre beide.</summary>
+    <div class="loesung">1. Ein Abtastwert: ein einzelner Messwert beim Digitalisieren. 2. Ein kurzer Ausschnitt einer Aufnahme, der in einem neuen Stück wiederverwendet wird (z. B. ein Trommelschlag).</div></details>
+  <details><summary>11. Erkläre den Unterschied zwischen Hall und Echo.</summary>
+    <div class="loesung">Beim Hall kommen sehr viele Rückwürfe so dicht nacheinander, dass sie zu einem Nachklingen verschmelzen. Beim Echo kommt der Schall deutlich später (mindestens etwa 0,1 s) zurück und ist als getrennte Wiederholung hörbar.</div></details>
+  <details><summary>12. Beurteile: „Mit dem Computer kann heute jeder ohne Instrument Musik machen.“</summary>
+    <div class="loesung"><strong>Dafür:</strong> Mit Sequencer, Loops und Klangerzeugern kann man ohne Instrument Beats und Songs bauen, oft kostenlos auf dem Handy. <strong>Dagegen:</strong> Man braucht trotzdem musikalisches Wissen (Takt, Tempo, Harmonie) und Übung; für Gesang oder echte Instrumente braucht man Aufnahmen. Ein begründetes Urteil wägt beides ab.</div></details>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <h2><span class="num">✅</span> Checkliste – Kann ich das?</h2>
+  <div class="progress no-print"><div id="bar"></div></div>
+  <p id="ptext" class="no-print" style="margin-top:-.6rem;color:var(--muted)"></p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> Ich kann Notendruck, Phonograph, Schallplatte, Radio, Kassette, CD, MP3 und Streaming zeitlich ordnen.</label></li>
+    <li><label><input type="checkbox"> Ich weiß, wie diese Medien Klang speichern oder übertragen: Rille, Funkwellen, Magnetband, Laser, Datei.</label></li>
+    <li><label><input type="checkbox"> Ich kann analog und digital unterscheiden.</label></li>
+    <li><label><input type="checkbox"> Ich kenne die Teile einer DAW: Transportleiste, Taktlineal, Spur, Region, Abspielmarke, Mixer, Effekt.</label></li>
+    <li><label><input type="checkbox"> Ich kann mit einem Step-Sequencer einen Beat nach Beschreibung bauen.</label></li>
+    <li><label><input type="checkbox"> Ich kann aus dem Tempo in BPM die Dauer von Schlag, Takt und Schritt berechnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann MIDI und Audio unterscheiden und Beispiele zuordnen.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, was Abtastung und Abtastrate sind und warum die CD 44.100 Hz nutzt.</label></li>
+    <li><label><input type="checkbox"> Ich kenne beide Bedeutungen von „Sample“.</label></li>
+    <li><label><input type="checkbox"> Ich kann erklären, was ein Loop ist, und Hall und Echo unterscheiden.</label></li>
+  </ul>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <h2><span class="num">📚</span> Hinweise und Quellen</h2>
+  <p class="gg">Die Texte sind vereinfacht. Jahreszahlen und technische Werte stammen aus den genannten Quellen (abgerufen am 12. und 13.12.2026). Alle Klänge der Seite werden im Browser berechnet, die Seite lädt keine Dateien nach.</p>
+  <ul class="quellen" id="quellen-liste">
+    <li>Fachlehrplan Sekundarschule Musik Sachsen-Anhalt (Anpassung 2019), Schuljahrgänge 9/10, Kompetenzschwerpunkt „Musik im Medienkontext reflektieren und gestalten“ (S. 18): <a href="https://www.bildung-lsa.de/files/164f3f97e3adf65ff6f44685dd9e1ced/lp_sks_musik_01_08_2019.pdf">bildung-lsa.de</a></li>
+    <li>Notendruck: Petruccis Odhecaton (1501, erster Typendruck mehrstimmiger Musik): History of Information, „The First Book of Sheet Music Printed from Movable Type“: <a href="https://www.historyofinformation.com/detail.php?entryid=1727">historyofinformation.com</a>; Wikipedia, „Harmonice Musices Odhecaton“: <a href="https://en.wikipedia.org/wiki/Harmonice_Musices_Odhecaton">en.wikipedia.org</a></li>
+    <li>Phonograph: National Park Service, Thomas Edison National Historical Park: <a href="https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-edisons-path-to-the-phonograph.htm">nps.gov</a>; Library of Congress, History of Edison Sound Recordings: <a href="https://www.loc.gov/collections/edison-company-motion-pictures-and-sound-recordings/articles-and-essays/history-of-edison-sound-recordings/">loc.gov</a>; Aufzeichnung 1857: National Park Service, Edouard-Léon Scott de Martinville: <a href="https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-edouard-leon-scott-de-martinville.htm">nps.gov</a></li>
+    <li>Four on the floor: Drumeo, The Beat: <a href="https://www.drumeo.com/beat/?p=37298">drumeo.com</a>; Soundbrenner, „Four on the floor“: <a href="https://www.soundbrenner.com/blogs/articles/four-on-the-floor">soundbrenner.com</a></li>
+    <li>Grammophon und Schallplatte: Deutsches Patent- und Markenamt: <a href="https://www.dpma.de/entdecken/meilensteine/erfindungen-die-geschichten-schrieben/grammophon">dpma.de</a>; Langspielplatte 1948: Library of Congress, „The First Long-Playing Disc“: <a href="https://blogs.loc.gov/now-see-hear/2019/04/inside-the-archival-box-the-first-long-playing-disc/">blogs.loc.gov</a></li>
+    <li>Rundfunk 1923: German History in Documents and Images (Deutsches Historisches Institut Washington): <a href="https://germanhistorydocs.org/en/weimar-germany-1918-1933/the-first-german-radio-broadcast-october-29-1923">germanhistorydocs.org</a></li>
+    <li>Kassette: Philips, First Philips cassette recorder 1963: <a href="https://www.philips.com/about/news-and-insights/media-library/first-philips-cassette-recorder-1963">philips.com</a>; CD: Philips Museum, Compact Disc: <a href="https://www.philips.nl/en/a-w/philips-museum/stories/compact-disc.html">philips.nl</a>; 44,1 kHz und 16 Bit: Library of Congress, Sustainability of Digital Formats: <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000011.shtml">loc.gov</a></li>
+    <li>MP3: Fraunhofer IIS, 30 Jahre .mp3 und mp3-Geschichte: <a href="https://www.iis.fraunhofer.de/en/magazin/panorama/2025/30-years-of-mp3.html">iis.fraunhofer.de</a>, <a href="https://www.iis.fraunhofer.de/en/ff/amm/consumer-electronics/mp3.html">iis.fraunhofer.de (mp3)</a></li>
+    <li>Streaming: Spotify Newsroom (Start 2008, Deutschland März 2012): <a href="https://newsroom.spotify.com/?p=360">newsroom.spotify.com</a>, <a href="https://newsroom.spotify.com/?p=14934">newsroom.spotify.com (Deutschland)</a></li>
+    <li>MIDI: The MIDI Association, Summary of MIDI 1.0 Messages und Geschichte: <a href="https://midi.org/?p=96">midi.org</a>, <a href="https://midi.org/historical-early-midi-documents-uncovered">midi.org (1983)</a>; Note 60 = mittleres C: Carnegie Mellon University, David's MIDI Spec: <a href="https://www.cs.cmu.edu/~music/cmp/archives/cmsip/readings/davids-midi-spec.htm">cs.cmu.edu</a></li>
+    <li>Abtasttheorem: LMU München, Skript Einführung in die Signalverarbeitung: <a href="https://www.bas.uni-muenchen.de/studium/skripten/P4.1_EinfuehrungSignalverarbeitung/EinfSignalverarbeitung_1.pdf">bas.uni-muenchen.de</a>; Hörbereich: <a href="../../biologie/ohr/#schall">Lernseite Biologie: Das Ohr</a></li>
+    <li>Echo und Schallgeschwindigkeit: Siemens Stiftung Medienportal, Sachinformation Echo: <a href="https://medienportal.siemens-stiftung.org/view/100448">medienportal.siemens-stiftung.org</a>; Umweltbundesamt, Grundlagen der Akustik: <a href="https://www.umweltbundesamt.de/themen/verkehr-laerm/verbraucherservice-laerm/grundlagen-der-akustik">umweltbundesamt.de</a></li>
+    <li>DAW: Sound On Sound, Glossary „DAW (Digital Audio Workstation)“: <a href="https://www.soundonsound.com/glossary/daw-digital-audio-workstation">soundonsound.com</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer><a href="../" style="color:inherit">← zurück zu Musik</a> &nbsp;·&nbsp; <a href="../../" style="color:inherit">Alle Fächer</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(parent, x, y, cls, s) { var t = el("text", { x: x, y: y, "class": cls }, parent); t.textContent = s; return t; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function de(v, d) { return (+v).toLocaleString("de-DE", { maximumFractionDigits: d === undefined ? 3 : d }); }
+  var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // clickable svg group: click + keyboard, selection ring, info text
+  function hot(g, onAct, label) {
+    g.setAttribute("class", (g.getAttribute("class") || "") + " hot"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+    if (label) g.setAttribute("aria-label", label);
+    g.addEventListener("click", onAct);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onAct(); } });
+  }
+  function select(svg, g) { $$(".sel", svg).forEach(function (o) { o.classList.remove("sel"); }); g.classList.add("sel"); }
+  // figures have a wide layout and a narrow one for phones; print always uses the wide one
+  var forceWide = false, redraws = [];
+  function narrow() { return !forceWide && document.documentElement.clientWidth < 560; }
+  var lastN = narrow();
+  function responsive(fn) { redraws.push(fn); fn(lastN); }
+  function redrawAll(n) { lastN = n; redraws.forEach(function (f) { f(n); }); }
+  window.addEventListener("resize", function () { var n = narrow(); if (n !== lastN) redrawAll(n); });
+  window.addEventListener("beforeprint", function () { forceWide = true; if (lastN) redrawAll(false); });
+  window.addEventListener("afterprint", function () { forceWide = false; if (narrow()) redrawAll(true); });
+
+  // ================= audio core (all sounds are computed, no files) =================
+  var AC = null, master = null;
+  function audio() {
+    if (!AC) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      AC = new C(); master = AC.createGain(); master.gain.value = 0.8; master.connect(AC.destination);
+    }
+    if (AC.state === "suspended") AC.resume();
+    return AC;
+  }
+  // deterministic noise (same numbers for sound and picture)
+  function lcg(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  var noiseCache = null;
+  function noiseBuf(ctx) {
+    if (noiseCache && noiseCache.sampleRate === ctx.sampleRate) return noiseCache;
+    var b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0), r = lcg(7);
+    for (var i = 0; i < d.length; i++) d[i] = r() * 2 - 1;
+    noiseCache = b; return b;
+  }
+  function env(ctx, peak, t, dur, dest) { var g = ctx.createGain(); g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); g.connect(dest); return g; }
+  function noiseHit(ctx, dest, t, freq, peak, dur) {
+    var s = ctx.createBufferSource(); s.buffer = noiseBuf(ctx);
+    var f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = freq;
+    s.connect(f); f.connect(env(ctx, peak, t, dur, dest)); s.start(t); s.stop(t + dur + 0.02);
+  }
+  var VOICES = {
+    kick: function (ctx, dest, t) { var o = ctx.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12); o.connect(env(ctx, 0.9, t, 0.35, dest)); o.start(t); o.stop(t + 0.4); },
+    snare: function (ctx, dest, t) { noiseHit(ctx, dest, t, 1500, 0.55, 0.18); var o = ctx.createOscillator(); o.type = "triangle"; o.frequency.value = 190; o.connect(env(ctx, 0.3, t, 0.1, dest)); o.start(t); o.stop(t + 0.12); },
+    hat: function (ctx, dest, t) { noiseHit(ctx, dest, t, 7000, 0.3, 0.05); },
+    bass: function (ctx, dest, t, dur) {
+      var o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = 65.41;
+      var f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 420;
+      var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + Math.max(0.12, dur));
+      o.connect(f); f.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+    }
+  };
+  function tone(ctx, dest, t, freq, peak, dur, type) { var o = ctx.createOscillator(); o.type = type || "triangle"; o.frequency.value = freq; var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.02); }
+
+  // ================= 1) media timeline =================
+  var TL = [
+    [1501, "📜", "Notendruck", "c6", "Noten auf Papier", "1501 druckte Ottaviano Petrucci in Venedig mit beweglichen Lettern das erste Buch mit <strong>mehrstimmiger</strong> Musik. Noten wurden billiger und verbreiteten sich schneller. Gespeichert ist aber nur die <strong>Anleitung</strong> – hören kann man die Musik erst, wenn jemand sie spielt."],
+    [1877, "📯", "Phonograph", "c3", "Rille", "Thomas Edison baute 1877 das erste Gerät, das Schall <strong>aufnehmen und wieder abspielen</strong> konnte. Der Schall bewegt eine Nadel, die eine Rille in eine Walze ritzt – zuerst in Zinnfolie, später in Wachs. Beim Abspielen folgt die Nadel der Rille."],
+    [1887, "🎶", "Schallplatte", "c3", "Rille", "1887 bekam Emile Berliner das Patent für das <strong>Grammophon</strong> mit flacher Schallplatte. Platten ließen sich in großer Zahl pressen – Musik wurde zur Ware, die man kaufen kann. Ab 1948 gab es die Langspielplatte (LP) aus Vinyl."],
+    [1923, "📻", "Radio", "c5", "Funkwellen", "Am 29. Oktober 1923 begann in Berlin der Rundfunk in Deutschland. Musik kommt über <strong>Funkwellen</strong> gleichzeitig zu sehr vielen Menschen – aber man hört, was der Sender spielt. Das Radio speichert nichts, es überträgt."],
+    [1963, "📼", "Kassette", "c2", "Magnetband", "1963 stellte Philips auf der Funkausstellung in Berlin die <strong>Compact Cassette</strong> vor. Ein Magnetband speichert den Klang. Neu: Jeder konnte selbst aufnehmen, zum Beispiel aus dem Radio, und Musik unterwegs hören."],
+    [1982, "💿", "CD", "c4", "Laser liest Zahlen", "Die <strong>Compact Disc</strong> von Philips und Sony kam 1982 in Japan auf den Markt, 1983 in Europa. Sie speichert den Klang <strong>digital</strong> als Zahlen: 44.100 Messwerte pro Sekunde und Kanal. Ein Laser liest winzige Vertiefungen – nichts nutzt sich ab."],
+    [1995, "🎧", "MP3", "c1", "Datei", "Forscher am Fraunhofer-Institut in Erlangen entwickelten das <strong>MP3</strong>-Verfahren, 1995 bekam es die Dateiendung „.mp3“. Es lässt weg, was das Ohr kaum hört. Die Datei wird dadurch etwa zehnmal kleiner als auf der CD – Musik passt aufs Handy und lässt sich per Internet verschicken."],
+    [2008, "📱", "Streaming", "c1", "Internet", "2008 startete Spotify in Schweden und weiteren Ländern, in Deutschland 2012. Beim <strong>Streaming</strong> kauft und speichert man Musik nicht mehr, man ruft sie bei Bedarf über das Internet ab. Wie dabei das Geld verteilt wird: <a href=\"../musikwirtschaft/#streaming\">Musikwirtschaft, Abschnitt 4</a>."]
+  ];
+  (function () {
+    var svg = $("#tl"), info = $("#tl-info");
+    responsive(function (n) {
+      svg.innerHTML = ""; info.textContent = "Tippe auf einen Punkt im Zeitstrahl.";
+      if (n) {
+        svg.setAttribute("viewBox", "0 0 360 500");
+        var ax = 80, Y = function (i) { return 32 + i * 60 + (i > 0 ? 14 : 0); };
+        el("line", { "class": "axis", x1: ax, y1: 12, x2: ax, y2: 488 }, svg);
+        el("line", { "class": "brk", x1: ax, y1: 62, x2: ax, y2: 78 }, svg);
+        el("line", { "class": "brk2", x1: ax - 9, y1: 64, x2: ax + 9, y2: 58 }, svg); el("line", { "class": "brk2", x1: ax - 9, y1: 82, x2: ax + 9, y2: 76 }, svg);
+        TL.forEach(function (s, i) {
+          var y = Y(i), g = el("g", {}, svg);
+          el("rect", { "class": "hit", x: 4, y: y - 26, width: 352, height: 52, rx: 8 }, g);
+          txt(g, 38, y + 5, "yr", String(s[0]));
+          el("circle", { "class": "dot", cx: ax, cy: y, r: 10, style: "fill:var(--" + s[3] + ")" }, g);
+          txt(g, 112, y + 7, "ico", s[1]);
+          txt(g, 132, y - 2, "lab l", s[2]);
+          txt(g, 132, y + 16, "small l", s[4]);
+          hot(g, function () { select(svg, g); info.innerHTML = "<strong>" + s[0] + " · " + s[2] + ":</strong> " + s[5]; }, s[0] + " " + s[2]);
+        });
+        return;
+      }
+      svg.setAttribute("viewBox", "0 0 640 250");
+      var ay = 125, X = function (yr) { return yr < 1800 ? 45 : 120 + (yr - 1870) * 490 / 145; };
+      el("line", { "class": "axis", x1: 14, y1: ay, x2: 628, y2: ay }, svg);
+      el("line", { "class": "brk", x1: 78, y1: ay, x2: 96, y2: ay }, svg);
+      el("line", { "class": "brk2", x1: 78, y1: ay + 9, x2: 84, y2: ay - 9 }, svg); el("line", { "class": "brk2", x1: 90, y1: ay + 9, x2: 96, y2: ay - 9 }, svg);
+      TL.forEach(function (s, i) {
+        var x = X(s[0]), up = i % 2 === 0, g = el("g", {}, svg);
+        el("rect", { "class": "hit", x: x - 42, y: up ? 14 : 132, width: 84, height: 106, rx: 8 }, g);
+        el("line", { "class": "stem", x1: x, y1: up ? ay - 10 : ay + 10, x2: x, y2: up ? 82 : 168 }, g);
+        el("circle", { "class": "dot", cx: x, cy: ay, r: 10, style: "fill:var(--" + s[3] + ")" }, g);
+        if (up) { txt(g, x, 36, "ico", s[1]); txt(g, x, 58, "yr", String(s[0])); txt(g, x, 76, "lab", s[2]); }
+        else { txt(g, x, 186, "yr", String(s[0])); txt(g, x, 204, "lab", s[2]); txt(g, x, 230, "ico", s[1]); }
+        hot(g, function () { select(svg, g); info.innerHTML = "<strong>" + s[0] + " · " + s[2] + ":</strong> " + s[5]; }, s[0] + " " + s[2]);
+      });
+    });
+    $("#tl-print").innerHTML = "<tr><th>Jahr</th><th>Medium</th><th>Speicher</th><th>Was war neu?</th></tr>" + TL.map(function (s) {
+      return "<tr><td><strong>" + s[0] + "</strong></td><td>" + s[1] + " " + esc(s[2]) + "</td><td>" + esc(s[4]) + "</td><td>" + s[5] + "</td></tr>"; }).join("");
+  })();
+
+  // ================= 2) DAW mock-up =================
+  var DAWP = {
+    transport: ["Transportleiste", "Hier startest (▶) und stoppst (■) du die Wiedergabe und beginnst eine Aufnahme (●). Daneben stehen Tempo und Position im Song."],
+    lineal: ["Taktlineal", "Es teilt den Song in <strong>Takte</strong> (1, 2, 3 …). So findest du jede Stelle genau. Neue Teile beginnen meist am Anfang eines Takts."],
+    loop: ["Loop-Bereich", "Der markierte Bereich auf dem Lineal wird immer wieder abgespielt – praktisch zum Üben, zum Aufnehmen und für Loops (Abschnitt 6)."],
+    spur: ["Spuren", "Jedes Instrument und jede Stimme bekommt eine eigene <strong>Spur</strong>. Die Spuren liegen untereinander und erklingen gleichzeitig. Es gibt Audiospuren und MIDI-Spuren (Abschnitt 4)."],
+    midireg: ["MIDI-Region", "Ein Baustein mit <strong>Noten-Daten</strong>. Die kleinen Striche sind Noten. Du kannst jede Note einzeln verschieben, verlängern oder löschen."],
+    audioreg: ["Audio-Region", "Ein Baustein mit einer <strong>Aufnahme</strong>, hier Gesang. Du siehst die Schallwelle. Regionen kann man schneiden, verschieben und kopieren."],
+    ph: ["Abspielmarke", "Die rote Linie wandert beim Abspielen nach rechts und zeigt, was gerade erklingt."],
+    mixer: ["Mixer", "Für jede Spur gibt es einen <strong>Lautstärkeregler</strong> (Fader) und einen <strong>Panoramaregler</strong>: Klingt das Instrument eher links oder rechts?"],
+    fx: ["Effekt-Einschub", "Hier hängst du <strong>Effekte</strong> in eine Spur, zum Beispiel Hall oder Echo (Abschnitt 6)."]
+  };
+  (function () {
+    var svg = $("#dawfig"), info = $("#daw-info");
+    var TR = [["🥁", "Schlagzeug", "MIDI", "var(--c1)"], ["🎸", "Bass", "MIDI", "var(--c4)"], ["🎤", "Gesang", "Audio", "var(--c2)"], ["🎸", "Gitarre", "Audio", "var(--c3)"]];
+    function part(g, key) { hot(g, function () { select(svg, g); info.innerHTML = "<strong>" + DAWP[key][0] + ":</strong> " + DAWP[key][1]; }, DAWP[key][0]); }
+    function fitHit(g, pad) { var b = g.getBBox(), h = el("rect", { "class": "hit" }); g.insertBefore(h, g.firstChild); h.setAttribute("x", b.x - pad); h.setAttribute("y", b.y - pad); h.setAttribute("width", b.width + 2 * pad); h.setAttribute("height", b.height + 2 * pad); h.setAttribute("rx", 6); }
+    function wave(g, x0, x1, y, h, seed, color) {
+      var r = lcg(seed), d = "M" + x0 + " " + y;
+      for (var x = x0; x <= x1; x += 2) { var a = h * (0.25 + 0.75 * Math.abs(Math.sin((x - x0) / 23)) * r()); d += " L" + x + " " + (y + ((x / 2) % 2 ? a : -a)).toFixed(1); }
+      el("path", { "class": "wavel", d: d, stroke: color }, g);
+    }
+    responsive(function (n) {
+      svg.innerHTML = ""; info.textContent = "Tippe auf einen Teil der DAW.";
+      var W = n ? 360 : 640, H = n ? 500 : 440, hw = n ? 0 : 128, X0 = 12 + hw + (n ? 0 : 8), X1 = W - 14, bars = n ? 4 : 8, bw = (X1 - X0) / bars;
+      var laneH = n ? 52 : 50, L0 = 90, mixY = L0 + 4 * (laneH + 4) + 10;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      el("rect", { "class": "win", x: 4, y: 4, width: W - 8, height: H - 8, rx: 10 }, svg);
+      // transport
+      var gt = el("g", {}, svg); part(gt, "transport");
+      el("rect", { "class": "bar", x: 12, y: 12, width: W - 24, height: 40, rx: 6 }, gt);
+      ["⏮", "▶", "■", "●"].forEach(function (s, i) { var b = txt(gt, 34 + i * 34, 39, "lab", s); if (s === "●") b.setAttribute("style", "fill:var(--red)"); });
+      txt(gt, n ? 190 : 200, 37, "t", "♩ = 100 BPM");
+      if (!n) txt(gt, 330, 37, "t", "Takt 3 · Schlag 3");
+      fitHit(gt, 0);
+      // ruler with loop range (bars 1-2)
+      var gr = el("g", {}, svg); part(gr, "lineal");
+      el("rect", { "class": "bar", x: X0, y: 58, width: X1 - X0, height: 24 }, gr);
+      for (var b = 0; b < bars; b++) { el("line", { "class": "rule", x1: X0 + b * bw, y1: 70, x2: X0 + b * bw, y2: 82 }, gr); txt(gr, X0 + b * bw + 5, 79, "tm", String(b + 1)); }
+      fitHit(gr, 0);
+      var gl = el("g", {}, svg); part(gl, "loop");
+      el("rect", { x: X0, y: 58, width: 2 * bw, height: 9, rx: 3, style: "fill:var(--orange)" }, gl);
+      txt(gl, X0 + bw, 66, "tm looplab", "Loop");
+      fitHit(gl, 3);
+      // tracks: headers (wide) or name tags (narrow), lanes, regions
+      TR.forEach(function (t, i) {
+        var y = L0 + i * (laneH + 4);
+        el("rect", { "class": "lane", x: X0, y: y, width: X1 - X0, height: laneH }, svg);
+        for (var b2 = 1; b2 < bars; b2++) el("line", { "class": "rule", x1: X0 + b2 * bw, y1: y, x2: X0 + b2 * bw, y2: y + laneH }, svg);
+      });
+      var gs = el("g", {}, svg); part(gs, "spur");
+      TR.forEach(function (t, i) {
+        var y = L0 + i * (laneH + 4);
+        if (n) { el("rect", { x: X0, y: y, width: 118, height: 17, rx: 4, style: "fill:var(--card);stroke:" + t[3] }, gs); txt(gs, X0 + 5, y + 13, "tm", t[0] + " " + t[1] + " · " + t[2]); }
+        else { el("rect", { x: 12, y: y, width: hw, height: laneH, rx: 6, style: "fill:var(--card);stroke:" + t[3] + ";stroke-width:2" }, gs); txt(gs, 20, y + 21, "t", t[0] + " " + t[1]); txt(gs, 20, y + 40, "tm", t[2] + "-Spur"); }
+      });
+      fitHit(gs, 2);
+      function region(i, b0, b1, kind, g) {
+        var y = L0 + i * (laneH + 4) + (n ? 19 : 4), h = laneH - (n ? 22 : 8), x0 = X0 + b0 * bw + 2, x1 = X0 + b1 * bw - 2, c = TR[i][3];
+        el("rect", { "class": "reg", x: x0, y: y, width: x1 - x0, height: h, rx: 5, style: "fill:var(--card);stroke:" + c }, g);
+        if (kind === "midi") { var r = lcg(i * 31 + b0); for (var x = x0 + 4; x < x1 - 8; x += bw / 8) el("rect", { x: x, y: y + 3 + Math.floor(r() * (h - 9)), width: bw / 10, height: 4, rx: 1, style: "fill:" + c }, g); }
+        else wave(g, x0 + 3, x1 - 3, y + h / 2, h / 2 - 3, i * 17 + b0, c);
+      }
+      var gm = el("g", {}, svg); part(gm, "midireg"); region(0, 0, 2, "midi", gm); fitHit(gm, 2);
+      var other = el("g", {}, svg);
+      region(0, 2, n ? 4 : 4, "midi", other); if (!n) region(0, 4, 8, "midi", other);
+      region(1, 0, bars, "midi", other); region(3, 0, 2, "audio", other); region(3, 2, n ? 4 : 6, "audio", other);
+      var ga = el("g", {}, svg); part(ga, "audioreg"); region(2, 1, bars, "audio", ga); fitHit(ga, 2);
+      // playhead
+      var gp = el("g", {}, svg); part(gp, "ph");
+      var px = X0 + 2.55 * bw;
+      el("line", { "class": "ph", x1: px, y1: 58, x2: px, y2: mixY - 6 }, gp);
+      el("path", { d: "M" + (px - 7) + " 58 L" + (px + 7) + " 58 L" + px + " 68 Z", style: "fill:var(--red)" }, gp);
+      fitHit(gp, 5);
+      // mixer: one strip per track
+      txt(svg, 12, mixY + 2, "tm", "Mixer").setAttribute("class", "small l");
+      var gx = el("g", {}, svg), gf = el("g", {}, svg); part(gx, "mixer"); part(gf, "fx");
+      var sw = n ? (W - 24) / 4 : 110, sx0 = n ? 12 : X0, sy = mixY + 8;
+      TR.forEach(function (t, i) {
+        var x = sx0 + i * sw + sw / 2;
+        el("circle", { cx: x, cy: sy + 14, r: 10, style: "fill:var(--lane);stroke:var(--muted);stroke-width:1.5" }, gx);
+        el("line", { x1: x, y1: sy + 14, x2: x + (i - 1.5) * 4, y2: sy + 5, style: "stroke:var(--text);stroke-width:2" }, gx);
+        el("rect", { x: x - 3, y: sy + 30, width: 6, height: n ? 62 : 40, rx: 3, style: "fill:var(--lane);stroke:var(--border)" }, gx);
+        el("rect", { "class": "fader", x: x - 11, y: sy + 30 + [10, 22, 4, 16][i] * (n ? 1.4 : 1), width: 22, height: 9, rx: 2 }, gx);
+        txt(gx, x, sy + (n ? 110 : 86), "tm", t[1]).setAttribute("text-anchor", "middle");
+        el("rect", { x: x - (n ? 30 : 38), y: sy + (n ? 118 : 92) - 2, width: n ? 60 : 76, height: 18, rx: 4, style: "fill:var(--accent-soft);stroke:var(--accent)" }, gf);
+        txt(gf, x, sy + (n ? 131 : 105), "tm", i === 2 ? "FX: Hall" : "FX: –").setAttribute("text-anchor", "middle");
+      });
+      fitHit(gx, 2); fitHit(gf, 2);
+    });
+    $("#daw-print").innerHTML = "<tr><th>Teil</th><th>Wozu?</th></tr>" + Object.keys(DAWP).map(function (k) { return "<tr><td><strong>" + DAWP[k][0] + "</strong></td><td>" + DAWP[k][1] + "</td></tr>"; }).join("");
+  })();
+
+  // matching: DAW term -> what it does, two distractors (worded differently from the info texts above)
+  var PAIRS = [["Transportleiste", "hat die Bedienknöpfe wie ein Kassettenrekorder"], ["Taktlineal", "zeigt über allen Spuren die Nummer jedes Takts"],
+    ["Spur", "gehört zu genau einem Instrument und reicht über den ganzen Song"], ["Region", "ein Block, den du mit der Maus an eine andere Stelle ziehst"],
+    ["Abspielmarke", "eine senkrechte Linie, die beim Hören mitwandert"], ["Mixer", "Regler, mit denen der Bass leiser und der Gesang lauter wird"]];
+  var DISTRACT = ["verwandelt eine Gesangsaufnahme in ein gedrucktes Notenheft", "lädt den fertigen Song selbst bei allen Streamingdiensten hoch"];
+  (function () {
+    var mL = $("#match-l"), mR = $("#match-r"), score = $("#match-score"), selL = null, done = 0, err = 0;
+    function start() {
+      mL.innerHTML = ""; mR.innerHTML = ""; selL = null; done = 0; err = 0; score.textContent = "";
+      function mk(parent, t, i) { var b = document.createElement("button"); b.type = "button"; b.dataset.i = i; b.textContent = t; parent.appendChild(b); return b; }
+      shuffle(PAIRS.map(function (p, i) { return i; })).forEach(function (i) {
+        var b = mk(mL, PAIRS[i][0], i); b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          if (b.classList.contains("ok")) return;
+          $$("button", mL).forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true"); selL = b;
+        });
+      });
+      shuffle(PAIRS.map(function (p, i) { return i; }).concat(DISTRACT.map(function (d, j) { return -1 - j; }))).forEach(function (i) {
+        var b = mk(mR, i >= 0 ? PAIRS[i][1] : DISTRACT[-1 - i], i);
+        b.addEventListener("click", function () {
+          if (!selL || b.classList.contains("ok")) { if (!selL) score.textContent = "Tippe zuerst links einen Begriff an."; return; }
+          if (+b.dataset.i === +selL.dataset.i) {
+            done++;
+            [selL, b].forEach(function (x) { x.classList.add("ok"); x.setAttribute("aria-pressed", "false"); x.insertAdjacentHTML("afterbegin", "<span class=\"pairnum\">" + done + "</span>"); });
+            selL = null;
+            score.textContent = done === PAIRS.length ? "✓ Alle " + done + " Paare gefunden – mit " + err + " Fehlversuch" + (err === 1 ? "" : "en") + "!" : done + " von " + PAIRS.length + " Paaren";
+          } else { err++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 600); score.textContent = "✗ Passt nicht – versuch es noch einmal."; }
+        });
+      });
+    }
+    $("#match-reset").addEventListener("click", start);
+    start();
+    // print: fixed lettered list, a write line per term, solution collected at the end
+    var L = "ABCDEFGH", order = [3, -1, 5, 0, 4, 1, -2, 2];
+    var lettered = order.map(function (i, k) { return [L[k], i >= 0 ? PAIRS[i][1] : DISTRACT[-1 - i], i]; });
+    $("#match-print").innerHTML = "<p class=\"pr-hint\"><em>Schreibe hinter jeden Begriff den Buchstaben der passenden Beschreibung. Zwei Beschreibungen bleiben übrig.</em></p>" +
+      "<ul style=\"list-style:none;padding:0;margin:.3rem 0\">" + lettered.map(function (l) { return "<li><strong>" + l[0] + "</strong> " + esc(l[1]) + "</li>"; }).join("") + "</ul>" +
+      "<p>" + PAIRS.map(function (p) { return esc(p[0]) + ": <span class=\"pr-line\" style=\"min-width:3em\"></span>"; }).join(" · ") + "</p>" +
+      "<p class=\"sol-sammel\"><strong>Lösung:</strong> " + PAIRS.map(function (p, i) { return esc(p[0]) + " " + lettered.filter(function (l) { return l[2] === i; })[0][0]; }).join(" · ") + "</p>";
+  })();
+
+  // ================= 3) step sequencer =================
+  var TRACKS = [["Bassdrum", "kick", "var(--c1)"], ["Snare", "snare", "var(--c5)"], ["Hi-Hat", "hat", "var(--c3)"], ["Bass", "bass", "var(--c2)"]];
+  function steps(list) { var a = []; for (var i = 0; i < 16; i++) a.push(list.indexOf(i + 1) >= 0); return a; }
+  var PRESETS = [
+    [steps([1, 9, 11]), steps([5, 13]), steps([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), steps([1, 4, 7, 11])],
+    [steps([1, 8, 11]), steps([5, 13, 16]), steps([1, 3, 4, 5, 7, 9, 11, 12, 13, 15]), steps([1, 3, 8, 11, 14])]
+  ];
+  // target of exercise 2: kick on every beat, snare on beats 2 and 4, hi-hat on every second step from step 1, no bass
+  var TARGET = [steps([1, 5, 9, 13]), steps([5, 13]), steps([1, 3, 5, 7, 9, 11, 13, 15]), steps([])];
+  var seq = { pat: PRESETS[0].map(function (r) { return r.slice(); }), bpm: 100, playing: false, shown: -1 };
+  (function () {
+    var host = $("#seq"), cells = [], bpmIn = $("#bpm"), playBtn = $("#seq-play");
+    var head = "<div class=\"seq-head\" aria-hidden=\"true\"><span>Schritt</span><div class=\"nums\">";
+    for (var i = 0; i < 16; i++) head += "<span" + (i % 4 === 0 ? " class=\"beat\"" : "") + ">" + (i + 1) + "</span>";
+    host.innerHTML = head + "</div></div>";
+    TRACKS.forEach(function (t, r) {
+      var row = document.createElement("div"); row.className = "seq-row"; row.style.setProperty("--tc", t[2]);
+      row.innerHTML = "<span class=\"seq-name\">" + t[0] + "</span><div class=\"seq-cells\"></div>";
+      var box = $(".seq-cells", row); cells.push([]);
+      for (var s = 0; s < 16; s++) (function (s) {
+        var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", t[0] + ", Schritt " + (s + 1));
+        b.addEventListener("click", function () {
+          seq.pat[r][s] = !seq.pat[r][s]; paint();
+          if (seq.pat[r][s] && !seq.playing) { var ctx = audio(); if (ctx) VOICES[t[1]](ctx, master, ctx.currentTime + 0.02, 0.15); }
+        });
+        box.appendChild(b); cells[r].push(b);
+      })(s);
+      host.appendChild(row);
+    });
+    function paint() { cells.forEach(function (row, r) { row.forEach(function (b, s) { b.setAttribute("aria-pressed", seq.pat[r][s] ? "true" : "false"); b.classList.toggle("now", s === seq.shown); }); }); }
+    seq.paint = paint;
+    function times() {
+      var beat = 60 / seq.bpm;
+      $("#bpm-v").textContent = seq.bpm + " BPM";
+      $("#seq-times").textContent = "1 Schlag = " + de(beat, 2) + " s · 1 Schritt = " + de(beat / 4, 3) + " s · 1 Takt = " + de(beat * 4, 2) + " s";
+    }
+    bpmIn.addEventListener("input", function () { seq.bpm = +bpmIn.value; times(); });
+    times(); paint();
+    // look-ahead scheduler: sounds are planned on the audio clock, the highlight follows the same clock
+    var clock = null, next = 0, cur = 0, queue = [], timer = null;
+    function now() { return clock ? clock.currentTime : performance.now() / 1000; }
+    function tick() {
+      var stepDur = 60 / seq.bpm / 4;
+      while (next < now() + 0.12) {
+        if (clock) TRACKS.forEach(function (t, r) { if (seq.pat[r][cur]) VOICES[t[1]](clock, master, next, stepDur * 2); });
+        queue.push([cur, next]); next += stepDur; cur = (cur + 1) % 16;
+      }
+    }
+    function draw() {
+      if (!seq.playing) return;
+      var t = now(), changed = false;
+      while (queue.length && queue[0][1] <= t) { seq.shown = queue.shift()[0]; changed = true; }
+      if (changed) paint();
+      requestAnimationFrame(draw);
+    }
+    function start() {
+      var ctx = audio();
+      // without a running audio clock (no sound device) the grid still runs on the page clock
+      clock = ctx && ctx.state === "running" ? ctx : null;
+      seq.playing = true; playBtn.textContent = "■ Stopp"; cur = 0; queue = []; next = now() + 0.06;
+      tick(); timer = setInterval(tick, 25); requestAnimationFrame(draw);
+    }
+    function stop() { seq.playing = false; clearInterval(timer); playBtn.textContent = "▶ Start"; seq.shown = -1; queue = []; paint(); }
+    playBtn.addEventListener("click", function () {
+      if (seq.playing) { stop(); return; }
+      var ctx = audio();
+      if (ctx && ctx.state !== "running") ctx.resume().then(start, start); else start();
+    });
+    $$("[data-preset]").forEach(function (b) { b.addEventListener("click", function () { seq.pat = PRESETS[+b.dataset.preset].map(function (r) { return r.slice(); }); paint(); }); });
+    $("#seq-clear").addEventListener("click", function () { seq.pat = TRACKS.map(function () { return steps([]); }); paint(); });
+    window.addEventListener("beforeprint", function () { if (seq.playing) stop(); });
+    // exercise 2: compare with the target, row by row
+    $("#seq-check").addEventListener("click", function () {
+      var wrong = TRACKS.filter(function (t, r) { return TARGET[r].some(function (v, s) { return v !== seq.pat[r][s]; }); }).map(function (t) { return t[0]; });
+      var m = $("#seq-check-msg");
+      m.classList.toggle("good", !wrong.length); m.classList.toggle("bad", !!wrong.length);
+      m.textContent = wrong.length ? "✗ Noch nicht richtig: " + wrong.join(", ") + ". Tipp: Schlag 1 ist Schritt 1, Schlag 2 ist Schritt 5." : "✓ Richtig! Das ist „Four on the floor“, der typische Grundbeat von Disco und Dance-Musik: Die Bassdrum spielt auf jedem Schlag. Drück auf Start und hör ihn dir an.";
+      $("#seq-check-score").textContent = wrong.length ? "" : "✓ geschafft";
+    });
+    // print: empty grid to fill in, solution grid collected at the end
+    function ptab(p) {
+      var h = "<table class=\"ptab\"><tr><th></th>"; for (var s = 0; s < 16; s++) h += "<th>" + (s + 1) + "</th>"; h += "</tr>";
+      TRACKS.forEach(function (t, r) { h += "<tr><th>" + t[0] + "</th>"; for (var s = 0; s < 16; s++) h += "<td class=\"" + (s % 4 === 0 ? "b" : "") + (p && p[r][s] ? " x" : "") + "\"></td>"; h += "</tr>"; });
+      return h + "</table>";
+    }
+    $("#seq-print").innerHTML = "<p class=\"pr-hint\"><em>Male die Felder aus, auf denen ein Klang erklingt.</em></p>" + ptab(null) +
+      "<div class=\"sol-sammel\"><strong>Lösung:</strong> Bassdrum 1, 5, 9, 13 · Snare 5, 13 · Hi-Hat 1, 3, 5, 7, 9, 11, 13, 15 · Bass keiner" + ptab(TARGET) + "</div>";
+  })();
+
+  // ================= 4) MIDI keyboard and audio wave =================
+  (function () {
+    var svg = $("#kb"), vel = $("#vel"), wv = $("#midiwave");
+    var WHITE = [[60, "c¹"], [62, "d¹"], [64, "e¹"], [65, "f¹"], [67, "g¹"], [69, "a¹"], [71, "h¹"], [72, "c²"]];
+    var BLACK = [[61, "cis¹", 0], [63, "dis¹", 1], [66, "fis¹", 3], [68, "gis¹", 4], [70, "ais¹", 5]];
+    var ww = 620 / 8, keys = {};
+    function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+    function hex(v) { return (v < 16 ? "0" : "") + v.toString(16).toUpperCase(); }
+    function drawWave(note, v) {
+      wv.innerHTML = "";
+      var x0 = 20, x1 = 310, y0 = 70, A = 58 * v / 127, f = hz(note);
+      el("line", { "class": "grid-l", x1: x0, y1: y0, x2: x1, y2: y0 }, wv);
+      el("line", { "class": "axis", x1: x0, y1: 8, x2: x0, y2: 132 }, wv);
+      var d = "";
+      for (var i = 0; i <= 290; i++) { var t = i / 290 * 0.005; d += (i ? " L" : "M") + (x0 + i) + " " + (y0 - A * Math.sin(2 * Math.PI * f * t)).toFixed(1); }
+      if (note) el("path", { "class": "sig", d: d }, wv);
+      txt(wv, x0 + 6, 150, "tick", "0 ms"); txt(wv, x1 - 14, 150, "tick", "5 ms");
+      $("#midi-wtxt").textContent = note ? "Die Note " + note + " schwingt " + de(f, 0) + "-mal pro Sekunde (" + de(f, 0) + " Hz). Je fester der Anschlag, desto größer der Ausschlag – der Ton wird lauter. Audio speichert diese Welle: in CD-Qualität 44.100 Werte pro Sekunde und Kanal, also 176.400 Byte pro Sekunde in Stereo." : "Audio speichert die Welle: bei CD-Qualität 44.100 Werte pro Sekunde und Kanal.";
+    }
+    function show(note, name) {
+      var v = +vel.value;
+      $("#midi-txt").innerHTML = "<strong>Note On</strong> · Kanal 1 · Note " + note + " (" + name + ") · Velocity " + v;
+      $("#midi-bytes").innerHTML = "<span>" + 144 + "<small>Note On, Kanal 1</small></span><span>" + note + "<small>Notennummer</small></span><span>" + v + "<small>Velocity</small></span>" +
+        "<span style=\"background:none;border-style:dashed\">" + hex(144) + " " + hex(note) + " " + hex(v) + "<small>hexadezimal</small></span>";
+      drawWave(note, v);
+    }
+    function press(note, name) {
+      var v = +vel.value;
+      show(note, name);
+      var k = keys[note]; k.classList.add("down"); setTimeout(function () { k.classList.remove("down"); }, 350);
+      var ctx = audio(); if (ctx) tone(ctx, master, ctx.currentTime + 0.01, hz(note), 0.05 + 0.5 * v / 127, 0.9);
+    }
+    WHITE.forEach(function (w, i) {
+      var r = el("rect", { "class": "w", x: 10 + i * ww, y: 8, width: ww, height: 150, rx: 4 }, svg);
+      txt(svg, 10 + i * ww + ww / 2, 146, "kn", w[1]);
+      keys[w[0]] = r; hot(r, function () { press(w[0], w[1]); }, "Taste " + w[1]);
+    });
+    BLACK.forEach(function (b) {
+      var x = 10 + (b[2] + 1) * ww - 23, r = el("rect", { "class": "k", x: x, y: 8, width: 46, height: 92, rx: 3 }, svg);
+      keys[b[0]] = r; hot(r, function () { press(b[0], b[1]); }, "Taste " + b[1]);
+    });
+    vel.addEventListener("input", function () { $("#vel-v").textContent = vel.value; });
+    show(60, "c¹");
+  })();
+
+  // ================= 5) sampling: animation with sample rate =================
+  var FS = [1500, 3000, 8000, 11025, 22050, 44100], F0 = 1000, WIN = 0.002;
+  function heldSignal(fs, sr, sec) {
+    // sample-and-hold of a 1 kHz sine at rate fs, rendered at the device rate sr
+    var n = Math.round(sr * sec), out = new Float32Array(n), fade = Math.round(sr * 0.02);
+    for (var i = 0; i < n; i++) {
+      var t = i / sr, th = fs ? Math.floor(t * fs) / fs : t, g = Math.min(1, i / fade, (n - i) / fade);
+      out[i] = 0.22 * g * Math.sin(2 * Math.PI * F0 * th);
+    }
+    return out;
+  }
+  (function () {
+    var svg = $("#smp"), fsIn = $("#fs"), tIn = $("#smp-t"), play = $("#smp-play"), cap = $("#smp-cap"), pos = 1000, playing = false, last = 0;
+    function fs() { return FS[+fsIn.value]; }
+    function caption(f, shown, total) {
+      var per = f / F0;
+      if (shown < total) return "Messung läuft: " + shown + " von " + total + " Messwerten in 2 ms.";
+      if (f < 2 * F0) return de(f) + " Hz: nur " + de(per, 1) + " Messwerte pro Schwingung – zu wenig! Die Punkte passen auch zu einer tieferen Welle mit " + de(Math.abs(F0 - Math.round(F0 / f) * f)) + " Hz (orange gestrichelt). Der Ton wird falsch.";
+      return de(f) + " Hz: " + de(per, 1) + " Messwerte pro Schwingung. Die Treppe aus den Messwerten folgt der Welle" + (per >= 20 ? " sehr genau." : per >= 8 ? " gut." : " nur grob.");
+    }
+    function frame(t) {
+      var n = lastN, W = n ? 360 : 640, x0 = n ? 30 : 46, x1 = W - 14, yc = 120, A = 88, f = fs();
+      var X = function (s) { return x0 + s / WIN * (x1 - x0); }, Y = function (v) { return yc - A * v; };
+      var scan = t / 1000 * WIN, total = Math.ceil(WIN * f - 1e-9), shown = 0;
+      svg.innerHTML = ""; svg.setAttribute("viewBox", "0 0 " + W + " 260");
+      el("line", { "class": "grid-l", x1: x0, y1: yc, x2: x1, y2: yc }, svg);
+      el("line", { "class": "axis", x1: x0, y1: 20, x2: x0, y2: 222 }, svg);
+      for (var k = 0; k <= 4; k++) txt(svg, X(k * WIN / 4), 242, "tick", de(k / 2, 1) + " ms");
+      var d = ""; for (var i = 0; i <= 400; i++) { var s = i / 400 * WIN; d += (i ? " L" : "M") + X(s).toFixed(1) + " " + Y(Math.sin(2 * Math.PI * F0 * s)).toFixed(1); }
+      el("path", { "class": "orig", d: d }, svg);
+      if (f < 2 * F0 && t >= 1000) {
+        var fa = F0 - Math.round(F0 / f) * f, da = "";
+        for (var j = 0; j <= 400; j++) { var s2 = j / 400 * WIN; da += (j ? " L" : "M") + X(s2).toFixed(1) + " " + Y(Math.sin(2 * Math.PI * fa * s2)).toFixed(1); }
+        el("path", { "class": "alias", d: da }, svg);
+      }
+      var st = "", pts = [];
+      for (var m = 0; m < total; m++) {
+        var ts = m / f; if (ts > scan + 1e-12) break;
+        var v = Math.sin(2 * Math.PI * F0 * ts), te = Math.min((m + 1) / f, WIN, Math.max(scan, ts));
+        st += (m ? " L" : "M") + X(ts).toFixed(1) + " " + Y(v).toFixed(1) + " L" + X(te).toFixed(1) + " " + Y(v).toFixed(1);
+        pts.push([X(ts), Y(v)]); shown++;
+      }
+      if (st) el("path", { "class": "stair", d: st }, svg);
+      var r = f > 20000 ? 2.6 : 4.5;
+      pts.forEach(function (p) { el("circle", { "class": "smp", cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: r }, svg); });
+      if (t < 1000) el("line", { "class": "scan", x1: X(scan), y1: 16, x2: X(scan), y2: 224 }, svg);
+      txt(svg, x0 + 6, 16, "tick", "Spannung").setAttribute("text-anchor", "start");
+      cap.textContent = caption(f, shown, total);
+      $("#smp-print").textContent = "Bild: Abtastrate " + de(f) + " Hz – " + caption(f, total, total);
+      svg.dataset.samples = shown;
+      $("#fs-v").textContent = de(f) + " Hz";
+    }
+    function setPlay(on) { playing = on; play.textContent = on ? "⏸ Pause" : "▶ Start"; }
+    function step(ts) {
+      if (!playing) return;
+      if (last) pos = Math.min(1000, pos + (ts - last) / 5); // about 5 s for the whole window
+      last = ts; tIn.value = Math.round(pos); frame(pos);
+      if (pos >= 1000) { setPlay(false); return; }
+      requestAnimationFrame(step);
+    }
+    play.addEventListener("click", function () {
+      if (playing) { setPlay(false); return; }
+      if (pos >= 1000) pos = 0;
+      if (REDUCE) { pos = 1000; tIn.value = 1000; frame(pos); return; }
+      setPlay(true); last = 0; requestAnimationFrame(step);
+    });
+    tIn.addEventListener("input", function () { setPlay(false); pos = +tIn.value; frame(pos); });
+    fsIn.addEventListener("input", function () { frame(pos); });
+    responsive(function () { frame(pos); });
+    function hear(rate) {
+      var ctx = audio(); if (!ctx) return;
+      var data = heldSignal(rate, ctx.sampleRate, 0.8), b = ctx.createBuffer(1, data.length, ctx.sampleRate);
+      b.getChannelData(0).set(data);
+      var s = ctx.createBufferSource(); s.buffer = b; s.connect(master); s.start();
+    }
+    $("#smp-orig").addEventListener("click", function () { hear(0); });
+    $("#smp-hear").addEventListener("click", function () { hear(fs()); });
+    var before = 1000;
+    window.addEventListener("beforeprint", function () { before = pos; setPlay(false); frame(1000); });
+    window.addEventListener("afterprint", function () { pos = before; frame(pos); });
+  })();
+
+  // ================= 6) effects: hall and echo =================
+  function makeIR(ctx, len) {
+    var n = Math.round(ctx.sampleRate * len), b = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) { var d = b.getChannelData(c), r = lcg(101 + c); for (var i = 0; i < n; i++) d[i] = (r() * 2 - 1) * Math.exp(-6.9 * i / n); }
+    return b;
+  }
+  // builds the effect chain between input and output; the same function serves sound and the check script
+  function buildFx(ctx, kind, p) {
+    var input = ctx.createGain(), output = ctx.createGain();
+    input.connect(output); // the direct sound
+    if (kind === "hall") {
+      var cv = ctx.createConvolver(); cv.buffer = makeIR(ctx, p.len);
+      var wet = ctx.createGain(); wet.gain.value = 0.7; input.connect(cv); cv.connect(wet); wet.connect(output);
+    } else if (kind === "echo") {
+      var dl = ctx.createDelay(2); dl.delayTime.value = p.delay;
+      var fb = ctx.createGain(), w2 = ctx.createGain(); fb.gain.value = p.fb; w2.gain.value = 0.6;
+      input.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(w2); w2.connect(output);
+    }
+    return { input: input, output: output };
+  }
+  // echo taps as in buildFx: k-th repetition after k * delay with 0.6 * fb^(k-1)
+  function echoTaps(delay, fb, until) { var out = []; for (var k = 1; k * delay <= until + 1e-9; k++) { var a = 0.6 * Math.pow(fb, k - 1); if (k > 1 && a < 0.02) break; out.push([k * delay, a]); if (fb === 0) break; } return out; }
+  window.MusikPC = { buildFx: buildFx, echoTaps: echoTaps, heldSignal: heldSignal }; // test hook for the check script (pruefung.cjs)
+  (function () {
+    var hl = $("#hall-l"), ed = $("#echo-d"), ef = $("#echo-fb"), T = 4;
+    function axes(svg) {
+      svg.innerHTML = "";
+      var x0 = 22, x1 = 312, X = function (t) { return x0 + t / T * (x1 - x0); };
+      el("line", { "class": "axis", x1: x0, y1: 128, x2: x1, y2: 128 }, svg);
+      for (var s = 0; s <= T; s++) txt(svg, X(s), 146, "tick", s + " s");
+      el("line", { "class": "imp", x1: X(0), y1: 128, x2: X(0), y2: 18, style: "stroke:var(--text)" }, svg);
+      txt(svg, x0 + 6, 14, "tick", "Lautstärke").setAttribute("text-anchor", "start");
+      return X;
+    }
+    function draw() {
+      var len = +hl.value, d = +ed.value / 1000, fb = +ef.value / 100;
+      $("#hall-l-v").textContent = de(len, 1) + " s"; $("#echo-d-v").textContent = ed.value + " ms"; $("#echo-fb-v").textContent = ef.value + " %";
+      var hs = $("#hall-plot"), X = axes(hs), r = lcg(5), e = "";
+      for (var t = 0.01; t <= Math.min(len, T); t += 0.012) {
+        var a = (1 - t / len) * (0.35 + 0.65 * r()); // loudness scale: falls by 60 dB within len
+        el("line", { "class": "imp", x1: X(t).toFixed(1), y1: 128, x2: X(t).toFixed(1), y2: (128 - 110 * a).toFixed(1), style: "stroke:var(--c2);stroke-width:1.6" }, hs);
+      }
+      for (var i = 0; i <= 60; i++) { var t2 = i / 60 * Math.min(len, T); e += (i ? " L" : "M") + X(t2).toFixed(1) + " " + (128 - 110 * (1 - t2 / len)).toFixed(1); }
+      el("path", { "class": "env", d: e }, hs);
+      $("#hall-txt").textContent = "Hall-Dauer " + de(len, 1) + " s: Die Rückwürfe folgen so dicht aufeinander, dass sie verschmelzen. Nach " + de(len, 1) + " s ist der Hall nicht mehr zu hören.";
+      var es = $("#echo-plot"), XE = axes(es), taps = echoTaps(d, fb, T);
+      es.dataset.taps = taps.length;
+      taps.forEach(function (p) { el("line", { "class": "imp", x1: XE(p[0]).toFixed(1), y1: 128, x2: XE(p[0]).toFixed(1), y2: (128 - 110 * Math.max(0, 1 + 20 * Math.log10(p[1]) / 60)).toFixed(1), style: "stroke:var(--c3)" }, es); });
+      $("#echo-txt").textContent = "Abstand " + ed.value + " ms: " + taps.length + " hörbare Wiederholung" + (taps.length === 1 ? "" : "en") + ". So spät kommt der Schall von einer Wand in etwa " + de(Math.round(343 * d / 2)) + " m Entfernung zurück (hin und zurück, 343 m pro Sekunde).";
+    }
+    [hl, ed, ef].forEach(function (x) { x.addEventListener("input", draw); });
+    draw();
+    function playFx(kind) {
+      var ctx = audio(); if (!ctx) return;
+      var fx = buildFx(ctx, kind, { len: +hl.value, delay: +ed.value / 1000, fb: +ef.value / 100 }), t = ctx.currentTime + 0.05;
+      fx.output.connect(master);
+      [[523.25, 0], [659.25, 0.14], [783.99, 0.28]].forEach(function (nt) { tone(ctx, fx.input, t + nt[1], nt[0], 0.45, 0.12); });
+      setTimeout(function () { fx.output.disconnect(); }, 7000);
+    }
+    $("#fx-dry").addEventListener("click", function () { playFx("dry"); });
+    $("#fx-hall").addEventListener("click", function () { playFx("hall"); });
+    $("#fx-echo").addEventListener("click", function () { playFx("echo"); });
+  })();
+
+  // ================= gap texts =================
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), score = document.getElementById(g.dataset.score);
+    function upd() {
+      var right = 0;
+      sels.forEach(function (s) { var ok = s.value === s.dataset.ok; s.classList.toggle("ok", s.value !== "" && ok); s.classList.toggle("bad", s.value !== "" && !ok); if (ok) right++; });
+      score.textContent = right + " von " + sels.length + " Lücken richtig" + (right === sels.length ? " – alles richtig! 🎉" : "");
+    }
+    sels.forEach(function (s) { s.addEventListener("change", upd); });
+    upd();
+  });
+
+  // ================= choice exercises (sorters) =================
+  $$(".sorter").forEach(function (host) {
+    var items = $$(":scope > .sort-item", host), score = document.getElementById(host.dataset.score);
+    function upd() {
+      var done = 0, right = 0;
+      items.forEach(function (it) { if (it.classList.contains("done")) { done++; if (it.dataset.first === "1") right++; } });
+      score.textContent = done ? right + " von " + items.length + " beim ersten Versuch richtig" + (done === items.length ? " – alle bearbeitet!" : "") : "";
+    }
+    items.forEach(function (it) {
+      var box = $(".sort-btns", it);
+      (it.dataset.opts || host.dataset.opts).split("|").forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var ok = l === it.dataset.answer;
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); });
+          b.setAttribute("aria-pressed", "true"); b.classList.add(ok ? "ok" : "bad");
+          if (it.dataset.first === undefined) it.dataset.first = ok ? "1" : "0"; // only the first attempt counts
+          it.classList.add("tried"); it.classList.toggle("done", ok);
+          upd();
+        });
+        box.appendChild(b);
+      });
+    });
+    upd();
+  });
+
+  // ================= print: options with boxes / write lines, solutions collected at the end of each exercise =================
+  function prEl(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function prAfter(ref, node) { ref.parentNode.insertBefore(node, ref.nextSibling); return node; }
+  function prHint(ref, text) { ref.parentNode.insertBefore(prEl("p", "print-only pr-hint", "<em>" + text + "</em>"), ref); }
+  function prSammel(ref, parts) {
+    return prAfter(ref, prEl("p", "print-only sol-sammel", "<strong>" + (parts.length > 1 ? "Lösungen:" : "Lösung:") + "</strong> " + parts.map(esc).join(" · ")));
+  }
+  function prLabel(it, i) { var m = $("p", it).textContent.match(/^\s*([a-z])\)/); return m ? m[1] + ")" : (i + 1) + "."; }
+  $$(".sorter").forEach(function (s) {
+    var items = $$(":scope > .sort-item", s);
+    items.forEach(function (it) {
+      prAfter($(".sort-btns", it), prEl("div", "print-only pr-choice", (it.dataset.opts || s.dataset.opts).split("|").map(function (o) { return "<span>☐ " + esc(o) + "</span>"; }).join("")));
+    });
+    prHint(s, "Kreuze die passende Antwort an.");
+    prSammel(s, items.map(function (it, i) { return prLabel(it, i) + " " + it.dataset.answer; }));
+  });
+  $$(".gaptext").forEach(function (g) {
+    var sels = $$("select", g), parts = [];
+    sels.forEach(function (s, i) {
+      var opts = $$("option", s).filter(function (o) { return o.value !== ""; }).map(function (o) { return o.textContent; });
+      s.insertAdjacentHTML("beforebegin", "<span class=\"print-only\"><b>(" + (i + 1) + ")</b> <span class=\"pr-line\"></span> <small>(" + opts.map(esc).join(" · ") + ")</small></span>");
+      parts.push("(" + (i + 1) + ") " + s.dataset.ok);
+    });
+    prHint(g, "Schreibe in jede Lücke das passende Wort aus der Klammer.");
+    prSammel(g, parts);
+  });
+  (function () {
+    var ds = $$("#uebungen details"), last = null;
+    ds.forEach(function (d) { last = prAfter(d, prEl("div", "print-only pr-write", "<span></span><span></span><span></span>")); });
+    if (!last) return;
+    prAfter(last, prEl("div", "print-only sol-sammel", "<strong>Lösungen:</strong>" + ds.map(function (d) {
+      var q = $("summary", d).textContent.match(/^\s*(\d+)\./);
+      return "<p><b>" + (q ? q[1] + "." : "") + "</b> " + $(".loesung", d).innerHTML + "</p>"; }).join("")));
+  })();
+
+  // ---------- checklist with progress ----------
+  var boxes = $$("#checklist input"), bar = $("#bar"), ptext = $("#ptext"), KEY = "musik9-musikcomputer-check", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { saved = []; }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+  function update() {
+    var st = [], done = 0;
+    boxes.forEach(function (b) { st.push(b.checked); if (b.checked) done++; });
+    bar.style.width = (done / boxes.length * 100) + "%";
+    ptext.textContent = done + " von " + boxes.length + " erledigt" + (done === boxes.length ? " – super! 🎉" : "");
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* storage blocked (private mode): progress is not kept */ }
+  }
+  update();
+})();
+</script>
+</body>
+</html>
